@@ -2207,6 +2207,72 @@
         "payload_sha256": null
       },
       "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage."
+    },
+    "reep-v0": {
+      "enabled": true,
+      "status": "DISCOVERED",
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For this frozen identity dataset, canonical ingestion, training and prediction are explicitly excluded pending manual identity review.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": false,
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "notes": "Reep v0 public GitHub snapshot (data version 2026.25, generated 2026-06-21). Use only as a separate candidate identity-crosswalk namespace; v0 identifiers are not interchangeable with current Reep v1. No automatic canonical links or alias acceptance.",
+      "source_register": {
+        "source_family": "Reep Register v0 frozen snapshot",
+        "publisher_operator": "withqwerty/reep",
+        "canonical_source_url": "https://github.com/withqwerty/reep",
+        "data_categories": [
+          "team identity records",
+          "provider ID bridges",
+          "team name aliases",
+          "competition IDs",
+          "season IDs"
+        ],
+        "competitions_covered": [
+          "212 competitions in data version 2026.25"
+        ],
+        "access_method": "Public raw GitHub CSV/JSON files pinned to commit 0ec59faa5d81615b7a8200ae6121023a3bc14ce3; no API key required.",
+        "public_access_evidence": [
+          "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv",
+          "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv",
+          "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv",
+          "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv",
+          "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json"
+        ],
+        "public_documentation_evidence": [
+          "https://github.com/withqwerty/reep/blob/main/README.md",
+          "https://github.com/withqwerty/reep/blob/main/openapi.yaml"
+        ],
+        "credentialed_access_evidence": [],
+        "owner_authorization_basis": null,
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before using a newer Reep v1 release or changing the pinned v0 commit; preserve separate source namespaces and verify all file hashes.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {

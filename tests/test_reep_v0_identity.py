@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+import hashlib
+
+from openfooty.reep_v0_identity import (
+    build_candidate_report,
+    git_blob_sha1,
+    normalize_name,
+)
+
+
+def test_normalize_name_handles_accents_ampersands_and_club_suffixes():
+    assert normalize_name("AFC Bournemouth") == "bournemouth"
+    assert normalize_name("Brighton & Hove Albion FC") == "brighton and hove albion"
+    assert normalize_name("Atlético de Madrid CF") == "atletico de madrid"
+
+
+def test_git_blob_sha1_matches_git_object_format(tmp_path):
+    path = tmp_path / "sample.txt"
+    path.write_bytes(b"hello")
+    expected = hashlib.sha1(b"blob 5\0hello").hexdigest()
+    assert git_blob_sha1(path) == expected
+
+
+def test_build_candidate_report_emits_exact_alias_and_fuzzy_evidence_without_accepting_links():
+    teams = [
+        {"key_wikidata": "Q1", "name": "Arsenal", "country": "England", "founded": "1886", "stadium": "Emirates", "key_sportmonks": "8", "key_api_football": "42"},
+        {"key_wikidata": "Q2", "name": "Brighton and Hove Albion", "country": "England", "founded": "1901", "stadium": "Amex", "key_fbref": "brighton"},
+        {"key_wikidata": "Q3", "name": "Manchester United", "country": "England", "founded": "1878", "stadium": "Old Trafford", "key_clubelo": "manchester-united"},
+        {"key_wikidata": "Q4", "name": "Real Madrid", "country": "Spain", "founded": "1902", "stadium": "Bernabeu", "key_espn": "86"},
+    ]
+    names = [
+        {"key_wikidata": "Q1", "name": "Arsenal", "alias": "Arsenal Football Club"},
+        {"key_wikidata": "Q3", "name": "Manchester United", "alias": "Man Utd"},
+    ]
+    competitions = [{"reep_id": "RPL", "name": "Premier League", "country": "England", "key_opta": "8"}]
+    seasons = [{"reep_id": "RS1", "name": "2026-27", "competition_reep_id": "RPL"}]
+    candidates = {
+        "source_artifact_sha256": "abc123",
+        "rows": [
+            {"canonical_team_id": "c1", "legacy_team_id": "l1", "candidate_name": "Arsenal FC", "official_list_name": "Arsenal", "competition_id": "eng-pl", "season_id": "eng-pl:2026-27"},
+            {"canonical_team_id": "c2", "legacy_team_id": "l2", "candidate_name": "Man Utd", "official_list_name": "Manchester United", "competition_id": "eng-pl", "season_id": "eng-pl:2026-27"},
+            {"canonical_team_id": "c3", "legacy_team_id": "l3", "candidate_name": "Brighton & Hove Albion", "official_list_name": "Brighton and Hove Albion", "competition_id": "eng-pl", "season_id": "eng-pl:2026-27"},
+            {"canonical_team_id": "c4", "legacy_team_id": "l4", "candidate_name": "Real Madrid", "official_list_name": "Real Madrid", "competition_id": "es-laliga", "season_id": "es-laliga:2026-27"},
+            {"canonical_team_id": "c5", "legacy_team_id": "l5", "candidate_name": "Unknown FC", "official_list_name": "Unknown", "competition_id": "eng-pl", "season_id": "eng-pl:2026-27"},
+        ],
+    }
+    report = build_candidate_report(teams, names, competitions, seasons, candidates, {"meta": {}, "files": {}})
+    rows = report["rows"]
+    assert rows[0]["candidate_match_status"] == "EXACT_OR_ALIAS_NAME_COUNTRY_CANDIDATE"
+    assert rows[0]["candidate_matches"][0]["provider_ids"]["key_sportmonks"] == "8"
+    assert rows[1]["candidate_matches"][0]["wikidata_qid"] == "Q3"
+    assert rows[2]["candidate_matches"][0]["team_name"] == "Brighton and Hove Albion"
+    assert rows[3]["candidate_matches"][0]["country_match"] == "EXACT"
+    assert rows[4]["candidate_match_status"] in {"FUZZY_SUGGESTIONS_ONLY", "NO_REEP_V0_MATCH"}
+    assert all(not row["provider_link_creation_allowed"] for row in rows)
+    assert all(not row["alias_acceptance_allowed"] for row in rows)
+    assert all(row["identity_decision"] == "not_reviewed" for row in rows)
+    assert report["candidate_source_artifact_sha256"] == "abc123"
+    assert report["summary"]["candidate_rows"] == 5
+    assert report["summary"]["provider_links_created"] == 0
+    assert report["competition_crosswalk_candidates"]["eng-pl"]["candidate_matches"][0]["reep_v0_competition_id"] == "RPL"
+    assert report["season_crosswalk_candidates"]["eng-pl:2026-27"]["candidate_matches"][0]["reep_v0_season_id"] == "RS1"

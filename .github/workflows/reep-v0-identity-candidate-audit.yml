@@ -1,0 +1,36 @@
+name: Reep v0 identity candidate crosswalk audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pinned Reep v0 crosswalk audit
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/audit_reep_v0_identity_candidates.py \
+            --output-dir artifacts/identity/reep-v0
+
+      - name: Upload candidate report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reep-v0-identity-candidates-${{ github.run_id }}
+          path: artifacts/identity/reep-v0/
+          if-no-files-found: warn
+          retention-days: 30

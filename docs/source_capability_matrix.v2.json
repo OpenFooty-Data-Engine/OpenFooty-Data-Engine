@@ -2,7 +2,7 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-29T15:22:35Z",
+  "generated_at_utc": "2026-11-29T15:34:47Z",
   "baseline_ref": "main",
   "baseline_commit": "84f468e5097d6bd2ebc4992a335da2c7f0e227e4",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. Under the project owner's rule, public visibility is blanket permission for all intended project uses, including public redistribution and commercial deployment; source switches gate network retrieval only, while record-level quality and model readiness remain separate. The matrix also records owner-authorized credentialed sources and source-specific operation exclusions.",
@@ -5621,6 +5621,132 @@
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
         "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ]
+      }
+    },
+    {
+      "source_id": "reep-v0",
+      "source_type": "identity_crosswalk_dataset",
+      "advertised_capabilities": [
+        "team_entities",
+        "team_name_aliases",
+        "provider_id_bridges",
+        "wikidata_qids",
+        "competition_entities",
+        "season_entities"
+      ],
+      "observed_evidence": {
+        "data_version": "2026.25",
+        "generated_at": "2026-06-21T08:36:25.920481+00:00",
+        "repository_commit": "0ec59faa5d81615b7a8200ae6121023a3bc14ce3",
+        "repository_commit_date": "2026-08-20T10:16:45Z",
+        "counts": {
+          "people": 444707,
+          "teams": 45337,
+          "competitions": 212,
+          "seasons": 1200,
+          "aliases": 27591,
+          "custom_ids": 398181
+        },
+        "files": {
+          "teams.csv": {
+            "expected_size_bytes": 4142417,
+            "git_blob_sha1": "d4c17d1a71c5854546917ffe732a9963239c100b",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv"
+          },
+          "names.csv": {
+            "expected_size_bytes": 1577542,
+            "git_blob_sha1": "1c65104196bba7e83af440b7c396dcccdfc71d51",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv"
+          },
+          "competitions.csv": {
+            "expected_size_bytes": 14029,
+            "git_blob_sha1": "afd91f3017cc6c1ee452b381e6eaf753edd7551d",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv"
+          },
+          "seasons.csv": {
+            "expected_size_bytes": 61002,
+            "git_blob_sha1": "9f87ddd7c5b2203270256527a2e52d36ed3a0044",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv"
+          },
+          "meta.json": {
+            "expected_size_bytes": 323,
+            "git_blob_sha1": "8969e4b51fb7df06618a74fcc1651011754dd1f5",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json"
+          }
+        },
+        "snapshot_state": "FROZEN; v0 IDs are distinct from current Reep v1 identifiers."
+      },
+      "implementation": {
+        "status": "CANDIDATE_CROSSWALK_AUDIT_PENDING",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "FROZEN_SNAPSHOT_2026_06_21",
+        "notes": [
+          "The v0 data snapshot is frozen; repository commit is pinned for reproducibility."
+        ]
+      },
+      "provenance": {
+        "status": "PUBLIC_GITHUB_REPOSITORY_PINNED_COMMIT",
+        "notes": [
+          "Source is a public repository; raw files are pinned to an immutable commit and verified against Git blob SHA-1 before parsing."
+        ]
+      },
+      "access_restrictions": [
+        "Frozen v0 snapshot; no automatic updates; v0 and v1 identifiers are distinct; use only as candidate identity evidence."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): the public v0 repository identifies its dataset as CC0-1.0. Preserve the pinned commit and checksum metadata."
+      ],
+      "next_evidence": [
+        "Download all five files from the pinned commit; verify byte sizes, Git blob SHA-1 and SHA-256 before parsing.",
+        "Match the 156 official-list candidates against team names and aliases; record provider IDs and Wikidata QIDs as candidate evidence only.",
+        "Cross-check the eight competition candidates against Reep v0 competition records; record season coverage gaps.",
+        "Do not create canonical provider links, accept aliases or change membership decisions automatically."
+      ],
+      "evidence_refs": [
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json",
+        "https://github.com/withqwerty/reep"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Identity crosswalk only; v0 is a frozen external candidate-evidence namespace, not a prediction feature source."
+      },
+      "control": {
+        "enabled": true,
+        "status": "DISCOVERED",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For this frozen identity dataset, canonical ingestion, training and prediction are explicitly excluded pending manual identity review.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,

@@ -197,3 +197,8 @@ The source register now includes owner-authorized credentialed providers and add
 6. **LiveScoreFootball public API** — build a bounded quarantine collector across its 35 observed club competitions. A live probe found 20 future Premier League fixtures in 1–6 December, but upstream lineage is undisclosed and ESPN-like identifiers are present; do not count it as independent corroboration or production coverage until three natural snapshots and official schedule checks pass.
 
 Additional public historical/tactical datasets to evaluate after these provider integrations: Schochastics football-data, Fjelstul English Football Database, International Results, American Soccer Analysis, ClubElo, Wyscout event data, Impect Open Data, SkillCorner, Metrica Sports, IDSSE, Transfermarkt, FBref, Understat, footballcsv and BrazilianFootball/Data.
+
+
+## Identity priority — Reep v0 candidate crosswalk
+
+Run the one-time Reep v0 audit from the pinned public GitHub snapshot (commit `0ec59faa5d81615b7a8200ae6121023a3bc14ce3`, data version `2026.25`). Verify file byte sizes and Git blob SHA-1 values, compute SHA-256, then match the 156 OpenFootball team candidates against Reep names and aliases. Include Wikidata QIDs and provider IDs (Sportmonks, API-Football, FBref, ClubElo, ESPN, Transfermarkt and others) as evidence only. The audit must not create canonical links, accept aliases or confirm competition membership. Keep Reep v0 separate from the newer Reep v1 release.
