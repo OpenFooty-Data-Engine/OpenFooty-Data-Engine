@@ -192,6 +192,9 @@ def build_team_history_profile(
     profile = {
         "canonical_team_id": canonical_team_id,
         "team_name": team_name,
+        "profile_version": PROFILE_VERSION,
+        "history_match_count": len(recent),
+        "history_complete": len(recent) == MINIMUM_HISTORY_MATCHES,
         "recent_matches": recent,
         "availability": None,
         "source_provenance": [
