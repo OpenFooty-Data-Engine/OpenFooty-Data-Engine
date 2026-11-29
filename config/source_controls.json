@@ -163,10 +163,10 @@
     },
     "statsbomb": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-      "notes": "Public Hudl/StatsBomb Open Data GitHub repository; no API key, account or paid access required for repository JSON. Bounded audit on 24 Nov 2026: 80 competition-season catalogue rows across 24 competitions; selected latest major-league samples show highly selective team/season coverage. Premier League 2015/16 and Serie A 2015/16 each have 380 matches/20 teams; La Liga 2020/21 has 35 matches (all Barcelona), Bundesliga 2023/24 has 34 (all Bayer Leverkusen), Ligue 1 2022/23 has 32 (all PSG). Sample Union Berlin–Bayer Leverkusen (match 3895292, 6 Apr 2024) contains 3,843 events, 29 shots with xG, 3,195 360 frames; event IDs/indexes unique, event times monotonic, coordinates within 120x80 bounds. No bulk data download, checksums or full-file audit completed. Current-season 2026/27 fixture coverage is not established. Keep as historical research only; no production model integration. Current private-use permission follows the public-access project rule; older historical rights-review wording is superseded for private internal use. Full file integrity and feature quality remain pending.",
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "notes": "Pinned Hudl/StatsBomb Open Data repository snapshot 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb (2026-09-07T16:27:15Z). competitions.json contains 80 competition-season entries across 24 competitions. Historical research/event data only; no 2026/27 current-season league fixture feed. Attribution request from README is retained as metadata. Full match inventory, event sample hashes and schema audit are being run; no production model integration.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. Source attribution is retained as metadata; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
         "publisher_operator": "Hudl / StatsBomb",
@@ -185,30 +185,53 @@
           "selected_360_freeze_frames"
         ],
         "competitions_covered": [
-          "80 competition-season catalogue rows across 24 competitions (selective coverage)",
-          "Premier League 2015/16: 380 matches, 20 teams, event data available for all 380; no 360 data in this season",
-          "Serie A 2015/16: 380 matches, 20 teams, event data available for all 380; no 360 data in this season",
-          "La Liga 2020/21: 35 matches, 19 teams, all 35 involve Barcelona; 360 available for all 35",
-          "1. Bundesliga 2023/24: 34 matches, 18 teams, all 34 involve Bayer Leverkusen; 360 available for all 34",
-          "Ligue 1 2022/23: 32 matches, 20 teams, all 32 involve Paris Saint-Germain; 360 available for all 32"
+          "80 competition-season catalogue rows across 24 competitions",
+          "1. Bundesliga",
+          "African Cup of Nations",
+          "Champions League",
+          "Copa America",
+          "Copa del Rey",
+          "FA Women's Super League",
+          "FIFA U20 World Cup",
+          "FIFA World Cup",
+          "Frauen Bundesliga",
+          "Indian Super league",
+          "La Liga",
+          "Liga F",
+          "Liga Profesional",
+          "Ligue 1",
+          "Major League Soccer",
+          "NWSL",
+          "North American League",
+          "Premier League",
+          "Serie A",
+          "Serie A Women",
+          "UEFA Euro",
+          "UEFA Europa League",
+          "UEFA Women's Euro",
+          "Women's World Cup"
         ],
-        "access_method": "Public Git repository JSON; bounded competition-catalogue extraction in this engine",
+        "access_method": "Public GitHub JSON pinned to 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb; GitHub tree SHA/size checks plus locally computed Git blob SHA-1 and SHA-256.",
         "public_access_evidence": [
           "https://github.com/hudl/open-data",
-          "https://raw.githubusercontent.com/hudl/open-data/master/README.md",
-          "https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json",
-          "https://github.com/hudl/open-data/blob/master/data/matches/9/281.json",
-          "https://github.com/hudl/open-data/blob/master/data/events/3895292.json",
-          "https://github.com/hudl/open-data/blob/master/data/lineups/3895292.json",
-          "https://github.com/hudl/open-data/blob/master/data/three-sixty/3895292.json"
+          "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
+          "https://raw.githubusercontent.com/hudl/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+          "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf",
+          "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/matches/9/281.json"
         ],
-        "retrieval_date": "2026-11-24",
-        "reviewer": null,
-        "review_date": "2026-11-24",
-        "next_review_trigger": "Before any integration: retrieve and verify the LICENSE.pdf and release/file hashes; audit full match/event/lineup/360 files, competition-season coverage, missingness, chronology, IDs and score reconciliation; independently validate representative match records. Keep historical research separate from current-season fixture collection.",
-        "raw_evidence_location": "Public GitHub repository paths; bounded catalogue and match/event/lineup/360 sample inspection only; no bulk download.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before changing the pinned commit, parser, event schema or feature definitions; re-run full hash and coverage audit.",
+        "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "payload_sha256": null,
+        "public_documentation_evidence": [
+          "https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/doc",
+          "https://statsbomb.com/media-pack/"
+        ],
+        "credentialed_access_evidence": [],
+        "owner_authorization_basis": null
       },
       "model_readiness": {
         "training": false,
@@ -226,7 +249,13 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
-      }
+      },
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "owner_authorized_use": false
     },
     "football-data-co-uk": {
       "enabled": false,
