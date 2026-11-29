@@ -58,8 +58,8 @@ def build_audit(root: Path) -> dict[str, Any]:
             "suspension_entries": comparison.get("provider_suspension_entries")
             if "provider_suspension_entries" in comparison
             else comparison.get("suspension_entries", 0),
-            "raw_manifest_hash_verified": comparison.get("raw_manifest_hash_verified", True),
-            "archive_hash_matches_retained_audit": comparison.get("archive_hash_matches_retained_audit", True),
+            "raw_manifest_hash_verified": comparison.get("raw_manifest_hash_verified"),
+            "archive_hash_matches_retained_audit": comparison.get("archive_hash_matches_retained_audit"),
         })
 
     total_squad = sum(row["squad_player_records"] for row in fixtures)
