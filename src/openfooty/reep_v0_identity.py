@@ -53,7 +53,7 @@ def normalize_name(value: str | None) -> str:
 
 def git_blob_sha1(path: Path) -> str:
     payload = path.read_bytes()
-    header = f"blob {len(payload)}\\0".encode("ascii")
+    header = f"blob {len(payload)}\0".encode("ascii")
     return hashlib.sha1(header + payload).hexdigest()
 
 
@@ -157,10 +157,10 @@ def _season_crosswalk(season_rows: list[dict[str, str]], candidate_payload: dict
             for match in competition_matches.get(competition_id, {}).get("candidate_matches", [])
             if match.get("reep_v0_competition_id")
         }
-        target_digits = re.sub(r"\\D", "", target_name)
+        target_digits = re.sub(r"\D", "", target_name)
         matches = []
         for row in season_rows:
-            actual_digits = re.sub(r"\\D", "", row.get("name") or "")
+            actual_digits = re.sub(r"\D", "", row.get("name") or "")
             same_competition = not competition_ids or row.get("competition_reep_id") in competition_ids
             if same_competition and target_digits and actual_digits and (
                 target_digits == actual_digits
