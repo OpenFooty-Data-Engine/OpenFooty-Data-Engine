@@ -129,7 +129,7 @@ def _api_ninjas_probe(
             break
         completed_dates.append(target_date)
 
-    ids = [item["game_id"] for item in observations]
+    ids = [item["game_id"] for item in observations if item["game_id"] is not None]
     duplicate_ids = sorted(
         game_id for game_id, count in Counter(ids).items() if count > 1
     )
