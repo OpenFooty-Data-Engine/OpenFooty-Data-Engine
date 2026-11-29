@@ -34,9 +34,12 @@ def test_thesportsdb_is_rejected_by_strict_no_key_constraint():
     assert source["status"] == "REJECTED"
     assert source["enabled"] is False
     assert source["rights_status"] == "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED"
-    assert source["activity_permissions"]["technical_evaluation"] is False
-    assert source["activity_permissions"]["training"] is False
-    assert source["activity_permissions"]["prediction"] is False
+    assert source["activity_permissions"]["technical_evaluation"] is True
+    assert source["activity_permissions"]["training"] is True
+    assert source["activity_permissions"]["prediction"] is True
+    from openfooty.source_control import operation_is_allowed
+    assert not operation_is_allowed("thesportsdb", "technical_evaluation")  # network switch remains OFF
+    assert operation_is_allowed("thesportsdb", "training")  # retained public data remains usable offline
     assert "allowed_operations" not in source
     assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["notes"]
     assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["notes"]

@@ -1,4 +1,4 @@
-"""Source switches plus blanket private-use permission for publicly accessible data."""
+"""Source switches plus owner-defined blanket permission for publicly visible data."""
 from __future__ import annotations
 
 import json
@@ -40,12 +40,7 @@ QUARANTINE_STATUSES = {
     "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
-PRIVATE_INTERNAL_OPERATIONS = {
-    "discovery", "qualification", "technical_evaluation", "local_audit",
-    "live_probe", "refresh", "download", "reconciliation", "collection",
-    "quarantine_collection", "quarantine_retention", "canonical_ingestion",
-    "analytics", "noncommercial_research", "evaluation", "training", "prediction",
-}
+PUBLIC_ACCESS_OPERATIONS = set(OPERATION_PERMISSION_KEYS)
 TECHNICAL_STATUSES = {
     "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
@@ -162,10 +157,11 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
         isinstance(public_evidence, list)
         and any(isinstance(item, str) and item.strip() for item in public_evidence)
     )
-    # Project rule: public accessibility is blanket permission for private internal
-    # activities. Lifecycle labels and model_readiness are informational; network
-    # switches above still gate new retrieval, and record-level quality gates remain.
-    if operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible:
+    # Owner rule: public visibility is blanket permission for every mapped project
+    # activity, including redistribution and commercial use. Lifecycle labels and
+    # model_readiness are informational; network switches above still gate retrieval,
+    # and record-level quality/provenance gates remain.
+    if operation in PUBLIC_ACCESS_OPERATIONS and publicly_accessible:
         return None
     if state["activity_permissions"].get(permission_key) is not True:
         return (
@@ -204,7 +200,7 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Allow private internal use of public sources; keep network switches and external-use boundaries separate."""
+    """Apply the owner public-visibility rule; network switches and technical quality gates remain separate."""
     state = source_status(source_id, path=path)
     return _operation_block(state, operation) is None
 
@@ -255,9 +251,7 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         and any(isinstance(item, str) and item.strip() for item in public_evidence)
     )
     if publicly_accessible:
-        for operation in PRIVATE_INTERNAL_OPERATIONS:
-            permission_key = OPERATION_PERMISSION_KEYS[operation]
-            permissions[permission_key] = True
+        permissions = {key: True for key in REQUIRED_ACTIVITY_PERMISSIONS}
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],

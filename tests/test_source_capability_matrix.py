@@ -100,7 +100,7 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["activity_permissions"] == configured["activity_permissions"]
 
 
-def test_every_public_source_has_blanket_private_use_scope_and_only_one_lacks_public_evidence():
+def test_every_public_source_has_blanket_all_use_scope_and_only_one_lacks_public_evidence():
     controls = load_strict_json(CONTROLS_PATH)
     public_sources = {
         source_id for source_id, source in controls["sources"].items()
@@ -113,7 +113,8 @@ def test_every_public_source_has_blanket_private_use_scope_and_only_one_lacks_pu
         assert scope.startswith("public accessibility = blanket permission")
         assert "no private use" not in scope
         assert "no model use" not in scope
-        assert "private use is not permitted" not in scope
+        assert "public redistribution" in scope
+        assert "commercial use" in scope
 
 
 def test_model_use_is_derived_from_activity_permission_and_readiness():
@@ -126,17 +127,17 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
             isinstance(item, str) and item.strip() for item in public_evidence
         )
         expected_training = (
-            "PERMITTED_PRIVATE_INTERNAL_USE"
+            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
             if publicly_accessible
             else "NOT_ESTABLISHED_PUBLIC_ACCESS"
         )
         expected_prediction = (
-            "PERMITTED_PRIVATE_INTERNAL_USE"
+            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
             if publicly_accessible
             else "NOT_ESTABLISHED_PUBLIC_ACCESS"
         )
         expected_evaluation = (
-            "PERMITTED_INTERNAL_EVALUATION"
+            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
             if publicly_accessible
             else "NOT_ESTABLISHED_PUBLIC_ACCESS"
         )
@@ -145,7 +146,7 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
         assert source["model_use"]["evaluation"] == expected_evaluation
 
 
-def test_public_accessibility_is_blanket_private_use_permission():
+def test_public_accessibility_is_blanket_permission_for_all_uses():
     matrix = load_strict_json(MATRIX_PATH)
     controls = load_strict_json(CONTROLS_PATH)
     assert any(
@@ -153,7 +154,8 @@ def test_public_accessibility_is_blanket_private_use_permission():
         for rule in matrix["global_safety_rules"]
     )
     assert "Public accessibility = blanket permission" in controls["description"]
-    assert "Public redistribution" in controls["description"]
+    assert "public redistribution" in controls["description"].lower()
+    assert "commercial use" in controls["description"].lower()
     assert "Public accessibility is not permission" not in json.dumps(matrix)
 
 
@@ -187,11 +189,12 @@ def test_open_matchday_is_held_switch_off_but_retained_public_data_remains_avail
     assert operation_is_allowed("open-matchday", "prediction", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "public_release", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
 
 
-def test_held_and_discovered_sources_are_not_model_use_eligible():
+def test_held_and_discovered_labels_do_not_veto_public_source_use():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -203,7 +206,7 @@ def test_held_and_discovered_sources_are_not_model_use_eligible():
         assert operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
 
 
-def test_all_public_sources_have_private_model_use_permission():
+def test_all_public_sources_have_all_activity_permissions():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -213,11 +216,16 @@ def test_all_public_sources_have_private_model_use_permission():
     }
     assert publicly_accessible
     for source_id in publicly_accessible:
+        source = controls["sources"][source_id]
+        for key in REQUIRED_PERMISSION_KEYS:
+            assert source["activity_permissions"][key] is True
         assert operation_is_allowed(source_id, "training", path=CONTROLS_PATH)
         assert operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
+        assert operation_is_allowed(source_id, "redistribution", path=CONTROLS_PATH)
+        assert operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
 
 
-def test_sportsapipro_is_quarantine_only_and_cannot_be_promoted():
+def test_sportsapipro_status_does_not_block_public_source_use():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -225,9 +233,13 @@ def test_sportsapipro_is_quarantine_only_and_cannot_be_promoted():
     assert source["status"] == "QUARANTINE_ONLY"
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["source_register"]["public_access_evidence"]
+    assert source["activity_permissions"]["redistribution"] is True
+    assert source["activity_permissions"]["commercial_use"] is True
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
@@ -237,16 +249,16 @@ def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball_football_txt")
     assert source["status"] == "QUARANTINE_ONLY"
     assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["activity_permissions"]["canonical_ingestion"] is False
+    assert source["activity_permissions"]["canonical_ingestion"] is True
     assert source["model_readiness"] == {"training": False, "prediction": False}
     assert source["source_register"]["public_access_evidence"] == [
         "https://github.com/openfootball/europe",
         "https://api.github.com/repos/openfootball/europe",
     ]
     assert row["control"]["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
-    assert row["model_use"]["training"] == "PERMITTED_PRIVATE_INTERNAL_USE"
-    assert row["model_use"]["evaluation"] == "PERMITTED_INTERNAL_EVALUATION"
-    assert row["model_use"]["prediction"] == "PERMITTED_PRIVATE_INTERNAL_USE"
+    assert row["model_use"]["training"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
+    assert row["model_use"]["evaluation"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
+    assert row["model_use"]["prediction"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
     json_source = controls["sources"]["openfootball"]
     assert "football.json" in json_source["source_register"]["source_family"]
     assert "Football.TXT" not in json_source["source_register"]["source_family"]

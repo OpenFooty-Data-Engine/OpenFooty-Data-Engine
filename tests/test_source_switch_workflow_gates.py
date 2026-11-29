@@ -384,7 +384,7 @@ def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> No
     assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_is_quarantine_only_for_private_audit_retention() -> None:
+def test_sportsapipro_status_does_not_veto_public_source_uses() -> None:
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
@@ -394,8 +394,10 @@ def test_sportsapipro_is_quarantine_only_for_private_audit_retention() -> None:
     assert source["enabled"] is True
     assert source["status"] == "QUARANTINE_ONLY"
     assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["activity_permissions"]["training"] is False
-    assert source["activity_permissions"]["prediction"] is False
+    assert source["activity_permissions"]["training"] is True
+    assert source["activity_permissions"]["prediction"] is True
+    assert source["activity_permissions"]["redistribution"] is True
+    assert source["activity_permissions"]["commercial_use"] is True
     assert row["control"]["enabled"] is True
     assert row["control"]["status"] == "QUARANTINE_ONLY"
     assert row["control"]["activity_permissions"] == source["activity_permissions"]

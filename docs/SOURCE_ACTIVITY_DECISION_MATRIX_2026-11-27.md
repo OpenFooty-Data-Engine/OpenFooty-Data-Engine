@@ -1,3 +1,5 @@
+> **Superseded for project permission decisions on 29 November 2026.** The technical findings and source-declared terms below remain historical evidence, but the project owner has since directed that public visibility is blanket permission for all intended uses, including redistribution and commercial use. The current control implementation is documented in `docs/PUBLIC_VISIBILITY_BLANKET_USE_RULE_2026-11-29.md` and `docs/source_capability_matrix.v2.json`. This is an internal project rule, not an independent legal opinion.
+
 # Provider activity and rights decision matrix — 27 November 2026
 
 ## Decision
