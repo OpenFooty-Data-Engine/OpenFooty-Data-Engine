@@ -56,6 +56,7 @@ def test_build_candidate_report_emits_exact_alias_and_fuzzy_evidence_without_acc
     assert all(not row["provider_link_creation_allowed"] for row in rows)
     assert all(not row["alias_acceptance_allowed"] for row in rows)
     assert all(row["identity_decision"] == "not_reviewed" for row in rows)
+    assert report["candidate_source_artifact_sha256"] == "abc123"
     assert report["summary"]["candidate_rows"] == 5
     assert report["summary"]["provider_links_created"] == 0
     assert report["competition_crosswalk_candidates"]["eng-pl"]["candidate_matches"][0]["reep_v0_competition_id"] == "RPL"
