@@ -6,6 +6,7 @@ datasets. Network access occurs only when a client method is called.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -36,6 +37,7 @@ class RequestEvidence:
     http_status: int
     response_sha256: str
     response_bytes: int
+    response_body_base64: str
     request_number: int
     remaining_budget: int
 
@@ -127,6 +129,7 @@ class _JSONClient:
                 http_status=int(exc.code),
                 response_sha256=hashlib.sha256(error_body).hexdigest(),
                 response_bytes=len(error_body),
+                response_body_base64=base64.b64encode(error_body).decode("ascii"),
                 request_number=request_number,
                 remaining_budget=remaining,
             ))
@@ -147,6 +150,7 @@ class _JSONClient:
             http_status=int(status),
             response_sha256=digest,
             response_bytes=len(body),
+            response_body_base64=base64.b64encode(body).decode("ascii"),
             request_number=request_number,
             remaining_budget=remaining,
         ))
@@ -172,6 +176,32 @@ class APINinjasClient(_JSONClient):
         "scottishpremiership", "superlig", "saudiproleague",
         "worldcup", "afcon",
     )
+    # Explicit provider-code mapping for every competition in
+    # config/target_competitions.toml. Keep this mapping in sync with that
+    # canonical project inventory; tests compare the key set to the registry.
+    PROJECT_COMPETITION_CODES = {
+        "eng-premier-league": "epl",
+        "eng-championship": "championship",
+        "esp-la-liga": "laliga",
+        "esp-segunda-division": "laliga2",
+        "de-bundesliga": "bundesliga",
+        "de-2-bundesliga": "bundesliga2",
+        "it-serie-a": "seriea",
+        "it-serie-b": "serieb",
+        "fr-ligue-1": "ligue1",
+        "fr-ligue-2": "ligue2",
+        "uefa-champions-league": "ucl",
+        "uefa-europa-league": "uel",
+        "uefa-conference-league": "uecl",
+        "nl-eredivisie": "eredivisie",
+        "pt-primeira-liga": "primeiraliga",
+        "sco-premiership": "scottishpremiership",
+        "tr-super-lig": "superlig",
+        "saudi-pro-league": "saudiproleague",
+        "fifa-world-cup": "worldcup",
+        "afcon": "afcon",
+    }
+    PROJECT_TARGET_COMPETITIONS = tuple(PROJECT_COMPETITION_CODES.values())
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
         key = api_key or os.getenv("API_NINJAS_API_KEY")

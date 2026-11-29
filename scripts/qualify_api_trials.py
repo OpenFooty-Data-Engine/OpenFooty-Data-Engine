@@ -28,19 +28,31 @@ def _rows(payload: Any) -> list[dict[str, Any]]:
     return []
 
 
-def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
+def _api_ninjas_probe(
+    target_dates: list[str],
+    competition_codes: tuple[str, ...] | list[str] | None = None,
+) -> dict[str, Any]:
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
+    leagues = (
+        tuple(APINinjasClient.TARGET_COMPETITIONS)
+        if competition_codes is None else tuple(competition_codes)
+    )
+    if not leagues or len(set(leagues)) != len(leagues):
+        raise ValueError("competition_codes must be a non-empty unique sequence")
+    unknown = set(leagues) - set(APINinjasClient.TARGET_COMPETITIONS)
+    if unknown:
+        raise ValueError(f"unsupported API Ninjas competition codes: {sorted(unknown)}")
     client = APINinjasClient(
         api_key=key,
-        budget=RequestBudget(len(target_dates) * len(APINinjasClient.TARGET_COMPETITIONS)),
+        budget=RequestBudget(len(target_dates) * len(leagues)),
         timeout=20,
     )
     by_date: dict[str, Any] = {}
     completed_dates: list[str] = []
     aggregate: dict[str, Counter[str]] = {
-        league: Counter() for league in client.TARGET_COMPETITIONS
+        league: Counter() for league in leagues
     }
     observations: list[dict[str, Any]] = []
     errors: list[str] = []
@@ -48,7 +60,7 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
 
     for target_date in target_dates:
         by_competition: dict[str, Any] = {}
-        for league in client.TARGET_COMPETITIONS:
+        for league in leagues:
             try:
                 payload = client.matches(league=league, date=target_date)
                 rows = _rows(payload)
@@ -80,9 +92,10 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
                     if not home_id or not away_id:
                         missing_team_ids += 1
                     game_id = row.get("game_id") or row.get("id")
-                    if game_id:
-                        observations.append({
-                            "game_id": str(game_id),
+                    observations.append({
+                            "game_id": str(game_id) if game_id else None,
+                            "identity_status": "identified" if game_id else "missing_provider_fixture_id",
+                            "raw_provider_row": row,
                             "league": row.get("league") or league,
                             "queried_date": target_date,
                             "provider_date": returned_date,
@@ -116,7 +129,7 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
             break
         completed_dates.append(target_date)
 
-    ids = [item["game_id"] for item in observations]
+    ids = [item["game_id"] for item in observations if item["game_id"] is not None]
     duplicate_ids = sorted(
         game_id for game_id, count in Counter(ids).items() if count > 1
     )
@@ -132,7 +145,8 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
         "target_dates_provider_local_calendar": target_dates,
         "dates_attempted": list(by_date),
         "dates_completed": completed_dates,
-        "competitions_requested_per_date": len(client.TARGET_COMPETITIONS),
+        "competitions_requested_per_date": len(leagues),
+        "competition_codes_requested": list(leagues),
         "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
         "by_date": by_date,
         "aggregate_status_counts_by_competition": {
@@ -363,6 +377,11 @@ def main() -> int:
         choices=("api_ninjas", "api_football"),
         default=("api_ninjas", "api_football"),
     )
+    parser.add_argument(
+        "--api-ninjas-project-targets",
+        action="store_true",
+        help="Query exactly the 20 competitions in config/target_competitions.toml (excludes MLS).",
+    )
     parser.add_argument("--output", default="diagnostics/api_provider_trial.json")
     args = parser.parse_args()
     first_date = date.fromisoformat(args.date)
@@ -376,7 +395,11 @@ def main() -> int:
         "scope": "bounded, non-persistent technical qualification only",
     }
     if "api_ninjas" in args.providers:
-        report["api_ninjas"] = _api_ninjas_probe(target_dates)
+        codes = (
+            APINinjasClient.PROJECT_TARGET_COMPETITIONS
+            if args.api_ninjas_project_targets else None
+        )
+        report["api_ninjas"] = _api_ninjas_probe(target_dates, competition_codes=codes)
     if "api_football" in args.providers:
         report["api_football"] = _api_football_probe()
     report["promotion"] = {
