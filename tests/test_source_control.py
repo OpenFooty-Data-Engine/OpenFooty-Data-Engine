@@ -72,7 +72,7 @@ def test_missing_public_access_evidence_does_not_trigger_blanket_permission(tmp_
         require_source_operation("example", operation, path=path)
 
 
-def test_public_access_grants_private_use_but_not_redistribution_or_commercial_use(tmp_path):
+def test_public_access_grants_all_uses_including_redistribution_and_commercial_use(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -85,8 +85,9 @@ def test_public_access_grants_private_use_but_not_redistribution_or_commercial_u
         "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), operation
-    assert not operation_is_allowed("example", "redistribution", path=path)
-    assert not operation_is_allowed("example", "commercial_use", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert operation_is_allowed("example", "public_release", path=path)
+    assert operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
@@ -102,15 +103,15 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
         "analytics", "training", "evaluation", "prediction",
     ):
         assert snapshot["activity_permissions"][activity] is True
-    assert snapshot["activity_permissions"]["redistribution"] is False
-    assert snapshot["activity_permissions"]["commercial_use"] is False
+    assert snapshot["activity_permissions"]["redistribution"] is True
+    assert snapshot["activity_permissions"]["commercial_use"] is True
 
 
 @pytest.mark.parametrize("status", [
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY",
     "QUARANTINE_ONLY", "HELD", "REJECTED",
 ])
-def test_public_access_overrides_all_lifecycle_and_model_readiness_for_private_use(tmp_path, status):
+def test_public_access_overrides_all_lifecycle_and_model_readiness_for_all_uses(tmp_path, status):
     path = make_config(
         tmp_path,
         status=status,
@@ -124,8 +125,8 @@ def test_public_access_overrides_all_lifecycle_and_model_readiness_for_private_u
         "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), (status, operation)
-    assert not operation_is_allowed("example", "redistribution", path=path)
-    assert not operation_is_allowed("example", "commercial_use", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -260,7 +261,7 @@ def test_missing_or_incomplete_activity_permissions_fail_config_load(tmp_path):
         source_status("example", path=path)
 
 
-def test_publicly_accessible_registry_sources_are_permitted_for_private_internal_use():
+def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
@@ -275,8 +276,8 @@ def test_publicly_accessible_registry_sources_are_permitted_for_private_internal
             "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
         ):
             assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
-        assert not operation_is_allowed(source_id, "redistribution", path=controls), source_id
-        assert not operation_is_allowed(source_id, "commercial_use", path=controls), source_id
+        assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
+        assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
 def test_openligadb_has_odbl_scope_and_model_use_permission():
@@ -326,5 +327,5 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
     assert operation_is_allowed("fpl", "collection")
     assert operation_is_allowed("fpl", "training")
     assert operation_is_allowed("fpl", "prediction")
-    assert not operation_is_allowed("fpl", "redistribution")
-    assert not operation_is_allowed("fpl", "commercial_use")
+    assert operation_is_allowed("fpl", "redistribution")
+    assert operation_is_allowed("fpl", "commercial_use")
