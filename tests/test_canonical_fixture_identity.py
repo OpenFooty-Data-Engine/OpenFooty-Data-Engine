@@ -137,7 +137,7 @@ def test_fixture_registry_absence_leaves_fixture_unassigned():
     ("source_record_hash", "b" * 64),
     ("competition_id", "other-league"),
     ("season_id", "other-season"),
-    ("home_canonical_team_id", AWAY),
+    ("home_canonical_team_id", "10000000-0000-4000-8000-000000000003"),
 ])
 def test_fixture_registry_mismatch_fails_closed(field, value):
     row = project(registry=fixture_registry(**{field: value}))["records"][0]
