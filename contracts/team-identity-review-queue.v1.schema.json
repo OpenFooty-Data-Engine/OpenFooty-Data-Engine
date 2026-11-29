@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.example/contracts/team-identity-review-queue.v1.schema.json",
+  "title": "OpenFooty team identity review queue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_queue_version",
+    "generated_at_utc",
+    "source_registry_version",
+    "source_registry_generated_at_utc",
+    "summary",
+    "records",
+    "guardrails"
+  ],
+  "$defs": {
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "canonical_team_id",
+        "canonical_team_name",
+        "team_identity_status",
+        "source_id",
+        "source_team_id",
+        "source_competition_id",
+        "source_season_id",
+        "observed_team_name",
+        "link_status",
+        "decision_basis",
+        "source_link_evidence_refs",
+        "canonical_team_evidence_refs",
+        "review_status",
+        "reviewer_id",
+        "decided_at_utc"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "canonical_team_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "canonical_team_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "team_identity_status": {
+          "const": "source_seeded_unreviewed"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_team_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_competition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_season_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_team_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link_status": {
+          "const": "candidate"
+        },
+        "decision_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_link_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "canonical_team_evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_status": {
+          "const": "pending_human_review"
+        },
+        "reviewer_id": {
+          "type": "null"
+        },
+        "decided_at_utc": {
+          "type": "null"
+        }
+      }
+    }
+  },
+  "properties": {
+    "review_queue_version": {
+      "const": "openfooty-team-identity-review-queue-v1"
+    },
+    "generated_at_utc": {
+      "$ref": "#/$defs/utc"
+    },
+    "source_registry_version": {
+      "const": "openfooty-team-identity-registry-v1"
+    },
+    "source_registry_generated_at_utc": {
+      "$ref": "#/$defs/utc"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_count",
+        "source_scope_group_count",
+        "review_decisions_made",
+        "identity_approvals_made",
+        "groups"
+      ],
+      "properties": {
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_scope_group_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "review_decisions_made": {
+          "const": 0
+        },
+        "identity_approvals_made": {
+          "const": 0
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source_id",
+              "competition_id",
+              "season_id",
+              "candidate_count"
+            ],
+            "properties": {
+              "source_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "competition_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "season_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "candidate_count": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_registry_mutated",
+        "candidate_links_promoted",
+        "canonical_identity_status_changed",
+        "provider_requests_performed",
+        "natural_collection_performed"
+      ],
+      "properties": {
+        "source_registry_mutated": {
+          "const": false
+        },
+        "candidate_links_promoted": {
+          "const": false
+        },
+        "canonical_identity_status_changed": {
+          "const": false
+        },
+        "provider_requests_performed": {
+          "const": 0
+        },
+        "natural_collection_performed": {
+          "const": false
+        }
+      }
+    }
+  }
+}
