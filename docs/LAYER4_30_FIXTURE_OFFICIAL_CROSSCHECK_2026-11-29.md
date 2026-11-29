@@ -82,7 +82,7 @@ This is a field-level quarantine recommendation for kickoff-clock values, not a 
 
 ## Timezone and provider interpretation
 
-- Premier League and EFL schedule times are GMT on these dates; UTC clock comparison is direct.
+- Premier League schedule times are GMT. The EFL TV-selection times used for the 5 December fixtures are UK local (GMT); for Swansea–Cardiff, the EFL pre-match page confirms fixture identity but Sky Sports is the source for the 12:00 GMT kickoff time.
 - DFB Bundesliga times are German local CET; UTC is one hour earlier.
 - Ligue 1 schedule time is France local CET; UTC is one hour earlier.
 - AS Roma's official club schedule states Roma–Monza at 18:00 CET, corresponding to 17:00 UTC. Lega Serie A's calendar also lists 17:00 but the retrieved calendar content does not label its timezone.
