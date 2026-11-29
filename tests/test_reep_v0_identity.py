@@ -81,3 +81,33 @@ def test_team_aliases_join_by_reep_id_when_wikidata_qid_is_blank():
     assert row["candidate_match_status"] == "EXACT_OR_ALIAS_NAME_COUNTRY_CANDIDATE"
     assert row["candidate_matches"][0]["match_methods"][0]["method"] == "exact_alias"
     assert row["candidate_matches"][0]["provider_ids"]["key_espn"] == "83"
+
+
+def test_provider_id_export_covers_all_team_csv_namespaces():
+    teams = [
+        {
+            "reep_id": "reep_t1",
+            "key_wikidata": "Q1",
+            "name": "Barcelona",
+            "country": "Spain",
+            "key_thesportsdb": "133604",
+            "key_understat": "barcelona",
+            "key_opta_numeric": "17",
+            "key_capology": "barcelona",
+        },
+    ]
+    candidates = {
+        "source_artifact_sha256": "abc123",
+        "rows": [
+            {"canonical_team_id": "c1", "legacy_team_id": "l1", "candidate_name": "Barcelona", "official_list_name": "Barcelona", "competition_id": "es-laliga", "season_id": "es-laliga:2026-27"},
+        ],
+    }
+    report = build_candidate_report(teams, [], [], [], candidates, {"meta": {}, "files": {}})
+    provider_ids = report["rows"][0]["candidate_matches"][0]["provider_ids"]
+    assert provider_ids == {
+        "key_thesportsdb": "133604",
+        "key_understat": "barcelona",
+        "key_opta_numeric": "17",
+        "key_capology": "barcelona",
+    }
+    assert report["rows"][0]["candidate_matches"][0]["wikidata_qid"] == "Q1"
