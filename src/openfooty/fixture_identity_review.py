@@ -167,6 +167,7 @@ def build_fixture_identity_review_queue(
                 country_index,
                 source_id=source_id,
                 native_id=country_id,
+                country_scope=country_id,
             )
             identity_gate = {
                 "home_team": home,
@@ -229,7 +230,8 @@ def build_fixture_identity_review_queue(
 
     fixtures.sort(key=lambda item: (
         {"high": 0, "medium": 1, "low": 2}[item["review_priority"]],
-        -(item["design_weight"] if item["design_weight"] is not None else -1),
+        item["design_weight"] is None,
+        -(item["design_weight"] if item["design_weight"] is not None else 0),
         item["source_native_id"],
     ))
     priority_counts = Counter(item["review_priority"] for item in fixtures)
