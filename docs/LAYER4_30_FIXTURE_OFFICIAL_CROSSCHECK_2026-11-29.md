@@ -14,7 +14,8 @@
 | Football Charts UTC clock aligned with official schedule (where present) | 12/12 |
 | OpenFootball local clock present | 22/30 |
 | OpenFootball local clock matches official time | 9/22 |
-| OpenFootball local clock matches broadcaster-only time | 1/22 |\n| OpenFootball local clock mismatches | 12/22 |
+| OpenFootball local clock matches broadcaster-only time | 1/22 |
+| OpenFootball local clock mismatches | 12/22 |
 | OpenFootball local clock missing | 8/30 |
 
 The sample satisfies the minimum **30 upcoming fixtures across five competitions** check in the source-replacement acceptance plan. It does not complete the separate 30-completed-results check, full 20-target competition coverage, or source independence qualification.
@@ -71,8 +72,9 @@ All times below are source-reported local schedule times except the football-dat
 ## OpenFootball kickoff-clock decision
 
 OpenFootball's kickoff-clock field is **not safe to use as a verified kickoff source in this sample**:
-- 10/22 present values match the official local schedule.
-- 12/22 present values differ.
+- 9/22 present values match the official local schedule.
+- 1/22 present value matches the Sky Sports broadcast schedule; the retrieved EFL page does not state its kickoff time.
+- 12/22 present values differ from the official local schedule.
 - 8/30 values are absent.
 - The 30 OpenFootball rows have no explicit IANA timezone in the retained artifact.
 
@@ -91,7 +93,8 @@ This is a field-level quarantine recommendation for kickoff-clock values, not a 
 
 1. Premier League, [December fixture amendments](https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december) — 15 Premier League fixtures, with GMT times and default 15:00 where no other time is stated.
 2. DFB Datencenter, [Matchday 11](https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/11) and [Matchday 12](https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/12) — nine Bundesliga fixtures in this sample.
-3. EFL, [pre-match stat pack for 28–29 November](https://www.efl.com/news/2026/november/27/sky-bet-championship--pre-match-stat-pack/) — confirms Swansea–Cardiff fixture identity but does not state kickoff time; [Sky Sports schedule for 29 November](https://www.skysports.com/watch/liveonsky/more/football/20261129) lists 12:00 GMT.\n4. EFL, [Sky Sports TV selections](https://www.efl.com/news/2026/july/30/see-the-latest-sky-sports-tv-selections/) — Watford–Millwall, Bolton–Blackburn and Middlesbrough–Derby.
+3. EFL, [pre-match stat pack for 28–29 November](https://www.efl.com/news/2026/november/27/sky-bet-championship--pre-match-stat-pack/) — confirms Swansea–Cardiff fixture identity but does not state kickoff time; [Sky Sports schedule for 29 November](https://www.skysports.com/watch/liveonsky/more/football/20261129) lists 12:00 GMT.
+4. EFL, [Sky Sports TV selections](https://www.efl.com/news/2026/july/30/see-the-latest-sky-sports-tv-selections/) — Watford–Millwall, Bolton–Blackburn and Middlesbrough–Derby.
 5. LFP, [Matchdays 13–18 TV programming](https://ligue1.com/en/articles/l1_article_5979-programmation-tv-de-la-j13-a-la-j18) — Paris FC–Le Mans.
 6. AS Roma, [official fixture schedule](https://www.asroma.com/en/news/75998/serie-a-and-coppa-italia-as-romas-fixtures-from-29-november-to-12-january) — Roma–Monza.
 
