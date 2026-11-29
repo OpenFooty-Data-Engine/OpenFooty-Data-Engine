@@ -22,7 +22,8 @@ def _project_row(row, *, source_id, teams, links, memberships):
     mapping = {}
     blockers = {}
     for side in ("home_team", "away_team"):
-        native_id = _text(row.get(f"{side}_team_id"))
+        native_field = "home_team_id" if side == "home_team" else "away_team_id"
+        native_id = _text(row.get(native_field))
         link = links.get((source_id, native_id, competition_id, season_id))
         reason = None
         team = None
