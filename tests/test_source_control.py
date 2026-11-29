@@ -290,7 +290,10 @@ def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     assert source["activity_permissions"]["prediction"] is True
     assert "public redistribution" in source["approved_use_scope"].lower()
     assert "commercial use" in source["approved_use_scope"].lower()
-    assert "share-alike" in source["approved_use_scope"]
+    matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
+    matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+    openligadb = next(row for row in matrix["sources"] if row["source_id"] == "openligadb")
+    assert any("share-alike" in term.lower() for term in openligadb.get("source_declared_terms", []))
 
 
 def test_open_matchday_is_held_switch_off_and_preserves_offline_private_access():
