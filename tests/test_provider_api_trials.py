@@ -322,3 +322,46 @@ def test_http_error_evidence_preserves_verifiable_raw_body():
     assert raw == body
     assert hashlib.sha256(raw).hexdigest() == evidence.response_sha256
     assert len(raw) == evidence.response_bytes
+
+
+def test_api_ninjas_probe_reports_original_date_and_fixture_id_date_tokens(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("laliga",)
+        DOCUMENTED_FREE_COMPETITIONS = ("laliga",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            self.requests_attempted += 1
+            return [{
+                "game_id": "laliga-20270207-rma-rso",
+                "league": "laliga",
+                "date": date,
+                "original_date": "2027-02-07",
+                "start_time": "2026-12-02T18:00:00Z",
+                "status": "scheduled",
+                "home_team": {"team_id": "soccer-real-sociedad", "name": "Real Sociedad"},
+                "away_team": {"team_id": "soccer-real-madrid", "name": "Real Madrid"},
+            }]
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(["2026-12-02"])
+
+    assert result["qualification_checks"]["date_mismatches"] == 0
+    assert result["original_date_difference_count"] == 1
+    assert result["original_date_differences"][0]["original_date"] == "2027-02-07"
+    assert result["fixture_id_date_tokens"] == [{
+        "game_id": "laliga-20270207-rma-rso",
+        "game_id_date_token": "2027-02-07",
+        "provider_date": "2026-12-02",
+        "queried_date": "2026-12-02",
+        "original_date": "2027-02-07",
+        "token_matches_provider_date": False,
+        "token_matches_queried_date": False,
+        "token_matches_original_date": True,
+    }]

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -55,6 +56,8 @@ def _api_ninjas_probe(
         league: Counter() for league in leagues
     }
     observations: list[dict[str, Any]] = []
+    original_date_differences: list[dict[str, Any]] = []
+    fixture_id_date_tokens: list[dict[str, Any]] = []
     errors: list[str] = []
     rate_limited = False
 
@@ -92,6 +95,33 @@ def _api_ninjas_probe(
                     if not home_id or not away_id:
                         missing_team_ids += 1
                     game_id = row.get("game_id") or row.get("id")
+                    original_date = row.get("original_date")
+                    if original_date and returned_date and original_date != returned_date:
+                        original_date_differences.append({
+                            "game_id": str(game_id) if game_id else None,
+                            "league": row.get("league") or league,
+                            "queried_date": target_date,
+                            "provider_date": returned_date,
+                            "original_date": original_date,
+                            "start_time": kickoff,
+                            "home_team": (row.get("home_team") or {}).get("name"),
+                            "away_team": (row.get("away_team") or {}).get("name"),
+                        })
+                    game_id_date_match = re.search(r"(?<!\d)(20\d{6})(?!\d)", str(game_id or ""))
+                    if game_id_date_match:
+                        game_id_date = datetime.strptime(
+                            game_id_date_match.group(1), "%Y%m%d"
+                        ).date().isoformat()
+                        fixture_id_date_tokens.append({
+                            "game_id": str(game_id),
+                            "game_id_date_token": game_id_date,
+                            "provider_date": returned_date,
+                            "queried_date": target_date,
+                            "original_date": original_date,
+                            "token_matches_provider_date": game_id_date == returned_date,
+                            "token_matches_queried_date": game_id_date == target_date,
+                            "token_matches_original_date": game_id_date == original_date,
+                        })
                     observations.append({
                             "game_id": str(game_id) if game_id else None,
                             "identity_status": "identified" if game_id else "missing_provider_fixture_id",
@@ -157,6 +187,9 @@ def _api_ninjas_probe(
         "unique_provider_fixture_ids": len(set(ids)),
         "duplicate_provider_fixture_ids_across_queries": duplicate_ids,
         "observations": observations,
+        "original_date_difference_count": len(original_date_differences),
+        "original_date_differences": original_date_differences,
+        "fixture_id_date_tokens": fixture_id_date_tokens,
         "errors": errors,
         "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
