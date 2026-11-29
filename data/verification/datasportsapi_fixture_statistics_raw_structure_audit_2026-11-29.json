@@ -198,7 +198,7 @@
       "Metric keys recur across different groups and periods; the canonical observation key must include period, group_key and metric_key. Do not sum repeated matchOverview and group-level values.",
       "The source exposes all, period1 and period2 labels. Exact period boundary/extra-time semantics were not independently verified.",
       "Ratio entries expose numerator and denominator for both teams in this sample, but aggregation still requires metric-specific denominator semantics.",
-      "The injuries field has no higher_is direction and is not evidence of pre-match player availability or fitness.",
+      "The injuries field has no higher_is direction and is not evidence of pre-match player availability or fitness. Keep Layer 8 player-availability qualification separate.",
       "The higher_is labels are provider metadata, not validated model utility directions."
     ]
   },
