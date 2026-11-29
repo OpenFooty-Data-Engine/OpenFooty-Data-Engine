@@ -84,6 +84,11 @@ jobs:
               return;
             }
             const ageHours = (Date.now() - Date.parse(latest.updated_at)) / 3600000;
+            core.setOutput("run_id", String(latest.id));
+            core.setOutput("head_sha", latest.head_sha || "");
+            core.setOutput("created_at", latest.created_at || "");
+            core.setOutput("updated_at", latest.updated_at || "");
+            core.setOutput("age_hours", Number.isFinite(ageHours) ? ageHours.toFixed(3) : "");
             if (!Number.isFinite(ageHours) || ageHours > 36) {
               core.setOutput("available", "false");
               core.setOutput("reason", "Latest successful collection artifact is older than 36 hours.");
@@ -91,6 +96,7 @@ jobs:
               return;
             }
             const expectedName = "openfooty-csv-" + latest.id;
+            core.setOutput("artifact_name", expectedName);
             const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
               owner,
               repo,
@@ -105,13 +111,7 @@ jobs:
               core.setOutput("reason", "Latest successful collection run has no unexpired canonical CSV artifact.");
               return;
             }
-            core.setOutput("run_id", String(latest.id));
-            core.setOutput("head_sha", latest.head_sha || "");
-            core.setOutput("created_at", latest.created_at || "");
-            core.setOutput("updated_at", latest.updated_at || "");
-            core.setOutput("age_hours", ageHours.toFixed(3));
             core.setOutput("available", "true");
-            core.setOutput("artifact_name", expectedName);
             core.setOutput("artifact_id", String(artifact.id));
             core.setOutput("artifact_digest", artifact.digest || "");
             core.notice("Selected stored canonical snapshot from run " + latest.id +
