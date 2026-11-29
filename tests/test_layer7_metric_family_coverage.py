@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+from openfooty.layer7_metric_family_coverage import _rows
+
+
+def test_period_rows_remain_separate_and_fixture_is_unique():
+    document = {
+        "fixture": {
+            "competition": "Premier League",
+            "provider_event_id": "123",
+            "home_team": "Home",
+            "away_team": "Away",
+        },
+        "comparisons": [
+            {"metric_key": "totalShots", "period": "period1", "match": "EXACT"},
+            {"metric_key": "totalShots", "period": "period2", "match": "EXACT"},
+        ],
+    }
+    rows = _rows(document, "fixture.json")
+    assert len(rows) == 2
+    assert rows[0]["fixture_key"] == rows[1]["fixture_key"]
+    assert all(row["metric_key"] == "totalShots" for row in rows)
+
+
+def test_status_normalization_preserves_rounding_and_conflicts():
+    document = {
+        "fixture": {"competition": "Ligue 1", "provider_event_id": "1"},
+        "comparisons": [
+            {"metric_key": "possession", "match": "MATCH_AFTER_OFFICIAL_PERCENT_ROUNDED_TO_INTEGER"},
+            {"metric_key": "passes", "match": "CONFLICT"},
+            {"metric_key": "corners", "match": "EXACT"},
+        ],
+    }
+    rows = _rows(document, "fixture.json")
+    assert [row["status"] for row in rows] == ["rounded", "conflict", "exact"]
+
+
+def test_consolidated_fixture_metrics_are_supported():
+    document = {
+        "fixtures": [{
+            "competition": "Championship",
+            "provider_event_id": "99",
+            "home_team": "Southampton",
+            "away_team": "Middlesbrough",
+            "metrics": [
+                {"metric_key": "shotsOnGoal", "status": "EXACT"},
+                {"metric_key": "ballPossession", "status": "ROUNDED"},
+            ],
+        }],
+    }
+    rows = _rows(document, "consolidated.json")
+    assert len(rows) == 2
+    assert {row["fixture_key"] for row in rows} == {"datasportsapi:99"}
+
+
+def test_retained_layer7_reports_reproduce_consolidated_denominators():
+    from pathlib import Path
+    from openfooty.layer7_metric_family_coverage import build_audit
+
+    report = build_audit(Path("."))
+    assert report["totals"] == {
+        "fixtures": 11,
+        "competitions": 9,
+        "comparison_records": 75,
+        "exact_records": 63,
+        "rounded_records": 4,
+        "conflict_records": 8,
+        "metric_families": 17,
+    }
+    assert report["comparison_denominators_match_consolidated_report"] is True
+    assert report["competition_count_matches_consolidated_report"] is False
+    assert report["consolidated_report_competitions"] == 8
+
+
+def test_laliga_hypermotion_is_not_collapsed_into_top_flight():
+    from openfooty.layer7_metric_family_coverage import _fixture_identity
+
+    fixture = {
+        "competition": "Segunda División / LALIGA HYPERMOTION",
+        "provider_event_id": "1065000",
+    }
+    key, competition = _fixture_identity(fixture, "fallback")
+    assert key == "datasportsapi:1065000"
+    assert competition == "LaLiga Hypermotion"
+    assert competition != "La Liga"
