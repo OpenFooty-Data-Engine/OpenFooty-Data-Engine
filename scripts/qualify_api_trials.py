@@ -107,7 +107,7 @@ def _api_ninjas_probe(
                             "home_team": (row.get("home_team") or {}).get("name"),
                             "away_team": (row.get("away_team") or {}).get("name"),
                         })
-                    game_id_date_match = re.search(r"(?<!\\d)(20\\d{6})(?!\\d)", str(game_id or ""))
+                    game_id_date_match = re.search(r"(?<!\d)(20\d{6})(?!\d)", str(game_id or ""))
                     if game_id_date_match:
                         game_id_date = datetime.strptime(
                             game_id_date_match.group(1), "%Y%m%d"
