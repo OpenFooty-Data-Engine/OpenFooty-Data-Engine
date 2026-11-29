@@ -72,10 +72,14 @@ class APIFootballClient:
         self.api_key = (api_key or os.getenv(API_KEY_ENV) or "").strip()
         if not self.api_key:
             raise APIFootballError(f"API-Football key missing; configure {API_KEY_ENV}.")
-        if request_gap_seconds < 0:
-            raise ValueError("request_gap_seconds must be non-negative")
-        if max_requests_per_run < 1:
-            raise ValueError("max_requests_per_run must be positive")
+        if request_gap_seconds < DEFAULT_REQUEST_GAP_SECONDS:
+            raise ValueError(
+                f"request_gap_seconds must be at least {DEFAULT_REQUEST_GAP_SECONDS} to respect the Free-plan minute limit"
+            )
+        if max_requests_per_run < 1 or max_requests_per_run > DEFAULT_MAX_REQUESTS_PER_RUN:
+            raise ValueError(
+                f"max_requests_per_run must be between 1 and {DEFAULT_MAX_REQUESTS_PER_RUN}"
+            )
         self.timeout = timeout
         self.request_gap_seconds = float(request_gap_seconds)
         self.max_requests_per_run = int(max_requests_per_run)
