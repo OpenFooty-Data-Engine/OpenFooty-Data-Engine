@@ -34,7 +34,9 @@ def build_source_snapshot(
     if status == "validated" and not all(
         (run_id, head_sha, created_at_utc, updated_at_utc, artifact_id, artifact_name)
     ):
-        raise ValueError("validated snapshot provenance requires run and artifact identity")
+        raise ValueError(
+            "validated snapshot provenance requires run and artifact identity"
+        )
     return {
         "status": status,
         "collection_workflow": "collect-football-data.yml",
@@ -51,7 +53,9 @@ def build_source_snapshot(
     }
 
 
-def attach_source_snapshot(response: dict[str, Any], snapshot: dict[str, Any]) -> dict[str, Any]:
+def attach_source_snapshot(
+    response: dict[str, Any], snapshot: dict[str, Any]
+) -> dict[str, Any]:
     """Attach snapshot provenance without changing response status or football data."""
     if not isinstance(response, dict):
         raise ValueError("response must be a JSON object")
