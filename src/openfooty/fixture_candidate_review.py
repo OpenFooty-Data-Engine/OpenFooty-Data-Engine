@@ -11,7 +11,7 @@ from typing import Any
 
 SOURCE_ID = "openfootball_football_json"
 REPORT_FIELDS = (
-    "competition_id", "date", "official_home_name", "official_away_name",
+    "competition_id", "date", "home", "away",
     "football_data_event_id", "openfootball_fixture_id", "official_local_time",
     "official_timezone", "football_data_utc", "football_charts_clock",
     "openfootball_local_clock", "openfootball_clock_result",
@@ -202,8 +202,8 @@ def build_fixture_candidate_review_packet(
             },
             "official_crosscheck": {
                 "fixture_identity_confirmed_by_audit": True,
-                "official_home_name": evidence.get("official_home_name"),
-                "official_away_name": evidence.get("official_away_name"),
+                "official_home_name": evidence.get("home"),
+                "official_away_name": evidence.get("away"),
                 "official_source_id": official_source,
                 "football_data_event_id": event_id,
                 "football_data_utc": _optional_text(evidence.get("football_data_utc")),
