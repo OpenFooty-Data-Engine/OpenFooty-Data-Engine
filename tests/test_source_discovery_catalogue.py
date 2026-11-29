@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+
+import jsonschema
 from pathlib import Path
 
 
@@ -12,6 +14,7 @@ SCHEMA_PATH = ROOT / "schemas" / "source_discovery_catalogue.v1.schema.json"
 def test_source_discovery_catalogue_has_unique_sources_and_required_metadata():
     catalogue = json.loads(CATALOGUE_PATH.read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    jsonschema.validate(catalogue, schema)
     entries = catalogue["entries"]
     ids = [entry["source_id"] for entry in entries]
     assert len(entries) >= 50
