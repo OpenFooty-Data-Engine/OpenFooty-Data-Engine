@@ -1,0 +1,126 @@
+{
+  "report_id": "openfooty_three_source_fixture_candidate_reconciliation",
+  "window": {
+    "start_date": "2026-11-29",
+    "end_date": "2026-12-06",
+    "inclusive_days": 8,
+    "date_basis": "source-reported calendar date; no timezone conversion"
+  },
+  "inputs": {
+    "openfootball": {
+      "run_id": 46219666784,
+      "artifact_id": 15293800014,
+      "artifact_sha256": "06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+      "records": 124
+    },
+    "football_data_org": {
+      "run_id": 46229697621,
+      "artifact_id": 15297102774,
+      "artifact_sha256": "232aabc704a550a0df7cce7765763eb667a80343f459541151b1af72ed8e4125",
+      "records": 94,
+      "requests_attempted": 2,
+      "pagination_truncated": false
+    },
+    "football_charts": {
+      "run_id": 46120703887,
+      "artifact_id": 15253072821,
+      "artifact_sha256": "96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d",
+      "records": 115,
+      "requests_attempted": 15,
+      "requests_succeeded": 15,
+      "raw_payload_hashes_checked": 15,
+      "raw_payload_hashes_verified": true
+    }
+  },
+  "pairwise": {
+    "football_data_org_vs_openfootball": {
+      "candidate_matches": 66,
+      "unmatched_left_records": 28,
+      "ambiguous_left_records": 0,
+      "unmatched_right_records": 58,
+      "matched_by_competition": {
+        "de-bundesliga": 9,
+        "eng-championship": 12,
+        "eng-pl": 15,
+        "es-laliga": 4,
+        "fr-ligue-1": 8,
+        "it-serie-a": 4,
+        "nl-eredivisie": 10,
+        "pt-primeira-liga": 4
+      }
+    },
+    "football_charts_vs_openfootball": {
+      "candidate_matches": 15,
+      "unmatched_left_records": 100,
+      "ambiguous_left_records": 0,
+      "unmatched_right_records": 109,
+      "matched_by_competition": {
+        "de-bundesliga": 2,
+        "eng-championship": 1,
+        "eng-pl": 7,
+        "es-laliga": 1,
+        "fr-ligue-1": 1,
+        "it-serie-a": 1,
+        "nl-eredivisie": 1,
+        "pt-primeira-liga": 1
+      }
+    },
+    "football_charts_vs_football_data_org": {
+      "candidate_matches": 15,
+      "unmatched_left_records": 100,
+      "ambiguous_left_records": 0,
+      "unmatched_right_records": 79,
+      "matched_by_competition": {
+        "de-bundesliga": 2,
+        "eng-championship": 1,
+        "eng-pl": 10,
+        "fr-ligue-1": 1,
+        "it-serie-a": 1
+      }
+    }
+  },
+  "three_source_candidate_matches": 12,
+  "three_source_matches_by_competition": {
+    "de-bundesliga": 2,
+    "eng-championship": 1,
+    "eng-pl": 7,
+    "fr-ligue-1": 1,
+    "it-serie-a": 1
+  },
+  "clock_comparison": {
+    "equal": 12,
+    "compared": 12,
+    "meaning": "HH:MM string equality only; Football Charts UTC contract is not empirically validated."
+  },
+  "openfootball_fields": {
+    "local_clock_present": 9,
+    "timezone_present": 0,
+    "lifecycle_unknown": 12
+  },
+  "candidate_pairs": [
+    ["de-bundesliga", "2026-11-29", "SC Freiburg", "RB Leipzig", "565873", "14:30", "14:30"],
+    ["de-bundesliga", "2026-12-05", "Eintracht Frankfurt", "SV Werder Bremen", "565878", "17:30", "17:30"],
+    ["eng-championship", "2026-12-05", "Watford FC", "Millwall FC", "561984", "12:30", "12:30"],
+    ["eng-pl", "2026-12-02", "Aston Villa FC", "Everton FC", "560666", "20:15", "20:15"],
+    ["eng-pl", "2026-12-02", "Brentford FC", "Arsenal FC", "560667", "20:15", "20:15"],
+    ["eng-pl", "2026-12-02", "Chelsea FC", "Crystal Palace FC", "560665", "19:30", "19:30"],
+    ["eng-pl", "2026-12-02", "Liverpool FC", "Sunderland AFC", "560663", "19:30", "19:30"],
+    ["eng-pl", "2026-12-05", "Aston Villa FC", "Crystal Palace FC", "560679", "15:00", "15:00"],
+    ["eng-pl", "2026-12-05", "Brentford FC", "Manchester City FC", "560677", "20:00", "20:00"],
+    ["eng-pl", "2026-12-05", "Chelsea FC", "Liverpool FC", "560676", "12:30", "12:30"],
+    ["fr-ligue-1", "2026-12-05", "Paris FC", "Le Mans FC", "559611", "19:45", "19:45"],
+    ["it-serie-a", "2026-11-29", "AS Roma", "AC Monza", "558512", "17:00", "17:00"]
+  ],
+  "interpretation": {
+    "candidate_links_only": true,
+    "canonical_identity_established": false,
+    "source_independence_established": false,
+    "kickoff_equivalence_established": false,
+    "lifecycle_equivalence_established": false,
+    "timezone_inferred": false,
+    "lifecycle_inferred": false,
+    "provider_predictions_used": false,
+    "canonical_ingestion": false,
+    "prediction_use_enabled": false
+  }
+}
