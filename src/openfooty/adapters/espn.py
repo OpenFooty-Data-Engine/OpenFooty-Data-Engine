@@ -214,6 +214,7 @@ def compare_snapshots(
     missing = sorted(previous_ids - current_ids)
     kickoff_changed = []
     status_changed = []
+    score_changed = []
     time_valid_changed = []
     identity_changed = []
     for event_id in sorted(previous_ids & current_ids):
@@ -231,13 +232,33 @@ def compare_snapshots(
                 "previous_time_valid": before.get("time_valid"),
                 "current_time_valid": after.get("time_valid"),
             })
-        if before.get("status_type") != after.get("status_type"):
+        lifecycle_fields = (
+            "status_type",
+            "status_state",
+            "status_completed",
+            "status",
+            "status_classification_basis",
+        )
+        if any(before.get(field) != after.get(field) for field in lifecycle_fields):
             status_changed.append({
                 "source_event_id": event_id,
-                "previous_status_type": before.get("status_type"),
-                "current_status_type": after.get("status_type"),
-                "previous_status": before.get("status"),
-                "current_status": after.get("status"),
+                **{
+                    f"previous_{field}": before.get(field)
+                    for field in lifecycle_fields
+                },
+                **{
+                    f"current_{field}": after.get(field)
+                    for field in lifecycle_fields
+                },
+            })
+        score_fields = ("home_score", "away_score")
+        if any(before.get(field) != after.get(field) for field in score_fields):
+            score_changed.append({
+                "source_event_id": event_id,
+                "previous_home_score": before.get("home_score"),
+                "current_home_score": after.get("home_score"),
+                "previous_away_score": before.get("away_score"),
+                "current_away_score": after.get("away_score"),
             })
         if (
             before.get("home_team_id") != after.get("home_team_id")
@@ -261,6 +282,7 @@ def compare_snapshots(
         "missing_event_ids_not_cancellation": missing,
         "kickoff_changed": kickoff_changed,
         "status_changed": status_changed,
+        "score_changed": score_changed,
         "time_valid_changed": time_valid_changed,
         "identity_changed": identity_changed,
         "counts": {
@@ -268,6 +290,7 @@ def compare_snapshots(
             "missing_from_current_window": len(missing),
             "kickoff_changed": len(kickoff_changed),
             "status_changed": len(status_changed),
+            "score_changed": len(score_changed),
             "time_valid_changed": len(time_valid_changed),
             "identity_changed": len(identity_changed),
         },
