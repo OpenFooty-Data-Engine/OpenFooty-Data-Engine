@@ -37,7 +37,9 @@ def test_unavailable_snapshot_preserves_reason_without_inventing_identity():
     )
     assert snapshot["collection_run_id"] is None
     assert snapshot["artifact_id"] is None
-    assert snapshot["reason"] == "Latest successful canonical snapshot is older than 36 hours."
+    assert snapshot["reason"] == (
+        "Latest successful canonical snapshot is older than 36 hours."
+    )
 
 
 def test_snapshot_provenance_is_attached_without_changing_football_response():
@@ -45,10 +47,14 @@ def test_snapshot_provenance_is_attached_without_changing_football_response():
         "response_status": "DATA_INCOMPLETE",
         "diagnostics": {"missing_fields": ["fixture.kickoff_timezone_missing"]},
     }
-    snapshot = build_source_snapshot(status="invalid", reason="Canonical validation failed.")
+    snapshot = build_source_snapshot(
+        status="invalid", reason="Canonical validation failed."
+    )
     result = attach_source_snapshot(response, snapshot)
     assert result["response_status"] == "DATA_INCOMPLETE"
-    assert result["diagnostics"]["missing_fields"] == ["fixture.kickoff_timezone_missing"]
+    assert result["diagnostics"]["missing_fields"] == [
+        "fixture.kickoff_timezone_missing"
+    ]
     assert result["diagnostics"]["source_snapshot"] == snapshot
 
 def test_source_snapshot_metadata_matches_both_public_response_schemas():
