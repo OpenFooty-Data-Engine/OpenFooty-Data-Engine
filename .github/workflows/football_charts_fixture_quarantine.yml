@@ -37,12 +37,22 @@ jobs:
             --output-dir data/quarantine/football-charts-fixtures \
             --run-id "$GITHUB_RUN_ID"
 
-      - name: Upload raw responses and report
+      - name: Run rotating current-season results probe (10 requests)
+        if: always() && hashFiles('data/quarantine/football-charts-fixtures/probe_report.json') != ''
+        run: |
+          python -m openfooty.football_charts_results_probe \
+            --output-dir data/quarantine/football-charts-results \
+            --fixture-report data/quarantine/football-charts-fixtures/probe_report.json \
+            --run-id "$GITHUB_RUN_ID"
+
+      - name: Upload raw responses and reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: football-charts-fixtures-${{ github.run_id }}
-          path: data/quarantine/football-charts-fixtures/
+          name: football-charts-daily-${{ github.run_id }}
+          path: |
+            data/quarantine/football-charts-fixtures/
+            data/quarantine/football-charts-results/
           if-no-files-found: warn
           retention-days: 90
 
@@ -53,19 +63,34 @@ jobs:
         run: |
           DATE="$(date -u +%F)"
           git clone --depth 1 --branch source-archive "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" source-archive
-          DEST="source-archive/football-charts/fixtures/$DATE"
-          mkdir -p "$DEST"
-          cp -R data/quarantine/football-charts-fixtures/. "$DEST/"
+          FIXTURE_DEST="source-archive/football-charts/fixtures/$DATE"
+          RESULTS_DEST="source-archive/football-charts/results/$DATE"
+          mkdir -p "$FIXTURE_DEST" "$RESULTS_DEST"
+          cp -R data/quarantine/football-charts-fixtures/. "$FIXTURE_DEST/"
+          if [ -d data/quarantine/football-charts-results ]; then
+            cp -R data/quarantine/football-charts-results/. "$RESULTS_DEST/"
+          fi
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The repository-wide .gitignore excludes raw/; force-add this private archive.
           git -C source-archive add "football-charts/fixtures/$DATE/probe_report.json" "football-charts/fixtures/$DATE/probe_report.md"
           git -C source-archive add -f "football-charts/fixtures/$DATE/raw"
-          expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-fixtures/probe_report.json"))["source"]["requests_succeeded"])')"
-          staged_payloads="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep -v 'headers' | wc -l)"
-          staged_headers="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep 'headers' | wc -l)"
-          test "$staged_payloads" -eq "$expected"
-          test "$staged_headers" -eq "$expected"
+          if [ -f data/quarantine/football-charts-results/probe_report.json ]; then
+            git -C source-archive add "football-charts/results/$DATE/probe_report.json" "football-charts/results/$DATE/probe_report.md"
+            git -C source-archive add -f "football-charts/results/$DATE/raw"
+          fi
+          fixture_expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-fixtures/probe_report.json"))["source"]["requests_succeeded"])')"
+          fixture_payloads="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep -v 'headers' | wc -l)"
+          fixture_headers="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep 'headers' | wc -l)"
+          test "$fixture_payloads" -eq "$fixture_expected"
+          test "$fixture_headers" -eq "$fixture_expected"
+          if [ -f data/quarantine/football-charts-results/probe_report.json ]; then
+            results_expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-results/probe_report.json"))["source"]["requests_succeeded"])')"
+            results_payloads="$(git -C source-archive ls-files --stage -- "football-charts/results/$DATE/raw" | grep -v 'headers' | wc -l)"
+            results_headers="$(git -C source-archive ls-files --stage -- "football-charts/results/$DATE/raw" | grep 'headers' | wc -l)"
+            test "$results_payloads" -eq "$results_expected"
+            test "$results_headers" -eq "$results_expected"
+          fi
           if ! git -C source-archive diff --cached --quiet; then
             git -C source-archive commit -m "data: archive Football Charts fixture observations $DATE"
             git -C source-archive push origin source-archive
@@ -82,6 +107,10 @@ jobs:
           mkdir -p "$DEST"
           cp data/quarantine/football-charts-fixtures/probe_report.json "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json"
           cp data/quarantine/football-charts-fixtures/probe_report.md "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          if [ -f data/quarantine/football-charts-results/probe_report.json ]; then
+            cp data/quarantine/football-charts-results/probe_report.json "$DEST/results_${DATE}_run_${GITHUB_RUN_ID}.json"
+            cp data/quarantine/football-charts-results/probe_report.md "$DEST/results_${DATE}_run_${GITHUB_RUN_ID}.md"
+          fi
           git -C diagnostics-reports config user.name "github-actions[bot]"
           git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C diagnostics-reports add "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
