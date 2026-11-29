@@ -9,7 +9,7 @@
     "candidate_rows": 156,
     "evidence_pending": 156,
     "identity_decisions_made": 0,
-    "official_evidence_refs_attached": 0,
+    "official_evidence_refs_attached": 7,
     "cross_provider_links_approved": 0,
     "memberships_confirmed": 0,
     "aliases_accepted": 0,
@@ -25,7 +25,8 @@
       "it-serie-a": 20,
       "nl-eredivisie": 18,
       "pt-primeira-liga": 18
-    }
+    },
+    "official_evidence_candidates_attached": 7
   },
   "review_policy": {
     "minimum_independent_official_evidence_families": 1,
@@ -3653,9 +3654,15 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:4b50fdf8387eb6e7fdcf",
+        "url:https://en.legaseriea.it/team/milan",
+        "url:https://en.legaseriea.it/serie-a/statistiche/clubs"
+      ],
+      "official_evidence_source_count": 1,
+      "independent_source_families": [
+        "competition_authority:legaseriea.it"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -3668,9 +3675,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -3679,7 +3686,20 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "Milan",
+      "official_evidence_details": [
+        {
+          "url": "https://en.legaseriea.it/team/milan",
+          "claim": "Lega Serie A official club profile displays Milan and links to the club's official website at acmilan.com."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists MIL MILAN."
+        }
+      ],
+      "official_identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
@@ -4013,9 +4033,15 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:436cdbf0f086561729a5",
+        "url:https://en.legaseriea.it/team/inter",
+        "url:https://en.legaseriea.it/serie-a/statistiche/clubs"
+      ],
+      "official_evidence_source_count": 1,
+      "independent_source_families": [
+        "competition_authority:legaseriea.it"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -4028,9 +4054,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -4039,7 +4065,20 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "Inter",
+      "official_evidence_details": [
+        {
+          "url": "https://en.legaseriea.it/team/inter",
+          "claim": "Lega Serie A official club profile displays Inter and links to the club's official website at inter.it."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists INT INTER."
+        }
+      ],
+      "official_identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
@@ -4283,9 +4322,15 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:2b0014e2e27da7ea4d1b",
+        "url:https://en.legaseriea.it/team/napoli",
+        "url:https://en.legaseriea.it/serie-a/statistiche/clubs"
+      ],
+      "official_evidence_source_count": 1,
+      "independent_source_families": [
+        "competition_authority:legaseriea.it"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -4298,9 +4343,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -4309,7 +4354,20 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "Napoli",
+      "official_evidence_details": [
+        {
+          "url": "https://en.legaseriea.it/team/napoli",
+          "claim": "Lega Serie A official club profile displays Napoli and links to the club's official website at sscnapoli.it."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists NAP NAPOLI."
+        }
+      ],
+      "official_identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "9561eaf6-1876-40e9-9f5f-0f74718673d7",
@@ -5363,9 +5421,14 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:22025de8da1894bdfd13",
+        "url:https://www.ligaportugal.pt/equipa/60/academico"
+      ],
+      "official_evidence_source_count": 1,
+      "independent_source_families": [
+        "competition_authority:ligaportugal.pt"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -5378,9 +5441,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -5389,7 +5452,16 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "Académico",
+      "official_evidence_details": [
+        {
+          "url": "https://www.ligaportugal.pt/equipa/60/academico",
+          "claim": "Liga Portugal official 2026-2027 team profile displays Académico and gives the registered SAD name as Académico de Viseu Futebol Clube – Futebol, SAD."
+        }
+      ],
+      "official_identity_assessment": "strong official same-page name association; legal entity is the SAD form and should not be collapsed into a club identity without explicit registry rules",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "51965cb9-2311-4f32-9cbd-7b9b7a4c7d2c",
@@ -6578,9 +6650,16 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:2492884db2302f96badc",
+        "url:https://www.laliga.com/clubes/rc-celta",
+        "url:https://rccelta.es/club/actualidad/convocatoria-de-la-junta-de-accionistas-2026/"
+      ],
+      "official_evidence_source_count": 2,
+      "independent_source_families": [
+        "club_official:rccelta.es",
+        "competition_authority:laliga.com"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -6593,9 +6672,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -6604,7 +6683,20 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "Celta",
+      "official_evidence_details": [
+        {
+          "url": "https://www.laliga.com/clubes/rc-celta",
+          "claim": "LALIGA official 2026/27 club profile displays Celta and links to the official club website."
+        },
+        {
+          "url": "https://rccelta.es/club/actualidad/convocatoria-de-la-junta-de-accionistas-2026/",
+          "claim": "The club's official 2026 shareholder notice identifies the company as Real Club Celta de Vigo, S.A.D."
+        }
+      ],
+      "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve distinction between club and SAD corporate entity",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
@@ -6623,9 +6715,16 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:d0ef30cd871a77e9e5db",
+        "url:https://www.laliga.com/en-ES/clubs/rc-deportivo",
+        "url:https://www.rcdeportivo.es/es/datos-generales"
+      ],
+      "official_evidence_source_count": 2,
+      "independent_source_families": [
+        "club_official:www.rcdeportivo.es",
+        "competition_authority:laliga.com"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -6638,9 +6737,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -6649,7 +6748,20 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "RC Deportivo",
+      "official_evidence_details": [
+        {
+          "url": "https://www.laliga.com/en-ES/clubs/rc-deportivo",
+          "claim": "LALIGA official 2026/27 club profile displays RC Deportivo and identifies the shield as Real Club Deportivo de A Coruña SAD."
+        },
+        {
+          "url": "https://www.rcdeportivo.es/es/datos-generales",
+          "claim": "The club's official general-information page identifies the legal entity as Real Club Deportivo de A Coruña, SAD."
+        }
+      ],
+      "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve full legal entity and diacritic/location naming in alias evidence",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
@@ -6848,9 +6960,17 @@
       "age_group_source_value": "",
       "identity_review_status": "evidence_pending",
       "identity_decision": "not_reviewed",
-      "official_evidence_refs": [],
-      "official_evidence_source_count": 0,
-      "independent_source_families": [],
+      "official_evidence_refs": [
+        "evidence-packet:data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json#legacy_team_id=openfootball:team:af86db6ab67cf1af1e0a",
+        "url:https://www.laliga.com/clubes/r-racing-club",
+        "url:https://www.realracingclub.es/el-club",
+        "url:https://www.realracingclub.es/ley-de-transparencia"
+      ],
+      "official_evidence_source_count": 2,
+      "independent_source_families": [
+        "club_official:www.realracingclub.es",
+        "competition_authority:laliga.com"
+      ],
       "country_alpha2_decision": "not_reviewed",
       "association_scope_decision": "not_reviewed",
       "gender_decision": "unknown_pending_evidence",
@@ -6863,9 +6983,9 @@
       "hold_reasons": [
         "only_one_source_family_in_retained_team_evidence",
         "source_record_id_is_blank",
-        "no_independent_official_identity_evidence_attached",
         "gender_and_age_group_are_blank_in_source",
-        "fixture_participation_does_not_confirm_official_membership"
+        "fixture_participation_does_not_confirm_official_membership",
+        "manual_reviewer_confirmation_required_for_official_profile_evidence"
       ],
       "required_official_evidence": [
         "official_competition_or_association_team_list_for_the_exact_season",
@@ -6874,7 +6994,24 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_display_name": "R. Racing Club",
+      "official_evidence_details": [
+        {
+          "url": "https://www.laliga.com/clubes/r-racing-club",
+          "claim": "LALIGA official 2026/27 club profile displays R. Racing Club, identifies the shield as Real Racing Club SAD and links to the official club website."
+        },
+        {
+          "url": "https://www.realracingclub.es/el-club",
+          "claim": "The official club page identifies the entity as REAL RACING CLUB DE SANTANDER, S.A.D."
+        },
+        {
+          "url": "https://www.realracingclub.es/ley-de-transparencia",
+          "claim": "The official transparency page gives the full registered name and club description."
+        }
+      ],
+      "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; punctuation/abbreviation variant is explicit, keep legal entity scope documented",
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
     },
     {
       "canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
@@ -7056,5 +7193,13 @@
       "membership_confirmation_allowed": false,
       "alias_acceptance_allowed": false
     }
-  ]
+  ],
+  "official_evidence_packet": "data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json",
+  "official_evidence_integration": {
+    "candidate_rows_attached": 7,
+    "identity_decisions_made": 0,
+    "aliases_accepted": 0,
+    "memberships_confirmed": 0,
+    "provider_links_created": 0
+  }
 }
