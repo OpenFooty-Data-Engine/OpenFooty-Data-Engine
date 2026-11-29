@@ -58,6 +58,23 @@ The app has its own existing identity namespace and must not be assumed to share
 **Consequence:** the engine's future opaque UUIDs must be a distinct namespace and must not be written directly into the app's existing `football_teams`, `football_fixtures`, or statistics foreign keys. App adoption requires a separately versioned contract and database migration, or a reviewed explicit bridge from engine canonical IDs to the app's current canonical entities. The current OpenFooty bridge is not evidence of that compatibility. Keep app reads/writes and the Sportmonks gate unchanged until a dedicated parity/migration plan is accepted.
 
 
+
+### Existing app Layer 11 canonical-identity proposal and authority decision
+
+The app repository also contains `docs/LAYER11_CANONICAL_IDENTITY_SCHEMA_CONTRACT_PROPOSAL_2026-11-15.md`. It is explicitly marked **proposed additive schema; no migration or database writes**. Its logical model already covers opaque canonical team IDs, separate competition-season participation, provider source links, alias governance, append-only identity events, and additive compatibility/rollback. Those concepts should be reused rather than independently reinvented.
+
+There is one architectural ownership conflict: that proposal calls the canonical layer application-owned. The current project boundary is engine-owned. Therefore:
+
+- Treat the app Layer 11 document as a useful logical contract reference, not as authority to create a second canonical registry in the app.
+- The engine owns canonical entity IDs, identity status, source links, alias evidence, identity events, and team/competition/season participation. It is the only place where an identity decision is approved.
+- The app's current `football_teams` and `provider_entity_links` tables remain legacy compatibility data until an explicit migration. The app may cache/read engine-approved identities but must not mint or alter them.
+- Do not assume that an app `canonical_entity_id` equals an engine `canonical_team_id`. These names currently refer to different identity domains: the app's active IDs are Sportmonks-derived, while the proposed engine IDs are opaque project-owned UUIDs.
+- If existing app canonical IDs are retained during migration, create a separately reviewed, auditable app-legacy-to-engine-canonical bridge. Never infer equivalence from matching strings or the word `canonical`.
+- The app's `provider_entity_crosswalk.py` can generate manual-review candidates; its normalized-name matches remain suggestions only. Final approval and audit state must be held by the engine, with the app consuming the approved result read-only.
+- The current v1 OpenFooty response contracts do not identify the ID namespace. A future contract version must declare the identity namespace/version and validate that fixture-side IDs and team-profile IDs belong to that same namespace before the app consumes them.
+
+This resolves the ownership direction: **engine canonical registry -> read-only app compatibility adapter**, not app canonical registry -> engine and not two independently writable registries.
+
 ## 3. Target logical model
 
 Use four separate concepts. The exact CSV/JSON schema and column ordering will be versioned in the implementation PR.
