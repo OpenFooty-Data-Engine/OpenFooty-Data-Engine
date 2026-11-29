@@ -89,6 +89,9 @@ def test_profile_contains_ten_verified_completed_matches_oldest_to_newest():
     profile, diagnostics, invalid = build(fixtures, results)
 
     assert len(profile["recent_matches"]) == 10
+    assert profile["profile_version"] == "openfooty-canonical-team-history-profile-v1"
+    assert profile["history_match_count"] == 10
+    assert profile["history_complete"] is True
     assert profile["recent_matches"][0]["source_fixture_id"] == "past-0"
     assert profile["recent_matches"][-1]["source_fixture_id"] == "past-9"
     assert {row["canonical_opponent_id"] for row in profile["recent_matches"]} == {AWAY}
@@ -104,6 +107,8 @@ def test_unapproved_opponent_identity_excludes_history():
     profile, diagnostics, _ = build(fixtures, results, identity=registry(away_status="candidate"))
 
     assert profile["recent_matches"] == []
+    assert profile["history_match_count"] == 0
+    assert profile["history_complete"] is False
     assert "history_opponent_identity_unresolved_or_ambiguous" in diagnostics
     assert "history_fewer_than_10_verified_completed_matches" in diagnostics
 
