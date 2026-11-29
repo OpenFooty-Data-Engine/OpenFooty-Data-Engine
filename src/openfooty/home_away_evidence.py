@@ -155,12 +155,17 @@ def build_home_away_performance_evidence(
     """Build raw venue-split evidence from two validated canonical history profiles."""
     target = dict(target_fixture)
     required = (
-        "canonical_fixture_id", "competition_id", "season_id", "kickoff_at_utc",
+        "canonical_fixture_id", "source_id", "source_fixture_id", "source_record_hash",
+        "source_url", "retrieved_at_utc", "competition_id", "season_id", "kickoff_at_utc",
         "canonical_home_team_id", "canonical_away_team_id",
     )
     if any(not str(target.get(field) or "").strip() for field in required):
         raise HomeAwayEvidenceError("target fixture is missing canonical identity or kickoff fields")
-    _instant(target["kickoff_at_utc"], "target kickoff")
+    target_kickoff = _instant(target["kickoff_at_utc"], "target kickoff")
+    if not str(target["source_url"]).startswith("https://"):
+        raise HomeAwayEvidenceError("target fixture provenance requires an HTTPS URL")
+    if _instant(target["retrieved_at_utc"], "target fixture retrieval") >= target_kickoff:
+        raise HomeAwayEvidenceError("target fixture was retrieved at or after kickoff")
     if target["canonical_home_team_id"] == target["canonical_away_team_id"]:
         raise HomeAwayEvidenceError("target home and away canonical team IDs must differ")
     feature = {
