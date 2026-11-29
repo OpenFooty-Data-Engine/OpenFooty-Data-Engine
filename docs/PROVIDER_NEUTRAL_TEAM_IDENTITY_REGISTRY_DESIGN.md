@@ -43,7 +43,20 @@ The adapter writes that value to `teams.csv.team_id`, and uses the same value in
 - `src/openfooty/identity_resolution.py` builds an evidence-backed register for a separate SportsAPI Pro verification sample. Its current team canonical ID helper derives IDs from entity type, country scope, and normalized canonical name. That mechanism is not suitable as the durable team registry key because the name is mutable and the sample-specific evidence is not the OpenFootball registry.
 - The current season-scoped alias register and API Ninjas candidate queue are review/evidence material only. Neither supplies approved canonical IDs for the 54 Batch A candidates.
 
-The inspected direct contracts establish the compatibility boundary. Before implementation, the PR must additionally search all repository consumers of `team_id` and all external/app contracts, including CSV readers, fixture catalogue output, standings/performance joins, CLI scripts, and the app bridge. The implementation must include a consumer inventory in its migration tests.
+The inspected direct engine contracts and the app repository boundary establish the initial compatibility inventory. Before implementation, complete a repository-wide consumer search and classify every use of `team_id`, `home_team_id`, and `away_team_id` as source-native, engine-legacy, app-canonical, or proposed engine-canonical. The implementation must include a consumer inventory in its migration tests.
+
+### Prediction-app repository boundary (read-only inspection)
+
+The app has its own existing identity namespace and must not be assumed to share the engine's future canonical IDs:
+
+- `football_repository.py` stores `football_teams.team_id` as the provider-derived team key. The current ingestion path creates `sportmonks:<provider id>` values and writes a `provider_entity_links` row whose `canonical_entity_id` is that same existing team key. Fixture and statistics rows join through these IDs.
+- `canonical_repository.py` is a read-only compatibility resolver over the existing app tables. It requires an explicit provider link plus matching approval-audit record and an existing legacy entity. It returns the provider-native ID separately from the canonical entity ID; it does not mint or migrate team IDs.
+- `free_fixture_canonical_promotion.py` currently refuses promotion unless the linked league, season, home team, and away team all target existing `sportmonks:` entities. This is an explicit production compatibility boundary.
+- `openfooty_contract.py` requires `home_team_id` / `away_team_id` and requires each team profile's `team_id` to match the corresponding fixture ID exactly. The current contract does not carry an explicit ID-namespace field.
+- `provider_neutral_repository.py` represents source identity separately from its current legacy IDs, but it does not replace the Sportmonks-backed canonical tables.
+
+**Consequence:** the engine's future opaque UUIDs must be a distinct namespace and must not be written directly into the app's existing `football_teams`, `football_fixtures`, or statistics foreign keys. App adoption requires a separately versioned contract and database migration, or a reviewed explicit bridge from engine canonical IDs to the app's current canonical entities. The current OpenFooty bridge is not evidence of that compatibility. Keep app reads/writes and the Sportmonks gate unchanged until a dedicated parity/migration plan is accepted.
+
 
 ## 3. Target logical model
 
