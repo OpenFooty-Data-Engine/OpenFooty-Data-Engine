@@ -14,7 +14,7 @@
     {
       "source_id": "statsbomb-open-data",
       "name": "StatsBomb Open Data",
-      "url": "https://github.com/statsbomb/open-data",
+      "url": "https://github.com/hudl/open-data",
       "kind": "event_data",
       "data_source": true,
       "data_types": [
@@ -26,10 +26,11 @@
       "refresh_cadence": "Repository releases/updates.",
       "access_status": "public_repository",
       "source_declared_terms": [
-        "Custom attribution terms described by source index; metadata only."
+        "README requests attribution to StatsBomb and use of its media-pack logo when publishing, sharing or distributing research/analysis; retained as source metadata, not a project permission gate."
       ],
       "technical_constraints": [
-        "Competition and season coverage is selective; not a complete live fixture feed."
+        "Competition and season coverage is selective; not a complete live fixture feed.",
+        "The source index's legacy statsbomb/open-data URL redirects to the current hudl/open-data repository."
       ],
       "privacy_scope": [],
       "priority": "P1",
@@ -38,7 +39,7 @@
       "engine_status": "DISCOVERED_NOT_ADAPTED",
       "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
       "evidence_refs": [
-        "https://github.com/statsbomb/open-data",
+        "https://github.com/hudl/open-data",
         "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
       ]
     },
