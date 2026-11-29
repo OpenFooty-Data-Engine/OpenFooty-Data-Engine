@@ -63,7 +63,8 @@ def test_status_reports_only_free_plan_and_quota_fields(tmp_path):
     client = APIFootballClient(
         "test-secret",
         opener=lambda *_args, **_kwargs: FakeResponse(payload, headers),
-        request_gap_seconds=0,
+        request_gap_seconds=6.2,
+        sleep_fn=lambda _delay: None,
         source_controls_path=path,
     )
     status = client.status()
