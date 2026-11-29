@@ -148,7 +148,10 @@ jobs:
           )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("valid=" + str(report.get("valid", False)).lower() + chr(10))
-              output.write("reason=" + str(report.get("reason", "Canonical snapshot validation failed.").replace(chr(10), " ")) + chr(10))
+              validation_reason = report.get("reason")
+              if not report.get("valid") and not validation_reason:
+                  validation_reason = "Canonical snapshot validation failed."
+              output.write("reason=" + str(validation_reason or "").replace(chr(10), " ") + chr(10))
           print(json.dumps(report, indent=2))
           PY
 

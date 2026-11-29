@@ -42,6 +42,29 @@ def test_unavailable_snapshot_preserves_reason_without_inventing_identity():
     )
 
 
+def test_validated_snapshot_cannot_include_a_rejection_reason():
+    import pytest
+
+    with pytest.raises(ValueError, match="cannot include a rejection reason"):
+        build_source_snapshot(
+            status="validated",
+            run_id="46219666784",
+            head_sha="a" * 40,
+            created_at_utc="2026-11-29T03:17:16Z",
+            updated_at_utc="2026-11-29T03:17:44Z",
+            artifact_id="15293800014",
+            artifact_name="openfooty-csv-46219666784",
+            reason="Canonical snapshot validation failed.",
+        )
+
+
+def test_unavailable_snapshot_requires_a_rejection_reason():
+    import pytest
+
+    with pytest.raises(ValueError, match="requires a reason"):
+        build_source_snapshot(status="unavailable")
+
+
 def test_snapshot_provenance_is_attached_without_changing_football_response():
     response = {
         "response_status": "DATA_INCOMPLETE",
