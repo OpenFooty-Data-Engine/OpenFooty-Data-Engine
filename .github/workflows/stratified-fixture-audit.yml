@@ -8,12 +8,15 @@ on:
       - "src/openfooty/fixture_verification.py"
       - "src/openfooty/fixture_verification_records.py"
       - "src/openfooty/identity_resolution.py"
+      - "src/openfooty/fixture_identity_review.py"
       - "src/openfooty/identity_crosscheck.py"
       - "scripts/build_identity_resolution_queue.py"
+      - "scripts/build_fixture_identity_review_queue.py"
       - "scripts/build_identity_crosscheck_report.py"
       - "scripts/validate_layer9_acceptance.py"
       - "tests/test_layer9_acceptance.py"
       - "tests/test_identity_resolution.py"
+      - "tests/test_fixture_identity_review.py"
       - "tests/test_identity_crosscheck.py"
   workflow_dispatch:
     inputs:
@@ -76,6 +79,12 @@ jobs:
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --records data/stratified-audit/verification_records.json
           --output-dir data/stratified-audit
+      - name: Build fixture-focused identity review queue offline
+        run: >-
+          python scripts/build_fixture_identity_review_queue.py
+          --register data/stratified-audit/identity_resolution_register.json
+          --queue data/stratified-audit/unresolved_identity_queue.json
+          --output data/stratified-audit/fixture_identity_review_queue.json
       - name: Build indexed cross-source review queue offline
         run: >-
           python scripts/build_identity_crosscheck_report.py
