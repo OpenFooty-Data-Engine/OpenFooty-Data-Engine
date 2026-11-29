@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError
 from io import BytesIO
@@ -141,16 +140,17 @@ def test_request_gap_and_per_run_cap_are_enforced(tmp_path):
         "test-secret",
         opener=lambda *a, **k: (calls.append(1) or FakeResponse(payload)),
         request_gap_seconds=6.2,
-        max_requests_per_run=1,
+        max_requests_per_run=2,
         sleep_fn=sleeps.append,
         monotonic_fn=lambda: 0.0,
         source_controls_path=path,
     )
     client.fixtures_by_date("2026-11-30")
+    client.fixtures_by_date("2026-12-01")
+    assert sleeps == [6.2]
     with pytest.raises(APIFootballQuotaError, match="per-run API-Football cap"):
-        client.fixtures_by_date("2026-12-01")
-    assert len(calls) == 1
-    assert sleeps == []
+        client.fixtures_by_date("2026-12-02")
+    assert len(calls) == 2
 
 
 def test_free_tier_daily_remaining_must_cover_planned_window(tmp_path):
