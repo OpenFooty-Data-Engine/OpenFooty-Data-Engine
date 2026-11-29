@@ -141,3 +141,23 @@ def test_duplicate_result_rows_are_not_selected():
     assert len(profile["recent_matches"]) == 9
     assert any("Multiple result rows" in row["reason"] for row in invalid)
     assert "history_fewer_than_10_verified_completed_matches" in diagnostics
+
+
+
+def test_result_from_different_source_is_not_joined():
+    fixtures, results = rows()
+    results[0] = {**results[0], "source_id": "other-source"}
+
+    profile, diagnostics, _ = build(fixtures, results)
+    assert len(profile["recent_matches"]) == 9
+    assert "history_completed_fixture_result_missing" in diagnostics
+
+
+def test_duplicate_fixture_identity_excludes_all_matching_rows():
+    fixtures, results = rows()
+    fixtures.append(dict(fixtures[0]))
+
+    profile, diagnostics, invalid = build(fixtures, results)
+    assert len(profile["recent_matches"]) == 9
+    assert any("Duplicate fixture identity" in row["reason"] for row in invalid)
+    assert "history_fewer_than_10_verified_completed_matches" in diagnostics
