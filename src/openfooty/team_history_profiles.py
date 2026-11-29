@@ -1,0 +1,200 @@
+"""Read-only canonical team history profiles for prediction response v2.
+
+Only completed, provenance-backed results are included. Team and opponent
+identities must resolve through approved source links in the exact
+source/competition/season scope. No collection, writes, imputation or promotion.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from datetime import datetime, timezone
+from typing import Any
+
+from .identity_registry import validate_identity_registry_snapshot
+from .prediction_data_adapter import _kickoff_utc, _provenance
+
+PROFILE_VERSION = "openfooty-canonical-team-history-profile-v1"
+MINIMUM_HISTORY_MATCHES = 10
+
+
+def _approved_links(registry: dict[str, Any]) -> dict[tuple[str, str, str, str], list[str]]:
+    validate_identity_registry_snapshot(registry)
+    teams = {row["canonical_team_id"]: row for row in registry["canonical_teams"]}
+    links: dict[tuple[str, str, str, str], list[str]] = defaultdict(list)
+    for row in registry["source_links"]:
+        team = teams.get(row.get("canonical_team_id"))
+        if row.get("link_status") != "approved" or not team:
+            continue
+        if team.get("identity_status") != "evidence_reviewed":
+            continue
+        key = (
+            str(row.get("source_id") or "").strip(),
+            str(row.get("source_team_id") or "").strip(),
+            str(row.get("source_competition_id") or "").strip(),
+            str(row.get("source_season_id") or "").strip(),
+        )
+        links[key].append(row["canonical_team_id"])
+    return links
+
+
+def build_team_history_profile(
+    *,
+    canonical_team_id: str,
+    team_name: str,
+    source_id: str,
+    competition_id: str,
+    season_id: str,
+    selected_kickoff_utc: str,
+    fixtures: list[dict[str, str]],
+    results: list[dict[str, str]],
+    statistics: list[dict[str, str]],
+    teams: list[dict[str, str]],
+    team_registry: dict[str, Any],
+) -> tuple[dict[str, Any] | None, list[str], list[dict[str, str]]]:
+    """Build a profile from exact-scope, completed and provenance-backed rows."""
+    links = _approved_links(team_registry)
+    diagnostics: list[str] = []
+    invalid: list[dict[str, str]] = []
+    team_names = {row.get("team_id", ""): row.get("name") or None for row in teams}
+    selected = datetime.fromisoformat(selected_kickoff_utc.replace("Z", "+00:00"))
+    if selected.tzinfo is None or selected.utcoffset() is None:
+        raise ValueError("selected_kickoff_utc must be timezone-aware")
+
+    result_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in results:
+        result_rows[row.get("fixture_id", "")].append(row)
+    stats_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in statistics:
+        stats_rows[row.get("fixture_id", "")].append(row)
+
+    history: list[tuple[str, dict[str, Any]]] = []
+    seen_fixture_ids: set[str] = set()
+    for fixture in fixtures:
+        if (
+            fixture.get("source_id") != source_id
+            or fixture.get("competition_id") != competition_id
+            or fixture.get("season_id") != season_id
+        ):
+            continue
+        fixture_id = (fixture.get("fixture_id") or "").strip()
+        if not fixture_id or fixture_id in seen_fixture_ids:
+            if fixture_id:
+                invalid.append({"field": "history.fixture_id", "reason": "Duplicate fixture identity in the requested scope."})
+            continue
+        seen_fixture_ids.add(fixture_id)
+        home_source = fixture.get("home_team_id", "")
+        away_source = fixture.get("away_team_id", "")
+        is_home = home_source == next((
+            link_row.get("source_team_id") for link_row in team_registry["source_links"]
+            if link_row.get("source_id") == source_id
+            and link_row.get("canonical_team_id") == canonical_team_id
+            and link_row.get("source_competition_id") == competition_id
+            and link_row.get("source_season_id") == season_id
+            and link_row.get("link_status") == "approved"
+        ), None)
+        is_away = away_source == next((
+            link_row.get("source_team_id") for link_row in team_registry["source_links"]
+            if link_row.get("source_id") == source_id
+            and link_row.get("canonical_team_id") == canonical_team_id
+            and link_row.get("source_competition_id") == competition_id
+            and link_row.get("source_season_id") == season_id
+            and link_row.get("link_status") == "approved"
+        ), None)
+        if is_home == is_away:
+            continue
+        if (fixture.get("status") or "").strip().casefold() not in {"finished", "completed", "played", "ft"}:
+            continue
+        kickoff, kickoff_error = _kickoff_utc(fixture)
+        if not kickoff or kickoff_error:
+            diagnostics.append("history_fixture_kickoff_unresolved")
+            continue
+        kickoff_dt = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+        if kickoff_dt >= selected:
+            continue
+        matching_results = result_rows.get(fixture_id, [])
+        if len(matching_results) != 1:
+            if len(matching_results) > 1:
+                invalid.append({"field": "history.result", "reason": f"Multiple result rows exist for fixture {fixture_id}."})
+            else:
+                diagnostics.append("history_completed_fixture_result_missing")
+            continue
+        result = matching_results[0]
+        if (result.get("result_status") or "").strip().casefold() not in {"final", "completed", "finished", "ft"}:
+            continue
+        result_provenance = _provenance(result)
+        fixture_provenance = _provenance(fixture)
+        if result_provenance is None or fixture_provenance is None:
+            diagnostics.append("history_result_or_fixture_provenance_missing")
+            continue
+        try:
+            home_goals = int(result["home_score"])
+            away_goals = int(result["away_score"])
+            if home_goals < 0 or away_goals < 0:
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            invalid.append({"field": "history.score", "reason": f"Missing or invalid non-negative integer score for fixture {fixture_id}."})
+            continue
+
+        opponent_source = away_source if is_home else home_source
+        opponent_key = (source_id, opponent_source, competition_id, season_id)
+        opponent_ids = links.get(opponent_key, [])
+        if len(opponent_ids) != 1:
+            diagnostics.append("history_opponent_identity_unresolved_or_ambiguous")
+            continue
+        opponent_id = opponent_ids[0]
+        stat_values: dict[str, float] = {}
+        stat_provenance: list[dict[str, Any]] = []
+        for stat in stats_rows.get(fixture_id, []):
+            if stat.get("team_id") != (home_source if is_home else away_source):
+                continue
+            try:
+                value = float(stat.get("value", ""))
+            except (TypeError, ValueError):
+                invalid.append({"field": "history.statistics", "reason": f"Invalid statistic value for fixture {fixture_id}."})
+                continue
+            stat_name = (stat.get("statistic") or "").strip()
+            provenance = _provenance(stat)
+            if not stat_name or provenance is None:
+                diagnostics.append("history_statistic_provenance_or_name_missing")
+                continue
+            if stat_name in stat_values:
+                invalid.append({"field": "history.statistics", "reason": f"Duplicate statistic {stat_name!r} for fixture {fixture_id}."})
+                stat_values.pop(stat_name, None)
+                continue
+            stat_values[stat_name] = value
+            stat_provenance.append(provenance)
+
+        goals_for = home_goals if is_home else away_goals
+        goals_against = away_goals if is_home else home_goals
+        match = {
+            "source_fixture_id": fixture_id,
+            "kickoff_at_utc": kickoff,
+            "venue": "home" if is_home else "away",
+            "canonical_opponent_id": opponent_id,
+            "opponent_name": team_names.get(opponent_source),
+            "goals_for": goals_for,
+            "goals_against": goals_against,
+            "statistics": stat_values,
+            "source_provenance": [fixture_provenance, result_provenance, *stat_provenance],
+        }
+        history.append((kickoff, match))
+
+    history.sort(key=lambda item: item[0])
+    recent = [row for _, row in history[-MINIMUM_HISTORY_MATCHES:]]
+    if len(recent) < MINIMUM_HISTORY_MATCHES:
+        diagnostics.append("history_fewer_than_10_verified_completed_matches")
+    profile = {
+        "canonical_team_id": canonical_team_id,
+        "team_name": team_name,
+        "recent_matches": recent,
+        "availability": None,
+        "source_provenance": [
+            provenance
+            for match in recent
+            for provenance in match["source_provenance"]
+        ],
+        "profile_version": PROFILE_VERSION,
+        "history_match_count": len(recent),
+        "history_complete": len(recent) == MINIMUM_HISTORY_MATCHES,
+    }
+    return profile, sorted(set(diagnostics)), invalid
