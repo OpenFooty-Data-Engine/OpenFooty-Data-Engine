@@ -188,7 +188,10 @@ def build_candidate_report(
     candidate_payload: dict[str, Any],
     source_manifest: dict[str, Any],
 ) -> dict[str, Any]:
-    by_qid = {row.get("key_wikidata"): row for row in teams if row.get("key_wikidata")}
+    # Reep v0 names.csv is keyed by the exact Reep entity ID. Wikidata QIDs
+    # are optional metadata and may be blank; joining aliases by QID silently
+    # drops valid aliases and can conflate distinct Reep entities.
+    by_reep_id = {row.get("reep_id"): row for row in teams if row.get("reep_id")}
     teams_by_name: dict[str, list[dict[str, str]]] = defaultdict(list)
     aliases_by_name: dict[str, list[tuple[dict[str, str], str]]] = defaultdict(list)
     for team in teams:
@@ -196,11 +199,11 @@ def build_candidate_report(
         if key:
             teams_by_name[key].append(team)
     for alias in names:
-        qid = alias.get("key_wikidata")
-        team = by_qid.get(qid)
+        reep_id = alias.get("reep_id")
+        team = by_reep_id.get(reep_id)
         alias_name = alias.get("alias")
         key = normalize_name(alias_name)
-        if team and key:
+        if team and str(reep_id).startswith("reep_t") and key:
             aliases_by_name[key].append((team, alias_name or ""))
 
     all_name_keys = list(teams_by_name)
