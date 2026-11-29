@@ -178,3 +178,23 @@ def test_missing_design_weight_is_null_not_imputed():
 
     assert output["items"][0]["design_weight"] is None
     assert summary["design_weight_missing_count"] == 1
+
+
+def test_ambiguous_multi_country_team_scope_is_not_downgraded_to_unverified():
+    register, queue = _base()
+    register["entities"] = [
+        item for item in register["entities"]
+        if not (item["entity_type"] == "team" and item["source_native_id"] == "1")
+    ]
+    queue["items"].append({
+        **_entity("team", 1, None, country=["GB", "IE"], status="ambiguous"),
+        "priority": "high",
+        "queue_status": "open",
+    })
+
+    output, _ = build_fixture_identity_review_queue(register, queue)
+
+    home = output["items"][0]["identity_gate"]["home_team"]
+    assert home["resolution_status"] == "ambiguous"
+    assert home["canonical_id"] is None
+    assert output["items"][0]["review_priority"] == "high"
