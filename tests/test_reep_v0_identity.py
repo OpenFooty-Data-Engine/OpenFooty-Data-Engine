@@ -111,3 +111,35 @@ def test_provider_id_export_covers_all_team_csv_namespaces():
         "key_capology": "barcelona",
     }
     assert report["rows"][0]["candidate_matches"][0]["wikidata_qid"] == "Q1"
+
+
+def test_season_crosswalk_does_not_search_globally_without_competition_scope():
+    from openfooty.reep_v0_identity import _season_crosswalk
+
+    candidates = {"rows": [{"season_id": "eng-pl:2026-27"}]}
+    competition_matches = {"eng-pl": {"candidate_matches": []}}
+    seasons = [
+        {"reep_id": "unrelated-season", "name": "2026–27", "competition_reep_id": "some-other-competition"},
+        {"reep_id": "unscoped-season", "name": "2026–27", "competition_reep_id": ""},
+    ]
+    result = _season_crosswalk(seasons, candidates, competition_matches)["eng-pl:2026-27"]
+    assert result["candidate_matches"] == []
+    assert result["competition_scope_status"] == "UNRESOLVED_NO_COMPETITION_CANDIDATE"
+    assert result["status"] == "COMPETITION_SCOPE_UNRESOLVED"
+
+
+def test_season_crosswalk_matches_only_the_resolved_competition():
+    from openfooty.reep_v0_identity import _season_crosswalk
+
+    candidates = {"rows": [{"season_id": "eng-pl:2026-27"}]}
+    competition_matches = {
+        "eng-pl": {"candidate_matches": [{"reep_v0_competition_id": "reep-premier-league"}]},
+    }
+    seasons = [
+        {"reep_id": "right-season", "name": "2026–27", "competition_reep_id": "reep-premier-league"},
+        {"reep_id": "wrong-season", "name": "2026–27", "competition_reep_id": "reep-la-liga"},
+    ]
+    result = _season_crosswalk(seasons, candidates, competition_matches)["eng-pl:2026-27"]
+    assert [row["reep_v0_season_id"] for row in result["candidate_matches"]] == ["right-season"]
+    assert result["competition_scope_status"] == "RESOLVED"
+    assert result["status"] == "CANDIDATE_MATCH_REVIEW"
