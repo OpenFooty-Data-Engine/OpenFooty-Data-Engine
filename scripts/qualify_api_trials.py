@@ -92,9 +92,10 @@ def _api_ninjas_probe(
                     if not home_id or not away_id:
                         missing_team_ids += 1
                     game_id = row.get("game_id") or row.get("id")
-                    if game_id:
-                        observations.append({
-                            "game_id": str(game_id),
+                    observations.append({
+                            "game_id": str(game_id) if game_id else None,
+                            "identity_status": "identified" if game_id else "missing_provider_fixture_id",
+                            "raw_provider_row": row,
                             "league": row.get("league") or league,
                             "queried_date": target_date,
                             "provider_date": returned_date,
