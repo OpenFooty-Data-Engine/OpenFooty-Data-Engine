@@ -132,7 +132,7 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
             else "NOT_ESTABLISHED_PUBLIC_ACCESS"
         )
         expected_prediction = (
-            "PERMITTED_PRIVATE_INTERNAL_USE"
+            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
             if publicly_accessible
             else "NOT_ESTABLISHED_PUBLIC_ACCESS"
         )
@@ -194,7 +194,7 @@ def test_open_matchday_is_held_switch_off_but_retained_public_data_remains_avail
     assert operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
 
 
-def test_held_and_discovered_sources_are_not_model_use_eligible():
+def test_held_and_discovered_labels_do_not_veto_public_source_use():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -216,6 +216,7 @@ def test_all_public_sources_have_all_activity_permissions():
     }
     assert publicly_accessible
     for source_id in publicly_accessible:
+        source = controls["sources"][source_id]
         for key in REQUIRED_PERMISSION_KEYS:
             assert source["activity_permissions"][key] is True
         assert operation_is_allowed(source_id, "training", path=CONTROLS_PATH)
@@ -254,7 +255,7 @@ def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
         "https://github.com/openfootball/europe",
         "https://api.github.com/repos/openfootball/europe",
     ]
-    assert row["control"]["rights_status"] == "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE"
+    assert row["control"]["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
     assert row["model_use"]["training"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
     assert row["model_use"]["evaluation"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
     assert row["model_use"]["prediction"] == "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
