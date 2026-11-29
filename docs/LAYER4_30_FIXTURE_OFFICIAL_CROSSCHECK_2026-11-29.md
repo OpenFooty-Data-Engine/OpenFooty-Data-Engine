@@ -52,7 +52,6 @@ All times below are source-reported local schedule times except the football-dat
 | 5 Dec | Championship | Watford–Millwall | 12:30 GMT | 12:30 | 12:30 | 15:00 | Mismatch |
 | 5 Dec | Championship | Bolton Wanderers–Blackburn Rovers | 12:30 GMT | 12:30 | — | 12:30 | Match |
 | 5 Dec | Championship | Middlesbrough–Derby County | 12:30 GMT | 12:30 | — | 12:30 | Match |
-| 5 Dec | Championship | Bristol City–Swansea City | — | — | — | — | Not included in this sample |
 | 5 Dec | Bundesliga | RB Leipzig–Mainz 05 | 15:30 CET | 14:30 | — | — | Missing |
 | 5 Dec | Bundesliga | Bayer Leverkusen–Borussia Mönchengladbach | 15:30 CET | 14:30 | — | — | Missing |
 | 5 Dec | Bundesliga | SC Freiburg–TSG Hoffenheim | 15:30 CET | 14:30 | — | — | Missing |
