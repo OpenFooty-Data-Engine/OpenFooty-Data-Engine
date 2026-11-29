@@ -161,3 +161,25 @@ This addendum supersedes earlier identity counts and ordering above where newer 
 - Publicly accessible data may be used for the project's private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the owner's agreed rule. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial/public-facing use remain separate.
 - Engine owns source collection, raw evidence, provenance, normalization, identity, lifecycle and canonical data; the app consumes engine data read-only.
 - Preserve the agreed weights and ten-match 60/40 history split. No imputation, silent weight redistribution, speculative identity links, training, prediction or ledger changes from evidence-only audits.
+
+
+---
+
+## Fixture-source execution update — 29 November 2026, 13:47 UTC
+
+This update supersedes earlier ESPN artifact-retention and snapshot-comparison details.
+
+### Completed
+- PR #975 merged: ESPN Layer 4 quarantine artifact retention corrected from 90 days to 7 days. Its daily previous-snapshot restore remains intact; append-only diagnostics on `diagnostics-reports` are unaffected. Exact-head CI: 1,220 tests and Ruff passed; offline provider technical-trial workflow passed.
+- PR #976 merged: ESPN snapshot comparison now detects changes across status type, state, completed flag, normalized status and classification basis, and separately reports home/away score changes. Regression tests cover a same-status-type lifecycle change and a score-only change. Exact-head CI: 1,222 tests and Ruff passed; offline provider technical-trial workflow passed.
+- Retained ESPN natural run #46211484347 / artifact #15289148552 inspected offline: 70 unique event IDs / natural keys, all 70 with explicit UTC kickoff and `time_valid=true`; all 70 status `scheduled`. Competition counts: Premier League 23, Ligue 1 9, Primeira Liga 8, Spanish Segunda 9, Italian Serie B 11, Bundesliga 10, UEFA Champions League 0. UTC-date counts 29 Nov–5 Dec: 22, 4, 1, 8, 1, 4, 30. Peak 30/day; this source alone does not satisfy the 90/day target.
+- Its prior-snapshot comparison reported 34 added, 32 missing from the rolling window, and zero kickoff/status/time-validity/identity changes. Missing from a rolling window is not cancellation. Raw ESPN response bodies are not included in this artifact.
+
+### Next natural evidence checkpoints
+1. Inspect the ESPN scheduled run at 20:30 UTC on 29 November. Verify the new lifecycle and score diff fields against the previous artifact; preserve unknown states and never infer cancellation from missing rows.
+2. Inspect the Football Charts expanded fixture/results natural run at 06:15 UTC on 30 November. Verify the 15 fixture calls plus 10 rotating results calls, response hashes, per-league coverage, payload schemas, result counts, and rate-limit stop behaviour. No manual dispatch.
+3. Reconcile repeated source observations against official fixture/result schedules. Report exact denominators for identity, kickoff, lifecycle and score agreement. Keep Football Charts UTC comparisons explicitly contract-derived until empirical timezone evidence exists.
+4. Recalculate daily unique fixture union across qualified sources; do not sum provider observations or count unverified heuristic pairs. The 90 unique fixtures/day and 20-target competition coverage gates remain open.
+
+### Boundaries
+All ESPN and Football Charts data remains quarantine-only. No canonical ingestion, source promotion, app cutover, model feature activation, training, prediction, ledger writes or model-weight changes follow from these audits.
