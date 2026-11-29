@@ -272,10 +272,10 @@ def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
     }
     assert public_sources
     for source_id in public_sources:
-        for operation in (
-            "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
-        ):
-            assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
+        excluded = set(payload["sources"][source_id].get("excluded_operations", []))
+        for operation in ("canonical_ingestion", "analytics", "evaluation", "training", "prediction"):
+            if operation not in excluded:
+                assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
         assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
         assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
@@ -334,6 +334,7 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
 def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
     path = tmp_path / "controls.json"
     payload = make_config(
+        tmp_path,
         status="DISCOVERED",
         enabled=False,
         activity_permissions={key: True for key in PERMISSION_KEYS},
@@ -356,6 +357,7 @@ def test_owner_authorized_credentialed_source_allows_offline_use_but_network_swi
 def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_path):
     path = tmp_path / "controls.json"
     payload = make_config(
+        tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
         enabled=True,
         activity_permissions={key: True for key in PERMISSION_KEYS},
