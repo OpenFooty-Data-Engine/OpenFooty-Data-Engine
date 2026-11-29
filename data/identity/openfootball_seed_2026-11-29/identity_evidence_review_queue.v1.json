@@ -26,7 +26,13 @@
       "nl-eredivisie": 18,
       "pt-primeira-liga": 18
     },
-    "official_evidence_candidates_attached": 7
+    "official_evidence_candidates_attached": 7,
+    "official_profile_urls_discovered": 107,
+    "official_profile_pages_extracted": 107,
+    "official_profile_reference_urls_attached": 106,
+    "official_profile_reference_teams_covered": 103,
+    "official_profile_reference_teams_uncovered": 53,
+    "official_profile_reference_unmatched_or_ambiguous": 1
   },
   "review_policy": {
     "minimum_independent_official_evidence_families": 1,
@@ -80,7 +86,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+          "official_profile_slug": "bournemouth",
+          "official_profile_name_hint": "AFC Bournemouth",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
@@ -125,7 +143,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/3/arsenal/overview",
+          "official_profile_slug": "arsenal",
+          "official_profile_name_hint": "Arsenal",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
@@ -170,7 +200,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/7/aston-villa/overview",
+          "official_profile_slug": "aston-villa",
+          "official_profile_name_hint": "Aston Villa",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d109cf69-a508-4fbf-8a28-1b034445c795",
@@ -260,7 +302,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/blackburn-rovers",
+          "official_profile_slug": "blackburn-rovers",
+          "official_profile_name_hint": "Blackburn Rovers",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d3a948b5-085d-4cd6-b0f1-f434f960744f",
@@ -350,7 +404,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/94/brentford/overview",
+          "official_profile_slug": "brentford",
+          "official_profile_name_hint": "Brentford",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "c36313fc-b02a-48a7-bf92-3c0c9ae60dec",
@@ -395,7 +461,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/36/brighton-and-hove-albion/overview",
+          "official_profile_slug": "brighton-and-hove-albion",
+          "official_profile_name_hint": "Brighton & Hove Albion",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9eb5e0ef-5884-407b-b5a3-be7ee091eddf",
@@ -485,7 +563,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/burnley",
+          "official_profile_slug": "burnley",
+          "official_profile_name_hint": "Burnley",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "224f45fc-eecb-4671-92b4-6847ddda1415",
@@ -530,7 +620,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/cardiff-city",
+          "official_profile_slug": "cardiff-city",
+          "official_profile_name_hint": "Cardiff City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
@@ -620,7 +722,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/8/chelsea/overview",
+          "official_profile_slug": "chelsea",
+          "official_profile_name_hint": "Chelsea",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "021b8bc7-32bb-4fc2-833e-a245d2980070",
@@ -665,7 +779,27 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/9/coventry-city/overview",
+          "official_profile_slug": "coventry-city",
+          "official_profile_name_hint": "Coventry City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        },
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/coventry-city",
+          "official_profile_slug": "coventry-city",
+          "official_profile_name_hint": "Coventry City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 2,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
@@ -710,7 +844,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/31/crystal-palace/overview",
+          "official_profile_slug": "crystal-palace",
+          "official_profile_name_hint": "Crystal Palace",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "02e8e37a-f5eb-4a87-8845-f8f2621ff4dd",
@@ -755,7 +901,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/derby-county",
+          "official_profile_slug": "derby-county",
+          "official_profile_name_hint": "Derby County",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
@@ -800,7 +958,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/11/everton/overview",
+          "official_profile_slug": "everton",
+          "official_profile_name_hint": "Everton",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
@@ -845,7 +1015,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/54/fulham/overview",
+          "official_profile_slug": "fulham",
+          "official_profile_name_hint": "Fulham",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "046c6f93-9f0c-431a-9036-bdc3f8a15ece",
@@ -890,7 +1072,27 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+          "official_profile_slug": "hull-city",
+          "official_profile_name_hint": "Hull City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        },
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/hull-city",
+          "official_profile_slug": "hull-city",
+          "official_profile_name_hint": "Hull City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 2,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "7378b76c-0d65-4793-b75a-0758da540ccf",
@@ -935,7 +1137,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/40/ipswich-town/overview",
+          "official_profile_slug": "ipswich-town",
+          "official_profile_name_hint": "Ipswich Town",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
@@ -980,7 +1194,27 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/2/leeds-united/overview",
+          "official_profile_slug": "leeds-united",
+          "official_profile_name_hint": "Leeds United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        },
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/leeds-united",
+          "official_profile_slug": "leeds-united",
+          "official_profile_name_hint": "Leeds United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 2,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a98fc755-4e2e-464e-818a-ca73537156a7",
@@ -1070,7 +1304,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/14/liverpool/overview",
+          "official_profile_slug": "liverpool",
+          "official_profile_name_hint": "Liverpool",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9c85f7e5-719d-40ee-a97f-fedf9886aaaa",
@@ -1115,7 +1361,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/43/manchester-city/overview",
+          "official_profile_slug": "manchester-city",
+          "official_profile_name_hint": "Manchester City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "375866db-1985-4698-8112-d0c5c3eabd5c",
@@ -1160,7 +1418,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/1/manchester-united/overview",
+          "official_profile_slug": "manchester-united",
+          "official_profile_name_hint": "Manchester United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
@@ -1205,7 +1475,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/middlesbrough",
+          "official_profile_slug": "middlesbrough",
+          "official_profile_name_hint": "Middlesbrough",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
@@ -1250,7 +1532,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/millwall",
+          "official_profile_slug": "millwall",
+          "official_profile_name_hint": "Millwall",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
@@ -1295,7 +1589,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/4/newcastle-united/overview",
+          "official_profile_slug": "newcastle-united",
+          "official_profile_name_hint": "Newcastle United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "6ad026e4-ca68-47df-ae59-d67c7e7cf918",
@@ -1340,7 +1646,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/norwich-city",
+          "official_profile_slug": "norwich-city",
+          "official_profile_name_hint": "Norwich City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "0b503094-f942-433f-8daa-355e4ace4912",
@@ -1385,7 +1703,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/17/nottingham-forest/overview",
+          "official_profile_slug": "nottingham-forest",
+          "official_profile_name_hint": "Nottingham Forest",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
@@ -1565,7 +1895,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/sheffield-united",
+          "official_profile_slug": "sheffield-united",
+          "official_profile_name_hint": "Sheffield United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
@@ -1700,7 +2042,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/56/sunderland/overview",
+          "official_profile_slug": "sunderland",
+          "official_profile_name_hint": "Sunderland",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
@@ -1790,7 +2144,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.premierleague.com/en/clubs/6/tottenham-hotspur/overview",
+          "official_profile_slug": "tottenham-hotspur",
+          "official_profile_name_hint": "Tottenham Hotspur",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "79f5db19-afe2-4c0e-9460-cbebe63b7e83",
@@ -1835,7 +2201,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/watford",
+          "official_profile_slug": "watford",
+          "official_profile_name_hint": "Watford",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "3b4ce79b-25ec-4e0c-b6c7-56ecb852542a",
@@ -2060,7 +2438,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_2/info",
+          "official_profile_slug": "AJ Auxerre",
+          "official_profile_name_hint": "AJ Auxerre",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "720af35b-dc07-49c0-81b8-9f614c6b29e3",
@@ -2105,7 +2495,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_9/info",
+          "official_profile_slug": "AS Monaco",
+          "official_profile_name_hint": "AS Monaco",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "441ff397-f2ba-4fea-89ab-aa90c7b408db",
@@ -2150,7 +2552,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_37/info",
+          "official_profile_slug": "Angers SCO",
+          "official_profile_name_hint": "Angers SCO",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "fd5858fb-eb09-4df0-9d3e-6fb1057f88e4",
@@ -2195,7 +2609,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_33/info",
+          "official_profile_slug": "ESTAC Troyes",
+          "official_profile_name_hint": "Troyes",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "76c400f6-1c52-4d10-875e-34a664d03466",
@@ -2240,7 +2666,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_7/info",
+          "official_profile_slug": "FC Lorient",
+          "official_profile_name_hint": "FC Lorient",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "3da9fab5-b5bb-4e20-aa8b-d8a0f3877c94",
@@ -2285,7 +2723,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_5/info",
+          "official_profile_slug": "Le Havre Athletic Club",
+          "official_profile_name_hint": "Havre AC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "fa73b65f-3567-4429-9a0f-87ddaf2cce3b",
@@ -2330,7 +2780,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_26/info",
+          "official_profile_slug": "Le Mans FC",
+          "official_profile_name_hint": "Le Mans FC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "374315d6-6b56-47be-8153-7c2ec0f0f402",
@@ -2375,7 +2837,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_158/info",
+          "official_profile_slug": "LOSC Lille",
+          "official_profile_name_hint": "LOSC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a91f66e2-17fc-4da0-b2ff-38dc85efd4a4",
@@ -2420,7 +2894,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_30/info",
+          "official_profile_slug": "OGC Nice",
+          "official_profile_name_hint": "OGC Nice",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "53c90815-c5a1-4166-b057-5b1bec82487c",
@@ -2465,7 +2951,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_159/info",
+          "official_profile_slug": "Olympique Lyonnais",
+          "official_profile_name_hint": "Olympique Lyonnais",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "11b38c45-4762-405f-9fe2-10e64ac969ea",
@@ -2510,7 +3008,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_1/info",
+          "official_profile_slug": "Olympique de Marseille",
+          "official_profile_name_hint": "Olympique de Marseille",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "c50ec01e-2460-48c9-9b44-35e48f8f9a4a",
@@ -2555,7 +3065,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_90/info",
+          "official_profile_slug": "Paris FC",
+          "official_profile_name_hint": "Paris FC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "b2d8a7c9-fbf3-4133-b263-1ea74c4c945c",
@@ -2600,7 +3122,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_13/info",
+          "official_profile_slug": "Paris Saint-Germain",
+          "official_profile_name_hint": "Paris Saint-Germain",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "1bc6668f-1ce9-4a8c-bbc4-f64098482ae6",
@@ -2645,7 +3179,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_15/info",
+          "official_profile_slug": "RC Strasbourg Alsace",
+          "official_profile_name_hint": "Strasbourg",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "1fc9f800-db84-44ef-9caa-bacd929d44b2",
@@ -2690,7 +3236,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_6/info",
+          "official_profile_slug": "RC Lens",
+          "official_profile_name_hint": "RC Lens",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "dcf052bb-e3ef-4988-9d47-b69fa15219c8",
@@ -2735,7 +3293,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_44/info",
+          "official_profile_slug": "Stade Brestois 29",
+          "official_profile_name_hint": "Stade Brestois",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "bc2d68f8-c4c5-4b4a-87b5-789e2d027735",
@@ -2780,7 +3350,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_14/info",
+          "official_profile_slug": "Stade Rennais FC",
+          "official_profile_name_hint": "Rennes",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "38270ee5-e2ff-48f5-836e-c904841858da",
@@ -2825,7 +3407,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_16/info",
+          "official_profile_slug": "Toulouse FC",
+          "official_profile_name_hint": "Toulouse FC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "95d2f8fa-ddb2-4dda-9112-f9225f959f8e",
@@ -2870,7 +3464,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-koeln",
+          "official_profile_slug": "1-fc-koeln",
+          "official_profile_name_hint": "1. FC Köln",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "51385187-c73f-4442-b7b9-0939c5508aae",
@@ -2915,7 +3521,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin",
+          "official_profile_slug": "1-fc-union-berlin",
+          "official_profile_name_hint": "1. FC Union Berlin",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "ee736309-3452-4841-af8d-ed772297d43a",
@@ -2960,7 +3578,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05",
+          "official_profile_slug": "1-fsv-mainz-05",
+          "official_profile_name_hint": "1. FSV Mainz 05",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "8d076167-326b-4a33-a2a0-34b4ea280b84",
@@ -3005,7 +3635,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen",
+          "official_profile_slug": "bayer-04-leverkusen",
+          "official_profile_name_hint": "Bayer 04 Leverkusen",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "80c796d8-41cd-428c-b8bd-cfa9b7797101",
@@ -3050,7 +3692,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/borussia-dortmund",
+          "official_profile_slug": "borussia-dortmund",
+          "official_profile_name_hint": "Borussia Dortmund",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "81bef8f6-d6c6-4ac6-afc4-c6f88b233558",
@@ -3095,7 +3749,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/borussia-moenchengladbach",
+          "official_profile_slug": "borussia-moenchengladbach",
+          "official_profile_name_hint": "Borussia Mönchengladbach",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "454e251c-4f9b-4a04-972d-dbb49364b9d6",
@@ -3140,7 +3806,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/eintracht-frankfurt",
+          "official_profile_slug": "eintracht-frankfurt",
+          "official_profile_name_hint": "Eintracht Frankfurt",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "50c0b605-6f9d-41ac-8d51-f1029eaafbbb",
@@ -3185,7 +3863,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-augsburg",
+          "official_profile_slug": "fc-augsburg",
+          "official_profile_name_hint": "FC Augsburg",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "238d50da-7222-43d4-89e9-647c0de2e8ff",
@@ -3230,7 +3920,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-bayern-muenchen",
+          "official_profile_slug": "fc-bayern-muenchen",
+          "official_profile_name_hint": "FC Bayern München",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "58d7b002-1167-4d71-9287-454ce0d8357e",
@@ -3275,7 +3977,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/fc-schalke-04",
+          "official_profile_slug": "fc-schalke-04",
+          "official_profile_name_hint": "FC Schalke 04",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a422bcc8-1e3f-4c92-a4fc-e7e65e08eb6a",
@@ -3320,7 +4034,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv",
+          "official_profile_slug": "hamburger-sv",
+          "official_profile_name_hint": "Hamburger SV",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "f2a24c26-4160-4310-8b8e-ef7843ffe97d",
@@ -3365,7 +4091,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig",
+          "official_profile_slug": "rb-leipzig",
+          "official_profile_name_hint": "RB Leipzig",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "b4927015-2cda-4e54-a10d-a6637cbf761e",
@@ -3410,7 +4148,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/sport-club-freiburg",
+          "official_profile_slug": "sport-club-freiburg",
+          "official_profile_name_hint": "Sport-Club Freiburg",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "33616e2c-bf3a-41d2-af0a-d10af38a701a",
@@ -3455,7 +4205,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/sc-paderborn-07",
+          "official_profile_slug": "sc-paderborn-07",
+          "official_profile_name_hint": "SC Paderborn 07",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "3291c736-bc82-40b7-a80f-d015ca77a2a9",
@@ -3500,7 +4262,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-elversberg",
+          "official_profile_slug": "sv-elversberg",
+          "official_profile_name_hint": "SV Elversberg",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "f6009d48-b4d0-4cd9-a92d-5f6db3247c5f",
@@ -3545,7 +4319,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+          "official_profile_slug": "sv-werder-bremen",
+          "official_profile_name_hint": "SV Werder Bremen",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a1cf2a2f-1215-482c-8b97-67da140f7169",
@@ -3590,7 +4376,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim",
+          "official_profile_slug": "tsg-hoffenheim",
+          "official_profile_name_hint": "TSG Hoffenheim",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "f374cd40-29c3-4397-8e16-c59e32ba2dce",
@@ -3635,7 +4433,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bundesliga.com/en/bundesliga/clubs/vfb-stuttgart",
+          "official_profile_slug": "vfb-stuttgart",
+          "official_profile_name_hint": "VfB Stuttgart",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
@@ -4637,7 +5447,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/ado-den-haag/",
+          "official_profile_slug": "ado-den-haag",
+          "official_profile_name_hint": "ADO Den Haag",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "39dbf8e0-c443-4609-8a52-1c268fb8bf7e",
@@ -4682,7 +5504,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/ajax/",
+          "official_profile_slug": "ajax",
+          "official_profile_name_hint": "Ajax",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "399e1241-75f3-453b-9b30-d2a48f2e1bea",
@@ -4727,7 +5561,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/az/",
+          "official_profile_slug": "az",
+          "official_profile_name_hint": "AZ",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "467df463-7cac-4fcd-831e-5c7e7361c221",
@@ -4772,7 +5618,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/fc-groningen/",
+          "official_profile_slug": "fc-groningen",
+          "official_profile_name_hint": "FC Groningen",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "5b45ca23-166c-4227-a202-6bc5b3d8ba7d",
@@ -4817,7 +5675,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/fc-twente/",
+          "official_profile_slug": "fc-twente",
+          "official_profile_name_hint": "FC Twente",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "ea4e3c75-791d-4a1d-b5ca-bd32465fa4f9",
@@ -4862,7 +5732,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/fc-utrecht/",
+          "official_profile_slug": "fc-utrecht",
+          "official_profile_name_hint": "FC Utrecht",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "64f6a05f-227d-44b0-9572-73cf9b78e630",
@@ -4907,7 +5789,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/feyenoord/",
+          "official_profile_slug": "feyenoord",
+          "official_profile_name_hint": "Feyenoord",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "96442635-ce51-43f3-913b-e3566126575f",
@@ -4952,7 +5846,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/fortuna-sittard/",
+          "official_profile_slug": "fortuna-sittard",
+          "official_profile_name_hint": "Fortuna Sittard",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "b6bc01a4-37d4-427c-9dae-a4d38a4c1a1f",
@@ -4997,7 +5903,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/go-ahead-eagles/",
+          "official_profile_slug": "go-ahead-eagles",
+          "official_profile_name_hint": "Go Ahead Eagles",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "157b1e89-0eda-4fa8-9638-ff2a31565273",
@@ -5042,7 +5960,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/nec/",
+          "official_profile_slug": "nec",
+          "official_profile_name_hint": "N.E.C. Nijmegen",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "b9b06f97-250e-4c8d-a6e1-a0f87fa33db6",
@@ -5087,7 +6017,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/pec-zwolle/",
+          "official_profile_slug": "pec-zwolle",
+          "official_profile_name_hint": "PEC Zwolle",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "8b9932e0-e29f-45fa-8eca-da76401503fc",
@@ -5132,7 +6074,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/psv/",
+          "official_profile_slug": "psv",
+          "official_profile_name_hint": "PSV",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
@@ -5177,7 +6131,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/excelsior/",
+          "official_profile_slug": "excelsior",
+          "official_profile_name_hint": "Excelsior Rotterdam",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9fa2b0e8-5c48-4262-8289-25f3f1472436",
@@ -5222,7 +6188,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/cambuur/",
+          "official_profile_slug": "cambuur",
+          "official_profile_name_hint": "SC Cambuur",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "fc4110e1-e507-4d56-9b1d-7214672690e0",
@@ -5267,7 +6245,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/sc-heerenveen/",
+          "official_profile_slug": "sc-heerenveen",
+          "official_profile_name_hint": "sc Heerenveen",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9922a55a-e30d-48d1-8256-79d4e32956af",
@@ -5312,7 +6302,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/sparta-rotterdam/",
+          "official_profile_slug": "sparta-rotterdam",
+          "official_profile_name_hint": "Sparta Rotterdam",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "06ba13c9-24a9-4aa3-8534-8b2ca8d122c1",
@@ -5357,7 +6359,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/telstar/",
+          "official_profile_slug": "telstar",
+          "official_profile_name_hint": "Telstar",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d1b22d57-2998-497d-a4ea-13de65291e06",
@@ -5402,7 +6416,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://eredivisie.nl/competitie/clubs/willem-ii/",
+          "official_profile_slug": "willem-ii",
+          "official_profile_name_hint": "Willem II",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
@@ -6271,7 +7297,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/athletic-club/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Athletic Club",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "45643355-cc06-4f2e-9aa0-ce7d7cdbc8d2",
@@ -6316,7 +7354,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/c-a-osasuna/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "CA Osasuna",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "1ca4ed28-ad83-4b78-a3d0-87e854c22c74",
@@ -6361,7 +7411,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/atletico-de-madrid/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Atlético de Madrid",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "457fb406-6c7a-401f-ad60-9074001514ff",
@@ -6406,7 +7468,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/d-alaves/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Deportivo Alavés",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "12f7e20a-9932-4a7c-a652-246ff3b789a6",
@@ -6451,7 +7525,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/elche-c-f/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Elche CF",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "31c7718d-45ad-4d93-b312-e5629727afcc",
@@ -6496,7 +7582,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/fc-barcelona/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "FC Barcelona",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d65f016a-fd6e-47df-9955-2620fdab1036",
@@ -6541,7 +7639,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/getafe-cf/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Getafe CF",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "16e7464e-15ef-43e7-97e4-36cee45b8097",
@@ -6586,7 +7696,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/levante-ud/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Levante UD",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "0ec11fd6-7c08-4b82-af1a-5a783ad3f982",
@@ -6631,7 +7753,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/malaga-cf/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Málaga CF",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
@@ -6696,7 +7830,19 @@
         }
       ],
       "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve distinction between club and SAD corporate entity",
-      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation",
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/rc-celta/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Celta",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
@@ -6761,7 +7907,19 @@
         }
       ],
       "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve full legal entity and diacritic/location naming in alias evidence",
-      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation",
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/rc-deportivo/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "RC Deportivo",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
@@ -6806,7 +7964,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/rcd-espanyol/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "RCD Espanyol de Barcelona",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "df223ee9-fa1d-47fa-a76c-ccff68fc1478",
@@ -6851,7 +8021,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/rayo-vallecano/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Rayo Vallecano",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "4a39c50f-51d5-4389-8cb9-d406cdcf7a42",
@@ -6896,7 +8078,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/real-betis/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Real Betis",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "019214b7-8f04-406a-8348-442d89df3f2c",
@@ -6941,7 +8135,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/real-madrid/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Real Madrid",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
@@ -7011,7 +8217,19 @@
         }
       ],
       "official_identity_assessment": "official_display_name_and_club_legal_entity_supported; punctuation/abbreviation variant is explicit, keep legal entity scope documented",
-      "official_evidence_review_status": "pending_manual_reviewer_confirmation"
+      "official_evidence_review_status": "pending_manual_reviewer_confirmation",
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/r-racing-club/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "R. Racing Club",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
@@ -7056,7 +8274,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/real-sociedad/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Real Sociedad",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "75aa65b6-1ed1-4091-9efe-7c259de83675",
@@ -7101,7 +8331,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/sevilla-fc/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Sevilla FC",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "da333628-6316-4294-81fe-574be50207fd",
@@ -7146,7 +8388,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/valencia-cf/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Valencia CF",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "07e2da74-ec1b-4fd6-a798-9bf68b8d56d3",
@@ -7191,7 +8445,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.laliga.com/en-US/clubs/villarreal-cf/squad",
+          "official_profile_slug": "squad",
+          "official_profile_name_hint": "Villarreal CF",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     }
   ],
   "official_evidence_packet": "data/identity/openfootball_seed_2026-11-29/official_club_profile_evidence_review.v1.json",
@@ -7201,5 +8467,27 @@
     "aliases_accepted": 0,
     "memberships_confirmed": 0,
     "provider_links_created": 0
+  },
+  "official_profile_reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
+  "official_profile_reference_integration": {
+    "profile_pages_extracted": 107,
+    "candidate_references_attached": 106,
+    "distinct_candidate_teams_covered": 103,
+    "candidate_teams_without_profile_reference": 53,
+    "unmatched_or_ambiguous_profiles": [
+      {
+        "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/oxford-united",
+        "official_profile_slug": "oxford-united",
+        "official_profile_name_hint": "Oxford United",
+        "match_status": "unmatched",
+        "candidate_match_count": 0
+      }
+    ],
+    "identity_decisions_made": 0,
+    "aliases_accepted": 0,
+    "memberships_confirmed": 0,
+    "provider_links_created": 0,
+    "official_evidence_source_counts_changed": false,
+    "independent_source_families_changed": false
   }
 }
