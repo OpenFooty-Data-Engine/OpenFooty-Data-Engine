@@ -172,15 +172,32 @@ class APINinjasClient(_JSONClient):
         "scottishpremiership", "superlig", "saudiproleague",
         "worldcup", "afcon",
     )
-    # Exact 20-competition OpenFooty registry; MLS remains available in the
-    # generic provider trial but is not part of this project's target matrix.
-    PROJECT_TARGET_COMPETITIONS = (
-        "epl", "championship", "laliga", "laliga2", "bundesliga",
-        "bundesliga2", "seriea", "serieb", "ligue1", "ligue2",
-        "ucl", "uel", "uecl", "eredivisie", "primeiraliga",
-        "scottishpremiership", "superlig", "saudiproleague",
-        "worldcup", "afcon",
-    )
+    # Explicit provider-code mapping for every competition in
+    # config/target_competitions.toml. Keep this mapping in sync with that
+    # canonical project inventory; tests compare the key set to the registry.
+    PROJECT_COMPETITION_CODES = {
+        "eng-premier-league": "epl",
+        "eng-championship": "championship",
+        "esp-la-liga": "laliga",
+        "esp-segunda-division": "laliga2",
+        "de-bundesliga": "bundesliga",
+        "de-2-bundesliga": "bundesliga2",
+        "it-serie-a": "seriea",
+        "it-serie-b": "serieb",
+        "fr-ligue-1": "ligue1",
+        "fr-ligue-2": "ligue2",
+        "uefa-champions-league": "ucl",
+        "uefa-europa-league": "uel",
+        "uefa-conference-league": "uecl",
+        "nl-eredivisie": "eredivisie",
+        "pt-primeira-liga": "primeiraliga",
+        "sco-premiership": "scottishpremiership",
+        "tr-super-lig": "superlig",
+        "saudi-pro-league": "saudiproleague",
+        "fifa-world-cup": "worldcup",
+        "afcon": "afcon",
+    }
+    PROJECT_TARGET_COMPETITIONS = tuple(PROJECT_COMPETITION_CODES.values())
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
         key = api_key or os.getenv("API_NINJAS_API_KEY")
