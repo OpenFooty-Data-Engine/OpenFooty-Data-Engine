@@ -26,7 +26,7 @@ from .fixture_readiness_evidence import (
 )
 from .identity_registry import IDENTITY_REGISTRY_VERSION
 from .prediction_contract_v2 import validate_prediction_response_v2
-from .prediction_data_adapter import _kickoff_utc, _status
+from .prediction_data_adapter import _kickoff_utc
 from .prediction_request import validate_request
 
 CONTRACT_VERSION = "openfooty-prediction-data-v2"
@@ -346,6 +346,7 @@ def main() -> int:
     parser.add_argument("--schedule-evidence", required=True)
     parser.add_argument("--freshness-limit-hours", type=float, required=True)
     parser.add_argument("--output", default="prediction_data_response_v2.json")
+    parser.add_argument("--snapshot-error", default="")
     args = parser.parse_args()
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
     metadata = {
@@ -353,15 +354,27 @@ def main() -> int:
         "artifact_id": os.environ.get("SNAPSHOT_ARTIFACT_ID"),
         "head_sha": os.environ.get("SNAPSHOT_HEAD_SHA"),
     }
-    response = build_prediction_response_v2(
-        request,
-        data_dir=args.data_dir,
-        team_registry_path=args.team_registry,
-        fixture_registry_path=args.fixture_registry,
-        schedule_evidence_path=args.schedule_evidence,
-        freshness_limit_hours=args.freshness_limit_hours,
-        snapshot_metadata=metadata,
-    )
+    if args.snapshot_error.strip():
+        stamp = _stamp(datetime.now(timezone.utc))
+        response = _base_response(
+            request["request_id"], stamp, status="ERROR",
+            blockers=["retained_snapshot_unavailable_or_invalid"],
+            missing=["canonical_snapshot"],
+        )
+        response["error"] = {
+            "code": "NO_VALID_CANONICAL_SNAPSHOT",
+            "message": args.snapshot_error.strip(),
+        }
+    else:
+        response = build_prediction_response_v2(
+            request,
+            data_dir=args.data_dir,
+            team_registry_path=args.team_registry,
+            fixture_registry_path=args.fixture_registry,
+            schedule_evidence_path=args.schedule_evidence,
+            freshness_limit_hours=args.freshness_limit_hours,
+            snapshot_metadata=metadata,
+        )
     Path(args.output).write_text(json.dumps(response, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(response, indent=2))
     return 0
