@@ -32,11 +32,14 @@ COMPETITION_TARGETS = {
     "nl-eredivisie": {"names": ["Eredivisie"], "country": "Netherlands"},
     "pt-primeira-liga": {"names": ["Primeira Liga", "Liga Portugal"], "country": "Portugal"},
 }
+# Complete provider-ID namespace set from the pinned Reep v0 teams.csv header.
+# Wikidata is emitted separately as wikidata_qid, not duplicated as a provider ID.
 PROVIDER_FIELDS = (
-    "key_wikidata", "key_transfermarkt", "key_fbref", "key_soccerway", "key_opta",
-    "key_kicker", "key_flashscore", "key_sofascore", "key_soccerbase", "key_uefa",
+    "key_transfermarkt", "key_fbref", "key_soccerway", "key_opta", "key_kicker",
+    "key_flashscore", "key_sofascore", "key_soccerbase", "key_uefa",
     "key_footballdatabase_eu", "key_worldfootball", "key_espn", "key_playmakerstats",
     "key_clubelo", "key_sportmonks", "key_api_football", "key_sofifa", "key_fotmob",
+    "key_thesportsdb", "key_understat", "key_opta_numeric", "key_capology",
 )
 
 
