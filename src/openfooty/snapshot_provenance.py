@@ -31,6 +31,10 @@ def build_source_snapshot(
         raise ValueError("snapshot status must be validated, unavailable or invalid")
     if age_hours is not None and age_hours < 0:
         raise ValueError("snapshot age_hours cannot be negative")
+    if status == "validated" and reason is not None:
+        raise ValueError("validated snapshot provenance cannot include a rejection reason")
+    if status != "validated" and not reason:
+        raise ValueError("unavailable or invalid snapshot provenance requires a reason")
     if status == "validated" and not all(
         (run_id, head_sha, created_at_utc, updated_at_utc, artifact_id, artifact_name)
     ):
