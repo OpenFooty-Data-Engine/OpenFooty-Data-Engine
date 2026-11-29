@@ -57,6 +57,27 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         )
         if not required:
             raise PredictionContractV2Error("selection_ready contradicts fixture evidence fields")
+    home_away = response.get("home_away_evidence")
+    if home_away is not None:
+        from .home_away_evidence import validate_home_away_performance_evidence
+
+        try:
+            validate_home_away_performance_evidence(home_away)
+        except ValueError as error:
+            raise PredictionContractV2Error(f"home/away evidence is invalid: {error}") from error
+        if not isinstance(fixture, dict):
+            raise PredictionContractV2Error("home/away evidence requires a fixture envelope")
+        identity = fixture.get("canonical_identity") or {}
+        target = home_away["target_fixture"]
+        if (
+            target["canonical_fixture_id"] != identity.get("fixture_id")
+            or target["canonical_home_team_id"] != identity.get("home_team_id")
+            or target["canonical_away_team_id"] != identity.get("away_team_id")
+            or target["competition_id"] != fixture.get("competition_id")
+            or target["season_id"] != fixture.get("season_id")
+            or target["kickoff_at_utc"] != (fixture.get("kickoff") or {}).get("kickoff_at_utc")
+        ):
+            raise PredictionContractV2Error("home/away evidence does not match v2 fixture identity")
     profiles = response.get("team_profiles")
     if not isinstance(profiles, dict):
         raise PredictionContractV2Error("team_profiles must be an object")

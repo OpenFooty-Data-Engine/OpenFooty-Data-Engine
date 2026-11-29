@@ -100,6 +100,9 @@ def _team_evidence(
                 raise HomeAwayEvidenceError("history provenance rows must be objects")
             source_id = str(source.get("source_id") or "").strip()
             source_record_id = str(source.get("source_record_id") or "").strip()
+            if not source_record_id and evidence_index == 0:
+                # The retained fixture row source_fixture_id is its exact native record key.
+                source_record_id = fixture_id
             source_url = str(source.get("source_url") or "").strip()
             if not source_id or not source_record_id or not source_url.startswith("https://"):
                 raise HomeAwayEvidenceError("history provenance requires source IDs and HTTPS URLs")
@@ -194,10 +197,12 @@ def build_home_away_performance_evidence(
 def validate_home_away_performance_evidence(
     payload: Mapping[str, Any],
 ) -> dict[str, Any]:
-    """Validate schema and cross-field invariants without changing the evidence."""
+    """Validate schema, identities, chronology, provenance and aggregates."""
     import json
     from pathlib import Path
 
+    if not isinstance(payload, Mapping):
+        raise HomeAwayEvidenceError("home/away evidence must be an object")
     schema_path = (
         Path(__file__).resolve().parents[2]
         / "contracts"
@@ -212,7 +217,16 @@ def validate_home_away_performance_evidence(
         error = errors[0]
         path = ".".join(str(part) for part in error.absolute_path) or "<root>"
         raise HomeAwayEvidenceError(f"Schema validation failed at {path}: {error.message}")
+
     target = payload["target_fixture"]
+    target_kickoff = _instant(target["kickoff_at_utc"], "target kickoff")
+    if not str(target["source_url"]).startswith("https://"):
+        raise HomeAwayEvidenceError("target fixture provenance requires an HTTPS URL")
+    if _instant(target["retrieved_at_utc"], "target fixture retrieval") >= target_kickoff:
+        raise HomeAwayEvidenceError("target fixture retrieval must predate kickoff")
+    if target["canonical_home_team_id"] == target["canonical_away_team_id"]:
+        raise HomeAwayEvidenceError("target home and away canonical team IDs must differ")
+
     for side, role, team_id in (
         ("home_team", "home", target["canonical_home_team_id"]),
         ("away_team", "away", target["canonical_away_team_id"]),
@@ -220,22 +234,61 @@ def validate_home_away_performance_evidence(
         team = payload[side]
         if team["target_role"] != role or team["canonical_team_id"] != team_id:
             raise HomeAwayEvidenceError(f"{side} identity/role does not match target fixture")
+        count = len(team["matches"])
+        if team["history_match_count"] != count:
+            raise HomeAwayEvidenceError(f"{side} history count does not match serialized matches")
+        if team["history_complete"] is not (count == 10):
+            raise HomeAwayEvidenceError(f"{side} history completeness contradicts match count")
+        seen: set[str] = set()
+        previous: datetime | None = None
         for match in team["matches"]:
+            fixture_id = match["source_fixture_id"]
+            if fixture_id in seen:
+                raise HomeAwayEvidenceError(f"{side} history contains duplicate fixture IDs")
+            seen.add(fixture_id)
+            kickoff = _instant(match["kickoff_at_utc"], "history kickoff")
+            if kickoff >= target_kickoff:
+                raise HomeAwayEvidenceError(f"{side} history contains same-time or future match")
+            if previous is not None and kickoff <= previous:
+                raise HomeAwayEvidenceError(f"{side} history must be strictly chronological")
+            previous = kickoff
+            if (
+                match["competition_id"] != target["competition_id"]
+                or match["season_id"] != target["season_id"]
+            ):
+                raise HomeAwayEvidenceError(
+                    f"{side} history crosses the declared competition/season scope"
+                )
+            if match["canonical_opponent_id"] == team_id:
+                raise HomeAwayEvidenceError(f"{side} history opponent identity equals the team")
             expected_points = (
                 3 if match["goals_for"] > match["goals_against"]
                 else 1 if match["goals_for"] == match["goals_against"] else 0
             )
-            if match["points"] != expected_points:
-                raise HomeAwayEvidenceError(f"{side} match points contradict score")
+            expected_outcome = "W" if expected_points == 3 else "D" if expected_points == 1 else "L"
+            if match["points"] != expected_points or match["outcome"] != expected_outcome:
+                raise HomeAwayEvidenceError(f"{side} match outcome/points contradict score")
             roles = [row["evidence_role"] for row in match["source_provenance"]]
             if roles[:2] != ["fixture", "result"]:
-                raise HomeAwayEvidenceError(f"{side} match must preserve fixture and result provenance")
+                raise HomeAwayEvidenceError(
+                    f"{side} match must preserve fixture and result provenance"
+                )
+            for source in match["source_provenance"]:
+                if not str(source["source_url"]).startswith("https://"):
+                    raise HomeAwayEvidenceError("history provenance requires HTTPS source URLs")
+                if _instant(source["retrieved_at_utc"], "history evidence retrieval") >= target_kickoff:
+                    raise HomeAwayEvidenceError(
+                        f"{side} evidence was retrieved at or after target kickoff"
+                    )
         for venue in ("home_venue", "away_venue"):
-            rows = [match for match in team["matches"] if match["venue"] == venue.removesuffix("_venue")]
-            summary = team[venue]
-            expected = _summary(rows)
-            if summary != expected:
-                raise HomeAwayEvidenceError(f"{side} {venue} summary contradicts match evidence")
+            rows = [
+                match for match in team["matches"]
+                if match["venue"] == venue.removesuffix("_venue")
+            ]
+            if team[venue] != _summary(rows):
+                raise HomeAwayEvidenceError(
+                    f"{side} {venue} summary contradicts match evidence"
+                )
     if payload["history_policy"]["model_score_computed"] is not False:
         raise HomeAwayEvidenceError("home/away evidence must not contain a model score")
     return dict(payload)

@@ -132,6 +132,7 @@ def _base_response(
         },
         "prediction_action_ready": False,
         "team_profiles": {"home": None, "away": None},
+        "home_away_evidence": None,
         "diagnostics": {
             "missing_fields": sorted(set(missing or [])),
             "invalid_observations": [],
@@ -393,6 +394,60 @@ def build_prediction_response_v2(
             "team_profiles.home.reviewed_canonical_team_identity_or_kickoff",
             "team_profiles.away.reviewed_canonical_team_identity_or_kickoff",
         ])
+
+    # The home/away component is a descriptive evidence projection only.
+    # It is emitted only when the target fixture has reviewed canonical IDs
+    # and both side profiles were built from approved source links.
+    if (
+        identity["identity_status"] == "evidence_reviewed"
+        and identity["canonical_fixture_id"]
+        and identity["canonical_home_team_id"]
+        and identity["canonical_away_team_id"]
+        and response["team_profiles"]["home"] is not None
+        and response["team_profiles"]["away"] is not None
+        and kickoff
+        and source_url
+        and provenance_retrieved
+    ):
+        from .home_away_evidence import (
+            HomeAwayEvidenceError,
+            build_home_away_performance_evidence,
+        )
+
+        home_away_target = {
+            "canonical_fixture_id": identity["canonical_fixture_id"],
+            "source_id": source_fixture["source_id"],
+            "source_fixture_id": source_fixture["fixture_id"],
+            "source_record_hash": source_fixture["record_hash"],
+            "source_url": source_url,
+            "retrieved_at_utc": provenance_retrieved,
+            "competition_id": source_fixture["competition_id"],
+            "season_id": source_fixture["season_id"],
+            "kickoff_at_utc": kickoff,
+            "canonical_home_team_id": identity["canonical_home_team_id"],
+            "canonical_away_team_id": identity["canonical_away_team_id"],
+        }
+        try:
+            response["home_away_evidence"] = build_home_away_performance_evidence(
+                home_away_target,
+                response["team_profiles"]["home"],
+                response["team_profiles"]["away"],
+            )
+        except HomeAwayEvidenceError as error:
+            response["diagnostics"]["missing_fields"].append(
+                "home_away_evidence.validated_canonical_history_profiles"
+            )
+            response["diagnostics"]["invalid_observations"].append({
+                "field": "home_away_evidence",
+                "reason": str(error),
+            })
+            response["diagnostics"]["blockers"].append(
+                "home_away_evidence_failed_validation"
+            )
+    else:
+        response["diagnostics"]["missing_fields"].append(
+            "home_away_evidence.reviewed_fixture_identity_or_team_profiles"
+        )
 
     response["diagnostics"]["missing_fields"] = sorted(set(response["diagnostics"]["missing_fields"]))
     response["diagnostics"]["blockers"] = sorted(set(response["diagnostics"]["blockers"]))

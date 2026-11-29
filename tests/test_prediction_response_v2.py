@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import csv
 import json
+
+import pytest
 from datetime import datetime
 from pathlib import Path
 
@@ -11,6 +13,10 @@ from openfooty.canonical_fixture_identity import FIXTURE_IDENTITY_REGISTRY_VERSI
 from openfooty.fixture_readiness_evidence import SCHEDULE_EVIDENCE_REGISTRY_VERSION
 from openfooty.identity_registry import IDENTITY_REGISTRY_VERSION
 from openfooty.prediction_response_v2 import build_prediction_response_v2
+from openfooty.prediction_contract_v2 import (
+    PredictionContractV2Error,
+    validate_prediction_response_v2,
+)
 
 NOW = "2026-11-29T18:00:00Z"
 HOME = "10000000-0000-4000-8000-000000000001"
@@ -210,6 +216,12 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
     }
     assert response["fixture"]["source_identity"]["source_fixture_id"] == "legacy-fixture-1"
     assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v1"
+    assert response["home_away_evidence"]["home_team"]["history_match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["history_match_count"] == 0
+    assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["home_team"]["away_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["history_policy"]["model_score_computed"] is False
     assert response["prediction_action_ready"] is False
     assert response["model_readiness"]["status"] == "blocked"
     assert response["team_profiles"]["home"]["canonical_team_id"] == HOME
@@ -304,5 +316,24 @@ def test_complete_engine_response_contains_ten_verified_histories_for_both_teams
         assert all(row["statistics"] == {"shots": float(10 + index)} for index, row in enumerate(profile["recent_matches"], 1))
 
     assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["home_away_evidence"] is not None, response["diagnostics"]["invalid_observations"]
+    assert response["home_away_evidence"]["home_team"]["history_match_count"] == 10
+    assert response["home_away_evidence"]["away_team"]["history_match_count"] == 10
+    assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 10
+    assert response["home_away_evidence"]["home_team"]["away_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["home_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["away_venue"]["match_count"] == 10
+    assert response["home_away_evidence"]["history_policy"]["model_score_computed"] is False
     assert response["prediction_action_ready"] is False
     assert response["model_readiness"]["status"] == "blocked"
+
+
+
+def test_embedded_home_away_evidence_is_bound_to_exact_v2_fixture_identity(tmp_path, monkeypatch):
+    response = build(
+        tmp_path, monkeypatch, include_registries=True,
+    )
+    assert response["home_away_evidence"] is not None
+    response["home_away_evidence"]["target_fixture"]["canonical_home_team_id"] = AWAY
+    with pytest.raises(PredictionContractV2Error, match="home/away evidence is invalid"):
+        validate_prediction_response_v2(response)
