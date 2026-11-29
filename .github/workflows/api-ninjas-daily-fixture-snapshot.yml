@@ -33,10 +33,12 @@ jobs:
       - name: Collect one-day snapshot across 20 project competition codes
         env:
           API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
+          MATCH_DATE_INPUT: ${{ inputs.match_date }}
         run: |
-          match_date="$(date -u +%F)"
-          if [ -n "${{ inputs.match_date }}" ]; then
-            match_date="${{ inputs.match_date }}"
+          match_date="${MATCH_DATE_INPUT:-$(date -u +%F)}"
+          if [[ ! "$match_date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "match_date must use YYYY-MM-DD format" >&2
+            exit 2
           fi
           python scripts/qualify_api_trials.py \
             --providers api_ninjas \
@@ -58,7 +60,19 @@ jobs:
           report = json.loads(path.read_text(encoding="utf-8"))
           probe = report.get("api_ninjas", {})
           observations = probe.get("observations", [])
-          competitions = sorted({str(row.get("league")) for row in observations})
+          requested_codes = set(probe.get("competition_codes_requested", []))
+          queried_codes = {
+              code
+              for day in probe.get("by_date", {}).values()
+              for code in day
+          }
+          codes_with_observations = sorted({
+              str(row.get("league")) for row in observations if row.get("league")
+          })
+          codes_queried_without_observations = sorted(
+              queried_codes - set(codes_with_observations)
+          )
+          codes_not_queried = sorted(requested_codes - queried_codes)
           lines = [
               "# API Ninjas daily fixture snapshot",
               "",
@@ -68,7 +82,9 @@ jobs:
               f"- Requests attempted: {probe.get('requests_attempted', 0)} / 20 maximum",
               f"- Fixture observations: {probe.get('observation_count', 0)}",
               f"- Unique provider fixture IDs: {probe.get('unique_provider_fixture_ids', 0)}",
-              f"- Competitions with observations: {len(competitions)} / 20",
+              f"- Competitions with observations: {len(codes_with_observations)} / 20",
+              f"- Competitions queried without observations: {len(codes_queried_without_observations)}",
+              f"- Competitions not queried: {len(codes_not_queried)}",
               f"- Date mismatches: {probe.get('qualification_checks', {}).get('date_mismatches', 'not reported')}",
               f"- Missing/non-UTC kickoffs: {probe.get('qualification_checks', {}).get('missing_or_non_utc_kickoffs', 'not reported')}",
               f"- Missing team IDs: {probe.get('qualification_checks', {}).get('missing_home_or_away_team_ids', 'not reported')}",
@@ -77,14 +93,17 @@ jobs:
               "",
               "## Competition codes with observations",
               "",
-              *[f"- {code}" for code in competitions],
+              *[f"- {code}" for code in codes_with_observations],
               "",
-              "## Competition codes with no observations",
+              "## Queried competition codes with no observations",
               "",
-              *[f"- {code}" for code in sorted(set(probe.get('by_date', {}).get(next(iter(probe.get('by_date', {})), ''), {})) - set(competitions))],
+              *[f"- {code}" for code in codes_queried_without_observations],
+              "",
+              "## Competition codes not queried",
+              "",
+              *[f"- {code}" for code in codes_not_queried],
           ]
           Path("diagnostics/api_ninjas_daily_snapshot.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-          Path("diagnostics/api_ninjas_daily_snapshot.md").read_text(encoding="utf-8")
           print("\n".join(lines))
           PY
           if [ -s diagnostics/api_ninjas_daily_snapshot.md ]; then
