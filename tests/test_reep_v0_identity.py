@@ -61,3 +61,23 @@ def test_build_candidate_report_emits_exact_alias_and_fuzzy_evidence_without_acc
     assert report["summary"]["provider_links_created"] == 0
     assert report["competition_crosswalk_candidates"]["eng-pl"]["candidate_matches"][0]["reep_v0_competition_id"] == "RPL"
     assert report["season_crosswalk_candidates"]["eng-pl:2026-27"]["candidate_matches"][0]["reep_v0_season_id"] == "RS1"
+
+
+def test_team_aliases_join_by_reep_id_when_wikidata_qid_is_blank():
+    teams = [
+        {"reep_id": "reep_t1", "key_wikidata": "", "name": "FC Barcelona", "country": "Spain", "key_espn": "83"},
+    ]
+    names = [
+        {"reep_id": "reep_t1", "key_wikidata": "", "name": "FC Barcelona", "alias": "Barcelona Football Club"},
+    ]
+    candidates = {
+        "source_artifact_sha256": "abc123",
+        "rows": [
+            {"canonical_team_id": "c1", "legacy_team_id": "l1", "candidate_name": "Barcelona Football Club", "official_list_name": "Barcelona Football Club", "competition_id": "es-laliga", "season_id": "es-laliga:2026-27"},
+        ],
+    }
+    report = build_candidate_report(teams, names, [], [], candidates, {"meta": {}, "files": {}})
+    row = report["rows"][0]
+    assert row["candidate_match_status"] == "EXACT_OR_ALIAS_NAME_COUNTRY_CANDIDATE"
+    assert row["candidate_matches"][0]["match_methods"][0]["method"] == "exact_alias"
+    assert row["candidate_matches"][0]["provider_ids"]["key_espn"] == "83"
