@@ -2,15 +2,15 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-29T15:05:54Z",
+  "generated_at_utc": "2026-11-29T15:22:35Z",
   "baseline_ref": "main",
   "baseline_commit": "84f468e5097d6bd2ebc4992a335da2c7f0e227e4",
-  "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. Under the project owner's rule, public visibility is blanket permission for all intended project uses, including public redistribution and commercial deployment; source switches gate network retrieval only, while record-level quality and model readiness remain separate.",
+  "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. Under the project owner's rule, public visibility is blanket permission for all intended project uses, including public redistribution and commercial deployment; source switches gate network retrieval only, while record-level quality and model readiness remain separate. The matrix also records owner-authorized credentialed sources and source-specific operation exclusions.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",
     "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
-    "model_use": "Publicly visible data has blanket permission for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use under the project owner's rule. Source lifecycle labels and activity-permission fields do not create permission vetoes for public sources. Network source switches gate new retrieval only; they do not block offline use. Record-level quality, provenance, freshness, identity, lifecycle, leakage and model-readiness checks determine which data is technically suitable for each use.",
+    "model_use": "Publicly visible data has blanket permission for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use under the project owner's rule. Source lifecycle labels and activity-permission fields do not create permission vetoes for public sources. Network source switches gate new retrieval only; they do not block offline use. Record-level quality, provenance, freshness, identity, lifecycle, leakage and model-readiness checks determine which data is technically suitable for each use. Credentialed sources may use the same activities when owner_authorized_use is explicitly true and configured credentials are available; excluded_operations remain enforced as technical scope controls.",
     "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
   },
   "sources": [
@@ -21,7 +21,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -34,7 +34,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -316,7 +318,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -329,7 +331,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "AFCON 2027 qualifier groups",
@@ -540,7 +544,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -553,7 +557,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "source_declared_terms": [
         "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Terms permit use in own products and analysis but prohibit raw feed resale; public redistribution and commercial deployment require separate review."
@@ -566,7 +572,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -579,7 +585,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -867,7 +875,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -880,7 +888,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "official World Cup fixtures",
@@ -981,7 +991,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_INTERNAL_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -994,7 +1004,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "upcoming_fixtures",
@@ -1100,7 +1112,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1113,7 +1125,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "completed_match_results",
@@ -1319,7 +1333,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1332,7 +1346,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "source_declared_terms": []
     },
@@ -1343,7 +1359,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1356,7 +1372,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "player_ids",
@@ -1586,7 +1604,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1599,7 +1617,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "source_declared_terms": []
     },
@@ -1610,7 +1630,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1623,7 +1643,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "2026/27 Serie B fixtures",
@@ -1675,7 +1697,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1688,7 +1710,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "2026/27 Ligue 2 fixture calendar",
@@ -1738,7 +1762,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1751,7 +1775,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -2234,7 +2260,9 @@
           "prediction": false,
           "redistribution": false,
           "commercial_use": false
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2405,7 +2433,7 @@
         "enabled": true,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2418,7 +2446,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "current_season_fixtures",
@@ -2844,7 +2874,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2857,7 +2887,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "candidate_fixtures",
@@ -2935,7 +2967,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2948,7 +2980,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "completed FIFA World Cup fixtures",
@@ -3055,7 +3089,7 @@
         "enabled": false,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory. Source metadata retained: ODbL 1.0, API fair-use, attribution and share-alike notes; these do not create a project permission veto.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3068,7 +3102,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -3202,7 +3238,9 @@
         "https://api.openligadb.de/getmatchdata/uecl2026/2026",
         "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0"
       ],
-      "source_declared_terms": []
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): OpenLigaDB publishes its data under ODbL 1.0, a share-alike database licence, and documents API fair-use terms. Retained as metadata; the separate network switch remains retired for technical/reliability reasons."
+      ]
     },
     {
       "source_id": "openplay",
@@ -3211,7 +3249,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3224,7 +3262,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "football_data_compilation; exact competition and data-type scope requires source-specific verification"
@@ -3284,7 +3324,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3297,7 +3337,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "historical_matches",
@@ -3535,7 +3577,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3548,7 +3590,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "2026/27 Segunda División fixture calendar",
@@ -3600,7 +3644,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3613,7 +3657,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "2026/27 Saudi Pro League fixtures",
@@ -3697,7 +3743,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3710,7 +3756,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -3800,7 +3848,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3813,7 +3861,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "current_season_fixtures_and_results",
@@ -3914,7 +3964,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3927,7 +3977,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4129,7 +4181,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4142,7 +4194,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4213,7 +4267,7 @@
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4226,7 +4280,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "competition_season_metadata",
@@ -4389,7 +4445,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4402,7 +4458,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4517,7 +4575,7 @@
         "enabled": false,
         "status": "REJECTED",
         "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4530,7 +4588,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4664,7 +4724,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4677,7 +4737,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4776,7 +4838,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4789,7 +4851,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "Belgian amateur first_team_fixtures",
@@ -4867,7 +4931,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4880,7 +4944,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -4955,7 +5021,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's 29 November 2026 rule for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Source switches gate new network retrieval only. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4968,7 +5034,9 @@
           "prediction": true,
           "redistribution": true,
           "commercial_use": true
-        }
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "completed fixtures",
@@ -5066,6 +5134,517 @@
       "source_declared_terms": [
         "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No explicit reuse licence identified in reviewed xGTables documentation; private internal use follows the project's public-access policy; redistribution and commercial use remain separate decisions."
       ]
+    },
+    {
+      "source_id": "api-football",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "standings",
+        "events",
+        "lineups",
+        "statistics",
+        "injuries",
+        "transfers"
+      ],
+      "observed_evidence": {
+        "access": "API key required; existing app-side adapter observed; official free plan documents 100 requests/day and 10 requests/minute, with season/competition coverage varying by plan.",
+        "future_fixture_support": "Documented fixtures endpoints; not yet collected by engine.",
+        "current_account_entitlement": "Not yet verified in engine."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; RECORD_LEVEL_UPSTREAM_PROVENANCE_TO_BE_AUDITED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "API key required; use only existing owner-configured credentials; free-tier quota 100/day and 10/minute; do not use paid endpoints."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Port the app adapter into the engine; verify current free-tier competition/season entitlement; capture a seven-day fixture window and compare identity, UTC kickoff and lifecycle against official schedules."
+      ],
+      "evidence_refs": [
+        "https://api-football.com/documentation-v3",
+        "https://www.api-football.com/pricing"
+      ],
+      "model_use": {
+        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "DISCOVERED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": []
+      }
+    },
+    {
+      "source_id": "sportmonks",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "standings",
+        "statistics",
+        "lineups",
+        "injuries",
+        "players",
+        "teams"
+      ],
+      "observed_evidence": {
+        "access": "API key required; existing app-side adapter and prior Premier League/LaLiga imports observed.",
+        "free_plan_scope": "Current public free-plan documentation lists Denmark Superliga and Scotland Premiership; historical account imports outside that scope do not prove current entitlement.",
+        "future_fixture_support": "Documented fixtures endpoint; engine adapter not integrated."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; CURRENT_ACCOUNT_SCOPE_UNVERIFIED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "API key required; free-plan competition coverage is restricted; current account entitlement must be checked before any request; no paid tier."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Port the app adapter into the engine; verify current account entitlement and free-plan leagues; capture only competitions returned by the account; compare against official schedules."
+      ],
+      "evidence_refs": [
+        "https://docs.sportmonks.com/v3/api-faq",
+        "https://www.sportmonks.com/football-api/free-plan/"
+      ],
+      "model_use": {
+        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "DISCOVERED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": []
+      }
+    },
+    {
+      "source_id": "api-ninjas",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "scores",
+        "teams",
+        "competitions",
+        "historical_results"
+      ],
+      "observed_evidence": {
+        "access": "API key required; previous three-date trial produced 63/63 HTTP 200 responses, 34 unique fixture IDs across eight non-empty competitions.",
+        "trial_findings": "30 scheduled and four cancelled records; 28 genuinely scheduled in-window after excluding date anomalies and one stale conditional playoff record.",
+        "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY; QUARANTINE_TRIAL_COMPLETE",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "LAST_TRIAL_QUOTA_EXHAUSTED",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; IDENTITY_AND_DATE_ANOMALIES_OBSERVED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "API key required; previous trial exhausted daily allowance; do not call again until quota reset and request budget is confirmed."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Port the app adapter into the engine; run a budgeted post-reset probe; preserve original_date/date-token fields; reconcile all fixtures with official schedules before promotion."
+      ],
+      "evidence_refs": [
+        "https://api-ninjas.com/api/football",
+        "https://api-ninjas.com/pricing"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ]
+      }
+    },
+    {
+      "source_id": "openscores",
+      "source_type": "credentialed_historical_observation_api",
+      "advertised_capabilities": [
+        "historical_fixture_observations",
+        "results",
+        "team_catalogue",
+        "competition_catalogue",
+        "season_catalogue",
+        "provider_entity_observations"
+      ],
+      "observed_evidence": {
+        "access": "Bearer API key required (OPENSCORES_API_KEY); existing app-side adapter observed.",
+        "previous_audit": {
+          "competitions": 6,
+          "observations": 300,
+          "matched_candidates": 150,
+          "pending_candidates": 150,
+          "verified_existing_entity_links": 66,
+          "ambiguous_fixture_matches": 0,
+          "upcoming_fixtures": 0
+        },
+        "scope": "Historical/catalogue match observations only; do not use for future fixture discovery."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY; ENGINE_ADAPTER_NOT_INTEGRATED",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "HISTORICAL_OBSERVATION_SNAPSHOT; ZERO_UPCOMING_FIXTURES_IN_LAST_AUDIT",
+        "notes": []
+      },
+      "provenance": {
+        "status": "AUTHENTICATED_API; PROVIDER_ENTITY_LINKS_REQUIRE_REVIEW",
+        "notes": []
+      },
+      "access_restrictions": [
+        "Bearer key required; no upcoming fixtures were observed in the previous audit; future-fixture discovery is explicitly excluded; identity matches remain candidates until reviewed."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): The provider terms permit personal/commercial product use and caching/transformation; raw data resale as a competing dataset/API is described as prohibited."
+      ],
+      "next_evidence": [
+        "Port the existing app adapter into the engine; collect historical observations only; reconcile 150 pending candidates and preserve the 66 existing verified links; do not create canonical links automatically."
+      ],
+      "evidence_refs": [
+        "https://api.openscores.ai/mcp/"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "future_fixture_discovery",
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ]
+      }
+    },
+    {
+      "source_id": "reep-register",
+      "source_type": "identity_crosswalk_dataset",
+      "advertised_capabilities": [
+        "team_entities",
+        "provider_id_bridges",
+        "team_name_aliases",
+        "competition_ids",
+        "season_ids",
+        "redirects"
+      ],
+      "observed_evidence": {
+        "release": "2026-11-23.1",
+        "teams": 45337,
+        "competitions": 212,
+        "seasons": 1200,
+        "entities": 2061694,
+        "provider_bridges": 11162880,
+        "provider_aliases": 1160235,
+        "redirects": 7916,
+        "download_size_mb": 321,
+        "download": "Free public CSV/Parquet/DuckDB download; API access requires a bearer key."
+      },
+      "implementation": {
+        "status": "PUBLIC_DATASET_NOT_YET_DOWNLOADED",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "WEEKLY_RELEASE; CURRENT_RELEASE_2026_11_23_1",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PUBLIC_IDENTITY_CROSSWALK; NO SCORES OR MATCH STATISTICS",
+        "notes": []
+      },
+      "access_restrictions": [
+        "The complete download is approximately 321 MB; hosted API requires a key; the public dataset is the intended route."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): Reep data is published as CC0-1.0; preserve the release and checksum metadata."
+      ],
+      "next_evidence": [
+        "Download and verify the latest manifest/checksums; filter team/competition/season entities; compare the 156 OpenFootball candidates and 101 name variants; keep all matches as review candidates, not automatic canonical links."
+      ],
+      "evidence_refs": [
+        "https://www.reep.football/data/",
+        "https://www.reep.football/downloads/csv/entities",
+        "https://www.reep.football/downloads/csv/bridges",
+        "https://www.reep.football/downloads/csv/provider_aliases",
+        "https://www.reep.football/downloads/csv/redirects",
+        "https://data.reep.football/releases/latest.json",
+        "https://github.com/withqwerty/reep"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "DISCOVERED",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ]
+      }
+    },
+    {
+      "source_id": "livescorefootball-api",
+      "source_type": "public_aggregator_fixture_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "live_scores",
+        "results",
+        "standings",
+        "play_by_play",
+        "team_catalogue"
+      ],
+      "observed_evidence": {
+        "live_probe": {
+          "observed_at_utc": "2026-11-29T15:13:49Z",
+          "last_successful_sync_at_utc": "2026-11-29T15:13:43Z",
+          "active_club_competitions": 35,
+          "stored_matches": 3669,
+          "play_by_play_events": 2052297,
+          "upstream_calls_during_request": false
+        },
+        "premier_league": {
+          "slug": "eng.1",
+          "season": "2026-27",
+          "teams": 20,
+          "stored_matches": 380
+        },
+        "future_window": {
+          "from": "2026-12-01",
+          "to": "2026-12-06",
+          "scheduled_fixtures": 20,
+          "utc_kickoff_dates": 2,
+          "status_state": "pre",
+          "completed": false
+        },
+        "rolling_window": {
+          "from": "2026-11-29",
+          "to": "2026-12-06",
+          "events": 26,
+          "status_counts": {
+            "pre": 21,
+            "in": 4,
+            "post": 1
+          }
+        },
+        "coverage_note": "Public page advertises 33 competitions while API metadata returned 35; retain this discrepancy."
+      },
+      "implementation": {
+        "status": "DISCOVERY_PROBE_ONLY; QUARANTINE_COLLECTOR_NOT_YET_BUILT",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "SINGLE_LIVE_PROBE; CURRENT_SYNC_OBSERVED",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PUBLIC_AGGREGATOR_MIRROR; UPSTREAM_LINEAGE_UNDISCLOSED; ESPN_LIKE_ID_AND_EVENT_SHAPE; INDEPENDENCE_UNPROVEN",
+        "notes": []
+      },
+      "access_restrictions": [
+        "Public API; no API key required; respect the documented public rate limit; upstream provider is not identified; do not count as independent corroboration or production fixture coverage."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): The public project README states that no separate licence for upstream third-party data is asserted; retain this as source-declared metadata, not a project permission gate."
+      ],
+      "next_evidence": [
+        "Build a bounded seven-day quarantine collector across all available competitions; retain raw payload hashes; capture at least three natural snapshots; compare fixture identity, UTC kickoff and lifecycle against ESPN, football-data.org, Football Charts and official schedules; do not count or promote until those gates pass."
+      ],
+      "evidence_refs": [
+        "https://worldcup26.ir/football-api",
+        "https://worldcup26.ir/api-docs",
+        "https://worldcup26.ir/openapi.json",
+        "https://worldcup26.ir/get/soccer/meta",
+        "https://worldcup26.ir/get/soccer/leagues?kind=club&available=true",
+        "https://github.com/rezarahiminia/livescoreFootball"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ]
+      }
     }
   ],
   "global_safety_rules": [
@@ -5076,7 +5655,9 @@
     "Record-level identity, lifecycle, freshness, completeness, score, kickoff, leakage, provenance and feature-quality checks determine which records/features are technically suitable for canonical datasets, analytics or models.",
     "Preserve raw provider observations, source-native IDs, retrieval evidence, timestamps and provenance; corrections belong in separate overlays and failed records remain visible.",
     "Unknown, unverified or uninspected values remain explicit and are never treated as zero or as verified.",
-    "Source-declared licence and terms text may be retained as metadata, but does not create a project permission veto under the owner's public-visibility rule."
+    "Source-declared licence and terms text may be retained as metadata, but does not create a project permission veto under the owner's public-visibility rule.",
+    "Credentialed sources may be used under explicit owner_authorized_use when the project owner has already configured the required credentials; never bypass authentication or access controls.",
+    "Source-specific excluded_operations are enforceable technical scope constraints. OpenScores is historical-only and explicitly excludes future_fixture_discovery."
   ],
   "p1_acceptance": {
     "matrix_covers_all_configured_sources": true,

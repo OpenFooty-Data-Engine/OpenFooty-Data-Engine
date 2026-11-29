@@ -100,17 +100,18 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["activity_permissions"] == configured["activity_permissions"]
 
 
-def test_every_public_source_has_blanket_all_use_scope_and_only_one_lacks_public_evidence():
+def test_public_and_owner_authorized_sources_have_blanket_all_use_scope_and_only_one_is_unauthorized():
     controls = load_strict_json(CONTROLS_PATH)
-    public_sources = {
+    without_project_authorization = {
         source_id for source_id, source in controls["sources"].items()
-        if source["source_register"]["public_access_evidence"]
+        if not source["source_register"]["public_access_evidence"] and not source.get("owner_authorized_use", False)
     }
-    without_public_evidence = set(controls["sources"]) - public_sources
-    assert without_public_evidence == {"openfootapi"}
-    for source_id in public_sources:
-        scope = controls["sources"][source_id]["approved_use_scope"].lower()
-        assert scope.startswith("public accessibility = blanket permission")
+    assert without_project_authorization == {"openfootapi"}
+    for source_id, source in controls["sources"].items():
+        if source_id == "openfootapi":
+            continue
+        scope = source["approved_use_scope"].lower()
+        assert scope.startswith(("public accessibility = blanket permission", "public visibility is blanket permission"))
         assert "no private use" not in scope
         assert "no model use" not in scope
         assert "public redistribution" in scope
@@ -126,21 +127,17 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
         publicly_accessible = any(
             isinstance(item, str) and item.strip() for item in public_evidence
         )
-        expected_training = (
-            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
-            if publicly_accessible
-            else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-        )
-        expected_prediction = (
-            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
-            if publicly_accessible
-            else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-        )
-        expected_evaluation = (
-            "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
-            if publicly_accessible
-            else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-        )
+        owner_authorized = configured.get("owner_authorized_use", False)
+        excluded = set(configured.get("excluded_operations", []))
+        if publicly_accessible:
+            permitted = "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE"
+        elif owner_authorized:
+            permitted = "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY"
+        else:
+            permitted = "NOT_ESTABLISHED_PUBLIC_ACCESS"
+        expected_training = "NOT_READY_SCOPE_EXCLUDED" if "training" in excluded else permitted
+        expected_prediction = "NOT_READY_SCOPE_EXCLUDED" if "prediction" in excluded else permitted
+        expected_evaluation = "NOT_READY_SCOPE_EXCLUDED" if "evaluation" in excluded else permitted
         assert source["model_use"]["training"] == expected_training
         assert source["model_use"]["prediction"] == expected_prediction
         assert source["model_use"]["evaluation"] == expected_evaluation
@@ -219,10 +216,10 @@ def test_all_public_sources_have_all_activity_permissions():
         source = controls["sources"][source_id]
         for key in REQUIRED_PERMISSION_KEYS:
             assert source["activity_permissions"][key] is True
-        assert operation_is_allowed(source_id, "training", path=CONTROLS_PATH)
-        assert operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
-        assert operation_is_allowed(source_id, "redistribution", path=CONTROLS_PATH)
-        assert operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
+        excluded = set(source.get("excluded_operations", []))
+        for operation in ("training", "prediction", "redistribution", "commercial_use"):
+            if operation not in excluded:
+                assert operation_is_allowed(source_id, operation, path=CONTROLS_PATH)
 
 
 def test_sportsapipro_status_does_not_block_public_source_use():
@@ -316,3 +313,18 @@ def test_source_declared_terms_are_metadata_not_project_permission_gates():
         for text in source["next_evidence"]:
             assert not permission_gate.search(text), (source["source_id"], text)
     assert term_rows > 0
+
+
+def test_credentialed_owner_authorized_sources_and_scope_exclusions_are_mirrored_in_matrix():
+    from pathlib import Path
+    controls = json.loads((Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text())
+    matrix = json.loads((Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json").read_text())
+    matrix_by_id = {source["source_id"]: source for source in matrix["sources"]}
+    for source_id in ("api-football", "sportmonks", "api-ninjas", "openscores"):
+        source = controls["sources"][source_id]
+        row = matrix_by_id[source_id]
+        assert source["owner_authorized_use"] is True
+        assert row["control"]["owner_authorized_use"] is True
+        assert row["control"]["activity_permissions"] == source["activity_permissions"]
+    assert "future_fixture_discovery" in controls["sources"]["openscores"]["excluded_operations"]
+    assert "future_fixture_discovery" in matrix_by_id["openscores"]["control"]["excluded_operations"]

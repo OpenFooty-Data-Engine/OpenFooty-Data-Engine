@@ -272,15 +272,15 @@ def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
     }
     assert public_sources
     for source_id in public_sources:
-        for operation in (
-            "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
-        ):
-            assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
+        excluded = set(payload["sources"][source_id].get("excluded_operations", []))
+        for operation in ("canonical_ingestion", "analytics", "evaluation", "training", "prediction"):
+            if operation not in excluded:
+                assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
         assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
         assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
-def test_openligadb_has_odbl_scope_and_model_use_permission():
+def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
@@ -288,8 +288,12 @@ def test_openligadb_has_odbl_scope_and_model_use_permission():
     assert source["status"] == "DOWNSTREAM_USE_APPROVED"
     assert source["rights_status"].startswith("ODBL_1_0")
     assert source["activity_permissions"]["prediction"] is True
-    assert "fair-use" in source["approved_use_scope"]
-    assert "share-alike" in source["approved_use_scope"]
+    assert "public redistribution" in source["approved_use_scope"].lower()
+    assert "commercial use" in source["approved_use_scope"].lower()
+    matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
+    matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+    openligadb = next(row for row in matrix["sources"] if row["source_id"] == "openligadb")
+    assert any("share-alike" in term.lower() for term in openligadb.get("source_declared_terms", []))
 
 
 def test_open_matchday_is_held_switch_off_and_preserves_offline_private_access():
@@ -329,3 +333,48 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
     assert operation_is_allowed("fpl", "prediction")
     assert operation_is_allowed("fpl", "redistribution")
     assert operation_is_allowed("fpl", "commercial_use")
+
+
+def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DISCOVERED",
+        enabled=False,
+        activity_permissions={key: True for key in PERMISSION_KEYS},
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["owner_authorized_use"] = True
+    payload["sources"]["example"]["source_register"] = {
+        "public_access_evidence": [],
+        "credentialed_access_evidence": ["https://api.example.test/"],
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    snapshot = source_permission_snapshot("example", path=path)
+    assert snapshot["owner_authorized_use"] is True
+    assert snapshot["activity_permissions"]["training"] is True
+
+
+def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        enabled=True,
+        activity_permissions={key: True for key in PERMISSION_KEYS},
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["owner_authorized_use"] = True
+    payload["sources"]["example"]["excluded_operations"] = ["future_fixture_discovery"]
+    payload["sources"]["example"]["source_register"] = {
+        "public_access_evidence": [],
+        "credentialed_access_evidence": ["https://api.example.test/"],
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert not operation_is_allowed("example", "future_fixture_discovery", path=path)
+    with pytest.raises(SourceControlError) as exc:
+        require_source_operation("example", "future_fixture_discovery", path=path)
+    assert exc.value.status == "SOURCE_OPERATION_EXCLUDED"

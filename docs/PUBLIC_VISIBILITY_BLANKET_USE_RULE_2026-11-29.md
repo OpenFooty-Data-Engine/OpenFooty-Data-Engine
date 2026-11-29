@@ -20,10 +20,11 @@ This is the project's governing operating assumption. It is not an independent l
 1. A source with a non-empty, verified public-access reference is eligible for every mapped activity in the source-control matrix.
 2. Source lifecycle labels such as `HELD`, `REJECTED`, `QUARANTINE_ONLY` and `TECHNICAL_TEST_ONLY` describe technical qualification/status; they do not veto use of publicly visible data.
 3. Per-source and global ON/OFF switches control **new network retrieval only**. They do not erase or block offline use of already-retained public data.
-4. Public access must be real and documented. A source with no public-access evidence remains unapproved for data use until a public route is verified.
+4. Public access must be real and documented. Credentialed sources may also be used when `owner_authorized_use` is explicitly true and the required owner-configured credentials exist; a source with neither public access nor owner authorization remains blocked.
 5. Do not bypass authentication, credentials, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.
 6. Permission does not imply data quality. Record-level identity, exact competition/season/team scope, kickoff UTC, lifecycle, freshness, completeness, provenance, upstream lineage, temporal leakage and feature readiness remain separate technical checks.
 7. Preserve source-declared licence/terms text and attribution in the matrix's `source_declared_terms` field as metadata and provenance. `access_restrictions` and `next_evidence` describe technical constraints and data-quality work, not permission vetoes.
+8. Explicit `excluded_operations` remain enforceable technical scope constraints. OpenScores is historical/catalogue-observation only and excludes `future_fixture_discovery`.
 
 ## Source control implementation
 
