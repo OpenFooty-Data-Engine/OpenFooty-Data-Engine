@@ -183,3 +183,17 @@ This update supersedes earlier ESPN artifact-retention and snapshot-comparison d
 
 ### Boundaries
 All ESPN and Football Charts data remains quarantine-only. No canonical ingestion, source promotion, app cutover, model feature activation, training, prediction, ledger writes or model-weight changes follow from these audits.
+
+
+## Source inventory expansion — 29 November 2026
+
+The source register now includes owner-authorized credentialed providers and additional public datasets. New immediate integration priorities:
+
+1. **Reep Register** — use the free 2026-11-23.1 public identity-crosswalk release (45,337 teams; 212 competitions; 1,200 seasons; 11.16m provider bridges) to generate candidate evidence for the 156 OpenFootball teams and 101 name variants. No automatic canonical links.
+2. **API-Football** — port the existing app adapter into the engine; free tier only; verify current account entitlement and stay within 100 requests/day and 10/minute.
+3. **Sportmonks** — port the app adapter; use only verified free-plan/account competitions; do not purchase a tier.
+4. **API Ninjas** — port the existing adapter after quota reset; preserve original-date diagnostics; no calls without a bounded request budget.
+5. **OpenScores** — port the historical observation adapter to the engine; 300 observations across six competitions in the previous audit; never use for future-fixture discovery; keep identity matches as candidates until review.
+6. **LiveScoreFootball public API** — build a bounded quarantine collector across its 35 observed club competitions. A live probe found 20 future Premier League fixtures in 1–6 December, but upstream lineage is undisclosed and ESPN-like identifiers are present; do not count it as independent corroboration or production coverage until three natural snapshots and official schedule checks pass.
+
+Additional public historical/tactical datasets to evaluate after these provider integrations: Schochastics football-data, Fjelstul English Football Database, International Results, American Soccer Analysis, ClubElo, Wyscout event data, Impect Open Data, SkillCorner, Metrica Sports, IDSSE, Transfermarkt, FBref, Understat, footballcsv and BrazilianFootball/Data.
