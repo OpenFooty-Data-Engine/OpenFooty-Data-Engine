@@ -217,9 +217,9 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
     assert response["fixture"]["source_identity"]["source_fixture_id"] == "legacy-fixture-1"
     assert response["fixture_readiness"]["selection_ready"] is True
     assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v1"
-    assert response["home_away_evidence"]["home_team"]["history_match_count"] == 10
-    assert response["home_away_evidence"]["away_team"]["history_match_count"] == 10
-    assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 10
+    assert response["home_away_evidence"]["home_team"]["history_match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["history_match_count"] == 0
+    assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 0
     assert response["home_away_evidence"]["home_team"]["away_venue"]["match_count"] == 0
     assert response["home_away_evidence"]["history_policy"]["model_score_computed"] is False
     assert response["prediction_action_ready"] is False
@@ -316,6 +316,13 @@ def test_complete_engine_response_contains_ten_verified_histories_for_both_teams
         assert all(row["statistics"] == {"shots": float(10 + index)} for index, row in enumerate(profile["recent_matches"], 1))
 
     assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["home_away_evidence"]["home_team"]["history_match_count"] == 10
+    assert response["home_away_evidence"]["away_team"]["history_match_count"] == 10
+    assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 10
+    assert response["home_away_evidence"]["home_team"]["away_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["home_venue"]["match_count"] == 0
+    assert response["home_away_evidence"]["away_team"]["away_venue"]["match_count"] == 10
+    assert response["home_away_evidence"]["history_policy"]["model_score_computed"] is False
     assert response["prediction_action_ready"] is False
     assert response["model_readiness"]["status"] == "blocked"
 
