@@ -20,7 +20,7 @@ def test_normalize_name_handles_accents_ampersands_and_club_suffixes():
 def test_git_blob_sha1_matches_git_object_format(tmp_path):
     path = tmp_path / "sample.txt"
     path.write_bytes(b"hello")
-    expected = hashlib.sha1(b"blob 5\\0hello").hexdigest()
+    expected = hashlib.sha1(b"blob 5\0hello").hexdigest()
     assert git_blob_sha1(path) == expected
 
 
