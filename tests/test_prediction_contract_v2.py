@@ -116,3 +116,85 @@ def test_v2_contract_does_not_mutate_or_replace_v1_schema():
     assert v1.is_file()
     assert v2.is_file()
     assert json.loads(v2.read_text())["$id"].endswith(":v2")
+
+
+def history_provenance(record_id):
+    return {
+        "source_id": "source-a",
+        "source_record_id": record_id,
+        "source_url": "https://example.org/history",
+        "retrieved_at_utc": NOW,
+        "source_updated_at_utc": None,
+        "payload_sha256": None,
+        "parser_version": "parser-v1",
+        "validation_status": "accepted",
+        "raw_evidence_ref": None,
+    }
+
+
+def history_profile(matches):
+    return {
+        "canonical_team_id": HOME,
+        "team_name": "Home FC",
+        "profile_version": "openfooty-canonical-team-history-profile-v1",
+        "history_match_count": len(matches),
+        "history_complete": len(matches) == 10,
+        "recent_matches": matches,
+        "availability": None,
+        "source_provenance": [
+            provenance for match in matches for provenance in match["source_provenance"]
+        ],
+    }
+
+
+def history_match(index):
+    return {
+        "source_fixture_id": f"history-{index}",
+        "kickoff_at_utc": f"2026-11-{index + 1:02d}T15:00:00Z",
+        "venue": "home" if index % 2 == 0 else "away",
+        "canonical_opponent_id": AWAY,
+        "opponent_name": "Away FC",
+        "goals_for": 2,
+        "goals_against": 1,
+        "statistics": {"shots": 12.0},
+        "source_provenance": [
+            history_provenance(f"fixture-{index}"),
+            history_provenance(f"result-{index}"),
+        ],
+    }
+
+
+def test_strict_history_profile_schema_accepts_partial_verified_history():
+    item = response()
+    matches = [history_match(0), history_match(1)]
+    item["team_profiles"]["home"] = history_profile(matches)
+    root = Path(__file__).resolve().parents[1]
+    schema = json.loads((root / "contracts" / "prediction-data-response.v2.schema.json").read_text())
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(item)
+    assert validate_prediction_response_v2(item)["valid"] is True
+
+
+def test_history_schema_rejects_unrecognized_match_fields():
+    item = response()
+    match = history_match(0)
+    match["opponent_strength"] = 0.8
+    item["team_profiles"]["home"] = history_profile([match])
+    root = Path(__file__).resolve().parents[1]
+    schema = json.loads((root / "contracts" / "prediction-data-response.v2.schema.json").read_text())
+    with pytest.raises(Exception):
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(item)
+
+
+def test_history_semantics_reject_inconsistent_completeness_count():
+    item = response()
+    item["team_profiles"]["home"] = history_profile([history_match(0)])
+    item["team_profiles"]["home"]["history_match_count"] = 10
+    with pytest.raises(PredictionContractV2Error, match="count/completeness"):
+        validate_prediction_response_v2(item)
+
+
+def test_history_semantics_require_strict_chronological_order():
+    item = response()
+    item["team_profiles"]["home"] = history_profile([history_match(1), history_match(0)])
+    with pytest.raises(PredictionContractV2Error, match="oldest-to-newest"):
+        validate_prediction_response_v2(item)
