@@ -27,6 +27,13 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - The offline queue audit in [PR #937](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/937) found all 149 single-name candidates have one official team-name candidate and at least one official-event evidence row; 64 have multiple data-provider observations, 85 have one provider, and no same-fixture kickoff conflicts were found. The 77 no-candidate IDs remain unresolved. See [team identity evidence audit](verification/API_NINJAS_TEAM_IDENTITY_EVIDENCE_AUDIT_2026-11-29.md).
 - Repeated snapshots are still needed to validate lifecycle and fixture changes. The separate daily 20-competition quarantine workflow's first natural result must be checked when available; that collection check does not block the offline work below.
 
+### API Ninjas — Batch A evidence-level assessment
+
+- Added [Batch A assessment](verification/API_NINJAS_BATCH_A_EVIDENCE_ASSESSMENT_2026-11-29.md): 54 candidates meet the multiple-provider + normalized-exact-name triage rule; 49 have two other providers and five have three. All have exact-name and event-context evidence, but each API Ninjas ID appears only once in the retained queue.
+- All 54 candidates' evidence points to one official publisher each; provider upstream independence is therefore unproven. Nine have more than one official fixture context, but those additional contexts are evidence from other providers, not repeated API Ninjas observations.
+- The queue and alias register contain no canonical team IDs. No candidate is approved for canonical linking. Next required evidence: canonical target authority, repeated API Ninjas native-ID observations across distinct fixtures, exact season/competition scope, and explicit review decision.
+- No provider calls or data/production/model changes.
+
 ### API Ninjas — offline identity review batching
 
 - New triage report [API Ninjas identity review batches](verification/API_NINJAS_IDENTITY_REVIEW_BATCHES_2026-11-29.md) prioritizes the 149 single-name candidates without promoting any mapping: 54 multi-provider/normalized-exact (Batch A), 10 multi-provider/name-variant (B), 53 single-provider/normalized-exact (C), and 32 single-provider/name-variant (D).
