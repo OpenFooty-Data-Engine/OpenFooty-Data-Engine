@@ -551,7 +551,7 @@ def qualify_football_data(out, targets, opener=urlopen):
                                      for x in catalogue if isinstance(x, dict)],
                   query_windows=query_windows,
                   pagination_truncated=truncated,
-                  rate_limit_policy="10/minute; 6.1-second spacing; maximum 3 calls; each match window <= 8 days; no retry on 401/403/429")
+                  rate_limit_policy=f"10/minute; 6.1-second spacing; maximum {c.cap} calls; each match window <= 8 days; no retry on 401/403/429")
 
 
 def main():
