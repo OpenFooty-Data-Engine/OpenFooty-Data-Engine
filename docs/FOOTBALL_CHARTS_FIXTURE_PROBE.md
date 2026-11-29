@@ -7,13 +7,13 @@ The Football Charts public REST catalogue verified 15 domestic project targets a
 ## Request budget and schedule
 
 - Endpoint: `GET https://api.football-charts.com/api/v1/leagues/{league}/fixtures/`.
-- One call for each of the 15 catalogue-verified domestic league codes.
+- One call for each of the 15 catalogue-verified domestic league codes. The same daily workflow now also collects ten rotating current-season results endpoints; see [Football Charts results probe](FOOTBALL_CHARTS_RESULTS_PROBE.md).
 - Runs daily at **06:15 UTC**, after the provider's approximately 06:00 UTC refresh.
 - No API key, paid tier, manual dispatch or retry.
-- Four-second delay between requests; at most 15 calls/run.
+- Four-second delay between requests; at most 15 fixture calls plus 10 rotating results calls (25 total/run).
 - Published no-key limits: 25 requests/day/IP and 20 requests/minute. The 15-call budget is below both in isolation; the daily per-IP allowance is shared and other callers may reduce headroom.
 - On HTTP 429, 401/403, redirect or upstream 5xx, stop the run and publish a partial report. Do not retry or bypass the restriction.
-- The source-control switch is `config/source_controls.json` → `sources.football-charts-free-api.enabled`. It is enabled for quarantine collection only and can be switched off.
+- The source-control switch is `config/source_controls.json` → `sources.football-charts-free-api.enabled`. It is enabled for raw evidence collection and can be switched off.
 
 ## Verified league codes
 
