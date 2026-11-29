@@ -27,6 +27,12 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - The offline queue audit in [PR #937](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/937) found all 149 single-name candidates have one official team-name candidate and at least one official-event evidence row; 64 have multiple data-provider observations, 85 have one provider, and no same-fixture kickoff conflicts were found. The 77 no-candidate IDs remain unresolved. See [team identity evidence audit](verification/API_NINJAS_TEAM_IDENTITY_EVIDENCE_AUDIT_2026-11-29.md).
 - Repeated snapshots are still needed to validate lifecycle and fixture changes. The separate daily 20-competition quarantine workflow's first natural result must be checked when available; that collection check does not block the offline work below.
 
+### API Ninjas — offline identity review batching
+
+- New triage report [API Ninjas identity review batches](verification/API_NINJAS_IDENTITY_REVIEW_BATCHES_2026-11-29.md) prioritizes the 149 single-name candidates without promoting any mapping: 54 multi-provider/normalized-exact (Batch A), 10 multi-provider/name-variant (B), 53 single-provider/normalized-exact (C), and 32 single-provider/name-variant (D).
+- Normalized name equality is triage only. The season alias register does not assign canonical IDs; every candidate still needs an explicit reviewer decision and exact season/competition/official-club evidence. The 77 no-candidate IDs and 12 out-of-registry MLS IDs remain unresolved.
+- No provider calls, canonical writes, identity links, prediction or model changes.
+
 ### API Ninjas — 29 November three-date live trial and official reconciliation
 
 - The bounded manual run [#46254178945](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46254178945) queried 21 competition codes over 30 Nov–2 Dec 2026: 63/63 requests returned HTTP 200, producing 34 unique fixture IDs across eight non-empty competitions (30 scheduled, four canceled).
