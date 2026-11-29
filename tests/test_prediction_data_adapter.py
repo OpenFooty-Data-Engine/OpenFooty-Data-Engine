@@ -127,6 +127,32 @@ def test_nonexistent_dst_local_time_is_rejected(tmp_path):
 
 
 
+def test_adapter_cli_emits_snapshot_error_contract_when_snapshot_is_unavailable(tmp_path, monkeypatch):
+    import sys
+
+    request_path = tmp_path / "request.json"
+    output_path = tmp_path / "response.json"
+    request_path.write_text(json.dumps(REQUEST), encoding="utf-8")
+    monkeypatch.setattr(
+        sys, "argv",
+        [
+            "prediction_data_adapter", "--request", str(request_path),
+            "--data-dir", str(tmp_path / "missing"),
+            "--output", str(output_path),
+            "--snapshot-error", "Latest successful canonical snapshot is stale.",
+        ],
+    )
+    assert main() == 0
+    response = json.loads(output_path.read_text(encoding="utf-8"))
+    assert response["response_status"] == "ERROR"
+    assert response["request_id"] == REQUEST["request_id"]
+    assert response["error"] == {
+        "code": "NO_FRESH_CANONICAL_SNAPSHOT",
+        "message": "Latest successful canonical snapshot is stale.",
+    }
+    Draft202012Validator(SCHEMA).validate(response)
+
+
 def test_adapter_cli_emits_error_contract_when_snapshot_is_unavailable(tmp_path, monkeypatch):
     import sys
 
