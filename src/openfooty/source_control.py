@@ -1,4 +1,4 @@
-"""Source switches plus owner-defined blanket permission for publicly visible data."""
+"""Source switches plus owner-defined permission for public and owner-authorized sources."""
 from __future__ import annotations
 
 import json
@@ -9,7 +9,7 @@ CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.
 
 NETWORK_OPERATIONS = {
     "discovery", "qualification", "technical_evaluation", "collection",
-    "quarantine_collection", "live_probe", "refresh", "download", "reconciliation",
+    "quarantine_collection", "live_probe", "refresh", "download", "reconciliation", "future_fixture_discovery",
 }
 OPERATION_PERMISSION_KEYS = {
     "discovery": "discovery",
@@ -23,6 +23,7 @@ OPERATION_PERMISSION_KEYS = {
     "refresh": "collection_retention",
     "download": "collection_retention",
     "reconciliation": "technical_evaluation",
+    "future_fixture_discovery": "collection_retention",
     "canonical_ingestion": "canonical_ingestion",
     "analytics": "analytics",
     "noncommercial_research": "analytics",
@@ -94,6 +95,13 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
             )
         if any(not isinstance(value, bool) for value in permissions.values()):
             raise ValueError(f"Activity permissions for source '{source_id}' must all be booleans.")
+        if "owner_authorized_use" in source and not isinstance(source["owner_authorized_use"], bool):
+            raise ValueError(f"owner_authorized_use for source '{source_id}' must be a boolean.")
+        excluded = source.get("excluded_operations", [])
+        if not isinstance(excluded, list) or any(
+            not isinstance(item, str) or item not in OPERATION_PERMISSION_KEYS for item in excluded
+        ):
+            raise ValueError(f"Invalid excluded_operations for source '{source_id}'.")
         readiness = source.get("model_readiness")
         if (
             not isinstance(readiness, dict)
@@ -142,26 +150,34 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
     return bool(source_status(source_id, path=path)["enabled"])
 
 
+def _is_project_authorized(state: dict[str, Any]) -> bool:
+    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    publicly_accessible = (
+        isinstance(public_evidence, list)
+        and any(isinstance(item, str) and item.strip() for item in public_evidence)
+    )
+    return publicly_accessible or state.get("owner_authorized_use") is True
+
+
 def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] | None:
     permission_key = OPERATION_PERMISSION_KEYS.get(operation)
     if permission_key is None:
         return ("SOURCE_OPERATION_UNSUPPORTED", f"Unsupported source operation '{operation}'.")
+    if operation in state.get("excluded_operations", []):
+        return (
+            "SOURCE_OPERATION_EXCLUDED",
+            f"{state['source_id']} explicitly excludes '{operation}' under its recorded data scope/technical qualification.",
+        )
     if operation in NETWORK_OPERATIONS and not state["enabled"]:
         reason = "global master switch is OFF" if not state["global_enabled"] else "source switch is OFF"
         return (
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
-    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
-    publicly_accessible = (
-        isinstance(public_evidence, list)
-        and any(isinstance(item, str) and item.strip() for item in public_evidence)
-    )
-    # Owner rule: public visibility is blanket permission for every mapped project
-    # activity, including redistribution and commercial use. Lifecycle labels and
-    # model_readiness are informational; network switches above still gate retrieval,
-    # and record-level quality/provenance gates remain.
-    if operation in PUBLIC_ACCESS_OPERATIONS and publicly_accessible:
+    # Owner rule: public visibility and explicit owner-authorized credentialed sources
+    # may use every mapped activity, including redistribution and commercial use. Explicit
+    # source-scope exclusions above and network switches remain enforceable.
+    if operation in PUBLIC_ACCESS_OPERATIONS and _is_project_authorized(state):
         return None
     if state["activity_permissions"].get(permission_key) is not True:
         return (
@@ -245,12 +261,8 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
     """Return a truthful source-specific permission snapshot for audit/collection reports."""
     state = source_status(source_id, path=path)
     permissions = dict(state["activity_permissions"])
-    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
-    publicly_accessible = (
-        isinstance(public_evidence, list)
-        and any(isinstance(item, str) and item.strip() for item in public_evidence)
-    )
-    if publicly_accessible:
+    project_authorized = _is_project_authorized(state)
+    if project_authorized:
         permissions = {key: True for key in REQUIRED_ACTIVITY_PERMISSIONS}
     return {
         "source_id": source_id,
@@ -260,5 +272,7 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         "rights_status": state["rights_status"],
         "approved_use_scope": state["approved_use_scope"],
         "activity_permissions": permissions,
+        "owner_authorized_use": state.get("owner_authorized_use", False),
+        "excluded_operations": list(state.get("excluded_operations", [])),
         "model_readiness": dict(state["model_readiness"]),
     }
