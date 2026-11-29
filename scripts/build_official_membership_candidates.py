@@ -99,7 +99,8 @@ def main() -> int:
     parser.add_argument("--catalog", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
-    read = lambda path: json.loads(Path(path).read_text(encoding="utf-8"))
+    def read(path):
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     result = build_candidates(read(args.report), read(args.registry), read(args.catalog))
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
