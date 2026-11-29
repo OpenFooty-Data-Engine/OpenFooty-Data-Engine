@@ -1,0 +1,129 @@
+name: Stage OpenFootball identity registry seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: Retained OpenFootball collection artifact ID
+        required: true
+        type: string
+        default: "15293800014"
+      artifact_sha256:
+        description: Exact SHA-256 of the retained artifact ZIP
+        required: true
+        type: string
+        default: "06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0"
+      generated_at_utc:
+        description: Fixed UTC timestamp for reproducible snapshot generation
+        required: true
+        type: string
+        default: "2026-11-29T12:23:00Z"
+      output_branch:
+        description: New branch for the generated candidate registry files
+        required: true
+        type: string
+        default: "identity/openfootball-seed-data-2026-11-29"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout reviewed builder
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Download and verify retained collection artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_SHA256: ${{ inputs.artifact_sha256 }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" \
+            -o /tmp/openfootball-artifact.zip
+          echo "${EXPECTED_SHA256}  /tmp/openfootball-artifact.zip" | sha256sum --check -
+          mkdir -p /tmp/openfootball-artifact
+          unzip -q /tmp/openfootball-artifact.zip -d /tmp/openfootball-artifact
+          mapfile -t manifests < <(find /tmp/openfootball-artifact -name 'run_*.json' -type f)
+          if [ "${#manifests[@]}" -ne 1 ]; then
+            echo "Expected exactly one retained run manifest; found ${#manifests[@]}" >&2
+            exit 1
+          fi
+          SNAPSHOT_DIR="$(dirname "${manifests[0]}")"
+          test -f "${SNAPSHOT_DIR}/teams.csv"
+          test -f "${SNAPSHOT_DIR}/fixtures.csv"
+          echo "SNAPSHOT_DIR=${SNAPSHOT_DIR}" >> "$GITHUB_ENV"
+      - name: Build source candidate report and UUID-backed snapshot
+        env:
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+          GENERATED_AT_UTC: ${{ inputs.generated_at_utc }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/identity/openfootball_seed_2026-11-29
+          python scripts/build_identity_seed_candidate_report.py \
+            --snapshot-dir "$SNAPSHOT_DIR" \
+            --artifact-id "$ARTIFACT_ID" \
+            --artifact-sha256 "$ARTIFACT_SHA256" \
+            --generated-at-utc "$GENERATED_AT_UTC" \
+            --output data/identity/openfootball_seed_2026-11-29/source_candidate_report.json
+          python scripts/seed_identity_registry_snapshot.py \
+            --report data/identity/openfootball_seed_2026-11-29/source_candidate_report.json \
+            --seed-map data/identity/openfootball_seed_2026-11-29/canonical_team_uuid_seed_map.v1.json \
+            --snapshot data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json \
+            --generated-at-utc "$GENERATED_AT_UTC" \
+            --initialize-seed-map
+      - name: Validate registry schema and focused tests
+        run: |
+          set -euo pipefail
+          pytest -q tests/test_identity_registry.py tests/test_identity_seed_registry_builder.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator, FormatChecker
+          from openfooty.identity_registry import validate_identity_registry_snapshot
+          root = Path("data/identity/openfootball_seed_2026-11-29")
+          schema = json.loads(Path("contracts/identity-registry.v1.schema.json").read_text())
+          snapshot = json.loads((root / "identity_registry.v1.snapshot.json").read_text())
+          Draft202012Validator(schema, format_checker=FormatChecker()).validate(snapshot)
+          print(json.dumps(validate_identity_registry_snapshot(snapshot), indent=2))
+          assert len(snapshot["canonical_teams"]) == 156
+          assert len(snapshot["source_links"]) == 156
+          assert len(snapshot["team_competition_memberships"]) == 156
+          assert len(snapshot["identity_events"]) == 156
+          assert not snapshot["alias_evidence"]
+          PY
+      - name: Commit immutable seed map and unreviewed snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT_BRANCH: ${{ inputs.output_branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$OUTPUT_BRANCH"
+          git add data/identity/openfootball_seed_2026-11-29/
+          git commit -m "Stage unreviewed OpenFootball identity registry seed"
+          git push --set-upstream origin "$OUTPUT_BRANCH"
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$OUTPUT_BRANCH" \
+            --title "Stage 156 unreviewed OpenFootball identity seed records" \
+            --body-file .github/identity-seed-pr-body.md
