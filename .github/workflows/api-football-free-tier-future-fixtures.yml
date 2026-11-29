@@ -1,0 +1,38 @@
+name: API-Football free-tier future fixture quarantine
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect seven-day UTC fixture window
+        env:
+          PYTHONPATH: src
+          APISPORTS_API_KEY: ${{ secrets.APISPORTS_API_KEY }}
+        run: |
+          python scripts/collect_api_football_future_fixtures.py \
+            --days 7 \
+            --output-dir artifacts/api-football
+
+      - name: Upload quarantine report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-future-fixtures-${{ github.run_id }}
+          path: artifacts/api-football/
+          if-no-files-found: warn
+          retention-days: 30
