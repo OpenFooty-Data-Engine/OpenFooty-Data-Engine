@@ -7,7 +7,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_identity_evidence_review_queue import build_queue  # noqa: E402
+from build_identity_evidence_review_queue import (  # noqa: E402
+    attach_official_profile_evidence,
+    build_queue,
+)
 
 
 def fixtures():
@@ -83,3 +86,92 @@ def test_exact_source_artifact_binding_is_retained():
     assert queue["source_artifact_id"] == 15293800014
     assert queue["source_artifact_sha256"] == "a" * 64
     assert queue["review_policy"]["never_change_persisted_canonical_uuid_allocations"] is True
+
+
+def minimal_queue_for_profile_test():
+    return {
+        "rows": [{
+            "legacy_team_id": "legacy-1",
+            "canonical_team_id": "00000000-0000-4000-8000-000000000001",
+            "competition_id": "es-laliga",
+            "season_id": "es-laliga:2026-27",
+            "team_name_exact": "Example FC",
+            "official_evidence_refs": [],
+            "official_evidence_source_count": 0,
+            "independent_source_families": [],
+            "hold_reasons": ["no_independent_official_identity_evidence_attached"],
+        }],
+        "summary": {"official_evidence_refs_attached": 0},
+    }
+
+
+def minimal_profile_evidence():
+    return {"rows": [{
+        "legacy_team_id": "legacy-1",
+        "canonical_team_id": "00000000-0000-4000-8000-000000000001",
+        "competition_id": "es-laliga",
+        "season_id": "es-laliga:2026-27",
+        "candidate_name": "Example FC",
+        "official_competition_name": "Example",
+        "official_evidence": [
+            {"url": "https://www.laliga.com/example", "claim": "League profile."},
+            {"url": "https://example.com/club", "claim": "Club identity page."},
+        ],
+        "identity_assessment": "display name supported; pending human review",
+        "decision": "pending_manual_reviewer_confirmation",
+    }]}
+
+
+def test_official_profile_evidence_attaches_to_exact_scoped_candidate_only():
+    result = attach_official_profile_evidence(
+        minimal_queue_for_profile_test(),
+        minimal_profile_evidence(),
+        evidence_packet_path="evidence.json",
+    )
+    row = result["rows"][0]
+    assert row["official_display_name"] == "Example"
+    assert len(row["official_evidence_refs"]) == 3
+    assert row["official_evidence_source_count"] == 2
+    assert row["independent_source_families"] == [
+        "club_official:example.com",
+        "competition_authority:laliga.com",
+    ]
+    assert "no_independent_official_identity_evidence_attached" not in row["hold_reasons"]
+    assert "manual_reviewer_confirmation_required_for_official_profile_evidence" in row["hold_reasons"]
+    assert result["summary"]["official_evidence_refs_attached"] == 1
+
+
+@pytest.mark.parametrize("field,value", [
+    ("canonical_team_id", "wrong-canonical"),
+    ("competition_id", "wrong-competition"),
+    ("season_id", "wrong-season"),
+    ("candidate_name", "Wrong Name"),
+])
+def test_official_profile_evidence_scope_mismatch_fails_closed(field, value):
+    evidence = minimal_profile_evidence()
+    evidence["rows"][0][field] = value
+    with pytest.raises(ValueError, match="scope mismatch"):
+        attach_official_profile_evidence(
+            minimal_queue_for_profile_test(), evidence, evidence_packet_path="evidence.json"
+        )
+
+
+def test_duplicate_official_profile_evidence_candidate_fails_closed():
+    import copy
+
+    evidence = minimal_profile_evidence()
+    evidence["rows"].append(copy.deepcopy(evidence["rows"][0]))
+    with pytest.raises(ValueError, match="duplicate official evidence candidate"):
+        attach_official_profile_evidence(
+            minimal_queue_for_profile_test(), evidence, evidence_packet_path="evidence.json"
+        )
+
+
+def test_official_profile_evidence_does_not_make_identity_decision():
+    result = attach_official_profile_evidence(
+        minimal_queue_for_profile_test(),
+        minimal_profile_evidence(),
+        evidence_packet_path="evidence.json",
+    )
+    assert result["rows"][0]["official_evidence_review_status"] == "pending_manual_reviewer_confirmation"
+    assert result["rows"][0].get("identity_decision") is None
