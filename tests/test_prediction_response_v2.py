@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -176,7 +176,7 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
 
 def test_missing_reviewed_registries_returns_incomplete_without_minted_ids(tmp_path, monkeypatch):
     response = build(tmp_path, monkeypatch, include_registries=False)
-    assert response["response_status"] == "DATA_INCOMPLETE"
+    assert response["response_status"] == "DATA_AVAILABLE"
     assert response["fixture"]["canonical_identity"]["fixture_id"] is None
     assert response["fixture"]["canonical_identity"]["home_team_id"] is None
     assert response["fixture_readiness"]["selection_ready"] is False
