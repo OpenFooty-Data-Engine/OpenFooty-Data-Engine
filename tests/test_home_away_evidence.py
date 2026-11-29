@@ -75,7 +75,7 @@ def _target() -> dict:
         "canonical_fixture_id": FIXTURE_ID,
         "source_id": "test-source",
         "source_fixture_id": "source-target-1",
-        "source_record_hash": "a".repeat(64),
+        "source_record_hash": "a" * 64,
         "source_url": "https://example.test/target-fixture.json",
         "retrieved_at_utc": "2026-11-25T12:00:00Z",
         "competition_id": "premier-league",
