@@ -202,12 +202,134 @@ def attach_official_profile_evidence(
     return queue
 
 
+
+def attach_official_profile_reference_index(
+    queue: dict[str, Any],
+    reference_index: dict[str, Any],
+    *,
+    reference_index_path: str,
+) -> dict[str, Any]:
+    """Attach extracted official club-profile URLs as review references only.
+
+    These index entries are navigation/evidence references, not identity
+    decisions or independent-source approvals. They never change the existing
+    official_evidence_source_count, source-family set, memberships, aliases or
+    provider-link permissions.
+    """
+    profiles = reference_index.get("profiles")
+    queue_rows = queue.get("rows")
+    if not isinstance(profiles, list) or not isinstance(queue_rows, list):
+        raise ValueError("profile reference index and review queue must contain row lists")
+    by_legacy_id = {row["legacy_team_id"]: row for row in queue_rows}
+    if len(by_legacy_id) != len(queue_rows):
+        raise ValueError("duplicate legacy team IDs in review queue")
+
+    attached_urls = 0
+    covered_legacy_ids: set[str] = set()
+    unmatched: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+
+    from urllib.parse import urlparse
+
+    for profile in profiles:
+        candidates = profile.get("candidate_matches")
+        if profile.get("match_status") != "unique_candidate_match" or not isinstance(candidates, list) or len(candidates) != 1:
+            unmatched.append({
+                "official_profile_url": profile.get("official_profile_url"),
+                "official_profile_slug": profile.get("official_profile_slug"),
+                "official_profile_name_hint": profile.get("official_profile_name_hint"),
+                "match_status": profile.get("match_status"),
+                "candidate_match_count": len(candidates) if isinstance(candidates, list) else None,
+            })
+            continue
+
+        candidate = candidates[0]
+        legacy_id = candidate.get("legacy_team_id")
+        row = by_legacy_id.get(legacy_id)
+        if row is None:
+            raise ValueError(f"official profile references unknown candidate: {legacy_id}")
+        expected_scope = (
+            row["canonical_team_id"] == candidate.get("canonical_team_id")
+            and row["competition_id"] == candidate.get("competition_id")
+            and row["season_id"] == candidate.get("season_id")
+            and row["team_name_exact"] == candidate.get("candidate_name")
+        )
+        if not expected_scope:
+            raise ValueError(f"official profile reference scope mismatch for {legacy_id}")
+
+        url = profile.get("official_profile_url")
+        parsed = urlparse(url or "")
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError(f"invalid official profile URL for {legacy_id}")
+        if url in seen_urls:
+            raise ValueError(f"duplicate official profile URL: {url}")
+        seen_urls.add(url)
+
+        reference = {
+            "official_profile_url": url,
+            "official_profile_slug": profile.get("official_profile_slug"),
+            "official_profile_name_hint": profile.get("official_profile_name_hint"),
+            "match_status": "unique_candidate_match",
+            "evidence_status": profile.get("evidence_status"),
+            "reference_index": reference_index_path,
+        }
+        row.setdefault("official_profile_references", []).append(reference)
+        row["official_profile_reference_count"] = len(row["official_profile_references"])
+        row["official_profile_reference_status"] = "pending_manual_identity_and_scope_review"
+        covered_legacy_ids.add(legacy_id)
+        attached_urls += 1
+
+    uncovered = len(queue_rows) - len(covered_legacy_ids)
+    summary = queue.setdefault("summary", {})
+    summary.update({
+        "official_profile_urls_discovered": reference_index.get("official_profile_urls_discovered"),
+        "official_profile_pages_extracted": reference_index.get("official_profile_pages_extracted"),
+        "official_profile_reference_urls_attached": attached_urls,
+        "official_profile_reference_teams_covered": len(covered_legacy_ids),
+        "official_profile_reference_teams_uncovered": uncovered,
+        "official_profile_reference_unmatched_or_ambiguous": len(unmatched),
+    })
+    queue["official_profile_reference_index"] = reference_index_path
+    queue["official_profile_reference_integration"] = {
+        "profile_pages_extracted": reference_index.get("official_profile_pages_extracted"),
+        "candidate_references_attached": attached_urls,
+        "distinct_candidate_teams_covered": len(covered_legacy_ids),
+        "candidate_teams_without_profile_reference": uncovered,
+        "unmatched_or_ambiguous_profiles": unmatched,
+        "identity_decisions_made": 0,
+        "aliases_accepted": 0,
+        "memberships_confirmed": 0,
+        "provider_links_created": 0,
+        "official_evidence_source_counts_changed": False,
+        "independent_source_families_changed": False,
+    }
+
+    # Cross-check the published index aggregates without treating them as
+    # approvals or relaxing any row-level review permissions.
+    if reference_index.get("profile_url_matches") != attached_urls:
+        raise ValueError("profile reference count does not match index summary")
+    if reference_index.get("unique_candidate_teams_covered") != len(covered_legacy_ids):
+        raise ValueError("distinct covered-team count does not match index summary")
+    if len(reference_index.get("unmatched_or_ambiguous", [])) != len(unmatched):
+        raise ValueError("unmatched profile count does not match index summary")
+    if any(
+        row.get("identity_decision") != "not_reviewed"
+        or row.get("provider_link_creation_allowed") is not False
+        or row.get("membership_confirmation_allowed") is not False
+        or row.get("alias_acceptance_allowed") is not False
+        for row in queue_rows
+    ):
+        raise ValueError("profile references cannot change identity decisions or review permissions")
+    return queue
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", required=True)
     parser.add_argument("--registry", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--official-evidence", help="Optional retained official club-profile evidence JSON")
+    parser.add_argument("--official-profile-index", help="Optional extracted official club-profile reference index JSON")
     args = parser.parse_args()
     report = json.loads(Path(args.report).read_text(encoding="utf-8"))
     registry = json.loads(Path(args.registry).read_text(encoding="utf-8"))
@@ -215,6 +337,11 @@ def main() -> int:
     if args.official_evidence:
         evidence_packet = json.loads(Path(args.official_evidence).read_text(encoding="utf-8"))
         attach_official_profile_evidence(queue, evidence_packet, evidence_packet_path=args.official_evidence)
+    if args.official_profile_index:
+        reference_index = json.loads(Path(args.official_profile_index).read_text(encoding="utf-8"))
+        attach_official_profile_reference_index(
+            queue, reference_index, reference_index_path=args.official_profile_index
+        )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
