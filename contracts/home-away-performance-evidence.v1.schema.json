@@ -257,6 +257,11 @@
       "additionalProperties": false,
       "required": [
         "canonical_fixture_id",
+        "source_id",
+        "source_fixture_id",
+        "source_record_hash",
+        "source_url",
+        "retrieved_at_utc",
         "competition_id",
         "season_id",
         "kickoff_at_utc",
@@ -287,6 +292,26 @@
         "canonical_away_team_id": {
           "type": "string",
           "format": "uuid"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_fixture_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved_at_utc": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },
