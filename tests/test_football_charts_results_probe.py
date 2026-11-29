@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from datetime import date, datetime, timezone
 
 from openfooty.football_charts_fixture_probe import DOMESTIC_LEAGUES
@@ -133,3 +134,15 @@ def test_results_probe_skips_after_fixture_probe_rate_limit(tmp_path):
     assert opener.urls == []
     assert report["source"]["requests_attempted"] == 0
     assert report["qualification"]["status"] == "SKIPPED_AFTER_FIXTURE_STOP"
+
+
+def test_daily_workflow_publishes_results_reports_to_diagnostics_branch():
+    workflow = (
+        Path(__file__).parents[1]
+        / ".github"
+        / "workflows"
+        / "football_charts_fixture_quarantine.yml"
+    ).read_text(encoding="utf-8")
+    assert 'cp data/quarantine/football-charts-results/probe_report.json "$DEST/results_${DATE}_run_${GITHUB_RUN_ID}.json"' in workflow
+    assert 'cp data/quarantine/football-charts-results/probe_report.md "$DEST/results_${DATE}_run_${GITHUB_RUN_ID}.md"' in workflow
+    assert 'git -C diagnostics-reports add "diagnostics/football-charts/results_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/results_${DATE}_run_${GITHUB_RUN_ID}.md"' in workflow
