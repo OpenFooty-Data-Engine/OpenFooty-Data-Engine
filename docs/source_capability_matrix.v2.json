@@ -4266,8 +4266,8 @@
       "control": {
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Public visibility is blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. Source attribution is retained as metadata; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4282,7 +4282,15 @@
           "commercial_use": true
         },
         "owner_authorized_use": false,
-        "excluded_operations": []
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ],
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        }
       },
       "advertised_capabilities": [
         "competition_season_metadata",
@@ -4388,54 +4396,70 @@
           "Recent top-tier samples are selective by team, not complete league coverage.",
           "No bulk release download, file checksum verification or full-file audit was performed.",
           "The repository includes LICENSE.pdf; its full text was not extracted in this pass. Private internal use is covered by project policy; public redistribution/commercial use remain separate."
-        ]
+        ],
+        "pinned_repository_snapshot": {
+          "repository": "https://github.com/hudl/open-data",
+          "commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+          "commit_date": "2026-09-07T16:27:15Z",
+          "branch_at_discovery": "master",
+          "competitions_json": {
+            "path": "data/competitions.json",
+            "size_bytes": 34887,
+            "git_blob_sha1": "bd6defcc115c97094e12d07fea152da42e999151"
+          },
+          "competition_season_rows": 80,
+          "unique_competitions": 24,
+          "latest_major_competition_updates": "2026-05",
+          "snapshot_kind": "historical static research data"
+        },
+        "full_audit": {
+          "status": "PENDING",
+          "scope": "All 80 competition-season match lists; event file presence across all matches; one event sample per competition; one lineup and one 360 sample; verify GitHub blob SHA-1, byte size and SHA-256."
+        }
       },
       "implementation": {
-        "adapter": "No bulk collection adapter implemented; public GitHub JSON files available for bounded research access.",
-        "qualification": "Competition catalogue plus five major-league match-list samples and one event/lineup/360 match sample inspected.",
+        "adapter": "scripts/audit_statsbomb_open_data.py",
+        "qualification": "Pinned commit inventory and sampled event/lineup/360 schema audit; quarantine/research only.",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "PINNED_COMMIT_INVENTORY_AUDIT_PENDING"
       },
       "access_restrictions": [
-        "StatsBomb describes the repository as freely available for public research and genuine football-analytics interest.",
-        "Published/shared research, analysis or insights must credit StatsBomb and use its logo from the Media Pack."
+        "Historical research data only; no current 2026/27 league fixture feed established.",
+        "Competition-season coverage is selective; per-team event completeness must be measured before tactical features are considered.",
+        "Source match_date and kick_off values are retained as source values; kickoff timezone is not inferred or converted to UTC."
       ],
       "freshness": {
-        "status": "HISTORICAL_ONLY_NO_CURRENT_SEASON_FEED",
-        "evidence": "Latest major-league season samples range from 2015/16 (Premier League, Serie A) to 2023/24 (Bundesliga); the catalogue also includes selected international 2024/2025 competitions, but no current 2026/27 league fixture feed."
+        "status": "HISTORICAL_ONLY_NO_2026_27_LEAGUE_FIXTURE_FEED",
+        "evidence": "Pinned repository snapshot commit dated 2026-09-07; competition metadata includes updates through May 2026; target-league seasons are historical and selective."
       },
       "provenance": {
-        "status": "PUBLIC_HUDL_STATSBOMB_OPEN_DATA_REPOSITORY",
-        "evidence": "Repository and dataset files are published under Hudl/StatsBomb. Underlying match-page collection lineage and the complete LICENSE.pdf text were not independently inspected in this pass; keep these as provenance/publication caveats, not private-use permission blockers."
+        "status": "PUBLIC_HUDL_STATSBOMB_REPOSITORY_PINNED_COMMIT_HASH_AUDIT_PENDING",
+        "evidence": "Repository README identifies JSON export structure and requests StatsBomb attribution/logo for published research; audit pins exact commit and verifies tree blob hashes plus SHA-256."
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "training": "NOT_READY_TECHNICAL_QUALIFICATION",
         "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "prediction": "NOT_READY_TECHNICAL_QUALIFICATION",
+        "reason": "Public visibility is blanket permission under the project owner's rule; the event dataset remains historical/selective and must pass match coverage, chronology, schema, identity and feature-readiness checks before training or prediction."
       },
       "next_evidence": [
-        "Verify release/file checksum manifests and actual data-file hashes before any bulk parsing.",
-        "Audit full coverage.csv, matches, events, lineups and 360 files for duplicates, missingness, chronology, foreign keys and score reconciliation.",
-        "Stratify independent official match-report validation across multiple competitions/seasons and not only the featured team samples.",
-        "Document exact competition-season coverage and never treat a selective team sample as a full league.",
-        "Keep this historical tactical dataset separate from current-season fixture collection and production model inputs."
+        "Run the pinned full inventory and verify every downloaded match-list file against GitHub tree byte size and Git blob SHA-1; compute SHA-256.",
+        "Count event, lineup and 360 file availability across every match in all 80 competition-season rows.",
+        "Sample one event file per competition and inspect event types, xG fields, player/team IDs, coordinates, event indexes and time ordering.",
+        "Keep source match_date/kick_off values unconverted until timezone semantics are independently established.",
+        "Measure per-team last-10 match coverage; do not treat selective single-team seasons as complete league data.",
+        "Do not enable canonical ingestion, training or prediction until the technical gates pass."
       ],
       "evidence_refs": [
         "https://github.com/hudl/open-data",
-        "https://raw.githubusercontent.com/hudl/open-data/master/README.md",
-        "https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json",
-        "https://github.com/hudl/open-data/blob/master/data/matches/2/27.json",
-        "https://github.com/hudl/open-data/blob/master/data/matches/11/90.json",
-        "https://github.com/hudl/open-data/blob/master/data/matches/9/281.json",
-        "https://github.com/hudl/open-data/blob/master/data/matches/12/27.json",
-        "https://github.com/hudl/open-data/blob/master/data/matches/7/235.json",
-        "https://github.com/hudl/open-data/blob/master/data/events/3895292.json",
-        "https://github.com/hudl/open-data/blob/master/data/lineups/3895292.json",
-        "https://github.com/hudl/open-data/blob/master/data/three-sixty/3895292.json"
+        "https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
+        "https://raw.githubusercontent.com/hudl/open-data/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data/competitions.json",
+        "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/LICENSE.pdf",
+        "https://statsbomb.com/media-pack/"
       ],
       "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse."
+        "README source metadata: when publishing, sharing or distributing research/analysis/insights based on the dataset, state StatsBomb as the data source and use the logo from the Media Pack. Retained as metadata under the project owner's public-visibility rule."
       ]
     },
     {
