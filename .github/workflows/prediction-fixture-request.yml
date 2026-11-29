@@ -110,42 +110,15 @@ jobs:
           SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
           SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
         run: |
-          if [ "$SNAPSHOT_AVAILABLE" = "true" ]; then
-            python -m openfooty.prediction_data_adapter \
-              --request prediction_fixture_request.json \
-              --data-dir snapshot/processed \
-              --output prediction_data_response.json
-          else
-            python - <<'PY'
-            import json
-            from datetime import datetime, timezone
-            from pathlib import Path
-
-            request = json.loads(Path("prediction_fixture_request.json").read_text(encoding="utf-8"))
-            response = {
-                "contract_version": "openfooty-prediction-data-v1",
-                "request_id": request["request_id"],
-                "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-                "response_status": "ERROR",
-                "fixture": None,
-                "team_profiles": {"home": None, "away": None},
-                "diagnostics": {
-                    "missing_fields": ["canonical_snapshot"],
-                    "invalid_observations": [],
-                    "conflicts": [],
-                    "warnings": ["Stored-data lookup failed closed; no provider request was attempted."]
-                },
-                "error": {
-                    "code": "NO_FRESH_CANONICAL_SNAPSHOT",
-                    "message": __import__("os").environ.get("SNAPSHOT_REASON") or "No eligible canonical snapshot was found."
-                }
-            }
-            Path("prediction_data_response.json").write_text(
-                json.dumps(response, indent=2) + chr(10), encoding="utf-8"
-            )
-            print(json.dumps(response, indent=2))
-            PY
+          args=(
+            --request prediction_fixture_request.json
+            --data-dir snapshot/processed
+            --output prediction_data_response.json
+          )
+          if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" ]]; then
+            args+=(--snapshot-error "${SNAPSHOT_REASON:-No eligible canonical snapshot was found.}")
           fi
+          python -m openfooty.prediction_data_adapter "${args[@]}"
 
       - name: Publish request and data response artifact
         if: always()
