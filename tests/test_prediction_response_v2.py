@@ -5,7 +5,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
 from openfooty.canonical_fixture_identity import FIXTURE_IDENTITY_REGISTRY_VERSION
@@ -187,10 +186,19 @@ def test_missing_reviewed_registries_returns_incomplete_without_minted_ids(tmp_p
 
 
 def test_source_status_alone_never_confirms_schedule(tmp_path, monkeypatch):
-    response = build(tmp_path, monkeypatch, include_registries=True)
-    response["fixture"]["lifecycle"]["confirmation_status"] = "unconfirmed"
-    response["fixture"]["lifecycle"]["confirmed_status"] = "unknown"
+    import openfooty.prediction_response_v2 as producer
+
+    data_dir, paths = setup_inputs(tmp_path, monkeypatch, include_registries=True)
+    paths["schedule"].unlink()
+    response = producer.build_prediction_response_v2(
+        request(), data_dir=data_dir, team_registry_path=paths["team"],
+        fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
+        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+    )
     assert response["fixture"]["lifecycle"]["source_reported_status"] == "scheduled"
+    assert response["fixture"]["lifecycle"]["confirmed_status"] == "unknown"
+    assert response["fixture"]["lifecycle"]["confirmation_status"] == "unconfirmed"
+    assert response["fixture_readiness"]["selection_ready"] is False
 
 
 def test_record_hash_mismatch_blocks_fixture_identity(tmp_path, monkeypatch):
