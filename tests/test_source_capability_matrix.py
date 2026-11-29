@@ -291,3 +291,28 @@ def test_official_validation_and_upstream_lineage_evidence_are_reflected_in_matr
     assert "PER_MATCH_UPSTREAM_LINEAGE_NOT_DOCUMENTED" in by_id["highlightly"]["provenance"]["status"]
     assert "PER_MATCH_MAPPING_NOT_DOCUMENTED" in by_id["football-data-org"]["provenance"]["status"]
     assert by_id["football-data-org"]["observed_evidence"]["official_result_sample"]["official_final_score_matches"] == 30
+
+
+def test_source_declared_terms_are_metadata_not_project_permission_gates():
+    import re
+    from pathlib import Path
+
+    matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
+    payload = json.loads(matrix_path.read_text(encoding="utf-8"))
+    permission_gate = re.compile(
+        r"rights|licen[cs]|non.?commercial|personal use|commercial use|public app|"
+        r"redistribut|legal|permission|approval|authori[sz]ation|reproduction|"
+        r"sublicens|resale|reuse|fair-use|share-alike|third-party rights|provider rights",
+        re.IGNORECASE,
+    )
+    term_rows = 0
+    for source in payload["sources"]:
+        terms = source.get("source_declared_terms", [])
+        term_rows += len(terms)
+        for term in terms:
+            assert "not a project permission gate" in term.lower()
+        for text in source["access_restrictions"]:
+            assert not permission_gate.search(text), (source["source_id"], text)
+        for text in source["next_evidence"]:
+            assert not permission_gate.search(text), (source["source_id"], text)
+    assert term_rows > 0
