@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Any
 
 from openfooty.canonical_strength_of_schedule import build_canonical_strength_of_schedule_report
 
