@@ -102,10 +102,6 @@ def test_matrix_control_states_match_runtime_source_controls():
 
 def test_public_and_owner_authorized_sources_have_blanket_all_use_scope_and_only_one_is_unauthorized():
     controls = load_strict_json(CONTROLS_PATH)
-    public_sources = {
-        source_id for source_id, source in controls["sources"].items()
-        if source["source_register"]["public_access_evidence"]
-    }
     without_project_authorization = {
         source_id for source_id, source in controls["sources"].items()
         if not source["source_register"]["public_access_evidence"] and not source.get("owner_authorized_use", False)
