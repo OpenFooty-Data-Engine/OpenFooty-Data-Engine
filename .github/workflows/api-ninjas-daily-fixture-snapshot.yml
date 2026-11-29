@@ -54,7 +54,7 @@ jobs:
 
           **Skipped:** repository variable `API_NINJAS_QUARANTINE_ENABLED` is not set to `true`.
 
-          No API Ninjas request was sent. Set the repository variable to `true` only after the project owner has completed their source-use review.
+          No API Ninjas request was sent. The project owner controls this switch; set `API_NINJAS_QUARANTINE_ENABLED=true` to enable the scheduled technical snapshot.
           EOF
             echo "API Ninjas quarantine collection is OFF; no provider request was sent."
           fi
