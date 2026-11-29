@@ -2,31 +2,32 @@
 
 ## Outcome
 
-- 107 official club-profile pages were successfully extracted in the 29 November sweep.
-- 78 profile URLs matched one candidate team uniquely.
-- 75 distinct OpenFootball candidate teams are covered by at least one official profile reference.
-- 29 profile URLs remain unmatched or ambiguous.
+- 107 official club-profile pages were extracted in the 29 November sweep.
+- 106 profile URLs matched a single retained OpenFootball candidate.
+- 103 distinct candidate teams are covered by at least one official profile.
+- 1 profile references remain unmatched or ambiguous.
 - No identity decisions, accepted aliases, confirmed memberships, or provider links were created.
 
-## Source coverage
+## Coverage by candidate competition
 
-| Official competition publisher | Profile URL candidate matches |
+| Candidate competition | Profile references |
 |---|---:|
-| de-bundesliga | 15 |
+| de-bundesliga | 18 |
 | eng-pl | 23 |
-| nl-eredivisie | 16 |
+| es-laliga | 20 |
+| nl-eredivisie | 18 |
 | eng-championship | 9 |
-| fr-ligue-1 | 15 |
+| fr-ligue-1 | 18 |
 
-## Review status
+## Interpretation
 
-All profile references remain evidence candidates. A competition-organizer profile can support the existence/display identity of a club, but it does not by itself settle legal-entity scope, senior/reserve/youth/women's distinctions, or provider crosswalk equivalence. The EFL profile directory is not treated as season-membership evidence unless the page itself identifies the exact 2026/27 competition context.
+These are official competition/league profile references and extracted page records. They support discovery of official club display identities, but they do not automatically establish exact legal-entity equivalence, team scope (senior/reserve/youth/women's), or a provider crosswalk. The EFL profile directory is not treated as proof of 2026/27 competition membership unless the profile itself supplies that season context.
 
-The official competition-list candidate audit remains the separate evidence for 2026/27 membership. Existing seven-row profile supplement remains intact. See the JSON index for exact profile URLs and candidate mappings.
+The official competition-list candidate audit remains separate evidence for 2026/27 membership. Existing targeted profile evidence is preserved. Unmatched and ambiguous rows remain explicit in the JSON index.
 
 ## Guardrails
 
-- Preserve all persisted canonical UUIDs and schema-v6 legacy IDs.
+- Preserve canonical UUIDs and schema-v6 legacy IDs.
 - Keep every identity decision pending manual review.
 - Do not create aliases, memberships, or provider links from name similarity alone.
 - No production writes, model changes, prediction execution, or ledger changes.
