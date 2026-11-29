@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility = blanket permission under the project owner's rule for all intended project uses, including discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is an internal project operating assumption, not an independent legal opinion. Per-source lifecycle labels and model_readiness flags describe technical status only, not permission vetoes. Source switches gate new network retrieval only; offline use of retained public data is not blocked by switches. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Record-level quality and provenance gates remain mandatory.",
+  "description": "Public visibility is blanket permission under the project owner's rule for all intended uses. Credentialed sources may be used under explicit owner_authorized_use with already-configured credentials. Per-source excluded_operations are enforceable technical scope/quality controls, not legal permission gates. Source switches gate new network retrieval only; offline use remains separate. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
   "sources": {
     "11footy": {
       "enabled": false,
@@ -1826,6 +1826,245 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      }
+    },
+    "api-football": {
+      "enabled": false,
+      "status": "DISCOVERED",
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": true,
+      "excluded_operations": [],
+      "source_register": {
+        "public_access_evidence": [],
+        "public_documentation_evidence": [
+          "https://api-football.com/documentation-v3",
+          "https://www.api-football.com/pricing"
+        ],
+        "credentialed_access_evidence": [
+          "https://v3.football.api-sports.io/"
+        ],
+        "owner_authorization_basis": "Existing app-side API-Football provider integration and owner instruction to use all sources to the fullest; free-tier access only."
+      }
+    },
+    "sportmonks": {
+      "enabled": false,
+      "status": "DISCOVERED",
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": true,
+      "excluded_operations": [],
+      "source_register": {
+        "public_access_evidence": [],
+        "public_documentation_evidence": [
+          "https://docs.sportmonks.com/v3/api-faq",
+          "https://www.sportmonks.com/football-api/free-plan/"
+        ],
+        "credentialed_access_evidence": [
+          "https://api.sportmonks.com/v3/football/"
+        ],
+        "owner_authorization_basis": "Existing app-side Sportmonks provider integration and owner instruction to use all sources to the fullest; free-plan competitions only, no paid tier."
+      }
+    },
+    "api-ninjas": {
+      "enabled": false,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": true,
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "source_register": {
+        "public_access_evidence": [],
+        "public_documentation_evidence": [
+          "https://api-ninjas.com/api/football",
+          "https://api-ninjas.com/pricing"
+        ],
+        "credentialed_access_evidence": [
+          "https://api.api-ninjas.com/v1/football"
+        ],
+        "owner_authorization_basis": "Existing API Ninjas app-side integration and owner instruction to use all sources to the fullest; respect the previously observed daily allowance and no unbudgeted calls."
+      }
+    },
+    "openscores": {
+      "enabled": false,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": true,
+      "excluded_operations": [
+        "future_fixture_discovery",
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "source_register": {
+        "public_access_evidence": [],
+        "public_documentation_evidence": [
+          "https://api.openscores.ai/mcp/"
+        ],
+        "credentialed_access_evidence": [
+          "https://api.openscores.ai/mcp/"
+        ],
+        "owner_authorization_basis": "Existing OpenScores adapter and user instruction to use this source for historical/catalogue observations only."
+      }
+    },
+    "reep-register": {
+      "enabled": false,
+      "status": "DISCOVERED",
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": false,
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "source_register": {
+        "public_access_evidence": [
+          "https://www.reep.football/data/",
+          "https://www.reep.football/downloads/csv/entities",
+          "https://www.reep.football/downloads/csv/bridges",
+          "https://www.reep.football/downloads/csv/provider_aliases",
+          "https://www.reep.football/downloads/csv/redirects",
+          "https://data.reep.football/releases/latest.json"
+        ],
+        "public_documentation_evidence": [
+          "https://github.com/withqwerty/reep"
+        ],
+        "credentialed_access_evidence": [],
+        "owner_authorization_basis": ""
+      }
+    },
+    "livescorefootball-api": {
+      "enabled": false,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "approved_use_scope": "Public visibility is blanket permission under the project owner's 29 November 2026 rule for all intended project uses. For credentialed sources, the owner has directed use with already-configured credentials, subject to technical access controls and explicit source-scope exclusions. This is an internal project operating assumption, not an independent legal opinion. Network switches gate new retrieval only. Record-level identity, lifecycle, freshness, completeness, provenance, leakage and feature-quality checks remain mandatory.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "owner_authorized_use": false,
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction"
+      ],
+      "source_register": {
+        "public_access_evidence": [
+          "https://worldcup26.ir/football-api",
+          "https://worldcup26.ir/api-docs",
+          "https://worldcup26.ir/openapi.json",
+          "https://worldcup26.ir/get/soccer/meta",
+          "https://worldcup26.ir/get/soccer/leagues?kind=club&available=true"
+        ],
+        "public_documentation_evidence": [
+          "https://github.com/rezarahiminia/livescoreFootball"
+        ],
+        "credentialed_access_evidence": [],
+        "owner_authorization_basis": ""
       }
     }
   },
