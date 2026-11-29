@@ -38,9 +38,9 @@ The client retained raw request/response evidence, including response status, re
 The retained ESPN comparison covered five competitions and 72 ESPN observations:
 
 - 43 exact ordered home/away pairing plus UTC-kickoff matches.
-- Zero kickoff conflicts among those matched pairs.
+- Zero kickoff conflicts among those matched pairs; all 43 matched rows also had `scheduled` status in both feeds.
 - 76 API Ninjas fixtures were not represented in this ESPN sample.
-- 86 provider team IDs were corroborated by exact names in matched fixtures.
+- 86 distinct API Ninjas team IDs were corroborated by exact names and one-to-one ESPN team IDs in the matched fixtures.
 - 152 provider team IDs were not cross-checked by this ESPN sample.
 
 This is limited provider-to-provider corroboration, not proof of complete fixture identity, upstream independence, or canonical identity. No canonical fixture/team mappings were created.
