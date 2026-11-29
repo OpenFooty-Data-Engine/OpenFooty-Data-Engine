@@ -17,8 +17,9 @@ def normalize_name(value: str) -> str:
 
 
 def build_candidates(report: dict[str, Any], registry: dict[str, Any], catalog: dict[str, Any]) -> dict[str, Any]:
-    if len(report.get("seed_candidates", [])) != 156 or len(registry.get("canonical_teams", [])) != 156:
-        raise ValueError("unexpected source/registry count; explicit audit required")
+    expected_total = sum(len(source["team_names"]) for source in catalog.get("competitions", {}).values())
+    if expected_total < 1 or len(report.get("seed_candidates", [])) != expected_total or len(registry.get("canonical_teams", [])) != expected_total:
+        raise ValueError("source/registry counts do not match the official competition catalog")
     canonical = {x["canonical_name"]: x for x in registry["canonical_teams"]}
     output = []
     counts: dict[str, int] = {}
