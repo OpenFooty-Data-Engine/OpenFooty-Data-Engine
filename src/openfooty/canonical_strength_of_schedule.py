@@ -121,6 +121,7 @@ def build_canonical_strength_of_schedule_report(
 
     projected_history = []
     history_blockers = Counter()
+    history_blocked_rows = 0
     older_history_count = 0
     for row in history_matches:
         if _text(row.get("season_id")) not in {current_season_id, previous_season_id}:
@@ -130,6 +131,7 @@ def build_canonical_strength_of_schedule_report(
             row, source_id=source_id, teams=teams, links=links, memberships=memberships
         )
         if projected is None:
+            history_blocked_rows += 1
             for side, reason in detail["blockers"].items():
                 history_blockers[f"{side}:{reason}"] += 1
             continue
@@ -189,7 +191,7 @@ def build_canonical_strength_of_schedule_report(
             "history_input_count": len(history_matches),
             "history_projected_count": len(projected_history),
             "history_excluded_older_season_count": older_history_count,
-            "history_excluded_unapproved_or_unmapped_count": sum(history_blockers.values()),
+            "history_excluded_unapproved_or_unmapped_count": history_blocked_rows,
             "history_blocker_counts": dict(sorted(history_blockers.items())),
             "target_fixture_count": len(target_fixtures),
             "target_blocked_count": len(blocked_targets),
