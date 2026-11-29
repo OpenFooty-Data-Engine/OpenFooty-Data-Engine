@@ -2211,6 +2211,6 @@
   },
   "global": {
     "enabled": true,
-    "description": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction. Source-specific activity-permission, lifecycle and model_readiness fields do not operate as private-use permission gates. Source switches gate new network retrieval. Record-level data quality, provenance and feature validation determine canonical/model inclusion. Public redistribution and commercial use remain separate."
+    "description": "Public visibility is blanket permission for all intended project uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. Credentialed sources require explicit owner_authorized_use and already-configured credentials. Explicit excluded_operations, network switches and technical access controls remain enforceable. Record-level data quality, provenance, identity, lifecycle and feature validation determine promotion."
   }
 }
