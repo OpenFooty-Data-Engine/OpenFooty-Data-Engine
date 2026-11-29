@@ -350,7 +350,7 @@ def main() -> int:
                 warnings=["Stored-data lookup failed closed; no provider request was attempted."],
             )
             response["error"] = {"code": "STORED_DATA_UNAVAILABLE", "message": str(error)}
-    Path(args.output).write_text(json.dumps(response, indent=2) + "\\n", encoding="utf-8")
+    Path(args.output).write_text(json.dumps(response, indent=2) + chr(10), encoding="utf-8")
     print(json.dumps(response, indent=2))
     return 0
 
