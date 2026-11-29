@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose a source or the global network-retrieval switch. Public accessibility grants private internal use; the switch controls new retrieval and record-level quality controls downstream use."
+        description: "Choose a source or the global network-retrieval switch. Public visibility is blanket permission for all intended uses; owner-authorized credentialed sources use configured credentials. The switch controls new retrieval, while excluded operations and record-level quality gates remain."
         required: true
         type: choice
         options:
@@ -41,6 +41,12 @@ on:
           - fpl
           - strikerapi
           - football-charts-free-api
+          - api-football
+          - sportmonks
+          - api-ninjas
+          - openscores
+          - reep-register
+          - livescorefootball-api
           - all-sources
       state:
         description: "Turn the selected source or global master switch on or off"
@@ -99,31 +105,9 @@ jobs:
                   "rights_status": state["rights_status"],
                   "approved_use_scope": state["approved_use_scope"],
                   "activity_permissions": state["activity_permissions"],
-              }
-              public_access_evidence = state["source_register"].get(
-                  "public_access_evidence", []
-              )
-              publicly_accessible = any(
-                  isinstance(item, str) and item.strip()
-                  for item in public_access_evidence
-              )
-              row["model_use"] = {
-                  "training": (
-                      "PERMITTED_PRIVATE_INTERNAL_USE"
-                      if publicly_accessible
-                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-                  ),
-                  "evaluation": (
-                      "PERMITTED_INTERNAL_EVALUATION"
-                      if publicly_accessible
-                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-                  ),
-                  "prediction": (
-                      "PERMITTED_PRIVATE_INTERNAL_USE"
-                      if publicly_accessible
-                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
-                  ),
-                  "reason": state["approved_use_scope"],
+                  "model_readiness": state["model_readiness"],
+                  "owner_authorized_use": state.get("owner_authorized_use", False),
+                  "excluded_operations": state.get("excluded_operations", []),
               }
           matrix_path.write_text(
               json.dumps(matrix, indent=2, ensure_ascii=False) + "\n",
