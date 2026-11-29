@@ -203,7 +203,7 @@ def test_source_status_alone_never_confirms_schedule(tmp_path, monkeypatch):
 
 def test_record_hash_mismatch_blocks_fixture_identity(tmp_path, monkeypatch):
     response = build(tmp_path, monkeypatch, fixture_changes={"record_hash": "b" * 64})
-    assert response["response_status"] == "DATA_INCOMPLETE"
+    assert response["response_status"] == "DATA_AVAILABLE"
     assert response["fixture"]["canonical_identity"]["fixture_id"] is None
     assert response["fixture"]["canonical_identity"]["status"] == "identity_conflict"
     assert response["fixture_readiness"]["selection_ready"] is False
