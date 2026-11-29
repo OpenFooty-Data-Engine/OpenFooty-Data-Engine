@@ -336,7 +336,7 @@ def test_owner_authorized_credentialed_source_allows_offline_use_but_network_swi
     payload = make_config(
         status="DISCOVERED",
         enabled=False,
-        activity_permissions={key: True for key in REQUIRED_ACTIVITY_PERMISSIONS},
+        activity_permissions={key: True for key in PERMISSION_KEYS},
     )
     payload["sources"]["example"]["owner_authorized_use"] = True
     payload["sources"]["example"]["source_register"] = {
