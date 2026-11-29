@@ -158,7 +158,7 @@ This addendum supersedes earlier identity counts and ordering above where newer 
 
 ### Governing invariants
 
-- Publicly accessible data may be used for the project's private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the owner's agreed rule. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial/public-facing use remain separate.
+- Under the project owner's 29 November instruction, public visibility is blanket permission for all intended uses, including discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is the project's operating rule, not an independent legal opinion. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Source switches gate new network retrieval only; record-level quality, provenance, identity, lifecycle, leakage and feature-readiness checks remain mandatory.
 - Engine owns source collection, raw evidence, provenance, normalization, identity, lifecycle and canonical data; the app consumes engine data read-only.
 - Preserve the agreed weights and ten-match 60/40 history split. No imputation, silent weight redistribution, speculative identity links, training, prediction or ledger changes from evidence-only audits.
 
