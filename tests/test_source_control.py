@@ -358,7 +358,7 @@ def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_pat
     payload = make_config(
         status="DOWNSTREAM_USE_APPROVED",
         enabled=True,
-        activity_permissions={key: True for key in REQUIRED_ACTIVITY_PERMISSIONS},
+        activity_permissions={key: True for key in PERMISSION_KEYS},
     )
     payload["sources"]["example"]["owner_authorized_use"] = True
     payload["sources"]["example"]["excluded_operations"] = ["future_fixture_discovery"]
