@@ -26,7 +26,7 @@ Canonical row source ID, source URL, source retrieval timestamp, parser version 
 - `DATA_INCOMPLETE` means an exact candidate exists but required fixture time/status or provenance evidence is not sufficient for a safe envelope.
 - `FIXTURE_NOT_FOUND` and `FIXTURE_AMBIGUOUS` fail closed.
 
-The consumer must continue to apply freshness validation, provenance filtering and the strict component-readiness gate. This adapter is not wired into the workflow or live prediction path in this PR. The global integration switch remains OFF.
+The stored-fixture request workflow invokes this adapter against the latest successful canonical CSV artifact. If no fresh artifact is available, the CLI emits a structured `ERROR` response with the snapshot failure reason; it does not fail before publishing the response. `DATA_INCOMPLETE`, `FIXTURE_NOT_FOUND`, `FIXTURE_AMBIGUOUS` and `ERROR` are structured data outcomes, not successful predictions. The consumer must continue to apply freshness validation, provenance filtering and the strict component-readiness gate. Prediction execution, on-demand collection and ledger writes remain disabled.
 
 ## Tests
 
