@@ -16,11 +16,9 @@ from typing import Any
 
 from .canonical_fixture_identity import (
     FIXTURE_IDENTITY_REGISTRY_VERSION,
-    FIXTURE_PROJECTION_VERSION,
     build_canonical_fixture_projection,
 )
 from .fixture_readiness_evidence import (
-    READINESS_ASSESSMENT_VERSION,
     SCHEDULE_EVIDENCE_REGISTRY_VERSION,
     build_fixture_readiness_assessment,
 )
@@ -304,10 +302,9 @@ def build_prediction_response_v2(
     }
 
     selection_ready = readiness["prediction_ready"] is True
-    if selection_ready:
-        response_status = "DATA_AVAILABLE"
-    else:
-        response_status = "DATA_INCOMPLETE"
+    # DATA_AVAILABLE means the exact retained fixture envelope exists; the
+    # independent selection_ready flag carries identity/schedule readiness.
+    response_status = "DATA_AVAILABLE"
     conflicts: list[dict[str, str]] = []
     if identity["identity_status"] == "identity_conflict":
         conflicts.append({
