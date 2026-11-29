@@ -110,10 +110,10 @@ def validate_fixture_identity_registry(snapshot: dict[str, Any]) -> dict[str, An
             raise FixtureIdentityError(f"{context}.reviewed_at_utc must be UTC and end in Z")
         if not reviewer:
             raise FixtureIdentityError(f"{context}.reviewer_id is required")
-    if len(fixture_ids) != len(records):
-        raise FixtureIdentityError("duplicate canonical_fixture_id")
     if len(source_keys) != len(records):
         raise FixtureIdentityError("duplicate source fixture identity key")
+    if len(fixture_ids) != len(records):
+        raise FixtureIdentityError("duplicate canonical_fixture_id")
     return {
         "valid": True,
         "registry_version": FIXTURE_IDENTITY_REGISTRY_VERSION,
@@ -171,6 +171,8 @@ def build_canonical_fixture_projection(
         competition_id = _required_text(fixture, "competition_id", context)
         season_id = _required_text(fixture, "season_id", context)
         source_hash = _required_text(fixture, "record_hash", context)
+        if len(source_hash) != 64 or any(char not in "0123456789abcdef" for char in source_hash):
+            raise FixtureIdentityError(f"{context}.record_hash must be lowercase SHA-256")
         home_source_id = _required_text(fixture, "home_team_id", context)
         away_source_id = _required_text(fixture, "away_team_id", context)
         if home_source_id == away_source_id:
