@@ -1,6 +1,11 @@
 name: Stage OpenFootball identity registry seed
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/stage-openfootball-identity-seed.yml
   workflow_dispatch:
     inputs:
       artifact_id:
@@ -48,8 +53,8 @@ jobs:
       - name: Download and verify retained collection artifact
         env:
           GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ inputs.artifact_id }}
-          EXPECTED_SHA256: ${{ inputs.artifact_sha256 }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '15293800014' }}
+          EXPECTED_SHA256: ${{ inputs.artifact_sha256 || '06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0' }}
         run: |
           set -euo pipefail
           curl --fail --location --silent --show-error \
@@ -71,9 +76,9 @@ jobs:
           echo "SNAPSHOT_DIR=${SNAPSHOT_DIR}" >> "$GITHUB_ENV"
       - name: Build source candidate report and UUID-backed snapshot
         env:
-          ARTIFACT_ID: ${{ inputs.artifact_id }}
-          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
-          GENERATED_AT_UTC: ${{ inputs.generated_at_utc }}
+          ARTIFACT_ID: ${{ inputs.artifact_id || '15293800014' }}
+          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 || '06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0' }}
+          GENERATED_AT_UTC: ${{ inputs.generated_at_utc || '2026-11-29T12:23:00Z' }}
         run: |
           set -euo pipefail
           mkdir -p data/identity/openfootball_seed_2026-11-29
@@ -112,7 +117,7 @@ jobs:
       - name: Commit immutable seed map and unreviewed snapshot
         env:
           GH_TOKEN: ${{ github.token }}
-          OUTPUT_BRANCH: ${{ inputs.output_branch }}
+          OUTPUT_BRANCH: ${{ inputs.output_branch || 'identity/openfootball-seed-data-2026-11-29' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
