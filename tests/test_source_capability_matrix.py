@@ -316,3 +316,18 @@ def test_source_declared_terms_are_metadata_not_project_permission_gates():
         for text in source["next_evidence"]:
             assert not permission_gate.search(text), (source["source_id"], text)
     assert term_rows > 0
+
+
+def test_credentialed_owner_authorized_sources_and_scope_exclusions_are_mirrored_in_matrix():
+    from pathlib import Path
+    controls = json.loads((Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text())
+    matrix = json.loads((Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json").read_text())
+    matrix_by_id = {source["source_id"]: source for source in matrix["sources"]}
+    for source_id in ("api-football", "sportmonks", "api-ninjas", "openscores"):
+        source = controls["sources"][source_id]
+        row = matrix_by_id[source_id]
+        assert source["owner_authorized_use"] is True
+        assert row["control"]["owner_authorized_use"] is True
+        assert row["control"]["activity_permissions"] == source["activity_permissions"]
+    assert "future_fixture_discovery" in controls["sources"]["openscores"]["excluded_operations"]
+    assert "future_fixture_discovery" in matrix_by_id["openscores"]["control"]["excluded_operations"]
