@@ -1,0 +1,95 @@
+{
+  "evidence_audit_version": "openfooty-official-club-profile-review-v1",
+  "reviewed_at_utc": "2026-11-29",
+  "purpose": "Targeted official club-profile evidence supplement; candidate review only",
+  "source_artifact_id": 15293800014,
+  "source_artifact_sha256": "06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+  "source_candidate_artifact": "data/identity/openfootball_seed_2026-11-29/official_competition_membership_candidates.v1.json",
+  "rows": [
+    {
+      "candidate_name": "FC Internazionale Milano",
+      "canonical_team_id": "99778eed-9c0f-40ed-9eda-745587232b49",
+      "legacy_team_id": "openfootball:team:436cdbf0f086561729a5",
+      "official_competition_name": "Inter",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://en.legaseriea.it/team/inter",
+          "claim": "Lega Serie A official club profile displays Inter and links to the club's official website at inter.it."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists INT INTER."
+        }
+      ],
+      "identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "AC Milan",
+      "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+      "legacy_team_id": "openfootball:team:4b50fdf8387eb6e7fdcf",
+      "official_competition_name": "Milan",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://en.legaseriea.it/team/milan",
+          "claim": "Lega Serie A official club profile displays Milan and links to the club's official website at acmilan.com."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists MIL MILAN."
+        }
+      ],
+      "identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "SSC Napoli",
+      "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "legacy_team_id": "openfootball:team:2b0014e2e27da7ea4d1b",
+      "official_competition_name": "Napoli",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://en.legaseriea.it/team/napoli",
+          "claim": "Lega Serie A official club profile displays Napoli and links to the club's official website at sscnapoli.it."
+        },
+        {
+          "url": "https://en.legaseriea.it/serie-a/statistiche/clubs",
+          "claim": "Lega Serie A 2026/27 club statistics lists NAP NAPOLI."
+        }
+      ],
+      "identity_assessment": "official_short_display_name_supported; full legal-name equivalence not established by this evidence alone",
+      "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "Académico de Viseu FC",
+      "canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
+      "legacy_team_id": "openfootball:team:22025de8da1894bdfd13",
+      "official_competition_name": "Académico",
+      "competition_id": "pt-primeira-liga",
+      "season_id": "pt-primeira-liga:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://www.ligaportugal.pt/equipa/60/academico",
+          "claim": "Liga Portugal official 2026-2027 team profile displays Académico and gives the registered SAD name as Académico de Viseu Futebol Clube – Futebol, SAD."
+        }
+      ],
+      "identity_assessment": "strong official same-page name association; legal entity is the SAD form and should not be collapsed into a club identity without explicit registry rules",
+      "decision": "pending_manual_reviewer_confirmation"
+    }
+  ],
+  "guardrails": {
+    "canonical_identity_decisions": 0,
+    "aliases_accepted": 0,
+    "memberships_confirmed": 0,
+    "provider_links_created": 0,
+    "production_writes": 0,
+    "provider_api_calls": 0,
+    "all_permissions_false": true
+  }
+}
