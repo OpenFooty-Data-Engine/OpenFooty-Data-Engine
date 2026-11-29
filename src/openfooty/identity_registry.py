@@ -116,6 +116,11 @@ def _review_decision(
     )
 
 
+def _candidate_unreviewed(row: Mapping[str, Any], collection: str, index: int) -> None:
+    if row.get("reviewer_id") is not None or row.get("decided_at_utc") is not None:
+        _fail(collection, index, "candidate records cannot carry reviewer or decision timestamp")
+
+
 def _unique(values: list[str], collection: str, label: str) -> None:
     if len(values) != len(set(values)):
         _fail(collection, None, f"duplicate {label}")
@@ -211,7 +216,9 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
         status = _text(row["link_status"], "source_links", index, "link_status")
         if status not in {"candidate", "approved", "rejected", "superseded"}:
             _fail("source_links", index, f"unsupported link_status {status!r}")
-        if status != "candidate":
+        if status == "candidate":
+            _candidate_unreviewed(row, "source_links", index)
+        else:
             _review_decision(row, "source_links", index)
     _unique(link_ids, "source_links", "link_id")
     if len(source_keys) != len(set(source_keys)):
@@ -242,7 +249,9 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
             _fail("alias_evidence", index, f"unsupported decision_status {status!r}")
         if status == "accepted" and canonical_value is None:
             _fail("alias_evidence", index, "accepted alias requires canonical_team_id")
-        if status != "candidate":
+        if status == "candidate":
+            _candidate_unreviewed(row, "alias_evidence", index)
+        else:
             _review_decision(row, "alias_evidence", index)
     _unique(alias_ids, "alias_evidence", "alias_id")
 
@@ -277,7 +286,9 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
         )
         if status not in {"candidate", "confirmed", "rejected", "disputed", "withdrawn"}:
             _fail("team_competition_memberships", index, f"unsupported membership_status {status!r}")
-        if status == "confirmed":
+        if status == "candidate":
+            _candidate_unreviewed(row, "team_competition_memberships", index)
+        else:
             _review_decision(row, "team_competition_memberships", index)
     _unique(membership_ids, "team_competition_memberships", "membership_id")
     if len(membership_keys) != len(set(membership_keys)):
