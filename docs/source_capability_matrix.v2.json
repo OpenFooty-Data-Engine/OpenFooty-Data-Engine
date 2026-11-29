@@ -277,9 +277,7 @@
       "access_restrictions": [
         "CC BY-NC 4.0 notice retained as source metadata; it is not a private internal-use gate under the project-owner rule",
         "Publisher authority over upstream records and table/layer lineage remain unresolved",
-        "Personal-data-heavy tables, including player_absences, are excluded from initial model features",
-        "Public redistribution and commercial deployment remain separate from private internal use",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Personal-data-heavy tables, including player_absences, are excluded from initial model features"
       ],
       "freshness": {
         "status": "HISTORICAL_DATA_USABLE; FUTURE_FIXTURE_ROWS_REQUIRE_ROW_LEVEL_REFRESH",
@@ -306,6 +304,9 @@
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
         "diagnostics/11footy_release_audit_2026-11-18.json",
         "Issue #139"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Public redistribution and commercial deployment remain separate from private internal use"
       ]
     },
     {
@@ -376,9 +377,7 @@
         "status": "DISCOVERED"
       },
       "access_restrictions": [
-        "No explicit permission for automated bulk retention or model use established",
-        "Qualifiers must not be represented as finals fixtures",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Qualifiers must not be represented as finals fixtures"
       ],
       "freshness": {
         "status": "FINALS_FIXTURE_SCHEDULE_NOT_YET_PUBLISHED",
@@ -402,6 +401,9 @@
         "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/",
         "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
         "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No explicit permission for automated bulk retention or model use established"
       ]
     },
     {
@@ -502,9 +504,7 @@
       },
       "access_restrictions": [
         "Respect documented 100 requests/day and 10 requests/minute limits; no retries around 401/403/429.",
-        "Terms permit use in own products and analysis but prohibit raw feed resale; public redistribution and commercial deployment require separate review.",
-        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
       ],
       "freshness": {
         "status": "NOT_YET_MEASURED"
@@ -554,7 +554,10 @@
           "redistribution": true,
           "commercial_use": true
         }
-      }
+      },
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Terms permit use in own products and analysis but prohibit raw feed resale; public redistribution and commercial deployment require separate review."
+      ]
     },
     {
       "source_id": "espn",
@@ -809,8 +812,7 @@
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
         "Natural run #45704665610 completed 49 requests and 72 unique event IDs, but its prior snapshot covered only five competitions. Preserve its reported cross-scope counts as history; do not treat them as a seven-competition baseline or same-scope change measure. The next natural run after scope-aware snapshot and artifact-name fixes must produce a valid seven-competition comparison.",
         "The 36-fixture UEFA secondary sample is one future matchday only; it does not certify other rounds, seasons, or lifecycle transitions.",
-        "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
       "freshness": {
         "status": "Live sample matches official schedules in seven production competition slugs (57 fixtures) plus four candidate UEFA secondary matchdays (72/72 fixtures and kickoff instants).",
@@ -855,7 +857,8 @@
         "diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json",
         "data/reference/uefa_secondary_matchdays_2026-27.json"
       ],
-      "note": "Seven competition samples passed bounded independent official schedule checks. The 25 November natural run completed 49 requests and returned 72 fixtures / 72 unique event IDs. Its diff used a previous five-competition snapshot, so it is not a valid seven-competition baseline or same-scope comparison. The next natural run after scope-aware comparison and artifact-name restoration fixes must provide the first genuine seven-competition snapshot comparison. This is not a whole-season completeness or lifecycle certification. The seven-day request budget is 49, below the hard cap of 50."
+      "note": "Seven competition samples passed bounded independent official schedule checks. The 25 November natural run completed 49 requests and returned 72 fixtures / 72 unique event IDs. Its diff used a previous five-competition snapshot, so it is not a valid seven-competition baseline or same-scope comparison. The next natural run after scope-aware comparison and artifact-name restoration fixes must provide the first genuine seven-competition snapshot comparison. This is not a whole-season completeness or lifecycle certification. The seven-day request budget is 49, below the hard cap of 50.",
+      "source_declared_terms": []
     },
     {
       "source_id": "fifa-world-cup-2026",
@@ -937,9 +940,7 @@
       },
       "access_restrictions": [
         "Preserve the PDF's Eastern Time (ET) time basis; do not treat ET as venue-local time",
-        "No duplicate canonical import; compare against existing 104 World Cup records",
-        "No public redistribution approval is implied by this source entry",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "No duplicate canonical import; compare against existing 104 World Cup records"
       ],
       "freshness": {
         "status": "COMPLETED_TOURNAMENT_RECONCILED_HISTORICAL_REFERENCE",
@@ -968,6 +969,9 @@
         "diagnostics/openligadb_worldcup_2026_match_reference_map_2026-11-24.csv",
         "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
         "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No public redistribution approval is implied by this source entry"
       ]
     },
     {
@@ -1048,11 +1052,9 @@
       },
       "access_restrictions": [
         "No-key REST limit: 25 requests/day per IP and 20 requests/minute; collector uses at most 15 calls/day.",
-        "Free tier is personal/research only; not approved for public apps, sites, bots or channels.",
         "No player data or free per-match xG/shots/passes/possession/cards; advanced per-match statistics require paid access.",
         "Fixture endpoint has no verified kickoff timezone or kickoff_utc; do not infer UTC.",
-        "Provider model probabilities are not used.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Provider model probabilities are not used."
       ],
       "freshness": {
         "status": "Catalogue current-season and previous-season availability verified on 2026-11-26; fixture freshness pending first scheduled run.",
@@ -1086,6 +1088,9 @@
         "https://api.football-charts.com/api/v1/openapi.json",
         "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
         "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Free tier is personal/research only; not approved for public apps, sites, bots or channels."
       ]
     },
     {
@@ -1169,12 +1174,7 @@
         "canonical_ingestion": false,
         "status": "TECHNICAL_TEST_ONLY"
       },
-      "access_restrictions": [
-        "Manual non-commercial research only under the existing source screen; maximum two downloads/light-automation updates per week.",
-        "No automated daily collection, redistribution, model training or prediction use without applicable written permission.",
-        "Upstream source lineage and rights remain assessment items.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "COMPLETED_RESULTS_ONLY",
         "note": "Latest completed-match rows are dated 2026-11-16, 2026-11-08 and 2026-11-07 respectively; no future fixture rows were present."
@@ -1195,7 +1195,7 @@
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
-        "Do not automate daily collection or enable training/redistribution without the applicable rights decision",
+        "Use the published CSV update cadence; verify row completeness, duplicate identities, timestamp semantics and source freshness before historical ingestion.",
         "Use a distinct qualified future-fixture source for these competitions"
       ],
       "evidence_refs": [
@@ -1208,6 +1208,11 @@
         "https://www.football-data.co.uk/mmz4281/2627/SP2.csv",
         "https://www.football-data.co.uk/mmz4281/2627/I2.csv",
         "https://www.football-data.co.uk/mmz4281/2627/F2.csv"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Manual non-commercial research only under the existing source screen; maximum two downloads/light-automation updates per week.",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No automated daily collection, redistribution, model training or prediction use without applicable written permission.",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Upstream source lineage and rights remain assessment items."
       ]
     },
     {
@@ -1282,8 +1287,7 @@
       "access_restrictions": [
         "Free tier covers at most 12 competitions; cannot meet the 20-competition requirement alone.",
         "Respect the documented 10 requests/minute limit; no retries around 401/403/429.",
-        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
       ],
       "freshness": {
         "status": "NOT_YET_MEASURED"
@@ -1329,7 +1333,8 @@
           "redistribution": true,
           "commercial_use": true
         }
-      }
+      },
+      "source_declared_terms": []
     },
     {
       "source_id": "fpl",
@@ -1403,9 +1408,7 @@
         "Anonymous public bootstrap-static endpoint only; no login, key or access-control bypass.",
         "Persist only player ID, team ID/name, position type, status, chance values, news_added timestamp, season minutes and starts.",
         "Exclude player names, free-text news, birth dates, prices, fantasy points, ownership, transfers, photos and raw provider payloads.",
-        "Missing timestamps/chances/minutes/starts remain missing; unknown status codes remain visible.",
-        "Private internal use only; no public redistribution or commercial use.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Missing timestamps/chances/minutes/starts remain missing; unknown status codes remain visible."
       ],
       "freshness": {
         "status": "ONE_LIVE_SNAPSHOT_VERIFIED; DAILY_PRIVATE_ARCHIVE_PENDING",
@@ -1434,6 +1437,9 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45640394674",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/682"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Private internal use only; no public redistribution or commercial use."
       ]
     },
     {
@@ -1544,8 +1550,7 @@
       "access_restrictions": [
         "Free-tier responses may hide some results; preserve plan metadata and do not infer completeness from a successful response.",
         "Respect the documented 100 requests/day quota; local qualification cap is 45 requests.",
-        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
       ],
       "freshness": {
         "status": "NOT_YET_MEASURED"
@@ -1595,7 +1600,8 @@
           "redistribution": true,
           "commercial_use": true
         }
-      }
+      },
+      "source_declared_terms": []
     },
     {
       "source_id": "lega_b_serie_b",
@@ -1635,9 +1641,7 @@
         "status": "HELD"
       },
       "access_restrictions": [
-        "Prior written authorization required for partial or complete reproduction",
-        "Third-party data/statistics may be separately protected",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Third-party data/statistics may be separately protected"
       ],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
@@ -1659,6 +1663,9 @@
         "https://www.legab.it/seriebkt/calendario",
         "https://www.legab.it/seriebkt/classifica",
         "https://www.legab.it/termini-e-condizioni-duso"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Prior written authorization required for partial or complete reproduction"
       ]
     },
     {
@@ -1697,11 +1704,7 @@
         "canonical_ingestion": false,
         "status": "HELD"
       },
-      "access_restrictions": [
-        "LFP site terms prohibit reproduction without prior written authorization",
-        "Personal consultation is not a data-reuse licence",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
@@ -1722,6 +1725,10 @@
         "https://www.lfp.fr/calendriers/2011",
         "https://www.lfp.fr/article/publication-du-calendrier-general-de-la-ligue-2-bkt-pour-la-saison-2026-2027",
         "https://esportgaming.brandcenter.lfp.fr/cgu/"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): LFP site terms prohibit reproduction without prior written authorization",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Personal consultation is not a data-reuse licence"
       ]
     },
     {
@@ -2163,10 +2170,8 @@
       "access_restrictions": [
         "Owner-directed HOLD/OFF: no scheduled or manual fixture CSV requests. Preserve retained snapshots and overlays; only an explicit later owner instruction may reauthorize new retrieval.",
         "No login, paywall, CAPTCHA, anti-bot, IP-block or rate-limit bypass; no direct upstream provider requests.",
-        "No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule.",
         "Fixture CSVs do not provide native fixture IDs, explicit status or timezone identifiers; preserve missing values as unknown.",
-        "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
         "status": "HISTORICAL_SAMPLE_ONLY; NEW_RETRIEVAL_HELD",
@@ -2204,6 +2209,9 @@
         "diagnostics/open_matchday_espn_58_fixture_reconciliation_2026-11-26.json",
         "PR #706",
         "Issue #654"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule."
       ]
     },
     {
@@ -2341,9 +2349,7 @@
       },
       "access_restrictions": [
         "No paid key required for evaluation according to reviewed docs; free Starter key required for complete responses",
-        "Provider terms do not override upstream source restrictions",
-        "Football-Data.co.uk-derived records blocked absent written permission",
-        "Provider Terms require the account holder to be at least 18",
+        "The provider account requires an account holder aged 18 or older; do not bypass account eligibility. Public data access is not currently established.",
         "Public demo key is for limited testing only and is not intended for an application integration",
         "Developer-tier xG, shot maps, live events, lineups and odds are paid features and excluded by the no-paid-services constraint"
       ],
@@ -2375,16 +2381,21 @@
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
         "Independently reconcile representative kickoff/team/status samples for each of the 12 populated targets.",
-        "Verify upstream permission and permitted retention/downstream activities for each source and data category.",
+        "Verify upstream lineage, exact record category, field-level provenance, public or owner-authorized access route and data freshness for each source.",
         "Investigate the seven zero-row queries; do not interpret a zero current-window response as absence of the competition's full schedule.",
         "Find an independently documented AFCON 2027 finals source when the finals schedule is published.",
-        "Do not promote the source or use the sampled data in a model until the source-specific rights and quality gates pass."
+        "Do not promote the source or use sampled data in a model until upstream lineage, identity, UTC, lifecycle, freshness and model-readiness gates pass."
       ],
       "evidence_refs": [
         "Issue #190",
         "diagnostics/openfootapi_public_demo_probe_2026-11-18.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
         "diagnostics/openfootapi_target_fixture_qualification_2026-11-23.json"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Provider terms do not override upstream source restrictions",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Football-Data.co.uk-derived records blocked absent written permission",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Provider Terms require the account holder to be at least 18"
       ]
     },
     {
@@ -2791,10 +2802,7 @@
         "season_scope": "Only configured 2026-27 files are eligible",
         "status": "DOWNSTREAM_USE_APPROVED"
       },
-      "access_restrictions": [
-        "Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "LIVE_FIXTURE_CATALOGUE_PRESENT_RESULTS_STALE",
         "evidence": "Latest live smoke run 45200027313 retrieved eight 2026/27 OpenFootball files and 2,916 fixture rows into quarantine. Latest completed result is 2026-09-20 (64 days old); 516 past-dated rows have no full-time score and 1,959 future-date candidates remain status unknown.",
@@ -2824,6 +2832,9 @@
         "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
         "diagnostics/openfootball_live_source_smoke_2026-11-23.json",
         "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps."
       ]
     },
     {
@@ -2882,12 +2893,7 @@
         "season_scope": "Five allow-listed 2026/27 Football.TXT candidate files; every catalogue entry must declare CC0-1.0",
         "status": "QUARANTINE_ONLY"
       },
-      "access_restrictions": [
-        "Per-entry CC0-1.0 repository licence is required and rechecked by the catalogue.",
-        "This source ID is separate from openfootball football.json; no model-use permission is inherited.",
-        "Project scope is quarantine-only; no canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "STALE_CANDIDATE_FILES",
         "evidence": "The previous full freshness review found repository file modification dates from 21 September to 6 October 2026 and latest completed results from 7 to 20 September 2026, all beyond the configured 14-day threshold. The 24 November run collected 1,422 fixtures and 248 results but did not clear the freshness or independent schedule-validation gates."
@@ -2906,7 +2912,7 @@
         "Recheck every configured file's last-modified time and latest completed-result age against the 14-day threshold.",
         "Verify expected row counts, duplicate fixture identities, missing kickoff fields and score consistency for every file.",
         "Independently reconcile ordered team pairings, dates and kickoff times against permitted official sources.",
-        "Keep all candidate rows in quarantine; any canonical-ingestion request requires a separate rights and quality decision."
+        "Verify the source's upstream lineage, actual public or owner-authorized access route, record identity, timestamp semantics, lifecycle, freshness and data quality before promotion."
       ],
       "evidence_refs": [
         "config/openfootball_text_candidates.toml",
@@ -2915,6 +2921,11 @@
         "https://api.github.com/repos/openfootball/europe",
         "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774",
         "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774/artifacts/14950861603"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Per-entry CC0-1.0 repository licence is required and rechecked by the catalogue.",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): This source ID is separate from openfootball football.json; no model-use permission is inherited.",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Project scope is quarantine-only; no canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use."
       ]
     },
     {
@@ -2996,8 +3007,7 @@
         "Completed 2026 tournament edition only; not a future-fixture feed.",
         "Six selected FIFA official checks are a bounded sample, not full 104-match validation.",
         "OpenFootball is one source family; do not count other OpenFootball repositories as independent corroboration.",
-        "Preserve full-time/extra-time score and penalty-shootout score as separate fields.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Preserve full-time/extra-time score and penalty-shootout score as separate fields."
       ],
       "freshness": {
         "status": "Pinned 2026 edition complete; source files last changed 2026-08-11 and 2026-07-29.",
@@ -3035,7 +3045,8 @@
         "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/france-england-report-highlights-bronze-final",
         "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
         "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json"
-      ]
+      ],
+      "source_declared_terms": []
     },
     {
       "source_id": "openligadb",
@@ -3160,8 +3171,7 @@
         "status": "DOWNSTREAM_USE_APPROVED"
       },
       "access_restrictions": [
-        "Public JSON endpoints; no API credentials used in qualification.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Public JSON endpoints; no API credentials used in qualification."
       ],
       "freshness": {
         "status": "LIVE_2026-11-21",
@@ -3191,7 +3201,8 @@
         "https://api.openligadb.de/getmatchdata/uel2026/2026",
         "https://api.openligadb.de/getmatchdata/uecl2026/2026",
         "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0"
-      ]
+      ],
+      "source_declared_terms": []
     },
     {
       "source_id": "openplay",
@@ -3237,10 +3248,7 @@
         "canonical_ingestion": false,
         "status": "ASSESSMENT_REQUIRED"
       },
-      "access_restrictions": [
-        "Upstream lineage and provider rights unresolved",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "NOT_ESTABLISHED; latest bounded paths 404"
       },
@@ -3259,11 +3267,14 @@
       "next_evidence": [
         "Identify upstream providers per competition and data type",
         "Verify row-level provenance",
-        "Review each upstream licence and access policy"
+        "Verify upstream lineage, release/file hashes, data freshness and technical access constraints."
       ],
       "evidence_refs": [
         "config/source_controls.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Upstream lineage and provider rights unresolved"
       ]
     },
     {
@@ -3481,8 +3492,7 @@
         "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
         "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
         "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
-        "Of 12 score-difference flags, 11 are corroborated as event-score discrepancies; one Union Berlin–Bochum flag is false positive because the official result and reported event score are 1-1.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Of 12 score-difference flags, 11 are corroborated as event-score discrepancies; one Union Berlin–Bochum flag is false positive because the official result and reported event score are 1-1."
       ],
       "freshness": {
         "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
@@ -3515,7 +3525,8 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45698905229",
         "diagnostics/openplay_event_payload_audit_2026-11-25.json",
         "diagnostics/openplay_event_payload_audit_2026-11-25.md"
-      ]
+      ],
+      "source_declared_terms": []
     },
     {
       "source_id": "rfef_segunda",
@@ -3554,11 +3565,7 @@
         "canonical_ingestion": false,
         "status": "DISCOVERED"
       },
-      "access_restrictions": [
-        "Reviewed legal notice did not establish an express data-reuse licence",
-        "No automated collection or retention permission established",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
@@ -3572,7 +3579,7 @@
         "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
       },
       "next_evidence": [
-        "Obtain express reuse rights covering automated collection and retention",
+        "Verify the official schedule endpoint, timezone semantics, lifecycle fields and rate limits; reconcile against the official competition calendar.",
         "Only then inspect structured data and validate current-season fixtures"
       ],
       "evidence_refs": [
@@ -3580,6 +3587,10 @@
         "https://rfef.es/sites/default/files/2026-06/Campeonato_de_Segunda_Division.pdf",
         "https://rfef.es/es/aviso-legal",
         "https://rfef.es/robots.txt"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Reviewed legal notice did not establish an express data-reuse licence",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No automated collection or retention permission established"
       ]
     },
     {
@@ -3648,10 +3659,7 @@
         "status": "HELD"
       },
       "access_restrictions": [
-        "Explicit written permission required for automated systems under SPL website terms",
-        "Prior written consent required for copying, reproduction, distribution or derivative works",
-        "SPL disclaims accuracy/completeness warranties",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "SPL disclaims accuracy/completeness warranties"
       ],
       "freshness": {
         "status": "OFFICIAL_REVISED_SCHEDULE_PUBLISHED; FIVE_FIXTURE_SPOT_CHECK_MATCHED",
@@ -3676,6 +3684,10 @@
         "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
         "https://www.spl.com.sa/en/terms-and-conditions",
         "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Explicit written permission required for automated systems under SPL website terms",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Prior written consent required for copying, reproduction, distribution or derivative works"
       ]
     },
     {
@@ -3749,9 +3761,7 @@
         "Read only the two allowlisted public GitHub files; no direct Fantasy SPL API calls.",
         "Do not collect player, manager, picks, mini-league or personal/player-level data.",
         "Preserve Fantasy fixture IDs as source-native IDs, not official SPL IDs.",
-        "finished=false remains unknown, not a lifecycle state.",
-        "No canonical ingestion, redistribution, analytics, training or prediction.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "finished=false remains unknown, not a lifecycle state."
       ],
       "freshness": {
         "status": "PUBLIC_SNAPSHOT_AUDITED; DAILY_QUARANTINE_CAPTURE_ENABLED_PENDING_FIRST_RUN",
@@ -3778,6 +3788,9 @@
         "https://raw.githubusercontent.com/TopMarx/spl/main/data/2026/csv/fixtures.csv",
         "https://raw.githubusercontent.com/TopMarx/spl/main/latest/fetch-manifest.json",
         "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No canonical ingestion, redistribution, analytics, training or prediction."
       ]
     },
     {
@@ -3859,11 +3872,8 @@
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
         "Free plan is documented as 100 requests per UTC day shared across all sports; no payment card is required.",
-        "Terms permit internal analysis, modelling, machine learning, backtesting and permanent retention of lawfully retrieved data.",
         "Raw responses may be retained internally but must not be published, bulk-shared or exposed to third parties.",
-        "Resale, redistribution, sublicensing, public republishing and public API/feed/mirror operation are prohibited.",
-        "Never store the API key in source control; use a GitHub Actions secret.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Never store the API key in source control; use a GitHub Actions secret."
       ],
       "freshness": {
         "status": "MANUAL_QUALIFICATION_AVAILABLE",
@@ -3891,6 +3901,10 @@
         "https://sportsapipro.com/terms",
         "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44799888244",
         "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44874851702"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Terms permit internal analysis, modelling, machine learning, backtesting and permanent retention of lawfully retrieved data.",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Resale, redistribution, sublicensing, public republishing and public API/feed/mirror operation are prohibited."
       ]
     },
     {
@@ -4066,13 +4080,11 @@
         "status": "QUARANTINE_ONLY"
       },
       "access_restrictions": [
-        "Public anonymous beta API; no signup, key or Authorization header required.",
         "Enforce 100 requests/day/IP, 10 requests/minute/IP, 100 rows/page and 5,000 rows/month/IP.",
         "No unfiltered bulk download; collector uses tournament ID 5473 only.",
         "Stop on HTTP 429 and honor Retry-After; no retries that evade rate limits.",
         "Provider category upcoming/result is not a lifecycle state; preserve lifecycle as unknown.",
-        "No row-level upstream lineage; keep all observations quarantined and do not treat provider as independent corroboration.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "No row-level upstream lineage; keep all observations quarantined and do not treat provider as independent corroboration."
       ],
       "freshness": {
         "status": "SAMPLE_MATCHED_OFFICIAL; DAILY_QUARANTINE_COLLECTION_ENABLED",
@@ -4105,6 +4117,9 @@
         "https://sportsevents24.com/about",
         "https://www.premierleague.com/en/news/4725574",
         "diagnostics/sportsevents24_technical_qualification_2026-11-23.json"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Public anonymous beta API; no signup, key or Authorization header required."
       ]
     },
     {
@@ -4150,13 +4165,9 @@
         "status": "DISCOVERED"
       },
       "access_restrictions": [
-        "Free API plan is non-commercial only",
         "Visible attribution link required where data is shown",
         "100 requests/day and 5 requests/minute",
-        "Data may be delayed up to 15 minutes",
-        "Raw data redistribution and public data feeds prohibited",
-        "Provider says it can only grant rights it holds; underlying league/data-provider rights are not independently established",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Data may be delayed up to 15 minutes"
       ],
       "freshness": {
         "status": "NOT_ESTABLISHED",
@@ -4180,7 +4191,7 @@
         "Obtain a user-authorized free API key without sharing it in chat",
         "Test documented Saudi Pro League 2026/27 fixtures endpoint",
         "Inspect response fields, source IDs, statuses, kickoff timezone and timestamps",
-        "Assess upstream lineage and rights for collection, retention and intended use",
+        "Identify the upstream data provider and verify fixture/statistics field provenance, timestamp semantics and technical access limits.",
         "Independently reconcile a stratified sample against official SPL schedule"
       ],
       "evidence_refs": [
@@ -4188,6 +4199,11 @@
         "https://sportstatsapi.com/legal/terms/",
         "https://sportstatsapi.com/faq/",
         "https://sportstatsapi.com/docs/quickstart/"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Free API plan is non-commercial only",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Raw data redistribution and public data feeds prohibited",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Provider says it can only grant rights it holds; underlying league/data-provider rights are not independently established"
       ]
     },
     {
@@ -4326,9 +4342,7 @@
       },
       "access_restrictions": [
         "StatsBomb describes the repository as freely available for public research and genuine football-analytics interest.",
-        "Published/shared research, analysis or insights must credit StatsBomb and use its logo from the Media Pack.",
-        "Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Published/shared research, analysis or insights must credit StatsBomb and use its logo from the Media Pack."
       ],
       "freshness": {
         "status": "HISTORICAL_ONLY_NO_CURRENT_SEASON_FEED",
@@ -4345,7 +4359,7 @@
         "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
       },
       "next_evidence": [
-        "Retrieve the public LICENSE.pdf and release/file checksum manifests; verify actual data-file hashes before any bulk parsing.",
+        "Verify release/file checksum manifests and actual data-file hashes before any bulk parsing.",
         "Audit full coverage.csv, matches, events, lineups and 360 files for duplicates, missingness, chronology, foreign keys and score reconciliation.",
         "Stratify independent official match-report validation across multiple competitions/seasons and not only the featured team samples.",
         "Document exact competition-season coverage and never treat a selective team sample as a full league.",
@@ -4363,6 +4377,9 @@
         "https://github.com/hudl/open-data/blob/master/data/events/3895292.json",
         "https://github.com/hudl/open-data/blob/master/data/lineups/3895292.json",
         "https://github.com/hudl/open-data/blob/master/data/three-sixty/3895292.json"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse."
       ]
     },
     {
@@ -4458,8 +4475,7 @@
         "No scheduled collection; manual workflow only.",
         "Provider is an aggregator and is not counted as independent corroboration because per-record upstream lineage is undisclosed.",
         "Lineups, box scores, match events and statistics are partial according to the provider atlas; qualify fields per competition.",
-        "No canonical ingestion, training or prediction until record-level checks pass.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "No canonical ingestion, training or prediction until record-level checks pass."
       ],
       "freshness": {
         "status": "DOCUMENTATION_ONLY_LIVE_SAMPLE_PENDING",
@@ -4491,7 +4507,8 @@
         "https://strikerapi.com/docs/list-games",
         "https://strikerapi.com/docs/atlas",
         "https://strikerapi.com/docs/timing-and-rights"
-      ]
+      ],
+      "source_declared_terms": []
     },
     {
       "source_id": "thesportsdb",
@@ -4592,13 +4609,9 @@
         "status": "REJECTED"
       },
       "access_restrictions": [
-        "API terms permit copy/modify of API-returned content subject to third-party rights",
-        "Third-party content may be used only if owner permission exists or use is legally permitted",
         "Do not scrape TheSportsDB website",
         "Free API is for development projects; app-store publishing requires paid subscription",
-        "Free endpoint result limits: eventsday 3, eventsseason 15; 30 requests/minute",
-        "API-Sports/API-Football Terms of Service: https://api-sports.io/terms — API-Sports does not grant a licence for use/publication of its data in user applications, websites or products; users must obtain necessary permissions from competent authorities/rightsholders.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Free endpoint result limits: eventsday 3, eventsseason 15; 30 requests/minute"
       ],
       "freshness": {
         "status": "SAMPLE_FRESHNESS_ONLY",
@@ -4621,13 +4634,13 @@
         "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
       },
       "next_evidence": [
-        "Establish record-level upstream source and rights",
+        "Establish record-level upstream source identifiers and verify exact fixture/team identity.",
         "Verify API timezone contract for all target regions and DST transitions",
         "Test result caps and fixture completeness over rolling date windows",
         "Independently reconcile Serie B and remaining league samples",
-        "Assess free-tier terms against the intended private research and retention scope",
+        "Verify API key availability, free-tier quotas, endpoint coverage and request limits.",
         "Reconcile the Premier League next-event record's timezone with an explicit provider contract and verify multiple fixtures across date boundaries.",
-        "Obtain documentary rights-holder permission or a valid sublicence for API-Football-linked records and intended storage/use; a TheSportsDB API permission does not itself establish upstream rights."
+        "Identify whether each record originates from TheSportsDB or API-Football; preserve upstream IDs and reconcile against official competition sources."
       ],
       "evidence_refs": [
         "https://www.thesportsdb.com/docs_terms_of_use.php",
@@ -4637,6 +4650,11 @@
         "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
         "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november",
         "https://api-sports.io/terms"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): API terms permit copy/modify of API-returned content subject to third-party rights",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Third-party content may be used only if owner permission exists or use is legally permitted",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): API-Sports/API-Football Terms of Service: https://api-sports.io/terms — API-Sports does not grant a licence for use/publication of its data in user applications, websites or products; users must obtain necessary permissions from competent authorities/rightsholders."
       ]
     },
     {
@@ -4721,8 +4739,7 @@
         "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
-        "Public JSON endpoints returned without API credentials in the tested requests.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "Public JSON endpoints returned without API credentials in the tested requests."
       ],
       "freshness": {
         "status": "LIVE_ENDPOINT_RESPONDED_ON_2026-11-21",
@@ -4749,7 +4766,8 @@
         "https://match.uefa.com/v5/matches",
         "https://kb.analyticom.de/comet/uefa-digital-api",
         "https://www.uefa.com/"
-      ]
+      ],
+      "source_declared_terms": []
     },
     {
       "source_id": "voetbalinbelgie",
@@ -4809,9 +4827,7 @@
       },
       "access_restrictions": [
         "Publisher robots.txt explicitly prohibits automated, repeated, bulk or commercial collection for applications/products/services without a dedicated API key.",
-        "Publisher API page says free API access is for football clubs publishing their own results; other/commercial use must request a quote.",
-        "No public API endpoint contract was supplied or independently qualified.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "No public API endpoint contract was supplied or independently qualified."
       ],
       "freshness": {
         "status": "PRIOR_SNAPSHOT_ONLY_AUTOMATED_COLLECTION_BLOCKED",
@@ -4830,7 +4846,7 @@
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
         "Review the API contract, permitted storage/use, request limits and data lineage before any credentialed integration.",
-        "Keep source switch OFF until access and rights conditions are documented; then run bounded qualification only."
+        "Keep API collection OFF until an authorized access route and endpoint contract are verified; public-page discovery can continue, then run bounded qualification."
       ],
       "evidence_refs": [
         "https://www.voetbalinbelgie.be/en/competities/",
@@ -4839,6 +4855,9 @@
         "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/",
         "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/",
         "https://kfchoutvenne.be/wedstrijden"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Publisher API page says free API access is for football clubs publishing their own results; other/commercial use must request a quote."
       ]
     },
     {
@@ -4900,11 +4919,7 @@
         "canonical_ingestion": false,
         "status": "ASSESSMENT_REQUIRED"
       },
-      "access_restrictions": [
-        "Upstream lineage and reuse rights unknown",
-        "No access-control bypass or alternate authenticated route authorized",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
-      ],
+      "access_restrictions": [],
       "freshness": {
         "status": "COMPLETED_TOURNAMENT_NO_UPCOMING_FIXTURES",
         "evidence": "FIFA confirms the 2026 tournament concluded on 19 July 2026; no upcoming fixtures are expected as of 23 November 2026. Historical data remain separately held."
@@ -4920,13 +4935,17 @@
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
-        "Verify source-specific licence and reuse scope",
+        "Verify upstream lineage and compare fixture identity, kickoff UTC, lifecycle and coverage across multiple natural snapshots before counting or promoting.",
         "Test competition and match-level coverage and freshness"
       ],
       "evidence_refs": [
         "config/source_controls.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
         "Issue #188"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Upstream lineage and reuse rights unknown",
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No access-control bypass or alternate authenticated route authorized"
       ]
     },
     {
@@ -5004,11 +5023,9 @@
         "retrieval": "One source-controlled GET to documented /history/index.json; no retries or access-control bypass."
       },
       "access_restrictions": [
-        "No explicit reuse licence identified in reviewed xGTables documentation; private internal use follows the project's public-access policy; redistribution and commercial use remain separate decisions.",
         "The historical Understat xG model differs from the 2026/27 Sportmonks model and must not be directly compared.",
         "Only five domestic leagues; no UEFA Champions League, Europa League or Conference League.",
-        "No confirmed formation or full event-timeline coverage.",
-        "Source-declared terms or licence notices are retained as source metadata; they do not create a project permission veto under the owner's public-visibility rule."
+        "No confirmed formation or full event-timeline coverage."
       ],
       "freshness": {
         "status": "Static historical archive ending 2025/26.",
@@ -5045,6 +5062,9 @@
         "https://www.xgtables.io/understat-archive/",
         "https://www.xgtables.io/sources/",
         "https://www.xgtables.io/history/index.json"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No explicit reuse licence identified in reviewed xGTables documentation; private internal use follows the project's public-access policy; redistribution and commercial use remain separate decisions."
       ]
     }
   ],
