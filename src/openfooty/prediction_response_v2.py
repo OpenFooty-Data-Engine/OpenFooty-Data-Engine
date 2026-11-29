@@ -1,0 +1,371 @@
+"""Read-only producer for the versioned OpenFooty prediction response v2.
+
+The producer consumes a retained CSV snapshot plus separately reviewed identity
+and schedule registries. Missing registries are represented as missing evidence;
+they are never synthesized into approvals. No provider calls or writes occur.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .canonical_fixture_identity import (
+    FIXTURE_IDENTITY_REGISTRY_VERSION,
+    FIXTURE_PROJECTION_VERSION,
+    build_canonical_fixture_projection,
+)
+from .fixture_readiness_evidence import (
+    READINESS_ASSESSMENT_VERSION,
+    SCHEDULE_EVIDENCE_REGISTRY_VERSION,
+    build_fixture_readiness_assessment,
+)
+from .identity_registry import IDENTITY_REGISTRY_VERSION
+from .prediction_contract_v2 import validate_prediction_response_v2
+from .prediction_data_adapter import _kickoff_utc, _status
+from .prediction_request import validate_request
+
+CONTRACT_VERSION = "openfooty-prediction-data-v2"
+CANONICAL_NAMESPACE = "openfooty-canonical-uuid-v1"
+
+
+class PredictionResponseV2Error(ValueError):
+    """The retained evidence cannot be safely projected into response v2."""
+
+
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        raise PredictionResponseV2Error(f"Required retained dataset is missing: {path.name}")
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not reader.fieldnames:
+            raise PredictionResponseV2Error(f"Retained dataset has no header: {path.name}")
+        return list(reader)
+
+
+def _read_json(path: Path) -> dict[str, Any] | None:
+    if not path.is_file():
+        return None
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise PredictionResponseV2Error(f"Evidence registry must be a JSON object: {path}")
+    return value
+
+
+def _stamp(value: datetime) -> str:
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise PredictionResponseV2Error("now must be timezone-aware")
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _empty_team_registry(now: str) -> dict[str, Any]:
+    return {
+        "registry_version": IDENTITY_REGISTRY_VERSION,
+        "generated_at_utc": now,
+        "canonical_teams": [],
+        "source_links": [],
+        "alias_evidence": [],
+        "team_competition_memberships": [],
+        "identity_events": [],
+    }
+
+
+def _empty_fixture_registry(now: str) -> dict[str, Any]:
+    return {
+        "registry_version": FIXTURE_IDENTITY_REGISTRY_VERSION,
+        "generated_at_utc": now,
+        "canonical_fixtures": [],
+    }
+
+
+def _empty_schedule_registry(now: str) -> dict[str, Any]:
+    return {
+        "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION,
+        "generated_at_utc": now,
+        "schedule_evidence": [],
+    }
+
+
+def _base_response(
+    request_id: str,
+    now: str,
+    *,
+    status: str,
+    fixture: dict[str, Any] | None = None,
+    blockers: list[str] | None = None,
+    missing: list[str] | None = None,
+    conflicts: list[dict[str, str]] | None = None,
+    identity_namespace: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    unique_blockers = sorted(set(blockers or []))
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "request_correlation_id": request_id,
+        "generated_at_utc": now,
+        "response_status": status,
+        "identity_namespace": identity_namespace or {
+            "canonical_id_namespace": CANONICAL_NAMESPACE,
+            "team_identity_registry_version": None,
+            "fixture_identity_registry_version": None,
+            "fixture_projection_version": None,
+            "schedule_evidence_registry_version": None,
+            "readiness_assessment_version": None,
+        },
+        "fixture": fixture,
+        "fixture_readiness": {
+            "selection_ready": False,
+            "blockers": unique_blockers,
+        },
+        "model_readiness": {
+            "status": "blocked",
+            "approved_evidence_ref": None,
+            "blockers": ["approved_model_component_evidence_missing"],
+        },
+        "prediction_action_ready": False,
+        "team_profiles": {"home": None, "away": None},
+        "diagnostics": {
+            "missing_fields": sorted(set(missing or [])),
+            "invalid_observations": [],
+            "conflicts": conflicts or [],
+            "blockers": unique_blockers,
+            "warnings": [
+                "Read-only projection from retained snapshot and reviewed evidence only.",
+                "No provider requests, collection, canonical writes, prediction execution or ledger writes were performed.",
+            ],
+        },
+        "error": None,
+    }
+
+
+def build_prediction_response_v2(
+    request: dict[str, Any],
+    *,
+    data_dir: str | Path,
+    team_registry_path: str | Path,
+    fixture_registry_path: str | Path,
+    schedule_evidence_path: str | Path,
+    freshness_limit_hours: float,
+    snapshot_metadata: dict[str, Any] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Build one correlated v2 response from retained, evidence-qualified inputs."""
+    normalized = validate_request(request)
+    generated = now or datetime.now(timezone.utc)
+    generated_at = _stamp(generated)
+    if isinstance(freshness_limit_hours, bool) or not isinstance(freshness_limit_hours, (int, float)) or freshness_limit_hours <= 0:
+        raise PredictionResponseV2Error("freshness_limit_hours must be an explicit positive number")
+
+    root = Path(data_dir)
+    fixtures = _read_csv(root / "fixtures.csv")
+    teams = _read_csv(root / "teams.csv")
+    team_names: dict[str, list[dict[str, str]]] = {}
+    for team in teams:
+        name = (team.get("name") or "").strip().casefold()
+        if name:
+            team_names.setdefault(name, []).append(team)
+
+    home_matches = team_names.get(normalized["home_team"].casefold(), [])
+    away_matches = team_names.get(normalized["away_team"].casefold(), [])
+    if len(home_matches) != 1 or len(away_matches) != 1:
+        return _base_response(
+            normalized["request_id"], generated_at, status="FIXTURE_NOT_FOUND",
+            blockers=["requested_team_identity_not_unique_in_retained_catalogue"],
+            missing=["unique_home_team", "unique_away_team"],
+        )
+
+    home_source_team = home_matches[0].get("team_id", "")
+    away_source_team = away_matches[0].get("team_id", "")
+    candidates = [
+        row for row in fixtures
+        if row.get("competition_id") == normalized["competition_id"]
+        and row.get("season_id") == normalized["season_id"]
+        and row.get("home_team_id") == home_source_team
+        and row.get("away_team_id") == away_source_team
+        and row.get("kickoff_date") == normalized["kickoff_date"]
+    ]
+    if not candidates:
+        return _base_response(
+            normalized["request_id"], generated_at, status="FIXTURE_NOT_FOUND",
+            blockers=["exact_fixture_not_found_in_retained_snapshot"],
+            missing=["fixture"],
+        )
+    if len(candidates) != 1:
+        return _base_response(
+            normalized["request_id"], generated_at, status="FIXTURE_AMBIGUOUS",
+            blockers=["multiple_exact_fixture_rows_match_request"],
+            missing=["unique_fixture_identity"],
+            conflicts=[{
+                "field": "fixture_identity",
+                "reason": f"{len(candidates)} retained fixture rows match the exact request.",
+            }],
+        )
+
+    source_fixture = candidates[0]
+    team_registry_file = Path(team_registry_path)
+    fixture_registry_file = Path(fixture_registry_path)
+    schedule_evidence_file = Path(schedule_evidence_path)
+    team_registry = _read_json(team_registry_file) or _empty_team_registry(generated_at)
+    fixture_registry = _read_json(fixture_registry_file) or _empty_fixture_registry(generated_at)
+    schedule_registry = _read_json(schedule_evidence_file) or _empty_schedule_registry(generated_at)
+
+    projection = build_canonical_fixture_projection(
+        [source_fixture],
+        team_registry=team_registry,
+        fixture_identity_registry=fixture_registry,
+        generated_at_utc=generated_at,
+    )
+    assessment = build_fixture_readiness_assessment(
+        [source_fixture],
+        canonical_fixture_projection=projection,
+        schedule_evidence_registry=schedule_registry,
+        generated_at_utc=generated_at,
+        freshness_limit_hours=float(freshness_limit_hours),
+    )
+    identity = projection["records"][0]
+    readiness = assessment["records"][0]
+    metadata = snapshot_metadata or {}
+
+    missing: list[str] = []
+    if not team_registry_file.is_file():
+        missing.append("team_identity_registry")
+    if not fixture_registry_file.is_file():
+        missing.append("reviewed_fixture_identity_registry")
+    if not schedule_evidence_file.is_file():
+        missing.append("reviewed_schedule_evidence_registry")
+    if not source_fixture.get("source_url"):
+        missing.append("fixture.source_url")
+    if not source_fixture.get("retrieved_at_utc"):
+        missing.append("fixture.retrieved_at_utc")
+    if not source_fixture.get("parser_version"):
+        missing.append("fixture.parser_version")
+
+    blockers = list(readiness["blockers"])
+    if not team_registry_file.is_file():
+        blockers.append("team_identity_registry_missing")
+    if not fixture_registry_file.is_file():
+        blockers.append("reviewed_fixture_identity_registry_missing")
+    if not schedule_evidence_file.is_file():
+        blockers.append("reviewed_schedule_evidence_registry_missing")
+
+    kickoff, kickoff_error = _kickoff_utc(source_fixture)
+    lifecycle = readiness["lifecycle_status"]
+    source_status = readiness["source_reported_status"]
+    provenance_retrieved = readiness["retrieved_at_utc"]
+    source_url = (source_fixture.get("source_url") or "").strip() or None
+    parser_version = (source_fixture.get("parser_version") or "").strip() or None
+    age_hours = readiness["source_age_hours"]
+    freshness = readiness["freshness_status"]
+    if age_hours is not None:
+        age_hours = max(0.0, float(age_hours))
+
+    fixture = {
+        "canonical_identity": {
+            "fixture_id": identity["canonical_fixture_id"],
+            "home_team_id": identity["canonical_home_team_id"],
+            "away_team_id": identity["canonical_away_team_id"],
+            "status": identity["identity_status"],
+        },
+        "source_identity": {
+            "source_id": source_fixture["source_id"],
+            "source_fixture_id": source_fixture["fixture_id"],
+            "source_record_hash": source_fixture["record_hash"],
+        },
+        "competition_id": source_fixture["competition_id"],
+        "season_id": source_fixture["season_id"],
+        "home_team_name": normalized["home_team"],
+        "away_team_name": normalized["away_team"],
+        "lifecycle": {
+            "source_reported_status": source_status,
+            "confirmed_status": lifecycle,
+            "confirmation_status": readiness["schedule_confirmation_status"],
+        },
+        "kickoff": {
+            "kickoff_at_utc": kickoff,
+            "evidence_status": readiness["kickoff_evidence_status"] or kickoff_error or "unknown",
+        },
+        "provenance": {
+            "source_url": source_url,
+            "retrieved_at_utc": provenance_retrieved,
+            "parser_version": parser_version,
+            "snapshot_artifact_id": str(metadata.get("artifact_id")) if metadata.get("artifact_id") else None,
+            "snapshot_run_id": str(metadata.get("run_id")) if metadata.get("run_id") else None,
+            "collection_commit_sha": metadata.get("head_sha") or None,
+            "payload_sha256": None,
+        },
+        "freshness": {
+            "status": freshness if freshness in {"fresh", "stale", "future_timestamp"} else "unknown",
+            "age_hours": age_hours,
+            "limit_hours": float(freshness_limit_hours),
+        },
+    }
+
+    selection_ready = readiness["prediction_ready"] is True
+    if selection_ready:
+        response_status = "DATA_AVAILABLE"
+    else:
+        response_status = "DATA_INCOMPLETE"
+    conflicts: list[dict[str, str]] = []
+    if identity["identity_status"] == "identity_conflict":
+        conflicts.append({
+            "field": "canonical_fixture_identity",
+            "reason": "Reviewed fixture identity does not match the retained source row and scoped team links.",
+        })
+    if readiness["schedule_confirmation_status"] == "conflicted":
+        conflicts.append({
+            "field": "fixture_schedule",
+            "reason": "Reviewed schedule evidence conflicts with the retained source fixture.",
+        })
+
+    response = _base_response(
+        normalized["request_id"], generated_at, status=response_status,
+        fixture=fixture, blockers=blockers, missing=missing, conflicts=conflicts,
+        identity_namespace={
+            "canonical_id_namespace": CANONICAL_NAMESPACE,
+            "team_identity_registry_version": team_registry.get("registry_version") if team_registry_file.is_file() else None,
+            "fixture_identity_registry_version": fixture_registry.get("registry_version") if fixture_registry_file.is_file() else None,
+            "fixture_projection_version": projection["projection_version"],
+            "schedule_evidence_registry_version": schedule_registry.get("registry_version") if schedule_evidence_file.is_file() else None,
+            "readiness_assessment_version": assessment["assessment_version"],
+        },
+    )
+    response["fixture_readiness"]["selection_ready"] = selection_ready
+    validate_prediction_response_v2(response)
+    return response
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--request", required=True)
+    parser.add_argument("--data-dir", default="snapshot/processed")
+    parser.add_argument("--team-registry", required=True)
+    parser.add_argument("--fixture-registry", required=True)
+    parser.add_argument("--schedule-evidence", required=True)
+    parser.add_argument("--freshness-limit-hours", type=float, required=True)
+    parser.add_argument("--output", default="prediction_data_response_v2.json")
+    args = parser.parse_args()
+    request = json.loads(Path(args.request).read_text(encoding="utf-8"))
+    metadata = {
+        "run_id": os.environ.get("SNAPSHOT_RUN_ID"),
+        "artifact_id": os.environ.get("SNAPSHOT_ARTIFACT_ID"),
+        "head_sha": os.environ.get("SNAPSHOT_HEAD_SHA"),
+    }
+    response = build_prediction_response_v2(
+        request,
+        data_dir=args.data_dir,
+        team_registry_path=args.team_registry,
+        fixture_registry_path=args.fixture_registry,
+        schedule_evidence_path=args.schedule_evidence,
+        freshness_limit_hours=args.freshness_limit_hours,
+        snapshot_metadata=metadata,
+    )
+    Path(args.output).write_text(json.dumps(response, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(response, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
