@@ -137,3 +137,7 @@ See [the 28 November Layer 4 coverage report](docs/verification/LAYER4_FREE_TIER
 ## Automated package build
 
 Every successful test run merged to `main` triggers a verified package build. The workflow builds the wheel, installs it into a clean virtual environment, checks all installed CLI entry points, and stores a SHA-256 checksum plus JSON build report in a 90-day Actions artifact. It does not perform data collection or publish the package to a package index. See [Automated OpenFooty build](docs/BUILD_AUTOMATION.md).
+
+### Offline fixture candidate review packet
+
+See [the retained-evidence fixture review workflow](docs/verification/OFFLINE_FIXTURE_CANDIDATE_REVIEW_PACKET.md). It exact-joins the 30-fixture official audit to retained OpenFootball rows and publishes a review-only artifact without creating canonical IDs or schedule approvals.

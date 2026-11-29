@@ -1,0 +1,94 @@
+name: Offline Fixture Candidate Review Packet
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-retained-review-packet:
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' ||
+          (github.event.workflow_run.conclusion == 'success' &&
+           github.event.workflow_run.event == 'push') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tested repository revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine package
+        run: python -m pip install -e .
+
+      - name: Verify retained OpenFootball artifact metadata
+        id: source
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const report = JSON.parse(fs.readFileSync(
+              "diagnostics/layer4_30_fixture_official_crosscheck_2026-11-29.json", "utf8"
+            ));
+            const source = report.source_artifacts.openfootball;
+            const response = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: source.run_id,
+              per_page: 100
+            });
+            const artifact = response.data.artifacts.find(
+              item => item.id === source.artifact_id
+            );
+            if (!artifact || artifact.expired) {
+              throw new Error("Retained OpenFootball audit artifact is missing or expired.");
+            }
+            if (artifact.digest !== "sha256:" + source.sha256) {
+              throw new Error("Retained artifact digest differs from the official cross-check report.");
+            }
+            const expectedName = "openfooty-csv-" + source.run_id;
+            if (artifact.name !== expectedName) {
+              throw new Error("Retained artifact name does not match its source run.");
+            }
+            core.setOutput("run_id", String(source.run_id));
+            core.setOutput("artifact_name", artifact.name);
+            core.setOutput("artifact_sha256", source.sha256);
+            core.notice("Verified retained artifact " + artifact.id + " by exact ID and SHA-256.");
+
+      - name: Download retained OpenFootball snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          path: snapshot
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build exact-join fixture candidate review packet
+        run: |
+          python scripts/build_fixture_candidate_review_packet.py \
+            --fixtures-csv snapshot/processed/fixtures.csv \
+            --teams-csv snapshot/processed/teams.csv \
+            --official-crosscheck-json diagnostics/layer4_30_fixture_official_crosscheck_2026-11-29.json \
+            --artifact-sha256 "${{ steps.source.outputs.artifact_sha256 }}" \
+            --generated-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --output fixture_candidate_review_packet.json
+
+      - name: Publish offline review packet
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-fixture-candidate-review-${{ github.run_id }}
+          path: fixture_candidate_review_packet.json
+          if-no-files-found: error
+          retention-days: 90
