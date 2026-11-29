@@ -37,7 +37,7 @@ def test_catalogue_keeps_tools_distinct_from_data_sources():
     entries = {entry["source_id"]: entry for entry in catalogue["entries"]}
     for source_id in ("kloppy", "socceraction", "mplsoccer", "campos", "quickstatements", "soccernet-devkit"):
         assert entries[source_id]["data_source"] is False
-    assert entries["statsbomb-open-data"]["data_source"] is True
+    assert entries["statsbomb"]["data_source"] is True
     assert entries["club-elo"]["data_source"] is True
 
 
