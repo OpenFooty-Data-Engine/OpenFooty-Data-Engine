@@ -47,33 +47,33 @@ jobs:
           python -m pip install -e ".[dev]"
       - name: Download and verify retained collection artifact
         env:
-          GH_TOKEN: \${{ github.token }}
-          ARTIFACT_ID: \${{ inputs.artifact_id }}
-          EXPECTED_SHA256: \${{ inputs.artifact_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          EXPECTED_SHA256: ${{ inputs.artifact_sha256 }}
         run: |
           set -euo pipefail
           curl --fail --location --silent --show-error \
             -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer \${GH_TOKEN}" \
-            "https://api.github.com/repos/\${GITHUB_REPOSITORY}/actions/artifacts/\${ARTIFACT_ID}/zip" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}/zip" \
             -o /tmp/openfootball-artifact.zip
-          echo "\${EXPECTED_SHA256}  /tmp/openfootball-artifact.zip" | sha256sum --check -
+          echo "${EXPECTED_SHA256}  /tmp/openfootball-artifact.zip" | sha256sum --check -
           mkdir -p /tmp/openfootball-artifact
           unzip -q /tmp/openfootball-artifact.zip -d /tmp/openfootball-artifact
           mapfile -t manifests < <(find /tmp/openfootball-artifact -name 'run_*.json' -type f)
-          if [ "\${#manifests[@]}" -ne 1 ]; then
-            echo "Expected exactly one retained run manifest; found \${#manifests[@]}" >&2
+          if [ "${#manifests[@]}" -ne 1 ]; then
+            echo "Expected exactly one retained run manifest; found ${#manifests[@]}" >&2
             exit 1
           fi
-          SNAPSHOT_DIR="$(dirname "\${manifests[0]}")"
-          test -f "\${SNAPSHOT_DIR}/teams.csv"
-          test -f "\${SNAPSHOT_DIR}/fixtures.csv"
-          echo "SNAPSHOT_DIR=\${SNAPSHOT_DIR}" >> "$GITHUB_ENV"
+          SNAPSHOT_DIR="$(dirname "${manifests[0]}")"
+          test -f "${SNAPSHOT_DIR}/teams.csv"
+          test -f "${SNAPSHOT_DIR}/fixtures.csv"
+          echo "SNAPSHOT_DIR=${SNAPSHOT_DIR}" >> "$GITHUB_ENV"
       - name: Build source candidate report and UUID-backed snapshot
         env:
-          ARTIFACT_ID: \${{ inputs.artifact_id }}
-          ARTIFACT_SHA256: \${{ inputs.artifact_sha256 }}
-          GENERATED_AT_UTC: \${{ inputs.generated_at_utc }}
+          ARTIFACT_ID: ${{ inputs.artifact_id }}
+          ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+          GENERATED_AT_UTC: ${{ inputs.generated_at_utc }}
         run: |
           set -euo pipefail
           mkdir -p data/identity/openfootball_seed_2026-11-29
@@ -111,8 +111,8 @@ jobs:
           PY
       - name: Commit immutable seed map and unreviewed snapshot
         env:
-          GH_TOKEN: \${{ github.token }}
-          OUTPUT_BRANCH: \${{ inputs.output_branch }}
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT_BRANCH: ${{ inputs.output_branch }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
