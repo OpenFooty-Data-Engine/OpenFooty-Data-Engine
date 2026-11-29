@@ -250,7 +250,7 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         args.output_dir.mkdir(parents=True, exist_ok=True)
         (args.output_dir / "run_status.json").write_text(
-            json.dumps({"status": "FAILED", "source_id": SOURCE_ID, "error_type": type(exc).__name__, "error": str(exc)}, indent=2) + "\\n",
+            json.dumps({"status": "FAILED", "source_id": SOURCE_ID, "error_type": type(exc).__name__, "error": str(exc)}, indent=2) + "\n",
             encoding="utf-8",
         )
         raise
