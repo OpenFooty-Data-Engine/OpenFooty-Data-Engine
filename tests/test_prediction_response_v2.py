@@ -316,6 +316,7 @@ def test_complete_engine_response_contains_ten_verified_histories_for_both_teams
         assert all(row["statistics"] == {"shots": float(10 + index)} for index, row in enumerate(profile["recent_matches"], 1))
 
     assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["home_away_evidence"] is not None, response["diagnostics"]["invalid_observations"]
     assert response["home_away_evidence"]["home_team"]["history_match_count"] == 10
     assert response["home_away_evidence"]["away_team"]["history_match_count"] == 10
     assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 10
