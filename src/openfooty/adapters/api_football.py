@@ -135,12 +135,12 @@ class APIFootballClient:
         if count_as_data:
             if self._reserved_data_requests < 1:
                 raise APIFootballQuotaError("Call status() and ensure_free_tier_budget() before data requests.")
-            if self.data_request_count >= self._reserved_data_requests:
-                raise APIFootballQuotaError("Reserved API-Football data request budget is exhausted.")
             if self.data_request_count >= self.max_requests_per_run:
                 raise APIFootballQuotaError(
                     f"Per-run API-Football cap reached ({self.max_requests_per_run} data requests)."
                 )
+            if self.data_request_count >= self._reserved_data_requests:
+                raise APIFootballQuotaError("Reserved API-Football data request budget is exhausted.")
             remaining = self.last_quota.get("daily_remaining")
             if remaining is not None and remaining <= 0:
                 raise APIFootballQuotaError("API-Football daily quota is exhausted; no request sent.")
