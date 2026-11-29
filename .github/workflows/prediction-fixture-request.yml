@@ -68,6 +68,11 @@ jobs:
               return;
             }
             const ageHours = (Date.now() - Date.parse(latest.updated_at)) / 3600000;
+            core.setOutput("run_id", String(latest.id));
+            core.setOutput("head_sha", latest.head_sha || "");
+            core.setOutput("created_at", latest.created_at || "");
+            core.setOutput("updated_at", latest.updated_at || "");
+            core.setOutput("age_hours", Number.isFinite(ageHours) ? ageHours.toFixed(3) : "");
             if (!Number.isFinite(ageHours) || ageHours > 36) {
               core.setOutput("available", "false");
               core.setOutput("reason", "Latest successful collection artifact is older than 36 hours.");
@@ -75,6 +80,7 @@ jobs:
               return;
             }
             const expectedName = "openfooty-csv-" + latest.id;
+            core.setOutput("artifact_name", expectedName);
             const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
               owner,
               repo,
@@ -90,8 +96,8 @@ jobs:
               return;
             }
             core.setOutput("available", "true");
-            core.setOutput("run_id", String(latest.id));
-            core.setOutput("artifact_name", expectedName);
+            core.setOutput("artifact_id", String(artifact.id));
+            core.setOutput("artifact_digest", artifact.digest || "");
             core.notice("Selected stored canonical snapshot from run " + latest.id +
               "; age_hours=" + ageHours.toFixed(2));
 
@@ -104,21 +110,64 @@ jobs:
           run-id: ${{ steps.snapshot.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Validate canonical fixture snapshot contents
+        id: canonical_validation
+        if: steps.snapshot.outputs.available == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError,
+              validate_canonical_fixture_snapshot,
+          )
+
+          try:
+              report = validate_canonical_fixture_snapshot("snapshot/processed")
+          except (CanonicalSnapshotError, OSError, ValueError) as error:
+              report = {"valid": False, "reason": str(error)}
+          Path("canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + chr(10), encoding="utf-8"
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("valid=" + str(report.get("valid", False)).lower() + chr(10))
+              output.write("reason=" + str(report.get("reason", "Canonical snapshot validation failed.").replace(chr(10), " ")) + chr(10))
+          print(json.dumps(report, indent=2))
+          PY
+
       - name: Build read-only prediction data response
         if: always() && steps.validate.outcome == 'success'
         env:
           SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
-          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason || steps.canonical_validation.outputs.reason }}
+          CANONICAL_VALID: ${{ steps.canonical_validation.outputs.valid }}
+          SNAPSHOT_RUN_ID: ${{ steps.snapshot.outputs.run_id }}
+          SNAPSHOT_HEAD_SHA: ${{ steps.snapshot.outputs.head_sha }}
+          SNAPSHOT_CREATED_AT: ${{ steps.snapshot.outputs.created_at }}
+          SNAPSHOT_UPDATED_AT: ${{ steps.snapshot.outputs.updated_at }}
+          SNAPSHOT_ARTIFACT_ID: ${{ steps.snapshot.outputs.artifact_id }}
+          SNAPSHOT_ARTIFACT_NAME: ${{ steps.snapshot.outputs.artifact_name }}
+          SNAPSHOT_ARTIFACT_DIGEST: ${{ steps.snapshot.outputs.artifact_digest }}
+          SNAPSHOT_AGE_HOURS: ${{ steps.snapshot.outputs.age_hours }}
         run: |
           args=(
             --request prediction_fixture_request.json
             --data-dir snapshot/processed
             --output prediction_data_response.json
           )
-          if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" ]]; then
+          if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" || "${CANONICAL_VALID,,}" != "true" ]]; then
             args+=(--snapshot-error "${SNAPSHOT_REASON:-No eligible canonical snapshot was found.}")
           fi
           python -m openfooty.prediction_data_adapter "${args[@]}"
+          if [[ "${SNAPSHOT_AVAILABLE,,}" == "true" && "${CANONICAL_VALID,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="validated"
+          elif [[ "${SNAPSHOT_AVAILABLE,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="invalid"
+          else
+            export SNAPSHOT_STATUS="unavailable"
+          fi
+          python -m openfooty.snapshot_provenance --response prediction_data_response.json
 
       - name: Publish request and data response artifact
         if: always()
