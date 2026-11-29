@@ -61,7 +61,10 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
     if home_away is not None:
         from .home_away_evidence import validate_home_away_performance_evidence
 
-        validate_home_away_performance_evidence(home_away)
+        try:
+            validate_home_away_performance_evidence(home_away)
+        except ValueError as error:
+            raise PredictionContractV2Error(f"home/away evidence is invalid: {error}") from error
         if not isinstance(fixture, dict):
             raise PredictionContractV2Error("home/away evidence requires a fixture envelope")
         identity = fixture.get("canonical_identity") or {}
