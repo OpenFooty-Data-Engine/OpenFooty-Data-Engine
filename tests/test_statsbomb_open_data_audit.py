@@ -14,7 +14,7 @@ from openfooty.statsbomb_open_data_audit import (
 
 def test_git_blob_sha1_bytes_uses_git_object_format():
     payload = b"hello"
-    expected = hashlib.sha1(b"blob 5\\0hello").hexdigest()
+    expected = hashlib.sha1(b"blob 5\0hello").hexdigest()
     assert git_blob_sha1_bytes(payload) == expected
 
 
