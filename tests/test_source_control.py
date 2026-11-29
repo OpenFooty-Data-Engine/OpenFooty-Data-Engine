@@ -329,3 +329,46 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
     assert operation_is_allowed("fpl", "prediction")
     assert operation_is_allowed("fpl", "redistribution")
     assert operation_is_allowed("fpl", "commercial_use")
+
+
+def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
+    path = tmp_path / "controls.json"
+    payload = make_config(
+        status="DISCOVERED",
+        enabled=False,
+        activity_permissions={key: True for key in REQUIRED_ACTIVITY_PERMISSIONS},
+    )
+    payload["sources"]["example"]["owner_authorized_use"] = True
+    payload["sources"]["example"]["source_register"] = {
+        "public_access_evidence": [],
+        "credentialed_access_evidence": ["https://api.example.test/"],
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    snapshot = source_permission_snapshot("example", path=path)
+    assert snapshot["owner_authorized_use"] is True
+    assert snapshot["activity_permissions"]["training"] is True
+
+
+def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_path):
+    path = tmp_path / "controls.json"
+    payload = make_config(
+        status="DOWNSTREAM_USE_APPROVED",
+        enabled=True,
+        activity_permissions={key: True for key in REQUIRED_ACTIVITY_PERMISSIONS},
+    )
+    payload["sources"]["example"]["owner_authorized_use"] = True
+    payload["sources"]["example"]["excluded_operations"] = ["future_fixture_discovery"]
+    payload["sources"]["example"]["source_register"] = {
+        "public_access_evidence": [],
+        "credentialed_access_evidence": ["https://api.example.test/"],
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert not operation_is_allowed("example", "future_fixture_discovery", path=path)
+    with pytest.raises(SourceControlError) as exc:
+        require_source_operation("example", "future_fixture_discovery", path=path)
+    assert exc.value.status == "SOURCE_OPERATION_EXCLUDED"
