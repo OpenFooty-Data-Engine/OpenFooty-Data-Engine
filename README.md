@@ -132,3 +132,8 @@ See [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/
 
 See [the 28 November Layer 4 coverage report](docs/verification/LAYER4_FREE_TIER_PROVIDER_COVERAGE_2026-11-28.md), [progress tracker](docs/PROGRESS_TRACKER.md), and [completion checklist](docs/LAYER4_COMPLETION_CHECKLIST.md) for denominators and remaining gates.
 
+
+
+## Automated package build
+
+Every successful test run merged to `main` triggers a verified package build. The workflow builds the wheel, installs it into a clean virtual environment, checks all installed CLI entry points, and stores a SHA-256 checksum plus JSON build report in a 90-day Actions artifact. It does not perform data collection or publish the package to a package index. See [Automated OpenFooty build](docs/BUILD_AUTOMATION.md).
