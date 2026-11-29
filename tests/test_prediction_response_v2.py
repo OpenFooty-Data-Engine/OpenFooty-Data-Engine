@@ -119,6 +119,13 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
         writer.writeheader()
         writer.writerow(row)
 
+    for name, fields in (
+        ("results", ["fixture_id", "home_score", "away_score", "result_status", "source_id", "retrieved_at_utc"]),
+        ("match_statistics", ["fixture_id", "team_id", "statistic", "value", "source_id", "retrieved_at_utc"]),
+    ):
+        with (data_dir / f"{name}.csv").open("w", newline="", encoding="utf-8") as handle:
+            csv.DictWriter(handle, fieldnames=fields).writeheader()
+
     paths = {
         "team": tmp_path / "team-registry.json",
         "fixture": tmp_path / "fixture-registry.json",
@@ -171,7 +178,10 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
     assert response["fixture_readiness"]["selection_ready"] is True
     assert response["prediction_action_ready"] is False
     assert response["model_readiness"]["status"] == "blocked"
-    assert response["team_profiles"] == {"home": None, "away": None}
+    assert response["team_profiles"]["home"]["canonical_team_id"] == HOME
+    assert response["team_profiles"]["away"]["canonical_team_id"] == AWAY
+    assert response["team_profiles"]["home"]["recent_matches"] == []
+    assert "team_profiles_home_history_incomplete" in response["diagnostics"]["blockers"]
 
 
 def test_missing_reviewed_registries_returns_incomplete_without_minted_ids(tmp_path, monkeypatch):
