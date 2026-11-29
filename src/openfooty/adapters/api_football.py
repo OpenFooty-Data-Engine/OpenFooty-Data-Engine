@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -181,8 +182,6 @@ class APIFootballClient:
         if count_as_data:
             self.data_request_count += 1
         self._capture_quota(headers)
-        import hashlib
-
         self.last_raw_sha256 = hashlib.sha256(body).hexdigest()
         if status_code == 429:
             raise APIFootballRateLimitError(
@@ -251,9 +250,11 @@ class APIFootballClient:
         daily_remaining = self.last_quota.get("daily_remaining")
         if daily_remaining is None:
             raise APIFootballQuotaError("Daily remaining quota is unknown; fail closed before collection.")
-        if daily_remaining < requests_needed:
+        # Reserve one additional request for the status/quota probe itself.
+        required_daily = requests_needed + 1
+        if daily_remaining < required_daily:
             raise APIFootballQuotaError(
-                f"Only {daily_remaining} API-Football requests remain; {requests_needed} are required."
+                f"Only {daily_remaining} API-Football requests remain; {required_daily} are reserved for status plus data."
             )
         return dict(self.last_quota)
 
