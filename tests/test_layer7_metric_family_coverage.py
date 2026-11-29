@@ -51,3 +51,20 @@ def test_consolidated_fixture_metrics_are_supported():
     rows = _rows(document, "consolidated.json")
     assert len(rows) == 2
     assert {row["fixture_key"] for row in rows} == {"datasportsapi:99"}
+
+
+def test_retained_layer7_reports_reproduce_consolidated_denominators():
+    from pathlib import Path
+    from openfooty.layer7_metric_family_coverage import build_audit
+
+    report = build_audit(Path("."))
+    assert report["totals"] == {
+        "fixtures": 11,
+        "competitions": 8,
+        "comparison_records": 75,
+        "exact_records": 63,
+        "rounded_records": 4,
+        "conflict_records": 8,
+        "metric_families": 17,
+    }
+    assert report["totals_match_consolidated_report"] is True
