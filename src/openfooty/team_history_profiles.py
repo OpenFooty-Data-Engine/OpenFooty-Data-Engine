@@ -7,7 +7,7 @@ source/competition/season scope. No collection, writes, imputation or promotion.
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
 
 from .identity_registry import validate_identity_registry_snapshot
@@ -84,22 +84,16 @@ def build_team_history_profile(
         seen_fixture_ids.add(fixture_id)
         home_source = fixture.get("home_team_id", "")
         away_source = fixture.get("away_team_id", "")
-        is_home = home_source == next((
-            link_row.get("source_team_id") for link_row in team_registry["source_links"]
-            if link_row.get("source_id") == source_id
-            and link_row.get("canonical_team_id") == canonical_team_id
-            and link_row.get("source_competition_id") == competition_id
-            and link_row.get("source_season_id") == season_id
-            and link_row.get("link_status") == "approved"
-        ), None)
-        is_away = away_source == next((
-            link_row.get("source_team_id") for link_row in team_registry["source_links"]
-            if link_row.get("source_id") == source_id
-            and link_row.get("canonical_team_id") == canonical_team_id
-            and link_row.get("source_competition_id") == competition_id
-            and link_row.get("source_season_id") == season_id
-            and link_row.get("link_status") == "approved"
-        ), None)
+        subject_source_ids = {
+            source_team_id
+            for (link_source, source_team_id, link_competition, link_season), canonical_ids in links.items()
+            if link_source == source_id
+            and link_competition == competition_id
+            and link_season == season_id
+            and canonical_team_id in canonical_ids
+        }
+        is_home = home_source in subject_source_ids
+        is_away = away_source in subject_source_ids
         if is_home == is_away:
             continue
         if (fixture.get("status") or "").strip().casefold() not in {"finished", "completed", "played", "ft"}:
@@ -193,8 +187,5 @@ def build_team_history_profile(
             for match in recent
             for provenance in match["source_provenance"]
         ],
-        "profile_version": PROFILE_VERSION,
-        "history_match_count": len(recent),
-        "history_complete": len(recent) == MINIMUM_HISTORY_MATCHES,
     }
     return profile, sorted(set(diagnostics)), invalid
