@@ -70,6 +70,12 @@ def test_retained_layer7_reports_reproduce_consolidated_denominators():
     assert report["comparison_denominators_match_consolidated_report"] is True
     assert report["competition_count_matches_consolidated_report"] is True
     assert report["consolidated_report_competitions"] == 9
+    assert len(report["metric_dictionary"]) == 17
+    for entry in report["metric_dictionary"]:
+        assert entry["definition_status"] == "unqualified"
+        assert entry["unit"] == "not established by retained comparison ledger"
+        assert entry["denominator"].startswith("not established")
+        assert sum(entry["comparison_status_counts"].values()) == entry["comparison_records"]
 
 
 def test_laliga_hypermotion_is_not_collapsed_into_top_flight():
