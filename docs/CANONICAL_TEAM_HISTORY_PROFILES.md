@@ -32,11 +32,14 @@ absent; no values are imputed.
 
 ## Profile shape and readiness
 
-Each v2 profile contains the canonical team UUID, team name, up to the ten most
-recent qualifying matches (ordered oldest-to-newest), availability (null until
-separately evidenced), and source provenance. Each match preserves its
-source-native fixture ID, UTC kickoff, home/away venue, canonical opponent UUID,
-opponent name, goals for/against, available statistics and provenance.
+Each v2 profile contains the canonical team UUID, team name, profile version,
+history match count, explicit completeness boolean, up to the ten most recent
+qualifying matches (ordered oldest-to-newest), availability (null until
+separately evidenced), and source provenance. The schema rejects undeclared
+match/provenance fields. Each match preserves its source-native fixture ID, UTC
+kickoff, home/away venue, canonical opponent UUID, opponent name, non-negative
+integer goals for/against, numeric statistics and at least fixture/result
+provenance records.
 
 Ten verified completed matches are required for full history. Fewer than ten
 matches may be returned as partial evidence, but the response adds a
@@ -53,3 +56,16 @@ evidence is supplied.
 - No imputation, score correction, opponent-strength estimation or tactical
   inference.
 - The existing v1 response and legacy app adapter remain unchanged.
+
+
+## Contract invariants
+
+- `profile_version` is `openfooty-canonical-team-history-profile-v1`.
+- `history_match_count` must equal the number of serialized recent matches.
+- `history_complete` is true if and only if exactly ten matches are present.
+- The response schema allows partial history (0–9 matches) but never more than ten.
+- Match kickoff timestamps must be strictly increasing; duplicate source fixture
+  IDs are rejected.
+- Each match must contain at least two provenance records (fixture and result).
+- Both repositories pin the same v2 schema. The app validates the same metadata
+  and chronological invariants before mapping evidence.
