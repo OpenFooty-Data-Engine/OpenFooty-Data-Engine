@@ -6,6 +6,7 @@ datasets. Network access occurs only when a client method is called.
 """
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import os
@@ -36,6 +37,7 @@ class RequestEvidence:
     http_status: int
     response_sha256: str
     response_bytes: int
+    response_body_base64: str
     request_number: int
     remaining_budget: int
 
@@ -127,6 +129,7 @@ class _JSONClient:
                 http_status=int(exc.code),
                 response_sha256=hashlib.sha256(error_body).hexdigest(),
                 response_bytes=len(error_body),
+                response_body_base64=base64.b64encode(error_body).decode("ascii"),
                 request_number=request_number,
                 remaining_budget=remaining,
             ))
@@ -147,6 +150,7 @@ class _JSONClient:
             http_status=int(status),
             response_sha256=digest,
             response_bytes=len(body),
+            response_body_base64=base64.b64encode(body).decode("ascii"),
             request_number=request_number,
             remaining_budget=remaining,
         ))
