@@ -10,11 +10,9 @@ from typing import Any
 
 from .canonical_fixture_identity import (
     FIXTURE_IDENTITY_REGISTRY_VERSION,
-    FIXTURE_PROJECTION_VERSION,
     build_canonical_fixture_projection,
 )
 from .fixture_readiness_evidence import (
-    READINESS_ASSESSMENT_VERSION,
     SCHEDULE_EVIDENCE_REGISTRY_VERSION,
     build_fixture_readiness_assessment,
 )
