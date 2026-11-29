@@ -36,9 +36,11 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - Layer 8 remains partial. Null/stale fields remain unknown. No player-impact score or 5% model feature is active.
 
 ### Layer 7 — match statistics
-- The retained official-comparison sample is 11 completed fixtures across eight competitions; the 10-fixture / five-competition sample-size gate is satisfied.
-- Latest consolidated denominator (28 November): 75 metric comparison records (63 exact, 4 rounded, 8 conflicts) and 145 scalar values (124 exact, 8 rounded, 13 conflicts). See docs/verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-28.md and data/verification/datasportsapi_official_statistics_consolidated_2026-11-28.json.
-- Layer 7 remains in progress: units, periods, team-side scope, denominator populations, official field equivalence and provider upstream lineage remain incomplete. xG remains excluded where methodology equivalence is not established. No feature activation or training use follows from these audits.
+- The retained official-comparison sample contains 11 completed fixtures across **nine distinct competitions**, not eight. The 28 November consolidated report's competition count was understated because La Liga and LaLiga Hypermotion are separate competitions. The 10-fixture / five-competition sample-size gate is satisfied.
+- The retained denominators reproduce: 75 metric comparison records (63 exact, 4 rounded, 8 conflicts) and 145 scalar values (124 exact, 8 rounded, 13 conflicts).
+- Engine PR [#941](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/941) merged as f2794d7858a1266004fde96a8dc0e98c8c7c979e. It adds offline metric-family coverage replay and regression tests. Families observed in eight fixtures include possession, corners and fouls; possession has one conflict and four rounded records. Yellow-card team-side allocation has two conflicts despite exact match totals in one fixture. Passes have two conflicts.
+- The 17 observed families have uneven coverage: only eight fixtures for possession/corners/fouls; several fields appear in only one fixture and are not cross-competition qualified. xG remains methodologically unqualified.
+- Layer 7 remains IN PROGRESS: units, periods, team-side scope, denominator populations, official field equivalence and provider upstream lineage remain incomplete. No feature activation or training use follows from these audits.
 
 ### Layer 6 — standings
 - Three disputed Segunda rows were reconstructed from dated official results. Broader competition coverage and per-record lineage remain incomplete.
