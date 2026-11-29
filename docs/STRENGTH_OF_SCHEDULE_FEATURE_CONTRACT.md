@@ -1,7 +1,7 @@
 # Opponent strength and strength-of-schedule feature contract
 
 **Feature version:** `opponent-strength-asof-v1`  
-**Status:** implementation in progress  
+**Status:** calculation implemented; strict v1 schema and semantic validation added  
 **Dependency:** `pre-match-team-features-v1` (PR #662)
 
 ## Scope
@@ -63,7 +63,7 @@ The output preserves:
 
 Duplicate source match IDs and duplicate natural fixture keys fail closed. Older-season rows are excluded from active features. Missing data remains explicit.
 
-## Not included
+## Contract validation\n\nThe engine publishes `contracts/strength-of-schedule-feature.v1.schema.json` and validates cross-field invariants with `src/openfooty/strength_of_schedule_contract.py`. Validation checks the declared two-season scope, exact ten-match completeness, provenance cardinality, unique history IDs, target/opponent identity, and strict pre-kickoff boundaries for every opponent rating. A non-null schedule-strength value is rejected unless both the target team's ten-match window and all ten opponent ratings are complete.\n\n## Not included
 
 - Opponent ratings from market prices, league tables or same-round/post-match standings.
 - Tactical or player-availability inputs.
