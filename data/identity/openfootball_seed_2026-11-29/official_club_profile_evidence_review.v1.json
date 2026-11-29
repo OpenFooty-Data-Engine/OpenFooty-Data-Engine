@@ -81,6 +81,70 @@
       ],
       "identity_assessment": "strong official same-page name association; legal entity is the SAD form and should not be collapsed into a club identity without explicit registry rules",
       "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "RC Celta de Vigo",
+      "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
+      "legacy_team_id": "openfootball:team:2492884db2302f96badc",
+      "official_competition_name": "Celta",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://www.laliga.com/clubes/rc-celta",
+          "claim": "LALIGA official 2026/27 club profile displays Celta and links to the official club website."
+        },
+        {
+          "url": "https://rccelta.es/club/actualidad/convocatoria-de-la-junta-de-accionistas-2026/",
+          "claim": "The club's official 2026 shareholder notice identifies the company as Real Club Celta de Vigo, S.A.D."
+        }
+      ],
+      "identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve distinction between club and SAD corporate entity",
+      "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "Real Racing Club de Santander",
+      "canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
+      "legacy_team_id": "openfootball:team:af86db6ab67cf1af1e0a",
+      "official_competition_name": "R. Racing Club",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://www.laliga.com/clubes/r-racing-club",
+          "claim": "LALIGA official 2026/27 club profile displays R. Racing Club, identifies the shield as Real Racing Club SAD and links to the official club website."
+        },
+        {
+          "url": "https://www.realracingclub.es/el-club",
+          "claim": "The official club page identifies the entity as REAL RACING CLUB DE SANTANDER, S.A.D."
+        },
+        {
+          "url": "https://www.realracingclub.es/ley-de-transparencia",
+          "claim": "The official transparency page gives the full registered name and club description."
+        }
+      ],
+      "identity_assessment": "official_display_name_and_club_legal_entity_supported; punctuation/abbreviation variant is explicit, keep legal entity scope documented",
+      "decision": "pending_manual_reviewer_confirmation"
+    },
+    {
+      "candidate_name": "RC Deportivo La Coruña",
+      "canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
+      "legacy_team_id": "openfootball:team:d0ef30cd871a77e9e5db",
+      "official_competition_name": "RC Deportivo",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "official_evidence": [
+        {
+          "url": "https://www.laliga.com/en-ES/clubs/rc-deportivo",
+          "claim": "LALIGA official 2026/27 club profile displays RC Deportivo and identifies the shield as Real Club Deportivo de A Coruña SAD."
+        },
+        {
+          "url": "https://www.rcdeportivo.es/es/datos-generales",
+          "claim": "The club's official general-information page identifies the legal entity as Real Club Deportivo de A Coruña, SAD."
+        }
+      ],
+      "identity_assessment": "official_display_name_and_club_legal_entity_supported; preserve full legal entity and diacritic/location naming in alias evidence",
+      "decision": "pending_manual_reviewer_confirmation"
     }
   ],
   "guardrails": {
