@@ -259,9 +259,9 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     ]
     assert len(reviewed) == 27
     assert len(payload["source_links"]) == 183
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 40
-    assert len(payload["alias_evidence"]) == 20
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 20
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 54
+    assert len(payload["alias_evidence"]) == 27
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 27
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
