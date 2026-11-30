@@ -2081,3 +2081,32 @@ The project-wide source control at `config/source_controls.json` records the 30 
 6. Preserve the accepted read-only app contract and do not cut over the standard prediction path until all technical gates pass.
 
 No canonical source activation, app production cutover, model feature activation, training, prediction, ledger write, imputation, weight redistribution or TVD change is authorized by this checkpoint. Preserve the agreed weights and ten-match window (latest five 60%, preceding five 40%).
+
+## 30 November 2026 — bounded non-collection priorities closed; follow-ups separated
+
+The following bounded evidence/engineering milestones are complete. Closing these issues does **not** declare the entire data layer or prediction model ready:
+
+- Layer 6 retained-snapshot comparison issue [#891](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/891) closed after publishing exact separate denominators, 3 LaLiga Hypermotion adjudications, unresolved-rule inventory, JSON/Markdown and offline tests. Layer 6 remains PARTIAL. Follow-up: [#1035](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/1035) for lineage, as-of, tie-break, deduction and postponed-match semantics.
+- Layer 7 multi-competition comparison issue [#834](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/834) closed after 11 fixtures / 9 competitions / 17 observed metric families and reproducible 75-record / 145-scalar comparison denominators; PR #1025 exact-head CI passed. Layer 7 remains IN PROGRESS. Follow-up: [#1036](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/1036) for metric definitions, units, period/scope and upstream lineage.
+- Layer 8 FPL public-feed qualification issue [#673](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673) closed after five retained snapshots, 20-team/675-player latest snapshot, repeated low-volume schema checks, aggregate official comparison and 30 November adjacent-change audit. The 5% availability feature remains inactive. Follow-up: [#1037](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/1037) for validated player-to-team impact.
+- Provider-neutral identity registry design issue [#960](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/960) closed after dual-identity schema/migration, append-only evidence, offline validation and 156-team initial seed. Cross-provider identity adjudication remains open. Follow-up: [#1038](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/1038).
+
+### App-side operational verification after PR #658 and #659
+
+- [PR #658](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/658) merged; upcoming-fixture, independent-provider refresh and read-only competition-readiness report workflows now upload 90-day artifacts and publish to `diagnostics-reports`.
+- [PR #659](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/659) merged; Streamlit HTTP 303 authentication redirects are captured without redirect loops and classified as protected reachability, not confirmed application health.
+- Read-only competition audit [run #46389864572](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46389864572) succeeded; artifact #15361489924. Its legacy app DB matrix remains 7 NOT_READY / 0 PARTIALLY_READY / 0 PREDICTION_READY.
+- Independent-provider refresh [run #46389864585](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46389864585) succeeded; 202 football-data.org observations, zero canonical fixture writes and zero prediction-ledger writes; artifact #15363355033.
+- Existing push-triggered upcoming-fixture workflow [run #46389864663](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46389864663) succeeded; artifact #15363142132. Seven-day coverage: 2,686 unique fixtures, minimum 10 and common 20 targets met on all seven full days, stretch 30 met on six of seven (three-fixture shortfall on 7 December). OpenFootball's 2,916 records were excluded for missing timezone/precision. Auto-promotion was disabled; zero temporary inserts, canonical writes and ledger writes.
+- Streamlit verifier [run #46389965496](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46389965496) succeeded with `protected_reachable` at HTTP 303. This is reachability only; authenticated UI health is not asserted.
+
+### Remaining open priorities
+
+1. Complete Layer 6 semantics/lineage follow-up #1035.
+2. Complete Layer 7 metric semantic registry and lineage follow-up #1036.
+3. Complete Layer 8 player-to-team impact follow-up #1037.
+4. Complete team identity adjudication follow-up #1038.
+5. Finish engine-backed competition readiness in app issue #594.
+6. Complete production cutover in app issue #626 only after fixture identity/time/lifecycle and all feature evidence gates pass.
+
+No prediction, training, ledger writes, model-weight changes, imputation or production cutover were performed by these bounded milestones.
