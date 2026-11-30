@@ -86,3 +86,27 @@ Raw correspondence is not semantic equivalence. In particular, the nine `totalSh
 - No imputation, raw-data edits, canonical promotion, feature activation, training, prediction or model-weight changes.
 - Preserve the agreed model weights and 10-match / 60-40 recency design.
 
+
+
+## Raw item group/period reconciliation — 30 November 2026
+
+The two retained raw-statistics artifacts (IDs `15178948035` and `15250780488`) were inspected offline. The 11 fixture responses used by the comparison ledger reconcile to:
+
+- 11/11 raw SHA-256 hashes verified against the existing lineage manifest.
+- 1,444 raw statistic items across 50 distinct provider-native keys.
+- The 17 metric families in this comparison registry account for 656 raw items.
+- 73 comparison-to-raw metric links remain: 51 unique and 22 ambiguous.
+- 97 repeated metric-key/period scopes occur within the 17 families because the same key is present in multiple provider groups. These are distinct raw observations and are not automatically deduplicated.
+- Seven ratio-kind keys in the full raw archive expose non-null home/away total fields. None of the 17 comparison-registry families does; denominator semantics remain unverified.
+
+### Repeated group scopes
+
+- `totalShots`: appears in both `matchOverview` and `shots` for each of the three periods.
+- `saves`: appears in both `matchOverview` and `goalkeeping` for each of the three periods.
+- `expectedGoals`: appears in both `matchOverview` and `shots`; one fixture has fewer period-specific records, yielding 31 repeated fixture-period scopes.
+
+The new machine-readable report records, for every comparison-registry metric, raw item count, fixture count, period set, group set, kind, provider `higherIs` direction, non-null home/away total counts and repeated-scope count. Each fixture retains its raw SHA-256 and item count.
+
+This resolves structural ambiguity about where duplicate provider keys occur, but **does not resolve the 22 ambiguous comparison links** or prove official semantic equivalence. No item was selected or deduplicated, and no metric became model-eligible.
+
+Source: `data/verification/layer7_raw_item_scope_summary_2026-11-30.json`.
