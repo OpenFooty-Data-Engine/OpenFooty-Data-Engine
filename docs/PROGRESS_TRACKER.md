@@ -2023,3 +2023,8 @@ The supplement adds 20 append-only membership evidence events and changes no mem
 ## 30 November 2026 — public-source authorization consistency
 
 The repository-wide source-control audit now aligns legacy source-level project labels with the current owner authorization for publicly accessible material, including redistribution and commercial use. Original provider notices/labels are retained in source notes as provenance metadata. The regression suite checks the effective permission snapshot for every source with retained public-access evidence. Credentials, source switches, API plans, quotas, rate limits, robots/anti-bot restrictions, explicit owner holds, lineage, identity, freshness and model-readiness gates remain separate technical controls.
+
+
+## 30 November 2026 — UEFA first-party fixture collection enabled
+
+The UEFA match API is now enabled for bounded quarantine collection across 2026/27 UCL, UEL (competition ID 2 under test) and UECL. The new paginated collector is capped at 48 requests per run, stops only after an empty page, records page hashes, checks competition/season IDs, timezone-aware kickoffs and duplicate keys, and reconciles the 72 official UEL/UECL fixture reference set. Daily reports are published to the diagnostics-reports branch. No canonical ingestion, prediction, training or ledger writes are enabled; the first natural run is still required before any source qualification decision.
