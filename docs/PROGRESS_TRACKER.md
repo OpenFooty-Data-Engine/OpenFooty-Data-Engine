@@ -2018,3 +2018,8 @@ Layer 9 therefore has a completed season-membership evidence subtask, but canoni
 The 20 Serie A membership confirmations were independently cross-checked against the official 2026/27 calendar and current matchday 13 page. Ten official fixtures covered all 20 catalogue teams, with zero unmatched or duplicate team targets. The individual club profile pages can display historical 2025/26 statistics; the season-specific calendar is the evidence for 2026/27 membership. See `docs/verification/SERIE_A_2026_27_ROSTER_VERIFICATION_2026-11-30.md`.
 
 The supplement adds 20 append-only membership evidence events and changes no membership status, canonical identity, source link or alias decision.
+
+
+## 30 November 2026 — public-source authorization consistency
+
+The repository-wide source-control audit now aligns legacy source-level project labels with the current owner authorization for publicly accessible material, including redistribution and commercial use. Original provider notices/labels are retained in source notes as provenance metadata. The regression suite checks the effective permission snapshot for every source with retained public-access evidence. Credentials, source switches, API plans, quotas, rate limits, robots/anti-bot restrictions, explicit owner holds, lineage, identity, freshness and model-readiness gates remain separate technical controls.
