@@ -169,7 +169,7 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
 
     def test_raw_scope_summary_blob_is_pinned(self):
         raw_bytes = RAW_SCOPE_PATH.read_bytes()
-        header = f"blob {len(raw_bytes)}\\0".encode("utf-8")
+        header = f"blob {len(raw_bytes)}\0".encode("utf-8")
         expected = hashlib.sha1(header + raw_bytes).hexdigest()
         self.assertEqual(
             self.registry["raw_item_scope_summary"]["source_git_blob_sha1"],
