@@ -55,7 +55,7 @@ def test_official_roster_membership_decisions_are_complete_and_reproducible():
     assert sum(row["identity_status"] == "source_seeded_unreviewed" for row in snapshot["canonical_teams"]) == 75
     assert sum(row["link_status"] == "approved" for row in snapshot["source_links"]) == 162
     assert sum(row["link_status"] == "candidate" for row in snapshot["source_links"]) == 93
-    assert len(snapshot["alias_evidence"]) == 63
+    assert len(snapshot["alias_evidence"]) == 81
     assert all(row["decision_status"] == "accepted" for row in snapshot["alias_evidence"])
 
 
