@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "report_type": "layer6_official_rule_extract",
+  "competition": "Segunda División",
+  "season": "2026/27",
+  "authority": "Real Federación Española de Fútbol (RFEF)",
+  "source": {
+    "circular_number": 84,
+    "title": "Normas Reguladoras y Bases de Competición de los Campeonatos Nacionales de Liga de Primera y Segunda División",
+    "approval_date": "2026-06-18",
+    "effective_from": "2026-07-01",
+    "effective_until": "END_OF_2026_27_SEASON",
+    "official_index_url": "https://rfef.es/es/federacion/normativas-y-circulares/circulares?page=4",
+    "official_pdf_url": "https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55",
+    "local_transcription": "docs/verification/RFEF_CIRCULAR_84_STANDINGS_RULES_2026-27.md"
+  },
+  "articles": {
+    "14": {
+      "regular_matchdays": 42,
+      "format": "DOUBLE_ROUND_ROBIN_HOME_AND_AWAY",
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "final_classification": "POINTS",
+      "promotion_playoff_positions": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "16": {
+      "filial_or_dependent_team_cannot_share_division_with_parent": true,
+      "parent_relegation_causes_dependent_team_relegation": true,
+      "promotion_or_playoff_ineligible_if_filial_or_dependent_team_is_in_a_promotion_position": true,
+      "vacated_place_passes_to_next_eligible_club": true
+    },
+    "17": {
+      "two_clubs_tied_on_points": [
+        "HEAD_TO_HEAD_GOAL_DIFFERENCE",
+        "OVERALL_COMPETITION_GOAL_DIFFERENCE",
+        "OVERALL_GOALS_SCORED",
+        "FAIR_PLAY_CLASSIFICATION",
+        "RFEF_DESIGNATED_NEUTRAL_VENUE_MATCH"
+      ],
+      "more_than_two_clubs_tied_on_points": [
+        "POINTS_IN_MINI_TABLE_AMONG_TIED_CLUBS",
+        "GOAL_DIFFERENCE_IN_MATCHES_AMONG_TIED_CLUBS",
+        "OVERALL_COMPETITION_GOAL_DIFFERENCE",
+        "OVERALL_GOALS_SCORED",
+        "FAIR_PLAY_CLASSIFICATION",
+        "RFEF_DESIGNATED_NEUTRAL_VENUE_MATCH"
+      ],
+      "multi_club_stop_condition": "If mini-table points make all clubs distinct, no further criteria apply. The retained transcription applies the next criterion only where two clubs remain level; no additional recursive mini-table behaviour is inferred."
+    },
+    "18": {
+      "exclusion_or_withdrawal_after_two_non_appearances_except_force_majeure": true,
+      "classification": "NON_PARTICIPANT_LAST_PLACE_ZERO_POINTS_AND_RELEGATION_PLACES",
+      "general_discretionary_points_deduction_schedule": "NOT_ESTABLISHED_BY_THIS_ARTICLE"
+    },
+    "31": {
+      "suspended_before_start_or_before_completion": {
+        "away_team_remains_in_or_near_locality": true,
+        "continuation_window_hours": 24,
+        "if_cause_persists": "LALIGA_SETS_NEW_DATE_AFTER_HEARING_AFFECTED_CLUBS_AND_RFEF"
+      },
+      "extraordinary_force_majeure": {
+        "competition_bases_may_be_modified_only_under_specified_RFEF_COMISION_DELEGADA_PROCESS": true
+      }
+    }
+  },
+  "evidence_limits": {
+    "competition_scope": "SEGUNDA_DIVISION_ONLY",
+    "primera_rules_inferred": false,
+    "official_publisher_asof_verified": false,
+    "datasportsapi_upstream_lineage_verified": false,
+    "provider_rule_equivalence_approved": false,
+    "split_table_phase_established": false,
+    "article18_is_general_deduction_rule": false
+  },
+  "controls": {
+    "provider_requests": 0,
+    "natural_collection": 0,
+    "raw_standings_modified": false,
+    "canonical_rule_eligibility": false,
+    "canonical_standings_written": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false,
+    "model_weights_changed": false
+  }
+}
