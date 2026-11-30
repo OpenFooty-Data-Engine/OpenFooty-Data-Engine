@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "register_id": "layer6-lineage-asof-register-2026-11-30",
+  "generated_at_utc": "2026-11-30T16:30:00Z",
+  "source_manifest": "data/verification/layer6_provider_standings_raw_manifest_2026-11-30.json",
+  "source_manifest_report_date": "2026-11-30",
+  "provider": "datasportsapi",
+  "season_scope": "2026/27",
+  "summary": {
+    "snapshot_count": 13,
+    "standing_rows": 282,
+    "unique_raw_response_hashes": 13,
+    "http_200_snapshots": 13,
+    "upstream_publisher_identified": 0,
+    "upstream_lineage_unresolved": 13,
+    "official_asof_timestamps_exposed": 0,
+    "asof_unknown": 13,
+    "official_rule_equivalence_verified": 0
+  },
+  "records": [
+    {
+      "record_id": "datasportsapi-standings-01",
+      "competition_label": "2. Bundesliga",
+      "season_label": "2. Bundesliga 26/27",
+      "provider_competition_id": "132906",
+      "provider_season_id": "132933",
+      "standing_row_count": 18,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:00:51.291826Z",
+      "raw_response_sha256": "3e033465c37a8b714acfa98927974cbe0b89e5c23ad8c06ba4e65806b209d6ad",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-02",
+      "competition_label": "Bundesliga",
+      "season_label": "Bundesliga 26/27",
+      "provider_competition_id": "195937",
+      "provider_season_id": "236096",
+      "standing_row_count": 18,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:00:57.946146Z",
+      "raw_response_sha256": "b04b86ce13989138e03dd985e99fe5287e2984beedae87c25834585428e17417",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-03",
+      "competition_label": "Championship",
+      "season_label": "Championship 26/27",
+      "provider_competition_id": "168200",
+      "provider_season_id": "168199",
+      "standing_row_count": 24,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:03.870092Z",
+      "raw_response_sha256": "0d3c94b9a7b65736b86edc5088d8cdf1101a6493f5588f8fe9b35aba5924bac5",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams finish with an equal number of points, the following rules break the tie: 1. Goal difference 2. Goals scored 3. Head-to-head",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-04",
+      "competition_label": "La Liga",
+      "season_label": "LaLiga 26/27",
+      "provider_competition_id": "4408",
+      "provider_season_id": "172814",
+      "standing_row_count": 20,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:09.668144Z",
+      "raw_response_sha256": "6634cffe8ebe24dd4e0c2dbb2a501149452567efe653d17d9599ff50c3bdfb67",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Head-to-head if all tied teams have paired matches\n2. Goal difference\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-05",
+      "competition_label": "Ligue 1",
+      "season_label": "Ligue 1 26/27",
+      "provider_competition_id": "195793",
+      "provider_season_id": "200387",
+      "standing_row_count": 18,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:15.797031Z",
+      "raw_response_sha256": "144fb59cb990a7cfe22be72491902a8e129726982ac93ebb20c80c8d515e45cf",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. H2H (Points, Goal difference) - applied if both matches between the clubs have been played\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-06",
+      "competition_label": "Premier League",
+      "season_label": "Premier League 26/27",
+      "provider_competition_id": "195828",
+      "provider_season_id": "200386",
+      "standing_row_count": 20,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:22.763491Z",
+      "raw_response_sha256": "6b12d663d39fd52a0c2109b65c44e885a1e743d8bb453f398ffaaee7221f8b48",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored\n3. H2H",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-07",
+      "competition_label": "Premiership",
+      "season_label": "Premiership 26/27",
+      "provider_competition_id": "130128",
+      "provider_season_id": "130098",
+      "standing_row_count": 12,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:27.262861Z",
+      "raw_response_sha256": "aa01e725100d5c1f46202642582509c92a5d0a055f0a148a7e2a6d6f07037b8e",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams finish with an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored\n3. Head-to-head",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-08",
+      "competition_label": "Saudi Pro League",
+      "season_label": "Saudi League 26/27",
+      "provider_competition_id": "195250",
+      "provider_season_id": "195236",
+      "standing_row_count": 18,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:39.316376Z",
+      "raw_response_sha256": "30d83a3ab1b3b4873b320fd594c02cc58cbd512c717e0ba6832c161ccb2a9378",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Head-to-Head (points, goal difference)\n2. Goal difference\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-09",
+      "competition_label": "Segunda División",
+      "season_label": "LaLiga 2 26/27",
+      "provider_competition_id": "172802",
+      "provider_season_id": "172816",
+      "standing_row_count": 22,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:40.547612Z",
+      "raw_response_sha256": "f7be0d8a23caf7db4b0babb61b417476a3333f03193d784f066f3726b0680d47",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Head-to-head if all tied teams have paired matches\n2. Goal difference\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-10",
+      "competition_label": "Serie A",
+      "season_label": "Serie A 26/27",
+      "provider_competition_id": "195910",
+      "provider_season_id": "219410",
+      "standing_row_count": 20,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:46.621194Z",
+      "raw_response_sha256": "2e3dd683f2c010704f2f1a6bd4ce28724d15ff3f81a8825e8b3678939b9cb53a",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Head-to-head if all tied teams have paired matches\n2. Goal difference\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-11",
+      "competition_label": "Serie B",
+      "season_label": "Serie B 26/27",
+      "provider_competition_id": "195923",
+      "provider_season_id": "200388",
+      "standing_row_count": 20,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:52.269128Z",
+      "raw_response_sha256": "1758a4f5debf99ee5065d309c21c8e186908cd3c515fcedf4058f7eece350fd9",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Head-to-head if all tied teams have paired matches\n2. Goal difference\n3. Goals scored",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-12",
+      "competition_label": "UEFA Conference League",
+      "season_label": "UEFA Conference League 26/27",
+      "provider_competition_id": "38322",
+      "provider_season_id": "38339",
+      "standing_row_count": 36,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:01:58.148671Z",
+      "raw_response_sha256": "bb6385ea77a6ee550ff05586989443f15ab2e3c19094d779ec8e2c778d92960a",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored\n3. Goals scored away\n4. Number of victories\n5. Number of away victories",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    },
+    {
+      "record_id": "datasportsapi-standings-13",
+      "competition_label": "UEFA Europa League",
+      "season_label": "UEFA Europa League 26/27",
+      "provider_competition_id": "43443",
+      "provider_season_id": "43442",
+      "standing_row_count": 36,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-27T07:02:04.080174Z",
+      "raw_response_sha256": "8b42db782123ad3f0fa0a3fe7c5184788caf607cd2c64f5f73776418c98ef93b",
+      "lineage": {
+        "provider": "datasportsapi",
+        "provider_artifact_id": 15179070900,
+        "provider_workflow_run_id": 45955383797,
+        "provider_artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+        "provider_meta_source_marker": "upstream",
+        "upstream_publisher": null,
+        "upstream_publisher_status": "UNKNOWN",
+        "upstream_per_record_lineage_status": "UNRESOLVED"
+      },
+      "as_of": {
+        "provider_table_as_of_utc": null,
+        "official_publisher_as_of_utc": null,
+        "as_of_status": "NOT_EXPOSED_IN_RETAINED_SNAPSHOT",
+        "retrieved_at_is_not_as_of": true
+      },
+      "provider_table_metadata": {
+        "score_unit": "goals",
+        "provider_tie_break_rule": "In the event that two (or more) teams have an equal number of points, the following rules break the tie:\n1. Goal difference\n2. Goals scored\n3. Goals scored away\n4. Number of victories\n5. Number of away victories",
+        "official_rule_equivalence": "NOT_VERIFIED"
+      }
+    }
+  ],
+  "decision": {
+    "layer6_status": "PARTIAL",
+    "lineage_status": "UNRESOLVED",
+    "asof_status": "UNKNOWN",
+    "source_promoted": false,
+    "canonical_ingestion": false,
+    "feature_activation": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  },
+  "guardrails": {
+    "natural_collection_performed": false,
+    "provider_requests_performed": 0,
+    "raw_observations_modified": false,
+    "retrieval_timestamp_substituted_for_asof": false,
+    "generic_upstream_marker_treated_as_publisher_identity": false,
+    "provider_tie_break_rule_treated_as_official_rule": false
+  }
+}
