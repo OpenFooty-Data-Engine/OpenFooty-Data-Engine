@@ -45,3 +45,16 @@ ledger entries or training examples.
   schedule approval.
 - No predictions, ledger changes, model training or weight changes.
 - No data imputation or name-based identity inference.
+
+## Offline command line
+
+The installed `openfooty-governance` command exposes the same pure operations:
+
+- `validate-ledger --ledger ledger.json`
+- `append-proposal --ledger ledger.json --proposal proposal.json --output next.json ...`
+- `append-review --ledger next.json --output reviewed.json ...`
+- `validate-scope --crosswalk crosswalk.json`
+- `assess-scope --crosswalk crosswalk.json --candidate candidate.json --output assessment.json`
+- `build-unmatched-report --packet packet.json --request request.json --output report.json --generated-at-utc ... --engine-report-ref ...`
+
+Writes are limited to the explicit output path supplied by the operator. The CLI never writes a production registry or database. The verified package-build workflow smoke-tests this entry point in a clean virtual environment.
