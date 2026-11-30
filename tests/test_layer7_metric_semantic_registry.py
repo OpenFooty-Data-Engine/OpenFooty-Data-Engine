@@ -71,6 +71,38 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
         self.assertIn("home.total", contract["comparison_ledger_does_not_carry"])
         self.assertFalse(self.registry["policy"]["treat_missing_as_zero"])
 
+    def test_count_and_percentage_units_remain_distinct(self):
+        metrics = {row["key"]: row for row in self.registry["metrics"]}
+        possession = metrics["ballPossession"]
+        passes = metrics["passes"]
+        self.assertIn("percent", possession["unit"])
+        self.assertEqual(passes["unit"], "count")
+        self.assertFalse(possession["model_eligible"])
+        self.assertFalse(passes["model_eligible"])
+        self.assertNotEqual(possession["equivalence"], "approved")
+        self.assertNotEqual(passes["equivalence"], "approved")
+
+    def test_provider_direction_is_not_model_utility(self):
+        for metric in self.registry["metrics"]:
+            observation = metric["provider_observation"]
+            self.assertTrue(observation["higher_is_is_provider_direction_only"])
+            self.assertIn(observation["higher_is"], ("better", "worse"))
+
+    def test_period_and_group_selection_gaps_remain_explicit(self):
+        metrics = {row["key"]: row for row in self.registry["metrics"]}
+        self.assertIsNone(metrics["saves"]["period"])
+        self.assertEqual(
+            metrics["saves"]["provider_observation"]["comparison_group_selection_status"],
+            "MULTIPLE_PROVIDER_GROUPS_UNRESOLVED",
+        )
+        self.assertEqual(
+            metrics["ballPossession"]["provider_observation"]["comparison_period_selection_status"],
+            "UNSPECIFIED_IN_COMPARISON_LINKS",
+        )
+        self.assertFalse(
+            self.registry["comparison_link_summary"]["group_identity_stored_in_comparison_ledger"]
+        )
+
     def test_expected_goals_remains_excluded(self):
         metric = next(
             row for row in self.registry["metrics"]
