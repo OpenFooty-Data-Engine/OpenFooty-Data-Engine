@@ -20,7 +20,6 @@ REVIEWER_CONTEXT = (
 )
 LIMITATIONS = [
     "This review confirms only season-scoped competition membership; it did not itself approve canonical team identities, source links, aliases or provider crosswalks.",
-    "This membership review did not itself approve canonical identities, source links, aliases or provider crosswalks.",
     "A separate 30 November official club-profile review evidence-reviewed seven sporting-club identities and approved only their exact OpenFootball and official-profile links; see official_club_profile_decisions.v1.json.",
     "149 of 156 canonical identities remain source_seeded_unreviewed; 53 still lack a matched official profile reference and full identity/scope review.",
     "Association scope remains null for the seven reviewed profiles; provider upstream lineage remains not assessed.",
