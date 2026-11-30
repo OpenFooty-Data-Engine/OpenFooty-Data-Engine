@@ -278,6 +278,28 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
     assert len(decisions["decisions"]) == 8
+
+    bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
+    bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
+    assert bournemouth["canonical_name"] == "AFC Bournemouth"
+    assert bournemouth["identity_status"] == "evidence_reviewed"
+    assert bournemouth["gender"] == "men"
+    assert bournemouth["age_group"] == "senior"
+    assert bournemouth["team_scope"] == "first_team"
+    assert bournemouth["country_alpha2"] is None
+    assert bournemouth["association_scope"] is None
+    assert bournemouth["canonical_club_id"] is None
+    bournemouth_openfootball = next(
+        row for row in payload["source_links"]
+        if row["canonical_team_id"] == bournemouth_id and row["source_id"] == "openfootball_football_json"
+    )
+    assert bournemouth_openfootball["link_status"] == "approved"
+    assert any(
+        row["canonical_team_id"] == bournemouth_id
+        and row["alias"] == "Bournemouth"
+        and row["decision_status"] == "accepted"
+        for row in payload["alias_evidence"]
+    )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
 
