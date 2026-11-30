@@ -641,7 +641,8 @@
     "Eight historical snapshots.json summaries report zero entries despite raw bodies containing statistics; issue 1045 tracks root-cause analysis. No historical file was modified.",
     "No metrics are activated for scoring, training or prediction.",
     "The committed compact summary does not persist selected_raw_item or raw_candidates objects; the offline detail builder supports them, but a durable detailed output remains outstanding.",
-    "DataSportsAPI upstream publisher identity is unknown; independence from official comparison sources is not established."
+    "DataSportsAPI upstream publisher identity is unknown; independence from official comparison sources is not established.",
+    "The older artifact #15178948035 has zero-entry snapshot summaries for all 11 raw responses despite 118–140 raw items; the later artifact #15250780488 has no such mismatch. Historical artifacts are preserved unchanged and no correction overlay is committed."
   ],
   "period_group_selection_summary": {
     "metric_family_period_link_rows": 73,
@@ -659,5 +660,25 @@
     "detail_builder_supports_selected_raw_item_and_raw_candidates": true,
     "next_required_artifact": "Persist the complete selected_raw_item and raw_candidates returned by build_comparison_raw_lineage; do not choose among ambiguous candidates."
   },
-  "source_independence_status": "NOT_ESTABLISHED: DataSportsAPI raw payloads do not identify the upstream publisher, so independence from official comparison sources cannot be proven."
+  "source_independence_status": "NOT_ESTABLISHED: DataSportsAPI raw payloads do not identify the upstream publisher, so independence from official comparison sources cannot be proven.",
+  "snapshot_summary_consistency_by_artifact": [
+    {
+      "workflow_run_id": 45956895120,
+      "artifact_id": 15178948035,
+      "raw_response_count": 11,
+      "summary_mismatch_count": 11,
+      "summary_mismatch_scope": "All raw responses in this archive; eight are in the 11-fixture comparison subset.",
+      "raw_body_item_count_range": [
+        118,
+        140
+      ]
+    },
+    {
+      "workflow_run_id": 46112318603,
+      "artifact_id": 15250780488,
+      "raw_response_count": 12,
+      "summary_mismatch_count": 0,
+      "summary_mismatch_scope": "All 12 raw response summaries match their raw body item counts."
+    }
+  ]
 }
