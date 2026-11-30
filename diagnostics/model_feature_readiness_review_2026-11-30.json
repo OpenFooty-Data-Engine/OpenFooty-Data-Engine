@@ -339,16 +339,16 @@
     "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
   ],
   "revision": 2,
-  "reviewed_at_utc": "2026-11-30T10:50:00Z",
+  "reviewed_at_utc": "2026-11-30T16:22:27.399Z",
   "team_identity_evidence": {
     "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
     "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
     "canonical_teams": 156,
-    "evidence_reviewed_teams": 7,
-    "source_seeded_unreviewed_teams": 149,
-    "source_links": 163,
-    "approved_source_links": 14,
-    "accepted_aliases": 7,
+    "evidence_reviewed_teams": 8,
+    "source_seeded_unreviewed_teams": 148,
+    "source_links": 164,
+    "approved_source_links": 16,
+    "accepted_aliases": 8,
     "confirmed_memberships": 156,
     "provider_api_links_approved": 0,
     "missing_official_profile_references": 53,
@@ -356,9 +356,9 @@
     "upstream_lineage_assessed": false,
     "legal_entity_records_created": 0,
     "blockers": [
-      "149 canonical identities remain unreviewed.",
+      "148 canonical identities remain unreviewed.",
       "53 teams still lack a matched official profile reference.",
-      "Association scope remains null for the seven reviewed profiles.",
+      "Association scope remains null for the eight reviewed profiles.",
       "No API provider crosswalk links are approved; upstream independence remains not assessed."
     ]
   }
