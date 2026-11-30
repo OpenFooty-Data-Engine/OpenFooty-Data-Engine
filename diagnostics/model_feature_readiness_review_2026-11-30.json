@@ -178,6 +178,15 @@
         "Official publisher as-of timestamps are not exposed in the retained snapshots.",
         "Official tie-break rules, deductions, postponed-match timing and split/group-table semantics remain incomplete."
       ]
+    },
+    "lineage_asof_register": {
+      "source": "data/verification/layer6_lineage_asof_register_2026-11-30.json",
+      "snapshot_count": 13,
+      "standing_rows": 282,
+      "upstream_lineage_unresolved": 13,
+      "asof_unknown": 13,
+      "official_rule_equivalence_verified": 0,
+      "layer6_status": "PARTIAL"
     }
   },
   "layer7_evidence": {
@@ -220,6 +229,16 @@
       "semantic_equivalence_approved": false,
       "upstream_independence_verified": false,
       "expected_goals_model_eligible": false
+    },
+    "semantic_registry": {
+      "source": "data/verification/layer7_metric_semantic_registry_2026-11-30.json",
+      "metric_family_count": 17,
+      "raw_metric_link_rows": 73,
+      "unique_raw_item_links": 51,
+      "ambiguous_raw_item_links": 22,
+      "semantic_equivalence_approved": 0,
+      "feature_eligible_metric_families": 0,
+      "upstream_lineage_status": "UNRESOLVED"
     }
   },
   "layer8_evidence": {
@@ -277,6 +296,27 @@
       "latest_player_count": 675,
       "availability_feature_activated": false,
       "player_to_team_impact_validated": false
+    },
+    "player_impact_contract": {
+      "source": "data/verification/layer8_player_impact_readiness_2026-11-30.json",
+      "timeline_snapshots": 5,
+      "unique_players": 675,
+      "player_records": 3371,
+      "latest_missing_news_timestamps": 275,
+      "missing_chance_value_count": null,
+      "player_impact_validated": false,
+      "feature_ready": false,
+      "status": "PARTIAL",
+      "blockers": [
+        "player_role_and_team_tactical_role_importance_not_validated",
+        "minutes_and_starts_are_historical_participation_not_player_quality",
+        "player_to_team_outcome_impact_not_validated_prospectively",
+        "replacement_adjusted_impact_not_validated",
+        "official_starting_xi_and_role_evidence_not_available_in_retained_timeline",
+        "provider_upstream_independence_not_established",
+        "suspension_completeness_not_verified",
+        "missing_news_timestamps_prevent_complete_pre_kickoff_freshness_assessment"
+      ]
     }
   },
   "tactical_compatibility_evidence": {
@@ -339,7 +379,7 @@
     "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
   ],
   "revision": 2,
-  "reviewed_at_utc": "2026-11-30T16:22:27.399Z",
+  "reviewed_at_utc": "2026-11-30T17:10:00Z",
   "team_identity_evidence": {
     "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
     "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
