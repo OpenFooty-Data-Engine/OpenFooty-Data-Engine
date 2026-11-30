@@ -72,7 +72,7 @@ def test_missing_public_access_evidence_does_not_trigger_blanket_permission(tmp_
         require_source_operation("example", operation, path=path)
 
 
-def test_public_access_grants_all_uses_including_redistribution_and_commercial_use(tmp_path):
+def test_public_access_grants_private_use_but_not_public_redistribution_or_commercial_use(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -85,9 +85,9 @@ def test_public_access_grants_all_uses_including_redistribution_and_commercial_u
         "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), operation
-    assert operation_is_allowed("example", "redistribution", path=path)
-    assert operation_is_allowed("example", "public_release", path=path)
-    assert operation_is_allowed("example", "commercial_use", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "public_release", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
@@ -103,8 +103,8 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
         "analytics", "training", "evaluation", "prediction",
     ):
         assert snapshot["activity_permissions"][activity] is True
-    assert snapshot["activity_permissions"]["redistribution"] is True
-    assert snapshot["activity_permissions"]["commercial_use"] is True
+    assert snapshot["activity_permissions"]["redistribution"] is False
+    assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
 @pytest.mark.parametrize("status", [
@@ -125,8 +125,8 @@ def test_public_access_overrides_all_lifecycle_and_model_readiness_for_all_uses(
         "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), (status, operation)
-    assert operation_is_allowed("example", "redistribution", path=path)
-    assert operation_is_allowed("example", "commercial_use", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -230,6 +230,25 @@ def test_redistribution_and_commercial_use_are_separate_permissions(tmp_path):
     )
     assert operation_is_allowed("example", "prediction", path=path)
     assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_explicit_public_use_approvals_enable_only_the_approved_public_uses(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["public_use_approvals"] = {
+        "redistribution": True,
+        "commercial_use": False,
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert operation_is_allowed("example", "public_release", path=path)
     assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
