@@ -85,10 +85,15 @@ jobs:
             --generated-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --output fixture_candidate_review_packet.json
 
-      - name: Publish offline review packet
+      - name: Export human-review worksheet
+        run: |
+          python scripts/export_fixture_human_review_csv.py \\
+            --packet fixture_candidate_review_packet.json \\
+            --output fixture_human_review.csv
+
+      - name: Publish offline review packet and worksheet
         uses: actions/upload-artifact@v4
         with:
           name: openfooty-fixture-candidate-review-${{ github.run_id }}
-          path: fixture_candidate_review_packet.json
-          if-no-files-found: error
+          path: |\n            fixture_candidate_review_packet.json\n            fixture_human_review.csv\n          if-no-files-found: error
           retention-days: 90
