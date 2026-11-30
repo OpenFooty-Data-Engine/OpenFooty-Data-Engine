@@ -4,7 +4,14 @@ import unittest
 from pathlib import Path
 
 
-RAW_SCOPE_PATH = (\n    Path(__file__).resolve().parents[1]\n    / "data"\n    / "verification"\n    / "layer7_raw_item_scope_summary_2026-11-30.json"\n)\n\nREGISTRY_PATH = (
+RAW_SCOPE_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "layer7_raw_item_scope_summary_2026-11-30.json"
+)
+
+REGISTRY_PATH = (
     Path(__file__).resolve().parents[1]
     / "data"
     / "verification"
