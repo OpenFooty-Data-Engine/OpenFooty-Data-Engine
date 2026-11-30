@@ -636,10 +636,10 @@
       }
     },
     "uefa": {
-      "enabled": false,
+      "enabled": true,
       "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
-      "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.",
-      "status": "ASSESSMENT_REQUIRED",
+      "notes": "Direct UEFA first-party match API for 2026/27 UCL, UEL and UECL. The 21 Nov qualification captured live UCL and UECL records with stable UEFA match IDs, competition/team IDs, UTC kickoff timestamps, status, season and round metadata. The former UEL competitionId=3 query returned an empty array; competitionId=2 is now included as an explicit technical candidate. Daily paginated quarantine collection is enabled, with a 48-request maximum, page hashes, duplicate detection, timezone validation and reconciliation against 72 official UEL/UECL fixtures. Project owner authorizes public and commercial use of publicly accessible source data. No canonical ingestion, identity approval, training, prediction or ledger writes. UEFA upstream independence relative to third-party aggregators remains unverified; UCL/UEL/UECL competition coverage and pagination must be demonstrated by natural reports.",
+      "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "UEFA first-party match data",
@@ -655,16 +655,20 @@
         ],
         "competitions_covered": [
           "2026/27 UEFA Champions League",
+          "2026/27 UEFA Europa League (competition ID 2 candidate)",
           "2026/27 UEFA Conference League"
         ],
-        "access_method": "First-party public match API qualification; read-only qualification only",
+        "access_method": "First-party public match API; bounded paginated read-only fixture collection",
         "public_access_evidence": [
-          "https://www.uefa.com/"
+          "https://www.uefa.com/",
+          "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0",
+          "https://match.uefa.com/v5/matches?competitionId=2&seasonYear=2027&limit=10&offset=0",
+          "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=10&offset=0"
         ],
         "retrieval_date": "2026-11-21",
-        "reviewer": null,
-        "review_date": "2026-11-21",
-        "next_review_trigger": "After repeated freshness checks, full pagination, event-level reconciliation and upstream-independence review",
+        "reviewer": "assistant_technical_review_gpt6",
+        "review_date": "2026-11-30",
+        "next_review_trigger": "After the first paginated daily run: verify UEL competition ID 2, full page traversal, all three competition counts, 72 official fixture pairings/kickoffs, duplicate checks, freshness and source independence.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
