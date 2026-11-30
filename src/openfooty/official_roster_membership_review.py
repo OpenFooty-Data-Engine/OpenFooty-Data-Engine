@@ -51,6 +51,7 @@ def review_official_competition_memberships(
     events_by_id = {row["event_id"] for row in updated["identity_events"]}
     exact_count = 0
     variant_count = 0
+    changed = False
 
     for membership in updated["team_competition_memberships"]:
         team_id = membership["canonical_team_id"]
@@ -107,14 +108,16 @@ def review_official_competition_memberships(
                 for url in competition["urls"]
             ],
         ]
-        membership["evidence_refs"] = list(dict.fromkeys([
-            *membership.get("evidence_refs", []),
-            *evidence_refs,
-        ]))
+        existing_refs = membership.get("evidence_refs", [])
+        merged_refs = list(dict.fromkeys([*existing_refs, *evidence_refs]))
+        if merged_refs != existing_refs:
+            membership["evidence_refs"] = merged_refs
+            changed = True
         if membership["membership_status"] == "candidate":
             membership["membership_status"] = "confirmed"
             membership["reviewer_id"] = reviewer_id
             membership["decided_at_utc"] = reviewed_at_utc
+            changed = True
         elif not (
             membership["membership_status"] == "confirmed"
             and membership["reviewer_id"] == reviewer_id
@@ -149,6 +152,7 @@ def review_official_competition_memberships(
                 "new_status": "confirmed",
             })
             events_by_id.add(event_id)
+            changed = True
 
         decisions.append({
             "canonical_team_id": team_id,
@@ -166,7 +170,8 @@ def review_official_competition_memberships(
             "evidence_refs": evidence_refs,
         })
 
-    updated["generated_at_utc"] = reviewed_at_utc
+    if changed:
+        updated["generated_at_utc"] = reviewed_at_utc
     validation = validate_identity_registry_snapshot(updated)
     report = {
         "review_version": REVIEW_VERSION,
