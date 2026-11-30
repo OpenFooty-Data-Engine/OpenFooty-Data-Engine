@@ -6,6 +6,14 @@ from pathlib import Path
 from openfooty.layer6_standings_lineage import build_standings_record_lineage
 
 
+MANIFEST_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "layer6_provider_standings_raw_manifest_2026-11-30.json"
+)
+
+
 class Layer6StandingsRecordLineageTests(unittest.TestCase):
     def test_builds_deterministic_row_references_from_retained_archive(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -160,6 +168,21 @@ class Layer6StandingsRecordLineageTests(unittest.TestCase):
                 "Points; goal difference",
             )
             self.assertEqual(result["snapshots"][0]["score_unit"], "goals")
+
+    def test_retained_standings_manifest_has_consistent_snapshot_hashes(self):
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        snapshots = manifest["snapshots"]
+        self.assertEqual(len(snapshots), 13)
+        self.assertEqual(
+            manifest["summary"]["total_standing_rows"],
+            sum(item["row_count"] for item in snapshots),
+        )
+        self.assertEqual(manifest["summary"]["total_standing_rows"], 282)
+        for snapshot in snapshots:
+            with self.subTest(competition=snapshot["competition"]):
+                self.assertEqual(snapshot["http_status"], 200)
+                self.assertEqual(len(snapshot["raw_sha256"]), 64)
+                self.assertEqual(snapshot["official_rule_equivalence"], "NOT_VERIFIED")
 
 
 if __name__ == "__main__":
