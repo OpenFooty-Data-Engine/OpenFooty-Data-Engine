@@ -45,3 +45,23 @@ This specification is documentation only. It does not change packet v1, create p
 ADP-02 is approved as recorded in the decision register. The engine must enforce the source activity-status gates, per-scope source-role classification, required evidence fields, tiered confirmation, 24-hour freshness and fail-closed conflict behavior in that record. In particular, public visibility alone does not authorize collection, retention or app fixture-selection use. Evidence used to establish app schedule state requires an explicit source-specific `DOWNSTREAM_USE_APPROVED` status scoped to current schedule confirmation / fixture-catalogue use. The adapter remains read-only and may not create or infer source permissions, classifications, identities or approvals.
 
 This decision does not approve any individual source or authorize implementation before ADP-03 through ADP-06 and the controlled registry/evidence prerequisites are resolved.
+
+
+## Approved ADP-03 — kickoff authority
+
+ADP-03 is approved by the project owner as recorded in the decision register. Any future adapter must treat the organiser controlling the relevant competition schedule as the primary authority for official fixture date, kickoff and lifecycle. Official club publications may corroborate their own fixtures but may not override conflicting organiser evidence. Where the organiser publishes no kickoff time, both participating clubs must independently publish the same exact date and kickoff (UTC/offset, or local clock plus IANA timezone) before the adapter may label the time **club-corroborated provisional**. A single club time is insufficient. Broadcaster schedules, aggregators, search snippets and general data providers are corroborating/audit evidence only and never establish a selectable kickoff by themselves.
+
+Accept an exact UTC instant or explicit numeric offset. Local clock conversion requires a source-published IANA timezone; never infer it from venue, competition, country, browser locale or server settings. Ambiguous/nonexistent local times fail closed unless an explicit offset/instant resolves them. Material disagreement blocks readiness. Only an explicitly linked organiser correction can supersede an earlier organiser observation; retain both observations and re-evaluate freshness. All relied-upon evidence must independently pass ADP-01 (24 hours) and ADP-02. This approval authorizes no individual source, source activity, identity, competition/season mapping or fixture.
+
+
+## Approved ADP-04 — canonical identity promotion
+
+The engine must apply the two-person, append-only identity review process in the decision register. Exact source namespace/native IDs, immutable hashes and retained evidence are required; no name/fuzzy fallback, alias-only promotion or automated identity inference is permitted. Team identity approval precedes fixture identity approval. Registry changes must carry immutable decision IDs, distinct proposer/approver identities, UTC timestamps, rationale, evidence references and before/after registry versions. Reversals are new versioned decisions. No source or fixture is approved by this policy.
+
+## Approved ADP-05 — competition and season scope
+
+The engine must use a versioned exact-ID crosswalk from source namespace, source-native competition ID and source-native season ID/stable reviewed season key to canonical competition/season UUIDs. Exact season team membership must be evidenced and approved. Both fixture participants must map to approved teams in that exact season; missing, duplicate, ambiguous, conflicting or out-of-scope records remain quarantined. No name matching, inferred season parsing, date proximity or membership imputation.
+
+## Approved ADP-06 — unmatched-candidate reporting
+
+The engine-side quarantine remains authoritative. For cross-repository diagnostics, emit the separate request-correlated openfooty-unmatched-candidate-report-v1 sidecar, echoing app request ID/window/scope and preserving artifact/hash provenance. Include source-native IDs, opaque review key, blocker codes and reconciled counts only; canonical UUIDs must remain absent for unresolved entities. The app may display diagnostics/review links but must never place sidecar candidates in v2 picker fixtures or use them for predictions, ledger or training. Missing/incomplete sidecars are reporting failures, not evidence that there are zero unmatched candidates.
