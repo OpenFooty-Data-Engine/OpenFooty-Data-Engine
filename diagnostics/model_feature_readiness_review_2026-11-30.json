@@ -326,8 +326,7 @@
       "Metric definition, period and denominator equivalence is incomplete.",
       "Eight comparison-record conflicts and thirteen scalar conflicts remain preserved.",
       "Provider upstream lineage and independence remain unresolved.",
-      "xG is excluded where methodology equivalence is not established.",
-      "DataSportsAPI upstream collector is not identified in the reviewed public documentation; official-source independence cannot be established."
+      "xG is excluded where methodology equivalence is not established."
     ],
     "raw_lineage": {
       "source": "data/verification/layer7_full_metric_raw_lineage_2026-11-30.json",
@@ -355,14 +354,6 @@
       "semantic_equivalence_approved": 0,
       "feature_eligible_metric_families": 0,
       "upstream_lineage_status": "UNRESOLVED"
-    },
-    "official_source_lineage": {
-      "source": "data/verification/layer7_official_source_lineage_2026-11-30.json",
-      "competitions_reviewed": 9,
-      "datasportsapi_upstream_identity": "UNKNOWN",
-      "independence_verified": 0,
-      "official_provider_attributions": "SCOPED_AND_DATE_QUALIFIED",
-      "metric_eligibility_changed": false
     }
   },
   "layer8_evidence": {
