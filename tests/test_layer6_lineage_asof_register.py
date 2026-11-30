@@ -87,6 +87,15 @@ def test_undocumented_generic_source_marker_is_rejected():
         build_layer6_lineage_asof_register(manifest, generated_at_utc=NOW)
 
 
+
+def test_committed_register_is_reproducible_from_retained_manifest():
+    committed_path = ROOT / "data/verification/layer6_lineage_asof_register_2026-11-30.json"
+    committed = json.loads(committed_path.read_text(encoding="utf-8"))
+    rebuilt = build_layer6_lineage_asof_register(
+        _manifest(), generated_at_utc=committed["generated_at_utc"]
+    )
+    assert committed == rebuilt
+
 def test_non_utc_generation_timestamp_is_rejected():
     with pytest.raises(Layer6LineageRegisterError, match="explicit UTC"):
         build_layer6_lineage_asof_register(_manifest(), generated_at_utc="2026-11-30T19:30:00+03:00")
