@@ -1,0 +1,484 @@
+{
+  "verification_version": "serie-a-2026-27-roster-season-verification-v1",
+  "generated_at_utc": "2026-11-30T05:16:25Z",
+  "reviewer_id": "assistant_technical_review_gpt6",
+  "competition_id": "it-serie-a",
+  "season_id": "it-serie-a:2026-27",
+  "official_sources": {
+    "season_calendar_announcement_url": "https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+    "full_calendar_pdf_url": "https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+    "current_matchday_results_url": "https://www.legaseriea.it/serie-a/calendario-risultati",
+    "season_label": "2026/2027",
+    "matchday": 13
+  },
+  "official_catalog_git_blob_sha1": "3883730e6eeaf0d98656665358bf16c60ed644d1",
+  "summary": {
+    "official_catalog_team_count": 20,
+    "matchday_fixture_count": 10,
+    "unique_matchday_teams": 20,
+    "matched_catalog_teams": 20,
+    "unmatched_catalog_teams": 0,
+    "unmatched_matchday_teams": 0,
+    "membership_status_changes": 0,
+    "identity_decisions": 0,
+    "provider_links_approved": 0
+  },
+  "observed_teams": [
+    "Atalanta",
+    "Bologna",
+    "Cagliari",
+    "Como",
+    "Fiorentina",
+    "Frosinone",
+    "Genoa",
+    "Inter",
+    "Juventus",
+    "Lazio",
+    "Lecce",
+    "Milan",
+    "Monza",
+    "Napoli",
+    "Parma",
+    "Roma",
+    "Sassuolo",
+    "Torino",
+    "Udinese",
+    "Venezia"
+  ],
+  "fixtures": [
+    {
+      "date": "2026-11-27",
+      "home": "Venezia",
+      "away": "Bologna"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Frosinone",
+      "away": "Parma"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Torino",
+      "away": "Lazio"
+    },
+    {
+      "date": "2026-11-28",
+      "home": "Inter",
+      "away": "Genoa"
+    },
+    {
+      "date": "2026-11-29",
+      "home": "Udinese",
+      "away": "Fiorentina"
+    },
+    {
+      "date": "2026-11-29",
+      "home": "Sassuolo",
+      "away": "Napoli"
+    },
+    {
+      "date": "2026-11-29",
+      "home": "Roma",
+      "away": "Monza"
+    },
+    {
+      "date": "2026-11-29",
+      "home": "Como",
+      "away": "Juventus"
+    },
+    {
+      "date": "2026-11-30",
+      "home": "Lecce",
+      "away": "Atalanta"
+    },
+    {
+      "date": "2026-11-30",
+      "home": "Cagliari",
+      "away": "Milan"
+    }
+  ],
+  "decision": "SUPPLEMENTAL_SEASON_SPECIFIC_ROSTER_EVIDENCE_CONFIRMED",
+  "note": "The club profile pages may display historical 2025/26 statistics; the official 2026/27 calendar and current matchday 13 fixture page explicitly establish the current season's roster. This supplement supports membership only and does not approve canonical identities or provider links.",
+  "decisions": [
+    {
+      "membership_id": "5f378f15-b7ce-4f04-aead-c549c4daaf1d",
+      "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+      "official_team_name": "Milan",
+      "fixture": {
+        "date": "2026-11-30",
+        "home": "Cagliari",
+        "away": "Milan"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-30:Cagliari vs Milan"
+      ]
+    },
+    {
+      "membership_id": "4a68b813-5268-46fb-86a4-ee5708e70313",
+      "canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+      "official_team_name": "Monza",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Roma",
+        "away": "Monza"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Roma vs Monza"
+      ]
+    },
+    {
+      "membership_id": "12d6d2f0-c329-4ede-96d8-4f0fedc3b263",
+      "canonical_team_id": "651d3f79-4441-45fa-ae44-bb311e0f0d7f",
+      "official_team_name": "Fiorentina",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Udinese",
+        "away": "Fiorentina"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Udinese vs Fiorentina"
+      ]
+    },
+    {
+      "membership_id": "4c183ff1-9089-45bc-8787-1eee2da35749",
+      "canonical_team_id": "03ebe807-d49c-46a7-8aef-7dcc7a36b1ee",
+      "official_team_name": "Roma",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Roma",
+        "away": "Monza"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Roma vs Monza"
+      ]
+    },
+    {
+      "membership_id": "bf01e066-944e-4887-8620-cf69c75fad62",
+      "canonical_team_id": "34762051-86dd-4181-8a64-a728316dca6c",
+      "official_team_name": "Atalanta",
+      "fixture": {
+        "date": "2026-11-30",
+        "home": "Lecce",
+        "away": "Atalanta"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-30:Lecce vs Atalanta"
+      ]
+    },
+    {
+      "membership_id": "0e84633d-697a-4e64-ac7a-5c6cebca8054",
+      "canonical_team_id": "2b817ae7-3727-4d60-826b-6ed825bcc2cd",
+      "official_team_name": "Bologna",
+      "fixture": {
+        "date": "2026-11-27",
+        "home": "Venezia",
+        "away": "Bologna"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-27:Venezia vs Bologna"
+      ]
+    },
+    {
+      "membership_id": "a745af95-aafc-4025-a2dc-752f64a89965",
+      "canonical_team_id": "d56d2238-e355-4b23-8546-78853778f53e",
+      "official_team_name": "Cagliari",
+      "fixture": {
+        "date": "2026-11-30",
+        "home": "Cagliari",
+        "away": "Milan"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-30:Cagliari vs Milan"
+      ]
+    },
+    {
+      "membership_id": "80bd9346-faf0-4507-8144-5fb6e7768d72",
+      "canonical_team_id": "80a4fcfb-fcf5-4beb-820e-d7e2cabf2d34",
+      "official_team_name": "Como",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Como",
+        "away": "Juventus"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Como vs Juventus"
+      ]
+    },
+    {
+      "membership_id": "a6c9aa08-a033-40e9-aa89-7e0230da11d1",
+      "canonical_team_id": "99778eed-9c0f-40ed-9eda-745587232b49",
+      "official_team_name": "Inter",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Inter",
+        "away": "Genoa"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Inter vs Genoa"
+      ]
+    },
+    {
+      "membership_id": "fcde2dbd-d3dc-4942-8840-e0d867af708e",
+      "canonical_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+      "official_team_name": "Frosinone",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Frosinone",
+        "away": "Parma"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Frosinone vs Parma"
+      ]
+    },
+    {
+      "membership_id": "a7bbdb43-03bc-4b18-b37a-2a3aef1310a2",
+      "canonical_team_id": "bd5e08d9-5686-4590-b138-d275d3101b47",
+      "official_team_name": "Genoa",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Inter",
+        "away": "Genoa"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Inter vs Genoa"
+      ]
+    },
+    {
+      "membership_id": "ffffda8c-58b9-4d91-9713-e21962e6f87e",
+      "canonical_team_id": "c2273927-1762-4af5-8039-21c045c80971",
+      "official_team_name": "Juventus",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Como",
+        "away": "Juventus"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Como vs Juventus"
+      ]
+    },
+    {
+      "membership_id": "ecbf95ad-5db2-422a-9a74-05869a172ae6",
+      "canonical_team_id": "566b891a-ed45-4f73-8ae7-6664c83a86f8",
+      "official_team_name": "Parma",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Frosinone",
+        "away": "Parma"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Frosinone vs Parma"
+      ]
+    },
+    {
+      "membership_id": "2fb35702-ae7e-4fd6-9de5-9af6f1df9642",
+      "canonical_team_id": "6068f5fb-a0c9-4a41-adaa-430808493782",
+      "official_team_name": "Lazio",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Torino",
+        "away": "Lazio"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Torino vs Lazio"
+      ]
+    },
+    {
+      "membership_id": "431bea3d-b800-4f74-b2ff-8f16cde6568a",
+      "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "official_team_name": "Napoli",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Sassuolo",
+        "away": "Napoli"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Sassuolo vs Napoli"
+      ]
+    },
+    {
+      "membership_id": "4f7b5b8c-f435-4457-a88a-8eb7df06893a",
+      "canonical_team_id": "9561eaf6-1876-40e9-9f5f-0f74718673d7",
+      "official_team_name": "Torino",
+      "fixture": {
+        "date": "2026-11-28",
+        "home": "Torino",
+        "away": "Lazio"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-28:Torino vs Lazio"
+      ]
+    },
+    {
+      "membership_id": "94d532c3-91b3-4dd1-9b34-f34d79514f33",
+      "canonical_team_id": "16f289b2-fdbc-4ebc-afa1-d1939e38c440",
+      "official_team_name": "Lecce",
+      "fixture": {
+        "date": "2026-11-30",
+        "home": "Lecce",
+        "away": "Atalanta"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-30:Lecce vs Atalanta"
+      ]
+    },
+    {
+      "membership_id": "cab696b2-94e8-4721-b71b-c98b065a2d0c",
+      "canonical_team_id": "2ba2e813-a10b-4dc2-b55c-661f477a4706",
+      "official_team_name": "Sassuolo",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Sassuolo",
+        "away": "Napoli"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Sassuolo vs Napoli"
+      ]
+    },
+    {
+      "membership_id": "cf479d6b-e25c-4c2c-bafa-2706f04e0c23",
+      "canonical_team_id": "e8a624fd-837a-4d01-bec6-ebbd7ce2d0ed",
+      "official_team_name": "Udinese",
+      "fixture": {
+        "date": "2026-11-29",
+        "home": "Udinese",
+        "away": "Fiorentina"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-29:Udinese vs Fiorentina"
+      ]
+    },
+    {
+      "membership_id": "30875a32-c5e9-4504-97cb-541317a19163",
+      "canonical_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+      "official_team_name": "Venezia",
+      "fixture": {
+        "date": "2026-11-27",
+        "home": "Venezia",
+        "away": "Bologna"
+      },
+      "decision": "evidence_supplemented_membership_unchanged",
+      "evidence_refs": [
+        "official_2026_27_season_calendar_announcement_url:https://www.legaseriea.it/serie-a/news/calendario-della-serie-a-enilive-2026-27",
+        "official_2026_27_full_calendar_pdf_url:https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "official_2026_27_matchday_13_results_url:https://www.legaseriea.it/serie-a/calendario-risultati",
+        "official_season_label:2026/2027",
+        "official_matchday:13",
+        "official_matchday_13_fixture:2026-11-27:Venezia vs Bologna"
+      ]
+    }
+  ]
+}
