@@ -40,6 +40,25 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
                 "NOT_JOINABLE_NO_APPROVED_APP_TO_ENGINE_COMPETITION_SEASON_CROSSWALK",
             )
 
+
+    def test_layer6_official_rules_remain_global_and_not_canonical(self):
+        evidence = self.report["layer6_official_rules_adjudication"]
+        self.assertEqual(evidence["competition_snapshots"], 13)
+        self.assertEqual(evidence["verified_current_rule_scopes"], 4)
+        self.assertEqual(evidence["partial_or_final_only_current_rule_scopes"], 2)
+        self.assertEqual(evidence["canonical_rule_eligible"], 0)
+        self.assertFalse(evidence["upstream_publisher_known"])
+        self.assertFalse(evidence["official_publisher_as_of_known"])
+        self.assertEqual(
+            evidence["scope"],
+            "GLOBAL_ADJUDICATION_NOT_JOINED_TO_CANONICAL_ENGINE_COMPETITION_SEASON_ROWS",
+        )
+        for row in self.rows:
+            rule = row["feature_evidence"]["layer6"]["official_rules_adjudication"]
+            self.assertEqual(rule["scope"], "GLOBAL_ONLY_NOT_COMPETITION_SEASON_SCOPED")
+            self.assertEqual(rule["canonical_rule_eligible"], 0)
+            self.assertFalse(row["readiness"]["prediction_ready"])
+
     def test_source_files_are_hash_pinned(self):
         for source in self.report["source_files"].values():
             self.assertEqual(len(source["git_blob_sha1"]), 40)
@@ -50,6 +69,7 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             committed = json.load(handle)
         self.assertEqual(committed["summary"], self.report["summary"])
         self.assertEqual(committed["source_files"], self.report["source_files"])
+        self.assertEqual(committed["layer6_official_rules_adjudication"], self.report["layer6_official_rules_adjudication"])
         rebuilt = {
             (row["competition_id"], row["season_id"]): row
             for row in self.report["competitions"]
