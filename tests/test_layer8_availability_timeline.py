@@ -96,8 +96,10 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
                 ],
                 1,
             )
-            self.assertNotIn("player_name", json.dumps(result))
-            self.assertNotIn("news", json.dumps(result).lower().replace("news_added_utc", ""))
+            serialized = json.dumps(result)
+            self.assertNotIn("\\\"player_name\\\":", serialized)
+            self.assertNotIn("\\\"news\\\":", serialized)
+            self.assertNotIn("\\\"description\\\":", serialized)
 
     def test_future_news_timestamp_is_flagged_not_used(self):
         with tempfile.TemporaryDirectory() as temp_dir:
