@@ -32,13 +32,13 @@ class FakeSession:
         return FakeResponse(self.pages[(params["competitionId"], params["offset"])])
 
 
-def match(event_id, kickoff="2026-12-10T17:45:00Z", *, season=2027, home_id=1, away_id=2):
+def match(event_id, kickoff="2026-12-10T17:45:00Z", *, season=2027, competition_id=2, home_id=1, away_id=2, home="Roma", away="Aston Villa"):
     return {
         "id": event_id,
-        "competition": {"id": 2},
+        "competition": {"id": competition_id},
         "seasonYear": season,
-        "homeTeam": {"id": home_id, "internationalName": "Roma"},
-        "awayTeam": {"id": away_id, "internationalName": "Aston Villa"},
+        "homeTeam": {"id": home_id, "internationalName": home},
+        "awayTeam": {"id": away_id, "internationalName": away},
         "kickOffTime": {"dateTime": kickoff},
         "status": "NOT_STARTED",
         "matchday": 6,
@@ -56,8 +56,8 @@ def _patch_source(monkeypatch):
 def test_uefa_collector_paginates_until_empty_page_and_validates_reference(monkeypatch):
     _patch_source(monkeypatch)
     session = FakeSession({
-        (2, 0): [match("1"), match("2", home_id=3, away_id=4)],
-        (2, 2): [match("3", home_id=5, away_id=6)],
+        (2, 0): [match("1"), match("2", home_id=3, away_id=4, home="Porto", away="Real Sociedad")],
+        (2, 2): [match("3", home_id=5, away_id=6, home="Ajax", away="Roma")],
         (2, 3): [],
     })
     reference = {
@@ -95,8 +95,8 @@ def test_uefa_collector_paginates_until_empty_page_and_validates_reference(monke
 def test_uefa_collector_fails_closed_for_naive_kickoff_and_incomplete_pagination(monkeypatch):
     _patch_source(monkeypatch)
     session = FakeSession({
-        (1, 0): [match("1", "2026-12-10T18:45:00", season=2027)],
-        (1, 1): [match("2", home_id=3, away_id=4)],
+        (1, 0): [match("1", "2026-12-10T18:45:00", season=2027, competition_id=1)],
+        (1, 1): [match("2", home_id=3, away_id=4, competition_id=1, home="Porto", away="Real Sociedad")],
     })
     report = collector.collect_uefa_fixtures(
         session=session,
