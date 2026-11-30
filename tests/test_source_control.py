@@ -247,7 +247,7 @@ def test_explicit_public_use_approvals_enable_only_the_approved_public_uses(tmp_
     }
     path.write_text(json.dumps(payload), encoding="utf-8")
     assert operation_is_allowed("example", "prediction", path=path)
-    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
     assert operation_is_allowed("example", "public_release", path=path)
     assert not operation_is_allowed("example", "commercial_use", path=path)
 
@@ -308,7 +308,7 @@ def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     assert source["rights_status"].startswith("ODBL_1_0")
     assert source["activity_permissions"]["prediction"] is True
     assert "public redistribution" in source["approved_use_scope"].lower()
-    assert "commercial use" in source["approved_use_scope"].lower()
+    assert "commercial/public-facing deployment remain separate" in source["approved_use_scope"].lower()
     assert not operation_is_allowed("openligadb", "redistribution", path=controls)
     assert not operation_is_allowed("openligadb", "commercial_use", path=controls)
     matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
@@ -372,7 +372,7 @@ def test_owner_authorized_credentialed_source_allows_offline_use_but_network_swi
     path.write_text(json.dumps(payload), encoding="utf-8")
 
     assert operation_is_allowed("example", "training", path=path)
-    assert operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
     assert not operation_is_allowed("example", "collection", path=path)
     snapshot = source_permission_snapshot("example", path=path)
     assert snapshot["owner_authorized_use"] is True
