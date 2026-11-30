@@ -4,7 +4,7 @@
   "title": "OpenFooty source capability and activity permission matrix v2",
   "generated_at_utc": "2026-11-30T05:16:25Z",
   "baseline_ref": "main",
-  "baseline_commit": "5d704dda5f695fbb0e21f8f236077afa0cb1bbe5",
+  "baseline_commit": "d5796384f141d0c7d545cd617c53806ebd0a88ff",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -4866,8 +4866,8 @@
       "source_id": "uefa",
       "source_type": "first_party_competition_api",
       "control": {
-        "enabled": false,
-        "status": "ASSESSMENT_REQUIRED",
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -4941,7 +4941,21 @@
         ],
         "team_identifier_namespace": "FAME",
         "technical_upstream": "UEFA competition-management data; no separate upstream publisher identified in inspected match payload",
-        "independence_from_sportsapipro": "UNRESOLVED; direct official publisher is established, provider-side upstream mapping is not"
+        "independence_from_sportsapipro": "UNRESOLVED; direct official publisher is established, provider-side upstream mapping is not",
+        "paginated_quarantine_collection_enabled_2026_11_30": {
+          "endpoint": "https://match.uefa.com/v5/matches",
+          "season_year": 2027,
+          "competition_ids": [
+            1,
+            2,
+            2019
+          ],
+          "max_requests_per_run": 48,
+          "reference_fixture_count": 72,
+          "canonical_ingestion": false,
+          "prediction": false,
+          "training": false
+        }
       },
       "implementation": {
         "adapter": "Bounded read-only live qualification probe added; collection adapter not yet implemented",
