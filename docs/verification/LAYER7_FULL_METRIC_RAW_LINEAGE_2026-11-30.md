@@ -48,9 +48,9 @@ A raw-item link requires the exact provider event ID and SHA-256, matching provi
 
 ## Historical snapshot-summary discrepancy
 
-Eight comparison fixtures from artifact 15178948035 have snapshots.json entries reporting NO_STATISTIC_ENTRIES / zero even though their immutable raw response bodies contain 118–140 statistic items. The other three fixtures from artifact 15250780488 have snapshot-summary counts matching their raw bodies.
+All 11 raw responses in artifact #15178948035 have snapshots.json entries reporting NO_STATISTIC_ENTRIES / zero even though their immutable raw bodies contain 118–140 statistic items. Eight of those 11 fixtures belong to the 11-fixture comparison set. All 12 raw responses in the later artifact #15250780488 have snapshot-summary counts matching their raw bodies; the other three comparison fixtures come from that archive.
 
-The eight discrepancies are tracked in issue #1045. The raw response bodies and historical snapshots.json files remain unchanged; the linker reads the raw response bodies and emits a separate evidence result.
+Issue #1045 was closed as a duplicate. The historical discrepancy remains recorded here; no correction overlay has been generated, and neither raw response bodies nor historical snapshots.json files were modified. The current collector's later artifact is consistent with raw body counts.
 
 ## Guardrails and remaining Layer 7 work
 
