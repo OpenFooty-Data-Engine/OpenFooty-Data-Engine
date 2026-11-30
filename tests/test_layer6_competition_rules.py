@@ -2,9 +2,6 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RULE_EXTRACT = ROOT / "data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json"
-
 from openfooty.layer6_competition_rules import (
     apply_explicit_points_deduction_events,
     classify_segunda_suspended_match,
@@ -12,6 +9,9 @@ from openfooty.layer6_competition_rules import (
     rank_segunda_multi_club_tie,
     rank_segunda_two_club_tie,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
+RULE_EXTRACT = ROOT / "data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json"
 
 
 def club(team_id, h2h, overall, goals, fair_play):
