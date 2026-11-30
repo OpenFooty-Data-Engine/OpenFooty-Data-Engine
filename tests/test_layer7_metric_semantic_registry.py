@@ -71,6 +71,59 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
         self.assertIn("home.total", contract["comparison_ledger_does_not_carry"])
         self.assertFalse(self.registry["policy"]["treat_missing_as_zero"])
 
+
+    def test_per_metric_raw_lineage_reconciles_to_73_links(self):
+        summary = self.registry["raw_lineage_summary"]
+        self.assertEqual(summary["comparison_fixtures"], 11)
+        self.assertEqual(summary["raw_hashes_verified"], 11)
+        self.assertEqual(summary["raw_hash_mismatches"], 0)
+        self.assertEqual(summary["metric_link_rows"], 73)
+        self.assertEqual(summary["unique_raw_item_links"], 51)
+        self.assertEqual(summary["ambiguous_raw_item_links"], 22)
+        self.assertEqual(
+            sum(row["raw_lineage_link_summary"]["link_rows"] for row in self.registry["metrics"]),
+            73,
+        )
+        self.assertEqual(
+            sum(row["raw_lineage_link_summary"]["unique_value_matches"] for row in self.registry["metrics"]),
+            51,
+        )
+        self.assertEqual(
+            sum(row["raw_lineage_link_summary"]["ambiguous_value_matches"] for row in self.registry["metrics"]),
+            22,
+        )
+        self.assertTrue(all(row["upstream_lineage_status"] == "UNRESOLVED" for row in self.registry["metrics"]))
+        self.assertTrue(all(row["official_source_independence_status"] == "UNRESOLVED" for row in self.registry["metrics"]))
+
+    def test_period_scope_is_not_inferred_from_raw_payload(self):
+        metrics = {row["key"]: row for row in self.registry["metrics"]}
+        self.assertEqual(
+            metrics["totalShots"]["period_scope"]["raw_periods"],
+            ["UNSPECIFIED_NULL_PERIOD", "all", "period1", "period2"],
+        )
+        self.assertFalse(metrics["totalShots"]["period_scope"]["comparison_period_field_present"])
+        self.assertIn("NOT_RETAINED", metrics["totalShots"]["period_scope"]["status"])
+
+    def test_conflict_denominators_remain_preserved(self):
+        summary = self.registry["comparison_conflict_summary"]
+        self.assertEqual(summary["comparison_records"], 75)
+        self.assertEqual(summary["conflicting_records"], 8)
+        self.assertEqual(summary["scalar_values"], 145)
+        self.assertEqual(summary["conflicting_scalar_values"], 13)
+        self.assertFalse(summary["conflicts_overwritten"])
+
+    def test_semantic_classifications_do_not_claim_equivalence(self):
+        for metric in self.registry["metrics"]:
+            with self.subTest(metric=metric["key"]):
+                self.assertIn(metric["semantic_classification"], {
+                    "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+                    "UNRESOLVED_LABEL_ONLY",
+                    "UNRESOLVED_CONFLICTS_PRESERVED",
+                    "UNRESOLVED",
+                    "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED",
+                })
+                self.assertFalse(metric["model_eligible"])
+
     def test_expected_goals_remains_excluded(self):
         metric = next(
             row for row in self.registry["metrics"]
