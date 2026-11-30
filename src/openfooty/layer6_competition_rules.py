@@ -27,7 +27,7 @@ def rank_segunda_two_club_tie(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "head_to_head_goal_difference",
         "overall_goal_difference",
         "overall_goals_scored",
-        "fair_play_points",
+        "fair_play_rank",
     )
     if any(not all(_number(row.get(field)) for field in fields) for row in rows):
         return {
@@ -40,20 +40,20 @@ def rank_segunda_two_club_tie(rows: list[dict[str, Any]]) -> dict[str, Any]:
             -row["head_to_head_goal_difference"],
             -row["overall_goal_difference"],
             -row["overall_goals_scored"],
-            row["fair_play_points"],
+            row["fair_play_rank"],
         ),
     )
     first_key = (
         -ranked[0]["head_to_head_goal_difference"],
         -ranked[0]["overall_goal_difference"],
         -ranked[0]["overall_goals_scored"],
-        ranked[0]["fair_play_points"],
+        ranked[0]["fair_play_rank"],
     )
     second_key = (
         -ranked[1]["head_to_head_goal_difference"],
         -ranked[1]["overall_goal_difference"],
         -ranked[1]["overall_goals_scored"],
-        ranked[1]["fair_play_points"],
+        ranked[1]["fair_play_rank"],
     )
     if first_key == second_key:
         return {
@@ -209,13 +209,13 @@ def classify_segunda_table_scope(
     if stage == "regular_league":
         return {
             "status": "VERIFIED_REGULAR_LEAGUE_SCOPE",
-            "table_scope": "SINGLE_REGULAR_TABLE_42_MATCHDAYS_HOME_AND_AWAY",
+            "table_scope": "REGULAR_LEAGUE_CLASSIFICATION_42_MATCHDAYS_HOME_AND_AWAY",
             "promotion_playoff_positions": [3, 4, 5, 6],
         }
     if stage == "promotion_playoff":
         return {
             "status": "SEPARATE_PROMOTION_PLAYOFF_SCOPE",
-            "table_scope": "PROMOTION_PLAYOFF_NOT_REGULAR_LEAGUE_TABLE",
+            "table_scope": "PROMOTION_PLAYOFF_SEPARATE_SCOPE",
             "promotion_playoff_positions": [3, 4, 5, 6],
         }
     return {"status": "UNKNOWN_STAGE_NOT_INFERRED", "table_scope": None}
