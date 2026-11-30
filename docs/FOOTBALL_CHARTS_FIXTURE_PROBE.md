@@ -34,7 +34,7 @@ The catalogue does not contain UEFA Champions League, UEFA Europa League, UEFA C
 - The Football Charts developer page and OpenAPI description document that API dates and times are UTC. The scheduled fixture row still has no explicit offset and may not include a provider-native `kickoff_utc`; the probe therefore preserves raw `match_date`/`time` and separately derives `kickoff_utc_derived_from_documented_contract` under that published UTC contract.
 - Missing or malformed dates/times produce no derived kickoff. The derived field is never mislabeled as provider-native. Official schedule reconciliation across competitions and date boundaries is still required before canonical fixture use.
 - The source's provider model probabilities are never imported into OpenFooty's model features.
-- The free tier is personal/research only; it is not approved for a public app/site/bot/channel. A public deployment would require a separately qualified source or the provider's commercial plan.
+- The project owner explicitly authorized public and commercial use of publicly accessible source data on 30 November 2026; no separate project-side permission gate remains. Provider-published plan descriptions are retained as source metadata, while credentials, the 25-request/day/IP and 20-request/minute technical limits, attribution, raw provenance, official schedule verification and record-level quality checks remain mandatory.
 - No player data or free per-match xG/shots/passes/possession/cards are provided.
 - The 15 domestic competitions do not satisfy the full 20-competition target.
 - Raw responses, including provider-only prediction fields, are retained only in the private `source-archive` branch for provenance. Dated reports are published to `diagnostics-reports`.

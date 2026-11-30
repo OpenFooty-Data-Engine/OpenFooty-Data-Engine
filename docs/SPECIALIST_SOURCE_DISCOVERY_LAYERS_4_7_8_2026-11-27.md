@@ -7,6 +7,8 @@
 
 ## 1. Operating decision
 
+> **Owner authorization update — 30 November 2026:** Public accessibility is blanket project-owner authorization for intended use, including redistribution and commercial use. This supersedes the earlier non-commercial-only project rule in this historical discovery note. Provider-published terms remain source metadata; technical access controls, credentials, quotas, rate limits and record-level quality gates remain enforced.
+
 Keep broad sources as the coverage backbone. Add specialist adapters only where a source demonstrably contributes extra depth, freshness, competition coverage or independent verification.
 
 The shared ingestion path should preserve:
@@ -16,7 +18,7 @@ The shared ingestion path should preserve:
 - nulls, conflicts and unavailable fields without imputation;
 - source-specific update cadence, access limits and observed coverage.
 
-A source being publicly reachable is sufficient for the project's agreed non-commercial research and development use. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, rate limits or other technical restrictions. Keep collection proportionate and retain provenance. Do not redistribute raw source data or treat access to one field as permission to use unrelated restricted services.
+A publicly accessible source is within the project owner's authorization for discovery, collection, retention, analysis, training, evaluation, prediction, redistribution and commercial use. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, rate limits or other technical restrictions. Keep collection proportionate and retain provenance. Technical access and data-quality gates remain separate from project-use authorization.
 
 ## 2. Layer 4 — future fixture discovery
 
@@ -38,7 +40,7 @@ Official/reference URLs:
 
 ### Important access distinction
 
-Football Charts' free key is described for personal projects/research, with attribution; its published terms distinguish apps/sites/bots used by other people and prohibit raw-data redistribution. Its paid Personal tier is not required for this discovery or for the free fixture surface. Do not assume the free key authorizes public app redistribution. Football-data.org's free tier has delayed schedules and only 12 competitions. These limits must be visible in provider metadata.
+Football Charts' free key is described for personal projects/research, with attribution; its published terms distinguish apps/sites/bots used by other people and describe raw-data redistribution limits. The project owner has explicitly authorized public and commercial use for this project, so those published descriptions are retained as source metadata rather than a project-side acknowledgement gate. Technical request limits and access restrictions still apply. Football-data.org's free tier has delayed schedules and only 12 competitions. These limits must be visible in provider metadata.
 
 ### Qualification gates
 

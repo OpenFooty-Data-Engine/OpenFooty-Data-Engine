@@ -1,5 +1,7 @@
 # OpenFootball identity evidence review queue — 29 November 2026
 
+> **30 November membership update:** The membership dimension of this historical queue has been superseded by `data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json`. All 156 2026/27 team/competition/season memberships are confirmed against the official competition roster catalogue (55 exact names, 101 explicit one-to-one variants). Canonical team identity, source-link approval and alias acceptance remain pending; this update does not convert roster membership into identity approval.
+
 ## Outcome
 
 All 156 persisted source-seeded teams have been triaged into an evidence-pending review queue. This is not a positive identity review: the retained source evidence contains one source family only, all 156 source-native record IDs are blank, and all 156 gender and age-group values are blank. No independent official identity evidence is attached to the seed snapshot.

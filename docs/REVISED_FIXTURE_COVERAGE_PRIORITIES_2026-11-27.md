@@ -1,5 +1,7 @@
 # OpenFooty-Data-Engine — revised priorities, 27 November 2026
 
+> **Owner authorization update — 30 November 2026:** The project owner explicitly authorized redistribution and commercial use for publicly accessible source data. Earlier project-side statements that public redistribution/commercial use required a later separate owner decision are superseded. Provider-published terms remain provenance metadata; technical access controls, credentials, account plans, quotas, rate limits and data-quality gates remain enforced.
+
 ## ESPN source replacement and collection reliability
 
 - The seven-competition ESPN quarantine adapter already includes Bundesliga `ger.1` and UEFA Champions League `uefa.champions`. Official published-sample checks total 57/57 ordered pairings and 57/57 kickoff instants; Bundesliga 8/8 and UCL 9/9. These are bounded samples, not full-season or lifecycle qualification.

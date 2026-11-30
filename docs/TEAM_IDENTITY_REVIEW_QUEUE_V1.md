@@ -1,5 +1,7 @@
 # Team identity review queue v1
 
+> 30 November 2026 update: the 156 OpenFootball 2026/27 competition memberships are now confirmed from official competition rosters. This queue remains open for canonical identity, official club-profile and provider-link review. See `docs/verification/OPENFOOTBALL_OFFICIAL_ROSTER_MEMBERSHIP_REVIEW_2026-11-30.md`.
+
 The identity review queue is a deterministic, read-only projection of candidate source links from a validated identity registry snapshot.
 
 ## Generate
