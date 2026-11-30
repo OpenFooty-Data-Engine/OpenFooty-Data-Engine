@@ -6,6 +6,7 @@ REPORT = ROOT / "diagnostics" / "model_feature_readiness_review_2026-11-30.json"
 WEIGHTS = ROOT / "config" / "model_feature_weights.json"
 LAYER6 = ROOT / "data" / "verification" / "layer6_standings_validation_update_2026-11-29.json"
 LAYER6_RAW = ROOT / "data" / "verification" / "layer6_provider_standings_raw_manifest_2026-11-30.json"
+LAYER6_RULES = ROOT / "data" / "verification" / "layer6_official_rules_adjudication_2026-11-30.json"
 LAYER7 = ROOT / "data" / "verification" / "datasportsapi_official_statistics_consolidated_2026-11-28.json"
 LAYER7_RAW = ROOT / "data" / "verification" / "layer7_full_metric_raw_lineage_2026-11-30.json"
 LAYER8 = ROOT / "data" / "verification" / "layer8_prematch_availability_aggregate_2026-11-29.json"
@@ -36,6 +37,7 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     report = read(REPORT)
     layer6 = read(LAYER6)
     layer6_raw = read(LAYER6_RAW)
+    layer6_rules = read(LAYER6_RULES)
     layer7 = read(LAYER7)
     layer7_raw = read(LAYER7_RAW)
     layer8 = read(LAYER8)
@@ -72,6 +74,18 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["team_identity_evidence"]["approved_source_links"] == 16
     assert report["team_identity_evidence"]["accepted_aliases"] == 8
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
+
+
+    rule_evidence = report["layer6_evidence"]["official_rules_adjudication"]
+    assert rule_evidence["competition_snapshots"] == layer6_rules["summary"]["competition_snapshots"] == 13
+    assert rule_evidence["verified_current_rule_scopes"] == layer6_rules["summary"]["verified_current_rule_scopes"] == 4
+    assert rule_evidence["partial_or_final_only_current_rule_scopes"] == layer6_rules["summary"]["partial_or_final_only_current_rule_scopes"] == 2
+    assert rule_evidence["canonical_rule_eligible"] == layer6_rules["summary"]["canonical_rule_eligible"] == 0
+    assert rule_evidence["upstream_publisher_known"] is False
+    assert rule_evidence["official_publisher_as_of_known"] is False
+    assert {row["competition"] for row in rule_evidence["competition_rule_statuses"]} == {
+        row["competition"] for row in layer6_rules["competitions"]
+    }
 
     assert report["layer6_evidence"]["lineage_asof_register"]["snapshot_count"] == 13
     assert report["layer6_evidence"]["lineage_asof_register"]["standing_rows"] == 282
