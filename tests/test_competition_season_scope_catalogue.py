@@ -1,0 +1,56 @@
+import json
+import unittest
+from pathlib import Path
+
+from scripts.build_competition_season_scope_catalogue import build_catalogue
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = build_catalogue(ROOT)
+        cls.rows = cls.report["competitions"]
+
+    def test_eight_exact_competition_season_rows(self):
+        self.assertEqual(self.report["summary"]["competition_season_rows"], 8)
+        self.assertEqual(len({(row["competition_id"], row["season_id"]) for row in self.rows}), 8)
+        self.assertTrue(all(row["season_id"] for row in self.rows))
+
+    def test_official_membership_is_not_identity_approval(self):
+        self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
+        self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 7)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 149)
+        self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
+
+    def test_membership_does_not_promote_prediction_readiness(self):
+        self.assertTrue(self.report["policy"]["membership_is_not_identity_approval"])
+        self.assertTrue(self.report["policy"]["feature_evidence_must_be_scoped_to_exact_competition_and_season"])
+        self.assertEqual(self.report["summary"]["competition_seasons_prediction_ready"], 0)
+        self.assertTrue(all(not row["readiness"]["prediction_ready"] for row in self.rows))
+
+    def test_global_features_are_not_misrepresented_as_row_level(self):
+        for row in self.rows:
+            for feature in row["feature_evidence"].values():
+                self.assertEqual(feature["scope"], "GLOBAL_ONLY_NOT_COMPETITION_SEASON_SCOPED")
+            self.assertEqual(
+                row["app_join"]["status"],
+                "NOT_JOINABLE_NO_APPROVED_APP_TO_ENGINE_COMPETITION_SEASON_CROSSWALK",
+            )
+
+    def test_source_files_are_hash_pinned(self):
+        for source in self.report["source_files"].values():
+            self.assertEqual(len(source["sha256"]), 64)
+            self.assertEqual(len(source["git_blob_sha1"]), 40)
+
+    def test_committed_artifact_matches_rebuild(self):
+        path = ROOT / "diagnostics/competition_season_scope_catalogue_2026-11-30.json"
+        with path.open(encoding="utf-8") as handle:
+            committed = json.load(handle)
+        self.assertEqual(committed, self.report)
+
+
+if __name__ == "__main__":
+    unittest.main()
