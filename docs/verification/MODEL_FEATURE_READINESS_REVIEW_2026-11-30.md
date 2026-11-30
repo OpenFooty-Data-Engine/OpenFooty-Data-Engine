@@ -238,12 +238,3 @@ The remaining seven Premier League clubs now have individual official profile an
 The overall identity ledger now contains 27 reviewed teams across four competitions, 54 approved source links and 27 accepted official display aliases. There are 129 unreviewed identities and 34 still missing official profile references. The Premier League identity review queue is empty.
 
 The decisions remain limited to sporting-club identity and display aliases. No legal-entity identity, national-association scope or upstream provider independence is inferred. Provider API crosswalk approvals remain zero, and no competition-season row is prediction-ready.
-
-
-### Layer 7 — official-source lineage review
-
-A public-source review covers all nine competitions represented by the retained 11-fixture comparison sample. Official provider attribution is scope- and date-qualified: Opta/Stats Perform is identified for Premier League, Championship and Saudi Pro League official channels; LALIGA's current Opta statement is limited to Fantasy performance metrics; Serie A's 2026/27 match report names Kama, Hawk-Eye, Math and Sport; Ligue 1 evidence documents an historical Opta relationship ahead of contract end; and the upstream provider for LaLiga Hypermotion, Serie B and base 2. Bundesliga match statistics remains unidentified. AWS is only identified for Bundesliga Match Facts.
-
-The reviewed DataSportsAPI public documentation does not name its upstream event-data collector. Actual overlap and source independence therefore remain unresolved for all nine competitions. This review changes no semantic classification or feature eligibility.
-
-Source: `data/verification/layer7_official_source_lineage_2026-11-30.json`.
