@@ -1,6 +1,6 @@
 # Official club-profile identity review — 30 November 2026
 
-<badge>20 sporting-club identities evidence-reviewed</badge>
+**20 sporting-club identities evidence-reviewed**
 
 ## Result
 
