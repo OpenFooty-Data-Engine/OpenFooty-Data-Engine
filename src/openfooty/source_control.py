@@ -327,6 +327,10 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         "approved_use_scope": state["approved_use_scope"],
         "activity_permissions": permissions,
         "owner_authorized_use": state.get("owner_authorized_use", False),
+        "project_owner_public_use_authorization": dict(
+            state.get("project_owner_public_use_authorization", {"authorized": False})
+        ),
+        "public_access_evidence_present": _has_public_access_evidence(state),
         "excluded_operations": list(state.get("excluded_operations", [])),
         "model_readiness": dict(state["model_readiness"]),
     }
