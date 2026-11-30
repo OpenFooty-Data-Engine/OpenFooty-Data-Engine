@@ -77,7 +77,7 @@
       "blockers": [
         "Historical opponent strength is rated as of each historical fixture kickoff.",
         "Official standings as-of timestamps and provider lineage remain incomplete.",
-        "Seven of 156 team identities are evidence-reviewed; 149 remain unreviewed and provider API links remain unapproved."
+        "Forty-five of 156 team identities are evidence-reviewed; 111 remain unreviewed and provider API links remain unapproved."
       ]
     },
     "player_availability": {
@@ -490,20 +490,20 @@
     "No source lineage or independence is inferred from provider agreement alone.",
     "A feature calculation being implemented does not make its current data production-ready.",
     "Layer 7 raw lineage establishes event/hash/key/value correspondence, not official semantic equivalence or provider independence.",
-    "Team identity review covers 27 sporting-club profiles only; SAD/legal entities are not collapsed and provider API crosswalks remain unapproved.",
+    "Team identity review covers 45 sporting-club profiles only; SAD/legal entities are not collapsed and provider API crosswalks remain unapproved.",
     "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
   ],
   "revision": 4,
-  "reviewed_at_utc": "2026-11-30T17:18:50Z",
+  "reviewed_at_utc": "2026-11-30T19:39:09.632Z",
   "team_identity_evidence": {
     "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
     "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
     "canonical_teams": 156,
-    "evidence_reviewed_teams": 27,
-    "source_seeded_unreviewed_teams": 129,
-    "source_links": 183,
-    "approved_source_links": 54,
-    "accepted_aliases": 27,
+    "evidence_reviewed_teams": 45,
+    "source_seeded_unreviewed_teams": 111,
+    "source_links": 201,
+    "approved_source_links": 90,
+    "accepted_aliases": 45,
     "confirmed_memberships": 156,
     "provider_api_links_approved": 0,
     "missing_official_profile_references": 34,
@@ -511,9 +511,9 @@
     "upstream_lineage_assessed": false,
     "legal_entity_records_created": 0,
     "blockers": [
-      "129 canonical identities remain unreviewed.",
+      "111 canonical identities remain unreviewed.",
       "34 teams still lack a matched official profile reference.",
-      "Association scope remains null for the 27 reviewed profiles.",
+      "Association scope remains null for the 45 reviewed profiles.",
       "No API provider crosswalk links are approved; upstream independence remains not assessed."
     ]
   }
