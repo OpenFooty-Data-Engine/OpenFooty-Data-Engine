@@ -54,11 +54,21 @@ def _normalise_match(
     away = row.get("awayTeam") or {}
     kickoff_obj = row.get("kickOffTime") or {}
     kickoff_utc, time_valid = _kickoff(kickoff_obj.get("dateTime"))
+    actual_competition_id = competition.get("id")
+    try:
+        actual_competition_id = int(actual_competition_id)
+    except (TypeError, ValueError):
+        actual_competition_id = None
+    try:
+        season_year = int(row.get("seasonYear"))
+    except (TypeError, ValueError):
+        season_year = None
     return {
         "source_event_id": str(row.get("id") or ""),
-        "competition_id": int(competition.get("id") or expected_competition_id),
+        "competition_id": actual_competition_id,
+        "competition_id_matches": actual_competition_id == expected_competition_id,
         "competition_name": competition_name,
-        "season_year": row.get("seasonYear"),
+        "season_year": season_year,
         "home_team_id": str(home.get("id") or ""),
         "home_team": str(home.get("internationalName") or home.get("name") or ""),
         "away_team_id": str(away.get("id") or ""),
