@@ -9,12 +9,24 @@ This register makes the unresolved policy choices in the engine and app adapter 
 
 | ID | Decision required | Required decision record | Current status | What remains blocked |
 |---|---|---|---|---|
-| ADP-01 | Maximum source-evidence age | Positive maximum age in hours; identify whether exceptions apply by source or evidence type; record approver and effective date | **OPEN — no value approved** | Freshness evaluation and any selectable v2 row |
-| ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities and required fields; minimum independent confirmations, if any; evidence-age limit; conflict handling | **OPEN — no policy approved** | Current schedule/lifecycle confirmation |
+| ADP-01 | Maximum source schedule-evidence age | **24 hours**; age is measured from the evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh, age > 24 hours is stale; missing or future timestamps are invalid; no source-specific exceptions approved | **APPROVED — 2026-11-30** | Applies to freshness evaluation; other schedule-evidence eligibility rules remain under ADP-02 |
+| ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities, required fields, minimum independent confirmations (if any), and conflict handling; apply the ADP-01 24-hour maximum age | **OPEN — partially resolved: 24-hour age limit approved; remaining eligibility rules not approved** | Current schedule/lifecycle confirmation |
 | ADP-03 | Kickoff authority | Precedence for official competition/club evidence; treatment of broadcaster-only times; timezone conflict and ambiguous-local-time handling | **OPEN — no policy approved** | Verified UTC kickoff |
 | ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **OPEN — no process approved** | Canonical fixture/team UUID assignment |
 | ADP-05 | Competition and season scope | Approved canonical competition/season identifiers and exact team membership evidence required for each source candidate | **OPEN — no complete scope approved** | Canonical scope mapping |
 | ADP-06 | Unmatched-candidate reporting | Whether unresolved candidates remain only in engine quarantine or use a separately versioned app diagnostic extension | **OPEN — no reporting contract approved** | Cross-repository unmatched-candidate transport |
+
+## Approved decision record: ADP-01
+
+- **Decision:** source schedule evidence maximum age is 24 hours.
+- **Evaluation:** compute age using the evidence retrieval timestamp and adapter evaluation time; age <= 24 hours is fresh; age > 24 hours is stale.
+- **Invalid evidence:** missing or future retrieval timestamps fail closed.
+- **Exceptions:** none approved; do not implement source-specific overrides.
+- **Approver:** project owner, explicitly approved in the conversation.
+- **Approval timestamp:** 2026-11-30T00:50:09Z (UTC; recorded when the decision was entered into this register).
+- **Effective date:** 2026-11-30.
+- **Affected contract:** `openfooty-fixture-selection-catalogue-v2`, `freshness.limit_hours`.
+- **Scope limitation:** this resolves the maximum age only. It does not approve schedule-source authority, evidence sufficiency, conflict handling, kickoff precedence, or canonical identity.
 
 ## Decision record requirements
 
@@ -37,7 +49,7 @@ The adapter must remain **not implemented / not released** until ADP-01 through 
 
 Until then:
 
-- no adapter may manufacture `request_id`, registry versions, provenance, freshness limits or schedule evidence;
+- no adapter may manufacture `request_id`, registry versions, provenance or schedule evidence; apply the approved 24-hour schedule-evidence age limit and fail closed on missing/future timestamps;
 - no source-native ID or name may be treated as canonical identity;
 - historical corroboration and broadcaster-only times remain audit evidence, not current schedule confirmation;
 - unresolved candidates remain quarantined or explicitly reported as blocked;

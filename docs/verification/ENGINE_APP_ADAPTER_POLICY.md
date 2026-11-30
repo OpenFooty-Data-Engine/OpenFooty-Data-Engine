@@ -20,20 +20,20 @@ The app-side mapping and all unresolved policy decisions are documented in the c
 - Supply exact, versioned canonical registry and schedule-evidence records only after the separately controlled approval process has applied them.
 - Pass the app's request ID, requested calendar window and scope through unchanged. The app request is the correlation authority.
 - Supply actual source retrieval/provenance metadata. Do not fabricate missing timestamps, source URLs, parser versions, commit SHAs or artifact identifiers.
-- Do not decide the app freshness threshold. The threshold and any source-specific exceptions require explicit policy approval outside the collector.
+- Apply the approved source schedule-evidence freshness limit of **24 hours** (ADP-01): compute age from the actual evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh and age > 24 hours is stale. Missing or future timestamps fail closed. No source-specific exceptions are approved. The collector must not override this policy.
 - Preserve unresolved or out-of-scope candidates in the engine-side review/quarantine evidence. Do not coerce them into required app v2 fields.
 - Expose read-only data to the adapter. No provider calls, collection, canonical writes, schedule approvals, predictions or ledger/model changes.
 
 ## Required gates before producer integration
 
-1. App owner approves a positive freshness limit and any source-specific freshness rules.
+1. Apply the approved 24-hour source schedule-evidence age limit (ADP-01); no source-specific exceptions are approved. Other freshness rules, if later proposed, require a separately versioned decision.
 2. App owner approves eligible current schedule evidence, age limits, conflict resolution and kickoff authority.
 3. Canonical competition/season and team/fixture registries expose explicit versions and approved records.
 4. The controlled process for applying human-reviewed identity and schedule decisions is implemented and audited.
 5. A request-scoped adapter can populate every required v2 field without guessing, while preserving unresolved candidates as blocked/quarantined.
 6. Cross-repository contract tests prove both valid blocked rows and invalid/unsafe mappings are handled correctly.
 
-The app v2 schema requires a positive numeric `freshness.limit_hours`; because no threshold is approved, the engine must not provide an invented value or claim a row is fresh. Similarly, the engine must not generate an app request ID or treat a historical audit timestamp as current schedule evidence.
+The app v2 schema requires a positive numeric `freshness.limit_hours`; the approved value for source schedule evidence is `24`. The engine must use this value for that evidence class, must not infer exceptions, and must not claim freshness when timestamps are missing or in the future. Similarly, the engine must not generate an app request ID or treat a historical audit timestamp as current schedule evidence.
 
 ## Explicit non-effects
 
