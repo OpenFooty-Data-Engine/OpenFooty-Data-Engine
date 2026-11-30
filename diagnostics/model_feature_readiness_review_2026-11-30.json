@@ -77,7 +77,7 @@
       "blockers": [
         "Historical opponent strength is rated as of each historical fixture kickoff.",
         "Official standings as-of timestamps and provider lineage remain incomplete.",
-        "Canonical team identities and season-scoped source mappings remain under review."
+        "Seven of 156 team identities are evidence-reviewed; 149 remain unreviewed and provider API links remain unapproved."
       ]
     },
     "player_availability": {
@@ -85,9 +85,9 @@
       "status": "OBSERVATIONS_ONLY_IMPACT_NOT_VALIDATED",
       "implementation": "src/openfooty/layer8_prematch_availability.py",
       "blockers": [
-        "FPL evidence is Premier League-only and has missing chance/news fields.",
-        "DataSportsAPI squad audits are four fixtures across four competitions only.",
-        "No calibrated player-role importance or team-impact formula exists."
+        "Five retained FPL snapshots cover the Premier League only; the latest snapshot has 675 players and 275 missing news timestamps.",
+        "DataSportsAPI squad audits remain four fixtures across four competitions only.",
+        "No calibrated player-role importance or team-impact formula has passed prospective validation."
       ]
     },
     "tactical_analysis": {
@@ -154,7 +154,31 @@
       "Per-record provider upstream lineage unresolved.",
       "Provider tie-break metadata, deductions, postponed-match timing and split/group-table semantics remain incomplete.",
       "Several official publishers do not expose source as-of timestamps."
-    ]
+    ],
+    "raw_lineage": {
+      "source": "data/verification/layer6_provider_standings_raw_manifest_2026-11-30.json",
+      "status": "RAW_HASHES_VERIFIED_UPSTREAM_LINEAGE_AND_AS_OF_UNRESOLVED",
+      "snapshot_count": 13,
+      "standing_rows": 282,
+      "all_http_200": true,
+      "all_hashes_verified": true,
+      "upstream_source": "UNKNOWN",
+      "official_publisher_as_of": "NOT_EXPOSED",
+      "preserved_fields": [
+        "provider-native tieBreakRule",
+        "provider-native scoreUnit"
+      ],
+      "official_rule_evidence": {
+        "rfef_circular_84_index_found": true,
+        "primary_pdf_content_verified": false,
+        "official_tie_break_rules_verified": false
+      },
+      "blockers": [
+        "Upstream source identity remains unknown.",
+        "Official publisher as-of timestamps are not exposed in the retained snapshots.",
+        "Official tie-break rules, deductions, postponed-match timing and split/group-table semantics remain incomplete."
+      ]
+    }
   },
   "layer7_evidence": {
     "source": "data/verification/datasportsapi_official_statistics_consolidated_2026-11-28.json",
@@ -179,26 +203,53 @@
       "Eight comparison-record conflicts and thirteen scalar conflicts remain preserved.",
       "Provider upstream lineage and independence remain unresolved.",
       "xG is excluded where methodology equivalence is not established."
-    ]
+    ],
+    "raw_lineage": {
+      "source": "data/verification/layer7_full_metric_raw_lineage_2026-11-30.json",
+      "status": "RAW_LINEAGE_RECOVERED_SEMANTIC_QUALIFICATION_IN_PROGRESS",
+      "comparison_fixtures": 11,
+      "raw_hashes_verified": 11,
+      "raw_hash_mismatches": 0,
+      "missing_raw_fixtures": 0,
+      "comparison_records": 75,
+      "metric_link_rows": 73,
+      "unique_raw_item_links": 51,
+      "ambiguous_raw_item_links": 22,
+      "snapshot_summary_raw_count_mismatches": 8,
+      "comparison_records_without_metric_detail": 0,
+      "semantic_equivalence_approved": false,
+      "upstream_independence_verified": false,
+      "expected_goals_model_eligible": false
+    }
   },
   "layer8_evidence": {
     "fpl": {
-      "source": "docs/verification/FPL_AVAILABILITY_2026-11-29_TECHNICAL_AUDIT.md",
+      "source": "data/verification/layer8_availability_timeline_2026-11-30.json",
       "competition_scope": "Premier League only",
-      "archived_snapshots": 4,
+      "archived_snapshots": 5,
       "teams": 20,
-      "player_records": 674,
-      "missing_news_timestamps": 277,
-      "missing_current_round_chance": 280,
-      "missing_next_round_chance": 277,
-      "teams_latest_news_older_than_seven_days": 9,
-      "adjacent_snapshot_changed_player_records": 97,
-      "adjacent_snapshot_field_changes": {
-        "status": 8,
-        "next_round_chance": 8,
-        "news_timestamp": 5,
-        "minutes": 93,
-        "starts": 66
+      "unique_player_records": 675,
+      "player_records": 675,
+      "missing_news_timestamps": 275,
+      "future_news_timestamps": 0,
+      "missing_minutes": 0,
+      "missing_starts": 0,
+      "latest_snapshot_id": "2026-11-30T03:51:00.293028Z",
+      "latest_snapshot_retrieved_at_utc": "2026-11-30T03:51:00.293028Z",
+      "latest_adjacent_comparison": {
+        "from_snapshot_id": "2026-11-29T03:24:03.808005Z",
+        "to_snapshot_id": "2026-11-30T03:51:00.293028Z",
+        "matched_players": 674,
+        "added_players": 1,
+        "removed_players": 0,
+        "status_changes": 25,
+        "chance_this_round_changes": 0,
+        "chance_next_round_changes": 25,
+        "news_timestamp_changes": 12,
+        "minutes_changes": 187,
+        "starts_changes": 132,
+        "team_id_changes": 0,
+        "position_changes": 0
       },
       "status": "OBSERVATIONS_ONLY_NOT_IMPACT_VALIDATED"
     },
@@ -213,11 +264,20 @@
       "status": "PARTIAL_NOT_PREDICTION_READY"
     },
     "blockers": [
-      "Null injury objects remain unknown, not fit.",
-      "Absence from a call-up does not prove injury or unavailability.",
+      "275 latest FPL records have no news timestamp; missing news remains unknown rather than fit.",
+      "Null current/next-round chance fields remain unknown; no imputation is allowed.",
+      "DataSportsAPI squad evidence remains four fixtures across four competitions only; null injury objects do not prove fit.",
       "Suspension completeness and provider independence are not established.",
-      "No player-impact score is validated."
-    ]
+      "No calibrated player-role importance or player-to-team impact score is validated."
+    ],
+    "timeline": {
+      "source": "data/verification/layer8_availability_timeline_2026-11-30.json",
+      "snapshot_count": 5,
+      "player_snapshot_records": 3371,
+      "latest_player_count": 675,
+      "availability_feature_activated": false,
+      "player_to_team_impact_validated": false
+    }
   },
   "tactical_compatibility_evidence": {
     "source": "data/verification/tactical_compatibility_validation_2026-11-27.json",
@@ -261,18 +321,45 @@
     "canonical_ingestion_from_this_review": false
   },
   "next_gates": [
-    "Complete competition/season/team identity review before cross-provider feature joins.",
-    "Obtain fresh current-season completed-match history with exact kickoff, explicit final lifecycle, provenance and record hashes.",
-    "Complete Layer 6 as-of standings, tie-break, deductions and postponed-match validation.",
-    "Expand Layer 7 official field validation and resolve or preserve every metric-definition conflict.",
-    "Continue FPL natural snapshots and validate status freshness and role-importance impact; keep unknowns explicit.",
+    "Review the remaining 149 canonical team identities and 53 missing official profile references with row-specific evidence; do not bulk approve or use name-only links.",
+    "Build a read-only engine-to-app readiness bridge that pins and hashes the engine identity snapshot and feature evidence; do not write CockroachDB or activate predictions.",
+    "Complete Layer 6 official as-of timestamps, tie-break rules, deductions, postponed-match timing and split/group-table semantics.",
+    "Complete Layer 7 metric definitions, period/unit/denominator equivalence and upstream-source independence; retain the 22 ambiguous raw-item links without auto-selection.",
+    "Continue Layer 8 prospective availability snapshots and validate role-impact methodology; keep the 5% component inactive.",
     "Repeat tactical compatibility validation only with broader multi-competition, multi-source chronological evidence.",
-    "Integrate feature completeness and provenance into the unified app-facing contract without enabling weighted scoring until all components are ready."
+    "Do not implement weighted scoring or enable prediction until every component passes the agreed completeness and provenance gates."
   ],
   "limitations": [
     "This is a readiness review over retained reports and implementation contracts, not a new model evaluation or prediction run.",
     "Evidence sets have different temporal, competition and field scopes; denominators are not summed across audits.",
     "No source lineage or independence is inferred from provider agreement alone.",
-    "A feature calculation being implemented does not make its current data production-ready."
-  ]
+    "A feature calculation being implemented does not make its current data production-ready.",
+    "Layer 7 raw lineage establishes event/hash/key/value correspondence, not official semantic equivalence or provider independence.",
+    "Team identity review covers seven sporting-club profiles only; SAD/legal entities are not collapsed and provider API crosswalks remain unapproved.",
+    "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
+  ],
+  "revision": 2,
+  "reviewed_at_utc": "2026-11-30T10:50:00Z",
+  "team_identity_evidence": {
+    "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+    "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
+    "canonical_teams": 156,
+    "evidence_reviewed_teams": 7,
+    "source_seeded_unreviewed_teams": 149,
+    "source_links": 163,
+    "approved_source_links": 14,
+    "accepted_aliases": 7,
+    "confirmed_memberships": 156,
+    "provider_api_links_approved": 0,
+    "missing_official_profile_references": 53,
+    "association_scope_populated_for_reviewed_teams": 0,
+    "upstream_lineage_assessed": false,
+    "legal_entity_records_created": 0,
+    "blockers": [
+      "149 canonical identities remain unreviewed.",
+      "53 teams still lack a matched official profile reference.",
+      "Association scope remains null for the seven reviewed profiles.",
+      "No API provider crosswalk links are approved; upstream independence remains not assessed."
+    ]
+  }
 }
