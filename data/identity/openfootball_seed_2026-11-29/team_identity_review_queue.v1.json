@@ -1,10 +1,10 @@
 {
   "review_queue_version": "openfooty-team-identity-review-queue-v1",
-  "generated_at_utc": "2026-11-29T21:01:36Z",
+  "generated_at_utc": "2026-11-30T10:35:54Z",
   "source_registry_version": "openfooty-team-identity-registry-v1",
-  "source_registry_generated_at_utc": "2026-11-30T05:16:25Z",
+  "source_registry_generated_at_utc": "2026-11-30T10:35:54Z",
   "summary": {
-    "candidate_count": 156,
+    "candidate_count": 149,
     "source_scope_group_count": 8,
     "review_decisions_made": 0,
     "identity_approvals_made": 0,
@@ -31,7 +31,7 @@
         "source_id": "openfootball_football_json",
         "competition_id": "es-laliga",
         "season_id": "es-laliga:2026-27",
-        "candidate_count": 20
+        "candidate_count": 17
       },
       {
         "source_id": "openfootball_football_json",
@@ -43,7 +43,7 @@
         "source_id": "openfootball_football_json",
         "competition_id": "it-serie-a",
         "season_id": "it-serie-a:2026-27",
-        "candidate_count": 20
+        "candidate_count": 17
       },
       {
         "source_id": "openfootball_football_json",
@@ -55,7 +55,7 @@
         "source_id": "openfootball_football_json",
         "competition_id": "pt-primeira-liga",
         "season_id": "pt-primeira-liga:2026-27",
-        "candidate_count": 18
+        "candidate_count": 17
       }
     ]
   },
@@ -2077,62 +2077,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "87b58fb7-ed3d-4cbe-b844-2e817069b827",
-      "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
-      "canonical_team_name": "RC Celta de Vigo",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:2492884db2302f96badc",
-      "source_competition_id": "es-laliga",
-      "source_season_id": "es-laliga:2026-27",
-      "observed_team_name": "RC Celta de Vigo",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:f0474250b3bce2e3079b38bc4caa19402a98964a95b595739e69a008a2f926e9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:f0474250b3bce2e3079b38bc4caa19402a98964a95b595739e69a008a2f926e9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "f82e182c-3b02-4217-be68-f0b6358f46d7",
-      "canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
-      "canonical_team_name": "RC Deportivo La Coruña",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:d0ef30cd871a77e9e5db",
-      "source_competition_id": "es-laliga",
-      "source_season_id": "es-laliga:2026-27",
-      "observed_team_name": "RC Deportivo La Coruña",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4c86a4d1b9254398a6be39537ec5d7b83698987175f0e78e77ef329982a677d9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4c86a4d1b9254398a6be39537ec5d7b83698987175f0e78e77ef329982a677d9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "7bf1b131-2975-42ce-90c5-33a2cb55c3f8",
       "canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
       "canonical_team_name": "RCD Espanyol de Barcelona",
@@ -2210,34 +2154,6 @@
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:48c9e877f50f6882ab1d63c504f35ab41aa3d20e7d0681cf0258b9863bd06b66",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "4f0c46c6-b4f3-4587-8e94-e300de204191",
-      "canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
-      "canonical_team_name": "Real Racing Club de Santander",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:af86db6ab67cf1af1e0a",
-      "source_competition_id": "es-laliga",
-      "source_season_id": "es-laliga:2026-27",
-      "observed_team_name": "Real Racing Club de Santander",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:319f996b0abe7c759c4ad07c664fb6ab46c6783bcd89ccbdcc7b8afcded169cb",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:319f996b0abe7c759c4ad07c664fb6ab46c6783bcd89ccbdcc7b8afcded169cb",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json"
       ],
       "review_status": "pending_human_review",
@@ -2861,34 +2777,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "efedb7bb-3142-456b-873f-e4b3abce2b6d",
-      "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
-      "canonical_team_name": "AC Milan",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:4b50fdf8387eb6e7fdcf",
-      "source_competition_id": "it-serie-a",
-      "source_season_id": "it-serie-a:2026-27",
-      "observed_team_name": "AC Milan",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:8c114d0fb2399991679b1441165c1a270ede01d03b534e02f23aa39cadd0b545",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:8c114d0fb2399991679b1441165c1a270ede01d03b534e02f23aa39cadd0b545",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "c5d5c796-de4c-4a1f-9f7f-3fa5674369d7",
       "canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
       "canonical_team_name": "AC Monza",
@@ -3085,34 +2973,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "0f991cd1-a422-477e-a25f-e32edbd2b5e3",
-      "canonical_team_id": "99778eed-9c0f-40ed-9eda-745587232b49",
-      "canonical_team_name": "FC Internazionale Milano",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:436cdbf0f086561729a5",
-      "source_competition_id": "it-serie-a",
-      "source_season_id": "it-serie-a:2026-27",
-      "observed_team_name": "FC Internazionale Milano",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:3d13791c5e9921be641bbfe486c5aa65f0a6b8aa632c5d8f42f529d68f4d8a11",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:3d13791c5e9921be641bbfe486c5aa65f0a6b8aa632c5d8f42f529d68f4d8a11",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "212ccd18-af27-4e83-a1e6-143c44d7e05b",
       "canonical_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
       "canonical_team_name": "Frosinone Calcio",
@@ -3246,34 +3106,6 @@
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:e7c7807927a1a99677022c2feb794a17ce21fc3442d54ee7b901e07faa9b2d36",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "441d6155-e6a9-4ee1-acfa-d80dc291eeb5",
-      "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
-      "canonical_team_name": "SSC Napoli",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:2b0014e2e27da7ea4d1b",
-      "source_competition_id": "it-serie-a",
-      "source_season_id": "it-serie-a:2026-27",
-      "observed_team_name": "SSC Napoli",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:a1f30bf3ceb7cf048fb1cc3c71a8dafb3032525bb039405d0ef4a90b8a2ea8c0",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:a1f30bf3ceb7cf048fb1cc3c71a8dafb3032525bb039405d0ef4a90b8a2ea8c0",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json"
       ],
       "review_status": "pending_human_review",
@@ -3919,34 +3751,6 @@
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:f1982ad4c8960f708045ee2e00fe27ad9711f6bdd25104cbb47fa7c706544bd9",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "84b4fd7b-a0d4-4b02-a89d-e1e0696a7dae",
-      "canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
-      "canonical_team_name": "Académico de Viseu FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:22025de8da1894bdfd13",
-      "source_competition_id": "pt-primeira-liga",
-      "source_season_id": "pt-primeira-liga:2026-27",
-      "observed_team_name": "Académico de Viseu FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:5b63f2150180bc4591a3e2ce7e96461123befcd3f64dda7f8dfd0d96f361deea",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:5b63f2150180bc4591a3e2ce7e96461123befcd3f64dda7f8dfd0d96f361deea",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json"
       ],
       "review_status": "pending_human_review",
       "reviewer_id": null,
