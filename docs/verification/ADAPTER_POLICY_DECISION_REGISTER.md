@@ -11,10 +11,10 @@ This register makes the unresolved policy choices in the engine and app adapter 
 |---|---|---|---|---|
 | ADP-01 | Maximum source schedule-evidence age | **24 hours**; age is measured from the evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh, age > 24 hours is stale; missing or future timestamps are invalid; no source-specific exceptions approved | **APPROVED — 2026-11-30** | Applies to freshness evaluation; other schedule-evidence eligibility rules remain under ADP-02 |
 | ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities, required fields, minimum independent confirmations (if any), and conflict handling; apply the ADP-01 24-hour maximum age | **APPROVED — 2026-11-30; scoped evidence eligibility policy** | Current schedule/lifecycle confirmation |
-| ADP-03 | Kickoff authority | Competition-organiser precedence; club corroboration fallback; broadcaster-only exclusion; exact timezone and DST handling | **PROPOSED — awaiting project-owner approval** | Verified UTC kickoff |
-| ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **OPEN — no process approved** | Canonical fixture/team UUID assignment |
-| ADP-05 | Competition and season scope | Approved canonical competition/season identifiers and exact team membership evidence required for each source candidate | **OPEN — no complete scope approved** | Canonical scope mapping |
-| ADP-06 | Unmatched-candidate reporting | Whether unresolved candidates remain only in engine quarantine or use a separately versioned app diagnostic extension | **OPEN — no reporting contract approved** | Cross-repository unmatched-candidate transport |
+| ADP-03 | Kickoff authority | Competition-organiser precedence; club corroboration fallback; broadcaster-only exclusion; exact timezone and DST handling | **APPROVED — 2026-11-30; scoped kickoff authority policy** | Verified or explicitly provisional kickoff under approved evidence rules |
+| ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **APPROVED — 2026-11-30; controlled two-person identity promotion** | Canonical fixture/team UUID assignment only through approved registry workflow |
+| ADP-05 | Competition and season scope | Exact source-to-canonical competition/season crosswalk and season membership evidence | **APPROVED — 2026-11-30; exact-ID scope registry** | Scope mapping for candidates lacking complete exact-ID evidence |
+| ADP-06 | Unmatched-candidate reporting | Versioned, request-correlated unmatched-candidate diagnostic sidecar; quarantine remains authoritative | **APPROVED — 2026-11-30; sidecar v1** | Sidecar implementation and acceptance tests |
 
 ## Approved decision record: ADP-01
 
@@ -78,11 +78,11 @@ Until then:
 This document is a decision register, not legal advice or a determination of external rights. It records technical project policy only.
 
 
-## Proposed decision: ADP-03 — kickoff authority
+## Approved decision: ADP-03 — kickoff authority
 
-- **Status:** Proposed by the assistant on 2026-11-30; awaiting explicit project-owner approval.
-- **Approver:** Not yet approved.
-- **Approval timestamp/effective date:** Not applicable until approval.
+- **Approver:** Project owner, explicit approval in conversation.
+- **Approval recorded:** 2026-11-30T01:17:58Z (UTC).
+- **Effective date:** 2026-11-30.
 - **Scope:** technical authority and conversion rules for kickoff evidence consumed by a future engine-to-app adapter. This does not approve any individual source, collection activity, canonical identity, competition/season mapping, or fixture.
 - **Primary authority:** the organiser that controls the relevant competition schedule is authoritative for the fixture's official scheduled date, kickoff and competition lifecycle. For international competitions use the relevant governing competition organiser; for domestic leagues/cups use the organiser responsible for that competition. The role must be explicitly classified per competition, season and schedule-data category under ADP-02; do not infer it from a source's name or prominence.
 - **Club evidence:** an official participating-club publication is first-party corroboration for that club's own fixture listing, but does not override a conflicting current organiser schedule. If the organiser publishes no kickoff time, a UTC kickoff may be treated as **club-corroborated provisional** only when both participating clubs independently publish the same fixture date and exact kickoff instant (or the same local clock and IANA timezone), both observations pass ADP-02 and ADP-01, and no contrary organiser evidence exists. Mark the authority/status explicitly; do not label it organiser-confirmed. If only one club publishes a time, or the two disagree, kickoff remains unverified and blocked.
@@ -91,3 +91,41 @@ This document is a decision register, not legal advice or a determination of ext
 - **Conflicts and corrections:** any disagreement in date, clock, timezone or UTC instant between current eligible evidence and the controlling organiser blocks readiness. Do not average, majority-vote, select the newest record automatically or use broadcaster preference. An organiser correction controls only when the source explicitly identifies the corrected/superseded schedule record; retain the earlier observation and correction link. A club correction without matching organiser evidence does not override the organiser and leaves a material conflict blocked.
 - **Freshness and provenance:** every relied-upon observation must independently satisfy ADP-01's 24-hour maximum age and all ADP-02 evidence/activity gates. Preserve source URL/reference, source-native event ID, retrieval timestamp, payload hash, exact reported time fields and correction relationship.
 - **Non-effects:** this is technical project policy, not legal advice or an external rights determination. It does not approve any source or activity, create source classifications, resolve canonical identity, authorize collection, or make fixtures selectable. ADP-04 through ADP-06 remain open.
+
+
+## Approved decision: ADP-04 — canonical identity promotion
+
+- **Decision:** canonical identity is promoted only through a controlled, auditable, two-person review and registry-commit workflow.
+- **Approver:** Project owner; approval delegated explicitly to the assistant in the conversation on 2026-11-30.
+- **Approval recorded:** 2026-11-30T01:17:58Z (UTC).
+- **Effective date:** 2026-11-30.
+- **Eligible evidence:** exact source namespace plus source-native entity ID, immutable source-record hash, retained evidence reference, and exact competition/season scope under ADP-05. Source IDs remain source evidence and are never themselves canonical UUIDs.
+- **Review:** one reviewer proposes a mapping with evidence and rationale; a second distinct authorized reviewer approves it. The proposer cannot approve their own proposal. Ambiguous, duplicate, conflicting, composite or incomplete identities remain pending/quarantined and require additional evidence; they cannot be promoted by default.
+- **Matching:** exact identifiers and approved crosswalks only. No fuzzy/name similarity, aliases alone, date proximity, home/away text, or model predictions may establish identity. Team identity must be independently approved before a fixture identity can be approved. Fixture identity requires exact approved competition, season, home team, away team and kickoff-independent stable event evidence; kickoff changes do not silently create a new identity.
+- **Decision record:** immutable decision ID; entity type; proposed canonical UUID; exact source namespace/native ID; source hash and artifact references; evidence set; reviewer and approver IDs; UTC timestamps; rationale; registry version before/after; status; and superseded/reversal reference. Registry changes are append-only/versioned. Corrections or reversals create a new decision; never rewrite history.
+- **Non-effects:** no automatic mapping, alias creation, source activation, schedule approval or fixture readiness. This is technical project policy, not legal advice.
+
+## Approved decision: ADP-05 — competition and season scope
+
+- **Decision:** every candidate must resolve through a versioned exact-identifier scope crosswalk to an approved canonical competition and season, with exact season membership evidence.
+- **Approver:** Project owner; approval delegated explicitly to the assistant in the conversation on 2026-11-30.
+- **Approval recorded:** 2026-11-30T01:17:58Z (UTC).
+- **Effective date:** 2026-11-30.
+- **Crosswalk key:** source namespace + source-native competition ID + source-native season ID (or a separately reviewed stable source season key where the provider has no numeric ID) mapped to canonical competition UUID + canonical season UUID. No competition/season name matching, inferred season-year parsing, date proximity or provider order may create a mapping.
+- **Scope evidence:** retain the source's explicit competition and season identifiers, season label/date range as evidence, canonical competition/season registry version, organiser/competition scope evidence, and an exact approved season team-membership set. Membership must be explicitly evidenced for the exact season; a club's presence in another season or competition is insufficient.
+- **Candidate gates:** both participant IDs must map to approved canonical teams and both teams must be members of the exact canonical season; competition and season must be approved and mutually consistent; home and away canonical teams must be distinct. Any missing, duplicate, ambiguous, conflicting or out-of-scope mapping is quarantined. Do not infer missing membership or impute missing identifiers.
+- **Changes:** scope crosswalks and membership snapshots are immutable/versioned. Promotion, correction, or withdrawal creates a new reviewed version and preserves the prior evidence. A source's changed competition/season IDs trigger reassessment, not automatic remapping.
+- **Non-effects:** no league expansion, source activation, canonical identity approval, fixture approval or collection is authorized by this policy.
+
+## Approved decision: ADP-06 — unmatched-candidate reporting
+
+- **Decision:** unresolved candidates remain in engine-side quarantine as the authoritative evidence record. A separately versioned, request-correlated diagnostic sidecar transports a safe, non-selectable summary to the app; never force unmatched candidates into the app v2 fixtures array.
+- **Approver:** Project owner; approval delegated explicitly to the assistant in the conversation on 2026-11-30.
+- **Approval recorded:** 2026-11-30T01:17:58Z (UTC).
+- **Effective date:** 2026-11-30.
+- **Contract:** openfooty-unmatched-candidate-report-v1, distinct from openfooty-fixture-selection-catalogue-v2. It must echo the app request_id, exact requested calendar window/scope, generation timestamp, engine report/schema version, retained artifact/run reference and payload hash.
+- **Candidate fields:** opaque candidate/review key; source ID and source-native event ID; source competition/season IDs and participant IDs where available; source-record hash/reference; machine-readable blocker/reason codes; review status. Names may be display labels only. Never include or imply canonical UUIDs for unresolved entities; do not expose raw payloads or unreviewed identity assertions as canonical facts.
+- **Diagnostics:** report counts by disposition and reason code, plus the number of quarantined candidates. Counts must reconcile to the exact request window and source packet. Every candidate receives one primary disposition and may have multiple secondary blockers. Pagination, if used, must include stable cursor/total semantics and a completeness indicator. Missing reports or count mismatches are diagnostic failures, not zero unmatched candidates.
+- **App behavior:** display sidecar content only as diagnostics/review links. It must not create picker rows, predictions, ledger entries, training examples or selectable fixtures. App v2 readiness is calculated independently; a missing/failed sidecar cannot upgrade or downgrade an individual fixture's identity evidence.
+- **Retention and provenance:** the engine retains the full evidence and audit trail. Sidecar retains exact artifact/report references and hashes; no raw provider payload duplication is required in the app.
+- **Non-effects:** this decision does not approve unmatched candidates, identity mappings, source activity, collection, prediction use or app selection. It defines reporting only.
