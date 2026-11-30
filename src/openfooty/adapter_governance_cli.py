@@ -71,6 +71,9 @@ def main() -> None:
     unmatched.add_argument("--engine-report-ref", required=True)
     unmatched.add_argument("--page-size", type=int, default=100)
     unmatched.add_argument("--cursor")
+    unmatched.add_argument("--retained-artifact-id")
+    unmatched.add_argument("--retained-run-id")
+    unmatched.add_argument("--retained-artifact-sha256")
 
     args = parser.parse_args()
     if args.command == "validate-ledger":
@@ -98,11 +101,27 @@ def main() -> None:
         _write(args.output, result)
         result = {"written_to": str(args.output), **result}
     else:
+        retained_values = (
+            args.retained_artifact_id, args.retained_run_id, args.retained_artifact_sha256
+        )
+        if any(value is not None for value in retained_values) and not all(retained_values):
+            parser.error(
+                "--retained-artifact-id, --retained-run-id and "
+                "--retained-artifact-sha256 must be supplied together"
+            )
+        retained_metadata = None
+        if all(retained_values):
+            retained_metadata = {
+                "artifact_id": args.retained_artifact_id,
+                "run_id": args.retained_run_id,
+                "sha256": args.retained_artifact_sha256,
+            }
         result = build_unmatched_candidate_report(
             _read(args.packet), _read(args.request),
             generated_at_utc=args.generated_at_utc,
             engine_report_ref=args.engine_report_ref,
             page_size=args.page_size, cursor=args.cursor,
+            retained_source_artifact=retained_metadata,
         )
         _write(args.output, result)
         result = {
