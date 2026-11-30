@@ -94,3 +94,44 @@ Source: `data/verification/tactical_compatibility_validation_2026-11-27.json`.
 7. Connect feature completeness and provenance to the app-facing contract without enabling weighted scoring until all components are ready.
 
 Machine-readable report: `diagnostics/model_feature_readiness_review_2026-11-30.json`.
+
+
+## Revision 2 — retained evidence refresh, 30 November 2026
+
+This update incorporates the completed Layer 6 raw standings manifest, full Layer 7 metric-to-raw lineage, the fifth FPL availability snapshot and the seven-team official-profile identity review. The production-readiness decision is unchanged: **NOT PREDICTION READY**.
+
+### Layer 6 — standings provenance
+
+- Thirteen retained standings responses contain 282 rows. All 13 HTTP responses were 200 and all raw hashes verify.
+- Provider-native tieBreakRule and scoreUnit are preserved.
+- Upstream source identity remains unknown and official publisher as-of timestamps are not exposed.
+- The RFEF Circular 84 index was located, but the primary PDF content and official tie-break rules have not been verified. Deductions, postponed-match timing and split/group-table semantics remain open.
+
+### Layer 7 — full metric-to-raw lineage
+
+- All 75 comparison scalar records across 11 fixtures now have retained source-level detail.
+- 73 metric-family/period link rows: 51 unique raw-item links and 22 explicit ambiguous multi-period/group matches.
+- All 11 raw fixture hashes verify; zero raw fixtures are missing and zero comparison records remain without detail.
+- Eight comparison fixtures show the historical snapshot-summary/raw count discrepancy documented in the raw replay sidecar.
+- Raw correspondence is not official semantic equivalence. Metric definitions, units, periods, denominators and upstream-source independence remain unapproved; xG remains excluded.
+
+### Layer 8 — availability timeline
+
+- Five retained FPL snapshots cover 20 Premier League teams and 675 unique players in the latest snapshot.
+- Latest snapshot: 275 missing news timestamps, zero future timestamps, zero missing minutes and zero missing starts.
+- The 29–30 November adjacent comparison has 25 status changes, 25 next-round chance changes, 12 news timestamp changes, 187 minutes changes and 132 starts changes; one player was added.
+- These are observations only. No player-to-team impact method has passed prospective validation; the 5% component remains inactive.
+
+### Team identity
+
+- 156 canonical teams and 156 confirmed 2026/27 memberships remain in the registry.
+- Seven sporting-club identities are now evidence-reviewed; 149 remain unreviewed.
+- Fourteen source links are approved (seven exact OpenFootball rows plus seven official profile links); seven official display aliases are accepted.
+- No API provider crosswalk is approved. Fifty-three teams still lack a matched official profile reference.
+- The seven decisions keep SAD/corporate legal entities separate, leave association_scope null, and do not claim upstream independence.
+
+### Readiness and next gates
+
+The unified feature record remains fail-closed: weighted scoring is not implemented, prediction-ready is false, and no score or probabilities are emitted. Original weights and the ten-match history policy are unchanged; no imputation, missing-component renormalization, training, prediction, feature activation or production writes occurred.
+
+Next non-collection work is the read-only engine-to-app readiness bridge, remaining team identity evidence, Layer 6 official as-of/rule validation, Layer 7 semantic and upstream-source qualification, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
