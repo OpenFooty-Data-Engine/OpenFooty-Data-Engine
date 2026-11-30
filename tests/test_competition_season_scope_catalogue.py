@@ -21,16 +21,16 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
     def test_official_membership_is_not_identity_approval(self):
         self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
         self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
-        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 20)
-        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 136)
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 27)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 129)
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
     def test_premier_league_identity_review_is_scoped_to_thirteen_members(self):
         row = next(item for item in self.rows if item["competition_id"] == "eng-pl")
-        self.assertEqual(row["team_identity"]["reviewed"], 13)
-        self.assertEqual(row["team_identity"]["unreviewed"], 7)
-        self.assertEqual(len(row["team_identity"]["reviewed_canonical_team_ids"]), 13)
+        self.assertEqual(row["team_identity"]["reviewed"], 20)
+        self.assertEqual(row["team_identity"]["unreviewed"], 0)
+        self.assertEqual(len(row["team_identity"]["reviewed_canonical_team_ids"]), 20)
         self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
         self.assertFalse(row["readiness"]["prediction_ready"])
 
