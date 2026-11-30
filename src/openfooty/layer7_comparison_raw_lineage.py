@@ -204,6 +204,21 @@ def build_comparison_raw_lineage(
             "metric_rows": [],
         }
         totals[fixture_status] += 1
+        if not raw["hash_valid"]:
+            for metric in fixture.get("metrics", []):
+                fixture_row["metric_rows"].append({
+                    "metric_key": metric.get("metric_key"),
+                    "ledger_provider_values": metric.get("provider"),
+                    "ledger_comparison_status": metric.get("status"),
+                    "raw_candidate_count": 0,
+                    "value_matching_candidate_count": 0,
+                    "link_status": "RAW_HASH_INVALID",
+                    "selected_raw_item": None,
+                    "raw_candidates": [],
+                })
+            totals["RAW_HASH_INVALID_METRIC_ROWS"] += len(fixture_row["metric_rows"])
+            fixture_rows.append(fixture_row)
+            continue
         if snapshot_summary is not None and summary_entry_count != raw_item_count:
             totals["SNAPSHOT_SUMMARY_RAW_COUNT_MISMATCH"] += 1
 
