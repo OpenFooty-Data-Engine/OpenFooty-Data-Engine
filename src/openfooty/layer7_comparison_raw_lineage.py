@@ -295,6 +295,7 @@ def build_comparison_raw_lineage(
                     "comparison_scalar_details": metric.get("comparison_scalar_details"),
                     "source_report": metric.get("source_report"),
                     "source_comparison_label": metric.get("source_comparison_label"),
+                    "semantic_eligibility": metric.get("semantic_eligibility"),
                     "ledger_comparison_status": metric.get("status"),
                     "raw_candidate_count": len(candidates),
                     "value_matching_candidate_count": len(matching),
