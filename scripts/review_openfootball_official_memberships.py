@@ -4,14 +4,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 from openfooty.official_roster_membership_review import (
     review_official_competition_memberships,
 )
-
-
-ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json"
 CATALOG = ROOT / "data/identity/official_competition_source_catalog_2026-11-29.v1.json"
 REPORT = ROOT / "data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json"
