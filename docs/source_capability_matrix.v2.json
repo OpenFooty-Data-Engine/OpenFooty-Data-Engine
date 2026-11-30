@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-30T05:02:59Z",
+  "generated_at_utc": "2026-11-30T05:16:25Z",
   "baseline_ref": "main",
-  "baseline_commit": "c7045678893bbe81492517aae536fae9255053cd",
+  "baseline_commit": "5d704dda5f695fbb0e21f8f236077afa0cb1bbe5",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -20,7 +20,7 @@
       "control": {
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -321,7 +321,7 @@
       "control": {
         "enabled": false,
         "status": "DISCOVERED",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -551,7 +551,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -583,7 +583,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -890,7 +890,7 @@
       "control": {
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
-        "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1010,7 +1010,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_INTERNAL_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1135,7 +1135,7 @@
       "control": {
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1360,7 +1360,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1390,7 +1390,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1639,7 +1639,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1669,7 +1669,7 @@
       "control": {
         "enabled": false,
         "status": "HELD",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -1740,7 +1740,7 @@
       "control": {
         "enabled": false,
         "status": "HELD",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -3320,7 +3320,7 @@
       "control": {
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
-        "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -3399,7 +3399,7 @@
       "control": {
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -3656,7 +3656,7 @@
       "control": {
         "enabled": false,
         "status": "DISCOVERED",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -3727,7 +3727,7 @@
       "control": {
         "enabled": false,
         "status": "HELD",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -4065,7 +4065,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -4286,7 +4286,7 @@
       "control": {
         "enabled": false,
         "status": "DISCOVERED",
-        "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -4581,7 +4581,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -4868,7 +4868,7 @@
       "control": {
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
-        "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -5083,7 +5083,7 @@
       "control": {
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
-        "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -5177,7 +5177,7 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
