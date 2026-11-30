@@ -7,7 +7,7 @@
 **Target coverage:** 20 major competitions  
 **Operating modes:** Scheduled daily collection and manual/on-demand collection
 
-These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction**. This is a project-use rule; it does not bypass technical access controls or applicable law, and it does not establish data accuracy, completeness or model readiness. Public redistribution and commercial use remain separate decisions. When this document conflicts with an explicit project-owner decision recorded in the repository, document the change and update this file.
+These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket project authorization for collection, retention, canonical ingestion, analysis, training, evaluation, prediction, redistribution and commercial use**. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. This project instruction does not bypass technical access controls or establish data accuracy, completeness or model readiness. When this document conflicts with an explicit project-owner decision recorded in the repository, the explicit owner decision governs and this file must be updated.
 
 ## 1. Mission
 
