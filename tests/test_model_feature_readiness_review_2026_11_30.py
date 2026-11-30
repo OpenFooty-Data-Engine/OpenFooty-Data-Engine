@@ -67,8 +67,9 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["team_identity_evidence"]["canonical_teams"] == len(identity["canonical_teams"]) == 156
     assert report["team_identity_evidence"]["evidence_reviewed_teams"] == sum(
         row["identity_status"] == "evidence_reviewed" for row in identity["canonical_teams"]
-    ) == 8
+    ) == 10
     assert report["team_identity_evidence"]["source_seeded_unreviewed_teams"] == 146
+    assert report["team_identity_evidence"]["source_links"] == 166
     assert report["team_identity_evidence"]["approved_source_links"] == 20
     assert report["team_identity_evidence"]["accepted_aliases"] == 10
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
