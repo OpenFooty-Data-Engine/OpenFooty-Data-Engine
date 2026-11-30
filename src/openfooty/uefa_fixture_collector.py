@@ -7,7 +7,10 @@ from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
-import requests
+import json
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 from .source_control import require_source_operation, source_permission_snapshot
 
@@ -22,6 +25,32 @@ SEASON_YEAR = 2027
 DEFAULT_LIMIT = 10
 DEFAULT_MAX_PAGES = 16
 MAX_REQUESTS_PER_RUN = 48
+
+
+class _UrllibResponse:
+    def __init__(self, content: bytes, status_code: int, url: str):
+        self.content = content
+        self.status_code = status_code
+        self.url = url
+
+    def json(self):
+        return json.loads(self.content.decode("utf-8"))
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise RuntimeError(f"UEFA API returned HTTP {self.status_code}")
+
+
+class _UrllibSession:
+    def get(self, url: str, *, params: dict[str, Any], headers: dict[str, str], timeout: Any):
+        request_url = f"{url}?{urlencode(params)}"
+        request = Request(request_url, headers=headers)
+        timeout_seconds = timeout[-1] if isinstance(timeout, tuple) else timeout
+        try:
+            with urlopen(request, timeout=timeout_seconds) as response:
+                return _UrllibResponse(response.read(), response.status, response.geturl())
+        except HTTPError as error:
+            return _UrllibResponse(error.read(), error.code, error.geturl())
 
 
 def _team_key(value: str) -> str:
@@ -146,7 +175,7 @@ def collect_uefa_fixtures(
     competition_rows = competitions or DEFAULT_COMPETITIONS
     if len(competition_rows) * max_pages > MAX_REQUESTS_PER_RUN:
         raise ValueError("Configured pagination exceeds the 48-request run budget")
-    client = session or requests.Session()
+    client = session or _UrllibSession()
     retrieved = retrieved_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     all_events: list[dict[str, Any]] = []
     pages: list[dict[str, Any]] = []
