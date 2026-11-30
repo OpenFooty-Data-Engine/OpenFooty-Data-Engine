@@ -236,6 +236,27 @@ class UnmatchedSidecarTests(unittest.TestCase):
         self.assertNotIn("canonical_fixture_id", report["candidates"][0])
         self.assertEqual(len(report["payload_sha256"]), 64)
 
+    def test_report_uses_exact_retained_packet_artifact_metadata(self):
+        packet = self.packet()
+        packet["source_snapshot"]["artifact_id"] = None
+        packet["source_snapshot"]["run_id"] = None
+        request = {
+            "request_id": "fixture-request-0001",
+            "source_calendar_window": {"start_date": "2026-12-01", "end_date": "2026-12-07", "window_days": 7},
+            "scope": {"competition_ids": ["league-1"], "season_ids": ["season-2026"]},
+        }
+        retained = {
+            "artifact_id": "15341927646",
+            "run_id": "46340875574",
+            "sha256": HASH,
+        }
+        report = build_unmatched_candidate_report(
+            packet, request, generated_at_utc=NOW,
+            engine_report_ref="https://github.com/example/run/artifacts/15341927646",
+            retained_source_artifact=retained,
+        )
+        self.assertEqual(report["retained_source_artifact"], retained)
+
     def test_request_scope_excludes_unrequested_competition(self):
         packet = self.packet()
         packet["items"][0]["source_fixture"]["competition_id"] = "other-league"
