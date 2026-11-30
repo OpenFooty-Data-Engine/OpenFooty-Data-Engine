@@ -23,7 +23,8 @@
     "provider_upstream_lineage": "UNRESOLVED",
     "official_source_independence": "UNRESOLVED",
     "semantic_equivalence_approved": 0,
-    "feature_eligible_metric_families": 0
+    "feature_eligible_metric_families": 0,
+    "ratio_kind_metric_keys_with_total_fields": 7
   },
   "fixtures": [
     {
@@ -422,9 +423,18 @@
       "expectedGoals"
     ],
     "duplicate_scope_explanation": "The same provider-native metric key appears in multiple group keys within the same fixture and period. These are distinct raw observations, not safe duplicates to deduplicate automatically.",
-    "ratio_total_fields": "The four ratio-kind families in the full raw archive expose non-null home/away total fields; none of the 17 comparison-registry families does. This is not a denominator approval.",
+    "ratio_total_fields": "Seven ratio-kind families in the full raw archive expose non-null home/away total fields; none of the 17 comparison-registry families does. The presence of a total field does not by itself establish the denominator or semantic equivalence.",
     "period_scope": "The raw payloads preserve all/period1/period2 where present; the official comparison ledger does not retain an explicit period field.",
-    "higher_is": "Provider direction labels (better/worse) are descriptive metadata, not an official model weighting or metric semantic approval."
+    "higher_is": "Provider direction labels (better/worse) are descriptive metadata, not an official model weighting or metric semantic approval.",
+    "ratio_kind_metric_keys_with_total_fields": [
+      "accurateCrosses",
+      "accurateLongBalls",
+      "aerialDuelsWon",
+      "finalThirdPhaseStatistic",
+      "groundDuelsWon",
+      "successfulDribbles",
+      "tacklesWon"
+    ]
   },
   "guardrails": {
     "natural_collection_performed": false,
