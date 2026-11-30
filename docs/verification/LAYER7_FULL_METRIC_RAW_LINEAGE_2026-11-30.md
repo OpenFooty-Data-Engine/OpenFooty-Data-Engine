@@ -26,6 +26,9 @@ The 28 November five-fixture ledger contributes another 42 metric comparison row
 | Metric-family/period link rows | 73 |
 | Unique raw-item links | 51 |
 | Ambiguous raw-item links | 22 |
+| Links with explicit period in ledger | 6 |
+| Links without explicit period in ledger | 67 |
+| Links with group identity stored in ledger | 0 |
 | Missing raw fixtures / hash mismatches | 0 / 0 |
 | Comparison records without detail | 0 |
 | Historical snapshot-summary/raw count mismatches | 8 |
@@ -36,8 +39,10 @@ The difference between 75 comparison scalar records and 73 link rows is intentio
 
 A raw-item link requires the exact provider event ID and SHA-256, matching provider-native metric key, and matching numeric home/away values. When the source comparison explicitly specifies a period, candidate matching is restricted to that period. Otherwise, all periods/groups remain in scope.
 
-- 51 rows have one unique matching raw item; its period and group are recorded.
+- 51 rows have one unique matching raw item; the offline detail builder can return its exact period/group/raw item.
 - 22 rows have multiple matching raw items across periods/groups; no item is selected.
+- The committed compact JSON currently retains link status and period but not the full `selected_raw_item` or `raw_candidates` objects. The detail builder supports them; a durable detailed report is still required.
+- Only 6 of 73 link rows carry an explicit period in the comparison ledger; 67 do not. No group identity is stored in the comparison ledger for any link row.
 - All 75 comparison statuses remain unchanged (EXACT, ROUNDED or CONFLICT).
 - expectedGoals is explicitly marked excluded from model semantic eligibility pending methodology equivalence.
 
@@ -49,7 +54,7 @@ The eight discrepancies are tracked in issue #1045. The raw response bodies and 
 
 ## Guardrails and remaining Layer 7 work
 
-This report establishes raw provenance/value correspondence, not metric-definition equivalence or upstream independence. It does not approve any metric for prediction or training. Ratio denominators, provider-native group labels and higherIs semantics remain separately qualified. xG remains excluded. No conflict correction, missing-value imputation, model-weight change, feature activation, training or prediction was performed.
+This report establishes raw provenance/value correspondence, not metric-definition equivalence or upstream independence. DataSportsAPI's retained raw payloads do not identify the underlying publisher, so independence from official comparison sources is NOT ESTABLISHED. It does not approve any metric for prediction or training. Ratio denominators, provider-native group labels and higherIs semantics remain separately qualified. xG remains excluded. No conflict correction, missing-value imputation, model-weight change, feature activation, training or prediction was performed.
 
 Remaining Layer 7 work is to complete source-backed metric definitions and period/unit/scope semantics, determine whether official comparison sources share upstream feeds with DataSportsAPI, and resolve the historical snapshot-summary generation discrepancy.
 
