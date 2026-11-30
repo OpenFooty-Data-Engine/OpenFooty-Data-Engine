@@ -104,6 +104,30 @@ class Layer7ComparisonRawLineageTests(unittest.TestCase):
             report = build_comparison_raw_lineage(ledger, [archive])
             self.assertEqual(report["fixtures"][0]["fixture_status"], "RAW_HASH_MISMATCH")
 
+    def test_actual_raw_hash_failure_blocks_metric_linking(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "archive"
+            self._write_archive(archive, "48", {"data": {"periods": [
+                {"period": "all", "groups": [{"key": "matchOverview", "name": "Match overview", "items": [
+                    {"key": "passes", "name": "Passes", "kind": "value", "higherIs": "better",
+                     "home": {"display": "10", "value": 10, "total": None},
+                     "away": {"display": "8", "value": 8, "total": None}}
+                ]}]}
+            ]}})
+            raw_path = archive / "raw" / "fixture_statistics_48.raw"
+            declared_sha = __import__("hashlib").sha256(raw_path.read_bytes()).hexdigest()
+            raw_path.write_text(raw_path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+            ledger = root / "ledger.json"
+            ledger.write_text(json.dumps({"fixtures": [{
+                "provider_event_id": "48", "raw_sha256": declared_sha, "metrics": [
+                    {"metric_key": "passes", "provider": [10, 8], "status": "EXACT"}]
+            }]}), encoding="utf-8")
+            fixture = build_comparison_raw_lineage(ledger, [archive])["fixtures"][0]
+            self.assertEqual(fixture["fixture_status"], "RAW_HASH_INVALID")
+            self.assertEqual(fixture["metric_rows"][0]["link_status"], "RAW_HASH_INVALID")
+            self.assertIsNone(fixture["metric_rows"][0]["selected_raw_item"])
+
     def test_archive_artifact_id_is_separate_and_summary_gap_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
