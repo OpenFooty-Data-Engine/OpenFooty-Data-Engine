@@ -400,4 +400,16 @@ def test_ligue1_official_profile_review_is_sporting_club_only():
     assert all(row["association_scope"] is None for row in ligue1)
     assert all(row["canonical_club_id"] is None for row in ligue1)
     assert all(row["upstream_lineage_decision"].startswith("not_assessed") for row in ligue1)
+    profile_links = [
+        row for row in registry["source_links"]
+        if row["source_id"] == "ligue1_official_club_profile"
+    ]
+    assert len(profile_links) == 18
+    assert all(row["link_status"] == "approved" for row in profile_links)
+    aliases = [
+        row for row in registry["alias_evidence"]
+        if row["competition_id"] == "fr-ligue-1"
+    ]
+    assert len(aliases) == 18
+    assert all(row["decision_status"] == "accepted" for row in aliases)
     assert decisions["summary"]["provider_api_links_approved"] == 0
