@@ -65,6 +65,16 @@ class Layer6OfficialRulesAdjudicationTests(unittest.TestCase):
         self.assertIn("Relegation Round", row["provider_zone_values"])
         self.assertEqual(row["split_group_semantics"], "NOT_VERIFIED")
 
+    def test_uefa_current_rules_have_ten_criteria_and_provider_is_incomplete(self):
+        for competition in ("UEFA Europa League", "UEFA Conference League"):
+            row = self.rows[competition]
+            self.assertEqual(row["official_rule_status"], "VERIFIED_CURRENT_SEASON")
+            self.assertEqual(len(row["official_rule_criteria"]), 10)
+            self.assertEqual(row["provider_rule_equivalence"], "INCOMPLETE")
+            self.assertFalse(row["canonical_rule_eligible"])
+            self.assertIn("Article 27", row["postponement_semantics"])
+            self.assertIn("Article 28", row["postponement_semantics"])
+
     def test_manifest_is_not_rewritten_or_promoted(self):
         self.assertTrue(all(
             row["official_rule_equivalence"] == "NOT_VERIFIED"
