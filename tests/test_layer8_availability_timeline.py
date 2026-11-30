@@ -136,6 +136,36 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
                 ["invalid_chance_of_playing_next_round:snapshot-0.json:1"],
             )
 
+    def test_invalid_news_and_missing_measurements_are_counted_without_imputation(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            player = _player(
+                1,
+                news="not-a-timestamp",
+                chance_this=None,
+                chance_next=None,
+                minutes=None,
+                starts=None,
+            )
+            result = build_availability_timeline(
+                self._write_snapshots(
+                    root,
+                    [_snapshot("s1", "2026-11-25T10:00:00Z", [player])],
+                )
+            )
+            self.assertEqual(result["invalid_news_timestamp_count"], 1)
+            self.assertEqual(result["missing_news_timestamp_count"], 0)
+            self.assertEqual(result["missing_chance_value_count"], 2)
+            self.assertEqual(result["missing_minutes_count"], 1)
+            self.assertEqual(result["missing_starts_count"], 1)
+            event = result["player_timelines"][0]["events"][0]
+            self.assertEqual(event["news_added_utc"], "not-a-timestamp")
+            self.assertIsNone(event["news_age_seconds"])
+            self.assertIsNone(event["chance_next_round"])
+            self.assertIsNone(event["minutes"])
+            self.assertIsNone(event["starts"])
+
+
     def test_team_change_is_recorded_not_assumed_to_be_identity_failure(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
