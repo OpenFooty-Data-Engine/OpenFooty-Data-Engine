@@ -55,3 +55,7 @@ Metric semantics remain separately unresolved: period/group scope, units, metric
 - Provider requests: 0; natural collection: 0.
 - Raw payloads and comparison values unchanged.
 - No conflict overwrites, semantic approvals, feature activation, training, prediction or model-weight changes.
+
+## Integration boundary
+
+This source-lineage evidence is linked from the Layer 7 semantic registry. The existing model-readiness JSON and competition-season catalogue remain unchanged in this PR because their content-addressed pins are maintained as a separate generated-artifact chain; a future update to that summary must regenerate and repin the catalogue rather than silently editing the readiness JSON alone.
