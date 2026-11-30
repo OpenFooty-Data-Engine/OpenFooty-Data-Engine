@@ -38,3 +38,12 @@ The app v2 schema requires a positive numeric `freshness.limit_hours`; the appro
 ## Explicit non-effects
 
 This specification is documentation only. It does not change packet v1, create packet v2, implement an adapter, make API/provider requests, collect natural data, assign canonical IDs, apply human decisions, approve schedules, write production data, create predictions, write the ledger, impute missing data or change model weights.
+
+
+## ADP-02 proposal — evidence record and evaluation requirements (NOT APPROVED)
+
+The companion decision register contains the complete owner-choice matrix. The proposed minimum schedule-evidence observation preserves source ID, source-native event ID, exact URL/reference, actual UTC retrieval time, immutable payload hash and retained artifact reference, parser/software version, explicit competition/season and participant IDs, source-reported date/time/timezone or exact UTC kickoff, source lifecycle/status, and explicit correction/supersession references where available.
+
+The proposal distinguishes **observation eligibility** from **readiness authority**: publicly accessible sources may be retained as technical observations, but only a source category explicitly classified under an approved, versioned policy may independently establish schedule state. It proposes tiered confirmation (one qualifying primary source unless unavailable, incomplete, ambiguous or contradicted; otherwise independent corroboration) and fail-closed material-conflict handling.
+
+This is not approved policy. Do not implement source classifications, confirmation counts, conflict precedence or schedule promotion from this proposal. ADP-01's approved 24-hour maximum age remains in force.
