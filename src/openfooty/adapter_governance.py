@@ -355,6 +355,7 @@ def build_unmatched_candidate_report(
     packet: Mapping[str, Any], request: Mapping[str, Any], *,
     generated_at_utc: str, engine_report_ref: str, page_size: int = 100,
     cursor: str | None = None,
+    retained_source_artifact: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a request-scoped diagnostic sidecar; unresolved rows never become picker rows."""
     _utc(generated_at_utc, "generated_at_utc")
@@ -373,12 +374,16 @@ def build_unmatched_candidate_report(
         raise GovernanceError("scope competition_ids and season_ids must be arrays")
     if packet.get("contract_version") != "openfooty-fixture-candidate-review-packet-v1":
         raise GovernanceError("unsupported source candidate packet")
-    artifact = packet.get("source_snapshot")
-    if not isinstance(artifact, Mapping):
+    packet_snapshot = packet.get("source_snapshot")
+    if not isinstance(packet_snapshot, Mapping):
         raise GovernanceError("source packet snapshot metadata is missing")
-    artifact_id = _text(artifact.get("artifact_id"), "artifact_id")
-    artifact_sha = _sha256(artifact.get("sha256"), "artifact sha256")
-    run_id = _text(str(artifact.get("run_id")), "run_id")
+    _sha256(packet_snapshot.get("sha256"), "source packet sha256")
+    artifact = retained_source_artifact if retained_source_artifact is not None else packet_snapshot
+    if not isinstance(artifact, Mapping):
+        raise GovernanceError("retained source artifact metadata must be an object")
+    artifact_id = _text(str(artifact.get("artifact_id") or ""), "artifact_id")
+    artifact_sha = _sha256(artifact.get("sha256"), "retained artifact sha256")
+    run_id = _text(str(artifact.get("run_id") or ""), "retained artifact run_id")
     if not isinstance(packet.get("items"), list):
         raise GovernanceError("source packet items must be an array")
     candidates: list[dict[str, Any]] = []
