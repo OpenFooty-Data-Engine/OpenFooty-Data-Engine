@@ -62,8 +62,18 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
             return FakeResponse({"data": [{"id": 200386, "name": "Premier League 26/27",
                                            "startYear": 2026, "endYear": 2027}]})
         if "/standings?" in url:
-            return FakeResponse({"data": [{"position": 1, "team": {"id": 1}, "points": 10}],
-                                 "meta": {"source": "upstream", "overall": True, "count": 1}})
+            return FakeResponse({
+                "data": [{
+                    "name": "Premier League 26/27",
+                    "primary": True,
+                    "overall": True,
+                    "tieBreakRule": "Points; goal difference\nGoals scored",
+                    "scoreUnit": "goals",
+                    "notes": [],
+                    "rows": [{"position": 1, "team": {"id": 1}, "points": 10}],
+                }],
+                "meta": {"season": 200386, "type": "overall", "source": "upstream", "count": 1},
+            })
         return FakeResponse({"data": [
             {"id": 10, "name": "Player One", "injury": {"status": "out", "updatedAt": "2026-11-27T04:00:00Z"},
              "suspensions": []},
@@ -81,13 +91,54 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
     assert result["requests_attempted"] == 4
     assert result["requests_by_endpoint"] == {"seasons": 1, "standings": 1, "squad": 2}
     assert len(calls) == 4
-    assert result["standings_snapshots"][0]["standing_rows"] == 1
+    standings = result["standings_snapshots"][0]
+    assert standings["standing_rows"] == 1
+    assert standings["table_name"] == "Premier League 26/27"
+    assert standings["overall"] is True
+    assert standings["primary"] is True
+    assert standings["provider_table_type"] == "overall"
+    assert standings["tie_break_rule"] == "Points; goal difference" + chr(10) + "Goals scored"
+    assert standings["score_unit"] == "goals"
+    assert standings["table_metadata"][0]["standing_rows"] == 1
     assert result["squad_snapshots"][0]["players_with_listed_injury"] == 1
     assert result["squad_snapshots"][0]["players_without_listed_injury"] == 1
     assert len(result["raw_response_manifest"]) == 4
     assert all(len(row["sha256"]) == 64 for row in result["raw_response_manifest"])
     assert (tmp_path / "report.json").exists()
     assert (tmp_path / "snapshots.json").exists()
+
+
+def test_multiple_standings_tables_keep_table_level_metadata_separate(tmp_path):
+    def opener(request, timeout):
+        if request.full_url.endswith("/seasons"):
+            return FakeResponse({"data": [{"id": 200386, "name": "Premier League 26/27",
+                                           "startYear": 2026, "endYear": 2027}]})
+        if "/standings?" in request.full_url:
+            return FakeResponse({
+                "data": [
+                    {"name": "Group A", "primary": True, "overall": False,
+                     "tieBreakRule": "Rule A", "scoreUnit": "goals",
+                     "rows": [{"position": 1, "team": {"id": 1}}]},
+                    {"name": "Group B", "primary": False, "overall": True,
+                     "tieBreakRule": "Rule B", "scoreUnit": "goals",
+                     "rows": [{"position": 1, "team": {"id": 2}}]},
+                ],
+                "meta": {"source": "upstream", "type": "group", "count": 2, "groupCount": 2},
+            })
+        return FakeResponse({"data": []})
+
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", league_ids={"Premier League": "195828"},
+        team_targets=[], opener=opener, gap_seconds=0,
+    )
+    standings = result["standings_snapshots"][0]
+    assert standings["standing_rows"] == 2
+    assert standings["group_count"] == 2
+    assert standings["tie_break_rule"] is None
+    assert standings["overall"] is None
+    assert standings["primary"] is None
+    assert standings["score_unit"] == "goals"
+    assert [row["tie_break_rule"] for row in standings["table_metadata"]] == ["Rule A", "Rule B"]
 
 
 def test_rate_limit_stops_without_retry(tmp_path):

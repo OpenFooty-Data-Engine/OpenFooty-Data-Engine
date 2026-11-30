@@ -182,16 +182,41 @@ def collect_feature_snapshots(
             break
         data = payload.get("data") if isinstance(payload, dict) else None
         meta = payload.get("meta") if isinstance(payload, dict) else {}
+        if not isinstance(meta, dict):
+            meta = {}
         if not isinstance(data, list):
             report["standings_snapshots"].append({"competition": competition, "league_id": league_id,
                 "season_id": season_id, "status": "NO_STANDINGS_DATA"})
             continue
+        tables = [item for item in data if isinstance(item, dict)]
+
+        def shared_table_value(field: str):
+            values = [table.get(field) for table in tables]
+            if not values or any(value != values[0] for value in values[1:]):
+                return None
+            return values[0]
+
+        table_metadata = [
+            {
+                "name": table.get("name"),
+                "primary": table.get("primary"),
+                "overall": table.get("overall"),
+                "tie_break_rule": table.get("tieBreakRule"),
+                "score_unit": table.get("scoreUnit"),
+                "notes": table.get("notes"),
+                "standing_rows": _count_standing_rows(table.get("rows") or []),
+            }
+            for table in tables
+        ]
         report["standings_snapshots"].append({
             "competition": competition, "league_id": league_id, "season_id": season_id,
             "status": "OBSERVED", "data_items": len(data), "standing_rows": _count_standing_rows(data),
-            "source": (meta or {}).get("source"), "overall": (meta or {}).get("overall"),
-            "group_count": (meta or {}).get("groupCount"), "reported_count": (meta or {}).get("count"),
-            "tie_break_rule": (meta or {}).get("tieBreakRule"), "score_unit": (meta or {}).get("scoreUnit"),
+            "source": meta.get("source"), "provider_table_type": meta.get("type"),
+            "overall": shared_table_value("overall"), "primary": shared_table_value("primary"),
+            "table_name": shared_table_value("name"),
+            "group_count": meta.get("groupCount"), "reported_count": meta.get("count"),
+            "tie_break_rule": shared_table_value("tieBreakRule"),
+            "score_unit": shared_table_value("scoreUnit"), "table_metadata": table_metadata,
         })
 
     for team in sorted(team_targets, key=lambda row: (row["competition"], row["provider_team_id"])):
@@ -280,8 +305,12 @@ def collect_feature_snapshots(
         "", "## Standings", "",
     ]
     for row in report["standings_snapshots"]:
-        lines.append(f"- {row['competition']}: {row['status']}; rows={row.get('standing_rows', 0)}; "
-                     f"source={row.get('source')}; overall={row.get('overall')}")
+        tie_break = (row.get("tie_break_rule") or "not exposed").replace(chr(10), " | ")
+        lines.append(
+            f"- {row['competition']}: {row['status']}; rows={row.get('standing_rows', 0)}; "
+            f"source={row.get('source')}; overall={row.get('overall')}; "
+            f"score_unit={row.get('score_unit')}; tie_break_rule={tie_break}"
+        )
     lines += ["", "## Sampled squads", ""]
     for row in report["squad_snapshots"]:
         lines.append(f"- {row['competition']} — {row['canonical_display_name']} "
