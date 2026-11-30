@@ -240,6 +240,22 @@
                     "type": "boolean"
                   }
                 }
+              },
+              "public_use_approvals": {
+                "type": "object",
+                "required": [
+                  "redistribution",
+                  "commercial_use"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "redistribution": {
+                    "type": "boolean"
+                  },
+                  "commercial_use": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           },
