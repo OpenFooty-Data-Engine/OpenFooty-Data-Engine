@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "contract_id": "layer8-player-impact-readiness-contract-2026-11-30",
+  "generated_at_utc": "2026-11-30T17:00:00Z",
+  "sources": {
+    "availability_timeline": "data/verification/layer8_availability_timeline_2026-11-30.json",
+    "datasportsapi_availability_aggregate": "data/verification/layer8_prematch_availability_aggregate_2026-11-29.json"
+  },
+  "retained_evidence": {
+    "timeline_snapshot_count": 5,
+    "unique_player_count": 675,
+    "player_record_count": 3371,
+    "latest_team_count": 20,
+    "latest_player_count": 675,
+    "latest_missing_news_timestamp_count": 275,
+    "latest_future_news_timestamp_count": 0,
+    "latest_missing_minutes_count": 0,
+    "latest_missing_starts_count": 0,
+    "adjacent_change_totals": {
+      "status_changed_players": 52,
+      "chance_this_round_changed_players": 48,
+      "chance_next_round_changed_players": 53,
+      "news_timestamp_changed_players": 26,
+      "minutes_changed_players": 310,
+      "starts_changed_players": 220,
+      "team_id_changed_players": 0,
+      "element_type_changed_players": 0,
+      "added_players": 1,
+      "removed_players": 0
+    },
+    "datasportsapi_team_audits": 4,
+    "datasportsapi_fixture_audits": 4,
+    "datasportsapi_squad_player_records": 118,
+    "datasportsapi_players_with_injury_object": 17,
+    "datasportsapi_players_without_injury_object": 101,
+    "datasportsapi_suspension_entries": 0,
+    "missing_chance_value_count": null,
+    "missing_chance_value_status": "NOT_REPORTED_AS_A_COUNT_IN_RETAINED_TIMELINE"
+  },
+  "official_comparison": {},
+  "impact_methodology_contract": {
+    "availability_status": {
+      "provider_status_is_preserved_as_raw_code": true,
+      "null_injury_object_means_unknown": true,
+      "absence_from_callup_proves_injury": false,
+      "matchday_callup_confirms_starting_xi": false,
+      "provider_expected_return_is_confirmed_return_date": false,
+      "official_pre_kickoff_timestamp_required": true
+    },
+    "role_and_importance": {
+      "provider_position_code_changes_observed": 0,
+      "provider_team_id_changes_observed": 0,
+      "position_code_mapping_to_official_role_approved": false,
+      "tactical_role_evidence_available": false,
+      "minutes_and_starts_are_participation_context_only": true,
+      "importance_score_validated": false
+    },
+    "team_impact": {
+      "with_without_player_outcome_comparison_validated": false,
+      "replacement_quality_adjustment_validated": false,
+      "opponent_and_venue_context_adjustment_validated": false,
+      "prospective_multi_round_evaluation_completed": false,
+      "player_to_team_impact_score_generated": false
+    },
+    "history_contract": {
+      "matches_per_team_window": 10,
+      "most_recent_five_weight_percent": 60,
+      "preceding_five_weight_percent": 40,
+      "player_specific_weights_added": false
+    }
+  },
+  "model_contract": {
+    "player_availability_weight_percent": 5,
+    "feature_activated": false,
+    "model_weights_changed": false,
+    "score_generated": false,
+    "training_enabled": false,
+    "prediction_enabled": false
+  },
+  "readiness": {
+    "status": "PARTIAL",
+    "player_impact_validated": false,
+    "feature_ready": false,
+    "blockers": [
+      "player_role_and_team_tactical_role_importance_not_validated",
+      "minutes_and_starts_are_historical_participation_not_player_quality",
+      "player_to_team_outcome_impact_not_validated_prospectively",
+      "replacement_adjusted_impact_not_validated",
+      "official_starting_xi_and_role_evidence_not_available_in_retained_timeline",
+      "provider_upstream_independence_not_established",
+      "suspension_completeness_not_verified",
+      "missing_news_timestamps_prevent_complete_pre_kickoff_freshness_assessment"
+    ]
+  },
+  "guardrails": {
+    "natural_collection_performed": false,
+    "provider_requests_performed": 0,
+    "player_names_exported": false,
+    "free_text_injury_descriptions_exported": false,
+    "missing_values_imputed": false,
+    "null_injury_objects_marked_fit": false,
+    "absence_from_callup_marked_injured": false,
+    "model_weights_changed": false
+  }
+}
