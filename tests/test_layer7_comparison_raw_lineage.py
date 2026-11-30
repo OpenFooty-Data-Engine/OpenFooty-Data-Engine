@@ -104,6 +104,34 @@ class Layer7ComparisonRawLineageTests(unittest.TestCase):
             report = build_comparison_raw_lineage(ledger, [archive])
             self.assertEqual(report["fixtures"][0]["fixture_status"], "RAW_HASH_MISMATCH")
 
+    def test_period_specific_ledger_row_filters_other_period_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "archive"
+            item = {"key": "totalShots", "name": "Total shots", "kind": "value", "higherIs": "better",
+                    "home": {"display": "3", "value": 3, "total": None},
+                    "away": {"display": "11", "value": 11, "total": None}}
+            payload = {"data": {"periods": [
+                {"period": "all", "groups": [{"key": "matchOverview", "name": "Match overview", "items": [item]}]},
+                {"period": "period1", "groups": [{"key": "shots", "name": "Shots", "items": [item]}]},
+            ]}}
+            self._write_archive(archive, "51", payload)
+            raw_path = archive / "raw" / "fixture_statistics_51.raw"
+            raw_sha = __import__("hashlib").sha256(raw_path.read_bytes()).hexdigest()
+            ledger = root / "ledger.json"
+            ledger.write_text(json.dumps({"fixtures": [{
+                "provider_event_id": "51", "raw_sha256": raw_sha, "comparison_records": 1,
+                "comparison_record_detail_count": 1,
+                "metrics": [{"metric_key": "totalShots", "period": "period1",
+                             "provider": [3, 11], "official": [3, 11], "status": "EXACT"}]
+            }]}), encoding="utf-8")
+            row = build_comparison_raw_lineage(ledger, [archive])["fixtures"][0]["metric_rows"][0]
+            self.assertEqual(row["link_status"], "UNIQUE_VALUE_MATCH")
+            self.assertEqual(row["period"], "period1")
+            self.assertEqual(row["selected_raw_item"]["period"], "period1")
+            self.assertEqual(row["selected_raw_item"]["group_key"], "shots")
+            self.assertEqual(row["official_values"], [3, 11])
+
     def test_multiple_ledgers_keep_aggregate_only_rows_unlinked(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
