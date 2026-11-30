@@ -1,0 +1,221 @@
+"""Pure, offline evaluators for the explicitly transcribed RFEF Segunda rules.
+
+This module is not wired into ingestion, canonical standings, feature generation,
+training or prediction. It only evaluates supplied evidence and returns unresolved
+states whenever the rule text or required inputs do not decide an order.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Any
+
+
+def _number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def rank_segunda_two_club_tie(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Apply Article 17's two-club final-classification order."""
+    if len(rows) != 2:
+        return {"status": "INVALID_TWO_CLUB_INPUT", "ordered_team_ids": []}
+    if any(not isinstance(row, dict) for row in rows):
+        return {"status": "INVALID_TWO_CLUB_INPUT", "ordered_team_ids": []}
+    ids = [str(row.get("team_id") or "") for row in rows]
+    if not all(ids) or len(set(ids)) != 2:
+        return {"status": "INVALID_TEAM_IDENTITY", "ordered_team_ids": []}
+    fields = (
+        "head_to_head_goal_difference",
+        "overall_goal_difference",
+        "overall_goals_scored",
+        "fair_play_points",
+    )
+    if any(not all(_number(row.get(field)) for field in fields) for row in rows):
+        return {
+            "status": "UNRESOLVED_REQUIRED_TIE_BREAK_EVIDENCE_MISSING",
+            "ordered_team_ids": [],
+        }
+    ranked = sorted(
+        rows,
+        key=lambda row: (
+            -row["head_to_head_goal_difference"],
+            -row["overall_goal_difference"],
+            -row["overall_goals_scored"],
+            row["fair_play_points"],
+        ),
+    )
+    first_key = (
+        -ranked[0]["head_to_head_goal_difference"],
+        -ranked[0]["overall_goal_difference"],
+        -ranked[0]["overall_goals_scored"],
+        ranked[0]["fair_play_points"],
+    )
+    second_key = (
+        -ranked[1]["head_to_head_goal_difference"],
+        -ranked[1]["overall_goal_difference"],
+        -ranked[1]["overall_goals_scored"],
+        ranked[1]["fair_play_points"],
+    )
+    if first_key == second_key:
+        return {
+            "status": "NEUTRAL_VENUE_DECIDER_REQUIRED",
+            "ordered_team_ids": [],
+            "decider": "RFEF_DESIGNATED_NEUTRAL_VENUE_MATCH",
+        }
+    return {
+        "status": "ORDERED_BY_ARTICLE_17_TWO_CLUB_CRITERIA",
+        "ordered_team_ids": [str(row["team_id"]) for row in ranked],
+        "decider": None,
+    }
+
+
+def rank_segunda_multi_club_tie(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Apply the stated mini-table rule without inventing recursive behaviour."""
+    if len(rows) < 3 or any(not isinstance(row, dict) for row in rows):
+        return {"status": "INVALID_MULTI_CLUB_INPUT", "ordered_team_ids": []}
+    ids = [str(row.get("team_id") or "") for row in rows]
+    if not all(ids) or len(set(ids)) != len(ids):
+        return {"status": "INVALID_TEAM_IDENTITY", "ordered_team_ids": []}
+    if not all(_number(row.get("mini_table_points")) for row in rows):
+        return {
+            "status": "UNRESOLVED_MINI_TABLE_POINTS_MISSING",
+            "ordered_team_ids": [],
+        }
+    grouped: dict[float, list[dict[str, Any]]] = {}
+    for row in rows:
+        grouped.setdefault(float(row["mini_table_points"]), []).append(row)
+    if all(len(group) == 1 for group in grouped.values()):
+        ordered = sorted(rows, key=lambda row: -float(row["mini_table_points"]))
+        return {
+            "status": "ORDERED_BY_UNIQUE_MINI_TABLE_POINTS",
+            "ordered_team_ids": [str(row["team_id"]) for row in ordered],
+        }
+    tied_groups = [group for group in grouped.values() if len(group) > 1]
+    if len(tied_groups) != 1 or len(tied_groups[0]) != 2:
+        return {
+            "status": "UNRESOLVED_ARTICLE_17_MULTI_CLUB_MINI_TABLE_TIE",
+            "ordered_team_ids": [],
+        }
+    pair_result = rank_segunda_two_club_tie(tied_groups[0])
+    if pair_result["status"] != "ORDERED_BY_ARTICLE_17_TWO_CLUB_CRITERIA":
+        return {
+            "status": pair_result["status"],
+            "ordered_team_ids": [],
+            "decider": pair_result.get("decider"),
+        }
+    tied_ids = set(pair_result["ordered_team_ids"])
+    ordered_ids: list[str] = []
+    for points in sorted(grouped, reverse=True):
+        group = grouped[points]
+        if len(group) == 2:
+            ordered_ids.extend(pair_result["ordered_team_ids"])
+        else:
+            ordered_ids.append(str(group[0]["team_id"]))
+    if not tied_ids.issubset(set(ordered_ids)):
+        return {"status": "UNRESOLVED_ARTICLE_17_MULTI_CLUB_MINI_TABLE_TIE", "ordered_team_ids": []}
+    return {
+        "status": "ORDERED_BY_MINI_TABLE_THEN_TWO_CLUB_CRITERIA",
+        "ordered_team_ids": ordered_ids,
+    }
+
+
+def apply_explicit_points_deduction_events(
+    standings: list[dict[str, Any]],
+    events: list[dict[str, Any]],
+    *,
+    competition: str,
+    season: str,
+) -> dict[str, Any]:
+    """Apply only explicit, source-backed deduction events to supplied base points."""
+    if not competition or not season:
+        raise ValueError("exact competition and season are required")
+    if not isinstance(standings, list) or not isinstance(events, list):
+        raise ValueError("standings and events must be lists")
+    base: dict[str, float] = {}
+    for row in standings:
+        if not isinstance(row, dict):
+            raise ValueError("standings rows must be objects")
+        team_id = str(row.get("team_id") or "")
+        points = row.get("points_before_deductions")
+        if not team_id or team_id in base or not _number(points):
+            raise ValueError("standings require unique team IDs and numeric points_before_deductions")
+        base[team_id] = float(points)
+    deltas = {team_id: 0.0 for team_id in base}
+    counts = {team_id: 0 for team_id in base}
+    for event in events:
+        if not isinstance(event, dict):
+            raise ValueError("deduction events must be objects")
+        if event.get("competition") != competition or event.get("season") != season:
+            raise ValueError("deduction event competition/season scope mismatch")
+        team_id = str(event.get("team_id") or "")
+        delta = event.get("points_delta")
+        if team_id not in base or not isinstance(delta, int) or isinstance(delta, bool) or delta >= 0:
+            raise ValueError("deduction event requires a known team and negative integer points_delta")
+        if not event.get("decision_ref") or not event.get("source_url"):
+            raise ValueError("deduction event requires decision_ref and source_url")
+        effective_at = str(event.get("effective_at") or "")
+        try:
+            parsed = datetime.fromisoformat(effective_at.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError("deduction event effective_at must be ISO-8601") from exc
+        if parsed.tzinfo is None:
+            raise ValueError("deduction event effective_at must include a timezone")
+        deltas[team_id] += delta
+        counts[team_id] += 1
+    output = []
+    for row in standings:
+        team_id = str(row["team_id"])
+        output.append(
+            {
+                **row,
+                "explicit_deduction_points_delta": int(deltas[team_id]),
+                "deduction_events_applied": counts[team_id],
+                "points_after_explicit_deductions": base[team_id] + deltas[team_id],
+                "deduction_event_status": (
+                    "EXPLICIT_EVENTS_APPLIED" if counts[team_id] else "NO_EXPLICIT_EVENT_IN_INPUT"
+                ),
+                "absence_of_event_is_not_proof_of_no_deduction": True,
+            }
+        )
+    return {
+        "competition": competition,
+        "season": season,
+        "rows": output,
+        "policy": "EXPLICIT_SOURCE_BACKED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE",
+    }
+
+
+def classify_segunda_suspended_match(cause_resolved_within_24h: bool | None) -> dict[str, Any]:
+    """Return Article 31 timing treatment; never choose or schedule a new date."""
+    if cause_resolved_within_24h is True:
+        status = "CONTINUATION_WITHIN_24H_WINDOW_IF_POSSIBLE"
+    elif cause_resolved_within_24h is False:
+        status = "NEW_DATE_REQUIRES_LALIGA_DECISION_AFTER_HEARING_CLUBS_AND_RFEF"
+    else:
+        status = "POSTPONEMENT_TIMING_UNRESOLVED"
+    return {
+        "status": status,
+        "auto_schedule": False,
+        "article": 31,
+        "note": "Away team remains in or near the locality so play can resume within the following 24 hours if the cause ends.",
+    }
+
+
+def classify_segunda_table_scope(
+    competition: str, season: str, stage: str
+) -> dict[str, Any]:
+    """Keep regular league and promotion play-off tables in separate scopes."""
+    if competition != "Segunda División" or season != "2026/27":
+        return {"status": "UNKNOWN_COMPETITION_OR_SEASON_SCOPE", "table_scope": None}
+    if stage == "regular_league":
+        return {
+            "status": "VERIFIED_REGULAR_LEAGUE_SCOPE",
+            "table_scope": "SINGLE_REGULAR_TABLE_42_MATCHDAYS_HOME_AND_AWAY",
+            "promotion_playoff_positions": [3, 4, 5, 6],
+        }
+    if stage == "promotion_playoff":
+        return {
+            "status": "SEPARATE_PROMOTION_PLAYOFF_SCOPE",
+            "table_scope": "PROMOTION_PLAYOFF_NOT_REGULAR_LEAGUE_TABLE",
+            "promotion_playoff_positions": [3, 4, 5, 6],
+        }
+    return {"status": "UNKNOWN_STAGE_NOT_INFERRED", "table_scope": None}
