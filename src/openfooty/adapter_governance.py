@@ -8,7 +8,8 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime
+from uuid import UUID
 from typing import Any, Mapping
 
 GOVERNANCE_VERSION = "openfooty-adapter-governance-v1"
@@ -34,6 +35,17 @@ def _utc(value: Any, field: str) -> str:
         datetime.fromisoformat(text[:-1] + "+00:00")
     except ValueError as exc:
         raise GovernanceError(f"{field} must be a valid ISO-8601 timestamp") from exc
+    return text
+
+
+def _uuid(value: Any, field: str) -> str:
+    text = _text(value, field)
+    try:
+        parsed = str(UUID(text))
+    except (ValueError, AttributeError) as exc:
+        raise GovernanceError(f"{field} must be a canonical UUID") from exc
+    if parsed != text:
+        raise GovernanceError(f"{field} must use lowercase canonical UUID form")
     return text
 
 
@@ -86,14 +98,14 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
             _text(event.get("source_namespace"), context + ".source_namespace")
             _text(event.get("source_native_id"), context + ".source_native_id")
             _sha256(event.get("source_record_hash"), context + ".source_record_hash")
-            _text(event.get("canonical_id"), context + ".canonical_id")
+            _uuid(event.get("canonical_id"), context + ".canonical_id")
             _text(event.get("competition_id"), context + ".competition_id")
             _text(event.get("season_id"), context + ".season_id")
             _refs(event.get("evidence_refs"), context + ".evidence_refs")
             _text(event.get("rationale"), context + ".rationale")
             if entity_type == "fixture":
-                _text(event.get("home_canonical_team_id"), context + ".home_canonical_team_id")
-                _text(event.get("away_canonical_team_id"), context + ".away_canonical_team_id")
+                _uuid(event.get("home_canonical_team_id"), context + ".home_canonical_team_id")
+                _uuid(event.get("away_canonical_team_id"), context + ".away_canonical_team_id")
                 if event["home_canonical_team_id"] == event["away_canonical_team_id"]:
                     raise GovernanceError("fixture home and away canonical teams must differ")
                 _refs(event.get("stable_event_evidence_refs"), context + ".stable_event_evidence_refs")
@@ -127,7 +139,21 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
             new_id = event["replacement_decision_id"]
             if old_id not in proposals or new_id not in proposals or old_id == new_id:
                 raise GovernanceError("supersession must reference two distinct existing proposals")
-    approved = sum(row.get("event_type") == "approval" for row in reviews.values())
+    approved_proposals = [
+        proposals[key] for key, review in reviews.items()
+        if review.get("event_type") == "approval"
+    ]
+    approved_source_keys: set[tuple[str, str, str, str, str]] = set()
+    for proposal in approved_proposals:
+        key = (
+            proposal["entity_type"], proposal["source_namespace"],
+            proposal["source_native_id"], proposal["competition_id"],
+            proposal["season_id"],
+        )
+        if key in approved_source_keys:
+            raise GovernanceError("source identity has multiple approved canonical mappings")
+        approved_source_keys.add(key)
+    approved = len(approved_proposals)
     return {
         "valid": True,
         "event_count": len(events),
@@ -207,8 +233,8 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         if key in scope_keys:
             raise GovernanceError("duplicate source competition/season crosswalk key")
         scope_keys.add(key)
-        _text(row.get("canonical_competition_id"), "canonical_competition_id")
-        _text(row.get("canonical_season_id"), "canonical_season_id")
+        _uuid(row.get("canonical_competition_id"), "canonical_competition_id")
+        _uuid(row.get("canonical_season_id"), "canonical_season_id")
         _refs(row.get("evidence_refs"), "competition/season evidence_refs")
         if row.get("status") != "approved":
             raise GovernanceError("only approved competition/season links can be used")
@@ -226,7 +252,7 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         if key in team_keys:
             raise GovernanceError("duplicate exact source team crosswalk key")
         team_keys.add(key)
-        _text(row.get("canonical_team_id"), "canonical_team_id")
+        _uuid(row.get("canonical_team_id"), "canonical_team_id")
         _refs(row.get("evidence_refs"), "team evidence_refs")
         if row.get("status") != "approved" or row.get("proposer_id") == row.get("approver_id"):
             raise GovernanceError("team links require approved two-person review")
@@ -235,9 +261,9 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         _utc(row.get("approved_at_utc"), "team approved_at_utc")
     membership_keys: set[tuple[str, str, str]] = set()
     for row in memberships:
-        key = (_text(row.get("canonical_team_id"), "membership canonical_team_id"),
-               _text(row.get("canonical_competition_id"), "membership canonical_competition_id"),
-               _text(row.get("canonical_season_id"), "membership canonical_season_id"))
+        key = (_uuid(row.get("canonical_team_id"), "membership canonical_team_id"),
+               _uuid(row.get("canonical_competition_id"), "membership canonical_competition_id"),
+               _uuid(row.get("canonical_season_id"), "membership canonical_season_id"))
         if key in membership_keys:
             raise GovernanceError("duplicate canonical team/competition/season membership")
         membership_keys.add(key)
