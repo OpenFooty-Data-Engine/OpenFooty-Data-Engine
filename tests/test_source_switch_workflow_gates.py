@@ -396,8 +396,8 @@ def test_sportsapipro_status_does_not_veto_public_source_uses() -> None:
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["activity_permissions"]["training"] is True
     assert source["activity_permissions"]["prediction"] is True
-    assert source["activity_permissions"]["redistribution"] is True
-    assert source["activity_permissions"]["commercial_use"] is True
+    assert source["activity_permissions"]["redistribution"] is False
+    assert source["activity_permissions"]["commercial_use"] is False
     assert row["control"]["enabled"] is True
     assert row["control"]["status"] == "QUARANTINE_ONLY"
     assert row["control"]["activity_permissions"] == source["activity_permissions"]
