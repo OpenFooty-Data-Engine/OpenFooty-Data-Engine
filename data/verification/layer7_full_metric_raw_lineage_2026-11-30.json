@@ -639,7 +639,9 @@
     "Fixture 1059328 has three scalar yellow-card comparisons represented by one metric-family link; all three scalar statuses are preserved in the baseline detail recovery file.",
     "expectedGoals remains excluded from model semantic eligibility pending methodology equivalence.",
     "Eight historical snapshots.json summaries report zero entries despite raw bodies containing statistics; issue 1045 tracks root-cause analysis. No historical file was modified.",
-    "No metrics are activated for scoring, training or prediction."
+    "No metrics are activated for scoring, training or prediction.",
+    "The committed compact summary does not persist selected_raw_item or raw_candidates objects; the offline detail builder supports them, but a durable detailed output remains outstanding.",
+    "DataSportsAPI upstream publisher identity is unknown; independence from official comparison sources is not established."
   ],
   "period_group_selection_summary": {
     "metric_family_period_link_rows": 73,
