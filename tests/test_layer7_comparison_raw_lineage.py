@@ -104,6 +104,45 @@ class Layer7ComparisonRawLineageTests(unittest.TestCase):
             report = build_comparison_raw_lineage(ledger, [archive])
             self.assertEqual(report["fixtures"][0]["fixture_status"], "RAW_HASH_MISMATCH")
 
+    def test_multiple_ledgers_keep_aggregate_only_rows_unlinked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive_a, archive_b = root / "archive_a", root / "archive_b"
+            payload = {"data": {"periods": [
+                {"period": "all", "groups": [{"key": "matchOverview", "name": "Match overview", "items": [
+                    {"key": "passes", "name": "Passes", "kind": "value", "higherIs": "better",
+                     "home": {"display": "10", "value": 10, "total": None},
+                     "away": {"display": "8", "value": 8, "total": None}}
+                ]}]}
+            ]}}
+            self._write_archive(archive_a, "49", payload)
+            self._write_archive(archive_b, "50", payload)
+            raw_a = archive_a / "raw" / "fixture_statistics_49.raw"
+            raw_b = archive_b / "raw" / "fixture_statistics_50.raw"
+            sha_a = __import__("hashlib").sha256(raw_a.read_bytes()).hexdigest()
+            sha_b = __import__("hashlib").sha256(raw_b.read_bytes()).hexdigest()
+            ledger_a = root / "baseline.json"
+            ledger_b = root / "expanded.json"
+            ledger_a.write_text(json.dumps({"report_date": "2026-11-27", "fixtures": [{
+                "provider_event_id": "49", "raw_sha256": sha_a, "comparison_records": 2,
+                "metrics": []
+            }]}), encoding="utf-8")
+            ledger_b.write_text(json.dumps({"report_date": "2026-11-28", "fixtures": [{
+                "provider_event_id": "50", "raw_sha256": sha_b, "comparison_records": 1,
+                "metrics": [{"metric_key": "passes", "provider": [10, 8], "status": "EXACT"}]
+            }]}), encoding="utf-8")
+            report = build_comparison_raw_lineage(
+                [ledger_a, ledger_b], [archive_a, archive_b], [111, 222]
+            )
+            self.assertEqual(report["summary"]["COMPARISON_RECORDS_REPORTED"], 3)
+            self.assertEqual(report["summary"]["COMPARISON_ROWS_WITH_METRIC_DETAIL"], 1)
+            self.assertEqual(report["summary"]["COMPARISON_ROWS_WITHOUT_METRIC_DETAIL"], 2)
+            self.assertEqual(report["summary"]["RAW_ONLY_AGGREGATE_FIXTURE"], 1)
+            baseline = next(row for row in report["fixtures"] if row["provider_event_id"] == "49")
+            self.assertFalse(baseline["comparison_record_detail_available"])
+            self.assertEqual(baseline["comparison_records_reported"], 2)
+            self.assertEqual(baseline["metric_rows"], [])
+
     def test_actual_raw_hash_failure_blocks_metric_linking(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
