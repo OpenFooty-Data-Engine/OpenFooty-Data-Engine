@@ -2,8 +2,8 @@
 
 - Competition-season rows: 8
 - Confirmed official team memberships: 156
-- Identity-reviewed teams: 7
-- Identity-unreviewed teams: 149
+- Identity-reviewed teams: 20
+- Identity-unreviewed teams: 136
 - Approved provider API crosswalks: 0
 - Prediction-ready competition-seasons: 0
 
@@ -11,7 +11,7 @@
 |---|---|---:|---|---:|---:|
 | de-bundesliga | de-bundesliga:2026-27 | 18 | CONFIRMED | 0 | 18 |
 | eng-championship | eng-championship:2026-27 | 24 | CONFIRMED | 0 | 24 |
-| eng-pl | eng-pl:2026-27 | 20 | CONFIRMED | 0 | 20 |
+| eng-pl | eng-pl:2026-27 | 20 | CONFIRMED | 13 | 7 |
 | es-laliga | es-laliga:2026-27 | 20 | CONFIRMED | 3 | 17 |
 | fr-ligue-1 | fr-ligue-1:2026-27 | 18 | CONFIRMED | 0 | 18 |
 | it-serie-a | it-serie-a:2026-27 | 20 | CONFIRMED | 3 | 17 |
@@ -20,10 +20,13 @@
 
 ## Readiness decision
 
-All eight rows remain NOT EVALUATED / NOT PREDICTION READY. The catalogue proves official roster membership only. Layer 6–8 and tactical evidence is not competition-season-scoped, and no approved app-to-engine competition-season crosswalk exists.
+All eight rows remain NOT EVALUATED / NOT PREDICTION READY. The catalogue proves official roster membership and the separate identity-review ledger records 20 sporting-club profile decisions. Layer 6–8 and tactical evidence is still global or otherwise not scoped to these exact competition-season rows, and no approved app-to-engine competition-season crosswalk exists.
+
+Layer 6 official-rule text is verified for four current-season scopes and partially/final-classification verified for two more; zero of 13 provider standings snapshots is approved for canonical rule use. Provider equivalence and upstream publisher/as-of lineage remain unresolved.
 
 ## Safeguards
 
 - Membership confirmation is not canonical identity approval.
-- No name-only joins, provider crosswalk approvals, fixture promotion, prediction, training or ledger writes.
+- Sporting-club profile review does not establish legal-entity identity, national-association scope or provider upstream independence.
+- No name-only joins, provider API crosswalk approvals, fixture promotion, prediction, training or ledger writes.
 - No model-weight changes, imputation or missing-component redistribution.
