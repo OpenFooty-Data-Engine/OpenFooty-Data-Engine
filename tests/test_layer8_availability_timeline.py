@@ -6,6 +6,14 @@ from pathlib import Path
 from openfooty.layer8_availability_timeline import build_availability_timeline
 
 
+RETAINED_REPORT_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "layer8_availability_timeline_2026-11-30.json"
+)
+
+
 def _snapshot(snapshot_id, retrieved_at, players):
     return {
         "snapshot_id": snapshot_id,
@@ -179,6 +187,32 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
             self.assertEqual(
                 result["adjacent_comparisons"][0]["team_id_changed_players"], 1
             )
+
+    def test_retained_five_snapshot_summary_is_name_free_and_fail_closed(self):
+        report = json.loads(RETAINED_REPORT_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(report["summary"]["snapshot_count"], 5)
+        self.assertEqual(report["summary"]["unique_player_count"], 675)
+        self.assertEqual(report["summary"]["latest_player_count"], 675)
+        self.assertEqual(
+            report["summary"]["latest_missing_news_timestamp_count"], 275
+        )
+        self.assertEqual(
+            report["summary"]["latest_future_news_timestamp_count"], 0
+        )
+        self.assertEqual(len(report["adjacent_comparisons"]), 4)
+        self.assertEqual(
+            report["adjacent_comparisons"][-1]["status_changed_players"], 25
+        )
+        self.assertEqual(
+            report["adjacent_comparisons"][-1]["chance_next_round_changed_players"],
+            25,
+        )
+        serialized = json.dumps(report)
+        self.assertNotIn('"player_name":', serialized)
+        self.assertNotIn('"news":', serialized)
+        self.assertFalse(report["summary"]["availability_feature_activated"])
+        self.assertFalse(report["summary"]["player_to_team_impact_validated"])
+
 
     def test_model_readiness_stays_disabled(self):
         with tempfile.TemporaryDirectory() as temp_dir:
