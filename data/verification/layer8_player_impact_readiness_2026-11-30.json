@@ -37,7 +37,28 @@
     "missing_chance_value_count": null,
     "missing_chance_value_status": "NOT_REPORTED_AS_A_COUNT_IN_RETAINED_TIMELINE"
   },
-  "official_comparison": {},
+  "official_comparison": {
+    "aberdeen_positive_injury_records_correlated": 3,
+    "aberdeen_positive_injury_records_not_assessed": 4,
+    "liverpool_positive_injury_records_reviewed": 4,
+    "liverpool_provider_status_counts": {
+      "out": 2,
+      "dayToDay": 2
+    },
+    "liverpool_official_assessment_counts": {
+      "broad_long_term_recovery_corroboration": 1,
+      "official_ruled_out": 1,
+      "official_doubt_or_likely_unavailable": 1,
+      "official_injury_under_assessment": 1
+    },
+    "napoli_official_callup_names_matched": 19,
+    "napoli_injury_objects_absent_from_callup": 5,
+    "napoli_null_injury_objects_in_callup": 19,
+    "napoli_null_injury_objects_absent_from_callup": 7,
+    "wolves_positive_injury_records_correlated": 1,
+    "wolves_null_injury_records_contradicted_by_official_update": 1,
+    "wolves_other_null_records_not_assessed": 26
+  },
   "impact_methodology_contract": {
     "availability_status": {
       "provider_status_is_preserved_as_raw_code": true,
