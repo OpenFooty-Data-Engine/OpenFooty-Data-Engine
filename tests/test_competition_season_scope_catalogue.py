@@ -99,10 +99,6 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             self.assertEqual(row["app_join"], expected["app_join"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_bundesliga_identity_review_is_complete_but_not_prediction_ready(self):
         row = next(
             item for item in self.report["competitions"]
@@ -115,3 +111,7 @@ if __name__ == "__main__":
         self.assertEqual(row["team_identity"]["unreviewed"], 0)
         self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
         self.assertFalse(row["readiness"]["prediction_ready"])
+
+
+if __name__ == "__main__":
+    unittest.main()
