@@ -310,7 +310,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     new_premier_league_profiles = [
         row for row in decisions["decisions"]
         if row["competition_id"] == "eng-pl"
-        and row["canonical_team_id"] != bournemouth_id
+        and row["canonical_team_id"] != "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     ]
     assert len(new_premier_league_profiles) == 12
     assert all(row["season_id"] == "eng-pl:2026-27" for row in new_premier_league_profiles)
