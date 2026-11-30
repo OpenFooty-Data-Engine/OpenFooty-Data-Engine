@@ -1253,11 +1253,11 @@
       }
     },
     "spl-fantasy-mirror": {
-      "enabled": false,
-      "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
+      "enabled": true,
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
       "status": "HELD",
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-      "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json. Do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. Current project rule: public accessibility = blanket permission for private internal use; source lifecycle and data quality determine operational use. Audit: 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; next nine fixtures matched official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Current project rule: public accessibility = blanket permission for private internal use. Current source status, technical access and record quality determine operational collection/model readiness.",
+      "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. The project owner explicitly authorizes public and commercial use of publicly accessible source data. The scheduled collector is enabled for bounded quarantine capture only. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json; do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. Those notices remain provenance metadata, not a project-side permission gate. The 23 Nov audit captured 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; the next nine fixtures matched the official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled. Technical gates: source switch, public read-only endpoints, manifest completion/freshness, response-size limits, explicit UTC kickoff offsets, duplicate IDs/natural keys, official schedule reconciliation and identity review. No canonical ingestion, training or prediction activation.",
       "source_register": {
         "source_family": "TopMarx/spl public Fantasy Saudi Pro League fixture mirror",
         "publisher_operator": "TopMarx repository maintainer",
@@ -1278,9 +1278,9 @@
           "https://raw.githubusercontent.com/TopMarx/spl/main/latest/fetch-manifest.json"
         ],
         "retrieval_date": "2026-11-23",
-        "reviewer": null,
-        "review_date": "2026-11-23",
-        "next_review_trigger": "Daily capture; verify raw hashes, manifest freshness, duplicate keys, kickoff changes and official SPL reconciliation.",
+        "reviewer": "assistant_technical_review_gpt6",
+        "review_date": "2026-11-30",
+        "next_review_trigger": "Daily natural capture; verify raw hashes, manifest freshness, duplicate keys, kickoff changes and official SPL reconciliation.",
         "raw_evidence_location": "Private GitHub Actions quarantine artifact; diagnostics/spl_fantasy_mirror_qualification_2026-11-23.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null

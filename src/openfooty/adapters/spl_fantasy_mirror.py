@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from ..source_control import require_source_operation
+from ..source_control import require_source_operation, source_permission_snapshot
 
 SOURCE_ID = "spl-fantasy-mirror"
 BASE = "https://raw.githubusercontent.com/TopMarx/spl/main"
@@ -44,6 +44,32 @@ def _request(url: str, *, opener=urlopen) -> tuple[bytes, dict]:
     if not body:
         raise ValueError(f"Empty response from {url}")
     return body, headers
+
+
+def _manifest_freshness(manifest: dict, *, retrieved_at: datetime) -> dict:
+    raw = manifest.get("last_run")
+    if not isinstance(raw, str) or not raw.strip():
+        return {"status": "unknown", "last_run_utc": None, "age_hours": None}
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return {"status": "invalid", "last_run_utc": raw, "age_hours": None}
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return {"status": "invalid", "last_run_utc": raw, "age_hours": None}
+    age_hours = (
+        retrieved_at.astimezone(timezone.utc) - parsed.astimezone(timezone.utc)
+    ).total_seconds() / 3600
+    if age_hours < 0:
+        status = "invalid"
+    elif age_hours <= 24:
+        status = "fresh"
+    else:
+        status = "stale"
+    return {
+        "status": status,
+        "last_run_utc": parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "age_hours": round(age_hours, 3),
+    }
 
 
 def _bool(value: str, field: str) -> bool:
@@ -118,6 +144,10 @@ def collect(output_dir: str | Path, *, opener=urlopen, retrieved_at: datetime | 
     manifest = json.loads(manifest_bytes.decode("utf-8"))
     if manifest.get("season") != 2026:
         raise ValueError("SPL manifest is not for the configured 2026/27 season")
+    if manifest.get("completed") is not True:
+        raise ValueError("SPL manifest does not confirm a completed source fetch")
+    manifest_freshness = _manifest_freshness(manifest, retrieved_at=retrieved_at)
+    permissions = source_permission_snapshot(SOURCE_ID)
     fixtures = normalize_rows(csv_bytes.decode("utf-8-sig"), retrieved_at=retrieved_at)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -135,6 +165,14 @@ def collect(output_dir: str | Path, *, opener=urlopen, retrieved_at: datetime | 
         },
         "response_headers": {"fixtures": csv_headers, "manifest": manifest_headers},
         "manifest": manifest,
+        "manifest_freshness": manifest_freshness,
+        "project_use_permission_snapshot": permissions,
+        "redistribution_authorized": permissions["activity_permissions"]["redistribution"],
+        "commercial_use_authorized": permissions["activity_permissions"]["commercial_use"],
+        "redistribution_performed": False,
+        "analytics_performed": False,
+        "training_performed": False,
+        "prediction_performed": False,
         "fixture_count": len(fixtures),
         "future_dated_candidate_count": sum(row["future_dated_candidate"] for row in fixtures),
         "finished_count": sum(row["finished"] for row in fixtures),
@@ -160,6 +198,9 @@ def collect(output_dir: str | Path, *, opener=urlopen, retrieved_at: datetime | 
         "canonical_ingestion": False,
         "training_use": False,
         "prediction_use": False,
+        "manifest_freshness": manifest_freshness,
+        "redistribution_authorized": permissions["activity_permissions"]["redistribution"],
+        "commercial_use_authorized": permissions["activity_permissions"]["commercial_use"],
     }
 
 

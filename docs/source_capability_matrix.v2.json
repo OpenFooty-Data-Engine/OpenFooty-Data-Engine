@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-30T04:45:00Z",
+  "generated_at_utc": "2026-11-30T05:02:59Z",
   "baseline_ref": "main",
-  "baseline_commit": "ff5318c9ac58dc97ec87f635a4de54d3b096cfd8",
+  "baseline_commit": "c7045678893bbe81492517aae536fae9255053cd",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -3828,9 +3828,9 @@
       "source_id": "spl-fantasy-mirror",
       "source_type": "public_github_fixture_mirror",
       "control": {
-        "enabled": false,
+        "enabled": true,
         "status": "HELD",
-        "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -3889,7 +3889,13 @@
           "Mirror declares Fantasy SPL API upstream but has no row-level upstream lineage.",
           "Manifest timestamp is 21-Nov; freshness requires repeated capture.",
           "Only fixtures.csv and fetch-manifest.json are collected; no player/manager data."
-        ]
+        ],
+        "latest_owner_authorization_update_2026_11_30": {
+          "decision": "owner_authorized_public_and_commercial_use",
+          "source_switch_enabled": true,
+          "collection_scope": "fixtures CSV and fetch manifest only",
+          "operational_boundary": "quarantine_only; no canonical ingestion, training or prediction activation"
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/spl_fantasy_mirror.py",
