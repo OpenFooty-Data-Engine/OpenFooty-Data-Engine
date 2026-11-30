@@ -1,0 +1,624 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-27",
+  "purpose": "Recovered per-metric comparison details from the original retained 27 November official audit reports; no new source calls.",
+  "source_reports": [
+    {
+      "path": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+      "git_blob_sha": "3e73a9c8a4661e09978eb79fda1d4693f950573c"
+    },
+    {
+      "path": "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json",
+      "git_blob_sha": "ed1ee697e06e3912d1ffe9a0b72acd2cc16503a6"
+    },
+    {
+      "path": "data/verification/datasportsapi_st_pauli_bochum_yellow_card_audit_2026-11-27.json",
+      "git_blob_sha": "4e99274409374e14f45794d87f7b912422a25d4e"
+    },
+    {
+      "path": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+      "git_blob_sha": "2027074c88558c6d9a7575ee97910bdbe199ffe9"
+    },
+    {
+      "path": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+      "git_blob_sha": "9356b685b83848c9473ff2ad8464b51fdb1e83b9"
+    },
+    {
+      "path": "data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json",
+      "git_blob_sha": "15c7b6b928f356f6e790d29f1f943c19d9a456bd"
+    }
+  ],
+  "fixtures": [
+    {
+      "competition": "Premier League",
+      "provider_event_id": "201329",
+      "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "comparison_records": 8,
+      "comparison_record_detail_count": 8,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+        "data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "totalShots",
+          "period": "period1",
+          "comparison_scope": "home_away",
+          "provider": [
+            3,
+            11
+          ],
+          "official": [
+            3,
+            11
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": "period1",
+          "comparison_scope": "home_away",
+          "provider": [
+            0,
+            3
+          ],
+          "official": [
+            0,
+            3
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "totalShots",
+          "period": "period2",
+          "comparison_scope": "home_away",
+          "provider": [
+            9,
+            2
+          ],
+          "official": [
+            9,
+            2
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": "period2",
+          "comparison_scope": "home_away",
+          "provider": [
+            3,
+            1
+          ],
+          "official": [
+            3,
+            1
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "totalShots",
+          "period": "all",
+          "comparison_scope": "home_away",
+          "provider": [
+            12,
+            13
+          ],
+          "official": [
+            12,
+            13
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": "all",
+          "comparison_scope": "home_away",
+          "provider": [
+            3,
+            4
+          ],
+          "official": [
+            3,
+            4
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "period": null,
+          "comparison_scope": "MATCH_TOTAL_ONLY",
+          "provider": [
+            3,
+            3
+          ],
+          "official_total": 6,
+          "provider_total": 6,
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "saves",
+          "period": null,
+          "comparison_scope": "MATCH_TOTAL_ONLY",
+          "provider": [
+            2,
+            1
+          ],
+          "official_total": 3,
+          "provider_total": 3,
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        }
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "provider_event_id": "237089",
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "comparison_records": 6,
+      "comparison_record_detail_count": 6,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            64,
+            36
+          ],
+          "official": [
+            63.7,
+            36.3
+          ],
+          "status": "ROUNDED",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "MATCH_AFTER_OFFICIAL_PERCENT_ROUNDED_TO_INTEGER"
+        },
+        {
+          "metric_key": "totalShots",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            24,
+            8
+          ],
+          "official": [
+            24,
+            8
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            4,
+            13
+          ],
+          "official": [
+            4,
+            13
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            1,
+            2
+          ],
+          "official": [
+            1,
+            2
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "offsides",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            2,
+            3
+          ],
+          "official": [
+            2,
+            3
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            8,
+            3
+          ],
+          "official": [
+            8,
+            3
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        }
+      ]
+    },
+    {
+      "competition": "Serie A",
+      "provider_event_id": "236699",
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "comparison_records": 7,
+      "comparison_record_detail_count": 7,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            53,
+            47
+          ],
+          "official": [
+            51,
+            49
+          ],
+          "status": "CONFLICT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "CONFLICT"
+        },
+        {
+          "metric_key": "expectedGoals",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            1.74,
+            0.53
+          ],
+          "official": [
+            1.72,
+            0.63
+          ],
+          "status": "CONFLICT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "CONFLICT",
+          "semantic_eligibility": "excluded_methodology"
+        },
+        {
+          "metric_key": "totalShots",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            22,
+            12
+          ],
+          "official": [
+            23,
+            11
+          ],
+          "status": "CONFLICT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "CONFLICT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            10,
+            2
+          ],
+          "official": [
+            10,
+            2
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "saves",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            2,
+            9
+          ],
+          "official": [
+            2,
+            9
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            8,
+            5
+          ],
+          "official": [
+            8,
+            5
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            13,
+            8
+          ],
+          "official": [
+            13,
+            8
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        }
+      ]
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider_event_id": "1085943",
+      "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "comparison_records": 4,
+      "comparison_record_detail_count": 4,
+      "source_reports": [
+        "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            48,
+            52
+          ],
+          "official": [
+            48,
+            52
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            7,
+            4
+          ],
+          "official": [
+            7,
+            4
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            17,
+            14
+          ],
+          "official": [
+            17,
+            14
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            6,
+            4
+          ],
+          "official": [
+            6,
+            4
+          ],
+          "status": "EXACT",
+          "source_report": "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        }
+      ]
+    },
+    {
+      "competition": "2. Bundesliga",
+      "provider_event_id": "1059328",
+      "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "comparison_records": 3,
+      "comparison_record_detail_count": 3,
+      "source_reports": [
+        "data/verification/datasportsapi_st_pauli_bochum_yellow_card_audit_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "yellowCards",
+          "period": null,
+          "comparison_scope": "home_away_and_match_total",
+          "provider": [
+            3,
+            2
+          ],
+          "official": [
+            4,
+            1
+          ],
+          "status": "CONFLICT",
+          "source_report": "data/verification/datasportsapi_st_pauli_bochum_yellow_card_audit_2026-11-27.json",
+          "source_comparison_label": "PASS_TOTAL_WITH_TEAM_SPLIT_CONFLICT",
+          "comparison_scalar_details": [
+            {
+              "scope": "home_team",
+              "provider": 3,
+              "official": 4,
+              "status": "CONFLICT"
+            },
+            {
+              "scope": "away_team",
+              "provider": 2,
+              "official": 1,
+              "status": "CONFLICT"
+            },
+            {
+              "scope": "match_total",
+              "provider": 5,
+              "official": 5,
+              "status": "EXACT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "competition": "LaLiga Hypermotion",
+      "provider_event_id": "1065000",
+      "raw_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "comparison_records": 5,
+      "comparison_record_detail_count": 5,
+      "source_reports": [
+        "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json"
+      ],
+      "metrics": [
+        {
+          "metric_key": "totalShots",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            10,
+            10
+          ],
+          "official": [
+            10,
+            10
+          ],
+          "status": "EXACT",
+          "source_report": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            2,
+            2
+          ],
+          "official": [
+            2,
+            2
+          ],
+          "status": "EXACT",
+          "source_report": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "passes",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            373,
+            460
+          ],
+          "official": [
+            372,
+            460
+          ],
+          "status": "CONFLICT",
+          "source_report": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+          "source_comparison_label": "NUMERIC_CONFLICT"
+        },
+        {
+          "metric_key": "fouls",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            16,
+            10
+          ],
+          "official": [
+            16,
+            10
+          ],
+          "status": "EXACT",
+          "source_report": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "period": null,
+          "comparison_scope": "home_away",
+          "provider": [
+            8,
+            5
+          ],
+          "official": [
+            8,
+            5
+          ],
+          "status": "EXACT",
+          "source_report": "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json",
+          "source_comparison_label": "EXACT"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "fixtures": 6,
+    "comparison_records": 33,
+    "metric_link_rows": 31
+  }
+}

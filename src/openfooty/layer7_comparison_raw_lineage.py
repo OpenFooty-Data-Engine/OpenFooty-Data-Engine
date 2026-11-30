@@ -44,7 +44,7 @@ def _raw_item_count(raw_payload: dict[str, Any]) -> int:
     return count
 
 
-def _raw_candidates(raw_payload: dict[str, Any], metric_key: str) -> list[dict[str, Any]]:
+def _raw_candidates(raw_payload: dict[str, Any], metric_key: str, period_filter: str | None = None) -> list[dict[str, Any]]:
     data = raw_payload.get("data")
     data_items = data if isinstance(data, list) else [data] if isinstance(data, dict) else []
     candidates: list[dict[str, Any]] = []
@@ -53,6 +53,8 @@ def _raw_candidates(raw_payload: dict[str, Any], metric_key: str) -> list[dict[s
             continue
         for period in data_item.get("periods", []) or []:
             if not isinstance(period, dict):
+                continue
+            if period_filter is not None and period.get("period") != period_filter:
                 continue
             for group in period.get("groups", []) or []:
                 if not isinstance(group, dict):
@@ -184,7 +186,7 @@ def build_comparison_raw_lineage(
             if comparison_records is None:
                 comparison_records = len(metrics)
             comparison_records = int(comparison_records or 0)
-            detail_count = len(metrics)
+            detail_count = int(fixture.get("comparison_record_detail_count", len(metrics)) or 0)
             totals["COMPARISON_RECORDS_REPORTED"] += comparison_records
             totals["COMPARISON_ROWS_WITH_METRIC_DETAIL"] += detail_count
             totals["COMPARISON_ROWS_WITHOUT_METRIC_DETAIL"] += max(0, comparison_records - detail_count)
@@ -263,7 +265,7 @@ def build_comparison_raw_lineage(
             for metric in metrics:
                 key = str(metric.get("metric_key") or "")
                 provider_pair = _numeric_pair(metric.get("provider"))
-                candidates = _raw_candidates(raw["payload"], key)
+                candidates = _raw_candidates(raw["payload"], key, metric.get("period"))
                 matching = []
                 for candidate in candidates:
                     home_value = candidate["home"]["value"]
@@ -281,9 +283,19 @@ def build_comparison_raw_lineage(
                     match_status = "METRIC_KEY_NOT_IN_RAW"
 
                 totals[match_status] += 1
+                totals["METRIC_LINK_ROWS"] += 1
                 fixture_row["metric_rows"].append({
                     "metric_key": key,
+                    "period": metric.get("period"),
+                    "comparison_scope": metric.get("comparison_scope"),
                     "ledger_provider_values": metric.get("provider"),
+                    "official_values": metric.get("official"),
+                    "provider_total": metric.get("provider_total"),
+                    "official_total": metric.get("official_total"),
+                    "comparison_scalar_details": metric.get("comparison_scalar_details"),
+                    "source_report": metric.get("source_report"),
+                    "source_comparison_label": metric.get("source_comparison_label"),
+                    "semantic_eligibility": metric.get("semantic_eligibility"),
                     "ledger_comparison_status": metric.get("status"),
                     "raw_candidate_count": len(candidates),
                     "value_matching_candidate_count": len(matching),
