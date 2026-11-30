@@ -144,10 +144,10 @@ The production decision remains **NOT PREDICTION READY**. This revision reconcil
 ### Team identity
 
 - 156 canonical teams and 156 confirmed memberships.
-- Eight sporting-club identities evidence-reviewed; 148 remain unreviewed.
-- 164 source links, 16 approved at sporting-club identity scope, and eight accepted official display aliases.
+- Ten sporting-club identities evidence-reviewed; 146 remain unreviewed.
+- 166 source links, 20 approved at sporting-club identity scope, and ten accepted official display aliases.
 - Zero provider API links approved; 53 official profile references remain unmatched.
-- AFC Bournemouth was reviewed as a sporting-club identity and official display alias only. Country/association scope and legal-entity identity remain unresolved.
+- AFC Bournemouth, Arsenal FC and Aston Villa FC were reviewed as sporting-club identities and official display aliases only. Country/association scope and legal-entity identity remain unresolved.
 
 ### Layer 6 — per-snapshot lineage and as-of
 
