@@ -53,11 +53,11 @@
   },
   "summary": {
     "competition_snapshots": 13,
-    "verified_current_rule_scopes": 2,
+    "verified_current_rule_scopes": 4,
     "partial_or_final_only_current_rule_scopes": 2,
     "prior_season_only": 1,
     "current_document_located_content_unretrieved": 2,
-    "not_verified": 5,
+    "not_verified": 3,
     "canonical_rule_eligible": 0,
     "upstream_publisher_known": false,
     "official_publisher_as_of_known": false,
@@ -71,7 +71,9 @@
     "Serie A 2026/27 Section 9 contains multi-team mini-table criteria and special title and 17th/18th playoffs; the provider's generic tie-break string is incomplete.",
     "RFEF Circular 84 Article 17 provides different two-team and multi-team tie-break sequences for Segunda. The provider's generic string omits fair-play and neutral-match criteria.",
     "The RFEF Circular 84 local transcription covers the Segunda provisions. Do not transfer those rules to Primera by assumption.",
-    "No competition in this adjudication is approved for canonical standings-rule use yet; the official rule and exact temporal application must both be complete."
+    "No competition in this adjudication is approved for canonical standings-rule use yet; the official rule and exact temporal application must both be complete.",
+    "The 2026/27 UEFA Europa League and Conference League regulations, Article 18, use ten league-phase tie-break criteria. The provider summary contains only the first five and is incomplete.",
+    "UEFA Articles 27 and 28 provide current rescheduling and suspended-match completion rules; Article 18 applies after league-phase completion, not as a complete mid-phase tie-break."
   ],
   "competitions": [
     {
@@ -536,20 +538,35 @@
         "Playoffs",
         "Qualification Playoffs"
       ],
-      "official_rule_status": "NOT_VERIFIED",
-      "official_rule_source": null,
-      "official_rule_url": null,
-      "official_rule_scope": "No current 2026/27 UEFA league-phase tie-break regulation extracted.",
-      "official_rule_criteria": [],
-      "in_season_semantics": "NOT_VERIFIED",
-      "deduction_semantics": "NOT_VERIFIED",
-      "postponement_semantics": "NOT_VERIFIED",
-      "split_group_semantics": "NOT_VERIFIED",
-      "provider_rule_equivalence": "NOT_VERIFIED",
-      "provider_rule_equivalence_note": "Provider tie-break metadata is not treated as official UEFA regulation.",
-      "official_rule_scope_complete": false,
+      "official_rule_status": "VERIFIED_CURRENT_SEASON",
+      "official_rule_source": "UEFA Conference League Regulations 2026/27, Articles 18, 27 and 28 (enforcement dates 29 July 2026 / 1 March 2026)",
+      "official_rule_url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-18-Equality-of-points-league-phase-Online?contentId=d~m2tmtG82UhZujMH0i~aQ",
+      "official_rule_scope": "2026/27 league-phase final ranking and rescheduling/completion of suspended matches.",
+      "official_rule_criteria": [
+        "Superior goal difference in the league phase",
+        "Higher number of goals scored in the league phase",
+        "Higher number of away goals scored in the league phase",
+        "Higher number of wins in the league phase",
+        "Higher number of away wins in the league phase",
+        "Higher number of points obtained collectively by league-phase opponents",
+        "Superior collective goal difference of league-phase opponents",
+        "Higher number of goals scored collectively by league-phase opponents",
+        "Lower disciplinary points total: yellow card 1, red card 3, dismissal for two yellows in one match 3",
+        "Higher club coefficient"
+      ],
+      "in_season_semantics": "Article 18 applies on completion of the league-phase matches. Mid-phase standings remain provisional; the full tie-break sequence is not applied until the league phase is complete.",
+      "deduction_semantics": "No league-table points deduction is specified by Article 18. Its disciplinary-points criterion counts cards only for tie-breaking: yellow 1, red 3, dismissal for two yellows in one match 3.",
+      "postponement_semantics": "Article 27: if a match cannot start or cannot be completed on matchday, the full or remaining match time is normally played the next day; if that is impossible, UEFA fixes a new date. Article 28 governs continuation of suspended matches, including eligible player lists, retained sanctions and restart position.",
+      "split_group_semantics": "A single league-phase ranking table; Article 18 governs equality across the league phase.",
+      "provider_rule_equivalence": "INCOMPLETE",
+      "provider_rule_equivalence_note": "The provider summary includes only the first five criteria and omits opponent-points, opponents' collective goal difference, opponents' goals, disciplinary points and club coefficient.",
+      "official_rule_scope_complete": true,
       "canonical_rule_eligible": false,
-      "canonical_rule_blocker": "No complete current-season official-rule and per-tie temporal evidence package has been approved for canonical standings interpretation."
+      "canonical_rule_blocker": "Provider tie-break metadata omits official criteria 6–10, and the retained snapshot is mid-phase rather than a completed league-phase ranking.",
+      "official_rule_supporting_urls": [
+        "https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-27-Rescheduling-of-matches-Online?contentId=i3Ttkw4aFF2NlRjOQDb3yw",
+        "https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-28-Completion-of-suspended-matches-Online?contentId=JPk7Ltwo5tad5wvXjGvc~Q"
+      ]
     },
     {
       "competition": "UEFA Europa League",
@@ -571,20 +588,35 @@
         "Playoffs",
         "Qualification Playoffs"
       ],
-      "official_rule_status": "NOT_VERIFIED",
-      "official_rule_source": null,
-      "official_rule_url": null,
-      "official_rule_scope": "No current 2026/27 UEFA league-phase tie-break regulation extracted.",
-      "official_rule_criteria": [],
-      "in_season_semantics": "NOT_VERIFIED",
-      "deduction_semantics": "NOT_VERIFIED",
-      "postponement_semantics": "NOT_VERIFIED",
-      "split_group_semantics": "NOT_VERIFIED",
-      "provider_rule_equivalence": "NOT_VERIFIED",
-      "provider_rule_equivalence_note": "Provider tie-break metadata is not treated as official UEFA regulation.",
-      "official_rule_scope_complete": false,
+      "official_rule_status": "VERIFIED_CURRENT_SEASON",
+      "official_rule_source": "UEFA Europa League Regulations 2026/27, Articles 18, 27 and 28 (enforcement dates 29 July 2026 / 1 March 2026)",
+      "official_rule_url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-18-Equality-of-points-league-phase-Online?contentId=d~m2tmtG82UhZujMH0i~aQ",
+      "official_rule_scope": "2026/27 league-phase final ranking and rescheduling/completion of suspended matches.",
+      "official_rule_criteria": [
+        "Superior goal difference in the league phase",
+        "Higher number of goals scored in the league phase",
+        "Higher number of away goals scored in the league phase",
+        "Higher number of wins in the league phase",
+        "Higher number of away wins in the league phase",
+        "Higher number of points obtained collectively by league-phase opponents",
+        "Superior collective goal difference of league-phase opponents",
+        "Higher number of goals scored collectively by league-phase opponents",
+        "Lower disciplinary points total: yellow card 1, red card 3, dismissal for two yellows in one match 3",
+        "Higher club coefficient"
+      ],
+      "in_season_semantics": "Article 18 applies on completion of the league-phase matches. Mid-phase standings remain provisional; the full tie-break sequence is not applied until the league phase is complete.",
+      "deduction_semantics": "No league-table points deduction is specified by Article 18. Its disciplinary-points criterion counts cards only for tie-breaking: yellow 1, red 3, dismissal for two yellows in one match 3.",
+      "postponement_semantics": "Article 27: if a match cannot start or cannot be completed on matchday, the full or remaining match time is normally played the next day; if that is impossible, UEFA fixes a new date. Article 28 governs continuation of suspended matches, including eligible player lists, retained sanctions and restart position.",
+      "split_group_semantics": "A single league-phase ranking table; Article 18 governs equality across the league phase.",
+      "provider_rule_equivalence": "INCOMPLETE",
+      "provider_rule_equivalence_note": "The provider summary includes only the first five criteria and omits opponent-points, opponents' collective goal difference, opponents' goals, disciplinary points and club coefficient.",
+      "official_rule_scope_complete": true,
       "canonical_rule_eligible": false,
-      "canonical_rule_blocker": "No complete current-season official-rule and per-tie temporal evidence package has been approved for canonical standings interpretation."
+      "canonical_rule_blocker": "Provider tie-break metadata omits official criteria 6–10, and the retained snapshot is mid-phase rather than a completed league-phase ranking.",
+      "official_rule_supporting_urls": [
+        "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-27-Rescheduling-of-matches-Online?contentId=i3Ttkw4aFF2NlRjOQDb3yw",
+        "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-28-Completion-of-suspended-matches-Online?contentId=JPk7Ltwo5tad5wvXjGvc~Q"
+      ]
     }
   ]
 }
