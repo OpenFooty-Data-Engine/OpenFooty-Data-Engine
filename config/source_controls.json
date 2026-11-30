@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source switches gate new network retrieval only; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
+  "description": "Project owner authorizes redistribution and commercial use of publicly accessible source material, in addition to blanket internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The project-level authorization applies only where public_access_evidence is recorded. Source switches, explicit excluded_operations, technical access controls, source availability and record-level data-quality gates remain enforced; no access-control bypass is permitted.",
   "sources": {
     "11footy": {
       "enabled": false,
@@ -2466,5 +2466,10 @@
   "global": {
     "enabled": true,
     "description": "Public visibility is blanket permission for all intended project uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. Credentialed sources require explicit owner_authorized_use and already-configured credentials. Explicit excluded_operations, network switches and technical access controls remain enforceable. Record-level data quality, provenance, identity, lifecycle and feature validation determine promotion."
+  },
+  "project_owner_public_use_authorization": {
+    "authorized": true,
+    "authorization_date": "2026-11-30",
+    "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
   }
 }
