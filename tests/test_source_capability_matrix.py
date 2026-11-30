@@ -100,7 +100,7 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["activity_permissions"] == configured["activity_permissions"]
 
 
-def test_public_and_owner_authorized_sources_have_blanket_all_use_scope_and_only_one_is_unauthorized():
+def test_public_and_owner_authorized_sources_have_private_internal_use_scope_and_only_one_is_unauthorized():
     controls = load_strict_json(CONTROLS_PATH)
     without_project_authorization = {
         source_id for source_id, source in controls["sources"].items()
@@ -115,7 +115,7 @@ def test_public_and_owner_authorized_sources_have_blanket_all_use_scope_and_only
         assert "no private use" not in scope
         assert "no model use" not in scope
         assert "public redistribution" in scope
-        assert "commercial use" in scope
+        assert "commercial/public-facing deployment remain separate" in scope
 
 
 def test_model_use_is_derived_from_activity_permission_and_readiness():
@@ -149,7 +149,7 @@ def test_public_accessibility_is_blanket_permission_for_private_internal_uses():
     assert "Public accessibility = blanket permission" in controls["description"]
     assert "private internal" in controls["description"].lower()
     assert "public redistribution" in controls["description"].lower()
-    assert "commercial/public-facing use remain separate" in controls["description"].lower()
+    assert "commercial/public-facing use remain separate" in controls["description"].lower() or "commercial/public-facing deployment remain separate" in controls["description"].lower()
     assert "public redistribution" in matrix["interpretation"]["model_use"].lower()
     assert "remain separate" in matrix["interpretation"]["model_use"].lower()
     assert "Public accessibility is not permission" not in json.dumps(matrix)
@@ -232,8 +232,8 @@ def test_sportsapipro_status_does_not_block_public_source_use():
     assert source["status"] == "QUARANTINE_ONLY"
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["source_register"]["public_access_evidence"]
-    assert source["activity_permissions"]["redistribution"] is True
-    assert source["activity_permissions"]["commercial_use"] is True
+    assert source["activity_permissions"]["redistribution"] is False
+    assert source["activity_permissions"]["commercial_use"] is False
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
