@@ -110,3 +110,10 @@ The new machine-readable report records, for every comparison-registry metric, r
 This resolves structural ambiguity about where duplicate provider keys occur, but **does not resolve the 22 ambiguous comparison links** or prove official semantic equivalence. No item was selected or deduplicated, and no metric became model-eligible.
 
 Source: `data/verification/layer7_raw_item_scope_summary_2026-11-30.json`.
+
+
+## Official-source lineage review — 30 November 2026
+
+A public-source review now maps official statistics publishers/providers for all nine competitions in the retained comparison sample. The evidence is scope-qualified: Premier League, Championship and Saudi Pro League have official Opta/Stats Perform relationships; La Liga's Opta statement is limited to 2025/26 Fantasy performance metrics; Serie A's official 2026/27 match report names Kama, Hawk-Eye, Math and Sport; Ligue 1's Opta relationship is historical and its 2023/24 report anticipated contract end; LaLiga Hypermotion, Serie B and the base 2. Bundesliga match-statistics provider remain unidentified. AWS is recorded only for Bundesliga Match Facts, not as the base statistics collector.
+
+The reviewed DataSportsAPI public documentation does not identify its upstream event-data collector. Therefore independence remains unresolved for all nine competitions. No comparison is promoted to independent corroboration and no metric is made model-eligible. See `data/verification/layer7_official_source_lineage_2026-11-30.json` and `docs/verification/LAYER7_OFFICIAL_SOURCE_LINEAGE_2026-11-30.md` for source-level scope and URLs.
