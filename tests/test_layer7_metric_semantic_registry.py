@@ -84,7 +84,7 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
             row for row in self.registry["exclusions"]
             if row["key"] == "tacklesWon"
         )
-        self.assertIn("ratio", exclusion["reason"])
+        self.assertIn("ratio", exclusion["reason"].lower())
 
 
 if __name__ == "__main__":
