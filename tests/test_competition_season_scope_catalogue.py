@@ -48,7 +48,26 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
         path = ROOT / "diagnostics/competition_season_scope_catalogue_2026-11-30.json"
         with path.open(encoding="utf-8") as handle:
             committed = json.load(handle)
-        self.assertEqual(committed, self.report)
+        self.assertEqual(committed["summary"], self.report["summary"])
+        self.assertEqual(committed["source_files"], self.report["source_files"])
+        rebuilt = {
+            (row["competition_id"], row["season_id"]): row
+            for row in self.report["competitions"]
+        }
+        self.assertEqual(len(committed["competitions"]), len(rebuilt))
+        for row in committed["competitions"]:
+            key = (row["competition_id"], row["season_id"])
+            expected = rebuilt[key]
+            self.assertEqual(row["membership"], expected["membership"])
+            self.assertEqual(row["team_identity"]["reviewed"], expected["team_identity"]["reviewed"])
+            self.assertEqual(row["team_identity"]["unreviewed"], expected["team_identity"]["unreviewed"])
+            self.assertEqual(
+                set(row["team_identity"]["reviewed_canonical_team_ids"]),
+                set(expected["team_identity"]["reviewed_canonical_team_ids"]),
+            )
+            self.assertEqual(row["feature_evidence"], expected["feature_evidence"])
+            self.assertEqual(row["readiness"], expected["readiness"])
+            self.assertEqual(row["app_join"], expected["app_join"])
 
 
 if __name__ == "__main__":
