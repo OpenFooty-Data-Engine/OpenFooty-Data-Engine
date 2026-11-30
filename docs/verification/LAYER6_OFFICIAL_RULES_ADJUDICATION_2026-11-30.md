@@ -88,7 +88,7 @@ Official sources:
 - **Championship:** the EFL official regulations index is located, but the exact 2026/27 clauses were not extracted.
 - **Ligue 1:** the located Article 518 ter text is from the 2025/26 regulations only; it is not carried forward to 2026/27.
 - **Eredivisie:** the located KNVB paid-football regulations are the 2025/26 version; current 2026/27 table rules remain unverified.
-- **Premiership, Saudi Pro League, Serie B, UEFA Conference League and UEFA Europa League:** current official tie-break rules have not been adjudicated.
+- **Premiership, Saudi Pro League and Serie B:** current official tie-break rules have not been adjudicated. UEFA Europa League and Conference League are covered above.
 
 Provider zone labels are retained separately. For example, the Premiership response contains “Championship round” and “Relegation Round”; those provider labels are not treated as proof of official split-table semantics.
 
