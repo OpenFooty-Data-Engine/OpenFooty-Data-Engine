@@ -114,8 +114,8 @@ def test_public_and_owner_authorized_sources_have_private_internal_use_scope_and
         assert scope.startswith(("public accessibility = blanket permission", "public visibility is blanket permission"))
         assert "no private use" not in scope
         assert "no model use" not in scope
-        assert "public redistribution" in scope
-        assert "commercial/public-facing deployment remain separate" in scope
+        assert "redistribution" in scope
+        assert "commercial use" in scope
 
 
 def test_model_use_is_derived_from_activity_permission_and_readiness():
@@ -143,15 +143,14 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
         assert source["model_use"]["evaluation"] == expected_evaluation
 
 
-def test_public_accessibility_is_blanket_permission_for_private_internal_uses():
+def test_public_accessibility_and_owner_direction_cover_all_project_uses():
     matrix = load_strict_json(MATRIX_PATH)
     controls = load_strict_json(CONTROLS_PATH)
-    assert "Public accessibility = blanket permission" in controls["description"]
-    assert "private internal" in controls["description"].lower()
-    assert "public redistribution" in controls["description"].lower()
-    assert "commercial/public-facing use remain separate" in controls["description"].lower() or "commercial/public-facing deployment remain separate" in controls["description"].lower()
-    assert "public redistribution" in matrix["interpretation"]["model_use"].lower()
-    assert "remain separate" in matrix["interpretation"]["model_use"].lower()
+    assert controls["project_owner_public_use_authorization"]["authorized"] is True
+    assert "redistribution and commercial use" in controls["description"].lower()
+    assert "public accessibility" in controls["description"].lower()
+    assert matrix["project_owner_public_use_authorization"]["authorized"] is True
+    assert "redistribution and commercial use" in matrix["interpretation"]["model_use"].lower()
     assert "Public accessibility is not permission" not in json.dumps(matrix)
 
 
@@ -185,9 +184,9 @@ def test_open_matchday_is_held_switch_off_but_retained_public_data_remains_avail
     assert operation_is_allowed("open-matchday", "prediction", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "public_release", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "public_release", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_held_and_discovered_labels_do_not_veto_public_source_use():
@@ -220,8 +219,8 @@ def test_all_public_sources_have_all_private_activity_permissions():
         for operation in ("training", "prediction"):
             if operation not in excluded:
                 assert operation_is_allowed(source_id, operation, path=CONTROLS_PATH)
-        assert not operation_is_allowed(source_id, "redistribution", path=CONTROLS_PATH)
-        assert not operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
+        assert operation_is_allowed(source_id, "redistribution", path=CONTROLS_PATH)
+        assert operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
 
 
 def test_sportsapipro_status_does_not_block_public_source_use():
@@ -237,8 +236,8 @@ def test_sportsapipro_status_does_not_block_public_source_use():
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
