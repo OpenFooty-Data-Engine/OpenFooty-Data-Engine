@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_type": "competition_season_scope_catalogue",
   "catalogue_version": "openfooty-official-competition-season-scope-v1",
-  "generated_at_utc": "2026-11-30T10:35:54Z",
+  "generated_at_utc": "2026-11-30T16:22:27.399Z",
   "source_files": {
     "official_competition_catalogue": {
       "path": "data/identity/official_competition_source_catalog_2026-11-29.v1.json",
@@ -30,8 +30,8 @@
     "official_team_memberships": 156,
     "confirmed_memberships": 156,
     "all_memberships_confirmed": true,
-    "identity_reviewed_teams": 7,
-    "identity_unreviewed_teams": 149,
+    "identity_reviewed_teams": 8,
+    "identity_unreviewed_teams": 148,
     "approved_provider_api_links": 0,
     "competition_seasons_prediction_ready": 0
   },
@@ -236,9 +236,11 @@
         "official_name_mismatches": 0
       },
       "team_identity": {
-        "reviewed": 0,
-        "unreviewed": 20,
-        "reviewed_canonical_team_ids": [],
+        "reviewed": 1,
+        "unreviewed": 19,
+        "reviewed_canonical_team_ids": [
+          "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
+        ],
         "provider_api_links_approved": 0,
         "identity_approval_scope": "SPORTING_CLUB_PROFILE_ONLY"
       },
