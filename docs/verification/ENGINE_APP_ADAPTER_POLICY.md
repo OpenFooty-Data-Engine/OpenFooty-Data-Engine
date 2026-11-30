@@ -38,3 +38,10 @@ The app v2 schema requires a positive numeric `freshness.limit_hours`; the appro
 ## Explicit non-effects
 
 This specification is documentation only. It does not change packet v1, create packet v2, implement an adapter, make API/provider requests, collect natural data, assign canonical IDs, apply human decisions, approve schedules, write production data, create predictions, write the ledger, impute missing data or change model weights.
+
+
+## Approved ADP-02 — schedule evidence requirements
+
+ADP-02 is approved as recorded in the decision register. The engine must enforce the source activity-status gates, per-scope source-role classification, required evidence fields, tiered confirmation, 24-hour freshness and fail-closed conflict behavior in that record. In particular, public visibility alone does not authorize collection, retention or app fixture-selection use. Evidence used to establish app schedule state requires an explicit source-specific `DOWNSTREAM_USE_APPROVED` status scoped to current schedule confirmation / fixture-catalogue use. The adapter remains read-only and may not create or infer source permissions, classifications, identities or approvals.
+
+This decision does not approve any individual source or authorize implementation before ADP-03 through ADP-06 and the controlled registry/evidence prerequisites are resolved.
