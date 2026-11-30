@@ -1,27 +1,37 @@
 {
   "registry_version": "openfooty-team-identity-registry-v1",
-  "generated_at_utc": "2026-11-30T10:35:54Z",
+  "generated_at_utc": "2026-11-30T16:22:27.399Z",
   "canonical_teams": [
     {
       "canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
       "canonical_name": "AFC Bournemouth",
       "country_alpha2": null,
       "association_scope": null,
-      "gender": "unknown",
-      "age_group": "unknown",
-      "team_scope": "unknown",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
       "canonical_club_id": null,
-      "identity_status": "source_seeded_unreviewed",
+      "identity_status": "evidence_reviewed",
       "created_at_utc": "2026-11-29T03:17:30Z",
       "created_by": "offline-openfootball-seed-v1",
       "identity_evidence_refs": [
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:dc43cc0f608a1320b573e3eef2f0e483b0ee2747055eb566dea6f437231bf6b0",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json"
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_profile_url:https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+        "official_profile_retrieved_at_utc:2026-11-30T16:22:27.399Z",
+        "official_profile_title:Bournemouth",
+        "official_profile_evidence_review:artifact:15293800014",
+        "official_profile_evidence_review:sha256:06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+        "official_membership_decisions:file:data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+        "official_membership_review:2026-11-30",
+        "openfootball_source_url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_club_website:https://www.afcb.co.uk/",
+        "official_membership_decision_id:f358d2b7-4811-44df-b727-786ed283e049"
       ],
-      "reviewed_at_utc": null,
-      "reviewer_id": null
+      "reviewed_at_utc": "2026-11-30T16:22:27.399Z",
+      "reviewer_id": "assistant_technical_review_gpt6"
     },
     {
       "canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
@@ -3347,18 +3357,28 @@
       "source_season_id": "eng-pl:2026-27",
       "canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
       "observed_team_name": "AFC Bournemouth",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
+      "link_status": "approved",
+      "decision_basis": "Approved at sporting-club identity level: the exact retained 2026/27 Premier League membership and official Premier League club profile identify the same sporting club. The official display alias is recorded separately. Legal-entity identity, association scope and upstream-source independence are not inferred.",
       "evidence_refs": [
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:dc43cc0f608a1320b573e3eef2f0e483b0ee2747055eb566dea6f437231bf6b0",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json"
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_profile_url:https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+        "official_profile_retrieved_at_utc:2026-11-30T16:22:27.399Z",
+        "official_profile_title:Bournemouth",
+        "official_profile_evidence_review:artifact:15293800014",
+        "official_profile_evidence_review:sha256:06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+        "official_membership_decisions:file:data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+        "official_membership_review:2026-11-30",
+        "openfootball_source_url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_club_website:https://www.afcb.co.uk/",
+        "official_membership_decision_id:f358d2b7-4811-44df-b727-786ed283e049"
       ],
       "created_at_utc": "2026-11-29T03:17:30Z",
       "created_by": "offline-openfootball-seed-v1",
-      "reviewer_id": null,
-      "decided_at_utc": null
+      "reviewer_id": "assistant_technical_review_gpt6",
+      "decided_at_utc": "2026-11-30T16:22:27.399Z"
     },
     {
       "link_id": "351296d2-a8c0-44bd-a567-f86ac59aa0ad",
@@ -6851,6 +6871,33 @@
       "created_by": "assistant_technical_review_gpt6",
       "reviewer_id": "assistant_technical_review_gpt6",
       "decided_at_utc": "2026-11-30T10:35:54Z"
+    },
+    {
+      "link_id": "a7f3c92d-6e5b-4f11-8a22-9d3c5b7e1f40",
+      "source_id": "premier_league_official_club_profile",
+      "source_team_id": "91",
+      "source_competition_id": null,
+      "source_season_id": null,
+      "canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "observed_team_name": "Bournemouth",
+      "link_status": "approved",
+      "decision_basis": "Official Premier League club profile identifies the sporting club and its display name; the official AFC Bournemouth website corroborates the club identity. This profile link is not an upstream-independence or legal-entity claim.",
+      "evidence_refs": [
+        "official_profile_url:https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+        "official_profile_retrieved_at_utc:2026-11-30T16:22:27.399Z",
+        "official_profile_title:Bournemouth",
+        "official_profile_evidence_review:artifact:15293800014",
+        "official_profile_evidence_review:sha256:06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+        "official_membership_decisions:file:data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+        "official_membership_review:2026-11-30",
+        "openfootball_source_url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_club_website:https://www.afcb.co.uk/",
+        "official_membership_decision_id:f358d2b7-4811-44df-b727-786ed283e049"
+      ],
+      "created_at_utc": "2026-11-30T16:22:27.399Z",
+      "created_by": "assistant_technical_review_gpt6",
+      "reviewer_id": "assistant_technical_review_gpt6",
+      "decided_at_utc": "2026-11-30T16:22:27.399Z"
     }
   ],
   "alias_evidence": [
@@ -7038,6 +7085,34 @@
       "created_by": "assistant_technical_review_gpt6",
       "reviewer_id": "assistant_technical_review_gpt6",
       "decided_at_utc": "2026-11-30T10:35:54Z"
+    },
+    {
+      "alias_id": "c4d7e91a-2b6f-4a33-9c18-5e7d2f0a6b41",
+      "canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "source_id": "premier_league_official_club_profile",
+      "source_team_id": "91",
+      "alias": "Bournemouth",
+      "competition_id": "eng-pl",
+      "season_id": "eng-pl:2026-27",
+      "relationship_type": "official_alias",
+      "decision_status": "accepted",
+      "upstream_lineage_status": "not_assessed",
+      "evidence_refs": [
+        "official_profile_url:https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+        "official_profile_retrieved_at_utc:2026-11-30T16:22:27.399Z",
+        "official_profile_title:Bournemouth",
+        "official_profile_evidence_review:artifact:15293800014",
+        "official_profile_evidence_review:sha256:06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+        "official_membership_decisions:file:data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+        "official_membership_review:2026-11-30",
+        "openfootball_source_url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_club_website:https://www.afcb.co.uk/",
+        "official_membership_decision_id:f358d2b7-4811-44df-b727-786ed283e049"
+      ],
+      "created_at_utc": "2026-11-30T16:22:27.399Z",
+      "created_by": "assistant_technical_review_gpt6",
+      "reviewer_id": "assistant_technical_review_gpt6",
+      "decided_at_utc": "2026-11-30T16:22:27.399Z"
     }
   ],
   "team_competition_memberships": [
@@ -18329,6 +18404,29 @@
       ],
       "previous_status": null,
       "new_status": "accepted"
+    },
+    {
+      "event_id": "8b5a1b3e-4f31-4f2a-9d11-0eab23c45678",
+      "entity_type": "team",
+      "entity_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "event_type": "approved",
+      "occurred_at_utc": "2026-11-30T16:22:27.399Z",
+      "actor_id": "assistant_technical_review_gpt6",
+      "reason": "Reviewed exact 2026/27 Premier League membership and the unique official Premier League club profile. Approved sporting-club identity, men's senior first-team scope and official display alias only; country, association scope, legal-entity identity and upstream-source independence remain unasserted.",
+      "evidence_refs": [
+        "official_profile_url:https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+        "official_profile_retrieved_at_utc:2026-11-30T16:22:27.399Z",
+        "official_profile_title:Bournemouth",
+        "official_profile_evidence_review:artifact:15293800014",
+        "official_profile_evidence_review:sha256:06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
+        "official_membership_decisions:file:data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+        "official_membership_review:2026-11-30",
+        "openfootball_source_url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "official_club_website:https://www.afcb.co.uk/",
+        "official_membership_decision_id:f358d2b7-4811-44df-b727-786ed283e049"
+      ],
+      "previous_status": "source_seeded_unreviewed",
+      "new_status": "evidence_reviewed"
     }
   ]
 }

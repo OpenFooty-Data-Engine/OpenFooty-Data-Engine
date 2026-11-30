@@ -257,11 +257,11 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         row for row in payload["canonical_teams"]
         if row["identity_status"] == "evidence_reviewed"
     ]
-    assert len(reviewed) == 7
-    assert len(payload["source_links"]) == 163
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 14
-    assert len(payload["alias_evidence"]) == 7
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 7
+    assert len(reviewed) == 8
+    assert len(payload["source_links"]) == 164
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 16
+    assert len(payload["alias_evidence"]) == 8
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 8
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
@@ -277,7 +277,29 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         / "official_club_profile_decisions.v1.json"
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
-    assert len(decisions["decisions"]) == 7
+    assert len(decisions["decisions"]) == 8
+
+    bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
+    bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
+    assert bournemouth["canonical_name"] == "AFC Bournemouth"
+    assert bournemouth["identity_status"] == "evidence_reviewed"
+    assert bournemouth["gender"] == "men"
+    assert bournemouth["age_group"] == "senior"
+    assert bournemouth["team_scope"] == "first_team"
+    assert bournemouth["country_alpha2"] is None
+    assert bournemouth["association_scope"] is None
+    assert bournemouth["canonical_club_id"] is None
+    bournemouth_openfootball = next(
+        row for row in payload["source_links"]
+        if row["canonical_team_id"] == bournemouth_id and row["source_id"] == "openfootball_football_json"
+    )
+    assert bournemouth_openfootball["link_status"] == "approved"
+    assert any(
+        row["canonical_team_id"] == bournemouth_id
+        and row["alias"] == "Bournemouth"
+        and row["decision_status"] == "accepted"
+        for row in payload["alias_evidence"]
+    )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
 
