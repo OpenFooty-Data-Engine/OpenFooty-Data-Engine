@@ -160,6 +160,7 @@ jobs:
           SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
           SOURCE_ARTIFACT_ID: ${{ steps.source.outputs.artifact_id }}
           SOURCE_RUN_URL: ${{ steps.source.outputs.run_url }}
+          SOURCE_ARTIFACT_DIGEST: ${{ steps.source.outputs.artifact_digest }}
           REQUEST_CURSOR: ${{ steps.validate-request.outputs.cursor }}
         run: |
           args=(
@@ -170,6 +171,9 @@ jobs:
             --generated-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             --engine-report-ref "${SOURCE_RUN_URL}/artifacts/${SOURCE_ARTIFACT_ID}"
             --page-size 100
+            --retained-artifact-id "${SOURCE_ARTIFACT_ID}"
+            --retained-run-id "${SOURCE_RUN_ID}"
+            --retained-artifact-sha256 "${SOURCE_ARTIFACT_DIGEST#sha256:}"
           )
           if [[ -n "$REQUEST_CURSOR" ]]; then
             args+=(--cursor "$REQUEST_CURSOR")
