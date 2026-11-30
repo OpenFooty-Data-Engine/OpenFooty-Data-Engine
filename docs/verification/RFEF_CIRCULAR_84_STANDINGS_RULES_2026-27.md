@@ -80,3 +80,8 @@ No rows have been adjudicated, overwritten, or promoted. Official page timestamp
 - No raw standings artifact or provider observation was changed.
 - No canonical ingestion, source promotion, standings feature activation, training, prediction, or model-weight change occurred.
 - Layer 6 remains **PARTIAL** pending as-of reconciliation, head-to-head evidence where required, complete treatment of deductions/postponements and independent provenance.
+
+
+## Machine-readable rule extract and offline evaluator
+
+The article-level transcription is also represented in `data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json`. A pure offline evaluator in `src/openfooty/layer6_competition_rules.py` and deterministic tests cover the two-club and multi-club Article 17 cases, explicit deduction events, Article 31 timing, and the separation of regular-season and promotion-playoff table scopes. The evaluator requires an official ordered fair-play rank; it does not infer a numeric direction from the phrase “fair-play classification”. More than two clubs still tied after the mini-table remain unresolved rather than being recursively re-ranked. This module is not integrated into canonical standings or prediction features.
