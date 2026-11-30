@@ -186,7 +186,7 @@ def build_catalogue(root: Path = ROOT) -> dict[str, Any]:
         },
         "limitations": [
             "This catalogue confirms official 2026/27 team membership only; it does not approve canonical team identities or provider crosswalks.",
-            "Twenty-seven official sporting-club profile decisions exist; 129 seeded team identities remain unreviewed.",
+            f"{reviewed_total} official sporting-club profile decisions exist; {len(teams) - reviewed_total} seeded team identities remain unreviewed.",
             "Layer 6, Layer 7, Layer 8 and tactical evidence is global or otherwise unscoped to these eight competition-season rows.",
             "Layer 6 official-rule adjudication covers 13 provider snapshots but is not joined to canonical competition-season rows; no rule scope is promoted by name or season-label similarity.",
             "Four current-season official rule scopes are verified and two are partial/final-classification only, but provider equivalence and canonical rule eligibility remain unapproved for all 13 snapshots.",
