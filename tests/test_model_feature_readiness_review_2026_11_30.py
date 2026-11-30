@@ -1,8 +1,10 @@
+import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "diagnostics" / "model_feature_readiness_review_2026-11-30.json"
+CATALOGUE = ROOT / "diagnostics" / "competition_season_scope_catalogue_2026-11-30.json"
 WEIGHTS = ROOT / "config" / "model_feature_weights.json"
 LAYER6 = ROOT / "data" / "verification" / "layer6_standings_validation_update_2026-11-29.json"
 LAYER6_RAW = ROOT / "data" / "verification" / "layer6_provider_standings_raw_manifest_2026-11-30.json"
@@ -131,3 +133,22 @@ def test_model_readiness_remains_disabled_and_no_weights_or_values_are_changed()
     assert unified["prediction_ready"] is False
     assert unified["prediction_score"] is None
     assert unified["prediction_probabilities"] is None
+
+
+def test_competition_catalogue_pins_official_rule_report_and_readiness_report():
+    catalogue = read(CATALOGUE)
+    rules_bytes = LAYER6_RULES.read_bytes()
+    readiness_bytes = REPORT.read_bytes()
+
+    def git_blob_sha(payload):
+        header = f"blob {len(payload)}\\0".encode("utf-8")
+        return hashlib.sha1(header + payload).hexdigest()
+
+    assert catalogue["source_files"]["layer6_official_rules_adjudication"]["git_blob_sha1"] == git_blob_sha(rules_bytes)
+    assert catalogue["source_files"]["model_readiness"]["git_blob_sha1"] == git_blob_sha(readiness_bytes)
+    rule_summary = catalogue["layer6_official_rules_adjudication"]
+    assert rule_summary["verified_current_rule_scopes"] == 4
+    assert rule_summary["partial_or_final_only_current_rule_scopes"] == 2
+    assert rule_summary["canonical_rule_eligible"] == 0
+    assert rule_summary["scope"] == "GLOBAL_ADJUDICATION_NOT_JOINED_TO_CANONICAL_ENGINE_COMPETITION_SEASON_ROWS"
+    assert catalogue["feature_evidence_scope"] == "GLOBAL_ONLY_NOT_COMPETITION_SEASON_SCOPED"
