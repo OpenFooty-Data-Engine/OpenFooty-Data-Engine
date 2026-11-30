@@ -59,18 +59,18 @@ The official Bundesliga 2026/27 roster confirms 18 club memberships: 15 exact na
 | RB Leipzig | RB Leipzig | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig) | [Club site](https://www.rbleipzig.com/) |
 | VfB Stuttgart | VfB Stuttgart | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/vfb-stuttgart) | [Club site](https://www.vfb.de/) |
 | TSG 1899 Hoffenheim | Hoffenheim | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim) | [Club site](https://www.tsg-hoffenheim.de/) |
-| Bayer 04 Leverkusen | Bayer Leverkusen | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen) | [Club site](https://www.bayer04.de/) |
+| Bayer 04 Leverkusen | Bayer Leverkusen | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen) | [Club site](https://www.bayer04.de/de-de) |
 | SC Freiburg | Freiburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sport-club-freiburg) | [Club site](https://www.scfreiburg.com/) |
 | Eintracht Frankfurt | Eintracht Frankfurt | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/eintracht-frankfurt) | [Club site](https://www.eintracht.de/) |
 | FC Augsburg | Augsburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/fc-augsburg) | [Club site](https://www.fcaugsburg.de/) |
 | 1. FSV Mainz 05 | Mainz | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05) | [Club site](https://www.mainz05.de/) |
-| 1. FC Union Berlin | Union Berlin | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin) | [Club site](https://www.fc-union-berlin.de/en/) |
+| 1. FC Union Berlin | Union Berlin | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin) | [Club site](https://www.fc-union-berlin.de/en) |
 | Borussia Mönchengladbach | Borussia Mönchengladbach | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/borussia-moenchengladbach) | [Club site](https://www.borussia.de/) |
 | Hamburger SV | Hamburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv) | [Club site](https://www.hsv.de/uebersicht) |
 | 1. FC Köln | Cologne | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fc-koeln) | [Club site](https://fc.de/) |
 | SV Werder Bremen | Werder Bremen | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen) | [Club site](https://www.werder.de/) |
 | FC Schalke 04 | Schalke | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/fc-schalke-04) | [Club site](https://schalke04.de/) |
-| SV 07 Elversberg | Elversberg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sv-elversberg) | [Club site](https://www.sv07elversberg.de/) |
+| SV 07 Elversberg | Elversberg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sv-elversberg) | [Club site](https://sv07elversberg.de/) |
 | SC Paderborn 07 | Paderborn | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sc-paderborn-07) | [Club site](https://www.scp07.de/) |
 
 The Bundesliga decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity identity and provider upstream independence remain unresolved. No provider API links were approved.
