@@ -2023,3 +2023,61 @@ The supplement adds 20 append-only membership evidence events and changes no mem
 ## 30 November 2026 — public-source authorization consistency
 
 The repository-wide source-control audit now aligns legacy source-level project labels with the current owner authorization for publicly accessible material, including redistribution and commercial use. Original provider notices/labels are retained in source notes as provenance metadata. The regression suite checks the effective permission snapshot for every source with retained public-access evidence. Credentials, source switches, API plans, quotas, rate limits, robots/anti-bot restrictions, explicit owner holds, lineage, identity, freshness and model-readiness gates remain separate technical controls.
+
+---
+
+## 30 November 2026 — non-collection engineering priorities and readiness checkpoint
+
+This checkpoint records work completed from retained evidence and repository state. It does not wait for, dispatch or require another natural collection.
+
+### Project-owner source-use direction
+
+The project-wide source control at `config/source_controls.json` records the 30 November owner authorization for redistribution, public release, resale, sublicensing and commercial use of publicly accessible source material where public-access evidence is recorded. Technical access controls, credential requirements, explicit excluded operations, source switches, provenance, attribution metadata and record-level quality gates remain enforced. This is the project's operating instruction, not an independent legal opinion. Source labels and legacy per-source permission fields must not silently override the project-level authorization.
+
+### Natural evidence reviewed (not a new collection)
+
+- OpenFootball natural scheduled run [#46348780732](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46348780732) completed: eight competitions, 2,916 fixtures, 441 completed results, 156 teams and 3,529 integrity-validated promoted records. OpenLigaDB was correctly skipped because its source switch was OFF. The current-season coverage report still has 104 missing dataset cells and no match-statistics, standings or team-performance rows.
+- FPL availability run [#46349576982](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46349576982), artifact [15345457989](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46349576982/artifacts/15345457989), was inspected offline. The 30 November snapshot has 20 teams and 675 unique player records; 275 lack news timestamps and zero have future news timestamps. Adjacent comparison matched 674 records, found one addition and zero removals, and recorded 200 players with tracked changes. Status/chance transitions remain source observations, not verified availability or team impact.
+
+### Layer 7 — official match-statistics validation
+
+- PR [#1025](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1025) merged with 1,394 tests and Ruff passing.
+- Reproducible retained sample: 11 completed fixtures across nine distinct competitions; 75 metric comparison records (63 exact, four rounded, eight conflicts); 145 scalar values (124 exact, eight rounded, 13 conflicts); 17 observed provider-native metric families.
+- The sample-size and offline denominator-reproduction work is complete. Layer 7 remains IN PROGRESS: metric definitions/units, period and team-side semantics, ratio denominators, official metric equivalence and per-record upstream lineage remain unresolved. xG remains methodologically unqualified. Observed keys are not approved model features.
+
+### Layer 6 — standings validation
+
+- Retained evidence: 42 same-date official rows (42 exact); 52-row expansion (49 direct exact plus three individually adjudicated LaLiga Hypermotion rows).
+- Additional evidence sets remain separate: 18 SPFL/Saudi rows, 20 Europa League rows / 180 fields and 20 Premier League rows / 80 fields.
+- Layer 6 remains PARTIAL. Per-record upstream lineage, provider tie-break metadata, deductions, postponed-match semantics, publisher as-of timestamps and broad current-season competition coverage remain incomplete. Comparison sets with different temporal/field scopes are not aggregated.
+
+### Provider-neutral identity registry
+
+- Registry infrastructure is implemented: dual identity migration, immutable legacy team IDs, separate opaque canonical UUIDs, versioned schema, offline relational validation, append-only evidence events and a review queue.
+- Official roster evidence supports 156/156 OpenFootball 2026/27 competition-season memberships (55 exact names, 101 explicit one-to-one variants, zero unmatched, zero duplicate targets).
+- 106 official club-profile references cover 103 candidate teams; 53 teams still lack an extracted profile reference.
+- All 156 canonical identities remain source-seeded/unreviewed; zero aliases accepted and zero cross-provider links approved. Membership evidence is not identity adjudication. No bulk approval or name-only linking is permitted.
+
+### Layer 8 — availability timeline
+
+- The 30 November FPL snapshot and adjacent-snapshot report are archived. Missing news timestamps remain unknown; no player-impact score is validated.
+- DataSportsAPI retained squad sample remains four fixtures / four competitions / 118 player records, with 17 injury objects and 101 null injury objects. Zero suspension entries does not establish completeness.
+- Layer 8 remains PARTIAL. Continue timestamp/freshness and official-source comparison, role/impact validation and competition expansion without exporting player names or free-text injury descriptions into aggregate reports. The 5% availability model component remains inactive.
+
+### Competition-level readiness and app integration boundary
+
+- The existing legacy live competition-readiness report (29 November 16:07 UTC) has seven competition-season rows: seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY. Its blockers include incomplete explicit competition/season identity, unapproved team mappings, no verified upcoming fixtures, stale source evidence, incomplete statistics and missing tactical components. This report is diagnostic, not the authoritative engine catalogue.
+- The app's OpenFooty v2 picker summary is a separate read-only diagnostic; it distinguishes candidate/selectable/blocked fixtures from model readiness and does not claim prediction readiness.
+- The read-only selected-fixture v1 request/response integration is accepted (app issue #615 closed). The standard prediction path is not cut over. Engine catalogue fixtures still require verified UTC kickoff, lifecycle, identity, ten-match history and full feature evidence before prediction eligibility.
+- App issue #594 remains open for an engine-backed competition-season readiness pipeline; app issue #626 remains open for production cutover.
+
+### Current non-collection execution order
+
+1. Finish the app's report-archive reliability PR and Streamlit redirect-probe PR; verify diagnostics branch and artifact publication after merge.
+2. Continue Layer 7 metric-semantic and lineage qualification from retained evidence.
+3. Continue Layer 6 as-of, tie-break and source-lineage validation.
+4. Extend Layer 8 timestamped availability history and official comparison.
+5. Replace legacy competition readiness with an engine-backed competition-season evidence matrix.
+6. Preserve the accepted read-only app contract and do not cut over the standard prediction path until all technical gates pass.
+
+No canonical source activation, app production cutover, model feature activation, training, prediction, ledger write, imputation, weight redistribution or TVD change is authorized by this checkpoint. Preserve the agreed weights and ten-match window (latest five 60%, preceding five 40%).
