@@ -53,7 +53,7 @@
       "label": "Possession",
       "provider_definition": "DataSportsAPI example labels this Ball possession and shows a percent display with numeric value; the endpoint does not define the underlying possession calculation.",
       "unit": "percent_display; numeric 0-100 in example",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes possession as a club statistic; its page identifies Opta as the collection provider but does not define the calculation on this page.",
       "equivalence": "candidate_only",
@@ -66,6 +66,32 @@
       "added_fixture_comparison_status_counts": {
         "EXACT": 2,
         "ROUNDED": 3
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "percent_display; numeric 0-100 in example",
+        "comparison_link_summary": {
+          "link_rows": 8,
+          "unique_raw_item_links": 8,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 8
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -73,7 +99,7 @@
       "label": "Passes",
       "provider_definition": "DataSportsAPI reference describes passes as passes attempted.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta defines a pass as an attempted delivery to a teammate; its event definition includes open-play passes, goal kicks, corners and free kicks played as a pass, and excludes crosses, keeper throws and throw-ins.",
       "equivalence": "candidate_only",
@@ -86,6 +112,32 @@
       "added_fixture_comparison_status_counts": {
         "EXACT": 3,
         "CONFLICT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 5,
+          "unique_raw_item_links": 5,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 5
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -93,7 +145,7 @@
       "label": "Corners",
       "provider_definition": "DataSportsAPI reference supplies the Corner kicks label; no full event definition was located in the retrieved reference text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes corners as a club statistic; detailed event attribution rules are not defined on the clarification page.",
       "equivalence": "label_match_only",
@@ -104,6 +156,32 @@
       "added_fixture_comparison_records": 5,
       "added_fixture_comparison_status_counts": {
         "EXACT": 5
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 8,
+          "unique_raw_item_links": 8,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 8
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -111,7 +189,7 @@
       "label": "Offsides",
       "provider_definition": "DataSportsAPI reference supplies the Offsides label; detailed event definition not specified in the retrieved text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes offsides as a club statistic; detailed event definition is not specified on the clarification page.",
       "equivalence": "label_match_only",
@@ -122,6 +200,32 @@
       "added_fixture_comparison_records": 4,
       "added_fixture_comparison_status_counts": {
         "EXACT": 4
+      },
+      "provider_observation": {
+        "groups": [
+          "attack"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "worse",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 5,
+          "unique_raw_item_links": 2,
+          "ambiguous_raw_item_links": 3,
+          "period_explicit": 0,
+          "period_unspecified": 5
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -129,7 +233,7 @@
       "label": "Fouls",
       "provider_definition": "DataSportsAPI reference supplies the Fouls label; detailed event definition not specified in the retrieved text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes fouls as a club statistic; detailed event definition is not specified on the clarification page.",
       "equivalence": "label_match_only",
@@ -140,6 +244,32 @@
       "added_fixture_comparison_records": 4,
       "added_fixture_comparison_status_counts": {
         "EXACT": 4
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "worse",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 8,
+          "unique_raw_item_links": 8,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 8
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -147,7 +277,7 @@
       "label": "Saves",
       "provider_definition": "DataSportsAPI describes saves as goalkeeper saves / saves made by goalkeepers.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes goalkeeper saves; Opta event definitions require source-specific event mapping.",
       "equivalence": "candidate_only",
@@ -158,6 +288,33 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
+      },
+      "provider_observation": {
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 66,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 5,
+          "unique_raw_item_links": 0,
+          "ambiguous_raw_item_links": 5,
+          "period_explicit": 0,
+          "period_unspecified": 5
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "MULTIPLE_PROVIDER_GROUPS_UNRESOLVED",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -165,7 +322,7 @@
       "label": "Free kicks won",
       "provider_definition": "The retained comparison labels this Free kicks won; the retrieved DataSportsAPI reference did not provide a complete definition for this fixture key.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "No directly equivalent Premier League club statistic definition was established from the retrieved page.",
       "equivalence": "not_established",
@@ -176,6 +333,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 1,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -183,7 +366,7 @@
       "label": "Yellow cards",
       "provider_definition": "DataSportsAPI reference describes yellowCards as bookings (yellow cards) handed out across matches.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes yellow cards; detailed disciplinary event rules are not defined on the clarification page.",
       "equivalence": "candidate_only",
@@ -194,6 +377,32 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "worse",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 7,
+          "unique_raw_item_links": 4,
+          "ambiguous_raw_item_links": 3,
+          "period_explicit": 0,
+          "period_unspecified": 7
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -201,7 +410,7 @@
       "label": "Total shots",
       "provider_definition": "DataSportsAPI reference labels totalShots as Total shots / shots taken; it does not specify whether blocked shots are included in this total.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta defines shot-on-target, shot-off-target and blocked-shot categories, but the retrieved definition page does not provide a universal totalShots formula.",
       "equivalence": "candidate_only",
@@ -212,6 +421,33 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 66,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 9,
+          "unique_raw_item_links": 0,
+          "ambiguous_raw_item_links": 9,
+          "period_explicit": 3,
+          "period_unspecified": 6
+        },
+        "comparison_period_selection_status": "PARTIALLY_EXPLICIT",
+        "comparison_group_selection_status": "MULTIPLE_PROVIDER_GROUPS_UNRESOLVED",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -219,7 +455,7 @@
       "label": "Shots on target",
       "provider_definition": "DataSportsAPI labels shotsOnGoal as Shots on target; detailed inclusion rules were not established in the retrieved provider reference.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta counts goals and shots saved by the goalkeeper as shots on target; it also counts a last-line defender block that prevents a goal as on target.",
       "equivalence": "candidate_only",
@@ -230,6 +466,32 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
+      },
+      "provider_observation": {
+        "groups": [
+          "shots"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 9,
+          "unique_raw_item_links": 9,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 3,
+          "period_unspecified": 6
+        },
+        "comparison_period_selection_status": "PARTIALLY_EXPLICIT",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -237,7 +499,7 @@
       "label": "Shots off target",
       "provider_definition": "DataSportsAPI labels shotsOffGoal as Shots off target; detailed inclusion rules were not established in the retrieved provider reference.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta defines a shot off target as a deliberate attempt that misses without a player diverting an on-target attempt; a shot hitting the frame is off target unless it enters the goal; blocked shots are not off-target shots.",
       "equivalence": "candidate_only",
@@ -248,6 +510,32 @@
       "added_fixture_comparison_records": 2,
       "added_fixture_comparison_status_counts": {
         "EXACT": 2
+      },
+      "provider_observation": {
+        "groups": [
+          "shots"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "worse",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 2,
+          "unique_raw_item_links": 2,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 2
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -255,7 +543,7 @@
       "label": "Blocked shots",
       "provider_definition": "DataSportsAPI reference explicitly distinguishes blocks (attempts this side blocked) from shotsBlocked (this side's own shots that were blocked).",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta includes attempts blocked by an outfield player and teammate blocks, but excludes last-line blocks that prevent a goal (those are shots on target).",
       "equivalence": "candidate_only",
@@ -266,6 +554,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "shots"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "worse",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 1,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -273,7 +587,7 @@
       "label": "Successful/accurate passes",
       "provider_definition": "DataSportsAPI reference describes accuratePasses as passes that reached a teammate.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta defines a completed pass as reaching a teammate directly without a touch from an opponent; pass completion is successful passes divided by attempted passes in the selected combination, usually excluding crosses.",
       "equivalence": "candidate_only_conflict_observed",
@@ -285,6 +599,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "CONFLICT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "passes"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 1,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -292,7 +632,7 @@
       "label": "Big chances",
       "provider_definition": "DataSportsAPI fixture comparison labels this Big chances; no provider definition was established in the retrieved reference text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta defines a big chance as a situation where a player should reasonably be expected to score, typically one-on-one or close range with low/moderate pressure; penalties always count.",
       "equivalence": "candidate_only",
@@ -303,6 +643,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "matchOverview"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 0,
+          "ambiguous_raw_item_links": 1,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -310,7 +676,7 @@
       "label": "Clearances",
       "provider_definition": "DataSportsAPI fixture comparison labels this Clearances; no provider definition was established in the retrieved reference text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes clearances and headed clearances; detailed event rules are not specified on the clarification page.",
       "equivalence": "label_match_only",
@@ -321,6 +687,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "defending"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 1,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -328,7 +720,7 @@
       "label": "Interceptions",
       "provider_definition": "DataSportsAPI fixture comparison labels this Interceptions; no provider definition was established in the retrieved reference text.",
       "unit": "count",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Premier League publishes interceptions; detailed event rules are not specified on the clarification page.",
       "equivalence": "label_match_only",
@@ -339,6 +731,32 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
+      },
+      "provider_observation": {
+        "groups": [
+          "defending"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "count",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 1,
+          "ambiguous_raw_item_links": 0,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "SINGLE_PROVIDER_GROUP_NOT_STORED_IN_COMPARISON_LEDGER",
+        "higher_is_is_provider_direction_only": true
       }
     },
     {
@@ -346,7 +764,7 @@
       "label": "Expected goals (xG)",
       "provider_definition": "DataSportsAPI metric is observed in retained payloads, but a DataSportsAPI xG model definition or training methodology was not found in the retrieved documentation.",
       "unit": "sum of shot probabilities not independently confirmed for DataSportsAPI",
-      "provider_kind": null,
+      "provider_kind": "value",
       "period": null,
       "official_definition": "Opta describes its xG as a shot-quality probability model based on nearly one million historical shots and an XGBoost model.",
       "equivalence": "excluded_methodology_not_equivalent_or_unproven",
@@ -356,13 +774,58 @@
         "Require DataSportsAPI model documentation, training data and feature methodology before reconsideration."
       ],
       "added_fixture_comparison_records": null,
-      "added_fixture_comparison_status_counts": {}
+      "added_fixture_comparison_status_counts": {},
+      "provider_observation": {
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "higher_is": "better",
+        "raw_observation_count": 62,
+        "raw_fixture_count": 11,
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "display_unit_status": "sum of shot probabilities not independently confirmed for DataSportsAPI",
+        "comparison_link_summary": {
+          "link_rows": 1,
+          "unique_raw_item_links": 0,
+          "ambiguous_raw_item_links": 1,
+          "period_explicit": 0,
+          "period_unspecified": 1
+        },
+        "comparison_period_selection_status": "UNSPECIFIED_IN_COMPARISON_LINKS",
+        "comparison_group_selection_status": "MULTIPLE_PROVIDER_GROUPS_UNRESOLVED",
+        "higher_is_is_provider_direction_only": true
+      }
     }
   ],
   "exclusions": [
     {
       "key": "tacklesWon",
-      "reason": "Ratio denominator and event scope were not established; excluded from official-equivalence claims."
+      "reason": "Ratio denominator and event scope were not established; excluded from official-equivalence claims.",
+      "provider_observation": {
+        "groups": [
+          "defending"
+        ],
+        "periods_available": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "provider_kind": "ratio",
+        "higher_is": "better",
+        "raw_observation_count": 33,
+        "raw_fixture_count": 11,
+        "home_total_present": 33,
+        "away_total_present": 33,
+        "comparison_scope_status": "EXCLUDED_FROM_OFFICIAL_EQUIVALENCE",
+        "denominator_preservation_required": true
+      }
     },
     {
       "key": "shotSubcategories",
@@ -687,7 +1150,8 @@
         "away_total_present": 33,
         "ratio_note": "Numerator/denominator totals are preserved in raw payload; do not use percentage alone."
       }
-    ]
+    ],
+    "scope": "Comparison-scope inventory only: 17 comparison-ledger metric keys plus the tacklesWon exclusion. It is not the full provider-native metric universe."
   },
   "raw_fixture_manifest": [
     {
@@ -767,5 +1231,110 @@
       "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
       "archive_artifact_id": 15250780488
     }
-  ]
+  ],
+  "raw_provider_inventory": {
+    "path": "data/verification/layer7_raw_metric_inventory_2026-11-30.json",
+    "fixture_count": 11,
+    "unique_metric_keys": 50,
+    "metric_item_observations": 1444,
+    "provider_groups": [
+      "matchOverview",
+      "shots",
+      "attack",
+      "passes",
+      "duels",
+      "defending",
+      "goalkeeping"
+    ],
+    "periods": [
+      "all",
+      "period1",
+      "period2"
+    ],
+    "comparison_ledger_metric_keys": 17,
+    "comparison_scope_keys_including_exclusions": 18,
+    "raw_only_metric_key_count": 32,
+    "ratio_metric_keys": [
+      "accurateCrosses",
+      "accurateLongBalls",
+      "aerialDuelsWon",
+      "finalThirdPhaseStatistic",
+      "groundDuelsWon",
+      "successfulDribbles",
+      "tacklesWon"
+    ],
+    "comparison_scope_ratio_metric_keys": [
+      "tacklesWon"
+    ],
+    "raw_only_ratio_metric_keys": [
+      "accurateCrosses",
+      "accurateLongBalls",
+      "aerialDuelsWon",
+      "finalThirdPhaseStatistic",
+      "groundDuelsWon",
+      "successfulDribbles"
+    ],
+    "percent_value_without_denominator": [
+      "duelsWonPercentage"
+    ],
+    "duplicate_group_metric_keys": [
+      {
+        "metric_key": "expectedGoals",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ]
+      },
+      {
+        "metric_key": "saves",
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ]
+      },
+      {
+        "metric_key": "tackles",
+        "groups": [
+          "defending",
+          "matchOverview"
+        ]
+      },
+      {
+        "metric_key": "totalShots",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ]
+      }
+    ]
+  },
+  "comparison_link_summary": {
+    "comparison_records": 75,
+    "comparison_record_status_counts": {
+      "EXACT": 63,
+      "ROUNDED": 4,
+      "CONFLICT": 8
+    },
+    "scalar_values": 145,
+    "scalar_value_status_counts": {
+      "EXACT": 124,
+      "ROUNDED": 8,
+      "CONFLICT": 13
+    },
+    "metric_family_period_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "explicit_period_links": 6,
+    "unspecified_period_links": 67,
+    "group_identity_stored_in_comparison_ledger": false,
+    "group_identity_unresolved_link_rows": 73
+  },
+  "source_independence_status": "NOT_ESTABLISHED: DataSportsAPI does not identify its upstream publisher in the retained raw payloads; independent sourcing from official comparison pages cannot be asserted.",
+  "model_activation_policy": {
+    "all_metrics_model_eligible": false,
+    "provider_higher_is_not_model_utility": true,
+    "unknown_period_or_group_not_imputed": true,
+    "ratio_denominators_not_discarded": true,
+    "conflicts_preserved": true
+  }
 }
