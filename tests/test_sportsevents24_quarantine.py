@@ -195,6 +195,65 @@ def test_rate_limit_is_recorded_without_retry_or_bypass(tmp_path):
     assert report["failures"][0]["retry_after"] == "60"
 
 
+def test_retries_transient_server_errors_with_bounded_backoff(tmp_path):
+    control = controls_file(tmp_path)
+    calls = []
+    sleeps = []
+    responses = [
+        FakeResponse(b"temporary unavailable", status=503, headers={"Retry-After": "2"}),
+        FakeResponse(b"temporary unavailable", status=503),
+        FakeResponse(payload([event()])),
+    ]
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return responses.pop(0)
+
+    result = collect_quarantine(
+        tmp_path / "out",
+        control_path=control,
+        opener=opener,
+        retrieved_at=datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc),
+        sleep=sleeps.append,
+    )
+    report = json.loads((tmp_path / "out" / "fixtures.json").read_text())
+    assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
+    assert result["requests_attempted"] == 3
+    assert result["fixture_count"] == 1
+    assert len(calls) == 3
+    assert sleeps[0] >= MIN_REQUEST_INTERVAL_SECONDS
+    assert sleeps[1] >= MIN_REQUEST_INTERVAL_SECONDS * 2
+    assert report["pages"][0]["attempt_count"] == 3
+    assert [attempt["http_status"] for attempt in report["pages"][0]["attempts"]] == [503, 503, 200]
+    assert len(list((tmp_path / "out" / "raw").glob("*.json"))) == 3
+
+
+def test_transient_server_error_stops_after_retry_budget(tmp_path):
+    control = controls_file(tmp_path)
+    calls = []
+    sleeps = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse(b"temporary unavailable", status=503)
+
+    result = collect_quarantine(
+        tmp_path / "out",
+        control_path=control,
+        opener=opener,
+        retrieved_at=datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc),
+        sleep=sleeps.append,
+    )
+    report = json.loads((tmp_path / "out" / "fixtures.json").read_text())
+    assert result["decision"] == "QUARANTINE_COLLECTION_PARTIAL"
+    assert result["requests_attempted"] == 3
+    assert len(calls) == 3
+    assert len(sleeps) == 2
+    assert report["failures"][0]["http_status"] == 503
+    assert report["failures"][0]["retry_exhausted"] is True
+    assert report["failures"][0]["attempts"] == 3
+
+
 def test_future_window_cannot_exceed_api_limit(tmp_path):
     control = controls_file(tmp_path)
     calls = []
