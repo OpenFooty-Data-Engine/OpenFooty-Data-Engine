@@ -1,7 +1,15 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
 
+
+RAW_SCOPE_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "layer7_raw_item_scope_summary_2026-11-30.json"
+)
 
 REGISTRY_PATH = (
     Path(__file__).resolve().parents[1]
@@ -123,6 +131,57 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
                     "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED",
                 })
                 self.assertFalse(metric["model_eligible"])
+
+
+    def test_archived_raw_item_scope_summary_reconciles_to_all_eleven_fixtures(self):
+        raw_scope = json.loads(RAW_SCOPE_PATH.read_text(encoding="utf-8"))
+        summary = raw_scope["summary"]
+        self.assertEqual(summary["comparison_fixture_count"], 11)
+        self.assertEqual(summary["verified_raw_hash_count"], 11)
+        self.assertEqual(summary["raw_hash_mismatches"], 0)
+        self.assertEqual(summary["raw_item_count"], 1444)
+        self.assertEqual(summary["distinct_provider_metric_keys"], 50)
+        self.assertEqual(summary["comparison_registry_metric_families"], 17)
+        self.assertEqual(summary["comparison_registry_raw_item_count"], 656)
+        self.assertEqual(summary["duplicate_fixture_period_metric_key_scopes_in_registry_families"], 97)
+        self.assertEqual(summary["comparison_metric_link_rows"], 73)
+        self.assertEqual(summary["unique_raw_item_links"], 51)
+        self.assertEqual(summary["ambiguous_raw_item_links"], 22)
+        self.assertEqual(summary["ratio_kind_metric_keys_with_total_fields"], 7)
+        self.assertEqual(len(raw_scope["fixtures"]), 11)
+        self.assertEqual(len({row["fixture_id"] for row in raw_scope["fixtures"]}), 11)
+        lineage = json.loads(
+            (REGISTRY_PATH.parents[0] / "layer7_full_metric_raw_lineage_2026-11-30.json").read_text(encoding="utf-8")
+        )
+        by_id = {row["provider_event_id"]: row for row in lineage["fixtures"]}
+        for fixture in raw_scope["fixtures"]:
+            with self.subTest(fixture=fixture["fixture_id"]):
+                self.assertEqual(fixture["raw_sha256"], by_id[fixture["fixture_id"]]["raw_sha256"])
+                self.assertEqual(fixture["raw_item_count"], by_id[fixture["fixture_id"]]["raw_statistic_item_count"])
+        for metric in raw_scope["metric_scopes"]:
+            registry_metric = next(row for row in self.registry["metrics"] if row["key"] == metric["key"])
+            self.assertEqual(registry_metric["raw_payload_scope"], metric)
+
+    def test_duplicate_raw_key_period_scopes_are_not_auto_deduplicated(self):
+        raw_scope = json.loads(RAW_SCOPE_PATH.read_text(encoding="utf-8"))
+        by_key = {row["key"]: row for row in raw_scope["metric_scopes"]}
+        for key in ("saves", "totalShots", "expectedGoals"):
+            with self.subTest(metric=key):
+                self.assertGreater(by_key[key]["duplicate_fixture_period_scopes"], 0)
+                self.assertGreater(len(by_key[key]["groups"]), 1)
+        self.assertEqual(self.registry["raw_item_scope_summary"]["duplicate_key_period_scopes"], [
+            "saves", "totalShots", "expectedGoals"
+        ])
+        self.assertFalse(self.registry["raw_item_scope_summary"]["semantic_equivalence_approved"] > 0)
+
+    def test_raw_scope_summary_blob_is_pinned(self):
+        raw_bytes = RAW_SCOPE_PATH.read_bytes()
+        header = f"blob {len(raw_bytes)}\0".encode("utf-8")
+        expected = hashlib.sha1(header + raw_bytes).hexdigest()
+        self.assertEqual(
+            self.registry["raw_item_scope_summary"]["source_git_blob_sha1"],
+            expected,
+        )
 
     def test_expected_goals_remains_excluded(self):
         metric = next(

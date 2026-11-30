@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "report_id": "layer7-raw-item-scope-summary-2026-11-30",
+  "generated_at_utc": "2026-11-30T17:00:00Z",
+  "purpose": "Offline structural inventory of raw DataSportsAPI match-statistics payloads for the 11-fixture Layer 7 comparison sample. This records raw provider item structure only; it does not approve metric semantics.",
+  "source_artifact_ids": [
+    15178948035,
+    15250780488
+  ],
+  "source_report": "data/verification/layer7_full_metric_raw_lineage_2026-11-30.json",
+  "summary": {
+    "comparison_fixture_count": 11,
+    "verified_raw_hash_count": 11,
+    "raw_hash_mismatches": 0,
+    "raw_item_count": 1444,
+    "distinct_provider_metric_keys": 50,
+    "comparison_registry_metric_families": 17,
+    "comparison_registry_raw_item_count": 656,
+    "duplicate_fixture_period_metric_key_scopes_in_registry_families": 97,
+    "comparison_metric_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "provider_upstream_lineage": "UNRESOLVED",
+    "official_source_independence": "UNRESOLVED",
+    "semantic_equivalence_approved": 0,
+    "feature_eligible_metric_families": 0,
+    "ratio_kind_metric_keys_with_total_fields": 7
+  },
+  "fixtures": [
+    {
+      "fixture_id": "201329",
+      "competition": "Premier League",
+      "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "raw_item_count": 140,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "237089",
+      "competition": "La Liga",
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "raw_item_count": 128,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "236699",
+      "competition": "Serie A",
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "raw_item_count": 133,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "1085943",
+      "competition": "Saudi Pro League",
+      "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "raw_item_count": 134,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "1059328",
+      "competition": "2. Bundesliga",
+      "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "raw_item_count": 135,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "1065000",
+      "competition": "LaLiga Hypermotion",
+      "raw_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "raw_item_count": 118,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "237551",
+      "competition": "Ligue 1",
+      "raw_sha256": "a0f8a6b2742534ca840571fd2e4bec2d167d48594698afb8d4f87d152d1c4bbc",
+      "raw_item_count": 133,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "1065024",
+      "competition": "Serie B",
+      "raw_sha256": "eea88c0846879ec32ee7713fa058a269fffa507422a29992756dcb249bb5569f",
+      "raw_item_count": 125,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "235430",
+      "competition": "Premier League",
+      "raw_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "raw_item_count": 133,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "237667",
+      "competition": "Ligue 1",
+      "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "raw_item_count": 131,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    },
+    {
+      "fixture_id": "1221666",
+      "competition": "Championship",
+      "raw_sha256": "ace198f10b53f6a0d9c07d27d7e68693dfa8f2f416225e311855fda6eadfedc4",
+      "raw_item_count": 134,
+      "raw_hash_status": "RAW_HASH_VERIFIED"
+    }
+  ],
+  "metric_scopes": [
+    {
+      "key": "ballPossession",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "passes",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "cornerKicks",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "offsides",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "attack"
+      ],
+      "kind": "value",
+      "higher_is": "worse",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "fouls",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "worse",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "saves",
+      "raw_item_count": 66,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "goalkeeping",
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 33
+    },
+    {
+      "key": "freeKicks",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "yellowCards",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "worse",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "totalShots",
+      "raw_item_count": 66,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview",
+        "shots"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 33
+    },
+    {
+      "key": "shotsOnGoal",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "shots"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "shotsOffGoal",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "shots"
+      ],
+      "kind": "value",
+      "higher_is": "worse",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "shotsBlocked",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "shots"
+      ],
+      "kind": "value",
+      "higher_is": "worse",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "accuratePasses",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "passes"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "bigChances",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "clearances",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "defending"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "interceptions",
+      "raw_item_count": 33,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "defending"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 0
+    },
+    {
+      "key": "expectedGoals",
+      "raw_item_count": 62,
+      "fixture_count": 11,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview",
+        "shots"
+      ],
+      "kind": "value",
+      "higher_is": "better",
+      "home_total_non_null": 0,
+      "away_total_non_null": 0,
+      "duplicate_fixture_period_scopes": 31
+    }
+  ],
+  "interpretation": {
+    "duplicate_key_period_scopes": [
+      "saves",
+      "totalShots",
+      "expectedGoals"
+    ],
+    "duplicate_scope_explanation": "The same provider-native metric key appears in multiple group keys within the same fixture and period. These are distinct raw observations, not safe duplicates to deduplicate automatically.",
+    "ratio_total_fields": "Seven ratio-kind families in the full raw archive expose non-null home/away total fields; none of the 17 comparison-registry families does. The presence of a total field does not by itself establish the denominator or semantic equivalence.",
+    "period_scope": "The raw payloads preserve all/period1/period2 where present; the official comparison ledger does not retain an explicit period field.",
+    "higher_is": "Provider direction labels (better/worse) are descriptive metadata, not an official model weighting or metric semantic approval.",
+    "ratio_kind_metric_keys_with_total_fields": [
+      "accurateCrosses",
+      "accurateLongBalls",
+      "aerialDuelsWon",
+      "finalThirdPhaseStatistic",
+      "groundDuelsWon",
+      "successfulDribbles",
+      "tacklesWon"
+    ]
+  },
+  "guardrails": {
+    "natural_collection_performed": false,
+    "provider_requests_made": 0,
+    "raw_payloads_modified": false,
+    "duplicate_items_deduplicated": false,
+    "ambiguous_links_auto_selected": false,
+    "metric_semantics_approved": false,
+    "feature_activation": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  }
+}
