@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "workflow": "Layer 4 ESPN fixture quarantine",
+  "run_id": "46338927388",
+  "run_attempt": 1,
+  "commit_sha": "88fe8f1b1dbdee98674fa07265a011b1ed72db6a",
+  "event": "schedule",
+  "ref": "refs/heads/main",
+  "runner": {
+    "name": "blacksmith-2vcpu-ubuntu-2604-gzhh6eq4bzmyozed",
+    "os": "Linux"
+  },
+  "python_version": "3.12.14",
+  "job_status": "success",
+  "collection_outcome": "success",
+  "overall_pass": true,
+  "report_file": "espn_fixtures.json",
+  "fixture_report_sha256": "df2cbb6fcaf48a125d8080f140527fe4580205539650c7306d8d0092443e7d42",
+  "season": "2026/27",
+  "competition_slugs": [
+    "eng.1",
+    "fra.1",
+    "por.1",
+    "esp.2",
+    "ita.2",
+    "ger.1",
+    "uefa.champions"
+  ],
+  "competition_count": 7,
+  "request_count": 49,
+  "fixture_count": 69,
+  "unique_source_event_ids": 69,
+  "duplicate_source_event_id_count": 0,
+  "duplicate_natural_key_count": 0,
+  "status_counts": {
+    "scheduled": 69
+  },
+  "snapshot_baseline": false,
+  "snapshot_diff_counts": {
+    "added": 21,
+    "missing_from_current_window": 22,
+    "kickoff_changed": 0,
+    "status_changed": 0,
+    "score_changed": 0,
+    "time_valid_changed": 0,
+    "identity_changed": 0
+  },
+  "snapshot_diff_reason": null,
+  "raw_payloads_retained": false,
+  "storage_boundary": "quarantine_only",
+  "canonical_ingestion": false,
+  "training_use": false,
+  "prediction_use": false,
+  "generated_at_utc": "2026-11-30T02:07:52.419233Z"
+}
