@@ -75,11 +75,11 @@ The official Bundesliga 2026/27 roster confirms 18 club memberships: 15 exact na
 
 The Bundesliga decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity identity and provider upstream independence remain unresolved. No provider API links were approved.
 
-The decisions approve sporting-club identity and official display alias only. The 20 Premier League and 18 Bundesliga decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
+The decisions approve sporting-club identity and official display aliases only. The 20 Premier League and 18 Bundesliga decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
 
 - Exact OpenFootball team-row links are approved at sporting-club identity level, using the already-confirmed 2026/27 competition membership and the corresponding official competition profile.
 - Official competition profile links are source references, not API-provider links.
-- Country, national-association scope and canonical club IDs are not inferred for the new Premier League decisions.
+- For the Premier League and Bundesliga profile decisions, country/association scope and canonical club IDs remain unresolved; the other reviews retain only the scope recorded in their individual decision rows.
 - No legal-entity records were created. No sporting club was collapsed into a legal entity.
 - Provider upstream lineage and independence remain `not_assessed`; no source-family independence is inferred from public accessibility or profile agreement.
 - No canonical competition-season crosswalk to the prediction app was created by these team-profile reviews.
