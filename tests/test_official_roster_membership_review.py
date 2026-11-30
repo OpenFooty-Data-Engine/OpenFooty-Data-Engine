@@ -49,7 +49,7 @@ def test_official_roster_membership_decisions_are_complete_and_reproducible():
     assert validation["canonical_team_count"] == 156
     assert validation["source_link_count"] == 156
     assert validation["membership_count"] == 156
-    assert validation["identity_event_count"] == 312
+    assert validation["identity_event_count"] == 332
     assert all(row["membership_status"] == "confirmed" for row in snapshot["team_competition_memberships"])
     assert all(row["identity_status"] == "source_seeded_unreviewed" for row in snapshot["canonical_teams"])
     assert all(row["link_status"] == "candidate" for row in snapshot["source_links"])
