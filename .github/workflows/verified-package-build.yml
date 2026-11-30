@@ -50,6 +50,7 @@ jobs:
           .build-venv/bin/openfooty --help
           .build-venv/bin/openfooty-extract-public-source --help
           .build-venv/bin/openfooty-elevenfooty-archive --help
+          .build-venv/bin/openfooty-governance --help
 
       - name: Create checksummed build report
         env:
@@ -87,6 +88,7 @@ jobs:
                   "openfooty --help",
                   "openfooty-extract-public-source --help",
                   "openfooty-elevenfooty-archive --help",
+                  "openfooty-governance --help",
               ],
               "source_test_run_id": __import__("os").environ["SOURCE_TEST_RUN_ID"],
               "source_test_run_url": __import__("os").environ["SOURCE_TEST_RUN_URL"],
@@ -105,7 +107,7 @@ jobs:
               out.write(f"- Commit: `{report['commit_sha']}`\n")
               out.write(f"- Wheel: `{wheel.name}`\n")
               out.write(f"- SHA-256: `{digest}`\n")
-              out.write("- Clean virtual-environment install and all three CLI help checks passed.\n")
+              out.write("- Clean virtual-environment install and all four CLI help checks passed.\n")
               out.write("- Artifact only; no package-index publication or provider collection.\n")
           print(json.dumps(report, indent=2))
           PY

@@ -20,6 +20,7 @@ openfooty = "openfooty.cli:main"
 openfooty-extract-public-source = "openfooty.website_extraction:main"
 openfooty-elevenfooty-archive = "openfooty.elevenfooty_archive:main"
 openfooty-validate-fixture-review = "openfooty.fixture_review_decisions_cli:main"
+openfooty-governance = "openfooty.adapter_governance_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
