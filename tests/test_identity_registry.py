@@ -302,16 +302,14 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
-
-def test_registry_version_mismatch_is_rejected():
-    with pytest.raises(IdentityRegistryError, match="registry_version"):
-        validate_identity_registry_snapshot(snapshot(registry_version="openfooty-team-identity-registry-v2"))
-
     for canonical_id, canonical_name, alias, profile_id in [
         ("4e5fff92-ad4c-4915-8500-c42e8fee6be8", "Arsenal FC", "Arsenal", "3"),
         ("27c6b990-4be4-4950-aa3b-af4342f30d56", "Aston Villa FC", "Aston Villa", "7"),
     ]:
-        reviewed_team = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == canonical_id)
+        reviewed_team = next(
+            row for row in payload["canonical_teams"]
+            if row["canonical_team_id"] == canonical_id
+        )
         assert reviewed_team["canonical_name"] == canonical_name
         assert reviewed_team["identity_status"] == "evidence_reviewed"
         assert reviewed_team["gender"] == "men"
@@ -320,6 +318,28 @@ def test_registry_version_mismatch_is_rejected():
         assert reviewed_team["country_alpha2"] is None
         assert reviewed_team["association_scope"] is None
         assert reviewed_team["canonical_club_id"] is None
-        assert any(row["canonical_team_id"] == canonical_id and row["source_id"] == "openfootball_football_json" and row["link_status"] == "approved" for row in payload["source_links"])
-        assert any(row["canonical_team_id"] == canonical_id and row["source_id"] == "premier_league_official_club_profile" and row["source_team_id"] == profile_id and row["link_status"] == "approved" for row in payload["source_links"])
-        assert any(row["canonical_team_id"] == canonical_id and row["alias"] == alias and row["decision_status"] == "accepted" for row in payload["alias_evidence"])
+        assert any(
+            row["canonical_team_id"] == canonical_id
+            and row["source_id"] == "openfootball_football_json"
+            and row["link_status"] == "approved"
+            for row in payload["source_links"]
+        )
+        assert any(
+            row["canonical_team_id"] == canonical_id
+            and row["source_id"] == "premier_league_official_club_profile"
+            and row["source_team_id"] == profile_id
+            and row["link_status"] == "approved"
+            for row in payload["source_links"]
+        )
+        assert any(
+            row["canonical_team_id"] == canonical_id
+            and row["alias"] == alias
+            and row["decision_status"] == "accepted"
+            for row in payload["alias_evidence"]
+        )
+
+
+def test_registry_version_mismatch_is_rejected():
+    with pytest.raises(IdentityRegistryError, match="registry_version"):
+        validate_identity_registry_snapshot(snapshot(registry_version="openfooty-team-identity-registry-v2"))
+
