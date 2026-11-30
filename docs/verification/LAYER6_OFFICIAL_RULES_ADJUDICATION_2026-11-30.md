@@ -26,8 +26,8 @@
 | Segunda División | VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION | INCOMPLETE_OR_NOT_EQUIVALENT | No |
 | Serie A | VERIFIED_CURRENT_SEASON_PARTIAL_SCOPE | INCOMPLETE_OR_NOT_EQUIVALENT | No |
 | Serie B | NOT_VERIFIED | NOT_VERIFIED | No |
-| UEFA Conference League | NOT_VERIFIED | NOT_VERIFIED | No |
-| UEFA Europa League | NOT_VERIFIED | NOT_VERIFIED | No |
+| UEFA Conference League | VERIFIED_CURRENT_SEASON | INCOMPLETE | No |
+| UEFA Europa League | VERIFIED_CURRENT_SEASON | INCOMPLETE | No |
 
 ## Verified current-season rule evidence
 
@@ -65,6 +65,22 @@ Article 31 addresses suspended matches: the away team remains in or near the loc
 Official source: [RFEF Circular 84, 2026/27](https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55). Retained transcription: [RFEF Circular 84 rules audit](RFEF_CIRCULAR_84_STANDINGS_RULES_2026-27.md).
 
 The local transcription does not yet extract the Primera rule section. The Segunda rules must not be transferred to La Liga Primera by assumption.
+
+## UEFA Europa League and Conference League — 2026/27
+
+The official UEFA 2026/27 regulations were located for both competitions. Article 18 uses ten criteria after completion of the league phase: goal difference, goals scored, away goals, wins, away wins, opponents' points, opponents' collective goal difference, opponents' goals, disciplinary points and club coefficient.
+
+The DataSportsAPI summary contains only the first five criteria. It is therefore incomplete for final league-phase ranking. Article 18 applies after league-phase completion; a mid-phase table remains provisional.
+
+Articles 27 and 28 also provide the rescheduling and suspended-match rules. A match that cannot start or finish on matchday is normally completed the next day; if that is not possible, UEFA fixes a new date. Article 28 preserves applicable sanctions and defines player eligibility and the restart point when a suspended match resumes.
+
+Official sources:
+- [Europa League 2026/27 Article 18](https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-18-Equality-of-points-league-phase-Online?contentId=d~m2tmtG82UhZujMH0i~aQ)
+- [Conference League 2026/27 Article 18](https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-18-Equality-of-points-league-phase-Online?contentId=d~m2tmtG82UhZujMH0i~aQ)
+- [Europa League Article 27 — Rescheduling](https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-27-Rescheduling-of-matches-Online?contentId=i3Ttkw4aFF2NlRjOQDb3yw)
+- [Conference League Article 27 — Rescheduling](https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-27-Rescheduling-of-matches-Online?contentId=i3Ttkw4aFF2NlRjOQDb3yw)
+- [Europa League Article 28 — Suspended matches](https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-28-Completion-of-suspended-matches-Online?contentId=JPk7Ltwo5tad5wvXjGvc~Q)
+- [Conference League Article 28 — Suspended matches](https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-28-Completion-of-suspended-matches-Online?contentId=JPk7Ltwo5tad5wvXjGvc~Q)
 
 ## Located but not verified for 2026/27
 
