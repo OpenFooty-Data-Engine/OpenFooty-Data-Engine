@@ -56,7 +56,12 @@ def build_availability_timeline(
     snapshot_manifest: list[dict[str, Any]] = []
     validation_errors: list[str] = []
     missing_news_total = 0
+    invalid_news_total = 0
     future_news_total = 0
+    missing_minutes_total = 0
+    missing_starts_total = 0
+    missing_chance_total = 0
+    invalid_chance_total = 0
     unknown_status_total: dict[str, int] = {}
     player_record_count = 0
 
@@ -66,6 +71,10 @@ def build_availability_timeline(
         players = snapshot["players"]
         missing_news = 0
         future_news = 0
+        invalid_news = 0
+        missing_minutes = 0
+        missing_starts = 0
+        missing_chance = 0
         unknown_statuses: dict[str, int] = {}
         invalid_chance = 0
         for index, player in enumerate(players):
@@ -90,19 +99,31 @@ def build_availability_timeline(
                 "chance_of_playing_next_round",
             ):
                 value = player.get(field)
-                if value is not None and (
-                    not isinstance(value, int) or value not in CHANCE_VALUES
-                ):
+                if value is None:
+                    missing_chance += 1
+                elif not isinstance(value, int) or value not in CHANCE_VALUES:
                     invalid_chance += 1
                     validation_errors.append(
                         f"invalid_{field}:{path.name}:{player_id}"
                     )
 
+            if player.get("minutes") is None:
+                missing_minutes += 1
+            if player.get("starts") is None:
+                missing_starts += 1
+
             news_at = player.get("news_added_utc")
-            news_dt = _parse_utc(news_at)
-            if news_dt is None:
+            try:
+                news_dt = _parse_utc(news_at)
+            except ValueError:
+                news_dt = None
+                invalid_news += 1
+                validation_errors.append(
+                    f"invalid_news_timestamp:{path.name}:{player_id}"
+                )
+            if not news_at:
                 missing_news += 1
-            elif news_dt > retrieved_dt:
+            elif news_dt is not None and news_dt > retrieved_dt:
                 future_news += 1
                 validation_errors.append(
                     f"future_news_timestamp:{path.name}:{player_id}"
@@ -144,8 +165,17 @@ def build_availability_timeline(
                 "future_news_timestamp_count": future_news,
                 "unknown_status_counts": unknown_statuses,
                 "invalid_chance_value_count": invalid_chance,
+                "missing_chance_value_count": missing_chance,
+                "invalid_news_timestamp_count": invalid_news,
+                "missing_minutes_count": missing_minutes,
+                "missing_starts_count": missing_starts,
             }
         )
+        invalid_news_total += invalid_news
+        missing_minutes_total += missing_minutes
+        missing_starts_total += missing_starts
+        missing_chance_total += missing_chance
+        invalid_chance_total += invalid_chance
 
     adjacent: list[dict[str, Any]] = []
     for index in range(1, len(loaded)):
@@ -224,7 +254,12 @@ def build_availability_timeline(
         "unique_player_count": len(timelines),
         "player_record_count": player_record_count,
         "missing_news_timestamp_count": missing_news_total,
+        "invalid_news_timestamp_count": invalid_news_total,
         "future_news_timestamp_count": future_news_total,
+        "missing_minutes_count": missing_minutes_total,
+        "missing_starts_count": missing_starts_total,
+        "missing_chance_value_count": missing_chance_total,
+        "invalid_chance_value_count": invalid_chance_total,
         "unknown_status_counts": unknown_status_total,
         "validation_errors": sorted(validation_errors),
         "snapshots": snapshot_manifest,
