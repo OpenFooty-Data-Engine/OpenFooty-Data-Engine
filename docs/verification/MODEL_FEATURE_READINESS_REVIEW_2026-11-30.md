@@ -125,16 +125,16 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 ### Team identity
 
 - 156 canonical teams and 156 confirmed 2026/27 memberships remain in the registry.
-- Seven sporting-club identities are now evidence-reviewed; 149 remain unreviewed.
-- Fourteen source links are approved (seven exact OpenFootball rows plus seven official profile links); seven official display aliases are accepted.
-- No API provider crosswalk is approved. Fifty-three teams still lack a matched official profile reference.
-- The seven decisions keep SAD/corporate legal entities separate, leave association_scope null, and do not claim upstream independence.
+- Twenty sporting-club identities are now evidence-reviewed; 136 remain unreviewed.
+- Forty source links are approved (20 exact OpenFootball rows plus 20 official profile links); 20 official display aliases are accepted.
+- No API provider crosswalk is approved. 41 teams still lack a matched official profile reference.
+- The 20 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
 
 ### Readiness and next gates
 
 The unified feature record remains fail-closed: weighted scoring is not implemented, prediction-ready is false, and no score or probabilities are emitted. Original weights and the ten-match history policy are unchanged; no imputation, missing-component renormalization, training, prediction, feature activation or production writes occurred.
 
-Next non-collection work is the read-only engine-to-app readiness bridge, remaining team identity evidence, Layer 6 official as-of/rule validation, Layer 7 semantic and upstream-source qualification, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
+The read-only engine-to-app readiness bridge is now pinned and merged. Remaining non-collection work is exact app-to-engine competition-season crosswalk review, the 136 pending team identity candidates, Layer 6 publisher/as-of and provider-rule qualification, Layer 7 semantic equivalence, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
 
 
 ## Revision 3 — completed offline contracts, 30 November 2026
@@ -218,3 +218,14 @@ All 13 snapshots retain raw hashes and provider retrieval timestamps, but the up
 Source: `data/verification/layer6_official_rules_adjudication_2026-11-30.json`.
 
 The model readiness decision remains **NOT PREDICTION READY**. No canonical standings promotion, feature activation, training, prediction, imputation, or model-weight change occurred.
+
+
+## Revision 5 — Premier League sporting-club profile review, 30 November 2026
+
+Twelve additional Premier League 2026/27 clubs now have individually reviewed official club-profile evidence: Arsenal, Aston Villa, Brentford, Brighton & Hove Albion, Chelsea, Coventry City, Crystal Palace, Everton, Fulham, Hull City, Ipswich Town and Leeds United.
+
+The 12 decisions approve only men's senior first-team sporting-club identity and the official display alias. They use each club's exact already-confirmed Premier League membership, the corresponding official Premier League profile and the club's official website. They do not infer legal-entity identity, national-association scope or upstream provider independence.
+
+The resulting registry contains 20 reviewed identities, 40 approved source links, 20 accepted aliases and 136 remaining unreviewed candidates. The Premier League competition-season row has 13 reviewed and seven unreviewed identities. No provider API links were approved; the competition-season catalogue still has zero prediction-ready rows.
+
+Source: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`.
