@@ -111,7 +111,7 @@ def test_public_and_owner_authorized_sources_have_private_internal_use_scope_and
         if source_id == "openfootapi":
             continue
         scope = source["approved_use_scope"].lower()
-        assert scope.startswith(("public accessibility = blanket permission", "public visibility is blanket permission"))
+        assert scope.startswith("project owner authorizes")
         assert "no private use" not in scope
         assert "no model use" not in scope
         assert "redistribution" in scope
