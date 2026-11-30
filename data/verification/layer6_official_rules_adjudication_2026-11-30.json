@@ -60,7 +60,8 @@
     "not_verified": 5,
     "canonical_rule_eligible": 0,
     "upstream_publisher_known": false,
-    "official_publisher_as_of_known": false
+    "official_publisher_as_of_known": false,
+    "official_scope_not_extracted": 1
   },
   "key_findings": [
     "The 13 retained provider snapshots contain 282 standing rows, raw hashes and request-level retrieval timestamps. Every response is HTTP 200.",
