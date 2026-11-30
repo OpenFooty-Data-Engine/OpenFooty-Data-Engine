@@ -19,7 +19,6 @@ REVIEWER_CONTEXT = (
     "represented as a user-authored decision."
 )
 LIMITATIONS = [
-    "This review confirms only competition membership for the recorded 2026/27 season.",
     "This membership review did not itself approve canonical identities, source links, aliases or provider crosswalks.",
     "A separate 30 November official club-profile review evidence-reviewed seven sporting-club identities and approved only their exact OpenFootball and official-profile links; see official_club_profile_decisions.v1.json.",
     "149 of 156 canonical identities remain source_seeded_unreviewed; 53 still lack a matched official profile reference and full identity/scope review.",
