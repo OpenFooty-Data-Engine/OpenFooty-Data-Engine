@@ -62,6 +62,10 @@ def build_layer8_player_impact_readiness(
         )
     }
     official = availability.get("official_comparison") or {}
+    aberdeen = official.get("aberdeen") or {}
+    liverpool = official.get("liverpool") or {}
+    napoli = official.get("napoli") or {}
+    wolves = official.get("wolves") or {}
     missing_news = int(latest.get("missing_news_timestamp_count") or 0)
     future_news = int(latest.get("future_news_timestamp_count") or 0)
     missing_minutes = int(latest.get("missing_minutes_count") or 0)
@@ -112,18 +116,18 @@ def build_layer8_player_impact_readiness(
             "missing_chance_value_status": "NOT_REPORTED_AS_A_COUNT_IN_RETAINED_TIMELINE",
         },
         "official_comparison": {
-            "aberdeen_positive_injury_records_correlated": official.get("aberdeen_positive_injury_records_correlated"),
-            "aberdeen_positive_injury_records_not_assessed": official.get("aberdeen_positive_injury_records_not_assessed"),
-            "liverpool_positive_injury_records_reviewed": official.get("liverpool_positive_injury_records_reviewed"),
-            "liverpool_provider_status_counts": official.get("liverpool_provider_status_counts"),
-            "liverpool_official_assessment_counts": official.get("liverpool_official_assessment_counts"),
-            "napoli_official_callup_names_matched": official.get("napoli_official_callup_names_matched"),
-            "napoli_injury_objects_absent_from_callup": official.get("napoli_injury_objects_absent_from_callup"),
-            "napoli_null_injury_objects_in_callup": official.get("napoli_null_injury_objects_in_callup"),
-            "napoli_null_injury_objects_absent_from_callup": official.get("napoli_null_injury_objects_absent_from_callup"),
-            "wolves_positive_injury_records_correlated": official.get("wolves_positive_injury_records_correlated"),
-            "wolves_null_injury_records_contradicted_by_official_update": official.get("wolves_null_injury_records_contradicted_by_official_update"),
-            "wolves_other_null_records_not_assessed": official.get("wolves_other_null_records_not_assessed"),
+            "aberdeen_positive_injury_records_correlated": official.get("aberdeen_positive_injury_records_correlated", aberdeen.get("positive_records_correlated")),
+            "aberdeen_positive_injury_records_not_assessed": official.get("aberdeen_positive_injury_records_not_assessed", aberdeen.get("positive_records_not_assessed")),
+            "liverpool_positive_injury_records_reviewed": official.get("liverpool_positive_injury_records_reviewed", liverpool.get("positive_records_reviewed")),
+            "liverpool_provider_status_counts": official.get("liverpool_provider_status_counts", liverpool.get("provider_status_counts")),
+            "liverpool_official_assessment_counts": official.get("liverpool_official_assessment_counts", liverpool.get("official_assessment_counts")),
+            "napoli_official_callup_names_matched": official.get("napoli_official_callup_names_matched", napoli.get("official_callup_names_matched")),
+            "napoli_injury_objects_absent_from_callup": official.get("napoli_injury_objects_absent_from_callup", napoli.get("injury_object_players_absent_from_callup")),
+            "napoli_null_injury_objects_in_callup": official.get("napoli_null_injury_objects_in_callup", napoli.get("null_injury_object_players_in_callup")),
+            "napoli_null_injury_objects_absent_from_callup": official.get("napoli_null_injury_objects_absent_from_callup", napoli.get("null_injury_object_players_absent_from_callup")),
+            "wolves_positive_injury_records_correlated": official.get("wolves_positive_injury_records_correlated", wolves.get("positive_records_correlated")),
+            "wolves_null_injury_records_contradicted_by_official_update": official.get("wolves_null_injury_records_contradicted_by_official_update", wolves.get("null_injury_records_contradicted_by_official_update")),
+            "wolves_other_null_records_not_assessed": official.get("wolves_other_null_records_not_assessed", wolves.get("other_null_records_not_assessed")),
         },
         "impact_methodology_contract": {
             "availability_status": {
