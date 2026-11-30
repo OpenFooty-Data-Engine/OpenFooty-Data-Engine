@@ -2,8 +2,8 @@
 
 - Competition-season rows: 8
 - Confirmed official team memberships: 156
-- Identity-reviewed teams: 20
-- Identity-unreviewed teams: 136
+- Identity-reviewed teams: 27
+- Identity-unreviewed teams: 129
 - Approved provider API crosswalks: 0
 - Prediction-ready competition-seasons: 0
 
@@ -11,7 +11,7 @@
 |---|---|---:|---|---:|---:|
 | de-bundesliga | de-bundesliga:2026-27 | 18 | CONFIRMED | 0 | 18 |
 | eng-championship | eng-championship:2026-27 | 24 | CONFIRMED | 0 | 24 |
-| eng-pl | eng-pl:2026-27 | 20 | CONFIRMED | 13 | 7 |
+| eng-pl | eng-pl:2026-27 | 20 | CONFIRMED | 20 | 0 |
 | es-laliga | es-laliga:2026-27 | 20 | CONFIRMED | 3 | 17 |
 | fr-ligue-1 | fr-ligue-1:2026-27 | 18 | CONFIRMED | 0 | 18 |
 | it-serie-a | it-serie-a:2026-27 | 20 | CONFIRMED | 3 | 17 |

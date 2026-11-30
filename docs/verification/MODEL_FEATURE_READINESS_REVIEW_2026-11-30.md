@@ -125,9 +125,9 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 ### Team identity
 
 - 156 canonical teams and 156 confirmed 2026/27 memberships remain in the registry.
-- Twenty sporting-club identities are now evidence-reviewed; 136 remain unreviewed.
-- Forty source links are approved (20 exact OpenFootball rows plus 20 official profile links); 20 official display aliases are accepted.
-- No API provider crosswalk is approved. 41 teams still lack a matched official profile reference.
+- Twenty-seven sporting-club identities are now evidence-reviewed; 129 remain unreviewed.
+- Fifty-four source links are approved (27 exact OpenFootball rows plus 27 official profile links); 27 official display aliases are accepted.
+- No API provider crosswalk is approved. 34 teams still lack a matched official profile reference.
 - The 20 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
 
 ### Readiness and next gates
@@ -229,3 +229,12 @@ The 12 decisions approve only men's senior first-team sporting-club identity and
 The resulting registry contains 20 reviewed identities, 40 approved source links, 20 accepted aliases and 136 remaining unreviewed candidates. The Premier League competition-season row has 13 reviewed and seven unreviewed identities. No provider API links were approved; the competition-season catalogue still has zero prediction-ready rows.
 
 Source: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`.
+
+
+## Revision 6 — complete Premier League identity review, 30 November 2026
+
+The remaining seven Premier League clubs now have individual official profile and club-website references: Liverpool, Manchester City, Manchester United, Newcastle United, Nottingham Forest, Sunderland and Tottenham Hotspur. Combined with the prior 13 Premier League reviews, all 20 men's senior first-team clubs in the 2026/27 Premier League membership roster are now identity-reviewed.
+
+The overall identity ledger now contains 27 reviewed teams across four competitions, 54 approved source links and 27 accepted official display aliases. There are 129 unreviewed identities and 34 still missing official profile references. The Premier League identity review queue is empty.
+
+The decisions remain limited to sporting-club identity and display aliases. No legal-entity identity, national-association scope or upstream provider independence is inferred. Provider API crosswalk approvals remain zero, and no competition-season row is prediction-ready.

@@ -257,11 +257,11 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         row for row in payload["canonical_teams"]
         if row["identity_status"] == "evidence_reviewed"
     ]
-    assert len(reviewed) == 20
-    assert len(payload["source_links"]) == 176
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 40
-    assert len(payload["alias_evidence"]) == 20
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 20
+    assert len(reviewed) == 27
+    assert len(payload["source_links"]) == 183
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 54
+    assert len(payload["alias_evidence"]) == 27
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 27
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
@@ -277,7 +277,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         / "official_club_profile_decisions.v1.json"
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
-    assert len(decisions["decisions"]) == 20
+    assert len(decisions["decisions"]) == 27
 
     bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
@@ -302,17 +302,17 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
-    assert decisions["summary"]["candidates_reviewed"] == 20
-    assert decisions["summary"]["openfootball_source_links_approved"] == 20
-    assert decisions["summary"]["official_profile_source_links_approved"] == 20
-    assert decisions["summary"]["official_display_aliases_accepted"] == 20
+    assert decisions["summary"]["candidates_reviewed"] == 27
+    assert decisions["summary"]["openfootball_source_links_approved"] == 27
+    assert decisions["summary"]["official_profile_source_links_approved"] == 27
+    assert decisions["summary"]["official_display_aliases_accepted"] == 27
     assert decisions["summary"]["provider_api_links_approved"] == 0
     new_premier_league_profiles = [
         row for row in decisions["decisions"]
         if row["competition_id"] == "eng-pl"
         and row["canonical_team_id"] != "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     ]
-    assert len(new_premier_league_profiles) == 12
+    assert len(new_premier_league_profiles) == 19
     assert all(row["season_id"] == "eng-pl:2026-27" for row in new_premier_league_profiles)
     assert all(row["identity_status"] == "evidence_reviewed" for row in new_premier_league_profiles)
     assert all(row["legal_entity_name"] is None for row in new_premier_league_profiles)
