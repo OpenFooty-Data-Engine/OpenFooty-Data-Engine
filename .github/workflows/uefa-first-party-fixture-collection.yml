@@ -1,0 +1,58 @@
+name: UEFA first-party fixture collection
+
+on:
+  schedule:
+    - cron: "40 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-first-party-fixture-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+      - name: Collect UEFA fixtures
+        run: python scripts/collect_uefa_fixtures.py --output-dir reports/uefa --limit 10 --max-pages 16
+      - name: Upload collection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefa-fixture-collection-${{ github.run_id }}
+          path: reports/uefa/
+          retention-days: 30
+      - name: Publish report to diagnostics branch
+        run: |
+          set -euo pipefail
+          git fetch origin diagnostics-reports
+          git worktree add -B diagnostics-reports diagnostics-worktree origin/diagnostics-reports
+          day="$(date -u +%Y/%m/%d)"
+          target="diagnostics-worktree/uefa/$day"
+          mkdir -p "$target"
+          cp reports/uefa/uefa_fixture_collection.json "$target/run_${{ github.run_id }}.json"
+          cp reports/uefa/uefa_fixture_collection.md "$target/run_${{ github.run_id }}.md"
+          git -C diagnostics-worktree config user.name "github-actions[bot]"
+          git -C diagnostics-worktree config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-worktree add "$target"
+          if git -C diagnostics-worktree diff --cached --quiet; then
+            echo "No diagnostics changes to publish"
+            exit 0
+          fi
+          git -C diagnostics-worktree commit -m "diagnostics: publish UEFA fixture collection ${{ github.run_id }} [skip ci]"
+          git -C diagnostics-worktree push origin diagnostics-reports
