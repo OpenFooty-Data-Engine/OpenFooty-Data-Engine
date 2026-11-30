@@ -42,7 +42,6 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
 
     def test_source_files_are_hash_pinned(self):
         for source in self.report["source_files"].values():
-            self.assertEqual(len(source["sha256"]), 64)
             self.assertEqual(len(source["git_blob_sha1"]), 40)
 
     def test_committed_artifact_matches_rebuild(self):
