@@ -2161,3 +2161,16 @@ This section supersedes the earlier 30 November counts where later retained evid
 7. Enable weighted scoring only after all feature, identity, fixture lifecycle and provenance gates pass.
 
 No prediction, training, ledger writes, model-weight changes, imputation, missing-component renormalization or production cutover occurred in this checkpoint.
+
+
+
+## 30 November 2026 — app-side pinned readiness bridge merged
+
+- App PR [#660](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/660) merged as `ac27403524c9621ee699227e8d91add9c10a5a5d`.
+- The app now carries a pinned engine evidence snapshot sourced from engine commit `73ad838d47c9af68dfcddc80f0b1f9abe3f72968`, with Git blob SHA references for the readiness report, identity registry/decision ledger and Layer 6–8 evidence files.
+- The read-only bridge calculates SHA-256 for the engine snapshot and app legacy readiness report at runtime, archives the joined output in the existing competition-readiness report workflow, and adds the engine-wide prediction gate to each legacy app row.
+- The bridge explicitly marks row-level engine competition-season joining as `NOT_JOINED_NO_ENGINE_ROW_LEVEL_CATALOGUE`; it does not fabricate a competition mapping from names or provider candidates. The global engine gate can only preserve or downgrade readiness, never promote it.
+- App Python test run [#46434346222](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46434346222) passed compile, unit tests and app import smoke checks.
+- Post-merge read-only competition audit [#46434346017](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46434346017) passed its evaluator tests and DB credential validation; its live audit step and report/artifact publication were still running at the time of this tracker update.
+- The bridge is a pinned global-evidence integration milestone, not completion of app issue #594 or production cutover #626. Exact row-level engine competition-season evidence and full prediction feature readiness remain open.
+- No CockroachDB writes, fixture promotion, provider mapping approvals, prediction-ledger writes, model-weight changes, imputation, training or prediction activation occurred.
