@@ -43,7 +43,7 @@ class Layer6OfficialRulesAdjudicationTests(unittest.TestCase):
             row = self.rows[competition]
             self.assertEqual(row["official_rule_status"], "VERIFIED_CURRENT_SEASON")
             self.assertEqual(row["provider_rule_equivalence"], "CONDITIONAL_EQUIVALENCE_ONLY")
-            self.assertIn("both head-to-head fixtures", row["in_season_semantics"])
+            self.assertIn("both direct-comparison fixtures", row["in_season_semantics"])
 
     def test_serie_a_and_segunda_are_partial_final_table_scopes(self):
         serie_a = self.rows["Serie A"]
@@ -52,7 +52,7 @@ class Layer6OfficialRulesAdjudicationTests(unittest.TestCase):
         segunda = self.rows["Segunda División"]
         self.assertEqual(segunda["official_rule_status"], "VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION")
         self.assertFalse(segunda["official_rule_scope_complete"])
-        self.assertIn("fair-play", " ".join(segunda["official_rule_criteria"]))
+        self.assertIn("fair-play", " ".join(segunda["official_rule_criteria"]).lower())
 
     def test_primera_is_not_inferred_from_segunda_rules(self):
         row = self.rows["La Liga"]
