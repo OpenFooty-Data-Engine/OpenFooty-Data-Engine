@@ -9,7 +9,7 @@ not a live registry writer and does not activate a source or promote a fixture.
 separate append-only events. Every proposal preserves the exact source namespace,
 native ID, SHA-256 source-record hash, canonical target, exact competition/season
 scope, evidence references and rationale. Fixture proposals additionally require
-distinct home/away canonical team IDs and stable event evidence. A final review
+distinct home/away canonical team IDs, stable event evidence and prior independent approvals of both team identities. A final review
 must come from a different reviewer; only one final review is permitted per
 proposal. The functions return new snapshots and leave their inputs untouched.
 No event is applied to the production identity registry.
