@@ -28,6 +28,10 @@ The matching rule is exact membership in the official competition team list, or 
 - Canonical UUIDs, legacy IDs, original observed team names, source IDs, source competition IDs and season IDs were preserved.
 - Country, association, gender, age group and team-scope fields were not inferred or changed.
 
+## Season-specific Serie A supplement
+
+The 20 Serie A roster names were additionally checked against the official 2026/27 calendar and current matchday 13 page. The matchday 13 schedule contains ten fixtures covering all 20 official catalogue teams. This resolves the apparent 2025/26 club-profile-page display issue; it does not alter any membership decision. See `docs/verification/SERIE_A_2026_27_ROSTER_VERIFICATION_2026-11-30.md`.
+
 ## Remaining identity work
 
 The official profile reference index covers 103 of 156 teams; 53 still lack a matched profile reference. The existing profile evidence sweep has 107 extracted profile pages, 103 unique candidate teams covered, and one unmatched Oxford United profile outside this seed. Profile URLs alone do not prove full legal-entity equivalence or team scope. Therefore the canonical identity and provider-link decisions remain pending.
