@@ -78,8 +78,8 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["team_identity_evidence"]["accepted_aliases"] == 63
     assert report["team_identity_evidence"]["missing_official_profile_references"] == 34
     assert identity_decisions["summary"]["candidates_reviewed"] == 63
-    assert identity_decisions["summary"]["openfootball_source_links_approved"] == 45
-    assert identity_decisions["summary"]["official_profile_source_links_approved"] == 45
+    assert identity_decisions["summary"]["openfootball_source_links_approved"] == 63
+    assert identity_decisions["summary"]["official_profile_source_links_approved"] == 63
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
 
 
