@@ -4,7 +4,7 @@
 
 ## Result
 
-The retained 2026/27 membership evidence and official club-profile evidence support **45 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal and Bundesliga. The Premier League's full 20-club roster is now profile-reviewed.
+The retained 2026/27 membership evidence and official club-profile evidence support **45 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal and Bundesliga. The Premier League's full 20-club roster and the Bundesliga's full 18-club roster are now profile-reviewed.
 
 - 45 canonical sporting-club identities are evidence-reviewed; 111 remain unreviewed.
 - 45 exact OpenFootball source links and 45 official profile links are approved (90 approved links in total).
