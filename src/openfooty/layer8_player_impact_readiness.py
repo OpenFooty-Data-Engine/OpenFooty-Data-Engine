@@ -80,7 +80,7 @@ def build_layer8_player_impact_readiness(
         blockers.append("missing_news_timestamps_prevent_complete_pre_kickoff_freshness_assessment")
     if future_news:
         blockers.append("future_news_timestamps_require_quarantine")
-    if not interpretation.get("null_injury_object_means_fit") is False:
+    if interpretation.get("null_injury_object_means_fit") is not False:
         blockers.append("null_injury_object_semantics_not_fail_closed")
 
     return {
