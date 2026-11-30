@@ -38,8 +38,6 @@ def _raw_item_count(raw_payload: dict[str, Any]) -> int:
         for period in data_item.get("periods", []) or []:
             if not isinstance(period, dict):
                 continue
-            if period_filter is not None and period.get("period") != period_filter:
-                continue
             for group in period.get("groups", []) or []:
                 if isinstance(group, dict):
                     count += len(group.get("items", []) or [])
@@ -55,6 +53,8 @@ def _raw_candidates(raw_payload: dict[str, Any], metric_key: str, period_filter:
             continue
         for period in data_item.get("periods", []) or []:
             if not isinstance(period, dict):
+                continue
+            if period_filter is not None and period.get("period") != period_filter:
                 continue
             for group in period.get("groups", []) or []:
                 if not isinstance(group, dict):
