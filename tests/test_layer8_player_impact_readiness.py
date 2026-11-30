@@ -64,6 +64,20 @@ def test_null_injury_and_callup_semantics_remain_unknown():
     assert availability["official_pre_kickoff_timestamp_required"] is True
 
 
+
+def test_official_comparison_counts_are_retained_without_collapsing_meanings():
+    report = _build()
+    official = report["official_comparison"]
+    assert official["aberdeen_positive_injury_records_correlated"] == 3
+    assert official["aberdeen_positive_injury_records_not_assessed"] == 4
+    assert official["liverpool_positive_injury_records_reviewed"] == 4
+    assert official["napoli_official_callup_names_matched"] == 19
+    assert official["napoli_injury_objects_absent_from_callup"] == 5
+    assert official["napoli_null_injury_objects_in_callup"] == 19
+    assert official["napoli_null_injury_objects_absent_from_callup"] == 7
+    assert official["wolves_null_injury_records_contradicted_by_official_update"] == 1
+    assert official["wolves_other_null_records_not_assessed"] == 26
+
 def test_no_player_to_team_impact_score_is_generated_or_validated():
     report = _build()
     impact = report["impact_methodology_contract"]["team_impact"]
