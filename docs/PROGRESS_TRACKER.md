@@ -2011,3 +2011,10 @@ The OpenFootball identity registry now has **156 confirmed 2026/27 competition m
 This is deliberately a membership-only decision. All 156 canonical teams remain `source_seeded_unreviewed`; all 156 OpenFootball source links remain `candidate`; no aliases were accepted; no provider links were approved; country, association, gender, age-group and team-scope values remain unchanged. The official profile index covers 103 teams and 53 still lack a matched profile reference. See `docs/verification/OPENFOOTBALL_OFFICIAL_ROSTER_MEMBERSHIP_REVIEW_2026-11-30.md`.
 
 Layer 9 therefore has a completed season-membership evidence subtask, but canonical identity and provider-link coverage remain in progress. No production database, fixture identity, prediction, ledger, training or model settings were changed.
+
+
+## 30 November 2026 — Serie A season-specific roster supplement
+
+The 20 Serie A membership confirmations were independently cross-checked against the official 2026/27 calendar and current matchday 13 page. Ten official fixtures covered all 20 catalogue teams, with zero unmatched or duplicate team targets. The individual club profile pages can display historical 2025/26 statistics; the season-specific calendar is the evidence for 2026/27 membership. See `docs/verification/SERIE_A_2026_27_ROSTER_VERIFICATION_2026-11-30.md`.
+
+The supplement adds 20 append-only membership evidence events and changes no membership status, canonical identity, source link or alias decision.
