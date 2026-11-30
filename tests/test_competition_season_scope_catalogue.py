@@ -26,7 +26,7 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
-    def test_premier_league_identity_review_is_scoped_to_thirteen_members(self):
+    def test_premier_league_identity_review_is_complete_for_all_twenty_members(self):
         row = next(item for item in self.rows if item["competition_id"] == "eng-pl")
         self.assertEqual(row["team_identity"]["reviewed"], 20)
         self.assertEqual(row["team_identity"]["unreviewed"], 0)
