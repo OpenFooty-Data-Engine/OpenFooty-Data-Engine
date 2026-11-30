@@ -455,3 +455,21 @@ def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_pat
     with pytest.raises(SourceControlError) as exc:
         require_source_operation("example", "future_fixture_discovery", path=path)
     assert exc.value.status == "SOURCE_OPERATION_EXCLUDED"
+
+
+def test_all_public_sources_inherit_project_owner_redistribution_and_commercial_authorization():
+    from pathlib import Path
+
+    config_path = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    authorization = config["project_owner_public_use_authorization"]
+    assert authorization["authorized"] is True
+    for source_id, source in config["sources"].items():
+        evidence = source.get("source_register", {}).get("public_access_evidence", [])
+        if not evidence:
+            continue
+        snapshot = source_permission_snapshot(source_id, path=config_path)
+        assert snapshot["public_access_evidence_present"] is True, source_id
+        assert snapshot["project_owner_public_use_authorization"]["authorized"] is True, source_id
+        assert snapshot["activity_permissions"]["redistribution"] is True, source_id
+        assert snapshot["activity_permissions"]["commercial_use"] is True, source_id
