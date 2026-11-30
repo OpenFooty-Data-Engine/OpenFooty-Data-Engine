@@ -128,7 +128,7 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 - Sixty-three sporting-club identities are now evidence-reviewed; 93 remain unreviewed.
 - One hundred and twenty-six source links are approved (63 exact OpenFootball rows plus 63 official profile links); 63 official display aliases are accepted.
 - No API provider crosswalk is approved. 34 teams still lack a matched official profile reference.
-- The 20 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
+- The 63 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
 
 ### Readiness and next gates
 
