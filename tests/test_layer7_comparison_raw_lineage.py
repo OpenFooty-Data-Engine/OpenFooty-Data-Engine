@@ -52,6 +52,32 @@ class Layer7ComparisonRawLineageTests(unittest.TestCase):
             self.assertEqual(row["selected_raw_item"]["home"]["display"], "10")
             self.assertEqual(row["ledger_comparison_status"], "CONFLICT")
 
+    def test_home_away_values_are_not_swapped_to_force_a_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            archive = root / "archive"
+            payload = {"data": {"periods": [
+                {"period": "all", "groups": [{"key": "matchOverview", "name": "Match overview", "items": [
+                    {"key": "passes", "name": "Passes", "kind": "value", "higherIs": "better",
+                     "home": {"display": "10", "value": 10, "total": None},
+                     "away": {"display": "8", "value": 8, "total": None}}
+                ]}]}
+            ]}}
+            self._write_archive(archive, "52", payload)
+            raw_path = archive / "raw" / "fixture_statistics_52.raw"
+            raw_sha = __import__("hashlib").sha256(raw_path.read_bytes()).hexdigest()
+            ledger = root / "ledger.json"
+            ledger.write_text(json.dumps({"fixtures": [{
+                "provider_event_id": "52", "raw_sha256": raw_sha,
+                "metrics": [{"metric_key": "passes", "provider": [8, 10], "status": "CONFLICT"}]
+            }]}), encoding="utf-8")
+            row = build_comparison_raw_lineage(ledger, [archive])["fixtures"][0]["metric_rows"][0]
+            self.assertEqual(row["link_status"], "RAW_VALUES_DIFFER_FROM_LEDGER")
+            self.assertIsNone(row["selected_raw_item"])
+            self.assertEqual(row["raw_candidates"][0]["home"]["value"], 10)
+            self.assertEqual(row["raw_candidates"][0]["away"]["value"], 8)
+            self.assertEqual(row["ledger_comparison_status"], "CONFLICT")
+
     def test_duplicate_period_or_group_matches_remain_ambiguous(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
