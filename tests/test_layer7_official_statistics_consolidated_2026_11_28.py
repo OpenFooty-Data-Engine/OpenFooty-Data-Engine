@@ -2,7 +2,15 @@ import json
 import re
 from pathlib import Path
 
-BASELINE_REPORT = (\n    Path(__file__).resolve().parents[1]\n    / "data"\n    / "verification"\n    / "datasportsapi_official_statistics_consolidated_2026-11-27.json"\n)\n\nREPORT = (
+BASELINE_REPORT = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "datasportsapi_official_statistics_consolidated_2026-11-27.json"
+)
+
+
+REPORT = (
     Path(__file__).resolve().parents[1]
     / "data"
     / "verification"
