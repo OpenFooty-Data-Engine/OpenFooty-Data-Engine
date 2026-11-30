@@ -5,8 +5,13 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "diagnostics" / "model_feature_readiness_review_2026-11-30.json"
 WEIGHTS = ROOT / "config" / "model_feature_weights.json"
 LAYER6 = ROOT / "data" / "verification" / "layer6_standings_validation_update_2026-11-29.json"
+LAYER6_RAW = ROOT / "data" / "verification" / "layer6_provider_standings_raw_manifest_2026-11-30.json"
 LAYER7 = ROOT / "data" / "verification" / "datasportsapi_official_statistics_consolidated_2026-11-28.json"
+LAYER7_RAW = ROOT / "data" / "verification" / "layer7_full_metric_raw_lineage_2026-11-30.json"
 LAYER8 = ROOT / "data" / "verification" / "layer8_prematch_availability_aggregate_2026-11-29.json"
+LAYER8_TIMELINE = ROOT / "data" / "verification" / "layer8_availability_timeline_2026-11-30.json"
+IDENTITY = ROOT / "data" / "identity" / "openfootball_seed_2026-11-29" / "identity_registry.v1.snapshot.json"
+IDENTITY_DECISIONS = ROOT / "data" / "identity" / "openfootball_seed_2026-11-29" / "official_club_profile_decisions.v1.json"
 TACTICAL = ROOT / "data" / "verification" / "tactical_compatibility_validation_2026-11-27.json"
 
 
@@ -30,8 +35,13 @@ def test_readiness_review_preserves_original_model_weights_and_history_policy():
 def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     report = read(REPORT)
     layer6 = read(LAYER6)
+    layer6_raw = read(LAYER6_RAW)
     layer7 = read(LAYER7)
+    layer7_raw = read(LAYER7_RAW)
     layer8 = read(LAYER8)
+    layer8_timeline = read(LAYER8_TIMELINE)
+    identity = read(IDENTITY)
+    identity_decisions = read(IDENTITY_DECISIONS)
 
     assert report["layer6_evidence"]["status"] == layer6["decision"]["layer6_status"]
     assert report["layer6_evidence"]["same_date_official"]["rows"] == layer6["comparison_sets"][0]["rows"]
@@ -43,6 +53,25 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["layer8_evidence"]["datasportsapi"]["squad_player_records"] == layer8["totals"]["squad_player_records"]
     assert report["layer8_evidence"]["datasportsapi"]["players_with_injury_object"] == layer8["totals"]["players_with_injury_object"]
     assert report["layer8_evidence"]["datasportsapi"]["players_without_injury_object"] == layer8["totals"]["players_without_injury_object"]
+    assert report["layer6_evidence"]["raw_lineage"]["snapshot_count"] == layer6_raw["summary"]["snapshot_count"] == 13
+    assert report["layer6_evidence"]["raw_lineage"]["standing_rows"] == layer6_raw["summary"]["total_standing_rows"] == 282
+    assert report["layer6_evidence"]["raw_lineage"]["all_hashes_verified"] is True
+    assert report["layer7_evidence"]["raw_lineage"]["comparison_records"] == layer7_raw["summary"]["comparison_records"] == 75
+    assert report["layer7_evidence"]["raw_lineage"]["metric_link_rows"] == layer7_raw["summary"]["metric_link_rows"] == 73
+    assert report["layer7_evidence"]["raw_lineage"]["unique_raw_item_links"] == 51
+    assert report["layer7_evidence"]["raw_lineage"]["ambiguous_raw_item_links"] == 22
+    assert report["layer7_evidence"]["raw_lineage"]["comparison_records_without_metric_detail"] == 0
+    assert report["layer8_evidence"]["fpl"]["archived_snapshots"] == layer8_timeline["summary"]["snapshot_count"] == 5
+    assert report["layer8_evidence"]["fpl"]["player_records"] == layer8_timeline["summary"]["latest_player_count"] == 675
+    assert report["layer8_evidence"]["fpl"]["missing_news_timestamps"] == 275
+    assert report["team_identity_evidence"]["canonical_teams"] == len(identity["canonical_teams"]) == 156
+    assert report["team_identity_evidence"]["evidence_reviewed_teams"] == sum(
+        row["identity_status"] == "evidence_reviewed" for row in identity["canonical_teams"]
+    ) == 7
+    assert report["team_identity_evidence"]["source_seeded_unreviewed_teams"] == 149
+    assert report["team_identity_evidence"]["approved_source_links"] == 14
+    assert report["team_identity_evidence"]["accepted_aliases"] == 7
+    assert identity_decisions["summary"]["provider_api_links_approved"] == 0
 
 
 def test_tactical_compatibility_and_player_impact_remain_fail_closed():
@@ -56,8 +85,9 @@ def test_tactical_compatibility_and_player_impact_remain_fail_closed():
     assert compatibility["compatibility_score_generated"] is False
     assert compatibility["tactical_compatibility_component_activated"] is False
     assert report["feature_components"]["player_availability"]["status"] == "OBSERVATIONS_ONLY_IMPACT_NOT_VALIDATED"
-    assert report["layer8_evidence"]["fpl"]["player_records"] == 674
-    assert report["layer8_evidence"]["fpl"]["missing_next_round_chance"] == 277
+    assert report["layer8_evidence"]["fpl"]["player_records"] == 675
+    assert report["layer8_evidence"]["fpl"]["missing_news_timestamps"] == 275
+    assert report["layer8_evidence"]["fpl"]["latest_adjacent_comparison"]["status_changes"] == 25
 
 
 def test_model_readiness_remains_disabled_and_no_weights_or_values_are_changed():
