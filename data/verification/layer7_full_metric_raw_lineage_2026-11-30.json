@@ -640,5 +640,22 @@
     "expectedGoals remains excluded from model semantic eligibility pending methodology equivalence.",
     "Eight historical snapshots.json summaries report zero entries despite raw bodies containing statistics; issue 1045 tracks root-cause analysis. No historical file was modified.",
     "No metrics are activated for scoring, training or prediction."
-  ]
+  ],
+  "period_group_selection_summary": {
+    "metric_family_period_link_rows": 73,
+    "explicit_period_links": 6,
+    "unspecified_period_links": 67,
+    "group_identity_stored_in_comparison_ledger": false,
+    "group_identity_unresolved_link_rows": 73,
+    "duplicate_group_metric_keys": [
+      "expectedGoals",
+      "saves",
+      "tackles",
+      "totalShots"
+    ],
+    "full_selected_raw_item_and_candidate_details_persisted_in_this_summary": false,
+    "detail_builder_supports_selected_raw_item_and_raw_candidates": true,
+    "next_required_artifact": "Persist the complete selected_raw_item and raw_candidates returned by build_comparison_raw_lineage; do not choose among ambiguous candidates."
+  },
+  "source_independence_status": "NOT_ESTABLISHED: DataSportsAPI raw payloads do not identify the upstream publisher, so independence from official comparison sources cannot be proven."
 }
