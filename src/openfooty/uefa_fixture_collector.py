@@ -231,7 +231,7 @@ def collect_uefa_fixtures(
         row for row in all_events
         if not row["source_event_id"] or not row["home_team_id"] or not row["away_team_id"]
         or not row["home_team"] or not row["away_team"] or not row["time_valid"]
-        or row["season_year"] != SEASON_YEAR or not row["status"]
+        or not row["competition_id_matches"] or row["season_year"] != SEASON_YEAR or not row["status"]
     ]
     reference_check = _reference_comparison(all_events, reference)
     all_pages_complete = bool(coverage) and all(row["pagination_complete"] for row in coverage.values())
