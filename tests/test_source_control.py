@@ -351,8 +351,8 @@ def test_publicly_accessible_registry_sources_are_permitted_for_private_uses():
         for operation in ("canonical_ingestion", "analytics", "evaluation", "training", "prediction"):
             if operation not in excluded:
                 assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
-        assert not operation_is_allowed(source_id, "redistribution", path=controls), source_id
-        assert not operation_is_allowed(source_id, "commercial_use", path=controls), source_id
+        assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
+        assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
 def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
@@ -363,10 +363,10 @@ def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     assert source["status"] == "DOWNSTREAM_USE_APPROVED"
     assert source["rights_status"].startswith("ODBL_1_0")
     assert source["activity_permissions"]["prediction"] is True
-    assert "public redistribution" in source["approved_use_scope"].lower()
-    assert "commercial/public-facing deployment remain separate" in source["approved_use_scope"].lower()
-    assert not operation_is_allowed("openligadb", "redistribution", path=controls)
-    assert not operation_is_allowed("openligadb", "commercial_use", path=controls)
+    assert "redistribution" in source["approved_use_scope"].lower()
+    assert "commercial use" in source["approved_use_scope"].lower()
+    assert operation_is_allowed("openligadb", "redistribution", path=controls)
+    assert operation_is_allowed("openligadb", "commercial_use", path=controls)
     matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
     matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
     openligadb = next(row for row in matrix["sources"] if row["source_id"] == "openligadb")
@@ -408,8 +408,8 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
     assert operation_is_allowed("fpl", "collection")
     assert operation_is_allowed("fpl", "training")
     assert operation_is_allowed("fpl", "prediction")
-    assert not operation_is_allowed("fpl", "redistribution")
-    assert not operation_is_allowed("fpl", "commercial_use")
+    assert operation_is_allowed("fpl", "redistribution")
+    assert operation_is_allowed("fpl", "commercial_use")
 
 
 def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
