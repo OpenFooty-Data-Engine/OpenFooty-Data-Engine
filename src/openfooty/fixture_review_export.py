@@ -51,7 +51,7 @@ def build_fixture_review_csv(packet: dict[str, Any]) -> tuple[str, dict[str, int
     if not isinstance(items, list) or not items:
         raise FixtureReviewExportError("candidate packet items must be a non-empty array")
     output = io.StringIO(newline="")
-    writer = csv.DictWriter(output, fieldnames=COLUMNS, lineterminator="\\n")
+    writer = csv.DictWriter(output, fieldnames=COLUMNS, lineterminator=chr(10))
     writer.writeheader()
     for index, item in enumerate(items):
         if not isinstance(item, dict):
