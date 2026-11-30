@@ -12,7 +12,7 @@
 
 The free key is €0/no card and supports 100 requests/day until email confirmation, then 200/day for personal projects; keyless REST is limited to 25/day/IP. Attribution is required. The provider says public apps, sites, bots or channels used by other people require its commercial plan. The free API refreshes daily (about 06:00 UTC), is not live, and does not include player data or paid per-match xG/shots/passes/possession/cards.
 
-This candidate is therefore for private internal research/qualification only under the free tier. It is not approved for a public production app unless the owner later authorizes the applicable commercial plan or selects another source.
+**Project-owner authorization update — 30 November 2026:** The owner has explicitly authorized public and commercial use of publicly accessible source data. The earlier project-side restriction to private research only is superseded; no separate owner permission acknowledgement is required. The provider's published plan descriptions remain recorded as source metadata. The collector must still use the configured access path, stay within request quotas/rate limits, preserve attribution and provenance, and pass fixture-level identity, timezone, lifecycle and quality checks.
 
 ## Qualification boundary
 
