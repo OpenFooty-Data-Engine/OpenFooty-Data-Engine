@@ -2002,3 +2002,12 @@ The project owner explicitly clarified on 30 November 2026 that redistribution a
 - xG equality is excluded from agreement counts until model definitions are proven comparable. Ambiguous shot categories and ratio denominators remain excluded.
 - Report: [10-fixture official statistics validation](verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-28.md); machine-readable ledger: [JSON](../data/verification/datasportsapi_official_statistics_consolidated_2026-11-28.json).
 - This satisfies the sample-size milestone only. Layer 7 remains in progress for broader field-definition validation and upstream-lineage independence. No raw values were changed, no conflicts corrected, no values imputed, no canonical ingestion or provider promotion, and no training/prediction/model-weight changes.
+
+
+## 30 November 2026 — official roster membership review
+
+The OpenFootball identity registry now has **156 confirmed 2026/27 competition memberships** based on the retained official competition organiser lists: 55 exact team-name matches and 101 explicit one-to-one official variants, with zero unmatched or duplicate official targets. The review added 156 append-only membership approval events and is reproducible through `scripts/review_openfootball_official_memberships.py`.
+
+This is deliberately a membership-only decision. All 156 canonical teams remain `source_seeded_unreviewed`; all 156 OpenFootball source links remain `candidate`; no aliases were accepted; no provider links were approved; country, association, gender, age-group and team-scope values remain unchanged. The official profile index covers 103 teams and 53 still lack a matched profile reference. See `docs/verification/OPENFOOTBALL_OFFICIAL_ROSTER_MEMBERSHIP_REVIEW_2026-11-30.md`.
+
+Layer 9 therefore has a completed season-membership evidence subtask, but canonical identity and provider-link coverage remain in progress. No production database, fixture identity, prediction, ledger, training or model settings were changed.
