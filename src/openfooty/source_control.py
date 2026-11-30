@@ -119,6 +119,16 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
     payload.setdefault("global", {"enabled": True})
     if not isinstance(payload["global"], dict) or not isinstance(payload["global"].get("enabled", True), bool):
         raise ValueError(f"Invalid global source switch in: {config_path}")
+    owner_public_use = payload.setdefault(
+        "project_owner_public_use_authorization",
+        {"authorized": False, "authorization_date": None, "scope": ""},
+    )
+    if (
+        not isinstance(owner_public_use, dict)
+        or not isinstance(owner_public_use.get("authorized", False), bool)
+        or not isinstance(owner_public_use.get("scope", ""), str)
+    ):
+        raise ValueError(f"Invalid project-owner public-use authorization in: {config_path}")
     return payload
 
 
@@ -150,6 +160,9 @@ def source_status(source_id: str, *, path: str | Path | None = None) -> dict[str
         "source_enabled": source_enabled,
         "global_enabled": global_enabled,
         "enabled": global_enabled and source_enabled,
+        "project_owner_public_use_authorization": payload.get(
+            "project_owner_public_use_authorization", {"authorized": False}
+        ),
     }
 
 
@@ -164,6 +177,18 @@ def _is_project_authorized(state: dict[str, Any]) -> bool:
         and any(isinstance(item, str) and item.strip() for item in public_evidence)
     )
     return publicly_accessible or state.get("owner_authorized_use") is True
+
+
+def _has_public_access_evidence(state: dict[str, Any]) -> bool:
+    evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    return isinstance(evidence, list) and any(
+        isinstance(item, str) and item.strip() for item in evidence
+    )
+
+
+def _project_owner_public_use_is_authorized(state: dict[str, Any]) -> bool:
+    authorization = state.get("project_owner_public_use_authorization", {})
+    return authorization.get("authorized") is True and _has_public_access_evidence(state)
 
 
 def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] | None:
@@ -181,17 +206,22 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
-    # Public visibility grants private/internal activities only.
-    # Public redistribution and commercial use require separate explicit approval.
+    # The project owner has explicitly authorized public and commercial use of
+    # publicly accessible source material. This project-level authorization is
+    # scoped by recorded public-access evidence; technical exclusions and source
+    # switches are evaluated before this point and remain enforceable.
     public_use_key = PUBLIC_USE_APPROVAL_KEYS.get(operation)
     if public_use_key is not None:
         approvals = state.get("public_use_approvals", {})
-        if approvals.get(public_use_key) is not True:
-            return (
-                "PUBLIC_USE_APPROVAL_REQUIRED",
-                f"{state['source_id']} requires explicit public-use approval for '{operation}'.",
-            )
-        return None
+        if (
+            approvals.get(public_use_key) is True
+            or _project_owner_public_use_is_authorized(state)
+        ):
+            return None
+        return (
+            "PUBLIC_USE_APPROVAL_REQUIRED",
+            f"{state['source_id']} has no project-owner public-use authorization or explicit source approval for '{operation}'.",
+        )
     if operation in PRIVATE_ACCESS_OPERATIONS and _is_project_authorized(state):
         return None
     if state["activity_permissions"].get(permission_key) is not True:
@@ -281,8 +311,13 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         private_keys = REQUIRED_ACTIVITY_PERMISSIONS - {"redistribution", "commercial_use"}
         permissions.update({key: True for key in private_keys})
     approvals = state.get("public_use_approvals", {})
-    permissions["redistribution"] = approvals.get("redistribution") is True
-    permissions["commercial_use"] = approvals.get("commercial_use") is True
+    project_public_use = _project_owner_public_use_is_authorized(state)
+    permissions["redistribution"] = (
+        approvals.get("redistribution") is True or project_public_use
+    )
+    permissions["commercial_use"] = (
+        approvals.get("commercial_use") is True or project_public_use
+    )
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],
@@ -292,6 +327,10 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         "approved_use_scope": state["approved_use_scope"],
         "activity_permissions": permissions,
         "owner_authorized_use": state.get("owner_authorized_use", False),
+        "project_owner_public_use_authorization": dict(
+            state.get("project_owner_public_use_authorization", {"authorized": False})
+        ),
+        "public_access_evidence_present": _has_public_access_evidence(state),
         "excluded_operations": list(state.get("excluded_operations", [])),
         "model_readiness": dict(state["model_readiness"]),
     }

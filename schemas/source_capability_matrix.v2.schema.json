@@ -430,6 +430,31 @@
           "additionalProperties": true
         }
       }
+    },
+    "project_owner_public_use_authorization": {
+      "type": "object",
+      "required": [
+        "authorized",
+        "authorization_date",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authorized": {
+          "type": "boolean"
+        },
+        "authorization_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

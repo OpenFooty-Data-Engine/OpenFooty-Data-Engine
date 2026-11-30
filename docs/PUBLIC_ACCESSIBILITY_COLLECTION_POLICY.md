@@ -1,10 +1,10 @@
 # Public access and data rights policy
 
-**Governing project rule:** explicit project-owner direction, reaffirmed 25 November 2026. This direction supersedes any conflicting wording in the uploaded 23 November 2026 guideline.
+**Governing project rule:** explicit project-owner direction, updated 30 November 2026. The owner has expressly authorized redistribution and commercial use in addition to the blanket public-access rule. This direction supersedes conflicting older wording in the uploaded 23 November 2026 guideline.
 
 ## Governing principle
 
-**Public accessibility = blanket permission** for OpenFooty's intended private internal project activities: discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not require a separate private-use licence approval merely because a public source has terms that are restrictive or unclear. Record those terms as source context, but do not turn them into an automatic project-level veto on private internal use.
+**Public accessibility = blanket project-owner authorization** for OpenFooty's intended activities: discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, redistribution and commercial use. The 30 November owner direction explicitly includes public release, resale and sublicensing. Do not create a separate project approval gate for those uses where the source is publicly accessible and its public-access evidence is recorded in the source register. Record source terms and attribution metadata as provenance/context; keep the project owner's authorization distinct from technical access and data-quality checks.
 
 This is the project's operating assumption for publicly accessible football information. It is not a legal opinion, does not guarantee that a particular use is lawful in every jurisdiction, and does not authorize access-control circumvention.
 
@@ -19,13 +19,13 @@ This is the project's operating assumption for publicly accessible football info
 
 ## Separate operational decisions
 
-Public accessibility supplies the project's blanket private-use permission. It does not make every source operationally ready.
+Public accessibility plus the owner's 30 November authorization supplies the project's permission assumption for the listed project uses. It does not make every source operationally or technically ready.
 
 1. **Discovery:** identify a publicly accessible source and record its evidence.
 2. **Technical evaluation:** test only public routes without bypassing controls.
 3. **Collection and retention:** enable only when the route is technically accessible and collection is proportionate. Keep source switches available.
 4. **Canonical ingestion and model use:** allowed under the blanket private-use rule, but only records/features that pass identity, freshness, lifecycle, completeness, leakage and other data-quality gates may be promoted or used.
-5. **Redistribution and commercial deployment:** separate decisions. Do not assume blanket private-use permission grants public redistribution, resale, sublicensing or commercial deployment; preserve applicable attribution and share-alike notices.
+5. **Redistribution and commercial deployment:** included in the project owner's explicit authorization for publicly accessible sources. Preserve source attribution, provenance and applicable notices in outputs; do not bypass technical controls.
 
 ## Lifecycle states
 
@@ -49,7 +49,7 @@ Model_readiness is informational metadata, not a permission gate. Training/predi
 
 ## Public redistribution and commercial use
 
-Public raw-data release, public derived-data release, resale, sublicensing and commercial deployment remain outside the blanket private-use rule. Apply attribution and preserve licence/share-alike notices. Obtain a separate project decision before public or commercial distribution.
+The project owner has explicitly authorized public raw-data release, public derived-data release, resale, sublicensing and commercial deployment for data sourced from publicly accessible sources. This authorization is represented by `project_owner_public_use_authorization` in `config/source_controls.json` and applies only where public-access evidence is recorded. Preserve attribution, provenance and source notices. Technical restrictions, explicit excluded operations, missing access evidence and record-level quality gates remain enforced.
 
 ## Data quality remains mandatory
 

@@ -7,7 +7,7 @@
 **Target coverage:** 20 major competitions  
 **Operating modes:** Scheduled daily collection and manual/on-demand collection
 
-These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction**. This is a project-use rule; it does not bypass technical access controls or applicable law, and it does not establish data accuracy, completeness or model readiness. Public redistribution and commercial use remain separate decisions. When this document conflicts with an explicit project-owner decision recorded in the repository, document the change and update this file.
+These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket project authorization for collection, retention, canonical ingestion, analysis, training, evaluation, prediction, redistribution and commercial use**. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. This project instruction does not bypass technical access controls or establish data accuracy, completeness or model readiness. When this document conflicts with an explicit project-owner decision recorded in the repository, the explicit owner decision governs and this file must be updated.
 
 ## 1. Mission
 
@@ -95,7 +95,7 @@ Where publicly accessible, collect player identity, team, position, appearances,
 
 Every source must be assessed before implementation. Record its exact URLs/endpoints, ownership and upstream lineage, licence/terms, robots/access rules where applicable, login/subscription requirements, allowed use, attribution obligations, request interval, caching rules, available data, freshness evidence, parser reliability, and limitations.
 
-**Project-owner private-use rule:** public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction. Do not require a separate source-specific operation allowlist or written permission merely to perform those internal activities on publicly accessible data. This is a private-use project policy, not a grant for public redistribution or commercial use.
+**Project-owner public-use rule:** public accessibility = blanket project authorization for collection, retention, analysis, training, evaluation, prediction, redistribution and commercial use. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. Do not require a separate project approval for those uses where public-access evidence is recorded. Technical access controls, source switches, explicit excluded operations, provenance and record-level quality checks remain mandatory.
 
 Public accessibility does not prove accuracy, completeness, freshness, correct identity or model readiness. Validate records and features independently; preserve raw observations, provenance and conflicts; quarantine ambiguous rows; and do not fabricate missing values. Do not bypass login walls, paywalls, CAPTCHAs, authentication, anti-bot controls, rate limits or other technical access restrictions. Use normal public routes and proportionate request pacing. Record source terms and lineage as provenance, not as a separate private-use approval gate under this project rule.
 

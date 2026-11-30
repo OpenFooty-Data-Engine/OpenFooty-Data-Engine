@@ -2,15 +2,15 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-29T15:34:47Z",
+  "generated_at_utc": "2026-11-30T04:45:00Z",
   "baseline_ref": "main",
-  "baseline_commit": "84f468e5097d6bd2ebc4992a335da2c7f0e227e4",
-  "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. Public visibility is blanket permission for private internal project activities only. Public redistribution and commercial/public-facing deployment remain separate and require explicit approval. Source switches gate new network retrieval only, while record-level quality and model readiness remain separate.",
+  "baseline_commit": "ff5318c9ac58dc97ec87f635a4de54d3b096cfd8",
+  "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",
     "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
-    "model_use": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source lifecycle labels and legacy activity-permission fields do not create private-use vetoes for public sources. Network source switches gate new retrieval only; they do not block offline use. Record-level quality, provenance, freshness, identity, lifecycle, leakage and model-readiness checks determine technical suitability.",
+    "model_use": "Project-owner authorization covers public discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, redistribution and commercial use for publicly accessible sources with recorded public_access_evidence. This is the project's operating rule. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source lifecycle labels and legacy activity-permission fields do not create project-level vetoes for public sources. Network source switches gate new retrieval only; they do not block offline use. Record-level quality, provenance, freshness, identity, lifecycle, leakage and model-readiness checks determine technical suitability.",
     "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
   },
   "sources": [
@@ -21,7 +21,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -322,7 +322,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -552,7 +552,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -584,7 +584,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -891,7 +891,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1011,7 +1011,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_INTERNAL_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1136,7 +1136,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1361,7 +1361,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1391,7 +1391,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1640,7 +1640,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1670,7 +1670,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1741,7 +1741,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1810,7 +1810,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2299,7 +2299,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2489,7 +2489,7 @@
         "enabled": true,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2934,7 +2934,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3031,7 +3031,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3157,7 +3157,7 @@
         "enabled": false,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3321,7 +3321,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3400,7 +3400,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3657,7 +3657,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3728,7 +3728,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3831,7 +3831,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3940,7 +3940,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4060,7 +4060,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4281,7 +4281,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4371,7 +4371,7 @@
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4576,7 +4576,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4710,7 +4710,7 @@
         "enabled": false,
         "status": "REJECTED",
         "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4863,7 +4863,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4981,7 +4981,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5078,7 +5078,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5172,7 +5172,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5364,7 +5364,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5442,7 +5442,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5517,7 +5517,7 @@
         "enabled": false,
         "status": "QUARANTINE_ONLY",
         "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5606,7 +5606,7 @@
         "enabled": false,
         "status": "QUARANTINE_ONLY",
         "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5701,7 +5701,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5817,7 +5817,7 @@
         "enabled": false,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5947,7 +5947,7 @@
         "enabled": true,
         "status": "DISCOVERED",
         "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -6097,5 +6097,10 @@
         "prediction_readiness_authorized": false
       }
     }
+  },
+  "project_owner_public_use_authorization": {
+    "authorized": true,
+    "authorization_date": "2026-11-30",
+    "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
   }
 }
