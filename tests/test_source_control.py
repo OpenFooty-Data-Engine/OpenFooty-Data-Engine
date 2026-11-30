@@ -33,6 +33,9 @@ def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
     path.write_text(json.dumps({
         "schema_version": 2,
         "global": {"enabled": True},
+        "project_owner_public_use_authorization": {
+            "authorized": False, "authorization_date": None, "scope": ""
+        },
         "sources": {
             "example": {
                 "enabled": enabled,
@@ -88,6 +91,59 @@ def test_public_access_grants_private_use_but_not_public_redistribution_or_comme
     assert not operation_is_allowed("example", "redistribution", path=path)
     assert not operation_is_allowed("example", "public_release", path=path)
     assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_project_owner_authorization_covers_public_redistribution_and_commercial_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["project_owner_public_use_authorization"] = {
+        "authorized": True,
+        "authorization_date": "2026-11-30",
+        "scope": "Project-owner authorization for redistribution and commercial use of publicly accessible source material.",
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    for operation in ("redistribution", "public_release", "resale", "sublicensing", "commercial_use"):
+        assert operation_is_allowed("example", operation, path=path), operation
+    snapshot = source_permission_snapshot("example", path=path)
+    assert snapshot["activity_permissions"]["redistribution"] is True
+    assert snapshot["activity_permissions"]["commercial_use"] is True
+
+
+def test_project_owner_public_use_authorization_requires_public_access_evidence(tmp_path):
+    path = make_config(tmp_path, status="TECHNICAL_TEST_ONLY")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["project_owner_public_use_authorization"] = {
+        "authorized": True,
+        "authorization_date": "2026-11-30",
+        "scope": "Project-owner authorization for publicly accessible source material.",
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_project_owner_public_use_authorization_does_not_override_explicit_technical_exclusions(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["project_owner_public_use_authorization"] = {
+        "authorized": True,
+        "authorization_date": "2026-11-30",
+        "scope": "Project-owner authorization for publicly accessible source material.",
+    }
+    payload["sources"]["example"]["excluded_operations"] = ["commercial_use"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
 
 
 def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
