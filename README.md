@@ -20,7 +20,7 @@ OpenFooty actively collects and uses only the current season and immediately pre
 - Preserve source URL, retrieval time, source name, parser version, and source record identity.
 - Missing values remain empty; never silently impute.
 - Respect technical access boundaries, rate limits and proportionate request budgets. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or other access restrictions.
-- Public accessibility is the project-owner's blanket permission assumption for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This does not establish public redistribution or commercial rights, and it does not waive record-level data-quality gates.
+- Public accessibility is the project-owner's blanket authorization for discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, redistribution and commercial use. The owner explicitly authorized redistribution and commercial use on 30 November 2026. This does not bypass technical access controls or waive attribution, provenance and record-level data-quality gates.
 - CSV as the portable data layer: stable schemas, UTF-8, ISO-8601 timestamps, atomic writes, deduplication, and validation.
 
 ## Architecture
