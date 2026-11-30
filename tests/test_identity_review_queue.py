@@ -149,8 +149,10 @@ def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals(
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(checked_in)
     assert checked_in == regenerated
-    assert checked_in["summary"]["candidate_count"] == 148
+    assert checked_in["summary"]["candidate_count"] == 136
     assert checked_in["summary"]["source_scope_group_count"] == 8
+    premier_league_group = next(row for row in checked_in["summary"]["groups"] if row["competition_id"] == "eng-pl")
+    assert premier_league_group["candidate_count"] == 7
     assert checked_in["summary"]["review_decisions_made"] == 0
     assert checked_in["summary"]["identity_approvals_made"] == 0
     assert all(row["link_status"] == "candidate" for row in checked_in["records"])
