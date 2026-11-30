@@ -3,7 +3,7 @@
 ## Scope
 This workplan covers implementation, validation and integration that can proceed from the current checkout, retained evidence, existing artifacts and offline tests. It does not require, dispatch or wait for a new natural collection run.
 
-The governing project-owner operating rule is public accessibility = blanket permission for private internal use. Technical access controls and rate limits remain respected. This workplan is technical, not a legal review.
+The governing project-owner operating rule, updated 30 November 2026, is public accessibility = blanket authorization for the project's intended uses, including redistribution and commercial use. Technical access controls, source switches, explicit exclusions, rate limits and record-level quality gates remain enforced. This workplan is technical, not a legal review.
 
 ## Execution order
 
