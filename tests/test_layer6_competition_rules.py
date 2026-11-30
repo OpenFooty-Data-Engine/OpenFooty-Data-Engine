@@ -1,4 +1,9 @@
+import json
 import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RULE_EXTRACT = ROOT / "data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json"
 
 from openfooty.layer6_competition_rules import (
     apply_explicit_points_deduction_events,
@@ -15,11 +20,19 @@ def club(team_id, h2h, overall, goals, fair_play):
         "head_to_head_goal_difference": h2h,
         "overall_goal_difference": overall,
         "overall_goals_scored": goals,
-        "fair_play_points": fair_play,
+        "fair_play_rank": fair_play,
     }
 
 
 class SegundaTieBreakTests(unittest.TestCase):
+    def test_structured_extract_preserves_article_scope_and_non_general_deduction(self):
+        extract = json.loads(RULE_EXTRACT.read_text(encoding="utf-8"))
+        self.assertEqual(extract["articles"]["14"]["regular_matchdays"], 42)
+        self.assertEqual(extract["articles"]["14"]["points"], {"win": 3, "draw": 1, "loss": 0})
+        self.assertEqual(extract["articles"]["18"]["general_discretionary_points_deduction_schedule"], "NOT_ESTABLISHED_BY_THIS_ARTICLE")
+        self.assertEqual(extract["evidence_limits"]["competition_scope"], "SEGUNDA_DIVISION_ONLY")
+        self.assertFalse(extract["evidence_limits"]["provider_rule_equivalence_approved"])
+
     def test_two_club_head_to_head_goal_difference_has_first_priority(self):
         result = rank_segunda_two_club_tie([
             club("A", 2, -10, 20, 80),
@@ -41,7 +54,7 @@ class SegundaTieBreakTests(unittest.TestCase):
         ])
         self.assertEqual(result["ordered_team_ids"], ["A", "B"])
 
-    def test_two_club_lower_fair_play_points_is_better(self):
+    def test_two_club_lower_fair_play_rank_is_better(self):
         result = rank_segunda_two_club_tie([
             club("A", 0, 0, 30, 12),
             club("B", 0, 0, 30, 8),
@@ -173,8 +186,8 @@ class SegundaEventAndScopeTests(unittest.TestCase):
     def test_regular_and_playoff_tables_remain_separate(self):
         regular = classify_segunda_table_scope("Segunda División", "2026/27", "regular_league")
         playoff = classify_segunda_table_scope("Segunda División", "2026/27", "promotion_playoff")
-        self.assertEqual(regular["table_scope"], "SINGLE_REGULAR_TABLE_42_MATCHDAYS_HOME_AND_AWAY")
-        self.assertEqual(playoff["table_scope"], "PROMOTION_PLAYOFF_NOT_REGULAR_LEAGUE_TABLE")
+        self.assertEqual(regular["table_scope"], "REGULAR_LEAGUE_CLASSIFICATION_42_MATCHDAYS_HOME_AND_AWAY")
+        self.assertEqual(playoff["table_scope"], "PROMOTION_PLAYOFF_SEPARATE_SCOPE")
         self.assertNotEqual(regular["table_scope"], playoff["table_scope"])
 
     def test_other_competitions_do_not_inherit_segunda_rules(self):
