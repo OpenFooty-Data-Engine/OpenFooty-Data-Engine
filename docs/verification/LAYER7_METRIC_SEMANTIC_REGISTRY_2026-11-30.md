@@ -40,7 +40,7 @@ The consolidated comparison ledger currently retains the metric key, display lab
 | `interceptions` | 1 exact | Label match only; detailed event rules not established | Excluded |
 | `expectedGoals` | Observed but excluded | Provider model/methodology not documented; Opta model is provider-specific | Excluded |
 
-The machine-readable registry records the 16 comparison metric keys plus the excluded xG key; the raw payload audit also identifies the separate `tacklesWon` ratio key. Across the 11 raw fixture snapshots, 18 distinct provider-native keys are present. The per-key counts in the table below describe only the five newly added fixture comparisons, not all 11 fixtures.
+The machine-readable registry records 17 comparison-ledger metric keys plus the excluded `tacklesWon` ratio key (18 comparison-scope keys). This is not the full provider-native metric universe: the 11 comparison-fixture payloads contain 50 distinct keys, including 32 raw-only keys that were not compared with official sources. The per-key counts in the table describe only the five newly added fixture comparisons, not all 11 fixtures.
 
 
 ## Raw payload metadata and provenance
@@ -50,9 +50,13 @@ The two retained raw-response artifacts were downloaded and inspected offline; n
 - Artifact [15178948035](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956895120/artifacts/15178948035): 11 responses, all 11 manifest hashes verified; generated 27 November 07:12:58 UTC.
 - Artifact [15250780488](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46112318603/artifacts/15250780488): 12 responses, all 12 manifest hashes verified; generated 28 November 05:29:30 UTC.
 
-The 11 consolidated fixture responses were found in those archives. All 11 contain `all`, `period1` and `period2` periods. Provider-native group, kind and `higherIs` values are consistent for the listed keys; `tacklesWon` is the sole ratio item in this observed set and carries home/away totals in all 33 period observations per side. Duplicate keys across groups must remain distinct: `saves` appears in `matchOverview` and `goalkeeping`; `totalShots` and `expectedGoals` appear in `matchOverview` and `shots`.
+The 11 consolidated fixture responses were found in those archives. All 11 contain `all`, `period1` and `period2` periods. Across these 11 payloads there are 50 unique metric keys and 1,444 metric-item observations in seven groups. Seven keys have `kind=ratio`: `tacklesWon` is the only one in the comparison scope; six others (`accurateCrosses`, `accurateLongBalls`, `aerialDuelsWon`, `finalThirdPhaseStatistic`, `groundDuelsWon`, `successfulDribbles`) are raw-only. Ratio items preserve home/away numerator and denominator totals. `duelsWonPercentage` is a percentage `value`, not a ratio: no numerator/denominator is supplied. `finalThirdPhaseStatistic` is present only in the `all` period. Duplicate keys across groups must remain distinct: `saves` appears in `matchOverview` and `goalkeeping`; `totalShots` and `expectedGoals` appear in `matchOverview` and `shots`; `tackles` appears in `matchOverview` and `defending`.
 
-The raw response metadata is now recorded in `data/verification/layer7_metric_semantic_registry_2026-11-30.json`, including all 11 fixture IDs, retrieval timestamps, HTTP 200 status, SHA-256 and artifact IDs. The comparison ledger still needs an explicit period/group choice per comparison; the raw payload itself preserves the full structure.
+The full provider-native inventory is retained in `data/verification/layer7_raw_metric_inventory_2026-11-30.json`. The 73 comparison metric-family links contain only six explicit period selections; 67 have no period in the comparison ledger. No group identity is stored in the ledger for any of the 73 links. The raw payload preserves the full structure, but the compact lineage JSON currently stores link status/counts rather than the full selected raw item and ambiguous candidate objects. The detail builder supports those objects; persisting them is still required. `higherIs` is provider display direction only, not model utility. DataSportsAPI does not identify its upstream publisher, so independence from the official comparison sources is not established.
+
+## Full raw metric inventory
+
+The comparison-scope registry is intentionally narrower than the raw endpoint. The separate 50-key inventory records each key's groups, periods, kind, provider `higherIs`, observation count, fixture count and ratio totals. Thirty-two keys are raw-only and are not compared or model-eligible. Among the seven ratio keys, six are raw-only; the only comparison-scope ratio, `tacklesWon`, remains excluded. `duelsWonPercentage` must not be reclassified as a ratio merely because its display contains `%`.
 
 ## Required next implementation
 
