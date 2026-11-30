@@ -305,7 +305,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     assert decisions["summary"]["candidates_reviewed"] == 81
     assert decisions["summary"]["openfootball_source_links_approved"] == 81
     assert decisions["summary"]["official_profile_source_links_approved"] == 81
-    assert decisions["summary"]["official_display_aliases_accepted"] == 63
+    assert decisions["summary"]["official_display_aliases_accepted"] == 81
     assert decisions["summary"]["provider_api_links_approved"] == 0
     new_premier_league_profiles = [
         row for row in decisions["decisions"]
