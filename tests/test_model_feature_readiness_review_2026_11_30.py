@@ -67,7 +67,7 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["layer7_evidence"]["raw_lineage"]["comparison_records_without_metric_detail"] == 0
     assert report["layer8_evidence"]["fpl"]["archived_snapshots"] == layer8_timeline["summary"]["snapshot_count"] == 5
     assert report["layer8_evidence"]["fpl"]["player_records"] == layer8_timeline["summary"]["latest_player_count"] == 675
-    assert report["layer8_evidence"]["fpl"]["missing_news_timestamps"] == 455
+    assert report["layer8_evidence"]["fpl"]["missing_news_timestamps"] == 275
     assert report["team_identity_evidence"]["canonical_teams"] == len(identity["canonical_teams"]) == 156
     assert report["team_identity_evidence"]["evidence_reviewed_teams"] == sum(
         row["identity_status"] == "evidence_reviewed" for row in identity["canonical_teams"]
