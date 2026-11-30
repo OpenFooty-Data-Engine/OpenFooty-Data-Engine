@@ -305,7 +305,7 @@ def collect_feature_snapshots(
         "", "## Standings", "",
     ]
     for row in report["standings_snapshots"]:
-        tie_break = (row.get("tie_break_rule") or "not exposed").replace("\\n", " | ")
+        tie_break = (row.get("tie_break_rule") or "not exposed").replace(chr(10), " | ")
         lines.append(
             f"- {row['competition']}: {row['status']}; rows={row.get('standing_rows', 0)}; "
             f"source={row.get('source')}; overall={row.get('overall')}; "
