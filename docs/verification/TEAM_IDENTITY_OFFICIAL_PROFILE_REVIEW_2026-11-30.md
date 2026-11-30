@@ -4,7 +4,7 @@
 
 ## Result
 
-The retained 2026/27 membership evidence and official club-profile evidence support **81 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal, Bundesliga and Ligue 1. The Premier League's full 20-club roster, the Bundesliga's full 18-club roster and the Ligue 1 18-club roster are now profile-reviewed.
+The retained 2026/27 membership evidence and official club-profile evidence support **81 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal, Bundesliga, Ligue 1 and Eredivisie. The Premier League's full 20-club roster, the Bundesliga's full 18-club roster and the Ligue 1 18-club roster and Eredivisie 18-club roster are now profile-reviewed.
 
 - 81 canonical sporting-club identities are evidence-reviewed; 75 remain unreviewed.
 - 81 exact OpenFootball source links and 81 official profile links are approved (162 approved links in total).
@@ -153,7 +153,7 @@ The decisions approve sporting-club identity and official display aliases only. 
 | Confirmed season memberships | 156 | 156 |
 | Provider API links approved | 0 | 0 |
 
-All 20 Premier League, 18 Bundesliga and 18 Ligue 1 team identities are now reviewed; those three pending review queues are empty. The overall queue retains 93 candidates across the five other competition-season scopes.
+All 20 Premier League, 18 Bundesliga, 18 Ligue 1 and 18 Eredivisie team identities are now reviewed; those four pending review queues are empty. The overall queue retains 75 candidates across the four other competition-season scopes.
 
 ## Evidence and audit trail
 
