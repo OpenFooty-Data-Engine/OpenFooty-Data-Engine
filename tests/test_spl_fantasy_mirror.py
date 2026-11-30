@@ -68,6 +68,11 @@ def test_collect_saves_raw_payloads_and_hashes(tmp_path, monkeypatch):
     report = json.loads((tmp_path / "spl_fixtures.json").read_text())
     assert result["fixture_count"] == 2
     assert len(report["payload_sha256"]["fixtures_csv"]) == 64
+    assert report["manifest_freshness"]["status"] == "stale"
+    assert report["redistribution_authorized"] is True
+    assert report["commercial_use_authorized"] is True
+    assert report["project_use_permission_snapshot"]["public_access_evidence_present"] is True
+    assert report["redistribution_performed"] is False
     assert (tmp_path / "spl_fixtures_raw.csv").exists()
     assert (tmp_path / "spl_fetch_manifest_raw.json").exists()
 
