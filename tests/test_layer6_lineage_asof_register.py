@@ -51,7 +51,8 @@ def test_retrieval_time_is_not_substituted_for_asof():
 
 def test_generic_upstream_marker_does_not_become_publisher_identity():
     report = build_layer6_lineage_asof_register(_manifest(), generated_at_utc=NOW)
-    assert all(row["lineage"]["provider_meta_source_marker"] == "upstream" for row in report["records"])
+    assert all(row["lineage"]["provider_meta_source_marker"] is None for row in report["records"])
+    assert all(row["lineage"]["provider_meta_source_marker_status"] == "NOT_RETAINED_IN_MANIFEST" for row in report["records"])
     assert all(row["lineage"]["upstream_publisher"] is None for row in report["records"])
     assert all(row["lineage"]["upstream_per_record_lineage_status"] == "UNRESOLVED" for row in report["records"])
     assert report["guardrails"]["generic_upstream_marker_treated_as_publisher_identity"] is False
@@ -80,10 +81,10 @@ def test_missing_retrieval_timestamp_is_rejected():
         build_layer6_lineage_asof_register(manifest, generated_at_utc=NOW)
 
 
-def test_undocumented_generic_source_marker_is_rejected():
+def test_lineage_claim_is_rejected_without_per_record_publisher_evidence():
     manifest = copy.deepcopy(_manifest())
-    manifest["authority"] = "No source marker is retained."
-    with pytest.raises(Layer6LineageRegisterError, match="generic provider source marker"):
+    manifest["summary"]["upstream_source"] = "Publisher X"
+    with pytest.raises(Layer6LineageRegisterError, match="must remain unknown"):
         build_layer6_lineage_asof_register(manifest, generated_at_utc=NOW)
 
 
