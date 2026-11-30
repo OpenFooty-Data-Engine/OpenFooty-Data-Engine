@@ -148,141 +148,180 @@ def _load_raw_index(
 
 
 def build_comparison_raw_lineage(
-    ledger_path: str | Path,
+    ledger_paths: str | Path | Iterable[str | Path],
     archive_dirs: Iterable[str | Path],
     archive_artifact_ids: Iterable[str | int] | None = None,
 ) -> dict[str, Any]:
-    """Create per-comparison raw-item references and preserve unresolved ambiguity."""
-    ledger = _read_json(Path(ledger_path))
+    """Create per-comparison raw-item references and preserve unresolved ambiguity.
+
+    Multiple ledgers can be supplied to combine an aggregate-only historical baseline
+    with a later per-metric comparison expansion. Aggregate rows remain explicitly
+    unlinked when their ledger contains no per-metric values.
+    """
+    if isinstance(ledger_paths, (str, Path)):
+        paths = [Path(ledger_paths)]
+    else:
+        paths = [Path(path) for path in ledger_paths]
+    if not paths:
+        raise ValueError("At least one comparison ledger is required.")
+
     raw_index, archive_manifest = _load_raw_index(archive_dirs, archive_artifact_ids)
     fixture_rows: list[dict[str, Any]] = []
     totals = collections.Counter()
+    ledger_manifests: list[dict[str, Any]] = []
 
-    for fixture in ledger.get("fixtures", []):
-        event_id = str(fixture.get("provider_event_id") or "")
-        expected_sha = str(fixture.get("raw_sha256") or "")
-        raw = raw_index.get((event_id, expected_sha))
-        if raw is None:
-            same_event = [value for (candidate_id, _), value in raw_index.items() if candidate_id == event_id]
-            fixture_status = "RAW_HASH_MISMATCH" if same_event else "RAW_FIXTURE_NOT_FOUND"
-            fixture_row = {
+    for ledger_path in paths:
+        ledger = _read_json(ledger_path)
+        ledger_manifests.append({
+            "ledger_file": ledger_path.name,
+            "report_date": ledger.get("report_date") or ledger.get("generated_at_utc"),
+        })
+        for fixture in ledger.get("fixtures", []):
+            event_id = str(fixture.get("provider_event_id") or "")
+            expected_sha = str(fixture.get("raw_sha256") or "")
+            metrics = fixture.get("metrics", []) or []
+            comparison_records = fixture.get("comparison_records")
+            if comparison_records is None:
+                comparison_records = len(metrics)
+            comparison_records = int(comparison_records or 0)
+            detail_count = len(metrics)
+            totals["COMPARISON_RECORDS_REPORTED"] += comparison_records
+            totals["COMPARISON_ROWS_WITH_METRIC_DETAIL"] += detail_count
+            totals["COMPARISON_ROWS_WITHOUT_METRIC_DETAIL"] += max(0, comparison_records - detail_count)
+
+            raw = raw_index.get((event_id, expected_sha))
+            common = {
                 "provider_event_id": event_id,
                 "competition": fixture.get("competition"),
+                "ledger_file": ledger_path.name,
+                "ledger_report_date": ledger.get("report_date") or ledger.get("generated_at_utc"),
+                "comparison_records_reported": comparison_records,
+                "comparison_record_detail_count": detail_count,
+                "comparison_record_detail_available": detail_count > 0,
                 "raw_sha256_expected": expected_sha,
+            }
+            if raw is None:
+                same_event = [value for (candidate_id, _), value in raw_index.items() if candidate_id == event_id]
+                fixture_status = "RAW_HASH_MISMATCH" if same_event else "RAW_FIXTURE_NOT_FOUND"
+                fixture_row = {
+                    **common,
+                    "fixture_status": fixture_status,
+                    "raw_sha256_observed": sorted({item["actual_sha256"] for item in same_event}),
+                    "metric_rows": [],
+                }
+                totals[fixture_status] += 1
+                if detail_count == 0 and comparison_records:
+                    totals["RAW_ONLY_AGGREGATE_FIXTURE"] += 1
+                fixture_rows.append(fixture_row)
+                continue
+
+            fixture_status = "RAW_HASH_VERIFIED" if raw["hash_valid"] else "RAW_HASH_INVALID"
+            raw_item_count = _raw_item_count(raw["payload"])
+            snapshot_summary = raw["snapshot_summary"]
+            summary_entry_count = snapshot_summary.get("statistic_entries") if snapshot_summary is not None else None
+            fixture_row = {
+                **common,
+                "raw_sha256_observed": raw["actual_sha256"],
+                "raw_file": raw["raw_file"],
+                "raw_retrieved_at_utc": raw["retrieved_at_utc"],
+                "raw_http_status": raw["http_status"],
+                "archive_artifact_id": raw["archive_artifact_id"],
+                "qualification_artifact_id": raw["qualification_artifact_id"],
+                "snapshot_summary": ({
+                    "status": snapshot_summary.get("status"),
+                    "statistic_entries": summary_entry_count,
+                    "statistic_observation_count": len(snapshot_summary.get("statistic_observations", []) or []),
+                } if snapshot_summary is not None else None),
+                "raw_statistic_item_count": raw_item_count,
+                "snapshot_summary_matches_raw": (
+                    summary_entry_count == raw_item_count if summary_entry_count is not None else None
+                ),
                 "fixture_status": fixture_status,
-                "raw_sha256_observed": sorted({item["actual_sha256"] for item in same_event}),
                 "metric_rows": [],
             }
             totals[fixture_status] += 1
-            fixture_rows.append(fixture_row)
-            continue
+            if not raw["hash_valid"]:
+                for metric in metrics:
+                    fixture_row["metric_rows"].append({
+                        "metric_key": metric.get("metric_key"),
+                        "ledger_provider_values": metric.get("provider"),
+                        "ledger_comparison_status": metric.get("status"),
+                        "raw_candidate_count": 0,
+                        "value_matching_candidate_count": 0,
+                        "link_status": "RAW_HASH_INVALID",
+                        "selected_raw_item": None,
+                        "raw_candidates": [],
+                    })
+                totals["RAW_HASH_INVALID_METRIC_ROWS"] += len(fixture_row["metric_rows"])
+                if detail_count == 0 and comparison_records:
+                    totals["RAW_ONLY_AGGREGATE_FIXTURE"] += 1
+                fixture_rows.append(fixture_row)
+                continue
+            if snapshot_summary is not None and summary_entry_count != raw_item_count:
+                totals["SNAPSHOT_SUMMARY_RAW_COUNT_MISMATCH"] += 1
 
-        fixture_status = "RAW_HASH_VERIFIED" if raw["hash_valid"] else "RAW_HASH_INVALID"
-        raw_item_count = _raw_item_count(raw["payload"])
-        snapshot_summary = raw["snapshot_summary"]
-        summary_entry_count = snapshot_summary.get("statistic_entries") if snapshot_summary is not None else None
-        fixture_row = {
-            "provider_event_id": event_id,
-            "competition": fixture.get("competition"),
-            "raw_sha256_expected": expected_sha,
-            "raw_sha256_observed": raw["actual_sha256"],
-            "raw_file": raw["raw_file"],
-            "raw_retrieved_at_utc": raw["retrieved_at_utc"],
-            "raw_http_status": raw["http_status"],
-            "archive_artifact_id": raw["archive_artifact_id"],
-            "qualification_artifact_id": raw["qualification_artifact_id"],
-            "snapshot_summary": ({
-                "status": snapshot_summary.get("status"),
-                "statistic_entries": summary_entry_count,
-                "statistic_observation_count": len(snapshot_summary.get("statistic_observations", []) or []),
-            } if snapshot_summary is not None else None),
-            "raw_statistic_item_count": raw_item_count,
-            "snapshot_summary_matches_raw": (
-                summary_entry_count == raw_item_count if summary_entry_count is not None else None
-            ),
-            "fixture_status": fixture_status,
-            "metric_rows": [],
-        }
-        totals[fixture_status] += 1
-        if not raw["hash_valid"]:
-            for metric in fixture.get("metrics", []):
+            for metric in metrics:
+                key = str(metric.get("metric_key") or "")
+                provider_pair = _numeric_pair(metric.get("provider"))
+                candidates = _raw_candidates(raw["payload"], key)
+                matching = []
+                for candidate in candidates:
+                    home_value = candidate["home"]["value"]
+                    away_value = candidate["away"]["value"]
+                    if provider_pair is not None and (home_value, away_value) == provider_pair:
+                        matching.append(candidate)
+
+                if len(matching) == 1:
+                    match_status = "UNIQUE_VALUE_MATCH"
+                elif len(matching) > 1:
+                    match_status = "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+                elif candidates:
+                    match_status = "RAW_VALUES_DIFFER_FROM_LEDGER"
+                else:
+                    match_status = "METRIC_KEY_NOT_IN_RAW"
+
+                totals[match_status] += 1
                 fixture_row["metric_rows"].append({
-                    "metric_key": metric.get("metric_key"),
+                    "metric_key": key,
                     "ledger_provider_values": metric.get("provider"),
                     "ledger_comparison_status": metric.get("status"),
-                    "raw_candidate_count": 0,
-                    "value_matching_candidate_count": 0,
-                    "link_status": "RAW_HASH_INVALID",
-                    "selected_raw_item": None,
-                    "raw_candidates": [],
+                    "raw_candidate_count": len(candidates),
+                    "value_matching_candidate_count": len(matching),
+                    "link_status": match_status,
+                    "selected_raw_item": matching[0] if len(matching) == 1 else None,
+                    "raw_candidates": candidates if len(matching) != 1 else [],
                 })
-            totals["RAW_HASH_INVALID_METRIC_ROWS"] += len(fixture_row["metric_rows"])
+            if detail_count == 0 and comparison_records:
+                totals["RAW_ONLY_AGGREGATE_FIXTURE"] += 1
             fixture_rows.append(fixture_row)
-            continue
-        if snapshot_summary is not None and summary_entry_count != raw_item_count:
-            totals["SNAPSHOT_SUMMARY_RAW_COUNT_MISMATCH"] += 1
-
-        for metric in fixture.get("metrics", []):
-            key = str(metric.get("metric_key") or "")
-            provider_pair = _numeric_pair(metric.get("provider"))
-            candidates = _raw_candidates(raw["payload"], key)
-            matching = []
-            for candidate in candidates:
-                home_value = candidate["home"]["value"]
-                away_value = candidate["away"]["value"]
-                if provider_pair is not None and (home_value, away_value) == provider_pair:
-                    matching.append(candidate)
-
-            if len(matching) == 1:
-                match_status = "UNIQUE_VALUE_MATCH"
-            elif len(matching) > 1:
-                match_status = "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
-            elif candidates:
-                match_status = "RAW_VALUES_DIFFER_FROM_LEDGER"
-            else:
-                match_status = "METRIC_KEY_NOT_IN_RAW"
-
-            totals[match_status] += 1
-            fixture_row["metric_rows"].append({
-                "metric_key": key,
-                "ledger_provider_values": metric.get("provider"),
-                "ledger_comparison_status": metric.get("status"),
-                "raw_candidate_count": len(candidates),
-                "value_matching_candidate_count": len(matching),
-                "link_status": match_status,
-                "selected_raw_item": matching[0] if len(matching) == 1 else None,
-                "raw_candidates": candidates if len(matching) != 1 else [],
-            })
-        fixture_rows.append(fixture_row)
 
     return {
         "schema_version": 1,
-        "generated_from": "retained_raw_artifacts_and_consolidated_comparison_ledger",
+        "generated_from": "retained_raw_artifacts_and_consolidated_comparison_ledgers",
         "network_requests_made": 0,
-        "ledger_file": Path(ledger_path).name,
-        "ledger_report_date": ledger.get("report_date"),
+        "ledgers": ledger_manifests,
         "archive_manifests": archive_manifest,
         "summary": dict(sorted(totals.items())),
         "fixtures": fixture_rows,
         "decision": (
             "RAW_LINEAGE_LINKED_WITH_EXPLICIT_AMBIGUITY"
             if totals.get("UNIQUE_VALUE_MATCH", 0) or totals.get("AMBIGUOUS_MULTIPLE_VALUE_MATCHES", 0)
-            else "NO_RAW_LINEAGE_LINKS"
+            else "RAW_HASH_AUDIT_ONLY"
         ),
         "limitations": [
             "A unique value match identifies a raw observation, not official semantic equivalence.",
             "The comparison status from the original ledger is copied unchanged.",
             "No period or group is selected unless the raw numeric home/away pair uniquely identifies one item.",
             "Multiple matching periods/groups remain ambiguous and all candidates are retained.",
+            "Aggregate-only ledger rows without metric-level values cannot be linked individually.",
             "Missing raw observations and hash mismatches are not repaired or inferred.",
             "No metric is approved for model use by this report.",
         ],
     }
 
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ledger", required=True, type=Path)
+    parser.add_argument("--ledger", required=True, action="append", type=Path)
     parser.add_argument("--archive-dir", required=True, action="append", type=Path)
     parser.add_argument("--archive-artifact-id", action="append", default=[])
     parser.add_argument("--output", required=True, type=Path)
