@@ -143,16 +143,15 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
         assert source["model_use"]["evaluation"] == expected_evaluation
 
 
-def test_public_accessibility_is_blanket_permission_for_all_uses():
+def test_public_accessibility_is_blanket_permission_for_private_internal_uses():
     matrix = load_strict_json(MATRIX_PATH)
     controls = load_strict_json(CONTROLS_PATH)
-    assert any(
-        "Public accessibility = blanket permission" in rule
-        for rule in matrix["global_safety_rules"]
-    )
     assert "Public accessibility = blanket permission" in controls["description"]
+    assert "private internal" in controls["description"].lower()
     assert "public redistribution" in controls["description"].lower()
-    assert "commercial use" in controls["description"].lower()
+    assert "commercial/public-facing use remain separate" in controls["description"].lower()
+    assert "public redistribution" in matrix["interpretation"]["model_use"].lower()
+    assert "remain separate" in matrix["interpretation"]["model_use"].lower()
     assert "Public accessibility is not permission" not in json.dumps(matrix)
 
 
@@ -186,9 +185,9 @@ def test_open_matchday_is_held_switch_off_but_retained_public_data_remains_avail
     assert operation_is_allowed("open-matchday", "prediction", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "public_release", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "public_release", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_held_and_discovered_labels_do_not_veto_public_source_use():
@@ -203,7 +202,7 @@ def test_held_and_discovered_labels_do_not_veto_public_source_use():
         assert operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
 
 
-def test_all_public_sources_have_all_activity_permissions():
+def test_all_public_sources_have_all_private_activity_permissions():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -214,12 +213,15 @@ def test_all_public_sources_have_all_activity_permissions():
     assert publicly_accessible
     for source_id in publicly_accessible:
         source = controls["sources"][source_id]
-        for key in REQUIRED_PERMISSION_KEYS:
+        private_keys = set(REQUIRED_PERMISSION_KEYS) - {"redistribution", "commercial_use"}
+        for key in private_keys:
             assert source["activity_permissions"][key] is True
         excluded = set(source.get("excluded_operations", []))
-        for operation in ("training", "prediction", "redistribution", "commercial_use"):
+        for operation in ("training", "prediction"):
             if operation not in excluded:
                 assert operation_is_allowed(source_id, operation, path=CONTROLS_PATH)
+        assert not operation_is_allowed(source_id, "redistribution", path=CONTROLS_PATH)
+        assert not operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
 
 
 def test_sportsapipro_status_does_not_block_public_source_use():
@@ -235,8 +237,8 @@ def test_sportsapipro_status_does_not_block_public_source_use():
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
-    assert operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
-    assert operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
+    assert not operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
+    assert not operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
