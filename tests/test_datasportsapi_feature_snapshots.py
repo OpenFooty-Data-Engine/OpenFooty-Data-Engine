@@ -97,7 +97,7 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
     assert standings["overall"] is True
     assert standings["primary"] is True
     assert standings["provider_table_type"] == "overall"
-    assert standings["tie_break_rule"] == "Points; goal difference\\nGoals scored"
+    assert standings["tie_break_rule"] == "Points; goal difference" + chr(10) + "Goals scored"
     assert standings["score_unit"] == "goals"
     assert standings["table_metadata"][0]["standing_rows"] == 1
     assert result["squad_snapshots"][0]["players_with_listed_injury"] == 1
