@@ -73,6 +73,17 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["team_identity_evidence"]["accepted_aliases"] == 8
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
 
+    assert report["layer6_evidence"]["lineage_asof_register"]["snapshot_count"] == 13
+    assert report["layer6_evidence"]["lineage_asof_register"]["standing_rows"] == 282
+    assert report["layer6_evidence"]["lineage_asof_register"]["upstream_lineage_unresolved"] == 13
+    assert report["layer7_evidence"]["semantic_registry"]["metric_family_count"] == 17
+    assert report["layer7_evidence"]["semantic_registry"]["raw_metric_link_rows"] == 73
+    assert report["layer7_evidence"]["semantic_registry"]["ambiguous_raw_item_links"] == 22
+    assert report["layer7_evidence"]["semantic_registry"]["semantic_equivalence_approved"] == 0
+    assert report["layer8_evidence"]["player_impact_contract"]["timeline_snapshots"] == 5
+    assert report["layer8_evidence"]["player_impact_contract"]["latest_missing_news_timestamps"] == 275
+    assert report["layer8_evidence"]["player_impact_contract"]["player_impact_validated"] is False
+
 
 def test_tactical_compatibility_and_player_impact_remain_fail_closed():
     report = read(REPORT)

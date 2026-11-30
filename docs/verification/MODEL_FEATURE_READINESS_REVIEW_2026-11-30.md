@@ -135,3 +135,53 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 The unified feature record remains fail-closed: weighted scoring is not implemented, prediction-ready is false, and no score or probabilities are emitted. Original weights and the ten-match history policy are unchanged; no imputation, missing-component renormalization, training, prediction, feature activation or production writes occurred.
 
 Next non-collection work is the read-only engine-to-app readiness bridge, remaining team identity evidence, Layer 6 official as-of/rule validation, Layer 7 semantic and upstream-source qualification, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
+
+
+## Revision 3 — completed offline contracts, 30 November 2026
+
+The production decision remains **NOT PREDICTION READY**. This revision reconciles the latest merged identity, Layer 6, Layer 7 and Layer 8 evidence. It does not activate scoring, training or prediction.
+
+### Team identity
+
+- 156 canonical teams and 156 confirmed memberships.
+- Eight sporting-club identities evidence-reviewed; 148 remain unreviewed.
+- 164 source links, 16 approved at sporting-club identity scope, and eight accepted official display aliases.
+- Zero provider API links approved; 53 official profile references remain unmatched.
+- AFC Bournemouth was reviewed as a sporting-club identity and official display alias only. Country/association scope and legal-entity identity remain unresolved.
+
+### Layer 6 — per-snapshot lineage and as-of
+
+- The offline register covers 13 retained standings snapshots and 282 standing rows, with 13 unique verified raw hashes and 13 HTTP 200 responses.
+- Upstream publisher identity remains unresolved for all 13 records.
+- Provider-table and official-publisher as-of timestamps are not exposed in the retained manifest.
+- Official tie-break equivalence remains unverified; Layer 6 remains PARTIAL.
+
+Source: `data/verification/layer6_lineage_asof_register_2026-11-30.json`.
+
+### Layer 7 — metric semantic and raw-link registry
+
+- Seventeen metric families, 73 raw-item links, 51 unique links and 22 ambiguous links.
+- 75 comparison records include eight preserved conflicts; 145 scalar values include 13 preserved conflicts.
+- Zero semantic equivalence approvals and zero model-eligible metrics.
+- xG and tackles-won ratios remain excluded; upstream lineage and official-source independence remain unresolved.
+
+Source: `data/verification/layer7_metric_semantic_registry_2026-11-30.json`.
+
+### Layer 8 — player-impact readiness
+
+- Five name-free timeline snapshots, 675 unique players and 3,371 player records.
+- The latest snapshot has 275 missing news timestamps; the retained timeline does not report a missing-chance count.
+- Four selected squad audits contain 118 records: 17 with injury objects and 101 without. Null injury objects remain unknown.
+- The new impact contract confirms no validated role/importance method, no replacement-adjusted impact and no prospective player-to-team outcome evaluation. The 5% availability component remains inactive.
+
+Source: `data/verification/layer8_player_impact_readiness_2026-11-30.json`.
+
+### Tactical compatibility — still inconclusive
+
+The candidate formula's form-plus-interaction MAE is lower than the form-only baseline in the retained 72-match holdout, but the paired 95% bootstrap interval for the MAE change crosses zero. The interaction-only sign accuracy is below the form-only baseline. The experiment remains one competition / one source, with unresolved upstream lineage. No compatibility score is generated and the 10% component remains inactive.
+
+### Overall gate
+
+The engine's competition-season catalogue still contains zero prediction-ready rows. Global feature evidence is not yet scoped to exact competition-season identities. The app's read-only bridge has a pinned crosswalk, but the current app legacy Premier League row still lacks an exact canonical season identity. The model weights and ten-match 60/40 history policy remain unchanged. Missing values are not imputed and missing component weights are not renormalized.
+
+All work in this revision was offline. No provider requests, natural collection, fixture promotion, database writes, prediction-ledger writes, training or production scoring occurred.
