@@ -1,52 +1,71 @@
 # Official club-profile identity review — 30 November 2026
 
-**Bounded result: seven sporting-club identities reviewed; seven OpenFootball source links approved; seven official profile links added; seven official display aliases accepted. No provider API crosswalk links were approved.**
+**20 sporting-club identities evidence-reviewed**
+
+## Result
+
+The retained 2026/27 membership evidence and official club-profile evidence now support **20 sporting-club identity decisions** across the Premier League, Serie A, La Liga and Liga Portugal. The 12 additional decisions in this batch are Premier League men's senior first-team clubs.
+
+- 20 canonical sporting-club identities are evidence-reviewed; 136 remain unreviewed.
+- 20 exact OpenFootball source links and 20 official profile links are approved (40 approved links in total).
+- 20 official display aliases are accepted.
+- 156 official season memberships remain confirmed.
+- 0 API-provider crosswalk links are approved.
+- 41 teams still lack a matched official profile reference.
 
 ## Decisions
 
-The seven candidates were reviewed individually against their retained official 2026/27 competition membership and official club-profile evidence. The official profiles were also rechecked where current pages were available.
+| Canonical sporting club | Official display alias | Competition / season | Official profile | Official club website |
+|---|---|---|---|---|
+| AC Milan | Milan | it-serie-a 2026-27 | [Premier League profile](https://en.legaseriea.it/team/milan) | [Club site](https://www.acmilan.com/en) |
+| Académico de Viseu FC | Académico | pt-primeira-liga 2026-27 | [Premier League profile](https://www.ligaportugal.pt/equipa/60/academico) | [Club site](null) |
+| AFC Bournemouth | Bournemouth | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/91/bournemouth/overview) | [Club site](https://www.afcb.co.uk/) |
+| Arsenal FC | Arsenal | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/3/arsenal/stats) | [Club site](https://www.arsenal.com/) |
+| Aston Villa FC | Aston Villa | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/7/aston-villa/overview) | [Club site](https://www.avfc.co.uk/) |
+| Brentford FC | Brentford | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/94/brentford/overview) | [Club site](https://www.brentfordfc.com/en) |
+| Brighton & Hove Albion FC | Brighton and Hove Albion | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/36/brighton-and-hove-albion/stats) | [Club site](https://www.brightonandhovealbion.com/) |
+| Chelsea FC | Chelsea | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/8/chelsea/overview) | [Club site](https://www.chelseafc.com/en) |
+| Coventry City FC | Coventry City | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/9/overview/squad) | [Club site](https://www.ccfc.co.uk/) |
+| Crystal Palace FC | Crystal Palace | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/31/crystal-palace/overview) | [Club site](https://www.cpfc.co.uk/) |
+| Everton FC | Everton | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/11/news/squad) | [Club site](https://www.evertonfc.com/) |
+| FC Internazionale Milano | Inter | it-serie-a 2026-27 | [Premier League profile](https://en.legaseriea.it/team/inter) | [Club site](https://www.inter.it/en) |
+| Fulham FC | Fulham | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/54/fulham/squad) | [Club site](https://www.fulhamfc.com/) |
+| Hull City AFC | Hull City | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/88/hull-city/overview) | [Club site](https://www.wearehullcity.co.uk/) |
+| Ipswich Town FC | Ipswich Town | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/40/ipswich-town/stats) | [Club site](https://www.itfc.co.uk/) |
+| Leeds United FC | Leeds United | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/2/leeds-united/squad) | [Club site](https://www.leedsunited.com/en) |
+| RC Celta de Vigo | Celta | es-laliga 2026-27 | [Premier League profile](https://www.laliga.com/clubes/rc-celta) | [Club site](https://www.celta.gal) |
+| RC Deportivo La Coruña | RC Deportivo | es-laliga 2026-27 | [Premier League profile](https://www.laliga.com/en-ES/clubs/rc-deportivo) | [Club site](http://www.rcdeportivo.es/) |
+| Real Racing Club de Santander | R. Racing Club | es-laliga 2026-27 | [Premier League profile](https://www.laliga.com/clubes/r-racing-club) | [Club site](http://www.realracingclub.es/) |
+| SSC Napoli | Napoli | it-serie-a 2026-27 | [Premier League profile](https://en.legaseriea.it/team/napoli) | [Club site](https://sscnapoli.it/) |
 
-| Canonical sporting club | Official display alias | Competition | Scope decision |
-|---|---|---|---|
-| FC Internazionale Milano | Inter | Serie A 2026/27 | IT, men's senior first team |
-| AC Milan | Milan | Serie A 2026/27 | IT, men's senior first team |
-| SSC Napoli | Napoli | Serie A 2026/27 | IT, men's senior first team |
-| Académico de Viseu FC | Académico | Liga Portugal Betclic 2026/27 | PT, men's senior first team |
-| RC Celta de Vigo | Celta | LALIGA EA SPORTS 2026/27 | ES, men's senior first team |
-| Real Racing Club de Santander | R. Racing Club | LALIGA 2026/27 | ES, men's senior first team |
-| RC Deportivo La Coruña | RC Deportivo | LALIGA 2026/27 | ES, men's senior first team |
+## Scope and non-claims
 
-The seven original OpenFootball source links are now approved using the already-confirmed 2026/27 official membership plus the corresponding official profile. Seven new official-profile source links and seven accepted official-display aliases were added.
+The decisions approve the sporting-club identity and the official display alias only. For the 12 new Premier League decisions, the recorded scope is men's senior first team.
 
-## Legal-entity boundaries
+- The source link to the exact OpenFootball team row is approved only at sporting-club identity level, using the already-confirmed 2026/27 competition membership and the official club profile.
+- The Premier League profile link is approved as an official profile reference; it is not an API-provider link.
+- `country_alpha2`, `association_scope` and `canonical_club_id` remain unchanged for each new Premier League record; the review does not infer a national association or legal entity.
+- No SAD/corporate legal-entity records were created. No sporting club was collapsed into a legal entity.
+- Provider upstream lineage and independence remain `not_assessed`; no source-family independence is inferred from public accessibility or profile agreement.
+- No canonical competition-season crosswalk to the prediction app was created by these team-profile reviews.
 
-The canonical entity remains the sporting club. The decision does not merge a club with a SAD/corporate legal entity:
+## Registry changes
 
-- Académico's official profile gives the registered name Académico de Viseu Futebol Clube – Futebol, SAD.
-- Celta's official club material identifies Real Club Celta de Vigo, S.A.D.
-- Racing's official profile and club pages identify Real Racing Club SAD.
-- Deportivo's official profile identifies Real Club Deportivo de A Coruña SAD.
-- For Inter, Milan and Napoli, the official short display name and club profile are supported; full legal-name equivalence is not asserted.
-
-No separate legal-entity records were created and canonical_club_id remains null for all seven.
-
-## Registry result
-
-| Measure | Before | After |
+| Measure | Previous snapshot | Current snapshot |
 |---|---:|---:|
 | Canonical teams | 156 | 156 |
-| Teams with evidence-reviewed identity | 0 | 7 |
-| Source-seeded identities still unreviewed | 156 | 149 |
-| Source links | 156 | 163 |
-| Approved source links | 0 | 14 |
-| Accepted official aliases | 0 | 7 |
+| Evidence-reviewed identities | 8 | 20 |
+| Unreviewed identities | 148 | 136 |
+| Source links | 164 | 176 |
+| Approved source links | 16 | 40 |
+| Accepted official aliases | 8 | 20 |
 | Confirmed season memberships | 156 | 156 |
 | Provider API links approved | 0 | 0 |
 
-Association scope remains null because the reviewed profile evidence does not establish the national-association field in the identity registry. Upstream lineage is not assessed. The other 149 canonical teams and all provider API crosswalk candidates remain unreviewed or pending.
+The review queue now contains 136 pending team identity candidates across the same eight competition-season scopes; the Premier League queue has seven remaining candidates.
 
 ## Evidence and audit trail
 
-The append-only decision ledger is official_club_profile_decisions.v1.json. The registry snapshot records the seven identity status changes, 14 source-link decisions, seven alias decisions and corresponding identity events. The original candidate evidence file and membership decisions were left unchanged.
+The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 20 reviewed team statuses, 40 approved source links, 20 accepted alias decisions and approval events. The confirmed membership records were not changed by this profile review.
 
-No provider API calls, fixture writes, prediction writes, or bulk mapping approvals were performed.
+No natural match collection, provider API calls, fixture writes, prediction writes, training or model-weight changes were performed.
