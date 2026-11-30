@@ -96,8 +96,13 @@ jobs:
       - name: Locate latest successful retained offline review packet
         id: source
         uses: actions/github-script@v7
+        env:
+          REQUEST_JSON: ${{ inputs.request_json }}
         with:
           script: |
+            const request = JSON.parse(process.env.REQUEST_JSON);
+            const expectedArtifactId = request.retained_source_artifact_id
+              ? String(request.retained_source_artifact_id) : null;
             const { owner, repo } = context.repo;
             const runs = await github.rest.actions.listWorkflowRuns({
               owner,
@@ -116,7 +121,7 @@ jobs:
               });
               const expectedName = "openfooty-fixture-candidate-review-" + run.id;
               const artifact = response.data.artifacts.find(
-                item => item.name === expectedName && item.expired === false
+                item => item.name === expectedName && item.expired === false &&\n                (!expectedArtifactId || String(item.id) === expectedArtifactId)
               );
               if (!artifact) continue;
               if (!artifact.digest || !artifact.digest.startsWith("sha256:")) {
