@@ -98,7 +98,7 @@ Machine-readable report: `diagnostics/model_feature_readiness_review_2026-11-30.
 
 ## Revision 2 — retained evidence refresh, 30 November 2026
 
-This update incorporates the completed Layer 6 raw standings manifest, full Layer 7 metric-to-raw lineage, the fifth FPL availability snapshot and the seven-team official-profile identity review. The production-readiness decision is unchanged: **NOT PREDICTION READY**.
+This update incorporates the completed Layer 6 raw standings manifest, full Layer 7 metric-to-raw lineage, the fifth FPL availability snapshot and the 18-team Bundesliga official-profile identity review. The production-readiness decision is unchanged: **NOT PREDICTION READY**.
 
 ### Layer 6 — standings provenance
 
@@ -125,8 +125,8 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 ### Team identity
 
 - 156 canonical teams and 156 confirmed 2026/27 memberships remain in the registry.
-- Twenty-seven sporting-club identities are now evidence-reviewed; 129 remain unreviewed.
-- Fifty-four source links are approved (27 exact OpenFootball rows plus 27 official profile links); 27 official display aliases are accepted.
+- Forty-five sporting-club identities are now evidence-reviewed; 111 remain unreviewed.
+- Ninety source links are approved (45 exact OpenFootball rows plus 45 official profile links); 45 official display aliases are accepted.
 - No API provider crosswalk is approved. 34 teams still lack a matched official profile reference.
 - The 20 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
 
@@ -134,7 +134,7 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 
 The unified feature record remains fail-closed: weighted scoring is not implemented, prediction-ready is false, and no score or probabilities are emitted. Original weights and the ten-match history policy are unchanged; no imputation, missing-component renormalization, training, prediction, feature activation or production writes occurred.
 
-The read-only engine-to-app readiness bridge is now pinned and merged. Remaining non-collection work is exact app-to-engine competition-season crosswalk review, the 136 pending team identity candidates, Layer 6 publisher/as-of and provider-rule qualification, Layer 7 semantic equivalence, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
+The read-only engine-to-app readiness bridge is now pinned and merged. Remaining non-collection work is exact app-to-engine competition-season crosswalk review, the 111 pending team identity candidates, Layer 6 publisher/as-of and provider-rule qualification, Layer 7 semantic equivalence, and prospective Layer 8 impact validation. The app's legacy readiness matrix remains seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY until the engine-backed matrix is joined.
 
 
 ## Revision 3 — completed offline contracts, 30 November 2026
@@ -238,3 +238,14 @@ The remaining seven Premier League clubs now have individual official profile an
 The overall identity ledger now contains 27 reviewed teams across four competitions, 54 approved source links and 27 accepted official display aliases. There are 129 unreviewed identities and 34 still missing official profile references. The Premier League identity review queue is empty.
 
 The decisions remain limited to sporting-club identity and display aliases. No legal-entity identity, national-association scope or upstream provider independence is inferred. Provider API crosswalk approvals remain zero, and no competition-season row is prediction-ready.
+
+
+## Revision 7 — Bundesliga sporting-club profile review, 30 November 2026
+
+Eighteen Bundesliga 2026/27 sporting-club identities now have individually reviewed official profile evidence. The official membership decisions confirm 18/18 memberships, with 15 exact name matches and three explicit one-to-one variants. The retained official Bundesliga profile index provides one unique profile reference per team, and the corresponding official club websites are linked from those profiles.
+
+The identity registry now records 45 evidence-reviewed teams across five competition scopes, 90 approved source links and 45 accepted official display aliases. There are 111 unreviewed identities, including 34 teams still lacking a matched official profile reference. The Bundesliga queue is empty; six other competition-season scopes retain 111 candidates.
+
+These approvals are limited to sporting-club identity and official display aliases. Country/association scope, legal-entity relationships and upstream provider independence remain unresolved. No API provider crosswalk links were approved. The competition-season catalogue remains at zero prediction-ready rows, and no model, prediction or ledger behaviour was changed.
+
+Source evidence: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`, `official_club_profile_reference_index.v1.json`, `official_membership_decisions.v1.json`, and the exact official Bundesliga profile and club-site URLs recorded in the identity registry.
