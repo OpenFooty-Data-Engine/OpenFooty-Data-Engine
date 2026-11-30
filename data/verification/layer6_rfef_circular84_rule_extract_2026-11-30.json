@@ -53,7 +53,8 @@
         "FAIR_PLAY_CLASSIFICATION",
         "RFEF_DESIGNATED_NEUTRAL_VENUE_MATCH"
       ],
-      "multi_club_stop_condition": "If mini-table points make all clubs distinct, no further criteria apply. The retained transcription applies the next criterion only where two clubs remain level; no additional recursive mini-table behaviour is inferred."
+      "multi_club_stop_condition": "If mini-table points make all clubs distinct, no further criteria apply. The retained transcription applies the next criterion only where two clubs remain level; no additional recursive mini-table behaviour is inferred.",
+      "fair_play_order_input": "OFFICIAL_ORDERED_FAIR_PLAY_CLASSIFICATION_REQUIRED; THE EXTRACT DOES NOT DEFINE A NUMERIC DIRECTION"
     },
     "18": {
       "exclusion_or_withdrawal_after_two_non_appearances_except_force_majeure": true,
@@ -78,7 +79,8 @@
     "datasportsapi_upstream_lineage_verified": false,
     "provider_rule_equivalence_approved": false,
     "split_table_phase_established": false,
-    "article18_is_general_deduction_rule": false
+    "article18_is_general_deduction_rule": false,
+    "fair_play_direction_inferred": false
   },
   "controls": {
     "provider_requests": 0,
