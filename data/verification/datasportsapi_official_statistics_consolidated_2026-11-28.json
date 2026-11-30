@@ -22,7 +22,7 @@
     },
     "added_fixtures": 5,
     "total_fixtures": 11,
-    "unique_competitions": 8,
+    "unique_competitions": 9,
     "added_metric_families": [
       "possession",
       "passes",
@@ -39,7 +39,24 @@
       "big_chances",
       "clearances",
       "interceptions"
-    ]
+    ],
+    "competition_count_correction": {
+      "previous_reported_count": 8,
+      "corrected_count": 9,
+      "reason": "The six-fixture baseline and five-fixture expansion contain nine distinct competition labels; La Liga and LaLiga Hypermotion are separate competitions.",
+      "competitions": [
+        "2. Bundesliga",
+        "Championship",
+        "La Liga",
+        "LaLiga Hypermotion",
+        "Ligue 1",
+        "Premier League",
+        "Saudi Pro League",
+        "Serie A",
+        "Serie B"
+      ],
+      "source": "PR #941 deterministic replay of retained fixture evidence"
+    }
   },
   "totals": {
     "comparison_records": 75,

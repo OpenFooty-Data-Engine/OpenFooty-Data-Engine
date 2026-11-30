@@ -2,6 +2,14 @@ import json
 import re
 from pathlib import Path
 
+BASELINE_REPORT = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "verification"
+    / "datasportsapi_official_statistics_consolidated_2026-11-27.json"
+)
+
+
 REPORT = (
     Path(__file__).resolve().parents[1]
     / "data"
@@ -15,7 +23,11 @@ def test_official_statistics_sample_reaches_fixture_and_competition_target():
     scope = report["scope"]
 
     assert scope["total_fixtures"] >= scope["target_completed_fixtures"]
-    assert scope["unique_competitions"] == 8
+    baseline = json.loads(BASELINE_REPORT.read_text(encoding="utf-8"))
+    baseline_competitions = {row["competition"] for row in baseline["fixtures"]}
+    added_competitions = {row["competition"] for row in report["fixtures"]}
+    assert scope["unique_competitions"] == len(baseline_competitions | added_competitions)
+    assert scope["unique_competitions"] == 9
     assert scope["total_fixtures"] >= scope["target_completed_fixtures"]
     assert scope["unique_competitions"] >= scope["target_competitions"]
     assert scope["added_fixtures"] == 5
