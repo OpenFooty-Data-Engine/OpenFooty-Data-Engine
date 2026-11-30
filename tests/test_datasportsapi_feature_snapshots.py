@@ -67,7 +67,7 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
                     "name": "Premier League 26/27",
                     "primary": True,
                     "overall": True,
-                    "tieBreakRule": "Points; goal difference\\nGoals scored",
+                    "tieBreakRule": "Points; goal difference\nGoals scored",
                     "scoreUnit": "goals",
                     "notes": [],
                     "rows": [{"position": 1, "team": {"id": 1}, "points": 10}],
