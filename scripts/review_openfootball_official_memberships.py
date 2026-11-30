@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from openfooty.official_roster_membership_review import (
+from openfooty.official_roster_membership_review import (  # noqa: E402
     review_official_competition_memberships,
 )
 SNAPSHOT = ROOT / "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json"
