@@ -154,7 +154,7 @@ The production decision remains **NOT PREDICTION READY**. This revision reconcil
 - The offline register covers 13 retained standings snapshots and 282 standing rows, with 13 unique verified raw hashes and 13 HTTP 200 responses.
 - Upstream publisher identity remains unresolved for all 13 records.
 - Provider-table and official-publisher as-of timestamps are not exposed in the retained manifest.
-- Official tie-break equivalence remains unverified; Layer 6 remains PARTIAL.
+- Official rule text is now verified for four current-season scopes and partially/final-classification verified for two more. Provider equivalence remains conditional or incomplete, and no canonical rule use is approved; Layer 6 remains PARTIAL.
 
 Source: `data/verification/layer6_lineage_asof_register_2026-11-30.json`.
 
@@ -185,3 +185,36 @@ The candidate formula's form-plus-interaction MAE is lower than the form-only ba
 The engine's competition-season catalogue still contains zero prediction-ready rows. Global feature evidence is not yet scoped to exact competition-season identities. The app's read-only bridge has a pinned crosswalk, but the current app legacy Premier League row still lacks an exact canonical season identity. The model weights and ten-match 60/40 history policy remain unchanged. Missing values are not imputed and missing component weights are not renormalized.
 
 All work in this revision was offline. No provider requests, natural collection, fixture promotion, database writes, prediction-ledger writes, training or production scoring occurred.
+
+
+## Revision 4 — reconcile official Layer 6 rules adjudication, 30 November 2026
+
+The readiness report now consumes the dedicated 13-snapshot official-rule adjudication register. This corrects the previous summary, which understated the retained official-rule work.
+
+### Official rule evidence coverage
+
+Across the 13 DataSportsAPI 2026/27 standings snapshots:
+
+- Four current-season rule scopes have verified official text: Bundesliga, 2. Bundesliga, UEFA Europa League and UEFA Conference League.
+- Two more scopes are partial or final-classification only: Serie A and Segunda División.
+- One scope has prior-season-only evidence (Ligue 1).
+- Two current-season official documents are located but their clauses were not retrieved (Premier League and Championship).
+- Three competitions remain unverified (Premiership, Saudi Pro League and Serie B).
+- The La Liga / Primera scope remains unextracted; the retained RFEF transcription is Segunda-specific.
+- **Zero of 13** snapshots are approved for canonical rule use.
+
+### Why verified text does not activate canonical standings
+
+- DFL provider metadata lists goal difference and goals scored only. Those criteria are conditionally equivalent before both direct-comparison fixtures have been played; after both, official head-to-head criteria also apply.
+- UEFA league-phase Article 18 contains ten ranking criteria; the provider summary includes only the first five. The final ranking sequence applies after the league phase, not to an unfinished mid-phase table.
+- Serie A and Segunda rule evidence is limited to the documented final-classification scope; it does not establish all live in-season tie states.
+- Points-award, withdrawal, suspension and postponement provisions are competition-specific. They are not generalized into a common points-deduction or lifecycle rule.
+- Provider zone labels are not treated as official split-table rules.
+
+### Lineage remains unresolved
+
+All 13 snapshots retain raw hashes and provider retrieval timestamps, but the upstream publisher is unknown and official publisher as-of timestamps are not exposed. Rule text is global adjudication evidence and is not joined to the eight canonical engine competition-season rows by name or season label.
+
+Source: `data/verification/layer6_official_rules_adjudication_2026-11-30.json`.
+
+The model readiness decision remains **NOT PREDICTION READY**. No canonical standings promotion, feature activation, training, prediction, imputation, or model-weight change occurred.
