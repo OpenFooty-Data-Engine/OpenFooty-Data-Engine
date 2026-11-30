@@ -85,10 +85,18 @@ jobs:
             --generated-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --output fixture_candidate_review_packet.json
 
-      - name: Export human-review worksheet
+      - name: Expand packet with all retained source rows as explicitly unaudited
+        run: |
+          python scripts/expand_fixture_candidate_review_packet.py \
+            --packet fixture_candidate_review_packet.json \
+            --fixtures-csv snapshot/processed/fixtures.csv \
+            --teams-csv snapshot/processed/teams.csv \
+            --output fixture_candidate_review_packet_expanded.json
+
+      - name: Export expanded human-review worksheet
         run: |
           python scripts/export_fixture_human_review_csv.py \
-            --packet fixture_candidate_review_packet.json \
+            --packet fixture_candidate_review_packet_expanded.json \
             --output fixture_human_review.csv
 
       - name: Publish offline review packet and worksheet
@@ -97,6 +105,7 @@ jobs:
           name: openfooty-fixture-candidate-review-${{ github.run_id }}
           path: |
             fixture_candidate_review_packet.json
+            fixture_candidate_review_packet_expanded.json
             fixture_human_review.csv
           if-no-files-found: error
           retention-days: 90
