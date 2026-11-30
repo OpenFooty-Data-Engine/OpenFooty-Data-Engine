@@ -257,11 +257,11 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         row for row in payload["canonical_teams"]
         if row["identity_status"] == "evidence_reviewed"
     ]
-    assert len(reviewed) == 8
-    assert len(payload["source_links"]) == 164
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 16
-    assert len(payload["alias_evidence"]) == 8
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 8
+    assert len(reviewed) == 10
+    assert len(payload["source_links"]) == 166
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 20
+    assert len(payload["alias_evidence"]) == 10
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 10
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
@@ -277,7 +277,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         / "official_club_profile_decisions.v1.json"
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
-    assert len(decisions["decisions"]) == 8
+    assert len(decisions["decisions"]) == 10
 
     bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
@@ -306,3 +306,20 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
 def test_registry_version_mismatch_is_rejected():
     with pytest.raises(IdentityRegistryError, match="registry_version"):
         validate_identity_registry_snapshot(snapshot(registry_version="openfooty-team-identity-registry-v2"))
+
+    for canonical_id, canonical_name, alias, profile_id in [
+        ("4e5fff92-ad4c-4915-8500-c42e8fee6be8", "Arsenal FC", "Arsenal", "3"),
+        ("27c6b990-4be4-4950-aa3b-af4342f30d56", "Aston Villa FC", "Aston Villa", "7"),
+    ]:
+        reviewed_team = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == canonical_id)
+        assert reviewed_team["canonical_name"] == canonical_name
+        assert reviewed_team["identity_status"] == "evidence_reviewed"
+        assert reviewed_team["gender"] == "men"
+        assert reviewed_team["age_group"] == "senior"
+        assert reviewed_team["team_scope"] == "first_team"
+        assert reviewed_team["country_alpha2"] is None
+        assert reviewed_team["association_scope"] is None
+        assert reviewed_team["canonical_club_id"] is None
+        assert any(row["canonical_team_id"] == canonical_id and row["source_id"] == "openfootball_football_json" and row["link_status"] == "approved" for row in payload["source_links"])
+        assert any(row["canonical_team_id"] == canonical_id and row["source_id"] == "premier_league_official_club_profile" and row["source_team_id"] == profile_id and row["link_status"] == "approved" for row in payload["source_links"])
+        assert any(row["canonical_team_id"] == canonical_id and row["alias"] == alias and row["decision_status"] == "accepted" for row in payload["alias_evidence"])
