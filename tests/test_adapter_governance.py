@@ -102,8 +102,8 @@ class IdentityGovernanceTests(unittest.TestCase):
             reviewer_id="bob", reviewed_at_utc=NOW, outcome="approve",
             evidence_refs=["review:checked"], rationale="Independent review passed.",
         )
-        self.assertEqual(len(original["events"]), 0)
-        self.assertEqual(len(approved["events"]), 2)
+        self.assertEqual(len(original["events"]), 4)
+        self.assertEqual(len(approved["events"]), 6)
         self.assertEqual(validate_identity_decision_ledger(approved)["approved_count"], 3)
 
     def test_proposer_cannot_approve_own_proposal(self):
@@ -141,7 +141,7 @@ class IdentityGovernanceTests(unittest.TestCase):
 
     def test_review_event_is_immutable_and_cannot_be_repeated(self):
         proposed = append_identity_proposal(
-            ledger(), proposal(), event_id="event-1", decision_id="decision-1",
+            seed_approved_teams(ledger()), proposal(), event_id="event-1", decision_id="decision-1",
             proposer_id="alice", occurred_at_utc=NOW,
         )
         approved = append_identity_review(
