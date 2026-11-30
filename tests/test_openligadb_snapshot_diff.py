@@ -145,7 +145,7 @@ def test_private_use_permission_is_separate_from_quality_promotion_and_execution
     assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is True
     assert report["source_permissions"]["activity_permissions"]["training"] is True
     assert report["source_permissions"]["activity_permissions"]["prediction"] is True
-    assert report["redistribution_authorized"] is True
+    assert report["redistribution_authorized"] is False
     assert report["canonical_promotion_authorized"] is False
     assert report["canonical_ingestion_executed"] is False
     assert report["training_use_executed"] is False

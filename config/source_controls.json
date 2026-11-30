@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source switches gate new network retrieval only; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
+  "description": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source switches gate new network retrieval only; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
   "sources": {
     "11footy": {
       "enabled": false,
       "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
       "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches the publisher SHA256SUMS and GitHub release metadata; ZIP CRC and 26-table structural checks passed. The detached signature is valid against the Ed25519 key pinned in the publisher Vesta repository (SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but signer identity is not independently authenticated. The provenance-preserving parser now emits 9,880 match records with publisher-native IDs and per-row hashes; 9,600 played rows are historical training candidates, subject to feature-level leakage/quality review. All 280 scheduled rows require prediction review; the latest parse found 10 past-dated scheduled rows and 270 future rows, with zero prediction-ready rows pending fixture reconciliation. Upstream table/layer lineage remains unknown; only one public release is evidenced. Exclude player_absences and personal-data-heavy tables from initial model features. Public redistribution and commercial use remain separate from private model use. 25 November 2026 scope update: parser v2 was executed successfully against the retained archive offline in GitHub Actions run 45607419494 (artifact 15018976240). It validates the complete 9,880-row archive and writes 760 normalized rows from current season 2026/27 (ID 270) plus immediately preceding season 2025/26 (ID 269); 9,120 older-season rows are counted and excluded from normalized output. It found 480 in-scope played rows with scores, 270 future scheduled rows and 10 past-dated scheduled rows; zero rows are prediction-ready pending fixture reconciliation. Season IDs are resolved from source date ranges, not hard-coded calendar-year IDs. The raw archive remains preserved unchanged. No upstream 11footy network request was made during this offline parser run. Feature-quality audit completed 25 November 2026 on the retained 760-row two-season slice: 480 played matches have event summary coverage, 479 have play-by-play, all 480 have two feed-layer team-stat rows, shots and lineup/team-sheet coverage; event/shot/stat layers have documented overlaps and missingness. Feed/report layers remain separate. Use only pre-kickoff prior-match features, previous-season aggregates as baselines, pre-matchday standings, and dated head-to-head rebuilt from match rows. Current-season played data is stale after 8 November 2026; future scheduled rows remain ineligible pending reconciliation.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -56,8 +56,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openligadb": {
@@ -65,7 +69,7 @@
       "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
       "notes": "RETIRED FOR NEW NETWORK COLLECTION — 25 November 2026, following project-owner direction to replace the repeatedly unreliable primary fixture source. Preserve all historical raw observations, provider IDs, hashes and correction overlays for audit; do not delete or rewrite them. The source switch is OFF and the scheduled collector must skip new OpenLigaDB requests. Reconsider only if a future independent quality audit demonstrates sustained fixture identity, kickoff, result and lifecycle reliability across the required competitions.\nOpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. The source is not editorially reviewed; completeness and timeliness are not guaranteed. The QUARANTINE_ONLY status is a data-quality lifecycle label, not a rights or private-use restriction. Historical blanket-permission statement superseded by the 23 November 2026 rights guideline. Public accessibility = blanket permission for private internal use; source lifecycle and record-level quality remain operational gates.\n24 November 2026 live UCL recheck: the correct `ucl` endpoint returned 144 unique fixtures (72 completed, 72 upcoming); the stale `ucl2026` shortcut is not used. Europa League uses `uel2026` (144 fixtures) and Conference League uses `uecl2026` (108 fixtures); the un-suffixed `uel` and `uecl` endpoints return empty arrays. Full UEFA reconciliation is complete across 396 fixtures: 396/396 ordered pairings and lifecycle flags reconciled, 395/396 raw kickoff instants matched, and all 198 completed results checked; UEL event 87865 is corrected only in model features. The OpenLigaDB team ID 356 conflict remains: six La Liga rows and eight UCL match-detail rows identify Barcelona fixtures in official schedules but retain Excelsior Rotterdam in the provider catalogue/payloads. Keep all 14 records identity-quarantined; no global remap or raw provider rewrite.\nLa Liga 2026/27 kickoff audit: 83/240 exact raw provider matches, 17 official scheduled-time model-feature corrections, and 140 clean-pairing rows without exact official kickoff evidence. Official LALIGA pages for Matchdays 17–38 show 218/220 `DATETIME --:--` placeholders; event 85563 is corrected only in model features and event 85561 remains identity-quarantined.\n2. Bundesliga 2026/27 kickoff audit: 171/306 exact kickoff instants verified; nine Matchday 34 fixtures match the DFB Datencenter's 15:30 CEST times and OpenLigaDB's 13:30Z values. Matchdays 19–33 (135 fixtures) remain without exact kickoff times pending the DFL scheduling block due no later than calendar week 52. The Premier League local/UTC one-hour inconsistency remains explicitly flagged; use the timezone-aware `matchDateTimeUTC` field and do not promote the inconsistent local-time field. Bundesliga event 83298 is now corrected in model features to 2027-01-14T19:30:00Z from official DFB evidence; the raw provider value 2027-01-13T19:30:00Z remains preserved.\nThe natural post-merge persistence gate remains open: verify 14 provider result/halftime correction rows, 104 World Cup regulation-time feature rows, 17 La Liga scheduled kickoff feature corrections, and one Bundesliga event 83298 kickoff correction from the next natural scheduled collection. Raw provider observations remain unchanged; no missing time, result, timezone or lifecycle state is imputed.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "OpenLigaDB community API",
         "publisher_operator": "OpenLigaDB community project",
@@ -114,8 +118,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openplay": {
@@ -123,7 +131,7 @@
       "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
       "notes": "Qualification only until upstream lineage and reuse rights are documented.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_LINEAGE. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "OpenPlay candidate source",
         "publisher_operator": null,
@@ -157,8 +165,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "statsbomb": {
@@ -166,7 +178,7 @@
       "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
       "notes": "Pinned Hudl/StatsBomb Open Data repository snapshot 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb (2026-09-07T16:27:15Z). competitions.json contains 80 competition-season entries across 24 competitions. Historical research/event data only; no 2026/27 current-season league fixture feed. Attribution request from README is retained as metadata. Full match inventory, event sample hashes and schema audit are being run; no production model integration.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public visibility is blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. Source attribution is retained as metadata; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
         "publisher_operator": "Hudl / StatsBomb",
@@ -246,22 +258,26 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "excluded_operations": [
         "canonical_ingestion",
         "training",
         "prediction"
       ],
-      "owner_authorized_use": false
+      "owner_authorized_use": false,
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "football-data-co-uk": {
       "enabled": false,
       "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
       "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification and operational-readiness follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Football-Data.co.uk",
         "publisher_operator": "Football-Data.co.uk",
@@ -307,8 +323,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "open-matchday": {
@@ -316,7 +336,7 @@
       "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
       "notes": "OWNER-DIRECTED HOLD/OFF — 27 November 2026. Do not run this collector or call any Open-matchday fixture CSV endpoint. Preserve all previously retained snapshots, source declarations, hashes and correction overlays unchanged. The 47/47 official schedule reconciliation and 139/139 historical score agreement are bounded historical evidence only; they do not establish current freshness, per-fixture upstream lineage, native fixture IDs, explicit lifecycle status or timezone semantics. Open-matchday is a mixed-source aggregator and must not count as an independent source. The source switch is OFF; scheduled workflow invocations must skip before any fixture CSV request. The public-accessibility private-use rule does not override this explicit operational hold. Re-enable only after a new explicit owner instruction.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -389,8 +409,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "worldcup26": {
@@ -398,7 +422,7 @@
       "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
       "notes": "Read-only endpoint and lineage qualification only; no ingestion.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "LiveScoreFootball / worldcup26 API",
         "publisher_operator": "LiveScoreFootball API maintainers; identity and upstream lineage not established",
@@ -440,8 +464,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootapi": {
@@ -449,7 +477,7 @@
       "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
       "notes": "Public-demo qualification only; no production feed or canonical ingestion. Current provider Terms require all users, including public-demo users, to be at least 18 years old. The qualification workflow is manual-dispatch only and requires an explicit confirm_18_plus=true input on every run; no scheduled or pull-request-triggered requests and no persistent age-confirmation variable. Raw response bodies and row-level fixture samples exist only in the ephemeral workflow runner workspace for the duration of a permitted test; do not publish them as artifacts or commit them. The 2026-11-23 qualification returned target feeds labelled by OpenFootAPI as FotMob 'Unlicensed-Beta (owner-approved factual data)'. FotMob's 2026-11-01 archived Terms of Use capture prohibits use of its data without express written consent and forbids systematic, regular or bulk retrieval; no documentary owner consent or upstream licence was supplied. Treat FotMob-attributed fixture samples as qualification evidence only and do not promote the affected records into canonical data or models until record-level provenance and quality checks pass. OpenFootAPI's source labels are provider assertions and do not override upstream terms. The same qualification reports Football-Data.co.uk 'Free-Open-Data' labels, but Football-Data's own fair-use notice limits the free CSVs to personal/academic research and at most twice-weekly light automation, and excludes commercial/AI training projects; its current second-division CSVs contain no future fixtures. FixtureDownload's terms restrict downloads to personal non-commercial use and prohibit redistribution or storage in another electronic retrieval system; OpenFootAPI's 'Used with permission' label is not accompanied by the permission instrument. OpenLigaDB ODbL data remains subject to its existing quarantine controls. No upstream source is promoted. The raw OpenFootAPI qualification artifact 14830757537 (run 45201963983) was deleted and GitHub's artifact endpoint returned 404 on 2026-11-23T16:26:10Z. Only sanitized aggregate qualification metadata remains at diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json; no row-level fixture samples or raw response bodies are retained in the repository.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Public-access evidence is not currently recorded for this source. Do not infer blanket permission until a genuinely public data route is established. Existing source-specific technical and network constraints remain.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "OpenFootAPI public demo",
         "publisher_operator": null,
@@ -482,6 +510,10 @@
         "prediction": false,
         "redistribution": false,
         "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootball": {
@@ -489,7 +521,7 @@
       "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
       "notes": "OpenFootball football.json collection is limited to configured 2026-27 JSON files. Football.TXT is a separate source ID (openfootball_football_txt), with its own switch, CC0-per-entry evidence and quarantine-only permission; no JSON model-use permission is inherited. The 2026-11-23 OpenFootball collection artifact was manually reconciled against the official Premier League November fixture amendments for all ten Matchday 12 pairings: 10/10 team pairings matched, but only 2/10 source date/clock values matched; 7/10 had date+time conflicts and 1/10 had a time-only conflict. All ten OpenFootball kickoff_timezone values were null. Do not treat its current EPL kickoff observations as verified; preserve all conflicts and require official reconciliation before use. A second official sample reconciliation of the 2026-11-23 collection artifact covered 38 upcoming fixtures across EPL, Bundesliga, LaLiga and Ligue 1. All 38 ordered team pairings matched official league schedules. Of 28 rows with a source clock value, only 20 date+clock values matched and 8 conflicted; LaLiga's 10 source clock values were all missing, with 4 dates matching and 6 dates conflicting. All 38 source timezone identifiers were null. Preserve conflicts and missing fields; no inferred times or timezones. An eight-competition official sample audit on the 2026-11-23 artifact examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows were directly comparable to official schedules; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 ordered pairings match its official Matchday 12 schedule; Serie A had one stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL official TV schedule verified only 6 of 24 Championship rows; the other 18 remain unverified. Keep competition-level quality holds; do not treat this CC0 dataset as uniformly current or prediction-ready. Eight-competition official sample audit (2026-11-23 artifact) examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows had official comparisons; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17/52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 pairings match its official Matchday 12 schedule; Serie A had a stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL verified only 6 of 24 Championship rows; 18 remain unverified. Keep competition-level quality holds; do not treat the dataset as uniformly current or prediction-ready.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: CC0_OPENFOOTBALL_SOURCE_FAMILY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "OpenFootball football.json dataset",
         "publisher_operator": "OpenFootball project contributors",
@@ -534,8 +566,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportsapipro": {
@@ -543,7 +579,7 @@
       "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
       "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -591,8 +627,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "uefa": {
@@ -600,7 +640,7 @@
       "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
       "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "UEFA first-party match data",
         "publisher_operator": "UEFA",
@@ -643,8 +683,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "voetbalinbelgie": {
@@ -652,7 +696,7 @@
       "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
       "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty. The source switch was previously OFF; it is now ON under the blanket-permission instruction. Use only normal publicly accessible paths; do not bypass authentication or technical restrictions.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Voetbal in België manually maintained competition website",
         "publisher_operator": "Voetbal in België / volunteer reporters",
@@ -690,8 +734,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "rfef_segunda": {
@@ -699,7 +747,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Official 2026/27 Segunda División calendar and PDF are publicly discoverable. The reviewed legal notice did not establish an express reuse licence. Manual reference only; no automated extraction or production use is currently enabled; operational readiness and data quality remain to be verified.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "RFEF official competition schedule",
         "publisher_operator": "Royal Spanish Football Federation (RFEF)",
@@ -739,8 +787,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "lega_b_serie_b": {
@@ -748,7 +800,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Lega B official Serie B schedule",
         "publisher_operator": "Lega Nazionale Professionisti Serie B",
@@ -789,8 +841,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "lfp_ligue_2": {
@@ -798,7 +854,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "LFP official Ligue 2 schedule",
         "publisher_operator": "Ligue de Football Professionnel (LFP)",
@@ -837,8 +893,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "saudi_pro_league": {
@@ -846,7 +906,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Saudi Pro League official fixtures",
         "publisher_operator": "Saudi Pro League (SPL)",
@@ -887,8 +947,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "caf_afcon_2027": {
@@ -896,7 +960,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "CAF's official 18 November 2026 report confirms six new qualifiers after Matchday 4 (Benin, Burkina Faso, Cameroon, Mali, Morocco and Senegal), joining automatic co-host qualifiers Kenya, Tanzania and Uganda: nine of 24 finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. Qualifying Matchdays 5 and 6 are scheduled for 22–30 March 2027. The reviewed official CAF publications provide qualifier fixtures and tournament dates, but not the final tournament's match-by-match schedule, venue allocation or kickoff times. 24 November 2026 project-owner rule: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates; lifecycle labels do not block private use. Preserve qualifiers separately from finals and do not invent final fixtures.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "CAF AFCON 2027 qualifier schedule",
         "publisher_operator": "Confédération Africaine de Football (CAF)",
@@ -936,8 +1000,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportstatsapi-saudi": {
@@ -945,7 +1013,7 @@
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Current-season Saudi Pro League fixture coverage is advertised by SportStatsAPI. Its Free API plan allows non-commercial private research, storage and private prediction use with a visible credit, but is limited to 100 requests/day, 5/minute and up to 15-minute data delay. The provider states it can only grant rights it holds; underlying league/data-provider rights and source lineage have not been independently established. Discovery only; no API key, request, collection, canonical ingestion, redistribution or commercial use.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "SportStatsAPI football data API",
         "publisher_operator": "Modulout LLC / SportStatsAPI",
@@ -990,8 +1058,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "thesportsdb": {
@@ -999,7 +1071,7 @@
       "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
       "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "REJECTED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "TheSportsDB community sports data API",
         "publisher_operator": "TheDataDB Ltd / TheSportsDB",
@@ -1053,15 +1125,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportsevents24": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Public anonymous beta API; no signup or API key required, and the provider explicitly documents automated structured access. Enabled for the Roshn Saudi League 2026/27 tournament ID 5473 only; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Quarantine collector requests a rolling seven-day window once daily, respects 100 requests/day/IP, 10 requests/minute/IP, 100 rows/page and 5,000 rows/month/IP, waits at least 6.1 seconds between pages, stops without retry on HTTP 429 while preserving Retry-After, and retains raw JSON with SHA-256 in a private 30-day artifact. Official SPL revised calendar spot-check passed 9/9 for ordered teams, local/UTC kickoff and venue. Event updatedAt values were up to 13 days old at review; this freshness caveat remains. Provider category upcoming/result is not an official fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only. The source switch is ON for the existing Saudi-only quarantine workflow; no canonical promotion or model integration is enabled. Source capability matrix synchronized with this control record on 24 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
       "source_register": {
         "source_family": "SportsEvents24 anonymous beta sports data API",
@@ -1103,8 +1179,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "espn": {
@@ -1112,7 +1192,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "Public ESPN JSON scoreboard; no API key used. Seven competitions configured after bounded independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10), Bundesliga (8/8), and UEFA Champions League (9/9); total 57/57 ordered pairings and 57/57 kickoff instants across the recorded samples. Adapter writes a separate quarantine report only. Seven-day run budget: 49 date-scoped requests; hard cap 50. Natural scheduled run 45704665610 completed 49 requests and returned 72 fixtures with 72 unique event IDs (6 completed, 2 live, 59 scheduled, 5 unknown). Its previous snapshot was the earlier five-competition run 45510064083, so the reported diff is cross-scope and is not accepted as a seven-competition baseline; scope-aware comparison and durable append-only publication are being added. The five unknown rows were UEFA second-half phases; PR 705 corrected their state-based live fallback, pending confirmation in a later natural run. Postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch remains enabled for natural scheduled quarantine collection. No canonical ingestion, training or prediction is enabled. Preserve provider IDs, nulls and uncertainty. Full raw ESPN HTTP response bodies were not retained; the normalized 72-row snapshot and run metadata are in the 90-day artifact and the aggregate diagnostic file.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
         "publisher_operator": "ESPN",
@@ -1164,15 +1244,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "spl-fantasy-mirror": {
       "enabled": false,
       "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json. Do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. Current project rule: public accessibility = blanket permission for private internal use; source lifecycle and data quality determine operational use. Audit: 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; next nine fixtures matched official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Current project rule: public accessibility = blanket permission for private internal use. Current source status, technical access and record quality determine operational collection/model readiness.",
       "source_register": {
         "source_family": "TopMarx/spl public Fantasy Saudi Pro League fixture mirror",
@@ -1215,8 +1299,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "fifa-world-cup-2026": {
@@ -1224,7 +1312,7 @@
       "status": "ASSESSMENT_REQUIRED",
       "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
       "notes": "FIFA's official 2026 World Cup schedule/results source has been reconciled row by row against the OpenLigaDB 104-match ledger. The retained FIFA reconciliation CSV maps all 104 FIFA match numbers (1–104) uniquely to 104 unique provider match IDs; all 104 ordered fixture pairings match and all 104 final outcomes agree after cumulative post-penalty score normalization. 100 rows are direct final-score matches and four are cumulative_after_penalties_match; all 9 after-extra-time scores and all 4 penalty tallies agree after normalization. FIFA result types are 95 REGULATION, 5 AET and 4 PSO. Important limitation: OpenLigaDB's Unknown numeric field matches FIFA's cumulative final outcome, but must not be relabelled as regulation-time; 95 rows lack explicit After90Minutes semantics. Preserve result type, extra-time and penalty shootout values separately. The official schedule PDF expresses all kickoffs in Eastern Time (ET). Source-level private use is approved under the project-owner rule; global project acceptance gates remain separate.",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "FIFA official World Cup schedule and results",
         "publisher_operator": "Fédération Internationale de Football Association (FIFA)",
@@ -1268,15 +1356,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootball_football_txt": {
       "enabled": true,
       "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Separate source from OpenFootball football.json. GitHub repository metadata for the currently configured openfootball/europe repository reports CC0-1.0; the catalogue independently requires licence = CC0-1.0 on every entry. The openfootball/world repository is not currently configured; any future entry must receive a separate licence review. The workflow writes only to data/candidates/openfootball_text. Candidate rows remain unverified and are not model-ready. The 24 November 2026 candidate run (45456692774) preceded the dedicated source-ID gate and did not record a source_permissions snapshot; the configured repository licence was independently verified as CC0-1.0. The dedicated gate and permission snapshot apply to subsequent runs.",
       "activity_permissions": {
         "discovery": true,
@@ -1288,8 +1380,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -1322,6 +1414,10 @@
         "raw_evidence_location": "GitHub Actions run 45456692774 artifact openfootball-text-candidates-45456692774",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openplay_event_dataset": {
@@ -1329,7 +1425,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "Public GitHub release data-v0.1.0 is permitted for private internal use under the project-owner rule. On 25 Nov 2026, the bounded raw-payload audit verified GitHub API SHA-256 digests, SHA256SUMS.txt and checksums.json for matches.parquet, data_issues.csv and all eight event files containing the 12 score_differs_from_events records. All 12 issue rows matched one match row after date normalization; event-row counts and non-shootout goal-event counts matched the match-table summaries for all 12. Independent official-result evidence matches 11/12 matches.parquet official scores, but only 1/12 event-summary scores. Union Berlin–Bochum (1834511) is a false-positive score flag: official result and event payload are 1-1, while matches.parquet and data_issues.csv say 0-2. The other 11 records have confirmed event-goal deficits. Keep enabled=false for automated collection/canonical promotion until full-release integrity, 69 data-issue filtering, 39 event gaps, the 26,536 vs 26,547 count discrepancy and feature-level quality are handled. This is a historical 2025/26 snapshot, not a future-fixture feed. Raw Parquet observations were not rewritten. Public redistribution and commercial use remain separate.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "OpenPlay historical event dataset",
         "publisher_operator": "Noah Bair",
@@ -1387,15 +1483,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "fpl": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Official Fantasy Premier League public bootstrap-static endpoint. Collect only minimal player ID, team ID, position type, status, chance-of-playing values, news_added timestamp, season minutes and starts. Do not retain player names, free-text news, birth dates, prices, fantasy points, ownership, transfer counts, photographs or unrelated personal/player fields. Source is quarantine-only pending official injury-news comparison and validated team-impact aggregation; the 5% model component is not activated.",
       "source_register": {
         "source_family": "Official Fantasy Premier League public API",
@@ -1440,8 +1540,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "strikerapi": {
@@ -1449,7 +1553,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "StrikerAPI Free is enabled for manual, bounded qualification only. The free tier documents 500 credits/month without a card; each list_games request costs two credits. The adapter queries 12 provider league enums overlapping the current 20-target registry, retains raw response pages and hashes, and reserves credits in a persisted monthly ledger before each call. Provider documentation describes fixtures/results as available and lineups/box scores and match events as partial. Per-record upstream lineage and revision history are not disclosed. This is an aggregator and is not counted as independent corroboration. No account/key is stored in the repository; workflow reads STRIKERAPI_API_KEY only from GitHub Actions secrets. No canonical ingestion, training or prediction is enabled by the qualification adapter.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "StrikerAPI soccer data API",
         "publisher_operator": "StrikerAPI",
@@ -1509,8 +1613,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "football-charts-free-api": {
@@ -1518,7 +1626,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_INTERNAL_USE",
       "notes": "Enabled for a bounded daily private quarantine fixture probe only. No API key or paid tier. The verified catalogue covers 15 domestic target competitions (2026/27 and 2025/26); five cup/international targets are absent. Free no-key REST budget is 25 requests/day/IP and 20/min; this collector makes at most 15 sequential calls/day with a four-second interval and stops on 429/technical denial without retries. Fixture payloads expose source calendar date/time but no confirmed timezone or kickoff_utc; they cannot be canonical until independently reconciled. Provider model_predictions are retained only in raw private observations and never imported into model features. Free tier is personal/research only, not a public app/site/bot/channel. No player data or free per-match xG/shots/passes/possession.\n29 November 2026 project-owner instruction: the source's personal/research wording and other source-use terms are retained as publisher metadata, not an engineering permission gate for private internal use. Use the fullest technically available public API surface within the no-key daily/per-minute limits. The daily collector now reserves 15 calls for all 15 fixture endpoints and 10 rotating calls for current-season results, for a maximum of 25 no-key REST requests per IP. Keep the source QUARANTINE_ONLY label solely as a data-quality lifecycle status until record-level result/fixture reconciliation passes. Required attribution: Data by football-charts.com.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Football Charts free REST API",
         "publisher_operator": "Football Charts / Damir Devetak",
@@ -1576,15 +1684,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootball_worldcup_2026": {
       "enabled": true,
       "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Dedicated source ID for the completed 2026 FIFA World Cup dataset in openfootball/worldcup. Pinned revision 25260b1d629c74ade80b5724b0b7e21cd1104458. CC0 1.0 verified. Live audit 26 November 2026: 104 matches (72 group + 32 knockout), 48 teams, zero duplicate match keys, zero missing scores, all knockout match numbers 73-104 present; six selected FIFA official score/penalty checks agree 6/6. The six-row official sample is not full tournament-wide validation. This is the OpenFootball source family, not independent corroboration of football.json or other OpenFootball feeds. Keep as a candidate historical World Cup edition; no production fixture ingestion, training or prediction is activated.",
       "source_register": {
         "source_family": "OpenFootball World Cup Football.TXT",
@@ -1626,19 +1738,23 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
         "prediction": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "xgtables_understat_archive": {
       "enabled": true,
       "status": "QUARANTINE_ONLY",
       "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "notes": "Candidate historical event-level source: xGTables republishes Understat 2017/18–2025/26 fixtures, shots, xG and player match data for five domestic leagues. 2025/26 advertised coverage: 1,752 fixtures and 44,138 shots across Premier League, La Liga, Serie A, Bundesliga and Ligue 1. Known limitations: one missing shot map (Holstein Kiel–Bochum, Understat match 27930), three unreliable match totals, historical xG model differs from 2026/27, no UEFA club competitions, and no confirmed formation/event-timeline coverage. This is a candidate for prior-season shot-based features only; no source promotion until raw index and per-file hashes, identity, chronology, missingness and official samples are verified.",
       "source_register": {
         "source_family": "understat",
@@ -1687,12 +1803,16 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
         "prediction": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "datasportsapi": {
@@ -1700,7 +1820,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "Free-tier fixture qualification plus bounded feature snapshots. The fixture collector remains capped at 45 requests/day; the feature snapshot pilot is capped at 40, for a combined conservative local budget of 85/day. Current first-party limits documentation states 1,000 requests/day on Free; earlier internal notes cited 100/day, so retain the conservative 85/day budget until response headers confirm the account quota. Maximum 10 requests/minute with 6.1-second spacing; no retries on 401/403/429.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "DataSportsAPI football REST API",
         "publisher_operator": "DataSportsAPI",
@@ -1754,8 +1874,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "highlightly": {
@@ -1763,7 +1887,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "Free-tier qualification only. The Basic plan advertises 100 requests/day; this workflow uses a 45-request local cap. The matches endpoint may paginate and may report that some results are hidden on the Free plan. Preserve plan messages and do not infer complete coverage from returned rows.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "Highlightly football REST API",
         "publisher_operator": "Highlightly",
@@ -1803,8 +1927,12 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "football-data-org": {
@@ -1812,7 +1940,7 @@
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "notes": "Free-tier qualification only. Free plan covers up to 12 competitions and 10 calls/minute. The token is supplied by the owner through GitHub Actions secrets. The qualification probe checks the catalogue and a bounded 21-day match window; no paid features are requested.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "source_register": {
         "source_family": "football-data.org football REST API",
         "publisher_operator": "football-data.org",
@@ -1852,15 +1980,19 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "api-football": {
       "enabled": false,
       "status": "DISCOVERED",
       "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -1871,8 +2003,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -1915,13 +2047,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures APISPORTS_API_KEY in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests."
+      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures APISPORTS_API_KEY in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "sportmonks": {
       "enabled": false,
       "status": "DISCOVERED",
       "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -1932,8 +2068,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -1976,13 +2112,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free plan only; no paid tier."
+      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free plan only; no paid tier.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "api-ninjas": {
       "enabled": false,
       "status": "QUARANTINE_ONLY",
       "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -1993,8 +2133,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -2038,13 +2178,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial."
+      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "openscores": {
       "enabled": false,
       "status": "QUARANTINE_ONLY",
       "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -2055,8 +2199,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -2101,13 +2245,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed historical-observation source. Historical/catalogue observations only; no future fixture discovery."
+      "notes": "Credentialed historical-observation source. Historical/catalogue observations only; no future fixture discovery.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "reep-register": {
       "enabled": false,
       "status": "DISCOVERED",
       "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -2118,8 +2266,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -2168,13 +2316,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Public identity-crosswalk dataset. Use only for candidate identity evidence; never auto-create canonical links."
+      "notes": "Public identity-crosswalk dataset. Use only for candidate identity evidence; never auto-create canonical links.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "livescorefootball-api": {
       "enabled": false,
       "status": "QUARANTINE_ONLY",
       "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -2185,8 +2337,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -2234,13 +2386,17 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage."
+      "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "reep-v0": {
       "enabled": true,
       "status": "DISCOVERED",
       "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-      "approved_use_scope": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For this frozen identity dataset, canonical ingestion, training and prediction are explicitly excluded pending manual identity review.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project owner's rule. Public redistribution, resale, sublicensing and commercial/public-facing deployment remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -2251,8 +2407,8 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": true,
-        "commercial_use": true
+        "redistribution": false,
+        "commercial_use": false
       },
       "model_readiness": {
         "training": false,
@@ -2300,6 +2456,10 @@
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     }
   },

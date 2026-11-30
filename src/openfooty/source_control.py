@@ -41,7 +41,14 @@ QUARANTINE_STATUSES = {
     "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
-PUBLIC_ACCESS_OPERATIONS = set(OPERATION_PERMISSION_KEYS)
+PRIVATE_ACCESS_OPERATIONS = set(OPERATION_PERMISSION_KEYS) - {"redistribution", "public_release", "resale", "sublicensing", "commercial_use"}
+PUBLIC_USE_APPROVAL_KEYS = {
+    "redistribution": "redistribution",
+    "public_release": "redistribution",
+    "resale": "redistribution",
+    "sublicensing": "redistribution",
+    "commercial_use": "commercial_use",
+}
 TECHNICAL_STATUSES = {
     "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
@@ -174,10 +181,18 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
-    # Owner rule: public visibility and explicit owner-authorized credentialed sources
-    # may use every mapped activity, including redistribution and commercial use. Explicit
-    # source-scope exclusions above and network switches remain enforceable.
-    if operation in PUBLIC_ACCESS_OPERATIONS and _is_project_authorized(state):
+    # Public visibility grants private/internal activities only.
+    # Public redistribution and commercial use require separate explicit approval.
+    public_use_key = PUBLIC_USE_APPROVAL_KEYS.get(operation)
+    if public_use_key is not None:
+        approvals = state.get("public_use_approvals", {})
+        if approvals.get(public_use_key) is not True:
+            return (
+                "PUBLIC_USE_APPROVAL_REQUIRED",
+                f"{state['source_id']} requires explicit public-use approval for '{operation}'.",
+            )
+        return None
+    if operation in PRIVATE_ACCESS_OPERATIONS and _is_project_authorized(state):
         return None
     if state["activity_permissions"].get(permission_key) is not True:
         return (
@@ -263,7 +278,11 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
     permissions = dict(state["activity_permissions"])
     project_authorized = _is_project_authorized(state)
     if project_authorized:
-        permissions = {key: True for key in REQUIRED_ACTIVITY_PERMISSIONS}
+        private_keys = REQUIRED_ACTIVITY_PERMISSIONS - {"redistribution", "commercial_use"}
+        permissions.update({key: True for key in private_keys})
+    approvals = state.get("public_use_approvals", {})
+    permissions["redistribution"] = approvals.get("redistribution") is True
+    permissions["commercial_use"] = approvals.get("commercial_use") is True
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],

@@ -72,7 +72,7 @@ def test_missing_public_access_evidence_does_not_trigger_blanket_permission(tmp_
         require_source_operation("example", operation, path=path)
 
 
-def test_public_access_grants_all_uses_including_redistribution_and_commercial_use(tmp_path):
+def test_public_access_grants_private_use_but_not_public_redistribution_or_commercial_use(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -85,9 +85,9 @@ def test_public_access_grants_all_uses_including_redistribution_and_commercial_u
         "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), operation
-    assert operation_is_allowed("example", "redistribution", path=path)
-    assert operation_is_allowed("example", "public_release", path=path)
-    assert operation_is_allowed("example", "commercial_use", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "public_release", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
@@ -103,8 +103,8 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
         "analytics", "training", "evaluation", "prediction",
     ):
         assert snapshot["activity_permissions"][activity] is True
-    assert snapshot["activity_permissions"]["redistribution"] is True
-    assert snapshot["activity_permissions"]["commercial_use"] is True
+    assert snapshot["activity_permissions"]["redistribution"] is False
+    assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
 @pytest.mark.parametrize("status", [
@@ -125,8 +125,8 @@ def test_public_access_overrides_all_lifecycle_and_model_readiness_for_all_uses(
         "analytics", "evaluation", "training", "prediction",
     ):
         assert operation_is_allowed("example", operation, path=path), (status, operation)
-    assert operation_is_allowed("example", "redistribution", path=path)
-    assert operation_is_allowed("example", "commercial_use", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -233,6 +233,25 @@ def test_redistribution_and_commercial_use_are_separate_permissions(tmp_path):
     assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
+def test_explicit_public_use_approvals_enable_only_the_approved_public_uses(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["public_use_approvals"] = {
+        "redistribution": True,
+        "commercial_use": False,
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "redistribution", path=path)
+    assert operation_is_allowed("example", "public_release", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
 def test_global_master_switch_preserves_individual_source_switches(tmp_path):
     path = make_config(tmp_path)
     set_global_source_enabled(False, path=path)
@@ -261,7 +280,7 @@ def test_missing_or_incomplete_activity_permissions_fail_config_load(tmp_path):
         source_status("example", path=path)
 
 
-def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
+def test_publicly_accessible_registry_sources_are_permitted_for_private_uses():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
@@ -276,8 +295,8 @@ def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
         for operation in ("canonical_ingestion", "analytics", "evaluation", "training", "prediction"):
             if operation not in excluded:
                 assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
-        assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
-        assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
+        assert not operation_is_allowed(source_id, "redistribution", path=controls), source_id
+        assert not operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
 def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
@@ -289,7 +308,9 @@ def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     assert source["rights_status"].startswith("ODBL_1_0")
     assert source["activity_permissions"]["prediction"] is True
     assert "public redistribution" in source["approved_use_scope"].lower()
-    assert "commercial use" in source["approved_use_scope"].lower()
+    assert "commercial/public-facing deployment remain separate" in source["approved_use_scope"].lower()
+    assert not operation_is_allowed("openligadb", "redistribution", path=controls)
+    assert not operation_is_allowed("openligadb", "commercial_use", path=controls)
     matrix_path = Path(__file__).resolve().parents[1] / "docs" / "source_capability_matrix.v2.json"
     matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
     openligadb = next(row for row in matrix["sources"] if row["source_id"] == "openligadb")
@@ -331,8 +352,8 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
     assert operation_is_allowed("fpl", "collection")
     assert operation_is_allowed("fpl", "training")
     assert operation_is_allowed("fpl", "prediction")
-    assert operation_is_allowed("fpl", "redistribution")
-    assert operation_is_allowed("fpl", "commercial_use")
+    assert not operation_is_allowed("fpl", "redistribution")
+    assert not operation_is_allowed("fpl", "commercial_use")
 
 
 def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
@@ -351,7 +372,7 @@ def test_owner_authorized_credentialed_source_allows_offline_use_but_network_swi
     path.write_text(json.dumps(payload), encoding="utf-8")
 
     assert operation_is_allowed("example", "training", path=path)
-    assert operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
     assert not operation_is_allowed("example", "collection", path=path)
     snapshot = source_permission_snapshot("example", path=path)
     assert snapshot["owner_authorized_use"] is True
