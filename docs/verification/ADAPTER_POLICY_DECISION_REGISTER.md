@@ -10,7 +10,7 @@ This register makes the unresolved policy choices in the engine and app adapter 
 | ID | Decision required | Required decision record | Current status | What remains blocked |
 |---|---|---|---|---|
 | ADP-01 | Maximum source schedule-evidence age | **24 hours**; age is measured from the evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh, age > 24 hours is stale; missing or future timestamps are invalid; no source-specific exceptions approved | **APPROVED — 2026-11-30** | Applies to freshness evaluation; other schedule-evidence eligibility rules remain under ADP-02 |
-| ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities, required fields, minimum independent confirmations (if any), and conflict handling; apply the ADP-01 24-hour maximum age | **PROPOSAL READY — awaiting owner decision; 24-hour age limit approved, eligibility rules not approved** | Current schedule/lifecycle confirmation |
+| ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities, required fields, minimum independent confirmations (if any), and conflict handling; apply the ADP-01 24-hour maximum age | **APPROVED — 2026-11-30; scoped evidence eligibility policy** | Current schedule/lifecycle confirmation |
 | ADP-03 | Kickoff authority | Precedence for official competition/club evidence; treatment of broadcaster-only times; timezone conflict and ambiguous-local-time handling | **OPEN — no policy approved** | Verified UTC kickoff |
 | ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **OPEN — no process approved** | Canonical fixture/team UUID assignment |
 | ADP-05 | Competition and season scope | Approved canonical competition/season identifiers and exact team membership evidence required for each source candidate | **OPEN — no complete scope approved** | Canonical scope mapping |
@@ -28,56 +28,20 @@ This register makes the unresolved policy choices in the engine and app adapter 
 - **Affected contract:** `openfooty-fixture-selection-catalogue-v2`, `freshness.limit_hours`.
 - **Scope limitation:** this resolves the maximum age only. It does not approve schedule-source authority, evidence sufficiency, conflict handling, kickoff precedence, or canonical identity.
 
-## ADP-02 proposal — current schedule evidence eligibility (NOT APPROVED)
+## Approved decision: ADP-02 — current schedule evidence eligibility
 
-This is a technical proposal for owner review, not an active policy. It does not authorize any source, adapter, schedule approval or fixture selection.
-
-### Common minimum evidence record
-
-Each schedule-evidence observation proposed for evaluation should preserve, without inference:
-
-- source identifier and source-native fixture/event identifier;
-- exact source URL or stable source reference;
-- actual retrieval timestamp in UTC (used by ADP-01);
-- immutable retained-payload or artifact SHA-256 and artifact/run reference;
-- parser name/version and collection software commit, when available;
-- explicit source competition and season identifiers, or an explicit unresolved-scope state;
-- explicit source home/away participant identifiers;
-- source-reported fixture date and kickoff clock, plus IANA timezone, or an exact UTC kickoff instant;
-- source-reported lifecycle/status and the exact status text/code;
-- observation timestamp, if distinct from retrieval timestamp;
-- supersedes/correction reference where the source exposes one.
-
-Missing fields remain missing and create blockers where required. Names, browser locale, venue geography, page-modified time and file timestamps are not substitutes for source-native IDs, event time, timezone or retrieval time.
-
-### Source eligibility choices requiring owner selection
-
-1. **Broad public-source rule:** any publicly accessible source may contribute schedule evidence if it supplies the required fields and provenance. Source category affects confirmation only.
-2. **Primary-authority-only rule:** only official competition or participating-club schedule publications qualify as schedule evidence. Other public sources are corroboration only.
-3. **Tiered rule (recommended):** any publicly accessible source may be retained as an observation; a source may independently establish schedule state only when its category is explicitly classified as a primary schedule publisher. Other sources corroborate but cannot independently establish readiness. Classification is technical, source-specific and versioned; do not infer it from popularity, search rank or provider marketing.
-
-### Confirmation choices requiring owner selection
-
-- **One qualifying primary source:** one current, complete observation from an explicitly classified primary schedule publisher is sufficient, provided no unresolved material conflict exists.
-- **Two independent sources:** require two distinct, independently operated source publishers to agree on event identity, participants, date/time and lifecycle before readiness.
-- **Tiered confirmation (recommended):** one qualifying primary source is sufficient unless unavailable, ambiguous, incomplete or contradicted; then require independent corroboration. A secondary source cannot silently override a primary source.
-
-Independence is based on publisher/operator and underlying feed provenance, not merely different domains or API wrappers. Redistributors of the same upstream feed count as one evidence origin.
-
-### Conflict handling proposal
-
-- Preserve every observation and its hash; never overwrite contradictory evidence.
-- Disagreement about fixture identity, participants, competition/season, date, kickoff instant/timezone, or lifecycle is a material conflict.
-- Material conflict blocks `selection_ready`; do not majority-vote, average kickoff times, select the newest record automatically, or resolve by team-name similarity.
-- A source-declared correction may supersede an earlier observation only when the correction relationship is explicit and both records remain retained. The corrected observation must still meet ADP-01.
-- Postponement, cancellation, abandonment or rescheduling requires a current source observation explicitly reporting that state. Absence from a listing is not proof of cancellation.
-- Incomplete or contradictory evidence remains blocked/quarantined with machine-readable reason codes.
-
-### Recommended default for owner approval
-
-Approve the **tiered source rule + tiered confirmation rule + conflict-blocking behavior** above. This permits broad public-source technical observation while preventing unclassified or derivative feeds from independently making fixtures selectable. Apply the same 24-hour ADP-01 limit to every schedule observation used for readiness.
-
-**Owner decision required:** approve the recommendation as written, choose alternatives, or amend it. Until explicit approval is recorded with approver and UTC timestamp, ADP-02 remains open and no implementation may treat this proposal as policy.
+- **Decision:** Approve the scoped, tiered schedule-evidence policy below.
+- **Approver:** Project owner; approval delegated explicitly to the assistant in the conversation on 2026-11-30.
+- **Approval recorded:** 2026-11-30T01:03:54.750Z (UTC).
+- **Effective date:** 2026-11-30.
+- **Scope:** technical evidence eligibility for a future engine-to-app fixture catalogue adapter. This does not approve any individual source, collection activity, canonical identity, kickoff precedence, or fixture.
+- **Activity gate:** public visibility permits discovery and assessment, not automatic collection, retention, redistribution, training or prediction/app use. Discovery may use public information. Technical testing is limited to permitted public routes and methods; do not bypass paywalls, authentication, CAPTCHAs, anti-bot controls, rate limits or other technical restrictions. Collection/retention must be supported by the source's recorded activity-specific status. Any evidence that affects app fixture selection additionally requires an explicit `DOWNSTREAM_USE_APPROVED` status scoped to current schedule confirmation / fixture-catalogue use. `TECHNICAL_TEST_ONLY` cannot feed production evidence; `QUARANTINE_ONLY` may remain raw evidence but cannot establish canonical schedule state or selection readiness; `COLLECTION_APPROVED` alone does not authorize downstream app use.
+- **Evidence fields:** every observation used for readiness must preserve source ID and publisher/operator; source-native event ID; exact source URL/stable reference; actual UTC retrieval timestamp; immutable payload SHA-256 and retained artifact/run reference; parser/software version where available; explicit source competition/season IDs and participant IDs; source-reported date and kickoff clock with IANA timezone or exact UTC instant; exact source lifecycle/status code/text; and explicit correction/supersession reference where supplied. Missing values remain missing and block any gate that requires them. Names, browser locale, venue geography, page-modified time and file timestamps are not substitutes.
+- **Evidence roles:** classify a source's role per competition, season and schedule-data category in a versioned source assessment. A primary schedule publisher is the competition organiser or participating club publishing its own current schedule directly for the relevant scope. Other publishers are corroborating sources unless separately reviewed and explicitly classified. Do not infer role from popularity, search rank, provider marketing, domain count or API wrappers.
+- **Confirmation:** one complete, current, eligible primary schedule observation may establish the schedule state when no material conflict exists. If the primary observation is incomplete, ambiguous or contradicted, require independent corroboration and keep the candidate blocked until the conflict is resolved. Multiple redistributors of one upstream feed count as one evidence origin. Corroboration from secondary sources does not by itself override or silently replace primary evidence.
+- **Freshness:** ADP-01 applies unchanged to every schedule observation relied on for readiness: maximum age 24 hours from actual retrieval time to adapter evaluation; age <=24 hours is fresh, >24 hours stale; missing or future timestamps are invalid; no source-specific exceptions.
+- **Conflict handling:** preserve every observation and hash. Any material disagreement about event identity, participants, competition/season, date, kickoff/timezone or lifecycle blocks `selection_ready`. Do not majority-vote, average times, auto-select the newest observation or resolve by names. A correction may supersede an earlier record only when the source explicitly identifies the correction relationship; retain both observations and re-evaluate freshness. Postponement, cancellation, abandonment or rescheduling requires an explicit current status observation; absence from a listing is not proof. Unresolved cases remain quarantined/blocked with machine-readable reason codes.
+- **Non-effects:** this decision is technical project policy, not legal advice or an external rights determination. It does not set an individual source's activity status, authorize collection, implement an adapter, approve canonical mappings, approve kickoff precedence, or make any fixture selectable. ADP-03 through ADP-06 remain open.
 
 ## Decision record requirements
 
