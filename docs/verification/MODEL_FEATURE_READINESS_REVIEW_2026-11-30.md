@@ -125,8 +125,8 @@ This update incorporates the completed Layer 6 raw standings manifest, full Laye
 ### Team identity
 
 - 156 canonical teams and 156 confirmed 2026/27 memberships remain in the registry.
-- Forty-five sporting-club identities are now evidence-reviewed; 111 remain unreviewed.
-- Ninety source links are approved (45 exact OpenFootball rows plus 45 official profile links); 45 official display aliases are accepted.
+- Sixty-three sporting-club identities are now evidence-reviewed; 93 remain unreviewed.
+- One hundred and twenty-six source links are approved (63 exact OpenFootball rows plus 63 official profile links); 63 official display aliases are accepted.
 - No API provider crosswalk is approved. 34 teams still lack a matched official profile reference.
 - The 20 decisions keep sporting-club identities separate from SAD/corporate legal entities, leave association_scope null, and do not claim upstream independence.
 
@@ -249,3 +249,14 @@ The identity registry now records 45 evidence-reviewed teams across five competi
 These approvals are limited to sporting-club identity and official display aliases. Country/association scope, legal-entity relationships and upstream provider independence remain unresolved. No API provider crosswalk links were approved. The competition-season catalogue remains at zero prediction-ready rows, and no model, prediction or ledger behaviour was changed.
 
 Source evidence: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`, `official_club_profile_reference_index.v1.json`, `official_membership_decisions.v1.json`, and the exact official Bundesliga profile and club-site URLs recorded in the identity registry.
+
+
+## Revision 8 — Ligue 1 sporting-club profile review, 30 November 2026
+
+Eighteen Ligue 1 2026/27 sporting-club identities now have individually reviewed official profile evidence. The official membership ledger confirms 18/18 memberships: nine exact name matches and nine explicit one-to-one variants. The retained official profile index records unique extracted profiles for all 18 clubs. Direct manual retrieval returned page titles for 16; Strasbourg and Troyes profile endpoints were unavailable during this check, so their retained extracted references and official-list names remain the basis of review.
+
+The identity registry now records 63 evidence-reviewed teams across six competition scopes, 126 approved source links and 63 accepted official display aliases. There are 93 unreviewed identities, including 34 teams still lacking a matched official profile reference. The Ligue 1 queue is empty; five other competition-season scopes retain 93 candidates.
+
+These approvals are limited to sporting-club identity and official display aliases. Country/association scope, legal-entity relationships and upstream provider independence remain unresolved. No API provider crosswalk links were approved. The competition-season catalogue remains at zero prediction-ready rows, and no model, prediction or ledger behaviour was changed.
+
+Source evidence: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`, `official_club_profile_reference_index.v1.json`, `official_membership_decisions.v1.json`, and the official Ligue 1 profile URLs recorded in the identity registry.
