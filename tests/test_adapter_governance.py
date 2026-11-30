@@ -36,6 +36,29 @@ def proposal(**changes):
     }
 
 
+def seed_approved_teams(value):
+    for index, (team_id, native_id) in enumerate(((TEAM_A, "home-team"), (TEAM_B, "away-team"))):
+        proposal_row = {
+            "entity_type": "team", "source_namespace": "source-x",
+            "source_native_id": native_id, "source_record_hash": HASH,
+            "canonical_id": team_id, "competition_id": COMP, "season_id": SEASON,
+            "evidence_refs": [f"artifact:team-{index}"],
+            "rationale": "Exact source-native team ID and retained evidence.",
+        }
+        value = append_identity_proposal(
+            value, proposal_row, event_id=f"team-proposal-{index}",
+            decision_id=f"team-decision-{index}", proposer_id="alice",
+            occurred_at_utc=NOW,
+        )
+        value = append_identity_review(
+            value, event_id=f"team-approval-{index}",
+            decision_id=f"team-decision-{index}", reviewer_id="bob",
+            reviewed_at_utc=NOW, outcome="approve",
+            evidence_refs=[f"review:team-{index}"], rationale="Independent team review passed.",
+        )
+    return value
+
+
 def scope_snapshot():
     return {
         "registry_version": SCOPE_VERSION, "generated_at_utc": NOW,
@@ -69,7 +92,7 @@ def scope_snapshot():
 
 class IdentityGovernanceTests(unittest.TestCase):
     def test_two_person_review_appends_events_without_mutating_input(self):
-        original = ledger()
+        original = seed_approved_teams(ledger())
         proposed = append_identity_proposal(
             original, proposal(), event_id="event-1", decision_id="decision-1",
             proposer_id="alice", occurred_at_utc=NOW,
@@ -85,7 +108,7 @@ class IdentityGovernanceTests(unittest.TestCase):
 
     def test_proposer_cannot_approve_own_proposal(self):
         proposed = append_identity_proposal(
-            ledger(), proposal(), event_id="event-1", decision_id="decision-1",
+            seed_approved_teams(ledger()), proposal(), event_id="event-1", decision_id="decision-1",
             proposer_id="alice", occurred_at_utc=NOW,
         )
         with self.assertRaisesRegex(GovernanceError, "cannot approve"):
@@ -93,6 +116,13 @@ class IdentityGovernanceTests(unittest.TestCase):
                 proposed, event_id="event-2", decision_id="decision-1",
                 reviewer_id="alice", reviewed_at_utc=NOW, outcome="approve",
                 evidence_refs=["review:checked"], rationale="Self approval.",
+            )
+
+    def test_fixture_proposal_requires_prior_independent_team_approvals(self):
+        with self.assertRaisesRegex(GovernanceError, "independently approved"):
+            append_identity_proposal(
+                ledger(), proposal(), event_id="event-1", decision_id="decision-1",
+                proposer_id="alice", occurred_at_utc=NOW,
             )
 
     def test_fixture_proposal_requires_stable_event_evidence_and_distinct_teams(self):
