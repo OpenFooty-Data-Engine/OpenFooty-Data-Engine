@@ -135,7 +135,6 @@ def build_catalogue(root: Path = ROOT) -> dict[str, Any]:
     source_files = {
         key: {
             "path": INPUTS[key],
-            "sha256": hashlib.sha256(raw[key]).hexdigest(),
             "git_blob_sha1": _git_blob_sha1(raw[key]),
         }
         for key in INPUTS
