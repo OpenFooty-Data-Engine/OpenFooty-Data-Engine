@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-30",
+  "purpose": "Conservative, source-backed semantic inventory for the retained Layer 7 DataSportsAPI fixture-statistics comparisons. This registry is not a model-feature approval.",
+  "source_contract": {
+    "endpoint": "GET /v2/fixtures/{id}/statistics",
+    "documentation_url": "https://datasportsapi.com/docs/fixtures/statistics/",
+    "reference_url": "https://datasportsapi.com/docs/reference/",
+    "response_structure": "periods[] -> period -> groups[] -> group key/name -> items[] -> key/name/kind/higherIs/home/away",
+    "documented_value_shape": "home/away each expose display, value and total; ratio statistics may carry numerator value and denominator total",
+    "period_scope": "The endpoint returns separate period records (for example all and period1); the retained comparison ledger does not preserve period.",
+    "coverage": "Statistics availability varies by fixture and competition. A 200 response with periods=[] means no statistics are available in that response, not zero values.",
+    "refresh": "DataSportsAPI documents live-match refresh every few seconds.",
+    "comparison_ledger_missing_fields": [
+      "period",
+      "group_key",
+      "group_name",
+      "kind",
+      "higherIs",
+      "unit",
+      "home.total",
+      "away.total",
+      "raw_display",
+      "retrieved_at_utc_per_metric"
+    ]
+  },
+  "official_sources": {
+    "premier_league_stats_clarification": {
+      "url": "https://www.premierleague.com/en/stats/clarification",
+      "scope": "Premier League player and club statistics",
+      "notes": "Premier League states its performance data is collected and analysed by Opta/Stats Perform and is post-match checked. The page lists the statistics it publishes and the seasons from which they are available."
+    },
+    "opta_event_definitions": {
+      "url": "https://www.statsperform.com/opta-event-definitions/",
+      "scope": "Opta event definitions",
+      "notes": "Opta definitions are source-specific. They are useful for testing equivalence against Opta-backed official pages, but do not automatically define DataSportsAPI metrics or other competitions' providers."
+    }
+  },
+  "policy": {
+    "model_eligible_default": false,
+    "official_equivalence_default": "not_established",
+    "infer_from_label": false,
+    "infer_period_or_unit": false,
+    "infer_ratio_denominator": false,
+    "treat_missing_as_zero": false,
+    "xg_excluded_until_methodology_equivalence": true,
+    "raw_observations_mutable": false
+  },
+  "metrics": [
+    {
+      "key": "ballPossession",
+      "label": "Possession",
+      "observed_comparison_records": 5,
+      "comparison_status_counts": {
+        "EXACT": 2,
+        "ROUNDED": 3
+      },
+      "provider_definition": "DataSportsAPI example labels this Ball possession and shows a percent display with numeric value; the endpoint does not define the underlying possession calculation.",
+      "unit": "percent_display; numeric 0-100 in example",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes possession as a club statistic; its page identifies Opta as the collection provider but does not define the calculation on this page.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm exact possession clock/event treatment for each official source.",
+        "Retain raw display and period."
+      ]
+    },
+    {
+      "key": "passes",
+      "label": "Passes",
+      "observed_comparison_records": 4,
+      "comparison_status_counts": {
+        "EXACT": 3,
+        "CONFLICT": 1
+      },
+      "provider_definition": "DataSportsAPI reference describes passes as passes attempted.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a pass as an attempted delivery to a teammate; its event definition includes open-play passes, goal kicks, corners and free kicks played as a pass, and excludes crosses, keeper throws and throw-ins.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether DataSportsAPI uses the same inclusion/exclusion rules.",
+        "The retained Empoli-Pisa comparison has a two-pass-per-side discrepancy against official successful/total passes."
+      ]
+    },
+    {
+      "key": "cornerKicks",
+      "label": "Corners",
+      "observed_comparison_records": 5,
+      "comparison_status_counts": {
+        "EXACT": 5
+      },
+      "provider_definition": "DataSportsAPI reference supplies the Corner kicks label; no full event definition was located in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes corners as a club statistic; detailed event attribution rules are not defined on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether awarded, taken, retaken and conceded corners are counted consistently."
+      ]
+    },
+    {
+      "key": "offsides",
+      "label": "Offsides",
+      "observed_comparison_records": 4,
+      "comparison_status_counts": {
+        "EXACT": 4
+      },
+      "provider_definition": "DataSportsAPI reference supplies the Offsides label; detailed event definition not specified in the retrieved text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes offsides as a club statistic; detailed event definition is not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm event attribution and cancelled/overturned offside decisions."
+      ]
+    },
+    {
+      "key": "fouls",
+      "label": "Fouls",
+      "observed_comparison_records": 4,
+      "comparison_status_counts": {
+        "EXACT": 4
+      },
+      "provider_definition": "DataSportsAPI reference supplies the Fouls label; detailed event definition not specified in the retrieved text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes fouls as a club statistic; detailed event definition is not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether fouls won, fouls committed and advantage-play events are distinguished."
+      ]
+    },
+    {
+      "key": "saves",
+      "label": "Saves",
+      "observed_comparison_records": 3,
+      "comparison_status_counts": {
+        "EXACT": 3
+      },
+      "provider_definition": "DataSportsAPI describes saves as goalkeeper saves / saves made by goalkeepers.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes goalkeeper saves; Opta event definitions require source-specific event mapping.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm treatment of saved shots, catches, parries, blocks and last-line defensive blocks."
+      ]
+    },
+    {
+      "key": "freeKicks",
+      "label": "Free kicks won",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "EXACT": 1
+      },
+      "provider_definition": "The retained comparison labels this Free kicks won; the retrieved DataSportsAPI reference did not provide a complete definition for this fixture key.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "No directly equivalent Premier League club statistic definition was established from the retrieved page.",
+      "equivalence": "not_established",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether this means fouls won, awarded free kicks, or free kicks taken."
+      ]
+    },
+    {
+      "key": "yellowCards",
+      "label": "Yellow cards",
+      "observed_comparison_records": 3,
+      "comparison_status_counts": {
+        "EXACT": 3
+      },
+      "provider_definition": "DataSportsAPI reference describes yellowCards as bookings (yellow cards) handed out across matches.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes yellow cards; detailed disciplinary event rules are not defined on the clarification page.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm second-yellow handling, rescinded cards and staff cards."
+      ]
+    },
+    {
+      "key": "totalShots",
+      "label": "Total shots",
+      "observed_comparison_records": 3,
+      "comparison_status_counts": {
+        "EXACT": 3
+      },
+      "provider_definition": "DataSportsAPI reference labels totalShots as Total shots / shots taken; it does not specify whether blocked shots are included in this total.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines shot-on-target, shot-off-target and blocked-shot categories, but the retrieved definition page does not provide a universal totalShots formula.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Determine whether totalShots includes blocked attempts and how own goals are handled."
+      ]
+    },
+    {
+      "key": "shotsOnGoal",
+      "label": "Shots on target",
+      "observed_comparison_records": 3,
+      "comparison_status_counts": {
+        "EXACT": 3
+      },
+      "provider_definition": "DataSportsAPI labels shotsOnGoal as Shots on target; detailed inclusion rules were not established in the retrieved provider reference.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta counts goals and shots saved by the goalkeeper as shots on target; it also counts a last-line defender block that prevents a goal as on target.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm DataSportsAPI treatment of last-line blocks and goals."
+      ]
+    },
+    {
+      "key": "shotsOffGoal",
+      "label": "Shots off target",
+      "observed_comparison_records": 2,
+      "comparison_status_counts": {
+        "EXACT": 2
+      },
+      "provider_definition": "DataSportsAPI labels shotsOffGoal as Shots off target; detailed inclusion rules were not established in the retrieved provider reference.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a shot off target as a deliberate attempt that misses without a player diverting an on-target attempt; a shot hitting the frame is off target unless it enters the goal; blocked shots are not off-target shots.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm DataSportsAPI treatment of woodwork and deflected attempts."
+      ]
+    },
+    {
+      "key": "shotsBlocked",
+      "label": "Blocked shots",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "EXACT": 1
+      },
+      "provider_definition": "DataSportsAPI reference explicitly distinguishes blocks (attempts this side blocked) from shotsBlocked (this side's own shots that were blocked).",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta includes attempts blocked by an outfield player and teammate blocks, but excludes last-line blocks that prevent a goal (those are shots on target).",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm provider/official definition alignment and whether own-team blocks are excluded."
+      ]
+    },
+    {
+      "key": "accuratePasses",
+      "label": "Successful/accurate passes",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "CONFLICT": 1
+      },
+      "provider_definition": "DataSportsAPI reference describes accuratePasses as passes that reached a teammate.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a completed pass as reaching a teammate directly without a touch from an opponent; pass completion is successful passes divided by attempted passes in the selected combination, usually excluding crosses.",
+      "equivalence": "candidate_only_conflict_observed",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm the exact provider event definition and pass-family scope.",
+        "One retained fixture has an official-provider count discrepancy of two passes per side."
+      ]
+    },
+    {
+      "key": "bigChances",
+      "label": "Big chances",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "EXACT": 1
+      },
+      "provider_definition": "DataSportsAPI fixture comparison labels this Big chances; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a big chance as a situation where a player should reasonably be expected to score, typically one-on-one or close range with low/moderate pressure; penalties always count.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether DataSportsAPI uses Opta's big-chance definition or its own."
+      ]
+    },
+    {
+      "key": "clearances",
+      "label": "Clearances",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "EXACT": 1
+      },
+      "provider_definition": "DataSportsAPI fixture comparison labels this Clearances; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes clearances and headed clearances; detailed event rules are not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether headed clearances and goal-line clearances are included."
+      ]
+    },
+    {
+      "key": "interceptions",
+      "label": "Interceptions",
+      "observed_comparison_records": 1,
+      "comparison_status_counts": {
+        "EXACT": 1
+      },
+      "provider_definition": "DataSportsAPI fixture comparison labels this Interceptions; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes interceptions; detailed event rules are not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm interception event criteria and possession attribution."
+      ]
+    },
+    {
+      "key": "expectedGoals",
+      "label": "Expected goals (xG)",
+      "observed_comparison_records": null,
+      "comparison_status_counts": {},
+      "provider_definition": "DataSportsAPI metric is observed in retained payloads, but a DataSportsAPI xG model definition or training methodology was not found in the retrieved documentation.",
+      "unit": "sum of shot probabilities not independently confirmed for DataSportsAPI",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta describes its xG as a shot-quality probability model based on nearly one million historical shots and an XGBoost model.",
+      "equivalence": "excluded_methodology_not_equivalent_or_unproven",
+      "model_eligible": false,
+      "open_questions": [
+        "Do not compare numerical equality as equivalence.",
+        "Require DataSportsAPI model documentation, training data and feature methodology before reconsideration."
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "key": "tacklesWon",
+      "reason": "Ratio denominator and event scope were not established; excluded from official-equivalence claims."
+    },
+    {
+      "key": "shotSubcategories",
+      "reason": "Official and provider categories were not mapped unambiguously in the retained evidence."
+    }
+  ]
+}
