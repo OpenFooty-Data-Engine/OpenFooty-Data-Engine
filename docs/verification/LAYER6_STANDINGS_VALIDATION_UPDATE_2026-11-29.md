@@ -1,3 +1,5 @@
+> **30 November supersession note:** Item 2 below described null fields in the aggregate report, not absent fields in the raw provider response. Inspection of retained workflow artifact #15179070900 confirms that each standings table stores `overall`, `primary`, `tieBreakRule` and `scoreUnit` inside `data[*]`; the report collector incorrectly looked for these fields in `meta`. Engine PR #1052 fixes this offline extraction defect. The raw response's `meta.source = "upstream"` still does not identify the upstream publisher, and no official publisher as-of timestamp is exposed.
+
 # Layer 6 standings validation — superseding update, 29 November 2026
 
 **Status: PARTIAL.** This update records the offline adjudication of the three LaLiga Hypermotion rows that were unresolved in the 28 November consolidation. It does not add the comparison sets together or claim full Layer 6 qualification.

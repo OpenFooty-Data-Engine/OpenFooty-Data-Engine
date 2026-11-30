@@ -1,3 +1,5 @@
+> **Supersession note (30 November 2026):** The application-to-snapshot comparison below records the earlier review state. The 29 November [Layer 6 validation update](LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md) supersedes the three-row comparison using dated official match-result reconstruction. Those three rows are no longer unresolved for the retained provider snapshot. The Circular 84 rule transcription in this document remains the retained evidence for the Segunda provisions; it must not be transferred to Primera without extracting the Primera clauses.
+
 # RFEF Circular 84 — 2026/27 Primera and Segunda División standings rules
 
 ## Source identity and effective period
