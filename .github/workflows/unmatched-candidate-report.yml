@@ -121,7 +121,8 @@ jobs:
               });
               const expectedName = "openfooty-fixture-candidate-review-" + run.id;
               const artifact = response.data.artifacts.find(
-                item => item.name === expectedName && item.expired === false &&\n                (!expectedArtifactId || String(item.id) === expectedArtifactId)
+                item => item.name === expectedName && item.expired === false &&
+                (!expectedArtifactId || String(item.id) === expectedArtifactId)
               );
               if (!artifact) continue;
               if (!artifact.digest || !artifact.digest.startsWith("sha256:")) {
