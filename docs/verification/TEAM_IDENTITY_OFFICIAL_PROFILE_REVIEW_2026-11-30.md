@@ -1,14 +1,14 @@
 # Official club-profile identity review — 30 November 2026
 
-**63 sporting-club identities evidence-reviewed**
+**81 sporting-club identities evidence-reviewed**
 
 ## Result
 
-The retained 2026/27 membership evidence and official club-profile evidence support **63 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal, Bundesliga and Ligue 1. The Premier League's full 20-club roster, the Bundesliga's full 18-club roster and the Ligue 1 18-club roster are now profile-reviewed.
+The retained 2026/27 membership evidence and official club-profile evidence support **81 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal, Bundesliga and Ligue 1. The Premier League's full 20-club roster, the Bundesliga's full 18-club roster and the Ligue 1 18-club roster are now profile-reviewed.
 
-- 63 canonical sporting-club identities are evidence-reviewed; 93 remain unreviewed.
-- 63 exact OpenFootball source links and 63 official profile links are approved (126 approved links in total).
-- 63 official display aliases are accepted.
+- 81 canonical sporting-club identities are evidence-reviewed; 75 remain unreviewed.
+- 81 exact OpenFootball source links and 81 official profile links are approved (162 approved links in total).
+- 81 official display aliases are accepted.
 - 156 official season memberships remain confirmed.
 - 0 API-provider crosswalk links are approved.
 - 34 teams still lack a matched official profile reference.
@@ -103,11 +103,39 @@ The retained official Ligue 1 profile index contains 18 unique 2026/27 club-prof
 
 These Ligue 1 decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity relationships and provider upstream independence remain unresolved. No API provider links were approved.
 
-The decisions approve sporting-club identity and official display aliases only. The 20 Premier League, 18 Bundesliga and 18 Ligue 1 decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
+
+## Eredivisie 2026/27 review
+
+The retained official Eredivisie profile index contains 18 unique club-profile matches, and the official membership ledger confirms 18/18 memberships: nine exact name matches and nine explicit one-to-one variants. The profile index records successful extraction for all 18 on 29 November 2026. Direct manual page retrieval on 30 November returned the official profile title for all 18. The retained index and page extraction did not expose official club website URLs for this batch; those fields remain null rather than being inferred.
+
+| Canonical sporting club | Official display alias | Competition / season | Official profile | Official club website |
+|---|---|---|---|---|
+| ADO Den Haag | ADO Den Haag | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/ado-den-haag/) | — |
+| AFC Ajax | Ajax | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/ajax/) | — |
+| AZ Alkmaar | AZ | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/az/) | — |
+| SBV Excelsior | Excelsior Rotterdam | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/excelsior/) | — |
+| FC Groningen | FC Groningen | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/fc-groningen/) | — |
+| FC Twente '65 | FC Twente | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/fc-twente/) | — |
+| FC Utrecht | FC Utrecht | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/fc-utrecht/) | — |
+| Feyenoord Rotterdam | Feyenoord | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/feyenoord/) | — |
+| Fortuna Sittard | Fortuna Sittard | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/fortuna-sittard/) | — |
+| Go Ahead Eagles | Go Ahead Eagles | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/go-ahead-eagles/) | — |
+| NEC | N.E.C. Nijmegen | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/nec/) | — |
+| PEC Zwolle | PEC Zwolle | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/pec-zwolle/) | — |
+| PSV Eindhoven | PSV | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/psv/) | — |
+| SC Cambuur-Leeuwarden | SC Cambuur | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/cambuur/) | — |
+| SC Heerenveen | sc Heerenveen | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/sc-heerenveen/) | — |
+| Sparta Rotterdam | Sparta Rotterdam | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/sparta-rotterdam/) | — |
+| Telstar 1963 | Telstar | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/telstar/) | — |
+| Willem II Tilburg | Willem II | nl-eredivisie 2026-27 | [Eredivisie profile](https://eredivisie.nl/competitie/clubs/willem-ii/) | — |
+
+These Eredivisie decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity relationships and provider upstream independence remain unresolved. No API provider links were approved.
+
+The decisions approve sporting-club identity and official display aliases only. The 20 Premier League, 18 Bundesliga, 18 Ligue 1 and 18 Eredivisie decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
 
 - Exact OpenFootball team-row links are approved at sporting-club identity level, using the already-confirmed 2026/27 competition membership and the corresponding official competition profile.
 - Official competition profile links are source references, not API-provider links.
-- For the Premier League, Bundesliga and Ligue 1 profile decisions, country/association scope and canonical club IDs remain unresolved; the other reviews retain only the scope recorded in their individual decision rows.
+- For the Premier League, Bundesliga, Ligue 1 and Eredivisie profile decisions, country/association scope and canonical club IDs remain unresolved; the other reviews retain only the scope recorded in their individual decision rows.
 - No legal-entity records were created. No sporting club was collapsed into a legal entity.
 - Provider upstream lineage and independence remain `not_assessed`; no source-family independence is inferred from public accessibility or profile agreement.
 - No canonical competition-season crosswalk to the prediction app was created by these team-profile reviews.
@@ -117,11 +145,11 @@ The decisions approve sporting-club identity and official display aliases only. 
 | Measure | Previous snapshot | Current snapshot |
 |---|---:|---:|
 | Canonical teams | 156 | 156 |
-| Evidence-reviewed identities | 20 | 63 |
-| Unreviewed identities | 136 | 93 |
-| Source links | 176 | 219 |
-| Approved source links | 40 | 126 |
-| Accepted official aliases | 20 | 63 |
+| Evidence-reviewed identities | 20 | 81 |
+| Unreviewed identities | 136 | 75 |
+| Source links | 176 | 237 |
+| Approved source links | 40 | 162 |
+| Accepted official aliases | 20 | 81 |
 | Confirmed season memberships | 156 | 156 |
 | Provider API links approved | 0 | 0 |
 
@@ -129,6 +157,6 @@ All 20 Premier League, 18 Bundesliga and 18 Ligue 1 team identities are now revi
 
 ## Evidence and audit trail
 
-The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 63 reviewed team statuses, 126 approved source links and 63 accepted alias decisions. Confirmed membership records were not changed by this profile review.
+The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 81 reviewed team statuses, 162 approved source links and 81 accepted alias decisions. Confirmed membership records were not changed by this profile review.
 
 No natural match collection, provider API calls, fixture writes, prediction writes, training or model-weight changes were performed.
