@@ -141,7 +141,7 @@ def test_competition_catalogue_pins_official_rule_report_and_readiness_report():
     readiness_bytes = REPORT.read_bytes()
 
     def git_blob_sha(payload):
-        header = f"blob {len(payload)}\\0".encode("utf-8")
+        header = f"blob {len(payload)}\0".encode("utf-8")
         return hashlib.sha1(header + payload).hexdigest()
 
     assert catalogue["source_files"]["layer6_official_rules_adjudication"]["git_blob_sha1"] == git_blob_sha(rules_bytes)
