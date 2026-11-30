@@ -40,12 +40,36 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
                 self.assertIn("open_questions", metric)
                 self.assertTrue(metric["open_questions"])
 
-    def test_ratio_and_period_fields_are_not_inferred_from_comparison_ledger(self):
+    def test_raw_payload_metadata_covers_all_eleven_fixtures(self):
+        manifest = self.registry["raw_fixture_manifest"]
+        self.assertEqual(len(manifest), 11)
+        self.assertEqual(len({row["provider_event_id"] for row in manifest}), 11)
+        for row in manifest:
+            self.assertEqual(row["http_status"], 200)
+            self.assertEqual(len(row["raw_sha256"]), 64)
+            self.assertTrue(row["retrieved_at_utc"])
+
+    def test_raw_period_group_kind_and_direction_are_preserved(self):
+        summary = self.registry["raw_payload_observation_summary"]
+        self.assertEqual(summary["fixture_count"], 11)
+        self.assertEqual(summary["fixtures_with_each_listed_key"], 11)
+        self.assertEqual(set(summary["periods"]), {"all", "period1", "period2"})
+        metrics = {row["key"]: row for row in summary["metrics"]}
+        self.assertEqual(metrics["ballPossession"]["groups"], ["matchOverview"])
+        self.assertEqual(metrics["ballPossession"]["kind"], "value")
+        self.assertEqual(metrics["fouls"]["higher_is"], ["worse"])
+        self.assertEqual(metrics["accuratePasses"]["groups"], ["passes"])
+        self.assertEqual(metrics["tacklesWon"]["kind"], "ratio")
+        self.assertEqual(metrics["tacklesWon"]["home_total_present"], 33)
+        self.assertEqual(metrics["tacklesWon"]["away_total_present"], 33)
+
+    def test_comparison_ledger_gaps_are_distinguished_from_raw_payload(self):
         contract = self.registry["source_contract"]
-        self.assertIn("period", contract["comparison_ledger_missing_fields"])
-        self.assertIn("kind", contract["comparison_ledger_missing_fields"])
-        self.assertIn("home.total", contract["comparison_ledger_missing_fields"])
-        self.assertIn("away.total", contract["comparison_ledger_missing_fields"])
+        self.assertTrue(contract["raw_payload_fields_preserved"])
+        self.assertIn("period", contract["comparison_ledger_does_not_carry"])
+        self.assertIn("kind", contract["comparison_ledger_does_not_carry"])
+        self.assertIn("home.total", contract["comparison_ledger_does_not_carry"])
+        self.assertFalse(self.registry["policy"]["treat_missing_as_zero"])
 
     def test_expected_goals_remains_excluded(self):
         metric = next(
@@ -55,9 +79,12 @@ class Layer7MetricSemanticRegistryTests(unittest.TestCase):
         self.assertFalse(metric["model_eligible"])
         self.assertIn("excluded", metric["equivalence"])
 
-    def test_empty_statistics_periods_are_not_zero(self):
-        self.assertIn("periods=[]", self.registry["source_contract"]["coverage"])
-        self.assertFalse(self.registry["policy"]["treat_missing_as_zero"])
+    def test_tackles_won_ratio_is_explicitly_excluded(self):
+        exclusion = next(
+            row for row in self.registry["exclusions"]
+            if row["key"] == "tacklesWon"
+        )
+        self.assertIn("ratio", exclusion["reason"].lower())
 
 
 if __name__ == "__main__":
