@@ -6,6 +6,7 @@ import hashlib
 import json
 import time
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError
@@ -25,6 +26,8 @@ TIMEOUT_SECONDS = 25
 MAX_RESPONSE_BYTES = 2_000_000
 PAGE_SIZE = 100
 MAX_PAGES = 5
+MAX_TRANSIENT_RETRIES = 2
+TRANSIENT_HTTP_STATUSES = {500, 502, 503, 504}
 MIN_REQUEST_INTERVAL_SECONDS = 6.1
 MAX_FUTURE_DAYS = 30
 
@@ -47,6 +50,30 @@ def _request(url: str, *, opener: Callable = urlopen) -> tuple[int, bytes, dict[
     if len(body) > MAX_RESPONSE_BYTES:
         raise ValueError("SportsEvents24 response exceeded the 2 MB safety limit")
     return status, body, headers
+
+
+def _retry_delay_seconds(headers: dict[str, str], retry_index: int) -> float:
+    """Return a bounded-backoff delay that never violates Retry-After."""
+    delay = MIN_REQUEST_INTERVAL_SECONDS * (2 ** retry_index)
+    retry_after = next(
+        (value for key, value in headers.items() if key.casefold() == "retry-after"),
+        None,
+    )
+    if retry_after:
+        try:
+            delay = max(delay, float(retry_after))
+        except (TypeError, ValueError):
+            try:
+                retry_at = parsedate_to_datetime(retry_after)
+                if retry_at.tzinfo is None:
+                    retry_at = retry_at.replace(tzinfo=timezone.utc)
+                delay = max(
+                    delay,
+                    (retry_at.astimezone(timezone.utc) - datetime.now(timezone.utc)).total_seconds(),
+                )
+            except (TypeError, ValueError, OverflowError):
+                pass
+    return max(0.0, delay)
 
 
 def _window(
@@ -125,6 +152,7 @@ def collect_quarantine(
     failures: list[dict] = []
     usage: list[dict] = []
     request_count = 0
+    request_attempts: list[dict] = []
 
     for page_number in range(1, MAX_PAGES + 1):
         source_control.require_source_operation(
@@ -134,12 +162,41 @@ def collect_quarantine(
         if cursor:
             params["cursor"] = cursor
         url = f"{API_URL}?{urlencode(params)}"
-        status, body, headers = _request(url, opener=opener)
-        request_count += 1
-        payload_sha256 = hashlib.sha256(body).hexdigest()
-        raw_name = f"page_{page_number:03d}_{payload_sha256[:12]}.json"
-        raw_path = raw_dir / raw_name
-        raw_path.write_bytes(body)
+        attempt_records: list[dict] = []
+        status = 0
+        body = b""
+        headers: dict[str, str] = {}
+        raw_name = ""
+        payload_sha256 = ""
+        for attempt_index in range(MAX_TRANSIENT_RETRIES + 1):
+            status, body, headers = _request(url, opener=opener)
+            request_count += 1
+            payload_sha256 = hashlib.sha256(body).hexdigest()
+            raw_name = (
+                f"page_{page_number:03d}_attempt_{attempt_index + 1}_"
+                f"{payload_sha256[:12]}.json"
+            )
+            raw_path = raw_dir / raw_name
+            raw_path.write_bytes(body)
+            attempt_record = {
+                "page": page_number,
+                "attempt": attempt_index + 1,
+                "http_status": status,
+                "raw_file": f"raw/{raw_name}",
+                "bytes": len(body),
+                "sha256": payload_sha256,
+            }
+            if status in TRANSIENT_HTTP_STATUSES and attempt_index < MAX_TRANSIENT_RETRIES:
+                delay = _retry_delay_seconds(headers, attempt_index)
+                attempt_record["retry_delay_seconds"] = delay
+                attempt_records.append(attempt_record)
+                request_attempts.append(attempt_record)
+                sleep(delay)
+                continue
+            attempt_records.append(attempt_record)
+            request_attempts.append(attempt_record)
+            break
+
         page_record = {
             "page": page_number,
             "url": url,
@@ -148,6 +205,8 @@ def collect_quarantine(
             "bytes": len(body),
             "sha256": payload_sha256,
             "response_headers": headers,
+            "attempt_count": len(attempt_records),
+            "attempts": attempt_records,
         }
         pages.append(page_record)
 
@@ -164,6 +223,8 @@ def collect_quarantine(
                 "page": page_number,
                 "failure_type": "http_error",
                 "http_status": status,
+                "attempts": len(attempt_records),
+                "retry_exhausted": status in TRANSIENT_HTTP_STATUSES,
             })
             break
         if not body:
@@ -249,6 +310,7 @@ def collect_quarantine(
             "minimum_interval_seconds_between_pages": MIN_REQUEST_INTERVAL_SECONDS,
         },
         "requests_attempted": request_count,
+        "request_attempts": request_attempts,
         "pages": pages,
         "usage": usage,
         "fixture_count": len(events),
@@ -281,6 +343,7 @@ def collect_quarantine(
     return {
         "decision": "QUARANTINE_COLLECTION_CAPTURED" if report["collection_status"] == "complete" else "QUARANTINE_COLLECTION_PARTIAL",
         "requests_attempted": request_count,
+        "request_attempts": request_attempts,
         "fixture_count": len(events),
         "duplicate_provider_event_ids": duplicate_event_ids,
         "duplicate_natural_keys": duplicate_natural_keys,
