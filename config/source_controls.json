@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility = blanket permission under the project owner's rule for all intended uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public redistribution, public app delivery and commercial use. This is a project operating assumption, not an independent legal opinion. For credentialed sources, use only owner-configured credentials; technical access controls and explicit excluded_operations remain enforced. Source switches gate new network retrieval only; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
+  "description": "Public accessibility is the project owner's blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Public redistribution and commercial/public-facing use remain separate and require explicit public_use_approvals. This is a project operating rule, not an independent legal opinion. For credentialed sources, use only owner-configured credentials. Technical access controls and explicit excluded_operations remain enforced. Source switches gate new network retrieval only; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.",
   "sources": {
     "11footy": {
       "enabled": false,
@@ -58,6 +58,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openligadb": {
@@ -116,6 +120,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openplay": {
@@ -159,6 +167,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "statsbomb": {
@@ -254,7 +266,11 @@
         "training",
         "prediction"
       ],
-      "owner_authorized_use": false
+      "owner_authorized_use": false,
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "football-data-co-uk": {
       "enabled": false,
@@ -309,6 +325,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "open-matchday": {
@@ -391,6 +411,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "worldcup26": {
@@ -442,6 +466,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootapi": {
@@ -480,6 +508,10 @@
         "training": false,
         "evaluation": false,
         "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false
       }
@@ -536,6 +568,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportsapipro": {
@@ -593,6 +629,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "uefa": {
@@ -645,6 +685,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "voetbalinbelgie": {
@@ -692,6 +736,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "rfef_segunda": {
@@ -741,6 +789,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "lega_b_serie_b": {
@@ -791,6 +843,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "lfp_ligue_2": {
@@ -839,6 +895,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "saudi_pro_league": {
@@ -889,6 +949,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "caf_afcon_2027": {
@@ -938,6 +1002,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportstatsapi-saudi": {
@@ -992,6 +1060,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "thesportsdb": {
@@ -1055,6 +1127,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "sportsevents24": {
@@ -1105,6 +1181,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "espn": {
@@ -1166,6 +1246,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "spl-fantasy-mirror": {
@@ -1217,6 +1301,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "fifa-world-cup-2026": {
@@ -1270,6 +1358,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootball_football_txt": {
@@ -1322,6 +1414,10 @@
         "raw_evidence_location": "GitHub Actions run 45456692774 artifact openfootball-text-candidates-45456692774",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openplay_event_dataset": {
@@ -1389,6 +1485,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "fpl": {
@@ -1442,6 +1542,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "strikerapi": {
@@ -1511,6 +1615,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "football-charts-free-api": {
@@ -1578,6 +1686,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "openfootball_worldcup_2026": {
@@ -1632,6 +1744,10 @@
       "model_readiness": {
         "training": false,
         "prediction": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "xgtables_understat_archive": {
@@ -1693,6 +1809,10 @@
       "model_readiness": {
         "training": false,
         "prediction": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "datasportsapi": {
@@ -1756,6 +1876,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "highlightly": {
@@ -1805,6 +1929,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "football-data-org": {
@@ -1854,6 +1982,10 @@
         "prediction": true,
         "redistribution": true,
         "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     },
     "api-football": {
@@ -1915,7 +2047,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures APISPORTS_API_KEY in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests."
+      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures APISPORTS_API_KEY in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "sportmonks": {
       "enabled": false,
@@ -1976,7 +2112,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free plan only; no paid tier."
+      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free plan only; no paid tier.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "api-ninjas": {
       "enabled": false,
@@ -2038,7 +2178,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial."
+      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "openscores": {
       "enabled": false,
@@ -2101,7 +2245,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed historical-observation source. Historical/catalogue observations only; no future fixture discovery."
+      "notes": "Credentialed historical-observation source. Historical/catalogue observations only; no future fixture discovery.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "reep-register": {
       "enabled": false,
@@ -2168,7 +2316,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Public identity-crosswalk dataset. Use only for candidate identity evidence; never auto-create canonical links."
+      "notes": "Public identity-crosswalk dataset. Use only for candidate identity evidence; never auto-create canonical links.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "livescorefootball-api": {
       "enabled": false,
@@ -2234,7 +2386,11 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage."
+      "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage.",
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      }
     },
     "reep-v0": {
       "enabled": true,
@@ -2300,6 +2456,10 @@
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
       }
     }
   },
