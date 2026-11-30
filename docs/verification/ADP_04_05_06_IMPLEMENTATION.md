@@ -58,3 +58,17 @@ The installed `openfooty-governance` command exposes the same pure operations:
 - `build-unmatched-report --packet packet.json --request request.json --output report.json --generated-at-utc ... --engine-report-ref ...`
 
 Writes are limited to the explicit output path supplied by the operator. The CLI never writes a production registry or database. The verified package-build workflow smoke-tests this entry point in a clean virtual environment.
+
+## Request-correlated sidecar workflow
+
+`.github/workflows/unmatched-candidate-report.yml` accepts the app's request
+ID, a unique per-page dispatch ID, and the exact date-window/scope JSON. It
+locates the latest successful retained offline review packet for the first
+page, then pins later pages to the same retained artifact ID. It invokes the
+installed governance CLI and publishes a separate seven-day
+`openfooty-unmatched-candidates-<run-id>` artifact.
+
+The workflow has read-only repository/action permissions. It does not call
+football providers, run collectors, update canonical registries, or write
+production data. Missing retained evidence fails the workflow; it is not
+reported as an empty candidate set.
