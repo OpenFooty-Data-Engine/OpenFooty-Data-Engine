@@ -56,6 +56,9 @@ The full provider-native inventory is retained in `data/verification/layer7_raw_
 
 ## Full raw metric inventory
 
+See the [full 50-key raw metric inventory](LAYER7_RAW_METRIC_INVENTORY_2026-11-30.md) and its [machine-readable JSON](../../data/verification/layer7_raw_metric_inventory_2026-11-30.json). The comparison-scope registry remains deliberately separate from raw-only metrics.
+
+
 The comparison-scope registry is intentionally narrower than the raw endpoint. The separate 50-key inventory records each key's groups, periods, kind, provider `higherIs`, observation count, fixture count and ratio totals. Thirty-two keys are raw-only and are not compared or model-eligible. Among the seven ratio keys, six are raw-only; the only comparison-scope ratio, `tacklesWon`, remains excluded. `duelsWonPercentage` must not be reclassified as a ratio merely because its display contains `%`.
 
 ## Required next implementation
