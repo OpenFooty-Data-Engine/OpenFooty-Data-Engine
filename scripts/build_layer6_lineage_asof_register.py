@@ -44,9 +44,8 @@ def build_layer6_lineage_asof_register(
     snapshots = manifest.get("snapshots")
     if not isinstance(snapshots, list) or not snapshots:
         raise Layer6LineageRegisterError("raw manifest must contain standings snapshots")
-    authority = str(manifest.get("authority") or "")
-    if "meta.source" not in authority or "upstream" not in authority.casefold():
-        raise Layer6LineageRegisterError("generic provider source marker is not documented by the manifest")
+    if (manifest.get("summary") or {}).get("upstream_source") != "UNKNOWN":
+        raise Layer6LineageRegisterError("upstream lineage must remain unknown until per-record publisher evidence is retained")
 
     records: list[dict[str, Any]] = []
     seen_hashes: set[str] = set()
@@ -83,7 +82,8 @@ def build_layer6_lineage_asof_register(
                 "provider_artifact_id": artifact.get("artifact_id"),
                 "provider_workflow_run_id": artifact.get("workflow_run_id"),
                 "provider_artifact_sha256": artifact_sha,
-                "provider_meta_source_marker": "upstream",
+                "provider_meta_source_marker": None,
+                "provider_meta_source_marker_status": "NOT_RETAINED_IN_MANIFEST",
                 "upstream_publisher": None,
                 "upstream_publisher_status": "UNKNOWN",
                 "upstream_per_record_lineage_status": "UNRESOLVED",
