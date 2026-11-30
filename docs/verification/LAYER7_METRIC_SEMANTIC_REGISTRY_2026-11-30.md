@@ -20,7 +20,7 @@ The consolidated comparison ledger currently retains the metric key, display lab
 
 ## Metric inventory
 
-| Native key | Current evidence | Semantic state | Model use |
+| Native key | Added five-fixture comparison evidence | Semantic state | Model use |
 |---|---:|---|---|
 | `ballPossession` | 5 comparisons (2 exact, 3 rounded) | Candidate only; numeric percent display is documented, calculation method is not | Excluded |
 | `passes` | 4 (3 exact, 1 conflict) | Provider says attempted passes; Opta inclusion/exclusion scope still needs comparison | Excluded |
@@ -40,7 +40,19 @@ The consolidated comparison ledger currently retains the metric key, display lab
 | `interceptions` | 1 exact | Label match only; detailed event rules not established | Excluded |
 | `expectedGoals` | Observed but excluded | Provider model/methodology not documented; Opta model is provider-specific | Excluded |
 
-The machine-readable registry records all 17 observed/excluded metric keys, their definitions, evidence status and unresolved questions.
+The machine-readable registry records the 16 comparison metric keys plus the excluded xG key; the raw payload audit also identifies the separate `tacklesWon` ratio key. Across the 11 raw fixture snapshots, 18 distinct provider-native keys are present. The per-key counts in the table below describe only the five newly added fixture comparisons, not all 11 fixtures.
+
+
+## Raw payload metadata and provenance
+
+The two retained raw-response artifacts were downloaded and inspected offline; no provider requests were made:
+
+- Artifact [15178948035](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956895120/artifacts/15178948035): 11 responses, all 11 manifest hashes verified; generated 27 November 07:12:58 UTC.
+- Artifact [15250780488](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46112318603/artifacts/15250780488): 12 responses, all 12 manifest hashes verified; generated 28 November 05:29:30 UTC.
+
+The 11 consolidated fixture responses were found in those archives. All 11 contain `all`, `period1` and `period2` periods. Provider-native group, kind and `higherIs` values are consistent for the listed keys; `tacklesWon` is the sole ratio item in this observed set and carries home/away totals in all 33 period observations per side. Duplicate keys across groups must remain distinct: `saves` appears in `matchOverview` and `goalkeeping`; `totalShots` and `expectedGoals` appear in `matchOverview` and `shots`.
+
+The raw response metadata is now recorded in `data/verification/layer7_metric_semantic_registry_2026-11-30.json`, including all 11 fixture IDs, retrieval timestamps, HTTP 200 status, SHA-256 and artifact IDs. The comparison ledger still needs an explicit period/group choice per comparison; the raw payload itself preserves the full structure.
 
 ## Required next implementation
 
