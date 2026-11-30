@@ -143,6 +143,17 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
         proposals[key] for key, review in reviews.items()
         if review.get("event_type") == "approval"
     ]
+    approved_team_ids = {
+        row["canonical_id"] for key, row in proposals.items()
+        if row.get("entity_type") == "team"
+        and reviews.get(key, {}).get("event_type") == "approval"
+    }
+    for proposal in proposals.values():
+        if proposal.get("entity_type") == "fixture":
+            if proposal["home_canonical_team_id"] not in approved_team_ids:
+                raise GovernanceError("fixture identity requires an independently approved home team identity")
+            if proposal["away_canonical_team_id"] not in approved_team_ids:
+                raise GovernanceError("fixture identity requires an independently approved away team identity")
     approved_source_keys: set[tuple[str, str, str, str, str]] = set()
     for proposal in approved_proposals:
         key = (
@@ -399,7 +410,7 @@ def build_unmatched_candidate_report(
             "home_source_team_id": fixture.get("home_team", {}).get("source_team_id"),
             "away_source_team_id": fixture.get("away_team", {}).get("source_team_id"),
             "source_record_hash": _sha256(identity.get("source_record_hash"), "source_record_hash"),
-            "source_evidence_refs": list(item.get("evidence_refs", [])),
+            "source_evidence_refs": _refs(item.get("evidence_refs"), "source_evidence_refs"),
             "blocker_codes": blockers,
             "primary_disposition": disposition,
             "review_status": str(item.get("identity_review", {}).get("review_status", "pending_manual_review")),
