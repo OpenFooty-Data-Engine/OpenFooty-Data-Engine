@@ -1,14 +1,14 @@
 # Official club-profile identity review — 30 November 2026
 
-**27 sporting-club identities evidence-reviewed**
+**45 sporting-club identities evidence-reviewed**
 
 ## Result
 
-The retained 2026/27 membership evidence and official club-profile evidence support **27 sporting-club identity decisions** across the Premier League, Serie A, La Liga and Liga Portugal. The Premier League's full 20-club roster is now profile-reviewed.
+The retained 2026/27 membership evidence and official club-profile evidence support **45 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal and Bundesliga. The Premier League's full 20-club roster is now profile-reviewed.
 
-- 27 canonical sporting-club identities are evidence-reviewed; 129 remain unreviewed.
-- 27 exact OpenFootball source links and 27 official profile links are approved (54 approved links in total).
-- 27 official display aliases are accepted.
+- 45 canonical sporting-club identities are evidence-reviewed; 111 remain unreviewed.
+- 45 exact OpenFootball source links and 45 official profile links are approved (90 approved links in total).
+- 45 official display aliases are accepted.
 - 156 official season memberships remain confirmed.
 - 0 API-provider crosswalk links are approved.
 - 34 teams still lack a matched official profile reference.
@@ -17,7 +17,7 @@ The retained 2026/27 membership evidence and official club-profile evidence supp
 
 | Canonical sporting club | Official display alias | Competition / season | Official profile | Official club website |
 |---|---|---|---|---|
-| AC Milan | Milan | it-serie-a 2026-27 | [Premier League profile](https://en.legaseriea.it/team/milan) | [Club site](https://www.acmilan.com/en) |
+| AC Milan | Milan | it-serie-a 2026-27 | [Official competition profile](https://en.legaseriea.it/team/milan) | [Club site](https://www.acmilan.com/en) |
 | Académico de Viseu FC | Académico | pt-primeira-liga 2026-27 | [Premier League profile](https://www.ligaportugal.pt/equipa/60/academico) | [Club site](null) |
 | AFC Bournemouth | Bournemouth | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/91/bournemouth/overview) | [Club site](https://www.afcb.co.uk/) |
 | Arsenal FC | Arsenal | eng-pl 2026-27 | [Premier League profile](https://www.premierleague.com/en/clubs/3/arsenal/stats) | [Club site](https://www.arsenal.com/) |
@@ -47,7 +47,35 @@ The retained 2026/27 membership evidence and official club-profile evidence supp
 
 ## Scope and non-claims
 
-The decisions approve sporting-club identity and official display alias only. The 20 Premier League decisions are for men's senior first-team clubs.
+
+## Bundesliga 2026/27 review
+
+The official Bundesliga 2026/27 roster confirms 18 club memberships: 15 exact name matches and three explicit one-to-one variants. All 18 have a unique official club-profile reference. The profile pages' English display titles are retained as aliases; the German official-list names and index name hints remain in the decision evidence. The official club website links below were taken from the corresponding official Bundesliga club pages. The RB Leipzig English profile endpoint was not retrievable in the direct page check; its retained extracted profile reference and the German official profile page were used as corroborating evidence.
+
+| Canonical sporting club | Official display alias | Competition / season | Official profile | Official club website |
+|---|---|---|---|---|
+| FC Bayern München | Bayern Munich | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/fc-bayern-muenchen) | [Club site](https://fcbayern.com/en/) |
+| Borussia Dortmund | Borussia Dortmund | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/borussia-dortmund) | [Club site](https://www.bvb.de/) |
+| RB Leipzig | RB Leipzig | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig) | [Club site](https://www.rbleipzig.com/) |
+| VfB Stuttgart | VfB Stuttgart | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/vfb-stuttgart) | [Club site](https://www.vfb.de/) |
+| TSG 1899 Hoffenheim | Hoffenheim | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim) | [Club site](https://www.tsg-hoffenheim.de/) |
+| Bayer 04 Leverkusen | Bayer Leverkusen | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen) | [Club site](https://www.bayer04.de/) |
+| SC Freiburg | Freiburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sport-club-freiburg) | [Club site](https://www.scfreiburg.com/) |
+| Eintracht Frankfurt | Eintracht Frankfurt | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/eintracht-frankfurt) | [Club site](https://www.eintracht.de/) |
+| FC Augsburg | Augsburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/fc-augsburg) | [Club site](https://www.fcaugsburg.de/) |
+| 1. FSV Mainz 05 | Mainz | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05) | [Club site](https://www.mainz05.de/) |
+| 1. FC Union Berlin | Union Berlin | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fc-union-berlin) | [Club site](https://www.fc-union-berlin.de/en/) |
+| Borussia Mönchengladbach | Borussia Mönchengladbach | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/borussia-moenchengladbach) | [Club site](https://www.borussia.de/) |
+| Hamburger SV | Hamburg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv) | [Club site](https://www.hsv.de/uebersicht) |
+| 1. FC Köln | Cologne | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/1-fc-koeln) | [Club site](https://fc.de/) |
+| SV Werder Bremen | Werder Bremen | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen) | [Club site](https://www.werder.de/) |
+| FC Schalke 04 | Schalke | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/fc-schalke-04) | [Club site](https://schalke04.de/) |
+| SV 07 Elversberg | Elversberg | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sv-elversberg) | [Club site](https://www.sv07elversberg.de/) |
+| SC Paderborn 07 | Paderborn | de-bundesliga 2026-27 | [Bundesliga profile](https://www.bundesliga.com/en/bundesliga/clubs/sc-paderborn-07) | [Club site](https://www.scp07.de/) |
+
+The Bundesliga decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity identity and provider upstream independence remain unresolved. No provider API links were approved.
+
+The decisions approve sporting-club identity and official display alias only. The 20 Premier League and 18 Bundesliga decisions are for men's senior first-team clubs; the remaining seven reviewed decisions are competition-profile-only sporting-club reviews.
 
 - Exact OpenFootball team-row links are approved at sporting-club identity level, using the already-confirmed 2026/27 competition membership and official Premier League profile.
 - Premier League profile links are official profile references, not API-provider links.
@@ -61,18 +89,18 @@ The decisions approve sporting-club identity and official display alias only. Th
 | Measure | Previous snapshot | Current snapshot |
 |---|---:|---:|
 | Canonical teams | 156 | 156 |
-| Evidence-reviewed identities | 20 | 27 |
-| Unreviewed identities | 136 | 129 |
-| Source links | 176 | 183 |
-| Approved source links | 40 | 54 |
-| Accepted official aliases | 20 | 27 |
+| Evidence-reviewed identities | 20 | 45 |
+| Unreviewed identities | 136 | 111 |
+| Source links | 176 | 201 |
+| Approved source links | 40 | 90 |
+| Accepted official aliases | 20 | 45 |
 | Confirmed season memberships | 156 | 156 |
 | Provider API links approved | 0 | 0 |
 
-All 20 Premier League team identities are now reviewed; its pending review queue is empty. The overall queue retains 129 candidates across the other seven competition-season scopes.
+All 20 Premier League and all 18 Bundesliga team identities are now reviewed; both pending review queues are empty. The overall queue retains 111 candidates across the six other competition-season scopes.
 
 ## Evidence and audit trail
 
-The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 27 reviewed team statuses, 54 approved source links, 27 accepted alias decisions and approval events. The confirmed membership records were not changed by this profile review.
+The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 45 reviewed team statuses, 90 approved source links and 45 accepted alias decisions. Confirmed membership records were not changed by this profile review. The confirmed membership records were not changed by this profile review.
 
 No natural match collection, provider API calls, fixture writes, prediction writes, training or model-weight changes were performed.
