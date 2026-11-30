@@ -56,8 +56,8 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["layer6_evidence"]["raw_lineage"]["snapshot_count"] == layer6_raw["summary"]["snapshot_count"] == 13
     assert report["layer6_evidence"]["raw_lineage"]["standing_rows"] == layer6_raw["summary"]["total_standing_rows"] == 282
     assert report["layer6_evidence"]["raw_lineage"]["all_hashes_verified"] is True
-    assert report["layer7_evidence"]["raw_lineage"]["comparison_records"] == layer7_raw["summary"]["comparison_records"] == 75
-    assert report["layer7_evidence"]["raw_lineage"]["metric_link_rows"] == layer7_raw["summary"]["metric_link_rows"] == 73
+    assert report["layer7_evidence"]["raw_lineage"]["comparison_records"] == layer7_raw["summary"]["comparison_records"] == 85
+    assert report["layer7_evidence"]["raw_lineage"]["metric_link_rows"] == layer7_raw["summary"]["metric_link_rows"] == 83
     assert report["layer7_evidence"]["raw_lineage"]["unique_raw_item_links"] == 51
     assert report["layer7_evidence"]["raw_lineage"]["ambiguous_raw_item_links"] == 22
     assert report["layer7_evidence"]["raw_lineage"]["comparison_records_without_metric_detail"] == 0
@@ -68,7 +68,7 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["team_identity_evidence"]["evidence_reviewed_teams"] == sum(
         row["identity_status"] == "evidence_reviewed" for row in identity["canonical_teams"]
     ) == 7
-    assert report["team_identity_evidence"]["source_seeded_unreviewed_teams"] == 149
+    assert report["team_identity_evidence"]["source_seeded_unreviewed_teams"] == 168
     assert report["team_identity_evidence"]["approved_source_links"] == 14
     assert report["team_identity_evidence"]["accepted_aliases"] == 7
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
