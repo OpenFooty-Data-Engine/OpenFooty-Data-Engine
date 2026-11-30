@@ -11,7 +11,7 @@ This register makes the unresolved policy choices in the engine and app adapter 
 |---|---|---|---|---|
 | ADP-01 | Maximum source schedule-evidence age | **24 hours**; age is measured from the evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh, age > 24 hours is stale; missing or future timestamps are invalid; no source-specific exceptions approved | **APPROVED — 2026-11-30** | Applies to freshness evaluation; other schedule-evidence eligibility rules remain under ADP-02 |
 | ADP-02 | Current schedule evidence eligibility | Allowed evidence authorities, required fields, minimum independent confirmations (if any), and conflict handling; apply the ADP-01 24-hour maximum age | **APPROVED — 2026-11-30; scoped evidence eligibility policy** | Current schedule/lifecycle confirmation |
-| ADP-03 | Kickoff authority | Competition-organiser precedence; club corroboration fallback; broadcaster-only exclusion; exact timezone and DST handling | **APPROVED — 2026-11-30; scoped kickoff authority policy** | Valid UTC kickoff only where the approved evidence rules pass |
+| ADP-03 | Kickoff authority | Competition-organiser precedence; club corroboration fallback; broadcaster-only exclusion; exact timezone and DST handling | **PROPOSED — awaiting project-owner approval** | Verified UTC kickoff |
 | ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **OPEN — no process approved** | Canonical fixture/team UUID assignment |
 | ADP-05 | Competition and season scope | Approved canonical competition/season identifiers and exact team membership evidence required for each source candidate | **OPEN — no complete scope approved** | Canonical scope mapping |
 | ADP-06 | Unmatched-candidate reporting | Whether unresolved candidates remain only in engine quarantine or use a separately versioned app diagnostic extension | **OPEN — no reporting contract approved** | Cross-repository unmatched-candidate transport |
@@ -41,7 +41,7 @@ This register makes the unresolved policy choices in the engine and app adapter 
 - **Confirmation:** one complete, current, eligible primary schedule observation may establish the schedule state when no material conflict exists. If the primary observation is incomplete, ambiguous or contradicted, require independent corroboration and keep the candidate blocked until the conflict is resolved. Multiple redistributors of one upstream feed count as one evidence origin. Corroboration from secondary sources does not by itself override or silently replace primary evidence.
 - **Freshness:** ADP-01 applies unchanged to every schedule observation relied on for readiness: maximum age 24 hours from actual retrieval time to adapter evaluation; age <=24 hours is fresh, >24 hours stale; missing or future timestamps are invalid; no source-specific exceptions.
 - **Conflict handling:** preserve every observation and hash. Any material disagreement about event identity, participants, competition/season, date, kickoff/timezone or lifecycle blocks `selection_ready`. Do not majority-vote, average times, auto-select the newest observation or resolve by names. A correction may supersede an earlier record only when the source explicitly identifies the correction relationship; retain both observations and re-evaluate freshness. Postponement, cancellation, abandonment or rescheduling requires an explicit current status observation; absence from a listing is not proof. Unresolved cases remain quarantined/blocked with machine-readable reason codes.
-- **Non-effects:** this decision is technical project policy, not legal advice or an external rights determination. It does not set an individual source's activity status, authorize collection, implement an adapter, approve canonical mappings, approve kickoff precedence, or make any fixture selectable. ADP-03 through ADP-06 remain open.
+- **Non-effects:** this decision is technical project policy, not legal advice or an external rights determination. It does not set an individual source's activity status, authorize collection, implement an adapter, approve canonical mappings, approve kickoff precedence, or make any fixture selectable. ADP-03 remains proposed and unapproved; ADP-04 through ADP-06 remain open.
 
 ## Decision record requirements
 
@@ -78,12 +78,11 @@ Until then:
 This document is a decision register, not legal advice or a determination of external rights. It records technical project policy only.
 
 
-## Approved decision: ADP-03 — kickoff authority
+## Proposed decision: ADP-03 — kickoff authority
 
-- **Decision:** Approve the scoped kickoff-authority policy below.
-- **Approver:** Project owner; approval delegated explicitly to the assistant in the conversation on 2026-11-30.
-- **Approval recorded:** 2026-11-30T01:11:00Z (UTC).
-- **Effective date:** 2026-11-30.
+- **Status:** Proposed by the assistant on 2026-11-30; awaiting explicit project-owner approval.
+- **Approver:** Not yet approved.
+- **Approval timestamp/effective date:** Not applicable until approval.
 - **Scope:** technical authority and conversion rules for kickoff evidence consumed by a future engine-to-app adapter. This does not approve any individual source, collection activity, canonical identity, competition/season mapping, or fixture.
 - **Primary authority:** the organiser that controls the relevant competition schedule is authoritative for the fixture's official scheduled date, kickoff and competition lifecycle. For international competitions use the relevant governing competition organiser; for domestic leagues/cups use the organiser responsible for that competition. The role must be explicitly classified per competition, season and schedule-data category under ADP-02; do not infer it from a source's name or prominence.
 - **Club evidence:** an official participating-club publication is first-party corroboration for that club's own fixture listing, but does not override a conflicting current organiser schedule. If the organiser publishes no kickoff time, a UTC kickoff may be treated as **club-corroborated provisional** only when both participating clubs independently publish the same fixture date and exact kickoff instant (or the same local clock and IANA timezone), both observations pass ADP-02 and ADP-01, and no contrary organiser evidence exists. Mark the authority/status explicitly; do not label it organiser-confirmed. If only one club publishes a time, or the two disagree, kickoff remains unverified and blocked.
