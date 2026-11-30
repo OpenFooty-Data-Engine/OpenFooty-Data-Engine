@@ -1,14 +1,14 @@
 # Official club-profile identity review — 30 November 2026
 
-**45 sporting-club identities evidence-reviewed**
+**63 sporting-club identities evidence-reviewed**
 
 ## Result
 
-The retained 2026/27 membership evidence and official club-profile evidence support **45 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal and Bundesliga. The Premier League's full 20-club roster and the Bundesliga's full 18-club roster are now profile-reviewed.
+The retained 2026/27 membership evidence and official club-profile evidence support **63 sporting-club identity decisions** across the Premier League, Serie A, La Liga, Liga Portugal and Bundesliga. The Premier League's full 20-club roster and the Bundesliga's full 18-club roster are now profile-reviewed.
 
-- 45 canonical sporting-club identities are evidence-reviewed; 111 remain unreviewed.
-- 45 exact OpenFootball source links and 45 official profile links are approved (90 approved links in total).
-- 45 official display aliases are accepted.
+- 63 canonical sporting-club identities are evidence-reviewed; 93 remain unreviewed.
+- 63 exact OpenFootball source links and 63 official profile links are approved (126 approved links in total).
+- 63 official display aliases are accepted.
 - 156 official season memberships remain confirmed.
 - 0 API-provider crosswalk links are approved.
 - 34 teams still lack a matched official profile reference.
@@ -75,11 +75,39 @@ The official Bundesliga 2026/27 roster confirms 18 club memberships: 15 exact na
 
 The Bundesliga decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity identity and provider upstream independence remain unresolved. No provider API links were approved.
 
-The decisions approve sporting-club identity and official display aliases only. The 20 Premier League and 18 Bundesliga decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
+
+## Ligue 1 2026/27 review
+
+The retained official Ligue 1 profile index contains 18 unique 2026/27 club-profile matches, and the official membership ledger confirms 18/18 memberships: nine exact name matches and nine explicit one-to-one variants. The profile index records successful extraction for all 18 on 29 November 2026. Direct manual page retrieval on 30 November exposed profile titles for 16 pages; the Strasbourg and Troyes endpoints were unavailable in that check, so their retained extracted profile references and official-list names remain the evidence basis. The retained index did not expose official club website URLs for this batch; none have been inferred or invented.
+
+| Canonical sporting club | Official display alias | Competition / season | Official profile | Official club website |
+|---|---|---|---|---|
+| Paris Saint-Germain FC | Paris Saint-Germain | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_13/info) | — |
+| Paris FC | Paris FC | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_90/info) | — |
+| Olympique de Marseille | Olympique de Marseille | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_1/info) | — |
+| Stade Brestois 29 | Stade Brestois | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_44/info) | — |
+| Lille OSC | LOSC | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_158/info) | — |
+| Olympique Lyonnais | Olympique Lyonnais | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_159/info) | — |
+| OGC Nice | OGC Nice | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_30/info) | — |
+| Racing Club de Lens | RC Lens | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_6/info) | — |
+| AS Monaco FC | AS Monaco | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_9/info) | — |
+| Stade Rennais FC 1901 | Rennes | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_14/info) | — |
+| FC Lorient | FC Lorient | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_7/info) | — |
+| Toulouse FC | Toulouse FC | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_16/info) | — |
+| Le Mans FC | Le Mans FC | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_26/info) | — |
+| RC Strasbourg Alsace | Strasbourg | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_15/info) | — |
+| ES Troyes AC | Troyes | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_33/info) | — |
+| AJ Auxerre | AJ Auxerre | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_2/info) | — |
+| Angers SCO | Angers SCO | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_37/info) | — |
+| Le Havre AC | Havre AC | fr-ligue-1 2026-27 | [Ligue 1 profile](https://ligue1.com/en/club-sheet/l1_championship_club_2026_5/info) | — |
+
+These Ligue 1 decisions approve sporting-club identity and official display aliases only. Country/association scope, legal-entity relationships and provider upstream independence remain unresolved. No API provider links were approved.
+
+The decisions approve sporting-club identity and official display aliases only. The 20 Premier League, 18 Bundesliga and 18 Ligue 1 decisions explicitly record men's senior first-team scope. The other seven decisions remain limited to the profile evidence and scope recorded in their individual decision rows.
 
 - Exact OpenFootball team-row links are approved at sporting-club identity level, using the already-confirmed 2026/27 competition membership and the corresponding official competition profile.
 - Official competition profile links are source references, not API-provider links.
-- For the Premier League and Bundesliga profile decisions, country/association scope and canonical club IDs remain unresolved; the other reviews retain only the scope recorded in their individual decision rows.
+- For the Premier League, Bundesliga and Ligue 1 profile decisions, country/association scope and canonical club IDs remain unresolved; the other reviews retain only the scope recorded in their individual decision rows.
 - No legal-entity records were created. No sporting club was collapsed into a legal entity.
 - Provider upstream lineage and independence remain `not_assessed`; no source-family independence is inferred from public accessibility or profile agreement.
 - No canonical competition-season crosswalk to the prediction app was created by these team-profile reviews.
@@ -89,18 +117,18 @@ The decisions approve sporting-club identity and official display aliases only. 
 | Measure | Previous snapshot | Current snapshot |
 |---|---:|---:|
 | Canonical teams | 156 | 156 |
-| Evidence-reviewed identities | 20 | 45 |
-| Unreviewed identities | 136 | 111 |
-| Source links | 176 | 201 |
-| Approved source links | 40 | 90 |
-| Accepted official aliases | 20 | 45 |
+| Evidence-reviewed identities | 20 | 63 |
+| Unreviewed identities | 136 | 93 |
+| Source links | 176 | 219 |
+| Approved source links | 40 | 126 |
+| Accepted official aliases | 20 | 63 |
 | Confirmed season memberships | 156 | 156 |
 | Provider API links approved | 0 | 0 |
 
-All 20 Premier League and all 18 Bundesliga team identities are now reviewed; both pending review queues are empty. The overall queue retains 111 candidates across the six other competition-season scopes.
+All 20 Premier League, 18 Bundesliga and 18 Ligue 1 team identities are now reviewed; those three pending review queues are empty. The overall queue retains 93 candidates across the five other competition-season scopes.
 
 ## Evidence and audit trail
 
-The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 45 reviewed team statuses, 90 approved source links and 45 accepted alias decisions. Confirmed membership records were not changed by this profile review.
+The append-only profile decision ledger is `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`. The registry snapshot records the 63 reviewed team statuses, 126 approved source links and 63 accepted alias decisions. Confirmed membership records were not changed by this profile review.
 
 No natural match collection, provider API calls, fixture writes, prediction writes, training or model-weight changes were performed.
