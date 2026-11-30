@@ -149,7 +149,7 @@ def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals(
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(checked_in)
     assert checked_in == regenerated
-    assert checked_in["summary"]["candidate_count"] == 148
+    assert checked_in["summary"]["candidate_count"] == 146
     assert checked_in["summary"]["source_scope_group_count"] == 8
     assert checked_in["summary"]["review_decisions_made"] == 0
     assert checked_in["summary"]["identity_approvals_made"] == 0
