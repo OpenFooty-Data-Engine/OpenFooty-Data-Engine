@@ -163,8 +163,9 @@ def add_serie_a_season_roster_evidence(
             "The club profile pages may display historical 2025/26 statistics; "
             "the official 2026/27 calendar and current matchday 13 fixture page "
             "explicitly establish the current season's roster. This supplement "
-            "supports membership only and does not approve canonical identities "
-            "or provider links."
+            "itself supports membership only; a separate 30 November profile review "
+            "subsequently evidence-reviewed three Serie A sporting-club identities. "
+            "No API provider crosswalks were approved."
         ),
         "decisions": decisions_out,
     }

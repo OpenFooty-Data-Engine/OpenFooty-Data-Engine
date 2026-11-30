@@ -243,6 +243,44 @@ def test_non_utc_timestamps_are_rejected():
         validate_identity_registry_snapshot(snapshot(generated_at_utc="2026-11-29T13:00:00+03:00"))
 
 
+def test_2026_11_30_official_profile_review_snapshot_validates():
+    snapshot_path = (
+        ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+        / "identity_registry.v1.snapshot.json"
+    )
+    payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
+    result = validate_identity_registry_snapshot(payload)
+    assert result["valid"] is True
+    assert len(payload["canonical_teams"]) == 156
+    reviewed = [
+        row for row in payload["canonical_teams"]
+        if row["identity_status"] == "evidence_reviewed"
+    ]
+    assert len(reviewed) == 7
+    assert len(payload["source_links"]) == 163
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 14
+    assert len(payload["alias_evidence"]) == 7
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 7
+    assert len(payload["team_competition_memberships"]) == 156
+    assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
+    assert all(row["canonical_club_id"] is None for row in reviewed)
+    assert not any(
+        row["link_status"] == "approved" and row["source_id"] in {
+            "api_ninjas", "bzzoiro", "football_data_org", "highlightly",
+            "livescorefootball", "sportmonks", "api_football"
+        }
+        for row in payload["source_links"]
+    )
+    decision_path = (
+        ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+        / "official_club_profile_decisions.v1.json"
+    )
+    decisions = json.loads(decision_path.read_text(encoding="utf-8"))
+    assert len(decisions["decisions"]) == 7
+    assert decisions["summary"]["provider_api_links_approved"] == 0
+
+
 def test_registry_version_mismatch_is_rejected():
     with pytest.raises(IdentityRegistryError, match="registry_version"):
         validate_identity_registry_snapshot(snapshot(registry_version="openfooty-team-identity-registry-v2"))

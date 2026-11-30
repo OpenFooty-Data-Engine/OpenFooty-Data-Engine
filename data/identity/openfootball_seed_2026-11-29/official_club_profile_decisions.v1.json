@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "decision_ledger": "official-club-profile-decisions-v1",
+  "reviewed_at_utc": "2026-11-30T10:35:54Z",
+  "reviewer_id": "assistant_technical_review_gpt6",
+  "purpose": "Evidence-based sporting-club identity review for seven previously pending official profile candidates.",
+  "scope": "canonical sporting-club identity and official display aliases only; not legal-entity identity and not provider-source independence.",
+  "summary": {
+    "candidates_reviewed": 7,
+    "canonical_team_identities_evidence_reviewed": 7,
+    "openfootball_source_links_approved": 7,
+    "official_profile_source_links_approved": 7,
+    "official_display_aliases_accepted": 7,
+    "provider_api_links_approved": 0,
+    "legal_entity_identities_created": 0,
+    "association_scope_values_populated": 0
+  },
+  "decisions": [
+    {
+      "canonical_team_id": "99778eed-9c0f-40ed-9eda-745587232b49",
+      "canonical_name": "FC Internazionale Milano",
+      "display_name": "Inter",
+      "source_id": "lega_serie_a_official_club_profile",
+      "source_team_id": "inter",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "country_alpha2": "IT",
+      "legal_entity_name": null,
+      "legal_entity_relationship": "not_established_by_profile",
+      "profile_url": "https://en.legaseriea.it/team/inter",
+      "official_club_website": "https://www.inter.it/en",
+      "membership_id": "a6c9aa08-a033-40e9-aa89-7e0230da11d1",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "Inter",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:436cdbf0f086561729a5",
+        "link_status": "approved",
+        "membership_id": "a6c9aa08-a033-40e9-aa89-7e0230da11d1"
+      },
+      "legal_entity_decision": "not_established_by_profile",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+      "canonical_name": "AC Milan",
+      "display_name": "Milan",
+      "source_id": "lega_serie_a_official_club_profile",
+      "source_team_id": "milan",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "country_alpha2": "IT",
+      "legal_entity_name": null,
+      "legal_entity_relationship": "not_established_by_profile",
+      "profile_url": "https://en.legaseriea.it/team/milan",
+      "official_club_website": "https://www.acmilan.com/en",
+      "membership_id": "5f378f15-b7ce-4f04-aead-c549c4daaf1d",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "Milan",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:4b50fdf8387eb6e7fdcf",
+        "link_status": "approved",
+        "membership_id": "5f378f15-b7ce-4f04-aead-c549c4daaf1d"
+      },
+      "legal_entity_decision": "not_established_by_profile",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "canonical_name": "SSC Napoli",
+      "display_name": "Napoli",
+      "source_id": "lega_serie_a_official_club_profile",
+      "source_team_id": "napoli",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "country_alpha2": "IT",
+      "legal_entity_name": null,
+      "legal_entity_relationship": "not_established_by_profile",
+      "profile_url": "https://en.legaseriea.it/team/napoli",
+      "official_club_website": "https://sscnapoli.it/",
+      "membership_id": "431bea3d-b800-4f74-b2ff-8f16cde6568a",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "Napoli",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:2b0014e2e27da7ea4d1b",
+        "link_status": "approved",
+        "membership_id": "431bea3d-b800-4f74-b2ff-8f16cde6568a"
+      },
+      "legal_entity_decision": "not_established_by_profile",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
+      "canonical_name": "Académico de Viseu FC",
+      "display_name": "Académico",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "60",
+      "competition_id": "pt-primeira-liga",
+      "season_id": "pt-primeira-liga:2026-27",
+      "country_alpha2": "PT",
+      "legal_entity_name": "Académico de Viseu Futebol Clube – Futebol, SAD",
+      "legal_entity_relationship": "separate_sad_legal_entity_not_collapsed",
+      "profile_url": "https://www.ligaportugal.pt/equipa/60/academico",
+      "official_club_website": null,
+      "membership_id": "1761d699-f0c0-4a17-b687-9b50938cdb6a",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile"
+      ],
+      "alias_decision": {
+        "alias": "Académico",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:22025de8da1894bdfd13",
+        "link_status": "approved",
+        "membership_id": "1761d699-f0c0-4a17-b687-9b50938cdb6a"
+      },
+      "legal_entity_decision": "separate_sad_legal_entity_not_collapsed",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
+      "canonical_name": "RC Celta de Vigo",
+      "display_name": "Celta",
+      "source_id": "laliga_official_club_profile",
+      "source_team_id": "rc-celta",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "country_alpha2": "ES",
+      "legal_entity_name": "Real Club Celta de Vigo, S.A.D.",
+      "legal_entity_relationship": "separate_sad_legal_entity_not_collapsed",
+      "profile_url": "https://www.laliga.com/clubes/rc-celta",
+      "official_club_website": "https://www.celta.gal",
+      "membership_id": "9592c321-4f2f-4d04-ad3b-ff682aad0c1a",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "Celta",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:2492884db2302f96badc",
+        "link_status": "approved",
+        "membership_id": "9592c321-4f2f-4d04-ad3b-ff682aad0c1a"
+      },
+      "legal_entity_decision": "separate_sad_legal_entity_not_collapsed",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
+      "canonical_name": "Real Racing Club de Santander",
+      "display_name": "R. Racing Club",
+      "source_id": "laliga_official_club_profile",
+      "source_team_id": "r-racing-club",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "country_alpha2": "ES",
+      "legal_entity_name": "REAL RACING CLUB DE SANTANDER, S.A.D.",
+      "legal_entity_relationship": "separate_sad_legal_entity_not_collapsed",
+      "profile_url": "https://www.laliga.com/clubes/r-racing-club",
+      "official_club_website": "http://www.realracingclub.es/",
+      "membership_id": "1a569de3-ba5e-4838-affd-586e359f8543",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "R. Racing Club",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:af86db6ab67cf1af1e0a",
+        "link_status": "approved",
+        "membership_id": "1a569de3-ba5e-4838-affd-586e359f8543"
+      },
+      "legal_entity_decision": "separate_sad_legal_entity_not_collapsed",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    },
+    {
+      "canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
+      "canonical_name": "RC Deportivo La Coruña",
+      "display_name": "RC Deportivo",
+      "source_id": "laliga_official_club_profile",
+      "source_team_id": "rc-deportivo",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "country_alpha2": "ES",
+      "legal_entity_name": "Real Club Deportivo de A Coruña, SAD",
+      "legal_entity_relationship": "separate_sad_legal_entity_not_collapsed",
+      "profile_url": "https://www.laliga.com/en-ES/clubs/rc-deportivo",
+      "official_club_website": "http://www.rcdeportivo.es/",
+      "membership_id": "c74b52bd-8ae8-4256-b738-1a54e173f22d",
+      "decision": "approved_sporting_club_identity_and_official_display_alias",
+      "gender": "men",
+      "age_group": "senior",
+      "team_scope": "first_team",
+      "association_scope": null,
+      "canonical_club_id": null,
+      "identity_status": "evidence_reviewed",
+      "official_profile_evidence": [
+        "Official 2026/27 competition profile",
+        "Profile-linked official club website"
+      ],
+      "alias_decision": {
+        "alias": "RC Deportivo",
+        "relationship_type": "official_alias",
+        "decision_status": "accepted",
+        "upstream_lineage_status": "not_assessed"
+      },
+      "openfootball_link_decision": {
+        "source_id": "openfootball_football_json",
+        "source_team_id": "openfootball:team:d0ef30cd871a77e9e5db",
+        "link_status": "approved",
+        "membership_id": "c74b52bd-8ae8-4256-b738-1a54e173f22d"
+      },
+      "legal_entity_decision": "separate_sad_legal_entity_not_collapsed",
+      "association_scope_decision": "left_null; official profile evidence does not establish the national association field in the registry",
+      "upstream_lineage_decision": "not_assessed; no claim of provider independence"
+    }
+  ],
+  "guardrails": [
+    "Canonical identity means the sporting club, not a corporate SAD/legal entity.",
+    "Where the official profile names a SAD, it is recorded as separate legal-entity evidence and not collapsed into canonical_club_id.",
+    "Italian official short display names are accepted as official aliases only; full legal-name equivalence is not asserted.",
+    "Only the seven exact OpenFootball rows and seven official profile source IDs are approved; no API provider link is approved.",
+    "Membership confirmation remains distinct from identity review.",
+    "No fuzzy matching, name-only automatic mapping, fixture promotion or production write."
+  ]
+}
