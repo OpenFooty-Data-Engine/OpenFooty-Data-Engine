@@ -115,7 +115,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "ballPossession",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "passes",
@@ -183,7 +201,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "passes",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "cornerKicks",
@@ -249,7 +285,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "cornerKicks",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "offsides",
@@ -314,7 +368,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "offsides",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "attack"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "fouls",
@@ -381,7 +453,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "fouls",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "saves",
@@ -447,7 +537,26 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "saves",
+        "raw_item_count": 66,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 33
+      }
     },
     {
       "key": "freeKicks",
@@ -509,7 +618,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED"
+      "semantic_classification": "UNRESOLVED",
+      "raw_payload_scope": {
+        "key": "freeKicks",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "yellowCards",
@@ -573,7 +700,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "yellowCards",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "totalShots",
@@ -648,7 +793,26 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "totalShots",
+        "raw_item_count": 66,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 33
+      }
     },
     {
       "key": "shotsOnGoal",
@@ -718,7 +882,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsOnGoal",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "shotsOffGoal",
@@ -781,7 +963,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsOffGoal",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "shotsBlocked",
@@ -843,7 +1043,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsBlocked",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "accuratePasses",
@@ -906,7 +1124,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CONFLICTS_PRESERVED"
+      "semantic_classification": "UNRESOLVED_CONFLICTS_PRESERVED",
+      "raw_payload_scope": {
+        "key": "accuratePasses",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "passes"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "bigChances",
@@ -968,7 +1204,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "bigChances",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "clearances",
@@ -1030,7 +1284,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "clearances",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "interceptions",
@@ -1092,7 +1364,25 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "interceptions",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
     },
     {
       "key": "expectedGoals",
@@ -1156,7 +1446,26 @@
       },
       "upstream_lineage_status": "UNRESOLVED",
       "official_source_independence_status": "UNRESOLVED",
-      "semantic_classification": "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED"
+      "semantic_classification": "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED",
+      "raw_payload_scope": {
+        "key": "expectedGoals",
+        "raw_item_count": 62,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 31
+      }
     }
   ],
   "exclusions": [
@@ -1600,5 +1909,23 @@
     "status": "IN_PROGRESS",
     "note": "Numerical agreement and raw correspondence are not semantic equivalence."
   },
-  "reviewed_at_utc": "2026-11-30T16:50:00Z"
+  "reviewed_at_utc": "2026-11-30T16:50:00Z",
+  "raw_item_scope_summary": {
+    "source": "data/verification/layer7_raw_item_scope_summary_2026-11-30.json",
+    "raw_item_count": 1444,
+    "distinct_provider_metric_keys": 50,
+    "comparison_registry_metric_families": 17,
+    "comparison_registry_raw_item_count": 656,
+    "duplicate_fixture_period_metric_key_scopes": 97,
+    "duplicate_key_period_scopes": [
+      "saves",
+      "totalShots",
+      "expectedGoals"
+    ],
+    "comparison_metric_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "semantic_equivalence_approved": 0,
+    "feature_eligible_metric_families": 0
+  }
 }
