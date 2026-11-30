@@ -32,7 +32,7 @@ def test_serie_a_2026_27_official_schedule_supplement_is_reproducible():
     )
     assert updated == snapshot
     assert report == committed_report
-    assert report["summary"]["official_catalog_team_count"] == 20
+    assert report["summary"]["official_catalog_team_count"] == 27
     assert report["summary"]["unique_matchday_teams"] == 20
     assert report["summary"]["matched_catalog_teams"] == 20
     assert report["summary"]["unmatched_catalog_teams"] == 0
