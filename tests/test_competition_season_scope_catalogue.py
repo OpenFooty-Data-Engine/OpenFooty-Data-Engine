@@ -21,8 +21,8 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
     def test_official_membership_is_not_identity_approval(self):
         self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
         self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
-        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 27)
-        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 129)
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 45)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 111)
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
@@ -101,3 +101,17 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_bundesliga_identity_review_is_complete_but_not_prediction_ready(self):
+        row = next(
+            item for item in self.report["competitions"]
+            if item["competition_id"] == "de-bundesliga"
+        )
+        self.assertEqual(row["membership"]["records"], 18)
+        self.assertEqual(row["membership"]["exact_name_matches"], 15)
+        self.assertEqual(row["membership"]["explicit_one_to_one_variants"], 3)
+        self.assertEqual(row["team_identity"]["reviewed"], 18)
+        self.assertEqual(row["team_identity"]["unreviewed"], 0)
+        self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
+        self.assertFalse(row["readiness"]["prediction_ready"])
