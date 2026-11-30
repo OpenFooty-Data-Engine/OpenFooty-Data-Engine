@@ -2110,3 +2110,54 @@ The following bounded evidence/engineering milestones are complete. Closing thes
 6. Complete production cutover in app issue #626 only after fixture identity/time/lifecycle and all feature evidence gates pass.
 
 No prediction, training, ledger writes, model-weight changes, imputation or production cutover were performed by these bounded milestones.
+
+
+## 30 November 2026 — post-checkpoint evidence refresh
+
+This section supersedes the earlier 30 November counts where later retained evidence and identity decisions have advanced. It does not change the agreed model weights, ten-match window, or fail-closed prediction policy.
+
+### Layer 6 — standings raw lineage
+
+- PR #1042 merged. The offline manifest covers 13 retained standings responses and 282 rows; all 13 HTTP statuses are 200 and all raw hashes verify.
+- Provider-native tieBreakRule and scoreUnit are preserved.
+- Upstream source remains UNKNOWN and official publisher as-of timestamps are NOT_EXPOSED. Official tie-break rules, deductions, postponed-match timing and split/group-table semantics remain open (issue #1035).
+
+### Layer 7 — full comparison-to-raw lineage
+
+- PR #1047 merged. All 75 comparison scalar records across 11 fixtures have retained source detail.
+- The full replay contains 73 metric-family/period link rows: 51 unique raw-item links and 22 explicit ambiguous period/group matches.
+- All 11 raw fixture hashes verify; zero missing raw fixtures, zero hash mismatches and zero comparison records without metric detail.
+- Eight comparison fixtures from the older raw artifact show the known snapshots.json/raw-count discrepancy; the original raw replay sidecar remains authoritative. No raw artifact was rewritten.
+- Layer 7 remains IN PROGRESS: metric definitions, units, periods, denominator semantics and upstream-source independence are not fully qualified; xG remains excluded. Follow-up #1036 remains open.
+
+### Layer 8 — latest availability timeline
+
+- PR #1043 merged. Five retained FPL snapshots cover 20 Premier League teams and 675 unique players in the latest snapshot.
+- Latest snapshot has 275 missing news timestamps, zero future timestamps, zero missing minutes and zero missing starts.
+- The 29–30 November interval has 25 status changes, 25 next-round chance changes, 12 news timestamp changes, 187 minutes changes and 132 starts changes; one player was added.
+- These remain observations only. Player-to-team impact is not validated and the 5% availability component remains inactive (follow-up #1037).
+
+### Team identity — seven official-profile decisions
+
+- PR #1048 merged. The registry still has 156 canonical teams and 156 confirmed 2026/27 memberships.
+- Seven sporting-club identities are evidence-reviewed; 149 remain source_seeded_unreviewed.
+- Fourteen source links are approved (seven exact OpenFootball links plus seven official profile links); seven official display aliases are accepted.
+- No API provider crosswalk links are approved. Fifty-three teams still lack a matched official profile reference.
+- SAD/corporate legal entities are not collapsed into sporting-club identities. Association scope remains null for the seven reviewed profiles and upstream lineage is not assessed. Issue #1038 remains open.
+
+### Engine-to-app readiness boundary
+
+- The engine evidence is now available for a pinned, read-only app bridge. The app's legacy competition-season report still shows seven NOT_READY, zero PARTIALLY_READY and zero PREDICTION_READY.
+- App issues #594 and #626 remain open. Next app task: join the engine feature/identity evidence to the legacy app readiness report using commit and file hashes, without CockroachDB writes, fixture promotion or prediction activation.
+
+### Updated non-collection execution order
+
+1. Build the read-only engine-to-app readiness bridge and publish a pinned, hashed joined matrix.
+2. Continue the remaining 149 team identity reviews and 53 missing profile references without bulk or name-only approval.
+3. Complete Layer 6 official as-of timestamps, competition rules, deductions and postponed/split-table semantics.
+4. Complete Layer 7 metric semantic equivalence and upstream independence; retain all 22 ambiguous links.
+5. Validate Layer 8 player-role impact prospectively; keep availability inactive.
+6. Expand tactical evidence across competitions and sources; keep tactical compatibility inactive until out-of-sample validation is conclusive.
+7. Enable weighted scoring only after all feature, identity, fixture lifecycle and provenance gates pass.
+
+No prediction, training, ledger writes, model-weight changes, imputation, missing-component renormalization or production cutover occurred in this checkpoint.
