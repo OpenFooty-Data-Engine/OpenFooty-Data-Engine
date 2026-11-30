@@ -2,7 +2,7 @@
 
 ## Decision
 
-**The existing sample-size gate is now met:** 11 completed fixtures across 8 competitions, exceeding the target of 10 fixtures across at least 5 competitions.
+**The existing sample-size gate is now met:** 11 completed fixtures across 9 competitions, exceeding the target of 10 fixtures across at least 5 competitions.
 
 **Layer 7 remains IN PROGRESS.** This sample does not validate every provider-native field, establish upstream independence, or authorize provider promotion or model use.
 
@@ -11,7 +11,7 @@
 | Measure | Total |
 |---|---:|
 | Completed fixtures | 11 |
-| Competitions | 8 |
+| Competitions | 9 |
 | Metric comparison records | 75 |
 | Exact records | 63 |
 | Rounded records | 4 |
@@ -20,6 +20,8 @@
 | Exact scalar values | 124 |
 | Rounded scalar values | 8 |
 | Conflicting scalar values | 13 |
+
+**Competition-count correction:** a deterministic replay of the six-fixture baseline and five-fixture expansion found **nine** distinct competitions, not the eight originally reported. La Liga and LaLiga Hypermotion are separate competition labels. The nine are 2. Bundesliga, Championship, La Liga, LaLiga Hypermotion, Ligue 1, Premier League, Saudi Pro League, Serie A and Serie B. The fixture and metric denominators are unchanged.
 
 The previous six-fixture baseline contributed 33 metric records and 61 scalar values (26 exact, 1 rounded, 6 conflict records; 50 exact, 2 rounded, 9 conflicting scalars). Five new fixtures add 42 records and 84 scalar values (37 exact, 3 rounded, 2 conflict records; 74 exact, 6 rounded, 4 conflicting scalars).
 
