@@ -40,7 +40,7 @@ The consolidated comparison ledger currently retains the metric key, display lab
 | `interceptions` | 1 exact | Label match only; detailed event rules not established | Excluded |
 | `expectedGoals` | Observed but excluded | Provider model/methodology not documented; Opta model is provider-specific | Excluded |
 
-The machine-readable registry records the 16 comparison metric keys plus the excluded xG key; the raw payload audit also identifies the separate `tacklesWon` ratio key. Across the 11 raw fixture snapshots, 18 distinct provider-native keys are present. The per-key counts in the table below describe only the five newly added fixture comparisons, not all 11 fixtures.
+The comparison ledger contains 16 metric keys with comparison values plus the excluded xG candidate. The raw-lineage ledger has 17 distinct metric keys when xG correspondence is included. The raw payload observation summary has 18 distinct keys when the separate `tacklesWon` ratio key is included; that ratio remains excluded from the 17-family comparison registry. The per-key counts in the table below describe only the five newly added fixture comparisons, not all 11 fixtures.
 
 
 ## Raw payload metadata and provenance
@@ -53,6 +53,22 @@ The two retained raw-response artifacts were downloaded and inspected offline; n
 The 11 consolidated fixture responses were found in those archives. All 11 contain `all`, `period1` and `period2` periods. Provider-native group, kind and `higherIs` values are consistent for the listed keys; `tacklesWon` is the sole ratio item in this observed set and carries home/away totals in all 33 period observations per side. Duplicate keys across groups must remain distinct: `saves` appears in `matchOverview` and `goalkeeping`; `totalShots` and `expectedGoals` appear in `matchOverview` and `shots`.
 
 The raw response metadata is now recorded in `data/verification/layer7_metric_semantic_registry_2026-11-30.json`, including all 11 fixture IDs, retrieval timestamps, HTTP 200 status, SHA-256 and artifact IDs. The comparison ledger still needs an explicit period/group choice per comparison; the raw payload itself preserves the full structure.
+
+
+## 30 November raw-lineage reconciliation
+
+The registry now reconciles the per-metric raw-lineage ledger for all 11 fixtures:
+
+- 75 comparison records and 73 metric-link rows.
+- 51 unique raw-item value matches and 22 ambiguous raw-item matches.
+- 11/11 fixture hashes verified; zero raw-hash mismatches; zero missing raw fixtures.
+- The 17 metric keys in the raw-lineage ledger reconcile to the 17 registry entries. The separate `tacklesWon` ratio remains in the raw-payload observation summary and exclusion list, not the comparison-link ledger.
+- Per-metric link counts, unique/ambiguous counts, observed raw periods, comparison-status counts and official statistics URLs are now recorded in each registry entry.
+- The consolidated comparison ledger still records eight conflicting metric records and 13 conflicting scalar values. Those values remain preserved.
+
+Raw correspondence is not semantic equivalence. In particular, the nine `totalShots` links are ambiguous; all nine `shotsOnGoal` links are unique, but period scope is not present in the comparison ledger. The 22 ambiguous links remain unresolved and no automatic candidate selection is performed.
+
+**Upstream lineage and official-source independence remain unresolved for all 17 registry metrics.** A unique raw-item link proves only provider event/hash/key/value correspondence; it does not prove that the official comparison source is independent or uses the same definition.
 
 ## Required next implementation
 
