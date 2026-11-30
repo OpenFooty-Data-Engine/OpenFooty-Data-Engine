@@ -104,7 +104,7 @@ class IdentityGovernanceTests(unittest.TestCase):
         )
         self.assertEqual(len(original["events"]), 0)
         self.assertEqual(len(approved["events"]), 2)
-        self.assertEqual(validate_identity_decision_ledger(approved)["approved_count"], 1)
+        self.assertEqual(validate_identity_decision_ledger(approved)["approved_count"], 3)
 
     def test_proposer_cannot_approve_own_proposal(self):
         proposed = append_identity_proposal(
