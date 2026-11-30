@@ -16,7 +16,7 @@ This offline register makes the provenance and temporal limits explicit for ever
 
 ## Interpretation rules
 
-1. `meta.source = "upstream"` is retained as a generic provider marker. It does not identify the upstream publisher, feed, intermediary, or whether the feed is shared with an official comparison source.
+1. The retained manifest summary explicitly records `upstream_source = "UNKNOWN"`. No per-record upstream publisher or source marker is retained in this manifest; the register therefore leaves publisher identity null rather than inventing a generic marker.
 2. `retrieved_at_utc` records when the API response was obtained. It is not treated as the table's as-of timestamp.
 3. Provider-native `tieBreakRule` and `scoreUnit` are preserved per snapshot. Provider tie-break text is not treated as an official governing-body rule.
 4. Competition/season provider IDs remain provider-native evidence; no canonical competition or season is promoted.
