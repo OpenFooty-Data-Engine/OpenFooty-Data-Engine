@@ -66,7 +66,56 @@
       "added_fixture_comparison_status_counts": {
         "EXACT": 2,
         "ROUNDED": 3
-      }
+      },
+      "raw_payload_observation": {
+        "key": "ballPossession",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "%"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 5,
+        "status_counts": {
+          "EXACT": 2,
+          "ROUNDED": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "passes",
@@ -86,7 +135,55 @@
       "added_fixture_comparison_status_counts": {
         "EXACT": 3,
         "CONFLICT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "passes",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 5,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 3,
+          "CONFLICT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "cornerKicks",
@@ -104,7 +201,55 @@
       "added_fixture_comparison_records": 5,
       "added_fixture_comparison_status_counts": {
         "EXACT": 5
-      }
+      },
+      "raw_payload_observation": {
+        "key": "cornerKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 5,
+        "status_counts": {
+          "EXACT": 5
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
     },
     {
       "key": "offsides",
@@ -122,7 +267,54 @@
       "added_fixture_comparison_records": 4,
       "added_fixture_comparison_status_counts": {
         "EXACT": 4
-      }
+      },
+      "raw_payload_observation": {
+        "key": "offsides",
+        "groups": [
+          "attack"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 2,
+        "ambiguous_value_matches": 3,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 4
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
     },
     {
       "key": "fouls",
@@ -140,7 +332,56 @@
       "added_fixture_comparison_records": 4,
       "added_fixture_comparison_status_counts": {
         "EXACT": 4
-      }
+      },
+      "raw_payload_observation": {
+        "key": "fouls",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 4
+        },
+        "excluded_observation_count": 1,
+        "excluded_reasons": [
+          "Official page reports free kicks won; this is not treated as the provider's fouls field."
+        ],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
     },
     {
       "key": "saves",
@@ -158,7 +399,55 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
-      }
+      },
+      "raw_payload_observation": {
+        "key": "saves",
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 5,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "freeKicks",
@@ -176,7 +465,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "freeKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED"
     },
     {
       "key": "yellowCards",
@@ -194,7 +527,53 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
-      }
+      },
+      "raw_payload_observation": {
+        "key": "yellowCards",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 7,
+        "unique_value_matches": 4,
+        "ambiguous_value_matches": 3,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "totalShots",
@@ -212,7 +591,64 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
-      }
+      },
+      "raw_payload_observation": {
+        "key": "totalShots",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 9,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 9,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 2,
+        "excluded_reasons": [
+          "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields.",
+          "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields."
+        ],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "shotsOnGoal",
@@ -230,7 +666,59 @@
       "added_fixture_comparison_records": 3,
       "added_fixture_comparison_status_counts": {
         "EXACT": 3
-      }
+      },
+      "raw_payload_observation": {
+        "key": "shotsOnGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 9,
+        "unique_value_matches": 9,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "shotsOffGoal",
@@ -248,7 +736,52 @@
       "added_fixture_comparison_records": 2,
       "added_fixture_comparison_status_counts": {
         "EXACT": 2
-      }
+      },
+      "raw_payload_observation": {
+        "key": "shotsOffGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 2,
+        "unique_value_matches": 2,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 2,
+        "status_counts": {
+          "EXACT": 2
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "shotsBlocked",
@@ -266,7 +799,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "shotsBlocked",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "accuratePasses",
@@ -285,7 +862,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "CONFLICT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "accuratePasses",
+        "groups": [
+          "passes"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "CONFLICT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CONFLICTS_PRESERVED"
     },
     {
       "key": "bigChances",
@@ -303,7 +924,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "bigChances",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 1,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED"
     },
     {
       "key": "clearances",
@@ -321,7 +986,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "clearances",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
     },
     {
       "key": "interceptions",
@@ -339,7 +1048,51 @@
       "added_fixture_comparison_records": 1,
       "added_fixture_comparison_status_counts": {
         "EXACT": 1
-      }
+      },
+      "raw_payload_observation": {
+        "key": "interceptions",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY"
     },
     {
       "key": "expectedGoals",
@@ -356,7 +1109,54 @@
         "Require DataSportsAPI model documentation, training data and feature methodology before reconsideration."
       ],
       "added_fixture_comparison_records": null,
-      "added_fixture_comparison_status_counts": {}
+      "added_fixture_comparison_status_counts": {},
+      "raw_payload_observation": {
+        "key": "expectedGoals",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "numeric"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; xG remains methodologically excluded."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 1,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 0,
+        "status_counts": {},
+        "excluded_observation_count": 4,
+        "excluded_reasons": [
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        ],
+        "official_statistics_urls": []
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED"
     }
   ],
   "exclusions": [
@@ -767,5 +1567,38 @@
       "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
       "archive_artifact_id": 15250780488
     }
-  ]
+  ],
+  "raw_lineage_summary": {
+    "comparison_fixtures": 11,
+    "raw_hashes_verified": 11,
+    "raw_hash_mismatches": 0,
+    "missing_raw_fixtures": 0,
+    "comparison_records": 75,
+    "metric_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "snapshot_summary_raw_count_mismatches": 8,
+    "comparison_records_without_metric_detail": 0,
+    "upstream_provider_lineage_status": "UNRESOLVED",
+    "upstream_official_source_independence_status": "UNRESOLVED"
+  },
+  "comparison_conflict_summary": {
+    "comparison_records": 75,
+    "exact_records": 63,
+    "rounded_records": 4,
+    "conflicting_records": 8,
+    "scalar_values": 145,
+    "exact_scalar_values": 124,
+    "rounded_scalar_values": 8,
+    "conflicting_scalar_values": 13,
+    "conflicts_overwritten": false
+  },
+  "registry_status": {
+    "metric_family_count": 17,
+    "semantic_equivalence_approved": 0,
+    "model_eligible_metric_families": 0,
+    "status": "IN_PROGRESS",
+    "note": "Numerical agreement and raw correspondence are not semantic equivalence."
+  },
+  "reviewed_at_utc": "2026-11-30T16:50:00Z"
 }
