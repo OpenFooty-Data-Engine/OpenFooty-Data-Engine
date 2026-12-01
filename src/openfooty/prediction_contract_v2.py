@@ -54,7 +54,7 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             and bool(provenance.get("parser_version"))
             and freshness.get("status") == "fresh"
             and isinstance(freshness.get("limit_hours"), (int, float))
-            and freshness.get("limit_hours", 0) > 0
+            and freshness.get("limit_hours") == 24
             and isinstance(schedule_evidence, dict)
             and schedule_evidence.get("freshness_status") == "fresh"
             and bool(schedule_evidence.get("source_publisher"))
@@ -62,7 +62,7 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             and bool(schedule_evidence.get("retrieved_at_utc"))
             and bool(schedule_evidence.get("payload_sha256"))
             and bool(schedule_evidence.get("retained_artifact_ref"))
-            and schedule_evidence.get("limit_hours", 0) > 0
+            and schedule_evidence.get("limit_hours") == 24
             and isinstance(schedule_evidence.get("age_hours"), (int, float))
             and not isinstance(schedule_evidence.get("age_hours"), bool)
             and 0 <= schedule_evidence["age_hours"] <= schedule_evidence["limit_hours"]
