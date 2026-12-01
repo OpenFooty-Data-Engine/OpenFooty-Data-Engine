@@ -15,7 +15,8 @@
     "applied_events",
     "excluded_events",
     "rows",
-    "policy"
+    "policy",
+    "event_coverage_evidence"
   ],
   "properties": {
     "competition": {
@@ -72,6 +73,82 @@
     },
     "policy": {
       "const": "AS_OF_OFFICIAL_PRIMARY_CONFIRMED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE"
+    },
+    "event_coverage_evidence": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "coverage_status",
+        "coverage_as_of_utc",
+        "source_authority",
+        "source_publisher",
+        "source_url",
+        "retrieved_at_utc",
+        "payload_sha256",
+        "retained_artifact_ref",
+        "evidence_refs",
+        "reviewer_id",
+        "reviewed_at_utc"
+      ],
+      "properties": {
+        "coverage_status": {
+          "const": "OFFICIAL_REGISTER_COMPLETE"
+        },
+        "coverage_as_of_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "source_authority": {
+          "enum": [
+            "competition_organiser",
+            "governing_body"
+          ]
+        },
+        "source_publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "retrieved_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "retained_artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        }
+      }
     }
   },
   "$defs": {
