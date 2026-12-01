@@ -149,7 +149,6 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
         source_url = _text(row, "source_url", context)
         if not source_url.startswith("https://"):
             raise FixtureReadinessError(f"{context}.source_url must use HTTPS")
-        _utc(_text(row, "retrieved_at_utc", context), context, "retrieved_at_utc")
         payload_hash = _text(row, "payload_sha256", context)
         if len(payload_hash) != 64 or any(char not in "0123456789abcdef" for char in payload_hash):
             raise FixtureReadinessError(f"{context}.payload_sha256 must be lowercase SHA-256")
@@ -328,6 +327,9 @@ def build_fixture_readiness_assessment(
                 schedule["retrieved_at_utc"], context, "schedule_evidence.retrieved_at_utc"
             )
             schedule_age_hours = (now - schedule_retrieved_at).total_seconds() / 3600
+            schedule_reviewed_at = _utc(
+                schedule["reviewed_at_utc"], context, "schedule_evidence.reviewed_at_utc"
+            )
             if schedule_age_hours < 0:
                 schedule_freshness_status = "future_timestamp"
                 blockers.append("schedule_evidence_retrieval_timestamp_in_future")
@@ -336,6 +338,9 @@ def build_fixture_readiness_assessment(
             else:
                 schedule_freshness_status = "stale"
                 blockers.append("schedule_evidence_stale")
+            if schedule_reviewed_at > now:
+                schedule_freshness_status = "future_timestamp"
+                blockers.append("schedule_evidence_review_timestamp_in_future")
             schedule_evidence_output = {
                 "source_publisher": schedule["source_publisher"],
                 "source_url": schedule["source_url"],
