@@ -51,9 +51,16 @@ def build_team_history_profile(
     statistics: list[dict[str, str]],
     teams: list[dict[str, str]],
     team_registry: dict[str, Any],
+    history_season_ids: list[str] | None = None,
 ) -> tuple[dict[str, Any] | None, list[str], list[dict[str, str]]]:
-    """Build a profile from exact-scope, completed and provenance-backed rows."""
+    """Build a profile from the target season and, when supplied, its immediate predecessor."""
     links = _approved_links(team_registry)
+    active_season_ids = list(dict.fromkeys(history_season_ids or [season_id]))
+    if season_id not in active_season_ids or len(active_season_ids) > 2:
+        raise ValueError("history_season_ids must contain the target season and at most one preceding season")
+    if any(not isinstance(value, str) or not value.strip() for value in active_season_ids):
+        raise ValueError("history_season_ids must contain non-empty season IDs")
+    active_season_ids = [value.strip() for value in active_season_ids]
     diagnostics: list[str] = []
     invalid: list[dict[str, str]] = []
     team_names = {row.get("team_id", ""): row.get("name") or None for row in teams}
@@ -76,18 +83,19 @@ def build_team_history_profile(
         if (
             fixture.get("source_id") == source_id
             and fixture.get("competition_id") == competition_id
-            and fixture.get("season_id") == season_id
+            and fixture.get("season_id") in active_season_ids
         ):
-            fixture_id_counts[(fixture.get("fixture_id") or "").strip()] += 1
+            fixture_id_counts[(fixture.get("season_id"), (fixture.get("fixture_id") or "").strip())] += 1
     for fixture in fixtures:
+        fixture_season_id = fixture.get("season_id")
         if (
             fixture.get("source_id") != source_id
             or fixture.get("competition_id") != competition_id
-            or fixture.get("season_id") != season_id
+            or fixture_season_id not in active_season_ids
         ):
             continue
         fixture_id = (fixture.get("fixture_id") or "").strip()
-        if not fixture_id or fixture_id_counts[fixture_id] != 1:
+        if not fixture_id or fixture_id_counts[(fixture_season_id, fixture_id)] != 1:
             if fixture_id and fixture_id_counts[fixture_id] > 1:
                 invalid.append({"field": "history.fixture_id", "reason": "Duplicate fixture identity in the requested scope."})
             continue
@@ -98,7 +106,7 @@ def build_team_history_profile(
             for (link_source, source_team_id, link_competition, link_season), canonical_ids in links.items()
             if link_source == source_id
             and link_competition == competition_id
-            and link_season == season_id
+            and link_season == fixture_season_id
             and canonical_team_id in canonical_ids
         }
         is_home = home_source in subject_source_ids
@@ -139,7 +147,7 @@ def build_team_history_profile(
             continue
 
         opponent_source = away_source if is_home else home_source
-        opponent_key = (source_id, opponent_source, competition_id, season_id)
+        opponent_key = (source_id, opponent_source, competition_id, fixture_season_id)
         opponent_ids = links.get(opponent_key, [])
         if len(opponent_ids) != 1:
             diagnostics.append("history_opponent_identity_unresolved_or_ambiguous")
@@ -174,6 +182,7 @@ def build_team_history_profile(
         goals_against = away_goals if is_home else home_goals
         match = {
             "source_fixture_id": fixture_id,
+            "season_id": fixture_season_id,
             "kickoff_at_utc": kickoff,
             "venue": "home" if is_home else "away",
             "canonical_opponent_id": opponent_id,
