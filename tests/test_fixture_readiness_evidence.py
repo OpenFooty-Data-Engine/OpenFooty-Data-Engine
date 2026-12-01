@@ -53,6 +53,8 @@ def schedule_registry(**changes):
         "retrieved_at_utc": "2026-11-29T17:30:00Z",
         "payload_sha256": "b" * 64,
         "retained_artifact_ref": "artifact:official-schedule:123",
+        "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
+        "kickoff_timezone": "Europe/London", "kickoff_at_utc": None,
         "reviewer_id": "reviewer-1", "reviewed_at_utc": NOW,
     }
     return {
@@ -129,9 +131,46 @@ def test_schedule_evidence_requires_its_own_source_provenance():
 
 
 def test_missing_timezone_never_infers_utc():
-    row = assess(row=fixture(kickoff_timezone=""))["records"][0]
+    row = assess(evidence=schedule_registry(kickoff_timezone=None))["records"][0]
     assert row["kickoff_at_utc"] is None
     assert row["kickoff_evidence_status"] == "kickoff_timezone_missing"
+    assert row["prediction_ready"] is False
+
+
+def test_authoritative_schedule_timezone_can_complete_source_row_with_missing_timezone():
+    row = assess(row=fixture(kickoff_timezone=""))["records"][0]
+    assert row["kickoff_at_utc"] == "2026-11-30T19:00:00Z"
+    assert row["kickoff_evidence_status"] == "exact"
+    assert row["prediction_ready"] is True
+
+
+def test_source_kickoff_disagreement_with_reviewed_schedule_blocks_readiness():
+    row = assess(row=fixture(kickoff_time_local="20:00"))["records"][0]
+    assert row["kickoff_evidence_status"] == "kickoff_source_schedule_conflict"
+    assert row["schedule_confirmation_status"] == "conflicted"
+    assert "source_fixture_kickoff_disagrees_with_reviewed_schedule" in row["blockers"]
+    assert row["prediction_ready"] is False
+
+
+def test_exact_schedule_utc_offset_is_normalized_and_can_resolve_local_time():
+    row = assess(
+        row=fixture(kickoff_date="2026-07-01", kickoff_time_local="20:00"),
+        evidence=schedule_registry(
+            kickoff_date="2026-07-01", kickoff_time_local="20:00",
+            kickoff_timezone="Europe/London", kickoff_at_utc="2026-07-01T19:00:00+00:00",
+        ),
+    )["records"][0]
+    assert row["kickoff_at_utc"] == "2026-07-01T19:00:00Z"
+    assert row["kickoff_evidence_status"] == "exact"
+    assert row["prediction_ready"] is True
+
+
+def test_schedule_exact_utc_conflicting_with_its_local_fields_is_blocked():
+    row = assess(evidence=schedule_registry(
+        kickoff_at_utc="2026-11-30T20:00:00Z"
+    ))["records"][0]
+    assert row["kickoff_at_utc"] is None
+    assert row["kickoff_evidence_status"] == "kickoff_schedule_utc_conflicts_with_local"
     assert row["prediction_ready"] is False
 
 
@@ -165,20 +204,20 @@ def test_non_scheduled_lifecycle_is_preserved_and_explicitly_blocked(source_stat
 
 
 def test_ambiguous_daylight_saving_kickoff_is_not_guessed():
-    row = assess(row=fixture(
-        kickoff_date="2026-10-25", kickoff_time_local="01:30",
-        kickoff_timezone="Europe/London",
-    ))["records"][0]
+    row = assess(
+        row=fixture(kickoff_date="2026-10-25", kickoff_time_local="01:30"),
+        evidence=schedule_registry(kickoff_date="2026-10-25", kickoff_time_local="01:30"),
+    )["records"][0]
     assert row["kickoff_at_utc"] is None
     assert row["kickoff_evidence_status"] == "kickoff_local_time_ambiguous"
     assert row["prediction_ready"] is False
 
 
 def test_nonexistent_daylight_saving_kickoff_is_not_guessed():
-    row = assess(row=fixture(
-        kickoff_date="2026-03-29", kickoff_time_local="01:30",
-        kickoff_timezone="Europe/London",
-    ))["records"][0]
+    row = assess(
+        row=fixture(kickoff_date="2026-03-29", kickoff_time_local="01:30"),
+        evidence=schedule_registry(kickoff_date="2026-03-29", kickoff_time_local="01:30"),
+    )["records"][0]
     assert row["kickoff_at_utc"] is None
     assert row["kickoff_evidence_status"] == "kickoff_local_time_nonexistent"
     assert row["prediction_ready"] is False
