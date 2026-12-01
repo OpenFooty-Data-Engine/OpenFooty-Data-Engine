@@ -9,9 +9,12 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
+from .adapters.fpl_availability import VALID_CHANCES, VALID_STATUSES
 
-KNOWN_STATUS_CODES = {"a", "d", "i", "s", "u"}
-CHANCE_VALUES = {0, 25, 50, 75, 100}
+
+# Keep the offline timeline validator aligned with the source adapter vocabulary.
+KNOWN_STATUS_CODES = VALID_STATUSES
+CHANCE_VALUES = VALID_CHANCES
 
 
 def _parse_utc(value: str | None) -> datetime | None:
