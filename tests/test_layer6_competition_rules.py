@@ -7,7 +7,8 @@ from openfooty.layer6_competition_rules import (
     classify_segunda_suspended_match,
     classify_segunda_table_scope,
     rank_segunda_multi_club_tie,
-    rank_segunda_two_club_tie,\n    rank_dfl_two_club_tie,
+    rank_segunda_two_club_tie,
+    rank_dfl_two_club_tie,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -196,10 +197,6 @@ class SegundaEventAndScopeTests(unittest.TestCase):
         self.assertIsNone(result["table_scope"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class DFLTwoClubTieTests(unittest.TestCase):
     def test_live_table_uses_goal_difference_then_goals_scored(self):
         result = rank_dfl_two_club_tie(
@@ -294,6 +291,9 @@ class DFLTwoClubTieTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "UNKNOWN_CLASSIFICATION_STAGE")
 
+
+if __name__ == "__main__":
+    unittest.main()
 
 if __name__ == "__main__":
     unittest.main()
