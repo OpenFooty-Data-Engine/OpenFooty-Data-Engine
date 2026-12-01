@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 
+import pytest
+
 from openfooty.prediction_feature_bundle_v1 import (
     PredictionFeatureBundleError,
     build_prediction_feature_bundle_v1,
