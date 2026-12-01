@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "audit_id": "layer6-deduction-postponement-evidence-triage-2026-12-01",
+  "generated_at_utc_date": "2026-12-01",
+  "scope": {
+    "mode": "OFFLINE_RETAINED_EVIDENCE_ONLY",
+    "provider_requests": 0,
+    "new_source_retrieval": 0,
+    "competitions_reviewed": 13,
+    "standings_snapshots_reviewed": 13,
+    "standings_rows_in_scope": 282
+  },
+  "decision": "PARTIAL_EVIDENCE_TRIAGE_COMPLETE",
+  "points_deduction_findings": [
+    {
+      "id": "serie-b-juve-stabia-2026-27",
+      "competition": "Serie B",
+      "season": "2026/27",
+      "team": "Juve Stabia",
+      "event_type": "OFFICIAL_POINTS_DEDUCTION",
+      "deduction_points": 4,
+      "official_evidence": "Lega B official 2026/27 table captured 2026-11-27; the table marks Juve Stabia with a four-point deduction.",
+      "provider_comparison": "DataSportsAPI and official table both report 12 points; all 20 rows and 180 compared field values are exact.",
+      "status": "EXPLICIT_EVENT_PRESERVED_AND_ROW_MATCHES",
+      "source_report": "docs/verification/DATASPORTSAPI_SERIE_B_STANDINGS_OFFICIAL_2026-11-27.md",
+      "machine_report": "data/verification/datasportsapi_serie_b_standings_official_2026-11-27.json",
+      "limitations": [
+        "Official page did not expose a precise as-of timestamp.",
+        "The source documents the deduction amount but the retained comparison does not include the underlying disciplinary decision."
+      ]
+    },
+    {
+      "id": "legacy-second-four-point-arithmetic-difference",
+      "competition": null,
+      "season": null,
+      "team": null,
+      "event_type": "UNIDENTIFIED_LEGACY_DEDUCTION_REFERENCE",
+      "deduction_points": 4,
+      "official_evidence": null,
+      "provider_comparison": null,
+      "status": "UNRESOLVED_NOT_IDENTIFIABLE_FROM_RETAINED_SUMMARY",
+      "source_report": "docs/verification/LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md",
+      "machine_report": "data/verification/layer6_standings_validation_update_2026-11-29.json",
+      "limitations": [
+        "The legacy report says two four-point arithmetic differences have provider deduction notes but does not identify both teams, competitions, seasons, source decisions or row-level references.",
+        "The Juve Stabia record is a separately named official deduction case; it must not be assumed to be the second legacy discrepancy without row-level linkage."
+      ]
+    }
+  ],
+  "competition_rule_distinctions": [
+    {
+      "competition_scope": ["Bundesliga", "2. Bundesliga"],
+      "season": "2026/27",
+      "rule": "DFL §2(3)(d) describes 2-0 treatment for matches subsequently awarded and for missed matches of a suspended club.",
+      "classification": "MATCH_RESULT_AWARD_NOT_GENERAL_TABLE_POINTS_DEDUCTION",
+      "postponement_rule_status": "NOT_ADJUDICATED_BY_RETAINED_DFL_TIE_BREAK_CLAUSE"
+    },
+    {
+      "competition_scope": ["Primera División", "Segunda División"],
+      "season": "2026/27",
+      "rule": "RFEF Circular 84 Articles 11/18 treat exclusion after two non-appearances (except force majeure) or withdrawal as non-participation, last place and zero points.",
+      "classification": "EXCLUSION_OR_WITHDRAWAL_CONSEQUENCE_NOT_GENERAL_DISCRETIONARY_DEDUCTION",
+      "postponement_rule_status": "ARTICLE_31_SUSPENDED_MATCH_CONTINUATION_WITHIN_24_HOURS_IF_CAUSE_ENDS_ELSE_LALIGA_SETS_NEW_DATE"
+    },
+    {
+      "competition_scope": ["UEFA Europa League", "UEFA Conference League"],
+      "season": "2026/27",
+      "rule": "UEFA Article 18 disciplinary points are used as a final league-phase tie-break criterion; yellow card 1, red card 3, second-yellow dismissal 3.",
+      "classification": "DISCIPLINARY_TIE_BREAK_POINTS_NOT_LEAGUE_TABLE_POINTS_DEDUCTION",
+      "postponement_rule_status": "ARTICLES_27_AND_28_DEFINE_RESCHEDULING_AND_SUSPENDED_MATCH_COMPLETION"
+    },
+    {
+      "competition_scope": ["Serie A"],
+      "season": "2026/27",
+      "rule": "The retained Section 9 extraction concerns final classification and does not establish a general points-deduction schedule.",
+      "classification": "NO_GENERAL_DEDUCTION_RULE_ESTABLISHED_BY_RETAINED_SECTION",
+      "postponement_rule_status": "NOT_ESTABLISHED_BY_RETAINED_SECTION_9"
+    }
+  ],
+  "postponement_findings": [
+    {
+      "id": "datasportsapi-recent-sample-postponed-records",
+      "competition_scope": "Multi-competition sample",
+      "season_scope": "Not enumerated in retained summary",
+      "observation": "The retained 27 November recent-result qualification summary reports 75 DataSportsAPI target rows: 66 explicitly finished with scores and 9 explicitly postponed.",
+      "status": "COUNT_CONFIRMED_ROW_IDENTITIES_NOT_PRESENT_IN_THIS_STANDINGS_AUDIT",
+      "limitations": [
+        "The nine postponed observations belong to a recent-fixture/result sample, not the 13-table standings snapshot.",
+        "The retained summary does not provide the nine fixture IDs or competition/team mapping in the cited excerpt.",
+        "No postponed fixture is assumed to have changed a standings row without dated official results and an as-of reconstruction."
+      ]
+    },
+    {
+      "id": "laliga-rayo-athletic-reschedule-2026",
+      "competition": "La Liga",
+      "season": "2026/27",
+      "fixture": "Rayo Vallecano vs Athletic Club",
+      "original_slot": "2026-10-10",
+      "rescheduled_date": "2026-12-09",
+      "status": "OFFICIAL_RESCHEDULE_RECORDED_PROVIDER_OBSERVATION_QUARANTINED",
+      "evidence": "The official Spanish LALIGA matchday page listed the original 10 October slot; the current English LALIGA page showed the fixture rescheduled to 9 December. The OpenLigaDB observation on 9 December paired Rayo Vallecano with AFC Ajax and was excluded as contaminated.",
+      "limitations": [
+        "This is a fixture identity/date audit, not a standings-point impact adjudication.",
+        "No provider record, canonical fixture, score, standings, training input or prediction input was changed or promoted."
+      ],
+      "source_report": "docs/OPENLIGADB_LALIGA_KICKOFF_AUDIT_BATCH_8_2026-11-17.md"
+    }
+  ],
+  "remaining_blockers": [
+    "Identify both teams and exact retained row-level references for the two legacy four-point arithmetic differences.",
+    "Obtain competition-specific official deduction decisions where a table note is insufficient to establish event date/effective matchday.",
+    "Map the nine postponed DataSportsAPI observations to fixture IDs, competitions, teams and official reschedule/completion states from already retained artifacts.",
+    "Reconstruct standings as-of each relevant snapshot cutoff from dated official results; do not use current tables as historical truth.",
+    "Complete official postponement rules for competitions still marked NOT_VERIFIED and retain publisher as-of timestamps where available.",
+    "Keep DataSportsAPI upstream publisher identity and official table as-of timestamps unresolved until direct evidence exists."
+  ],
+  "safeguards": {
+    "raw_observations_modified": false,
+    "canonical_standings_written": false,
+    "source_promoted": false,
+    "feature_activated": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false,
+    "imputation_performed": false
+  }
+}
