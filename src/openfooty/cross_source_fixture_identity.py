@@ -135,7 +135,7 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
                 or not isinstance(reviewers, list)
                 or len(reviewers) < 2
                 or any(not isinstance(item, str) or not item.strip() for item in reviewers)
-                or len(set(reviewers)) != len(reviewers)
+                or len({item.strip() for item in reviewers}) != len(reviewers)
             ):
                 raise CrossSourceFixtureIdentityError(
                     f"{label} approved link requires two distinct reviewers and evidence"
