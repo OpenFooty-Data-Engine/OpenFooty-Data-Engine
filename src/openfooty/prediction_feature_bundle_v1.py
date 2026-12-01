@@ -15,6 +15,10 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from openfooty.cross_source_fixture_identity import (
+    CrossSourceFixtureIdentityError,
+    validate_cross_source_fixture_identity,
+)
 from openfooty.prediction_contract_v2 import validate_prediction_response_v2
 
 CONTRACT_SCHEMAS = {
@@ -255,6 +259,7 @@ def build_prediction_feature_bundle_v1(
     *,
     contracts_dir: str | Path | None = None,
     contract_wrappers: Mapping[str, Any] | None = None,
+    cross_source_identity_registry: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build and schema-validate the companion bundle from retained contract files."""
     if not isinstance(response, Mapping):
@@ -271,6 +276,18 @@ def build_prediction_feature_bundle_v1(
     available = validated_response.get("response_status") == "DATA_AVAILABLE" and fixture is not None
     root = Path(__file__).resolve().parents[2]
     schema_dir = root / "contracts"
+    registry_path = root / "data" / "identity" / "cross_source_fixture_identity.v1.snapshot.json"
+    try:
+        if cross_source_identity_registry is None:
+            cross_source_identity_registry = json.loads(
+                registry_path.read_text(encoding="utf-8")
+            )
+        cross_source_identity_registry = dict(cross_source_identity_registry)
+        validate_cross_source_fixture_identity(cross_source_identity_registry)
+    except (OSError, json.JSONDecodeError, TypeError, CrossSourceFixtureIdentityError) as error:
+        raise PredictionFeatureBundleError(
+            f"Cross-source fixture identity registry is invalid or unavailable: {error}"
+        ) from error
     wrappers = dict(contract_wrappers or {})
     if contracts_dir is not None and fixture and fixture.get("fixture_id"):
         folder = Path(contracts_dir) / str(fixture["fixture_id"])
@@ -296,6 +313,7 @@ def build_prediction_feature_bundle_v1(
         "response_status": validated_response["response_status"],
         "bundle_status": "BUNDLE_AVAILABLE" if available else "BLOCKED_RESPONSE",
         "fixture_identity": fixture if available else None,
+        "cross_source_fixture_identity_registry": cross_source_identity_registry,
         "contracts": entries,
     }
     bundle["bundle_sha256"] = _sha256(bundle)
@@ -312,11 +330,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--response-json", required=True)
     parser.add_argument("--contracts-dir", default="data/prediction_feature_contracts")
+    parser.add_argument("--cross-source-identity-registry")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     response = json.loads(Path(args.response_json).read_text(encoding="utf-8"))
+    registry = (
+        json.loads(Path(args.cross_source_identity_registry).read_text(encoding="utf-8"))
+        if args.cross_source_identity_registry else None
+    )
     bundle = build_prediction_feature_bundle_v1(
-        response, contracts_dir=args.contracts_dir
+        response, contracts_dir=args.contracts_dir,
+        cross_source_identity_registry=registry,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -324,6 +348,7 @@ def main() -> int:
     print(json.dumps({
         "bundle_status": bundle["bundle_status"],
         "bundle_sha256": bundle["bundle_sha256"],
+        "cross_source_identity_link_count": len(bundle["cross_source_fixture_identity_registry"]["links"]),
         "contract_statuses": {
             name: entry["status"] for name, entry in bundle["contracts"].items()
         },
