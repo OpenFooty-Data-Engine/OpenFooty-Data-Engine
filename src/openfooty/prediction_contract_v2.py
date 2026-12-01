@@ -79,10 +79,15 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             raise PredictionContractV2Error("selection_ready contradicts fixture evidence fields")
     home_away = response.get("home_away_evidence")
     if home_away is not None:
-        from .home_away_evidence import validate_home_away_performance_evidence
-
         try:
-            validate_home_away_performance_evidence(home_away)
+            if home_away.get("feature_version") == "home-away-performance-evidence-v2":
+                from .home_away_evidence_v2 import validate_home_away_performance_evidence_v2
+
+                validate_home_away_performance_evidence_v2(home_away)
+            else:
+                from .home_away_evidence import validate_home_away_performance_evidence
+
+                validate_home_away_performance_evidence(home_away)
         except ValueError as error:
             raise PredictionContractV2Error(f"home/away evidence is invalid: {error}") from error
         if not isinstance(fixture, dict):
