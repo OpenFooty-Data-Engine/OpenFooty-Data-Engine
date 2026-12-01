@@ -251,8 +251,13 @@ def build_prediction_feature_bundle_v1(
     """Build and schema-validate the companion bundle from retained contract files."""
     if not isinstance(response, Mapping):
         raise PredictionFeatureBundleError("v2 response must be an object.")
-    validated_response = validate_prediction_response_v2(dict(response))
-    if not isinstance(validated_response.get("request_correlation_id"), str) or not validated_response.get("request_correlation_id"):
+    # The validator returns a validation summary, not the original response.
+    validate_prediction_response_v2(dict(response))
+    validated_response = dict(response)
+    if (
+        not isinstance(validated_response.get("request_correlation_id"), str)
+        or not validated_response.get("request_correlation_id")
+    ):
         raise PredictionFeatureBundleError("v2 response requires a request_correlation_id.")
     fixture = _fixture_identity(validated_response)
     available = validated_response.get("response_status") == "DATA_AVAILABLE" and fixture is not None
