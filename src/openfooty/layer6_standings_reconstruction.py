@@ -147,6 +147,7 @@ def reconstruct_standings_asof(
 
     seen: set[str] = set()
     included: list[str] = []
+    opponents: dict[str, list[str]] = {team_id: [] for team_id in team_map}
     excluded: list[dict[str, Any]] = []
     for match in matches:
         if not isinstance(match, dict):
@@ -197,6 +198,8 @@ def reconstruct_standings_asof(
         _apply_match(stats[home_id]["home"], home_goals, away_goals)
         _apply_match(stats[away_id]["overall"], away_goals, home_goals)
         _apply_match(stats[away_id]["away"], away_goals, home_goals)
+        opponents[home_id].append(away_id)
+        opponents[away_id].append(home_id)
         included.append(fixture_id)
 
     points_valid = (
@@ -254,6 +257,40 @@ def reconstruct_standings_asof(
         and deduction_result["model_feature_eligible"]
         and not excluded
     )
+    row_by_team = {row["team_id"]: row for row in rows}
+    for row in rows:
+        opponent_ids = sorted(opponents[row["team_id"]])
+        if not fully_reconciled:
+            row["opponent_strength_status"] = "NOT_COMPUTED_REQUIRES_COMPLETE_VALIDATED_TABLE"
+            continue
+        opponent_rows = [row_by_team[opponent_id] for opponent_id in opponent_ids]
+        if not opponent_rows or any(
+            opponent["points"] is None or opponent["overall"]["played"] <= 0
+            for opponent in opponent_rows
+        ):
+            row["opponent_strength_status"] = "INSUFFICIENT_OPPONENT_HISTORY"
+            continue
+        rates = [
+            opponent["points"] / opponent["overall"]["played"]
+            for opponent in opponent_rows
+        ]
+        row["opponent_strength"] = {
+            "method": "MEAN_OPPONENT_POINTS_PER_MATCH",
+            "opponent_match_count": len(opponent_ids),
+            "unique_opponent_count": len(set(opponent_ids)),
+            "opponent_team_ids": opponent_ids,
+            "mean_opponent_points_per_match": round(sum(rates) / len(rates), 6),
+        }
+        row["opponent_strength_status"] = "MEAN_OPPONENT_POINTS_PER_MATCH"
+    opponent_strength_status = (
+        "NOT_COMPUTED_REQUIRES_COMPLETE_VALIDATED_TABLE"
+        if not fully_reconciled
+        else (
+            "COMPUTED_FOR_ALL_TEAMS"
+            if all(row["opponent_strength"] is not None for row in rows)
+            else "PARTIAL_INSUFFICIENT_OPPONENT_HISTORY"
+        )
+    )
     return {
         "contract_version": "openfooty-standings-reconstruction-v1",
         "competition": competition, "season": season,
@@ -273,7 +310,7 @@ def reconstruct_standings_asof(
         "applied_events": deduction_result["applied_events"] if deduction_result else [],
         "excluded_events": deduction_result["excluded_events"] if deduction_result else [],
         "table_ranking_status": "NOT_APPLIED_OFFICIAL_COMPETITION_RULE_REQUIRED",
-        "opponent_strength_status": "NOT_COMPUTED_REQUIRES_COMPLETE_VALIDATED_TABLE",
+        "opponent_strength_status": opponent_strength_status,
         "standings_status": "RECONSTRUCTED_WITH_UNRESOLVED_EVIDENCE",
         "reconciliation_status": "RESULTS_AND_POINTS_RECONCILED" if fully_reconciled else "INCOMPLETE_EVIDENCE_OR_EXCLUSIONS",
         "canonical_standings_eligible": False,
