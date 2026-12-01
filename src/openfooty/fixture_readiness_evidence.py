@@ -120,8 +120,8 @@ def build_fixture_readiness_assessment(
 ) -> dict[str, Any]:
     """Assess lifecycle, kickoff, provenance and freshness as separate evidence axes."""
     now = _utc(generated_at_utc, "assessment", "generated_at_utc")
-    if isinstance(freshness_limit_hours, bool) or not isinstance(freshness_limit_hours, (int, float)) or freshness_limit_hours <= 0:
-        raise FixtureReadinessError("freshness_limit_hours must be a positive number")
+    if isinstance(freshness_limit_hours, bool) or not isinstance(freshness_limit_hours, (int, float)) or freshness_limit_hours != 24:
+        raise FixtureReadinessError("freshness_limit_hours must equal the approved ADP-01 value of 24 hours")
     if canonical_fixture_projection.get("projection_version") != "openfooty-canonical-fixture-projection-v1":
         raise FixtureReadinessError("unsupported canonical fixture projection version")
     validate_schedule_evidence_registry(schedule_evidence_registry)
