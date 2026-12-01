@@ -6,12 +6,94 @@
     "mode": "OFFLINE_RETAINED_EVIDENCE_ONLY",
     "provider_requests": 0,
     "new_source_retrieval": 0,
-    "competitions_reviewed": 13,
     "standings_snapshots_reviewed": 13,
-    "standings_rows_in_scope": 282
+    "standings_rows_in_scope": 282,
+    "historical_archive": "11footy-2026-11-10",
+    "historical_standings_rows": 960
   },
-  "decision": "PARTIAL_EVIDENCE_TRIAGE_COMPLETE",
+  "decision": "ROW_LEVEL_EVENT_IDENTIFICATION_COMPLETE_OFFICIAL_IMPACT_ADJUDICATION_PARTIAL",
   "points_deduction_findings": [
+    {
+      "id": "11footy-everton-2023-24",
+      "competition": "Premier League",
+      "season": "2023/24",
+      "team": "Everton",
+      "provider_team_id": "559",
+      "event_type": "SIGNED_DEDUCTION_LEDGER_EVENTS",
+      "ledger_events": [
+        {
+          "points_delta_to_deducted_total": 10,
+          "effective_on": "2023-11-17"
+        },
+        {
+          "points_delta_to_deducted_total": -4,
+          "effective_on": "2024-02-26"
+        },
+        {
+          "points_delta_to_deducted_total": 2,
+          "effective_on": "2024-04-08"
+        }
+      ],
+      "net_points_deducted": 8,
+      "final_standings_row": {
+        "after_matchday": 38,
+        "played": 38,
+        "wins": 13,
+        "draws": 9,
+        "losses": 16,
+        "points_deducted": 8,
+        "points": 40
+      },
+      "arithmetic_check": {
+        "earned_points_before_deduction": 48,
+        "net_deduction": 8,
+        "reported_points": 40,
+        "exact": true
+      },
+      "status": "ROW_LEDGER_AND_FINAL_TABLE_ARITHMETIC_RECONCILE",
+      "source": "11footy retained release archive; points_deductions.csv and standings.csv",
+      "limitations": [
+        "This is a retained third-party dataset event ledger, not the underlying Premier League disciplinary decisions.",
+        "The signed event interpretation is inferred from the cumulative points_deducted field and final standings arithmetic; no external disciplinary decision was retrieved.",
+        "The source archive's per-record upstream lineage remains unresolved."
+      ]
+    },
+    {
+      "id": "11footy-nottingham-forest-2023-24",
+      "competition": "Premier League",
+      "season": "2023/24",
+      "team": "Nottingham Forest",
+      "provider_team_id": "648",
+      "event_type": "SIGNED_DEDUCTION_LEDGER_EVENT",
+      "ledger_events": [
+        {
+          "points_delta_to_deducted_total": 4,
+          "effective_on": "2024-03-18"
+        }
+      ],
+      "net_points_deducted": 4,
+      "final_standings_row": {
+        "after_matchday": 38,
+        "played": 38,
+        "wins": 9,
+        "draws": 9,
+        "losses": 20,
+        "points_deducted": 4,
+        "points": 32
+      },
+      "arithmetic_check": {
+        "earned_points_before_deduction": 36,
+        "net_deduction": 4,
+        "reported_points": 32,
+        "exact": true
+      },
+      "status": "ROW_LEDGER_AND_FINAL_TABLE_ARITHMETIC_RECONCILE",
+      "source": "11footy retained release archive; points_deductions.csv and standings.csv",
+      "limitations": [
+        "This is a retained third-party dataset event ledger, not the underlying Premier League disciplinary decision.",
+        "The source archive's per-record upstream lineage remains unresolved."
+      ]
+    },
     {
       "id": "serie-b-juve-stabia-2026-27",
       "competition": "Serie B",
@@ -19,58 +101,62 @@
       "team": "Juve Stabia",
       "event_type": "OFFICIAL_POINTS_DEDUCTION",
       "deduction_points": 4,
-      "official_evidence": "Lega B official 2026/27 table captured 2026-11-27; the table marks Juve Stabia with a four-point deduction.",
+      "official_evidence": "Lega B official 2026/27 table captured 2026-11-27 marks Juve Stabia with a four-point deduction.",
       "provider_comparison": "DataSportsAPI and official table both report 12 points; all 20 rows and 180 compared field values are exact.",
       "status": "EXPLICIT_EVENT_PRESERVED_AND_ROW_MATCHES",
       "source_report": "docs/verification/DATASPORTSAPI_SERIE_B_STANDINGS_OFFICIAL_2026-11-27.md",
       "machine_report": "data/verification/datasportsapi_serie_b_standings_official_2026-11-27.json",
       "limitations": [
         "Official page did not expose a precise as-of timestamp.",
-        "The source documents the deduction amount but the retained comparison does not include the underlying disciplinary decision."
-      ]
-    },
-    {
-      "id": "legacy-second-four-point-arithmetic-difference",
-      "competition": null,
-      "season": null,
-      "team": null,
-      "event_type": "UNIDENTIFIED_LEGACY_DEDUCTION_REFERENCE",
-      "deduction_points": 4,
-      "official_evidence": null,
-      "provider_comparison": null,
-      "status": "UNRESOLVED_NOT_IDENTIFIABLE_FROM_RETAINED_SUMMARY",
-      "source_report": "docs/verification/LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md",
-      "machine_report": "data/verification/layer6_standings_validation_update_2026-11-29.json",
-      "limitations": [
-        "The legacy report says two four-point arithmetic differences have provider deduction notes but does not identify both teams, competitions, seasons, source decisions or row-level references.",
-        "The Juve Stabia record is a separately named official deduction case; it must not be assumed to be the second legacy discrepancy without row-level linkage."
+        "Underlying disciplinary decision is not in the retained comparison."
       ]
     }
   ],
+  "deduction_source_integrity": {
+    "artifact_run_id": 44360660655,
+    "artifact_id": 14453619765,
+    "artifact_name": "11footy-release-integrity-11footy-2026-11-10-44360660655",
+    "release_archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "points_deductions_csv_sha256": "7eff384ab975ce2bc8e0674b0eff58e867186e60ce713279a9dc64e60015fde3",
+    "standings_csv_sha256": "b5bc429ec8f0d923ba91c96847d19b0d8c0896e5dbcbacc8d5f2626b1dd43d37",
+    "teams_csv_sha256": "d8ab15a44fec2ab4d2158e034362b13e6c5ecd83abda1536cf477f50f2b7f7cb",
+    "release_manifest_match": true
+  },
   "competition_rule_distinctions": [
     {
-      "competition_scope": ["Bundesliga", "2. Bundesliga"],
+      "competition_scope": [
+        "Bundesliga",
+        "2. Bundesliga"
+      ],
       "season": "2026/27",
       "rule": "DFL §2(3)(d) describes 2-0 treatment for matches subsequently awarded and for missed matches of a suspended club.",
       "classification": "MATCH_RESULT_AWARD_NOT_GENERAL_TABLE_POINTS_DEDUCTION",
       "postponement_rule_status": "NOT_ADJUDICATED_BY_RETAINED_DFL_TIE_BREAK_CLAUSE"
     },
     {
-      "competition_scope": ["Primera División", "Segunda División"],
+      "competition_scope": [
+        "Primera División",
+        "Segunda División"
+      ],
       "season": "2026/27",
       "rule": "RFEF Circular 84 Articles 11/18 treat exclusion after two non-appearances (except force majeure) or withdrawal as non-participation, last place and zero points.",
       "classification": "EXCLUSION_OR_WITHDRAWAL_CONSEQUENCE_NOT_GENERAL_DISCRETIONARY_DEDUCTION",
       "postponement_rule_status": "ARTICLE_31_SUSPENDED_MATCH_CONTINUATION_WITHIN_24_HOURS_IF_CAUSE_ENDS_ELSE_LALIGA_SETS_NEW_DATE"
     },
     {
-      "competition_scope": ["UEFA Europa League", "UEFA Conference League"],
+      "competition_scope": [
+        "UEFA Europa League",
+        "UEFA Conference League"
+      ],
       "season": "2026/27",
       "rule": "UEFA Article 18 disciplinary points are used as a final league-phase tie-break criterion; yellow card 1, red card 3, second-yellow dismissal 3.",
       "classification": "DISCIPLINARY_TIE_BREAK_POINTS_NOT_LEAGUE_TABLE_POINTS_DEDUCTION",
       "postponement_rule_status": "ARTICLES_27_AND_28_DEFINE_RESCHEDULING_AND_SUSPENDED_MATCH_COMPLETION"
     },
     {
-      "competition_scope": ["Serie A"],
+      "competition_scope": [
+        "Serie A"
+      ],
       "season": "2026/27",
       "rule": "The retained Section 9 extraction concerns final classification and does not establish a general points-deduction schedule.",
       "classification": "NO_GENERAL_DEDUCTION_RULE_ESTABLISHED_BY_RETAINED_SECTION",
@@ -79,15 +165,78 @@
   ],
   "postponement_findings": [
     {
-      "id": "datasportsapi-recent-sample-postponed-records",
-      "competition_scope": "Multi-competition sample",
-      "season_scope": "Not enumerated in retained summary",
-      "observation": "The retained 27 November recent-result qualification summary reports 75 DataSportsAPI target rows: 66 explicitly finished with scores and 9 explicitly postponed.",
-      "status": "COUNT_CONFIRMED_ROW_IDENTITIES_NOT_PRESENT_IN_THIS_STANDINGS_AUDIT",
+      "id": "datasportsapi-nine-target-postponements-2026-11-20",
+      "competition": "Saudi Pro League",
+      "season": "2026/27",
+      "provider_competition_id": "195250",
+      "original_kickoff_utc": "2026-11-20T17:00:00Z",
+      "status": "postponed",
+      "score": null,
+      "fixture_count": 9,
+      "fixtures": [
+        {
+          "provider_event_id": "970327",
+          "home": "Al-Ahli",
+          "away": "Al Faisaly"
+        },
+        {
+          "provider_event_id": "970338",
+          "home": "Al-Hilal",
+          "away": "Diriyah"
+        },
+        {
+          "provider_event_id": "970339",
+          "home": "Al-Fayha",
+          "away": "Al-Fateh"
+        },
+        {
+          "provider_event_id": "970348",
+          "home": "Al-Riyadh",
+          "away": "Al-Hazem"
+        },
+        {
+          "provider_event_id": "970349",
+          "home": "Al-Khaleej",
+          "away": "Al-Ittihad"
+        },
+        {
+          "provider_event_id": "970350",
+          "home": "Al-Nassr",
+          "away": "Al-Qadsiah"
+        },
+        {
+          "provider_event_id": "970354",
+          "home": "Neom SC",
+          "away": "Al-Kholood"
+        },
+        {
+          "provider_event_id": "970355",
+          "home": "Al-Taawoun",
+          "away": "Abha"
+        },
+        {
+          "provider_event_id": "970356",
+          "home": "Al-Shabab",
+          "away": "Al-Ettifaq"
+        }
+      ],
+      "qualification_context": {
+        "recent_target_score_pair_rows": 75,
+        "finished_with_scores": 66,
+        "postponed": 9,
+        "additional_target_notstarted_rows": 64
+      },
+      "status_assessment": "ALL_NINE_ROW_IDENTITIES_RECOVERED_PROVIDER_STATUS_POSTPONED_OFFICIAL_RESCHEDULE_NOT_VERIFIED",
+      "source": {
+        "workflow_run_id": 45939359065,
+        "artifact_id": 15172465291,
+        "raw_path": "qualification_bundle.zip/datasports_2026-11-20_p0.raw",
+        "raw_sha256": "df547a0f0e8cb785edb9ba472a60d8a956bfd368dc1a4a6608fe34f92d1fa8a7",
+        "qualification_report_sha256": "b46c706e4dc3f378196a940d2928b6ce8d02b32a0d3711ad721fe3ba2d5ae9db"
+      },
       "limitations": [
-        "The nine postponed observations belong to a recent-fixture/result sample, not the 13-table standings snapshot.",
-        "The retained summary does not provide the nine fixture IDs or competition/team mapping in the cited excerpt.",
-        "No postponed fixture is assumed to have changed a standings row without dated official results and an as-of reconstruction."
+        "The retained provider response establishes provider lifecycle status only; no official rescheduled dates or completed results are included in this evidence package.",
+        "No standings impact is inferred without official match outcomes and a standings as-of reconstruction."
       ]
     },
     {
@@ -100,16 +249,15 @@
       "status": "OFFICIAL_RESCHEDULE_RECORDED_PROVIDER_OBSERVATION_QUARANTINED",
       "evidence": "The official Spanish LALIGA matchday page listed the original 10 October slot; the current English LALIGA page showed the fixture rescheduled to 9 December. The OpenLigaDB observation on 9 December paired Rayo Vallecano with AFC Ajax and was excluded as contaminated.",
       "limitations": [
-        "This is a fixture identity/date audit, not a standings-point impact adjudication.",
+        "This is a fixture identity/date audit, not evidence of standings-point impact.",
         "No provider record, canonical fixture, score, standings, training input or prediction input was changed or promoted."
       ],
       "source_report": "docs/OPENLIGADB_LALIGA_KICKOFF_AUDIT_BATCH_8_2026-11-17.md"
     }
   ],
   "remaining_blockers": [
-    "Identify both teams and exact retained row-level references for the two legacy four-point arithmetic differences.",
-    "Obtain competition-specific official deduction decisions where a table note is insufficient to establish event date/effective matchday.",
-    "Map the nine postponed DataSportsAPI observations to fixture IDs, competitions, teams and official reschedule/completion states from already retained artifacts.",
+    "Retrieve or verify primary official disciplinary decisions for the Everton and Nottingham Forest 2023/24 events; the retained 11footy event ledger is not itself the governing-body decision.",
+    "Obtain official rescheduled dates and subsequent completed results for the nine Saudi Pro League postponed fixtures.",
     "Reconstruct standings as-of each relevant snapshot cutoff from dated official results; do not use current tables as historical truth.",
     "Complete official postponement rules for competitions still marked NOT_VERIFIED and retain publisher as-of timestamps where available.",
     "Keep DataSportsAPI upstream publisher identity and official table as-of timestamps unresolved until direct evidence exists."
