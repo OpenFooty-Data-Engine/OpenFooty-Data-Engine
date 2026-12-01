@@ -124,14 +124,22 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
         evidence = link.get("evidence_refs")
         if not isinstance(evidence, list) or any(not isinstance(item, str) or not item.strip() for item in evidence):
             raise CrossSourceFixtureIdentityError(f"{label}.evidence_refs must be an array of non-empty strings")
-        reviewer = link.get("reviewer_id")
+        reviewers = link.get("reviewer_ids")
         reviewed_at = link.get("reviewed_at_utc")
 
         if status == "approved":
             if decision != "EXACT_UTC_MATCH" or canonical_fixture_id is None:
                 raise CrossSourceFixtureIdentityError(f"{label} approved link requires exact kickoff and canonical fixture UUID")
-            if not evidence or not isinstance(reviewer, str) or not reviewer.strip():
-                raise CrossSourceFixtureIdentityError(f"{label} approved link requires evidence and reviewer")
+            if (
+                not evidence
+                or not isinstance(reviewers, list)
+                or len(reviewers) < 2
+                or any(not isinstance(item, str) or not item.strip() for item in reviewers)
+                or len(set(reviewers)) != len(reviewers)
+            ):
+                raise CrossSourceFixtureIdentityError(
+                    f"{label} approved link requires two distinct reviewers and evidence"
+                )
             _utc(reviewed_at, f"{label}.reviewed_at_utc")
             if canonical_fixture_id in seen_canonical_fixtures:
                 raise CrossSourceFixtureIdentityError(f"duplicate approved canonical fixture: {canonical_fixture_id}")
@@ -139,10 +147,10 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
         elif status == "candidate":
             if decision != "EXACT_UTC_MATCH" or canonical_fixture_id is not None:
                 raise CrossSourceFixtureIdentityError(f"{label} candidate must be exact-kickoff and have no canonical fixture ID")
-            if reviewer is not None or reviewed_at is not None:
+            if reviewers is not None or reviewed_at is not None:
                 raise CrossSourceFixtureIdentityError(f"{label} candidate cannot carry review metadata")
         else:
-            if canonical_fixture_id is not None or reviewer is not None or reviewed_at is not None:
+            if canonical_fixture_id is not None or reviewers is not None or reviewed_at is not None:
                 raise CrossSourceFixtureIdentityError(f"{label} blocked link cannot carry canonical fixture or review metadata")
             if decision == "EXACT_UTC_MATCH":
                 raise CrossSourceFixtureIdentityError(f"{label} exact match cannot be blocked without a recorded review reason")
