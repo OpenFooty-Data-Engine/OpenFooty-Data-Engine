@@ -230,7 +230,7 @@ def test_openligadb_history_uses_only_verified_regulation_model_feature_scores()
         result["source_record_id"] = f"past-{index}"
         model_features.append({
             "source_id": "openligadb", "source_record_id": f"past-{index}",
-            "model_feature_status": "completed",
+            "model_feature_status": "completed", "fixture_identity_status": "NOT_APPLICABLE",
             "model_feature_score_json": '{"home":3,"away":0,"result_type":"After90Minutes"}',
             "model_feature_correction_json": "null",
             "source_url": "https://example.org/model-features",
@@ -266,6 +266,38 @@ def test_openligadb_history_uses_only_verified_regulation_model_feature_scores()
     assert diagnostics == []
     assert invalid == []
 
+
+
+def test_openligadb_model_feature_with_known_wrong_fixture_identity_is_excluded():
+    fixtures, results = rows()
+    identity = registry()
+    for link_row in identity["source_links"]:
+        link_row["source_id"] = "openligadb"
+    model_features = []
+    for index, (fixture, result) in enumerate(zip(fixtures, results)):
+        fixture["source_id"] = "openligadb"
+        fixture["source_record_id"] = f"past-{index}"
+        result["source_id"] = "openligadb"
+        model_features.append({
+            "source_id": "openligadb", "source_record_id": f"past-{index}",
+            "model_feature_status": "completed",
+            "fixture_identity_status": "WRONG_LALIGA_FIXTURE_IDENTITY",
+            "model_feature_score_json": '{"home":2,"away":1,"result_type":"After90Minutes"}',
+            "model_feature_correction_json": "null",
+            "source_url": "https://example.org/model-features",
+            "retrieved_at_utc": NOW, "parser_version": "model-feature-test",
+            "record_hash": "b" * 64,
+        })
+    profile, diagnostics, _ = build_team_history_profile(
+        canonical_team_id=HOME, team_name="Home FC", source_id="openligadb",
+        competition_id=COMP, season_id=SEASON,
+        selected_kickoff_utc="2026-11-30T15:00:00Z",
+        fixtures=fixtures, results=results, statistics=[],
+        teams=[{"team_id": "home", "name": "Home FC"}, {"team_id": "away", "name": "Away FC"}],
+        team_registry=identity, model_feature_observations=model_features,
+    )
+    assert profile["history_match_count"] == 0
+    assert "history_openligadb_fixture_identity_not_verified" in diagnostics
 
 def test_openligadb_raw_final_score_is_not_used_without_model_feature_evidence():
     fixtures, results = rows()
