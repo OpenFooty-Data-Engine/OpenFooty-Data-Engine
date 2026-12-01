@@ -88,7 +88,7 @@ def test_review_queue_contains_only_pending_candidate_links_and_no_approvals():
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(queue)
 
-    assert queue["summary"]["candidate_count"] == 2
+    assert queue["summary"]["candidate_count"] == 1
     assert queue["summary"]["source_scope_group_count"] == 1
     assert queue["summary"]["review_decisions_made"] == 0
     assert queue["summary"]["identity_approvals_made"] == 0
@@ -149,7 +149,8 @@ def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals(
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(checked_in)
     assert checked_in == regenerated
-    assert checked_in["summary"]["candidate_count"] == 18
+    assert checked_in["summary"]["candidate_count"] == 1
+    assert [row["canonical_team_name"] for row in checked_in["records"]] == ["Bristol City FC"]
     assert checked_in["summary"]["source_scope_group_count"] == 2
     assert checked_in["summary"]["review_decisions_made"] == 0
     assert checked_in["summary"]["identity_approvals_made"] == 0
