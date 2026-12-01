@@ -1,6 +1,6 @@
 # OpenFooty + Football Prediction App — execution priorities
 
-**Updated:** 1 December 2026  
+**Updated:** 2 December 2026  
 **Purpose:** authoritative technical execution order for the coordinated two-repository project. This supersedes earlier priority checkpoints where they conflict.
 
 ## Governing rules
@@ -83,13 +83,31 @@ Remaining Layer 6 evidence limitations are not concealed by the technical comple
 
 ### P6 — Match statistics (Layer 7)
 
-1. Continue metric-specific official comparisons across competitions.
-2. Preserve provider-native field names, values, units, periods and numerator/denominator semantics.
-3. Keep xG definitions separate until model equivalence is demonstrated.
-4. Track exact, rounded, conflicting, missing and unverified metrics independently.
-5. Do not activate a metric from sample-size alone; verify definitions, scope, source lineage and pre-kickoff availability.
+**Technical status: COMPLETE for the retained offline evidence scope. Official-source lineage and semantic qualification remain open; no metric is approved for model use.**
 
-**Acceptance:** each activated feature has a stable definition, units, period, denominator, source lineage, chronology and reproducible comparison evidence.
+Completed technical work already present on main:
+
+- The retained official-comparison sample covers 11 fixtures across nine competitions and contains 75 metric comparison records: 63 exact, four rounded and eight conflicts.
+- The raw-lineage audit verifies all 11 raw response hashes and links 73 metric rows to raw evidence: 51 unique links and 22 ambiguous links. All ambiguous candidates are retained; no period or group is guessed.
+- The raw evidence linker preserves provider-native period, group key/name, metric key/name, kind, higher-is semantics, display strings, numeric values and ratio totals.
+- The metric-family coverage audit reproduces the retained denominators and inventories 17 metric families across the observed competitions.
+- The fail-closed comparison gate requires an explicit evidence-backed semantic mapping and exact metric key, period, group, unit, kind and home/away orientation. Ratio comparisons additionally require separate denominator-equivalence evidence and both numerator/denominator values.
+- Missing values remain missing; conflicts remain conflicts; explicit rounding tolerance is required. No implicit unit conversion, period inference, denominator inference or side swapping occurs.
+- xG remains excluded pending methodology equivalence; tacklesWon remains excluded unless its ratio denominator is established.
+- Offline regression tests cover raw hash validation, unique and ambiguous links, period-specific matching, missing raw records, conflict preservation, metric-family denominators and comparator behavior.
+
+**Acceptance:** the retained comparison and raw-lineage pipeline is reproducible, source-native semantics are preserved, and unresolved/missing/conflicting observations remain explicitly blocked. The latest main CI for commit `75d7292b8bb284241b58d7fe333184595d07eee2` passed the engine test workflow (1,648 tests plus 87 subtests) and Ruff.
+
+**Remaining evidence limitations (not technical pipeline failures):**
+
+- All 17 semantic families remain unapproved for model use.
+- Upstream DataSportsAPI publisher lineage and official-source independence remain unresolved.
+- 22 of 73 raw-item links remain ambiguous because the comparison evidence does not uniquely identify period/group; these must not be resolved by guessing.
+- Eight comparison conflicts and 13 scalar conflicts remain visible and unresolved.
+- Eight snapshot-summary/raw-item-count discrepancies remain flagged for historical artifacts; raw hashes and raw payloads are not rewritten.
+- No Layer 7 metric has been activated as a model feature. This completion does not make the app prediction-ready or authorize feature activation.
+
+**Evidence:** [Layer 7 completion review](verification/LAYER7_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md), [semantic registry](../data/verification/layer7_metric_semantic_registry_2026-11-30.json), [raw lineage audit](LAYER7_FULL_METRIC_RAW_LINEAGE_2026-11-30.md), [comparison gate](LAYER7_FAIL_CLOSED_METRIC_COMPARISON_GATE_2026-12-01.md).
 
 ### P7 — Player availability (Layer 8)
 
