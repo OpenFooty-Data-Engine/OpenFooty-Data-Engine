@@ -65,6 +65,8 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             and bool(schedule_evidence.get("evidence_refs"))
             and bool(schedule_evidence.get("reviewer_id"))
             and bool(schedule_evidence.get("reviewed_at_utc"))
+            and schedule_evidence.get("kickoff_evidence_status") == "exact"
+            and schedule_evidence.get("kickoff_at_utc") == kickoff.get("kickoff_at_utc")
             and schedule_evidence.get("limit_hours") == 24
             and isinstance(schedule_evidence.get("age_hours"), (int, float))
             and not isinstance(schedule_evidence.get("age_hours"), bool)
