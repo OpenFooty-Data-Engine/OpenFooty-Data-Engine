@@ -618,5 +618,36 @@
         "https://documents.uefa.com/r/Regulations-of-the-UEFA-Europa-League-2026/27/Article-28-Completion-of-suspended-matches-Online?contentId=JPk7Ltwo5tad5wvXjGvc~Q"
       ]
     }
+  ],
+  "offline_rule_evaluators": [
+    {
+      "competition_scope": [
+        "Bundesliga",
+        "2. Bundesliga"
+      ],
+      "season": "2026/27",
+      "official_rule_source": "DFL Spielordnung (SpOL), Stand 06.03.2026, §2(3)(a)-(d)",
+      "official_rule_url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf",
+      "evaluator": "openfooty.layer6_competition_rules.rank_dfl_two_club_tie",
+      "evaluator_status": "PURE_OFFLINE_TWO_CLUB_EVALUATOR_ADDED_NOT_WIRED",
+      "supported_semantics": [
+        "Overall goal difference",
+        "Goals scored",
+        "Before both direct-comparison fixtures: tied clubs share table position",
+        "After both direct-comparison fixtures: aggregate direct-comparison result",
+        "Direct-comparison away goals",
+        "Total away goals",
+        "Neutral-venue deciding match only for final classification if still tied"
+      ],
+      "unsupported_or_unresolved": [
+        "Multi-club ties",
+        "Per-fixture direct-comparison completion evidence collection",
+        "Canonical standings interpretation",
+        "Provider upstream publisher and as-of timestamp"
+      ],
+      "provider_rule_equivalence": "CONDITIONAL_EQUIVALENCE_ONLY",
+      "canonical_rule_eligible": false,
+      "ingestion_or_prediction_wired": false
+    }
   ]
 }
