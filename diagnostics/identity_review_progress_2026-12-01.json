@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T15:55:00Z",
+  "generated_at_utc": "2026-12-01T16:05:00Z",
   "scope": "OpenFootball 2026/27 identity registry; evidence review only",
   "totals": {
     "canonical_teams": 156,
-    "evidence_reviewed": 120,
-    "evidence_pending": 36,
+    "evidence_reviewed": 138,
+    "evidence_pending": 18,
     "official_memberships_confirmed": 156,
-    "openfootball_source_links_approved": 120,
-    "official_profile_source_links_approved": 120,
-    "official_display_aliases_accepted": 120,
+    "openfootball_source_links_approved": 138,
+    "official_profile_source_links_approved": 138,
+    "official_display_aliases_accepted": 138,
     "provider_api_links_approved": 0,
     "legal_entity_identities_created": 0,
     "association_scope_values_populated": 0
@@ -21,11 +21,12 @@
     "es-laliga": 20,
     "it-serie-a": 20,
     "pt-primeira-liga": 1,
-    "eng-championship": 23
+    "eng-championship": 23,
+    "nl-eredivisie": 18
   },
   "pending_by_competition": {
     "eng-championship": 1,
-    "nl-eredivisie": 18,
+    "nl-eredivisie": 0,
     "pt-primeira-liga": 17
   },
   "serie_a_batch": {
@@ -78,5 +79,14 @@
     "profile_url_matches": 121,
     "teams_without_profile_reference": 38,
     "unmatched_or_ambiguous": 1
+  },
+  "eredivisie_batch": {
+    "season": "2026/27",
+    "teams_reviewed": 18,
+    "teams_in_scope": 18,
+    "pending_for_profile_evidence": 0,
+    "official_competition_url": "https://eredivisie.nl/competitie/clubs/",
+    "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
+    "note": "All 18 Eredivisie candidate teams have extracted official competition club-profile pages and confirmed 2026/27 membership decisions. Exact and explicit-variant display names are preserved; no fuzzy name matching was used."
   }
 }
