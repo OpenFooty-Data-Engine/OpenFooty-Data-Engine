@@ -26,7 +26,7 @@ This register records the approved technical policies and the remaining operatio
 - **Approver:** project owner, explicitly approved in the conversation.
 - **Approval timestamp:** 2026-11-30T00:50:09Z (UTC; recorded when the decision was entered into this register).
 - **Effective date:** 2026-11-30.
-- **Affected contract:** `openfooty-fixture-selection-catalogue-v2`, `freshness.limit_hours`.
+- **Affected contracts:** `openfooty-fixture-schedule-evidence-v2`, `openfooty-fixture-selection-catalogue-v2`, and `openfooty-prediction-data-v2`; each schedule observation carries its own retrieval timestamp, payload hash, retained artifact reference, computed age and `limit_hours`.
 - **Scope limitation:** this resolves the maximum age only. It does not approve schedule-source authority, evidence sufficiency, conflict handling, kickoff precedence, or canonical identity.
 
 ## Approved decision: ADP-02 — current schedule evidence eligibility
