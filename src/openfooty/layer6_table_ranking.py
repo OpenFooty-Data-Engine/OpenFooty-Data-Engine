@@ -164,7 +164,7 @@ def rank_standings_asof(
             if not isinstance(score, int) or isinstance(score, bool) or score < 0:
                 return _blocked(reconstruction, ["ranking_match_score_invalid"])
         match_rows.append(match)
-    if not isinstance(included_ids, list) or match_ids != set(included_ids):
+    if not isinstance(included_ids, list) or len(included_ids) != len(set(included_ids)) or match_ids != set(included_ids):
         return _blocked(reconstruction, ["ranking_matches_do_not_match_reconstruction_fixture_set"])
 
     points_groups: dict[int, list[str]] = {}
@@ -175,8 +175,12 @@ def rank_standings_asof(
     current_position = 1
     unresolved = False
     rule_id = expected_rule_id
-    points_system = reconstruction.get("points_system") or {}
+    points_system = reconstruction.get("points_system")
+    if not isinstance(points_system, Mapping) or any(not isinstance(points_system.get(key), int) or isinstance(points_system.get(key), bool) for key in ("win", "draw", "loss")):
+        return _blocked(reconstruction, ["verified_points_system_values_missing"])
     fair_play = ranking_rules.get("fair_play_rank_by_team") or {}
+    if not isinstance(fair_play, Mapping):
+        return _blocked(reconstruction, ["fair_play_rank_evidence_invalid"])
 
     for points, team_ids in ordered_groups:
         team_ids = sorted(team_ids)
@@ -223,7 +227,7 @@ def rank_standings_asof(
                 result_status = ranked["status"]
                 ordered_ids = ranked.get("ordered_team_ids", [])
                 criteria = ranked.get("criteria_applied", ["points"])
-                shared_position = result_status == "SHARED_TABLE_POSITION_BOTH_DIRECT_FIXTURES_NOT_COMPLETED"
+                shared_position = result_status in {"SHARED_TABLE_POSITION_BOTH_DIRECT_FIXTURES_NOT_COMPLETED", "SHARED_TABLE_POSITION_ALL_IN_SEASON_CRITERIA_EXHAUSTED"}
         elif expected_rule_id.startswith("RFEF_"):
             mini_points: dict[str, int] = {team_id: 0 for team_id in team_ids}
             for match in match_rows:
