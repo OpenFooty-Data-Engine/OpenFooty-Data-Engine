@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import json
 
-from openfooty.prediction_feature_bundle_v1 import build_prediction_feature_bundle_v1
+from openfooty.prediction_feature_bundle_v1 import (
+    PredictionFeatureBundleError,
+    build_prediction_feature_bundle_v1,
+)
 from openfooty.strength_of_schedule import build_strength_of_schedule_features
 from tests.test_prediction_response_v2 import build as build_v2_response
 
@@ -53,6 +56,8 @@ def test_bundle_marks_missing_contracts_explicit_and_is_hashable(tmp_path, monke
         "table_ranking": "NOT_SUPPLIED",
     }
     assert len(bundle["bundle_sha256"]) == 64
+    assert bundle["cross_source_fixture_identity_registry"]["registry_version"] == "openfooty-cross-source-fixture-identity-v1"
+    assert bundle["cross_source_fixture_identity_registry"]["links"] == []
 
 
 def test_competition_season_contract_is_schema_validated_but_scope_unverified(tmp_path, monkeypatch):
@@ -221,3 +226,30 @@ def test_bundle_hash_is_deterministic_for_same_response_and_contracts(tmp_path, 
     first = build_prediction_feature_bundle_v1(response)
     second = build_prediction_feature_bundle_v1(response)
     assert first["bundle_sha256"] == second["bundle_sha256"]
+
+
+
+def test_invalid_cross_source_identity_registry_blocks_bundle_build(tmp_path, monkeypatch):
+    response = build_v2_response(tmp_path, monkeypatch)
+    with pytest.raises(PredictionFeatureBundleError, match="Cross-source fixture identity registry"):
+        build_prediction_feature_bundle_v1(
+            response,
+            cross_source_identity_registry={
+                "registry_version": "wrong-version",
+                "generated_at_utc": "2026-12-02T00:00:00Z",
+                "links": [],
+            },
+        )
+
+
+def test_supplied_candidate_cross_source_registry_is_preserved(tmp_path, monkeypatch):
+    response = build_v2_response(tmp_path, monkeypatch)
+    candidate_registry = {
+        "registry_version": "openfooty-cross-source-fixture-identity-v1",
+        "generated_at_utc": "2026-12-02T00:00:00Z",
+        "links": [],
+    }
+    bundle = build_prediction_feature_bundle_v1(
+        response, cross_source_identity_registry=candidate_registry
+    )
+    assert bundle["cross_source_fixture_identity_registry"] == candidate_registry
