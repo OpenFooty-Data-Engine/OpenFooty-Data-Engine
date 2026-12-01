@@ -28,8 +28,8 @@ def response():
             "team_identity_registry_version": "openfooty-team-identity-registry-v1",
             "fixture_identity_registry_version": "openfooty-fixture-identity-registry-v1",
             "fixture_projection_version": "openfooty-canonical-fixture-projection-v1",
-            "schedule_evidence_registry_version": "openfooty-fixture-schedule-evidence-v1",
-            "readiness_assessment_version": "openfooty-fixture-readiness-assessment-v1",
+            "schedule_evidence_registry_version": "openfooty-fixture-schedule-evidence-v2",
+            "readiness_assessment_version": "openfooty-fixture-readiness-assessment-v2",
         },
         "fixture": {
             "canonical_identity": {"fixture_id": FIXTURE, "home_team_id": HOME, "away_team_id": AWAY, "status": "evidence_reviewed"},
