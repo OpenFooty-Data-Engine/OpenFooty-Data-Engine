@@ -30,6 +30,9 @@ class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
             self.assertEqual(row["source_season_id"], "270")
             self.assertEqual(row["canonical_competition_id"], "eng-pl")
             self.assertEqual(row["canonical_season_id"], "eng-pl:2026-27")
+            self.assertEqual(row["canonical_identity_status"], "evidence_reviewed")
+            self.assertTrue(row["canonical_identity_reviewer_id"])
+            self.assertEqual(row["canonical_openfootball_source_link_status"], "approved")
 
     def test_no_candidate_is_approved_or_has_reviewers(self):
         for row in self.queue["candidates"]:
@@ -39,6 +42,7 @@ class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
             self.assertIsNone(row["reviewed_at_utc"])
         self.assertEqual(self.queue["summary"]["source_link_approvals"], 0)
         self.assertEqual(self.queue["summary"]["two_person_reviews_completed"], 0)
+        self.assertEqual(self.queue["official_profile_reference"]["provider_api_links_approved"], 0)
 
     def test_exact_name_is_explicitly_candidate_only(self):
         for row in self.queue["candidates"]:
