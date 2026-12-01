@@ -48,6 +48,11 @@ def schedule_registry(**changes):
         "source_record_hash": HASH, "competition_id": "league-a",
         "season_id": "league-a:2026-27", "lifecycle_status": "scheduled",
         "confirmation_status": "confirmed", "evidence_refs": ["official:fixture-page"],
+        "source_publisher": "Competition organiser",
+        "source_url": "https://official.example/fixture-a",
+        "retrieved_at_utc": "2026-11-29T17:30:00Z",
+        "payload_sha256": "b" * 64,
+        "retained_artifact_ref": "artifact:official-schedule:123",
         "reviewer_id": "reviewer-1", "reviewed_at_utc": NOW,
     }
     return {
@@ -93,6 +98,32 @@ def test_stale_source_snapshot_blocks_readiness():
     row = assess(row=fixture(retrieved_at_utc="2026-11-27T00:00:00Z"))["records"][0]
     assert row["freshness_status"] == "stale"
     assert row["prediction_ready"] is False
+
+
+def test_stale_schedule_evidence_blocks_readiness_even_when_fixture_snapshot_is_fresh():
+    row = assess(evidence=schedule_registry(
+        retrieved_at_utc="2026-11-28T17:00:00Z"
+    ))["records"][0]
+    assert row["schedule_evidence_freshness_status"] == "stale"
+    assert row["freshness_status"] == "stale"
+    assert "schedule_evidence_stale" in row["blockers"]
+    assert row["prediction_ready"] is False
+
+
+def test_future_schedule_evidence_retrieval_timestamp_blocks_readiness():
+    row = assess(evidence=schedule_registry(
+        retrieved_at_utc="2026-11-29T19:00:00Z"
+    ))["records"][0]
+    assert row["schedule_evidence_freshness_status"] == "future_timestamp"
+    assert "schedule_evidence_retrieval_timestamp_in_future" in row["blockers"]
+    assert row["prediction_ready"] is False
+
+
+def test_schedule_evidence_requires_its_own_source_provenance():
+    registry = schedule_registry()
+    del registry["schedule_evidence"][0]["retrieved_at_utc"]
+    with pytest.raises(FixtureReadinessError, match="retrieved_at_utc"):
+        validate_schedule_evidence_registry(registry)
 
 
 def test_missing_timezone_never_infers_utc():
@@ -183,7 +214,7 @@ def test_duplicate_schedule_evidence_is_rejected():
 
 def test_contract_schema_accepts_assessment_and_registry():
     root = Path(__file__).resolve().parents[1]
-    assessment_schema = json.loads((root / "contracts" / "fixture-readiness-assessment.v1.schema.json").read_text())
-    evidence_schema = json.loads((root / "contracts" / "fixture-schedule-evidence.v1.schema.json").read_text())
+    assessment_schema = json.loads((root / "contracts" / "fixture-readiness-assessment.v2.schema.json").read_text())
+    evidence_schema = json.loads((root / "contracts" / "fixture-schedule-evidence.v2.schema.json").read_text())
     Draft202012Validator(assessment_schema, format_checker=FormatChecker()).validate(assess())
     Draft202012Validator(evidence_schema, format_checker=FormatChecker()).validate(schedule_registry())
