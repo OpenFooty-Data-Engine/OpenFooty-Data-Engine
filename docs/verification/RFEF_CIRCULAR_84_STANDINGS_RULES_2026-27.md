@@ -1,4 +1,4 @@
-> **Supersession note (30 November 2026):** The application-to-snapshot comparison below records the earlier review state. The 29 November [Layer 6 validation update](LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md) supersedes the three-row comparison using dated official match-result reconstruction. Those three rows are no longer unresolved for the retained provider snapshot. The Circular 84 rule transcription in this document remains the retained evidence for the Segunda provisions; it must not be transferred to Primera without extracting the Primera clauses.
+> **Update (1 December 2026):** The official Circular 84 PDF has now been read and the 2026/27 Primera provisions have been extracted separately in [the Primera Article 10 rule review](LAYER6_RFEF_PRIMERA_RULE_EXTRACTION_2026-12-01.md) and [machine-readable extract](../../data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json). The original extract below remains explicitly scoped to Segunda. The 29 November [Layer 6 validation update](LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md) supersedes the earlier three-row Segunda comparison using dated official match-result reconstruction.
 
 # RFEF Circular 84 — 2026/27 Primera and Segunda División standings rules
 
@@ -14,6 +14,49 @@
 - Entry into force stated in the PDF: 1 July 2026; remains in force until the end of the season.
 
 This document records the current-season official rules relevant to standings interpretation. It does not itself validate a provider snapshot or establish the as-of time of an official standings page.
+
+## Primera División / LaLiga EA Sports
+
+The 2026/27 Primera provisions have been extracted from the same official PDF and are recorded separately in [the Primera rule extraction](LAYER6_RFEF_PRIMERA_RULE_EXTRACTION_2026-12-01.md).
+
+### Articles 6 and 7 — regular league structure
+
+Primera División has 20 clubs in one group. The regular competition has 38 matchdays with home-and-away fixtures. Points are three for a win, one for a draw and zero for a defeat.
+
+### Article 10 — final-classification tie-breaks
+
+For **two clubs level on points**, the exclusive order is:
+
+1. Greater goal difference in matches played between them.
+2. Greater overall competition goal difference.
+3. More goals scored overall.
+4. Better fair-play classification.
+5. A match at a neutral venue designated by RFEF, after hearing LALIGA and the affected clubs and seeking consensus.
+
+For **more than two clubs level on points**, the order is:
+
+1. Points obtained in matches among the tied clubs only (mini-table). If all clubs have different points in that mini-table, no further criteria are applied. The next criterion is used only if two clubs remain level on points in the mini-table.
+2. Greater goal difference in matches among the tied clubs.
+3. Greater overall competition goal difference.
+4. More goals scored overall.
+5. Better fair-play classification.
+6. A neutral-venue match designated by RFEF after hearing LALIGA and the affected clubs.
+
+The multi-club clause is transcribed as written. No recursive mini-table behaviour is inferred beyond its stated stop condition.
+
+### Articles 11 and 31 — exclusion and suspended matches
+
+Article 11 treats a club excluded after two non-appearances (except force majeure), or a withdrawing club, as a non-participant placed last with zero points and counted among relegation places. This is not a general discretionary points-deduction schedule.
+
+Article 31 provides the shared suspended-match timing rule: the away team remains in or sufficiently near the locality so the match can resume within 24 hours if the cause ends; otherwise LALIGA sets a new date after hearing the affected clubs and RFEF.
+
+### Explicit limits
+
+- Article 10 concerns final classification. It does not specify when both head-to-head fixtures must have been completed before applying the head-to-head criterion.
+- Fair-play classification is named, but this extraction does not infer a numeric direction or scoring formula.
+- The one-group 20-club structure does not establish any split or group phase; provider zone labels are not used as evidence of a split.
+- The provider's generic tie-break string does not explicitly establish the Article 10 head-to-head goal-difference measure, fair-play criterion or neutral-venue decider. Provider equivalence remains unapproved.
+- The official publisher as-of timestamp and DataSportsAPI upstream per-record lineage remain unknown.
 
 ## Segunda División / LaLiga Hypermotion
 
