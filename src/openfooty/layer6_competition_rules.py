@@ -218,6 +218,9 @@ def apply_explicit_points_deduction_events(
         "knowledge_cutoff_utc",
     )
 
+    if knowledge_cutoff < as_of:
+        raise ValueError("knowledge_cutoff_utc cannot precede as_of_utc")
+
     base: dict[str, float] = {}
     for row in standings:
         if not isinstance(row, dict):
@@ -234,7 +237,7 @@ def apply_explicit_points_deduction_events(
     excluded_events: list[dict[str, Any]] = []
     seen_event_ids: set[str] = set()
     evidence_gap_reasons = {
-        "duplicate_event_id", "unknown_team_id", "invalid_points_delta",
+        "missing_event_id", "duplicate_event_id", "unknown_team_id", "invalid_points_delta",
         "incomplete_official_evidence", "not_official_primary_confirmed",
         "source_authority_not_primary", "source_url_not_https",
         "invalid_event_timestamps", "review_predates_retrieval",
