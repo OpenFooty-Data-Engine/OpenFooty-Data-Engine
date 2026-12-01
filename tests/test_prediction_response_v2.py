@@ -344,3 +344,29 @@ def test_embedded_home_away_evidence_is_bound_to_exact_v2_fixture_identity(tmp_p
     response["home_away_evidence"]["target_fixture"]["canonical_home_team_id"] = AWAY
     with pytest.raises(PredictionContractV2Error, match="home/away evidence is invalid"):
         validate_prediction_response_v2(response)
+
+
+def test_previous_season_resolution_uses_immediately_preceding_competition_season():
+    from openfooty.prediction_response_v2 import _previous_season_id
+
+    seasons = [
+        {"competition_id": "eng-pl", "season_id": "2024-25", "start_date": "2024-08-01", "end_date": "2025-05-31"},
+        {"competition_id": "eng-pl", "season_id": "2025-26", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+        {"competition_id": "eng-pl", "season_id": "2026-27", "start_date": "2026-08-01", "end_date": "2027-05-31"},
+        {"competition_id": "eng-cup", "season_id": "2025-26-cup", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+    ]
+
+    assert _previous_season_id(seasons, "eng-pl", "2026-27") == "2025-26"
+    assert _previous_season_id(seasons, "eng-pl", "missing") is None
+
+
+def test_previous_season_resolution_fails_closed_on_ambiguous_latest_season():
+    from openfooty.prediction_response_v2 import _previous_season_id
+
+    seasons = [
+        {"competition_id": "eng-pl", "season_id": "current", "start_date": "2026-08-01", "end_date": "2027-05-31"},
+        {"competition_id": "eng-pl", "season_id": "previous-a", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+        {"competition_id": "eng-pl", "season_id": "previous-b", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+    ]
+
+    assert _previous_season_id(seasons, "eng-pl", "current") is None
