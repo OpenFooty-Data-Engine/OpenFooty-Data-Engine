@@ -7,6 +7,7 @@ source/competition/season scope. No collection, writes, imputation or promotion.
 from __future__ import annotations
 
 from collections import defaultdict
+import json
 from datetime import datetime
 from math import isfinite
 import re
@@ -74,6 +75,7 @@ def build_team_history_profile(
     teams: list[dict[str, str]],
     team_registry: dict[str, Any],
     history_season_ids: list[str] | None = None,
+    model_feature_observations: list[dict[str, str]] | None = None,
 ) -> tuple[dict[str, Any] | None, list[str], list[dict[str, str]]]:
     """Build a profile from the target season and, when supplied, its immediate predecessor."""
     links = _approved_links(team_registry)
@@ -98,6 +100,10 @@ def build_team_history_profile(
     for row in statistics:
         if row.get("source_id") == source_id:
             stats_rows[row.get("fixture_id", "")].append(row)
+    model_feature_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in model_feature_observations or []:
+        if row.get("source_id") == source_id:
+            model_feature_rows[(row.get("source_record_id") or row.get("match_id") or "").strip()].append(row)
 
     history: list[tuple[str, dict[str, Any]]] = []
     fixture_id_counts: dict[tuple[str, str], int] = defaultdict(int)
@@ -159,14 +165,76 @@ def build_team_history_profile(
         if result_provenance is None or fixture_provenance is None:
             diagnostics.append("history_result_or_fixture_provenance_missing")
             continue
-        try:
-            home_goals = int(result["home_score"])
-            away_goals = int(result["away_score"])
-            if home_goals < 0 or away_goals < 0:
-                raise ValueError
-        except (KeyError, TypeError, ValueError):
-            invalid.append({"field": "history.score", "reason": f"Missing or invalid non-negative integer score for fixture {fixture_id}."})
-            continue
+        score_semantics = (result.get("score_semantics") or "provider_final").strip()
+        score_correction = None
+        score_provenance = None
+        if source_id == "openligadb":
+            native_record_id = (fixture.get("source_record_id") or fixture_id).strip()
+            feature_matches = model_feature_rows.get(native_record_id, [])
+            if len(feature_matches) != 1:
+                diagnostics.append(
+                    "history_openligadb_model_feature_score_missing_or_ambiguous"
+                )
+                continue
+            feature_row = feature_matches[0]
+            score_provenance = _history_provenance(feature_row)
+            if score_provenance is None:
+                diagnostics.append("history_openligadb_model_feature_provenance_missing")
+                continue
+            if (feature_row.get("model_feature_status") or "").strip().casefold() != "completed":
+                diagnostics.append("history_openligadb_model_feature_status_not_completed")
+                continue
+            try:
+                feature_score = json.loads(feature_row.get("model_feature_score_json") or "null")
+            except json.JSONDecodeError:
+                feature_score = None
+            if not isinstance(feature_score, dict) or feature_score.get("result_type") != "After90Minutes":
+                diagnostics.append("history_openligadb_regulation_score_semantics_unverified")
+                continue
+            score_semantics = "After90Minutes"
+            try:
+                home_goals = int(feature_score["home"])
+                away_goals = int(feature_score["away"])
+                if home_goals < 0 or away_goals < 0:
+                    raise ValueError
+            except (KeyError, TypeError, ValueError):
+                invalid.append({"field": "history.model_feature_score", "reason": f"Missing or invalid regulation-time score for fixture {fixture_id}."})
+                continue
+            try:
+                score_correction = json.loads(feature_row.get("model_feature_correction_json") or "null")
+            except json.JSONDecodeError:
+                score_correction = None
+                invalid.append({"field": "history.score_correction", "reason": f"Malformed score correction JSON for fixture {fixture_id}."})
+                continue
+            if score_correction is not None:
+                correction_urls = score_correction.get("source_urls") if isinstance(score_correction, dict) else None
+                correction_id = score_correction.get("correction_id") if isinstance(score_correction, dict) else None
+                correction_basis = score_correction.get("basis") if isinstance(score_correction, dict) else None
+                if (
+                    not correction_id or not correction_basis
+                    or not isinstance(correction_urls, list) or not correction_urls
+                    or not score_correction.get("verified_at_utc")
+                ):
+                    diagnostics.append("history_score_correction_lineage_incomplete")
+                    continue
+                correction_time = datetime.fromisoformat(
+                    str(score_correction["verified_at_utc"]).replace("Z", "+00:00")
+                )
+                if correction_time.tzinfo is None or correction_time.utcoffset() is None or correction_time >= selected:
+                    diagnostics.append("history_score_correction_not_verified_before_target")
+                    continue
+        else:
+            if score_semantics not in {"provider_final", "After90Minutes"}:
+                diagnostics.append("history_result_score_semantics_unverified")
+                continue
+            try:
+                home_goals = int(result["home_score"])
+                away_goals = int(result["away_score"])
+                if home_goals < 0 or away_goals < 0:
+                    raise ValueError
+            except (KeyError, TypeError, ValueError):
+                invalid.append({"field": "history.score", "reason": f"Missing or invalid non-negative integer score for fixture {fixture_id}."})
+                continue
 
         opponent_source = away_source if is_home else home_source
         opponent_key = (source_id, opponent_source, competition_id, fixture_season_id)
@@ -212,6 +280,9 @@ def build_team_history_profile(
             "opponent_name": team_names.get(opponent_source),
             "goals_for": goals_for,
             "goals_against": goals_against,
+            "score_semantics": score_semantics,
+            "score_correction": score_correction,
+            "score_provenance": score_provenance,
             "statistics": stat_values,
             "source_provenance": [fixture_provenance, result_provenance, *stat_provenance],
         }
