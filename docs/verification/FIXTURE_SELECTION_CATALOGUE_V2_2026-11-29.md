@@ -1,6 +1,6 @@
 # Evidence-gated fixture selection catalogue v2
 
-**Status:** implemented; offline CI verification pending  
+**Status:** implemented; offline CI verified; live credential smoke test pending  
 **Contract:** `openfooty-fixture-selection-catalogue-v2`
 
 ## Purpose
@@ -14,7 +14,7 @@ The v1 catalogue remains a date-based search aid. V2 adds the canonical identity
 - Workflow: `.github/workflows/prediction-fixture-catalogue.yml`
 - Artifact member: `fixture_selection_catalogue_v2.json`
 
-The existing workflow still selects the latest successful main-branch canonical CSV artifact under the 36-hour policy. It does not trigger collection or call a football provider. V1 and v2 catalogue responses are published together.
+The workflow selects the latest successful main-branch canonical CSV artifact under the 36-hour snapshot-age policy. Source fixture and reviewed schedule-evidence freshness are evaluated separately under the approved 24-hour ADP-01 limit. It does not trigger collection or call a football provider. V1 and v2 catalogue responses are published together.
 
 ## Selection semantics
 
@@ -24,7 +24,7 @@ V2 uses the same bounded, current-season, source-calendar date search as v1. For
 - lifecycle only from exact reviewed schedule evidence;
 - UTC kickoff only from an explicit local date, local clock and IANA timezone;
 - source provenance and retrieval timestamp;
-- freshness under the explicit 36-hour workflow limit.
+- freshness for both the source fixture observation and the reviewed schedule-evidence observation under the explicit 24-hour ADP-01 limit.
 
 A row has `selection_ready=true` only when the canonical fixture identity is reviewed, both scoped team identities resolve, schedule evidence is confirmed scheduled, kickoff is exact, provenance is valid and the snapshot is fresh. All other rows remain visible with `selection_ready=false` and explicit blockers. The app must expose only ready rows as selectable fixtures.
 
@@ -45,4 +45,4 @@ The counts distinguish source matches from ready fixtures. A source candidate is
 
 ## Guardrails
 
-No canonical writes, provider requests, collection runs, identity approvals, schedule approvals, prediction execution, model calls, prediction ledger writes, model-weight changes or TVD changes.
+No canonical writes, provider requests, collection runs, identity approvals, schedule approvals, prediction execution, model calls, prediction ledger writes, model-weight changes or TVD changes. The v2 schedule-evidence registry requires its own source publisher, HTTPS URL, retrieval timestamp, payload SHA-256 and retained artifact reference; a fresh fixture row cannot make stale schedule evidence fresh.
