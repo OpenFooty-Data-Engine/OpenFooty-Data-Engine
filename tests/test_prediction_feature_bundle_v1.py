@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 from openfooty.prediction_feature_bundle_v1 import build_prediction_feature_bundle_v1
 from tests.test_prediction_response_v2 import build as build_v2_response
