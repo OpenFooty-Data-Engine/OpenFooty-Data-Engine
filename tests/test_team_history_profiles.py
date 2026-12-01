@@ -216,6 +216,79 @@ def test_history_uses_current_and_immediately_previous_season_with_season_scoped
     assert invalid == []
 
 
+
+def test_openligadb_history_uses_only_verified_regulation_model_feature_scores():
+    fixtures, results = rows()
+    identity = registry()
+    for link_row in identity["source_links"]:
+        link_row["source_id"] = "openligadb"
+    model_features = []
+    for index, (fixture, result) in enumerate(zip(fixtures, results)):
+        fixture["source_id"] = "openligadb"
+        fixture["source_record_id"] = f"past-{index}"
+        result["source_id"] = "openligadb"
+        result["source_record_id"] = f"past-{index}"
+        model_features.append({
+            "source_id": "openligadb", "source_record_id": f"past-{index}",
+            "model_feature_status": "completed",
+            "model_feature_score_json": '{"home":3,"away":0,"result_type":"After90Minutes"}',
+            "model_feature_correction_json": "null",
+            "source_url": "https://example.org/model-features",
+            "retrieved_at_utc": NOW, "parser_version": "model-feature-test",
+            "record_hash": "b" * 64,
+        })
+
+    correction = {
+        "correction_id": "openfootball-wm26-2026-001",
+        "basis": "CC0 reference with explicit regulation score",
+        "source_id": "openfootball", "source_license": "CC0-1.0",
+        "source_urls": ["https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json"],
+        "source_blob_sha": "c" * 64, "verified_at_utc": NOW,
+        "regulation_score": [3, 0],
+    }
+    model_features[0]["model_feature_correction_json"] = __import__("json").dumps(correction)
+
+    profile, diagnostics, invalid = build_team_history_profile(
+        canonical_team_id=HOME, team_name="Home FC", source_id="openligadb",
+        competition_id=COMP, season_id=SEASON,
+        selected_kickoff_utc="2026-11-30T15:00:00Z",
+        fixtures=fixtures, results=results, statistics=[],
+        teams=[{"team_id": "home", "name": "Home FC"}, {"team_id": "away", "name": "Away FC"}],
+        team_registry=identity, model_feature_observations=model_features,
+    )
+
+    assert profile["history_match_count"] == 10
+    assert profile["recent_matches"][0]["goals_for"] == 3
+    assert profile["recent_matches"][0]["goals_against"] == 0
+    assert profile["recent_matches"][0]["score_semantics"] == "After90Minutes"
+    assert profile["recent_matches"][0]["score_correction"]["source_id"] == "openfootball"
+    assert profile["recent_matches"][0]["score_provenance"]["record_hash"] == "b" * 64
+    assert diagnostics == []
+    assert invalid == []
+
+
+def test_openligadb_raw_final_score_is_not_used_without_model_feature_evidence():
+    fixtures, results = rows()
+    identity = registry()
+    for link_row in identity["source_links"]:
+        link_row["source_id"] = "openligadb"
+    for fixture, result in zip(fixtures, results):
+        fixture["source_id"] = "openligadb"
+        fixture["source_record_id"] = fixture["fixture_id"]
+        result["source_id"] = "openligadb"
+
+    profile, diagnostics, _ = build_team_history_profile(
+        canonical_team_id=HOME, team_name="Home FC", source_id="openligadb",
+        competition_id=COMP, season_id=SEASON,
+        selected_kickoff_utc="2026-11-30T15:00:00Z",
+        fixtures=fixtures, results=results, statistics=[],
+        teams=[{"team_id": "home", "name": "Home FC"}, {"team_id": "away", "name": "Away FC"}],
+        team_registry=identity, model_feature_observations=[],
+    )
+
+    assert profile["history_match_count"] == 0
+    assert "history_openligadb_model_feature_score_missing_or_ambiguous" in diagnostics
+
 def test_result_lifecycle_must_be_final_even_when_fixture_is_marked_finished():
     fixtures, results = rows()
     results[0] = {**results[0], "result_status": "unknown"}
