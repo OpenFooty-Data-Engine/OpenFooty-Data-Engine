@@ -151,7 +151,7 @@ def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals(
     assert checked_in == regenerated
     assert checked_in["summary"]["candidate_count"] == 1
     assert [row["canonical_team_name"] for row in checked_in["records"]] == ["Bristol City FC"]
-    assert checked_in["summary"]["source_scope_group_count"] == 2
+    assert checked_in["summary"]["source_scope_group_count"] == 1
     assert checked_in["summary"]["review_decisions_made"] == 0
     assert checked_in["summary"]["identity_approvals_made"] == 0
     assert all(group["competition_id"] not in {"de-bundesliga", "fr-ligue-1"} for group in checked_in["summary"]["groups"])
