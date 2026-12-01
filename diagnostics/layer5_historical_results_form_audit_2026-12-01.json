@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "report_type": "layer5_historical_results_and_form_offline_audit",
+  "audit_date": "2026-12-01",
+  "retrieval_mode": "offline_only_no_new_provider_requests",
+  "primary_retained_artifact": {
+    "workflow_run_id": 45607663382,
+    "artifact_id": 15018312949,
+    "artifact_name": "11footy-offline-two-season-scope-45607663382",
+    "source_id": "11footy",
+    "release_tag": "11footy-2026-11-10",
+    "parser_version": "2",
+    "retrieved_at_utc": "2026-11-24T00:47:47Z",
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "normalized_record_count": 760,
+    "scope": "Premier League, England, seasons 2025/26 and 2026/27 only"
+  },
+  "season_inventory": {
+    "competition_id": "1",
+    "competition_name": "Premier League",
+    "previous_season": {
+      "season_id": "269",
+      "label": "2025/26",
+      "rows": 380,
+      "played": 380
+    },
+    "current_season": {
+      "season_id": "270",
+      "label": "2026/27",
+      "rows": 380,
+      "played": 100,
+      "scheduled": 280
+    },
+    "active_scope_rows": 760,
+    "older_rows_excluded_from_normalized_scope": 9120,
+    "older_rows_retained_in_raw_archive": true,
+    "current_season_last_played_kickoff_utc": "2026-11-08T16:30:00Z"
+  },
+  "lifecycle_inventory": {
+    "played": 480,
+    "scheduled": 280,
+    "live": 0,
+    "abandoned": 0,
+    "postponed": 0,
+    "cancelled": 0,
+    "awarded": 0,
+    "unknown": 0,
+    "note": "Zero counts mean no rows of those lifecycle types occur in this retained 11footy active-scope slice; they are not claims about all providers or competitions."
+  },
+  "integrity_checks": {
+    "source_record_ids_unique": true,
+    "duplicate_source_record_ids": 0,
+    "natural_fixture_keys_unique": true,
+    "duplicate_natural_fixture_keys": 0,
+    "raw_record_sha256_valid": {
+      "valid": 760,
+      "total": 760
+    },
+    "source_https_url_present": {
+      "valid": 760,
+      "total": 760
+    },
+    "retrieval_timestamp_present_and_parseable": {
+      "valid": 760,
+      "total": 760
+    },
+    "kickoff_timestamp_utc_parseable": {
+      "valid": 760,
+      "total": 760
+    },
+    "played_rows_with_nonnegative_integer_scores": {
+      "valid": 480,
+      "total": 480
+    },
+    "played_rows_missing_score": 0,
+    "correction_lineage_fields_in_primary_11footy_record": "not supplied",
+    "no_missing_score_imputation": true
+  },
+  "team_scope": {
+    "current_season_teams": 20,
+    "previous_season_teams": 20,
+    "teams_in_both_seasons": 17,
+    "current_season_only_teams": [
+      {
+        "source_team_id": "775",
+        "name": "Coventry City"
+      },
+      {
+        "source_team_id": "545",
+        "name": "Hull City"
+      },
+      {
+        "source_team_id": "711",
+        "name": "Ipswich Town"
+      }
+    ],
+    "identity_note": "The three current-season-only teams have no previous-season history in this same competition scope; do not borrow other competitions without an explicit feature policy and reviewed identity links."
+  },
+  "as_of_history_window_audit": {
+    "snapshot_as_of_utc": "2026-11-24T00:47:47Z",
+    "scheduled_targets": 280,
+    "future_dated_targets_as_of_snapshot": 270,
+    "past_dated_but_still_scheduled_targets": 10,
+    "past_dated_targets_prediction_eligible": 0,
+    "team_sides_evaluated_for_future_targets": 540,
+    "history_window": 10,
+    "team_sides_with_10_completed_pre_kickoff_matches": 540,
+    "history_match_references": 5400,
+    "history_references_with_kickoff_before_target": 5400,
+    "history_references_retrieved_before_target": 5400,
+    "temporal_leakage_count": 0,
+    "weighted_form_available": 540,
+    "weighted_form_policy": {
+      "latest_five_weight": 0.6,
+      "preceding_five_weight": 0.4,
+      "window_order": "chronological_oldest_to_newest; latest five are the final five records"
+    },
+    "venue_history": {
+      "team_sides_with_at_least_10_same_venue_matches": 459,
+      "team_sides_with_only_5_same_venue_matches": 81,
+      "incomplete_venue_sides": [
+        {
+          "team": "Coventry City",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        },
+        {
+          "team": "Hull City",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        },
+        {
+          "team": "Ipswich Town",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        }
+      ],
+      "imputation": "none"
+    }
+  },
+  "training_and_prediction_controls": {
+    "played_rows_marked_historical_training_candidate": 480,
+    "played_rows_still_require_training_review": 480,
+    "played_rows_promoted_to_model_features_by_this_audit": 0,
+    "scheduled_rows_marked_future_prediction_candidate": 0,
+    "scheduled_rows_requiring_prediction_review": 280,
+    "decision": "Historical candidate status is not model-feature approval. No training or prediction promotion occurs."
+  },
+  "independent_result_semantics_evidence": {
+    "official_completed_result_sample": {
+      "audit_date": "2026-11-26",
+      "competitions": 5,
+      "rows_checked": 35,
+      "exact_fixture_pairing_matches": 35,
+      "score_agreements": 35,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "promotion": "research validation only; no canonical promotion"
+    },
+    "openfootball_cross_source_comparison": {
+      "audit_date": "2026-11-26",
+      "competitions": 5,
+      "open_matchday_completed_rows": 526,
+      "openfootball_completed_rows": 241,
+      "matched_rows": 139,
+      "score_agreements": 139,
+      "score_mismatches": 0,
+      "unmatched_openfootball_rows": 102,
+      "unmatched_rows_decision": "unresolved; do not infer missing fixtures or score disagreement"
+    },
+    "fifa_world_cup_2026_result_semantics": {
+      "fixture_rows_compared": 104,
+      "fifa_fixture_pairings_matched": 104,
+      "cumulative_final_outcome_agreements": 104,
+      "after_extra_time_rows": 9,
+      "after_extra_time_score_agreements": 9,
+      "penalty_tally_rows": 4,
+      "normalized_penalty_tally_agreements": 4,
+      "regulation_time_verified_rows": 95,
+      "regulation_time_unverified_rows": 9,
+      "critical_rule": "Use resultTypeKind; Unknown is not regulation-time. AfterPenalties is a cumulative score, not the standalone penalty tally.",
+      "promotion": "No result records promoted by this reconciliation."
+    }
+  },
+  "blockers_and_limits": [
+    "The primary 11footy two-season slice is one competition and one source; it is not full target-competition coverage.",
+    "The 11footy snapshot is stale as of 2026-12-01; it was retrieved 2026-11-24 and last contains a played current-season match on 2026-11-08.",
+    "Ten rows were still marked scheduled despite kickoff timestamps preceding retrieval; they remain non-results and non-predictable.",
+    "The 11footy normalized records do not carry explicit correction lineage or result-type semantics; this slice is league-only, and the separate FIFA/OpenLigaDB evidence must remain separate.",
+    "The 102 unmatched OpenFootball completed rows remain unresolved.",
+    "The official 35-match result sample and 139-row cross-source match are samples, not exhaustive all-competition audits.",
+    "No provider-independent source lineage is asserted from repository separation alone."
+  ],
+  "decision": "P4_OFFLINE_EVIDENCE_AUDIT_COMPLETE_FOR_RETAINED_SCOPE; TWO_SEASON_HISTORY_AND_60_40_FORM_RULES_REPRODUCED_FOR_270_AS_OF_FUTURE_TARGETS; INCOMPLETE_VENUE_HISTORY_PRESERVED; NO_MODEL_FEATURE_OR_TRAINING_PROMOTION"
+}
