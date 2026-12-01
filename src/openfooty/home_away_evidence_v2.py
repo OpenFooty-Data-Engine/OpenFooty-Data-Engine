@@ -188,6 +188,7 @@ def _team_evidence(
                 "evidence_role": role,
                 "source_id": source_id,
                 "source_record_id": source_record_id,
+                "record_hash": source.get("record_hash"),
                 "source_url": source_url,
                 "retrieved_at_utc": retrieved.isoformat(timespec="seconds").replace("+00:00", "Z"),
                 "parser_version": source.get("parser_version"),
