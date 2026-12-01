@@ -26,6 +26,39 @@ from .identity_registry import IDENTITY_REGISTRY_VERSION
 from .prediction_contract_v2 import validate_prediction_response_v2
 from .prediction_request import validate_request
 
+
+def _previous_season_id(
+    seasons: list[dict[str, str]], competition_id: str, current_season_id: str
+) -> str | None:
+    """Resolve exactly the immediately preceding season from the retained season catalogue."""
+    current_rows = [
+        row for row in seasons
+        if row.get("competition_id") == competition_id
+        and row.get("season_id") == current_season_id
+    ]
+    if len(current_rows) != 1:
+        return None
+    try:
+        current_start = datetime.fromisoformat(current_rows[0].get("start_date", ""))
+    except ValueError:
+        return None
+    candidates = []
+    for row in seasons:
+        if row.get("competition_id") != competition_id or row.get("season_id") == current_season_id:
+            continue
+        try:
+            start = datetime.fromisoformat(row.get("start_date", ""))
+            end = datetime.fromisoformat(row.get("end_date", ""))
+        except ValueError:
+            continue
+        if start < current_start and end < current_start:
+            candidates.append((end, row.get("season_id", "").strip()))
+    if not candidates:
+        return None
+    latest_end = max(item[0] for item in candidates)
+    latest = {season_id for end, season_id in candidates if end == latest_end and season_id}
+    return next(iter(latest)) if len(latest) == 1 else None
+
 CONTRACT_VERSION = "openfooty-prediction-data-v2"
 CANONICAL_NAMESPACE = "openfooty-canonical-uuid-v1"
 
@@ -169,8 +202,10 @@ def build_prediction_response_v2(
     teams = _read_csv(root / "teams.csv")
     results_missing = not (root / "results.csv").is_file()
     statistics_missing = not (root / "match_statistics.csv").is_file()
+    seasons_missing = not (root / "seasons.csv").is_file()
     results = _read_csv_if_present(root / "results.csv")
     statistics = _read_csv_if_present(root / "match_statistics.csv")
+    seasons = _read_csv_if_present(root / "seasons.csv")
     team_names: dict[str, list[dict[str, str]]] = {}
     for team in teams:
         name = (team.get("name") or "").strip().casefold()
@@ -346,9 +381,22 @@ def build_prediction_response_v2(
         response["diagnostics"]["missing_fields"].append("team_history.results_dataset")
     if statistics_missing:
         response["diagnostics"]["missing_fields"].append("team_history.match_statistics_dataset")
+    if seasons_missing:
+        response["diagnostics"]["missing_fields"].append("team_history.season_catalogue")
 
     # Team histories are independent evidence projections. They are returned
     # only for teams whose source identities resolve through reviewed links.
+    profiles_for_evidence: dict[str, Any] = {"home": None, "away": None}
+    previous_season_id = _previous_season_id(
+        seasons, source_fixture["competition_id"], source_fixture["season_id"]
+    )
+    history_season_ids = [source_fixture["season_id"]]
+    if previous_season_id:
+        history_season_ids.append(previous_season_id)
+    else:
+        response["diagnostics"]["missing_fields"].append(
+            "team_history.immediately_preceding_season"
+        )
     if kickoff and team_registry_file.is_file():
         from .team_history_profiles import build_team_history_profile
 
@@ -356,6 +404,7 @@ def build_prediction_response_v2(
             "source_id": source_fixture["source_id"],
             "competition_id": source_fixture["competition_id"],
             "season_id": source_fixture["season_id"],
+            "history_season_ids": history_season_ids,
             "selected_kickoff_utc": kickoff,
             "fixtures": fixtures,
             "results": results,
@@ -380,7 +429,14 @@ def build_prediction_response_v2(
                 team_name=fixture[f"{side}_team_name"],
                 **profile_args,
             )
-            response["team_profiles"][side] = profile
+            profiles_for_evidence[side] = profile
+            response["team_profiles"][side] = {
+                **profile,
+                "recent_matches": [
+                    {key: value for key, value in match.items() if key not in {"season_id", "competition_id"}}
+                    for match in profile["recent_matches"]
+                ],
+            }
             response["diagnostics"]["missing_fields"].extend(
                 f"team_profiles.{side}.{item}" for item in profile_diagnostics
             )
@@ -409,9 +465,9 @@ def build_prediction_response_v2(
         and source_url
         and provenance_retrieved
     ):
-        from .home_away_evidence import (
-            HomeAwayEvidenceError,
-            build_home_away_performance_evidence,
+        from .home_away_evidence_v2 import (
+            HomeAwayEvidenceV2Error,
+            build_home_away_performance_evidence_v2,
         )
 
         home_away_target = {
@@ -428,12 +484,14 @@ def build_prediction_response_v2(
             "canonical_away_team_id": identity["canonical_away_team_id"],
         }
         try:
-            response["home_away_evidence"] = build_home_away_performance_evidence(
+            response["home_away_evidence"] = build_home_away_performance_evidence_v2(
                 home_away_target,
-                response["team_profiles"]["home"],
-                response["team_profiles"]["away"],
+                profiles_for_evidence["home"],
+                profiles_for_evidence["away"],
+                history_season_ids=history_season_ids,
+                previous_season_id=previous_season_id,
             )
-        except HomeAwayEvidenceError as error:
+        except HomeAwayEvidenceV2Error as error:
             response["diagnostics"]["missing_fields"].append(
                 "home_away_evidence.validated_canonical_history_profiles"
             )
