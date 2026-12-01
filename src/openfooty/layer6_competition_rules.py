@@ -6,7 +6,7 @@ states whenever the rule text or required inputs do not decide an order.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any
 
 
@@ -175,18 +175,49 @@ def classify_primera_table_scope(
     }
 
 
+def _parse_aware_utc(value: Any, field: str) -> datetime:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be an ISO-8601 timestamp")
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{field} must be an ISO-8601 timestamp") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(f"{field} must include a timezone")
+    return parsed.astimezone(timezone.utc)
+
+
 def apply_explicit_points_deduction_events(
     standings: list[dict[str, Any]],
     events: list[dict[str, Any]],
     *,
     competition: str,
     season: str,
+    as_of_utc: str,
+    knowledge_cutoff_utc: str | None = None,
+    event_coverage_status: str = "UNKNOWN",
 ) -> dict[str, Any]:
-    """Apply only explicit, source-backed deduction events to supplied base points."""
+    """Apply only verified official deduction events eligible at an explicit as-of cutoff.
+
+    as_of_utc is the standings-state cutoff. knowledge_cutoff_utc is when the
+    evidence was available to the system; it defaults to the same instant to
+    prevent hindsight from entering model features. A later knowledge cutoff
+    permits retrospective table reconstruction but never marks the result
+    model-feature eligible.
+    """
     if not competition or not season:
         raise ValueError("exact competition and season are required")
     if not isinstance(standings, list) or not isinstance(events, list):
         raise ValueError("standings and events must be lists")
+    if event_coverage_status not in {"OFFICIAL_REGISTER_COMPLETE", "PARTIAL", "UNKNOWN"}:
+        raise ValueError("event_coverage_status must be OFFICIAL_REGISTER_COMPLETE, PARTIAL or UNKNOWN")
+
+    as_of = _parse_aware_utc(as_of_utc, "as_of_utc")
+    knowledge_cutoff = _parse_aware_utc(
+        knowledge_cutoff_utc if knowledge_cutoff_utc is not None else as_of_utc,
+        "knowledge_cutoff_utc",
+    )
+
     base: dict[str, float] = {}
     for row in standings:
         if not isinstance(row, dict):
@@ -196,48 +227,159 @@ def apply_explicit_points_deduction_events(
         if not team_id or team_id in base or not _number(points):
             raise ValueError("standings require unique team IDs and numeric points_before_deductions")
         base[team_id] = float(points)
+
     deltas = {team_id: 0.0 for team_id in base}
     counts = {team_id: 0 for team_id in base}
+    applied_events: list[dict[str, Any]] = []
+    excluded_events: list[dict[str, Any]] = []
+    seen_event_ids: set[str] = set()
+    evidence_gap_reasons = {
+        "duplicate_event_id", "unknown_team_id", "invalid_points_delta",
+        "incomplete_official_evidence", "not_official_primary_confirmed",
+        "source_authority_not_primary", "source_url_not_https",
+        "invalid_event_timestamps", "review_predates_retrieval",
+        "retrieval_predates_publication", "not_retrieved_by_knowledge_cutoff",
+        "not_reviewed_by_knowledge_cutoff",
+    }
+
     for event in events:
         if not isinstance(event, dict):
             raise ValueError("deduction events must be objects")
         if event.get("competition") != competition or event.get("season") != season:
             raise ValueError("deduction event competition/season scope mismatch")
+
+        event_id = str(event.get("event_id") or "")
         team_id = str(event.get("team_id") or "")
+        if not event_id:
+            excluded_events.append({"event_id": None, "team_id": team_id or None, "reason": "missing_event_id"})
+            continue
+        if event_id in seen_event_ids:
+            excluded_events.append({"event_id": event_id, "team_id": team_id or None, "reason": "duplicate_event_id"})
+            continue
+        seen_event_ids.add(event_id)
+        if team_id not in base:
+            excluded_events.append({"event_id": event_id, "team_id": team_id or None, "reason": "unknown_team_id"})
+            continue
+
         delta = event.get("points_delta")
-        if team_id not in base or not isinstance(delta, int) or isinstance(delta, bool) or delta >= 0:
-            raise ValueError("deduction event requires a known team and negative integer points_delta")
-        if not event.get("decision_ref") or not event.get("source_url"):
-            raise ValueError("deduction event requires decision_ref and source_url")
-        effective_at = str(event.get("effective_at") or "")
+        if not isinstance(delta, int) or isinstance(delta, bool) or delta >= 0:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "invalid_points_delta"})
+            continue
+        if event.get("evidence_status") != "OFFICIAL_PRIMARY_CONFIRMED":
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "not_official_primary_confirmed"})
+            continue
+        if event.get("source_authority") not in {"competition_organiser", "governing_body"}:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "source_authority_not_primary"})
+            continue
+        source_url = event.get("source_url")
+        if not isinstance(source_url, str) or not source_url.startswith("https://"):
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "source_url_not_https"})
+            continue
+
+        payload_hash = event.get("payload_sha256")
+        evidence_refs = event.get("evidence_refs")
+        required_text = (
+            "source_publisher", "decision_ref", "retained_artifact_ref",
+            "reviewer_id", "review_status",
+        )
+        complete = all(isinstance(event.get(field), str) and event[field].strip() for field in required_text)
+        complete = complete and event.get("review_status") == "APPROVED"
+        complete = complete and isinstance(payload_hash, str) and len(payload_hash) == 64
+        complete = complete and all(char in "0123456789abcdef" for char in payload_hash or "")
+        complete = complete and isinstance(evidence_refs, list) and bool(evidence_refs)
+        complete = complete and all(isinstance(ref, str) and ref.strip() for ref in evidence_refs or [])
+        if not complete:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "incomplete_official_evidence"})
+            continue
+
         try:
-            parsed = datetime.fromisoformat(effective_at.replace("Z", "+00:00"))
-        except ValueError as exc:
-            raise ValueError("deduction event effective_at must be ISO-8601") from exc
-        if parsed.tzinfo is None:
-            raise ValueError("deduction event effective_at must include a timezone")
+            effective_at = _parse_aware_utc(event.get("effective_at_utc"), "effective_at_utc")
+            published_at = _parse_aware_utc(event.get("official_published_at_utc"), "official_published_at_utc")
+            retrieved_at = _parse_aware_utc(event.get("retrieved_at_utc"), "retrieved_at_utc")
+            reviewed_at = _parse_aware_utc(event.get("reviewed_at_utc"), "reviewed_at_utc")
+        except ValueError:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "invalid_event_timestamps"})
+            continue
+        if reviewed_at < retrieved_at:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "review_predates_retrieval"})
+            continue
+        if retrieved_at < published_at:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "retrieval_predates_publication"})
+            continue
+        if effective_at > as_of:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "not_effective_by_as_of"})
+            continue
+        if published_at > as_of:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "not_published_by_as_of"})
+            continue
+        if retrieved_at > knowledge_cutoff:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "not_retrieved_by_knowledge_cutoff"})
+            continue
+        if reviewed_at > knowledge_cutoff:
+            excluded_events.append({"event_id": event_id, "team_id": team_id, "reason": "not_reviewed_by_knowledge_cutoff"})
+            continue
+
         deltas[team_id] += delta
         counts[team_id] += 1
+        applied_events.append({
+            "event_id": event_id,
+            "team_id": team_id,
+            "points_delta": delta,
+            "effective_at_utc": effective_at.isoformat().replace("+00:00", "Z"),
+            "official_published_at_utc": published_at.isoformat().replace("+00:00", "Z"),
+            "decision_ref": event["decision_ref"],
+            "source_url": source_url,
+            "payload_sha256": payload_hash,
+            "retained_artifact_ref": event["retained_artifact_ref"],
+        })
+
+    non_temporal_gaps = any(
+        event["reason"] in evidence_gap_reasons for event in excluded_events
+    )
+    retrospective = knowledge_cutoff != as_of
+    model_feature_eligible = (
+        event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"
+        and not retrospective
+        and not non_temporal_gaps
+    )
+    absence_not_proof = event_coverage_status != "OFFICIAL_REGISTER_COMPLETE"
+
     output = []
     for row in standings:
         team_id = str(row["team_id"])
-        output.append(
-            {
-                **row,
-                "explicit_deduction_points_delta": int(deltas[team_id]),
-                "deduction_events_applied": counts[team_id],
-                "points_after_explicit_deductions": base[team_id] + deltas[team_id],
-                "deduction_event_status": (
-                    "EXPLICIT_EVENTS_APPLIED" if counts[team_id] else "NO_EXPLICIT_EVENT_IN_INPUT"
-                ),
-                "absence_of_event_is_not_proof_of_no_deduction": True,
-            }
-        )
+        output.append({
+            **row,
+            "points_before_deductions": base[team_id],
+            "explicit_deduction_points_delta": int(deltas[team_id]),
+            "deduction_events_applied": counts[team_id],
+            "applied_deduction_event_ids": [
+                event["event_id"] for event in applied_events if event["team_id"] == team_id
+            ],
+            "points_after_explicit_deductions": base[team_id] + deltas[team_id],
+            "points": base[team_id] + deltas[team_id],
+            "deduction_event_status": (
+                "EXPLICIT_EVENTS_APPLIED" if counts[team_id] else "NO_EVENT_APPLIED_AT_AS_OF"
+            ),
+            "deduction_event_coverage_status": event_coverage_status,
+            "model_feature_eligible": model_feature_eligible,
+            "absence_of_event_is_not_proof_of_no_deduction": absence_not_proof,
+        })
+
     return {
         "competition": competition,
         "season": season,
+        "as_of_utc": as_of.isoformat().replace("+00:00", "Z"),
+        "knowledge_cutoff_utc": knowledge_cutoff.isoformat().replace("+00:00", "Z"),
+        "evidence_knowledge_mode": (
+            "AS_OF_KNOWN_EVIDENCE" if not retrospective
+            else "RETROSPECTIVE_OFFICIAL_RECONSTRUCTION"
+        ),
+        "event_coverage_status": event_coverage_status,
+        "model_feature_eligible": model_feature_eligible,
+        "applied_events": applied_events,
+        "excluded_events": excluded_events,
         "rows": output,
-        "policy": "EXPLICIT_SOURCE_BACKED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE",
+        "policy": "AS_OF_OFFICIAL_PRIMARY_CONFIRMED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE",
     }
 
 
