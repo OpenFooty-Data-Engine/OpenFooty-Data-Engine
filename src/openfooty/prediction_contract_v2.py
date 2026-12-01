@@ -39,6 +39,7 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         kickoff = fixture.get("kickoff") or {}
         provenance = fixture.get("provenance") or {}
         freshness = fixture.get("freshness") or {}
+        schedule_evidence = fixture.get("schedule_evidence")
         required = (
             identity.get("status") == "evidence_reviewed"
             and bool(identity.get("fixture_id"))
@@ -53,7 +54,26 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             and bool(provenance.get("parser_version"))
             and freshness.get("status") == "fresh"
             and isinstance(freshness.get("limit_hours"), (int, float))
-            and freshness.get("limit_hours", 0) > 0
+            and freshness.get("limit_hours") == 24
+            and isinstance(freshness.get("age_hours"), (int, float))
+            and not isinstance(freshness.get("age_hours"), bool)
+            and 0 <= freshness["age_hours"] <= 24
+            and isinstance(schedule_evidence, dict)
+            and schedule_evidence.get("freshness_status") == "fresh"
+            and bool(schedule_evidence.get("source_publisher"))
+            and bool(schedule_evidence.get("source_url"))
+            and bool(schedule_evidence.get("retrieved_at_utc"))
+            and bool(schedule_evidence.get("payload_sha256"))
+            and bool(schedule_evidence.get("retained_artifact_ref"))
+            and bool(schedule_evidence.get("evidence_refs"))
+            and bool(schedule_evidence.get("reviewer_id"))
+            and bool(schedule_evidence.get("reviewed_at_utc"))
+            and schedule_evidence.get("kickoff_evidence_status") == "exact"
+            and schedule_evidence.get("kickoff_at_utc") == kickoff.get("kickoff_at_utc")
+            and schedule_evidence.get("limit_hours") == 24
+            and isinstance(schedule_evidence.get("age_hours"), (int, float))
+            and not isinstance(schedule_evidence.get("age_hours"), bool)
+            and 0 <= schedule_evidence["age_hours"] <= schedule_evidence["limit_hours"]
         )
         if not required:
             raise PredictionContractV2Error("selection_ready contradicts fixture evidence fields")

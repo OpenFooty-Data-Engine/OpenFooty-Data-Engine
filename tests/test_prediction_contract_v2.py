@@ -28,8 +28,8 @@ def response():
             "team_identity_registry_version": "openfooty-team-identity-registry-v1",
             "fixture_identity_registry_version": "openfooty-fixture-identity-registry-v1",
             "fixture_projection_version": "openfooty-canonical-fixture-projection-v1",
-            "schedule_evidence_registry_version": "openfooty-fixture-schedule-evidence-v1",
-            "readiness_assessment_version": "openfooty-fixture-readiness-assessment-v1",
+            "schedule_evidence_registry_version": "openfooty-fixture-schedule-evidence-v2",
+            "readiness_assessment_version": "openfooty-fixture-readiness-assessment-v2",
         },
         "fixture": {
             "canonical_identity": {"fixture_id": FIXTURE, "home_team_id": HOME, "away_team_id": AWAY, "status": "evidence_reviewed"},
@@ -37,6 +37,18 @@ def response():
             "competition_id": "league-a", "season_id": "league-a:2026-27",
             "home_team_name": "Home FC", "away_team_name": "Away FC",
             "lifecycle": {"source_reported_status": "scheduled", "confirmed_status": "scheduled", "confirmation_status": "confirmed"},
+            "schedule_evidence": {
+                "source_publisher": "Competition organiser",
+                "source_url": "https://official.example/fixture",
+                "retrieved_at_utc": NOW, "payload_sha256": "c" * 64,
+                "retained_artifact_ref": "artifact:official-schedule:123",
+                "evidence_refs": ["official:fixture-page"],
+                "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
+                "kickoff_timezone": "Europe/London", "kickoff_at_utc": "2026-11-30T19:00:00Z",
+                "kickoff_evidence_status": "exact",
+                "reviewer_id": "reviewer-1", "reviewed_at_utc": NOW,
+                "freshness_status": "fresh", "age_hours": 0.0, "limit_hours": 24,
+            },
             "kickoff": {"kickoff_at_utc": "2026-11-30T19:00:00Z", "evidence_status": "exact"},
             "provenance": {"source_url": "https://example.org/fixture", "retrieved_at_utc": NOW, "parser_version": "1.0", "snapshot_artifact_id": "artifact-1", "snapshot_run_id": "1234", "collection_commit_sha": "a" * 40, "payload_sha256": "b" * 64},
             "freshness": {"status": "fresh", "age_hours": 0.5, "limit_hours": 24},
@@ -82,6 +94,34 @@ def test_unconfirmed_schedule_cannot_be_selection_ready():
 def test_stale_snapshot_cannot_be_selection_ready():
     item = response()
     item["fixture"]["freshness"]["status"] = "stale"
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
+def test_stale_schedule_evidence_cannot_be_selection_ready():
+    item = response()
+    item["fixture"]["schedule_evidence"]["freshness_status"] = "stale"
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
+def test_schedule_evidence_age_cannot_exceed_fresh_limit():
+    item = response()
+    item["fixture"]["schedule_evidence"]["age_hours"] = 25
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
+def test_schedule_freshness_limit_cannot_override_adp01():
+    item = response()
+    item["fixture"]["freshness"]["limit_hours"] = 36
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
+def test_fixture_kickoff_must_match_reviewed_schedule_evidence():
+    item = response()
+    item["fixture"]["schedule_evidence"]["kickoff_at_utc"] = "2026-11-30T20:00:00Z"
     with pytest.raises(PredictionContractV2Error, match="contradicts"):
         validate_prediction_response_v2(item)
 

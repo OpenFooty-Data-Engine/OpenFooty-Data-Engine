@@ -24,7 +24,6 @@ from .fixture_readiness_evidence import (
 )
 from .identity_registry import IDENTITY_REGISTRY_VERSION
 from .prediction_contract_v2 import validate_prediction_response_v2
-from .prediction_data_adapter import _kickoff_utc
 from .prediction_request import validate_request
 
 CONTRACT_VERSION = "openfooty-prediction-data-v2"
@@ -261,7 +260,7 @@ def build_prediction_response_v2(
     if not schedule_evidence_file.is_file():
         blockers.append("reviewed_schedule_evidence_registry_missing")
 
-    kickoff, kickoff_error = _kickoff_utc(source_fixture)
+    kickoff = readiness["kickoff_at_utc"]
     lifecycle = readiness["lifecycle_status"]
     source_status = readiness["source_reported_status"]
     provenance_retrieved = readiness["retrieved_at_utc"]
@@ -270,7 +269,7 @@ def build_prediction_response_v2(
     age_hours = readiness["source_age_hours"]
     freshness = readiness["freshness_status"]
     if age_hours is not None:
-        age_hours = max(0.0, float(age_hours))
+        age_hours = float(age_hours)
 
     fixture = {
         "canonical_identity": {
@@ -293,9 +292,10 @@ def build_prediction_response_v2(
             "confirmed_status": lifecycle,
             "confirmation_status": readiness["schedule_confirmation_status"],
         },
+        "schedule_evidence": readiness["schedule_evidence"],
         "kickoff": {
             "kickoff_at_utc": kickoff,
-            "evidence_status": readiness["kickoff_evidence_status"] or kickoff_error or "unknown",
+            "evidence_status": readiness["kickoff_evidence_status"],
         },
         "provenance": {
             "source_url": source_url,

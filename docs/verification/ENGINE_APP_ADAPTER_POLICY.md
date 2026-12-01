@@ -1,57 +1,57 @@
 # Engine-to-app fixture adapter policy
 
-**Status:** producer-side design specification only. No adapter is implemented or authorized by this document.
+**Status:** read-only producer integration implemented; offline CI verified. Live credential smoke testing remains pending.
 
 ## Producer boundary
 
-The engine emits `openfooty-fixture-candidate-review-packet-v1` for offline human review. The app consumes `openfooty-fixture-selection-catalogue-v2`. These contracts are intentionally distinct.
+The engine retains `openfooty-fixture-candidate-review-packet-v1` as a separate human-review artifact and now emits `openfooty-fixture-selection-catalogue-v2` from the canonical snapshot plus versioned identity/schedule evidence. The app's read-only client consumes the v2 catalogue; it does not use the review packet as a wire-format substitute.
 
 The engine packet preserves source-native fixture/team identifiers, hashes, official cross-check references and pending review status. It does not establish canonical UUIDs or current schedule lifecycle. The review-decision validator checks a completed worksheet but does not apply decisions to canonical registries or approve production use.
 
 The app-side mapping and all unresolved policy decisions are documented in the companion specification:
 `docs/OPENFOOTY_ENGINE_APP_ADAPTER_POLICY.md` in `football-prediction-app`.
 
-## Engine obligations for any future adapter
+## Engine obligations for the implemented read-only adapter
 
 - Preserve the exact `source_id`, source-native fixture ID, source-record hash, retained artifact ID/SHA-256 and source evidence references.
 - Preserve source team IDs and team record hashes as source evidence only. Never emit them as canonical team UUIDs.
 - Preserve official cross-check outcomes as historical audit evidence. Do not reinterpret them as current schedule confirmation.
 - Keep human-review worksheet decisions non-applying. A validated `approve_for_next_stage` proposal is not an applied canonical identity or schedule approval.
-- Supply exact, versioned canonical registry and schedule-evidence records only after the separately controlled approval process has applied them.
+- Supply exact, versioned canonical registry and schedule-evidence v2 records only after the separately controlled approval process has applied them. Schedule evidence must retain publisher, HTTPS URL, actual retrieval timestamp, payload SHA-256, artifact reference, evidence references, reviewer and review timestamp, plus the organiser's date/local clock/IANA timezone or exact UTC/offset kickoff.
 - Pass the app's request ID, requested calendar window and scope through unchanged. The app request is the correlation authority.
 - Supply actual source retrieval/provenance metadata. Do not fabricate missing timestamps, source URLs, parser versions, commit SHAs or artifact identifiers.
 - Apply the approved source schedule-evidence freshness limit of **24 hours** (ADP-01): compute age from the actual evidence retrieval timestamp to adapter evaluation time; age <= 24 hours is fresh and age > 24 hours is stale. Missing or future timestamps fail closed. No source-specific exceptions are approved. The collector must not override this policy.
 - Preserve unresolved or out-of-scope candidates in the engine-side review/quarantine evidence. Do not coerce them into required app v2 fields.
 - Expose read-only data to the adapter. No provider calls, collection, canonical writes, schedule approvals, predictions or ledger/model changes.
 
-## Required gates before producer integration
+## Operational gates for continued integration
 
-1. Apply the approved 24-hour source schedule-evidence age limit (ADP-01); no source-specific exceptions are approved. Other freshness rules, if later proposed, require a separately versioned decision.
-2. App owner approves eligible current schedule evidence, age limits, conflict resolution and kickoff authority.
-3. Canonical competition/season and team/fixture registries expose explicit versions and approved records.
-4. The controlled process for applying human-reviewed identity and schedule decisions is implemented and audited.
-5. A request-scoped adapter can populate every required v2 field without guessing, while preserving unresolved candidates as blocked/quarantined.
-6. Cross-repository contract tests prove both valid blocked rows and invalid/unsafe mappings are handled correctly.
+1. Enforce the approved 24-hour ADP-01 limit independently for source-fixture and reviewed schedule-evidence retrieval timestamps.
+2. Use the project owner's public-access blanket authorization for private internal use (ADP-07); source activity/permission labels are informational, not permission vetoes. Continue to respect technical access controls.
+3. Canonical competition/season and team/fixture registries must expose explicit versions and approved records.
+4. The controlled process for applying human-reviewed identity and schedule decisions must remain auditable.
+5. The request-scoped v2 producer must populate required fields without guessing and keep unresolved candidates blocked/quarantined.
+6. Cross-repository tests must cover fresh/stale/future/missing schedule evidence, invalid mappings and blocked rows.
 
 The app v2 schema requires a positive numeric `freshness.limit_hours`; the approved value for source schedule evidence is `24`. The engine must use this value for that evidence class, must not infer exceptions, and must not claim freshness when timestamps are missing or in the future. Similarly, the engine must not generate an app request ID or treat a historical audit timestamp as current schedule evidence.
 
 ## Explicit non-effects
 
-This specification is documentation only. It does not change packet v1, create packet v2, implement an adapter, make API/provider requests, collect natural data, assign canonical IDs, apply human decisions, approve schedules, write production data, create predictions, write the ledger, impute missing data or change model weights.
+The implemented v2 catalogue producer remains read-only. This specification does not approve individual canonical identities or schedule records, run natural collection, make provider requests, write production data, create predictions, write the ledger, impute missing data or change model weights.
 
 
 ## Approved ADP-02 — schedule evidence requirements
 
-ADP-02 is approved as recorded in the decision register. The engine must enforce the source activity-status gates, per-scope source-role classification, required evidence fields, tiered confirmation, 24-hour freshness and fail-closed conflict behavior in that record. In particular, public visibility alone does not authorize collection, retention or app fixture-selection use. Evidence used to establish app schedule state requires an explicit source-specific `DOWNSTREAM_USE_APPROVED` status scoped to current schedule confirmation / fixture-catalogue use. The adapter remains read-only and may not create or infer source permissions, classifications, identities or approvals.
+ADP-02 defines the technical schedule-evidence requirements: source role, required evidence fields, confirmation, freshness and conflict handling. Under ADP-07, the project owner has authorized private internal use of publicly accessible material; do not block collection, retention or app fixture-selection use solely because a source-specific activity/permission flag is absent or has a restrictive label. Preserve such labels as informational provenance. Respect authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits and other technical access controls; never bypass them. The adapter remains read-only and may not create or infer identities or schedule approvals.
 
-This decision does not approve any individual source or authorize implementation before ADP-03 through ADP-06 and the controlled registry/evidence prerequisites are resolved.
+This policy does not make any candidate selectable. ADP-03 through ADP-06 and the controlled registry/evidence prerequisites continue to govern technical readiness.
 
 
 ## Approved ADP-03 — kickoff authority
 
-ADP-03 is approved by the project owner as recorded in the decision register. Any future adapter must treat the organiser controlling the relevant competition schedule as the primary authority for official fixture date, kickoff and lifecycle. Official club publications may corroborate their own fixtures but may not override conflicting organiser evidence. Where the organiser publishes no kickoff time, both participating clubs must independently publish the same exact date and kickoff (UTC/offset, or local clock plus IANA timezone) before the adapter may label the time **club-corroborated provisional**. A single club time is insufficient. Broadcaster schedules, aggregators, search snippets and general data providers are corroborating/audit evidence only and never establish a selectable kickoff by themselves.
+ADP-03 is approved by the project owner as recorded in the decision register. The implemented adapter treats the organiser controlling the relevant competition schedule as the primary authority for official fixture date, kickoff and lifecycle. Official club publications may corroborate their own fixtures but may not override conflicting organiser evidence. Where the organiser publishes no kickoff time, both participating clubs must independently publish the same exact date and kickoff (UTC/offset, or local clock plus IANA timezone) before the adapter may label the time **club-corroborated provisional**. A single club time is insufficient. Broadcaster schedules, aggregators, search snippets and general data providers are corroborating/audit evidence only and never establish a selectable kickoff by themselves.
 
-Accept an exact UTC instant or explicit numeric offset. Local clock conversion requires a source-published IANA timezone; never infer it from venue, competition, country, browser locale or server settings. Ambiguous/nonexistent local times fail closed unless an explicit offset/instant resolves them. Material disagreement blocks readiness. Only an explicitly linked organiser correction can supersede an earlier organiser observation; retain both observations and re-evaluate freshness. All relied-upon evidence must independently pass ADP-01 (24 hours) and ADP-02. This approval authorizes no individual source, source activity, identity, competition/season mapping or fixture.
+Accept an exact UTC instant or explicit numeric offset. Local clock conversion requires a source-published IANA timezone; never infer it from venue, competition, country, browser locale or server settings. Ambiguous/nonexistent local times fail closed unless an explicit offset/instant resolves them. Material disagreement blocks readiness. Only an explicitly linked organiser correction can supersede an earlier organiser observation; retain both observations and re-evaluate freshness. All relied-upon schedule evidence must independently pass ADP-01 (24 hours) and ADP-02's provenance, authority, confirmation and conflict requirements. This approval authorizes no individual source, source activity, identity, competition/season mapping or fixture.
 
 
 ## Approved ADP-04 — canonical identity promotion
