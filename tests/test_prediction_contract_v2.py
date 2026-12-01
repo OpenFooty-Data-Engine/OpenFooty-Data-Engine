@@ -100,6 +100,13 @@ def test_stale_schedule_evidence_cannot_be_selection_ready():
         validate_prediction_response_v2(item)
 
 
+def test_schedule_evidence_age_cannot_exceed_fresh_limit():
+    item = response()
+    item["fixture"]["schedule_evidence"]["age_hours"] = 25
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
 def test_prediction_action_requires_approved_model_evidence():
     item = response()
     item["prediction_action_ready"] = True
