@@ -116,7 +116,8 @@ def test_stale_schedule_evidence_blocks_readiness_even_when_fixture_snapshot_is_
 
 def test_future_schedule_evidence_retrieval_timestamp_blocks_readiness():
     row = assess(evidence=schedule_registry(
-        retrieved_at_utc="2026-11-29T19:00:00Z"
+        retrieved_at_utc="2026-11-29T19:00:00Z",
+        reviewed_at_utc="2026-11-29T19:30:00Z",
     ))["records"][0]
     assert row["schedule_evidence_freshness_status"] == "future_timestamp"
     assert "schedule_evidence_retrieval_timestamp_in_future" in row["blockers"]
