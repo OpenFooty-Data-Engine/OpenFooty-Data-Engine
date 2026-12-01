@@ -163,13 +163,35 @@ Merged in app repository [PR #690](https://github.com/OpenFooty-Data-Engine/foot
 
 ### P9 — Prediction ledger, results and learning evaluation
 
-1. Store immutable pre-kickoff predictions, model version, feature snapshot and readiness decision.
-2. Reconcile verified final results without rewriting prior forecasts.
-3. Evaluate accuracy, Brier score, log loss and calibration with explicit denominators and chronological cohorts.
-4. Separate competitions and prediction markets.
-5. Propose model changes only after sufficient evidence and a measured comparison against the unchanged baseline.
+**Technical controls: COMPLETE. Actual calibration and accuracy evaluation: BLOCKED by the repository-visible ledger evidence.**
 
-**Acceptance:** reproducible end-to-end predictions and evaluation with no target leakage, silent corrections or premature weight changes.
+Completed without duplicating the existing ledger/result/evaluation pipeline:
+
+- PR #692: strict timezone-aware source timestamps and non-boolean probability/score validation.
+- PR #693: persist the standard prediction-action decision and component-readiness evidence in each new prediction record; keep these fields immutable across duplicate-record merges.
+- Existing JSONB storage persists the full prediction record, including model version, weights, feature snapshot and readiness decision.
+- Result reconciliation continues to require exact provider fixture identity, participants, competition/season, completed state and explicit final-score evidence.
+- Existing evaluation continues to compute accuracy, Brier score, log loss, calibration bins and model-vs-Opta comparisons only from verified results and strictly pre-kickoff predictions.
+
+Repository-visible `football_prediction_ledger.csv` audit: 9 rows; 4 non-empty kickoff timestamps (all timezone-naive); 5 missing kickoff timestamps; 0 timezone-aware kickoffs; 3 legacy `prediction_before_kickoff=True` flags; 2 verified-result rows and 2 score pairs. The evaluator now rejects all nine rows for pre-match evaluation because kickoff evidence is missing or timezone-naive. The tracked CSV has no feature-snapshot columns; live JSONB contents were not queried.
+
+No retained calibration report was found. Therefore no accuracy/Brier/log-loss conclusion is made and no model weights are changed.
+
+**Acceptance:** the technical path cannot accept naive source timestamps or boolean numeric evidence; immutable readiness, feature snapshot and model-version data are stored with new predictions; only verified results and strictly pre-kickoff predictions are eligible for evaluation.
+
+**Evidence:** [P9 ledger/evaluation integrity review](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/verification/P9_PREDICTION_LEDGER_EVALUATION_INTEGRITY_2026-12-02.md).
+
+### P10 — Cross-repository evidence bundle and release acceptance
+
+1. Publish a separate versioned engine feature-evidence bundle (do not mutate the existing v1/v2 response contracts) that joins the already implemented schedule/fixture evidence, history, strength-of-schedule, standings reconstruction, official comparison, table ranking, statistics and availability contracts.
+2. Bind every bundle to one exact fixture, competition, season, canonical home/away identities and timezone-aware UTC kickoff; retain source lineage, as-of times, freshness, raw status, missingness and content hashes.
+3. Reuse existing engine producers and app read-only validators; do not duplicate calculations or introduce direct provider fallbacks.
+4. Deliver the bundle through the OpenFooty selected-fixture workflow and have the app validate the complete bundle before building the final evidence snapshot.
+5. Missing, stale, invalid, mismatched or unsupported contract sections must remain explicit blockers; no imputation, substitution, score redistribution or partial standard prediction.
+6. Complete cross-repository schema compatibility tests, workflow artifact retention, app deployment verification and live credential smoke without changing model weights.
+7. Keep fixture volume unrestricted. Do not impose a daily minimum or maximum and do not initiate natural collection solely to make a technical gate pass.
+
+**Acceptance:** a single selected fixture can be traced from source evidence through the engine bundle, app feature snapshot, readiness decision, immutable prediction ledger and verified-result evaluation, with every step reproducible and fail-closed.
 
 ## Current project-wide blockers
 
