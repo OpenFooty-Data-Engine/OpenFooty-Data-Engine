@@ -206,6 +206,9 @@ def build_fixture_readiness_assessment(
         else:
             blockers.append("source_freshness_unverifiable")
 
+        if lifecycle_status != "scheduled":
+            blockers.append("fixture_lifecycle_not_scheduled")
+
         identity_ready = (
             projection.get("identity_status") == "evidence_reviewed"
             and bool(projection.get("canonical_fixture_id"))
