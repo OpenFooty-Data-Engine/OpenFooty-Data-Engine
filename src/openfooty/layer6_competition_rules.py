@@ -235,7 +235,9 @@ def rank_dfl_two_club_tie(
     both direct fixtures are confirmed played. The neutral-venue decider is
     available only for final classification, never for a live table.
     """
-    if not isinstance(both_direct_fixtures_played, bool):\n        return {"status": "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG", "ordered_team_ids": []}\n    if classification_stage not in {"ongoing_season", "final_classification"}:
+    if not isinstance(both_direct_fixtures_played, bool):
+        return {"status": "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG", "ordered_team_ids": []}
+    if classification_stage not in {"ongoing_season", "final_classification"}:
         return {"status": "UNKNOWN_CLASSIFICATION_STAGE", "ordered_team_ids": []}
     if len(rows) != 2 or any(not isinstance(row, dict) for row in rows):
         return {"status": "INVALID_TWO_CLUB_INPUT", "ordered_team_ids": []}
