@@ -42,8 +42,9 @@ A history match is included only when all of the following hold:
    fixture kickoff.
 6. Exactly one result row exists for the fixture, with non-negative integer
    home and away scores.
-7. Fixture and result rows have source IDs, source record IDs, HTTPS source URLs,
-   retrieval timestamps and valid 64-character SHA-256 record hashes.
+7. Fixture and result rows have source IDs, source record IDs, HTTP(S) source URLs,
+   retrieval timestamps and valid 64-character SHA-256 record hashes. When a
+   source-updated timestamp is supplied, it must also predate the target kickoff.
 
 Duplicate fixture identities, duplicate result rows, missing scores, unresolved
 opponents, invalid hashes, missing provenance, future fixtures and out-of-scope
