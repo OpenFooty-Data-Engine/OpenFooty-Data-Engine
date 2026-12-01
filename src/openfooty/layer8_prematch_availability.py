@@ -82,9 +82,8 @@ def build_audit(root: Path) -> dict[str, Any]:
             "team": team,
             "provider_event_id": fixture.get("provider_event_id"),
             "kickoff_utc": fixture.get("kickoff_utc"),
-            "snapshot_lead_seconds": (
-                fixture.get("snapshot_lead_seconds")
-                or fixture.get("seconds_from_retrieval_to_kickoff")
+            "snapshot_lead_seconds": _first_present(
+                fixture, "snapshot_lead_seconds", "seconds_from_retrieval_to_kickoff"
             ),
             "squad_player_records": squad_count,
             "players_with_injury_object": injury_count,
@@ -99,23 +98,27 @@ def build_audit(root: Path) -> dict[str, Any]:
 
     # Liverpool's per-player assessment labels are reduced to counts only.
     liverpool = reports[1]
-    liverpool_status_counts: dict[str, int] = {}
-    liverpool_assessment_counts: dict[str, int] = {}
-    for player in liverpool.get("players", []):
-        status = str(player.get("provider_status") or "unknown")
-        liverpool_status_counts[status] = liverpool_status_counts.get(status, 0) + 1
-        assessment = str(player.get("official_assessment") or "").lower()
-        if "ruled him out" in assessment:
-            category = "official_ruled_out"
-        elif "doubt" in assessment:
-            category = "official_doubt_or_likely_unavailable"
-        elif "under assessment" in assessment:
-            category = "official_injury_under_assessment"
-        elif "long-term" in assessment or "recovery" in assessment:
-            category = "broad_long_term_recovery_corroboration"
-        else:
-            category = "official_assessment_other"
-        liverpool_assessment_counts[category] = liverpool_assessment_counts.get(category, 0) + 1
+    liverpool_players = liverpool.get("players")
+    liverpool_status_counts: dict[str, int] | None = None
+    liverpool_assessment_counts: dict[str, int] | None = None
+    if isinstance(liverpool_players, list):
+        liverpool_status_counts = {}
+        liverpool_assessment_counts = {}
+        for player in liverpool_players:
+            status = str(player.get("provider_status") or "unknown")
+            liverpool_status_counts[status] = liverpool_status_counts.get(status, 0) + 1
+            assessment = str(player.get("official_assessment") or "").lower()
+            if "ruled him out" in assessment:
+                category = "official_ruled_out"
+            elif "doubt" in assessment:
+                category = "official_doubt_or_likely_unavailable"
+            elif "under assessment" in assessment:
+                category = "official_injury_under_assessment"
+            elif "long-term" in assessment or "recovery" in assessment:
+                category = "broad_long_term_recovery_corroboration"
+            else:
+                category = "official_assessment_other"
+            liverpool_assessment_counts[category] = liverpool_assessment_counts.get(category, 0) + 1
 
     aberdeen = reports[0]["comparison"]
     napoli = reports[2]["comparison"]
@@ -145,36 +148,18 @@ def build_audit(root: Path) -> dict[str, Any]:
         },
         "fixture_coverage": fixtures,
         "official_comparison": {
-            "aberdeen_positive_injury_records_correlated": aberdeen.get(
-                "provider_injury_records_correlated_with_official_update", 0
-            ),
-            "aberdeen_positive_injury_records_not_assessed": aberdeen.get(
-                "provider_positive_records_not_assessed_by_this_update", 0
-            ),
-            "liverpool_positive_injury_records_reviewed": len(liverpool.get("players", [])),
+            "aberdeen_positive_injury_records_correlated": _first_present(aberdeen, "provider_injury_records_correlated_with_official_update"),
+            "aberdeen_positive_injury_records_not_assessed": _first_present(aberdeen, "provider_positive_records_not_assessed_by_this_update"),
+            "liverpool_positive_injury_records_reviewed": len(liverpool_players) if isinstance(liverpool_players, list) else None,
             "liverpool_provider_status_counts": dict(sorted(liverpool_status_counts.items())),
             "liverpool_official_assessment_counts": dict(sorted(liverpool_assessment_counts.items())),
-            "napoli_official_callup_names_matched": napoli.get(
-                "official_callup_names_matched_to_provider_roster", 0
-            ),
-            "napoli_injury_objects_absent_from_callup": napoli.get(
-                "provider_injury_object_players_absent_from_official_callup", 0
-            ),
-            "napoli_null_injury_objects_in_callup": napoli.get(
-                "official_callup_players_without_injury_object", 0
-            ),
-            "napoli_null_injury_objects_absent_from_callup": napoli.get(
-                "provider_no_injury_object_players_absent_from_official_callup", 0
-            ),
-            "wolves_positive_injury_records_correlated": wolves.get(
-                "provider_positive_injury_records_correlated_with_official_update", 0
-            ),
-            "wolves_null_injury_records_contradicted_by_official_update": wolves.get(
-                "provider_null_injury_records_contradicted_by_official_pre_match_update", 0
-            ),
-            "wolves_other_null_records_not_assessed": wolves.get(
-                "other_null_injury_records_not_assessed", 0
-            ),
+            "napoli_official_callup_names_matched": _first_present(napoli, "official_callup_names_matched_to_provider_roster"),
+            "napoli_injury_objects_absent_from_callup": _first_present(napoli, "provider_injury_object_players_absent_from_official_callup"),
+            "napoli_null_injury_objects_in_callup": _first_present(napoli, "official_callup_players_without_injury_object"),
+            "napoli_null_injury_objects_absent_from_callup": _first_present(napoli, "provider_no_injury_object_players_absent_from_official_callup"),
+            "wolves_positive_injury_records_correlated": _first_present(wolves, "provider_positive_injury_records_correlated_with_official_update"),
+            "wolves_null_injury_records_contradicted_by_official_update": _first_present(wolves, "provider_null_injury_records_contradicted_by_official_pre_match_update"),
+            "wolves_other_null_records_not_assessed": _first_present(wolves, "other_null_injury_records_not_assessed"),
         },
         "interpretation": {
             "null_injury_object_means_fit": False,
