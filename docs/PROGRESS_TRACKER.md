@@ -1,3 +1,16 @@
+## 2 December 2026 — P11 source-native SoS fixture identity bridge completed
+
+- **P11 — Source-native SoS fixture binding: TECHNICAL IDENTITY BRIDGE COMPLETE; SoS data coverage remains BLOCKED.**
+- Engine PR #1106 adds source namespace and source-native fixture ID to the bundle identity; SoS matching checks these against v2 `source_identity`, separately from canonical fixture and team IDs.
+- App PR #696 validates the same dual identity against the v2 response and adapted fixture context.
+- Engine validation: **1,663 tests + 87 subtests; Ruff passed**. App validation: **1,399 tests passed**.
+- Offline inspection of existing canonical SoS workflow artifact #46688352293: 760 history inputs, 0 projected history rows, 0 approved source links, 270 target fixtures, 0 emitted SoS features, 270 blocked targets.
+- The existing competition-season catalogue still reports no approved app-to-engine crosswalk. No source links or mappings were fabricated and no natural collection was initiated.
+- Detailed review: [P11 source-native SoS fixture binding review](verification/P11_SOURCE_NATIVE_SOS_FIXTURE_BINDING_2026-12-02.md).
+- **Next priority: P12 — canonical competition-season crosswalk and retained contract population.**
+
+---
+
 ## 2 December 2026 — P10 engine-to-app feature bundle integration completed
 
 - **P10 — Cross-repository evidence bundle and app consumer: TECHNICAL INTERFACE COMPLETE; optional evidence coverage remains BLOCKED.**
