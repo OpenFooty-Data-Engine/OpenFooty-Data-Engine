@@ -226,7 +226,7 @@ def build_fixture_selection_catalogue_v2(
             },
             "freshness": {
                 "status": readiness["freshness_status"],
-                "age_hours": max(0.0, float(age)) if age is not None else None,
+                "age_hours": float(age) if age is not None else None,
                 "limit_hours": float(freshness_limit_hours),
             },
             "selection_ready": readiness["prediction_ready"] is True,
