@@ -8,6 +8,9 @@ from openfooty.layer6_competition_rules import (
     classify_segunda_table_scope,
     rank_segunda_multi_club_tie,
     rank_segunda_two_club_tie,
+    rank_primera_multi_club_tie,
+    rank_primera_two_club_tie,
+    classify_primera_table_scope,
     rank_dfl_two_club_tie,
 )
 
@@ -297,6 +300,79 @@ class DFLTwoClubTieTests(unittest.TestCase):
             classification_stage="playoff",
         )
         self.assertEqual(result["status"], "UNKNOWN_CLASSIFICATION_STAGE")
+
+
+class PrimeraRuleTests(unittest.TestCase):
+    def test_primera_extract_records_2026_27_single_group_and_article10_rules(self):
+        path = ROOT / "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json"
+        extract = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(extract["competition"], "Primera División")
+        self.assertEqual(extract["season"], "2026/27")
+        self.assertEqual(extract["articles"]["6"]["teams"], 20)
+        self.assertEqual(extract["articles"]["6"]["grouping"], "SINGLE_GROUP")
+        self.assertEqual(extract["articles"]["7"]["regular_matchdays"], 38)
+        self.assertEqual(
+            extract["articles"]["10"]["two_clubs_tied_on_points"],
+            [
+                "HEAD_TO_HEAD_GOAL_DIFFERENCE",
+                "OVERALL_COMPETITION_GOAL_DIFFERENCE",
+                "OVERALL_GOALS_SCORED",
+                "FAIR_PLAY_CLASSIFICATION",
+                "RFEF_DESIGNATED_NEUTRAL_VENUE_MATCH",
+            ],
+        )
+        self.assertEqual(
+            extract["evidence_limits"]["head_to_head_completion_timing"],
+            "NOT_SPECIFIED_IN_ARTICLE_10",
+        )
+        self.assertFalse(extract["evidence_limits"]["provider_rule_equivalence_approved"])
+
+    def test_primera_two_club_article10_uses_same_order_as_segunda_article17(self):
+        rows = [
+            club("A", 2, -10, 20, 80),
+            club("B", -2, 20, 60, 10),
+        ]
+        primera = rank_primera_two_club_tie(
+            rows, competition="Primera División", season="2026/27"
+        )
+        segunda = rank_segunda_two_club_tie(rows)
+        self.assertEqual(primera, segunda)
+        self.assertEqual(primera["ordered_team_ids"], ["A", "B"])
+
+    def test_primera_multi_club_article10_preserves_mini_table_stop_condition(self):
+        rows = [
+            dict(club("A", 2, 0, 30, 20), mini_table_points=4),
+            dict(club("B", -2, 0, 30, 20), mini_table_points=4),
+            dict(club("C", 0, 0, 30, 20), mini_table_points=1),
+        ]
+        result = rank_primera_multi_club_tie(
+            rows, competition="Primera División", season="2026/27"
+        )
+        self.assertEqual(result["status"], "ORDERED_BY_MINI_TABLE_THEN_TWO_CLUB_CRITERIA")
+        self.assertEqual(result["ordered_team_ids"], ["A", "B", "C"])
+
+    def test_primera_evaluator_rejects_other_competition_or_season(self):
+        result = rank_primera_two_club_tie(
+            [club("A", 1, 0, 10, 1), club("B", -1, 0, 10, 2)],
+            competition="Segunda División",
+            season="2026/27",
+        )
+        self.assertEqual(result["status"], "UNSUPPORTED_COMPETITION_OR_SEASON_SCOPE")
+        self.assertEqual(result["ordered_team_ids"], [])
+
+    def test_primera_table_scope_is_one_group_without_split_or_playoff(self):
+        regular = classify_primera_table_scope(
+            "Primera División", "2026/27", "regular_league"
+        )
+        self.assertEqual(
+            regular["table_scope"],
+            "SINGLE_GROUP_20_CLUBS_38_MATCHDAYS_HOME_AND_AWAY",
+        )
+        playoff = classify_primera_table_scope(
+            "Primera División", "2026/27", "promotion_playoff"
+        )
+        self.assertEqual(playoff["status"], "UNKNOWN_STAGE_NOT_INFERRED")
+        self.assertIsNone(playoff["table_scope"])
 
 
 if __name__ == "__main__":
