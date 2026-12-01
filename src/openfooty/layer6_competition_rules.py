@@ -118,6 +118,57 @@ def rank_segunda_multi_club_tie(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+
+def rank_primera_two_club_tie(
+    rows: list[dict[str, Any]],
+    *,
+    competition: str,
+    season: str,
+) -> dict[str, Any]:
+    """Apply RFEF Circular 84 Article 10 to Primera División 2026/27 only.
+
+    Article 10 has the same ordered criteria as Segunda Article 17. The explicit
+    scope arguments prevent the Segunda evaluator from being silently reused for
+    another competition or season.
+    """
+    if competition != "Primera División" or season != "2026/27":
+        return {
+            "status": "UNSUPPORTED_COMPETITION_OR_SEASON_SCOPE",
+            "ordered_team_ids": [],
+        }
+    return rank_segunda_two_club_tie(rows)
+
+
+def rank_primera_multi_club_tie(
+    rows: list[dict[str, Any]],
+    *,
+    competition: str,
+    season: str,
+) -> dict[str, Any]:
+    """Apply RFEF Circular 84 Article 10's multi-club clause to Primera 2026/27."""
+    if competition != "Primera División" or season != "2026/27":
+        return {
+            "status": "UNSUPPORTED_COMPETITION_OR_SEASON_SCOPE",
+            "ordered_team_ids": [],
+        }
+    return rank_segunda_multi_club_tie(rows)
+
+
+def classify_primera_table_scope(
+    competition: str, season: str, stage: str
+) -> dict[str, Any]:
+    """Keep the single-group Primera regular league scope explicit."""
+    if competition != "Primera División" or season != "2026/27":
+        return {"status": "UNKNOWN_COMPETITION_OR_SEASON_SCOPE", "table_scope": None}
+    if stage != "regular_league":
+        return {"status": "UNKNOWN_STAGE_NOT_INFERRED", "table_scope": None}
+    return {
+        "status": "VERIFIED_REGULAR_LEAGUE_SCOPE",
+        "table_scope": "SINGLE_GROUP_20_CLUBS_38_MATCHDAYS_HOME_AND_AWAY",
+        "promotion_playoff_positions": [],
+    }
+
+
 def apply_explicit_points_deduction_events(
     standings: list[dict[str, Any]],
     events: list[dict[str, Any]],
