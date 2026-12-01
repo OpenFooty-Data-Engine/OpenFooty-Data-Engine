@@ -345,7 +345,7 @@ def apply_explicit_points_deduction_events(
         and not retrospective
         and not non_temporal_gaps
     )
-    absence_not_proof = event_coverage_status != "OFFICIAL_REGISTER_COMPLETE"
+    absence_not_proof = event_coverage_status != "OFFICIAL_REGISTER_COMPLETE" or non_temporal_gaps
 
     output = []
     for row in standings:
