@@ -14,6 +14,7 @@ INPUTS = {
     "official_identity_decisions": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
     "model_readiness": "diagnostics/model_feature_readiness_review_2026-11-30.json",
     "layer6_official_rules_adjudication": "data/verification/layer6_official_rules_adjudication_2026-11-30.json",
+    "layer6_rfef_primera_rule_extract": "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json",
 }
 OUTPUT = ROOT / "diagnostics/competition_season_scope_catalogue_2026-11-30.json"
 
@@ -189,7 +190,7 @@ def build_catalogue(root: Path = ROOT) -> dict[str, Any]:
             f"{reviewed_total} official sporting-club profile decisions exist; {len(teams) - reviewed_total} seeded team identities remain unreviewed.",
             "Layer 6, Layer 7, Layer 8 and tactical evidence is global or otherwise unscoped to these eight competition-season rows.",
             "Layer 6 official-rule adjudication covers 13 provider snapshots but is not joined to canonical competition-season rows; no rule scope is promoted by name or season-label similarity.",
-            "Four current-season official rule scopes are verified and two are partial/final-classification only, but provider equivalence and canonical rule eligibility remain unapproved for all 13 snapshots.",
+            "Four current-season official rule scopes are verified and three are partial/final-classification only; Primera and Segunda RFEF rule extracts are retained separately, but provider equivalence and canonical rule eligibility remain unapproved for all 13 snapshots.",
             "No approved app-to-engine competition-season crosswalk is present; app rows must remain unjoined until an exact, reviewed mapping exists.",
             "This artifact does not qualify fixtures, kickoff instants, lifecycle, ten-match history, feature completeness or prediction readiness.",
         ],
