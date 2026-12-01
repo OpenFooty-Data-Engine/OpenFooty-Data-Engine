@@ -41,6 +41,18 @@ def _history_provenance(row: dict[str, str]) -> dict[str, Any] | None:
     }
 
 
+def _source_unchanged_as_of(provenance: dict[str, Any], target_kickoff: datetime) -> bool:
+    """Reject source rows updated at or after the target kickoff."""
+    value = provenance.get("source_updated_at_utc")
+    if not value:
+        return True
+    try:
+        updated = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
+    return updated.tzinfo is not None and updated.utcoffset() is not None and updated < target_kickoff
+
+
 def _approved_links(registry: dict[str, Any]) -> dict[tuple[str, str, str, str], list[str]]:
     validate_identity_registry_snapshot(registry)
     teams = {row["canonical_team_id"]: row for row in registry["canonical_teams"]}
@@ -165,6 +177,9 @@ def build_team_history_profile(
         if result_provenance is None or fixture_provenance is None:
             diagnostics.append("history_result_or_fixture_provenance_missing")
             continue
+        if not _source_unchanged_as_of(result_provenance, selected) or not _source_unchanged_as_of(fixture_provenance, selected):
+            invalid.append({"field": "history.source_updated_at_utc", "reason": f"Source evidence for fixture {fixture_id} was updated at or after target kickoff."})
+            continue
         score_semantics = (result.get("score_semantics") or "provider_final").strip()
         score_correction = None
         score_provenance = None
@@ -180,6 +195,9 @@ def build_team_history_profile(
             score_provenance = _history_provenance(feature_row)
             if score_provenance is None:
                 diagnostics.append("history_openligadb_model_feature_provenance_missing")
+                continue
+            if not _source_unchanged_as_of(score_provenance, selected):
+                diagnostics.append("history_openligadb_model_feature_updated_after_target")
                 continue
             if (feature_row.get("model_feature_status") or "").strip().casefold() != "completed":
                 diagnostics.append("history_openligadb_model_feature_status_not_completed")
@@ -264,8 +282,8 @@ def build_team_history_profile(
                 continue
             stat_name = (stat.get("statistic") or "").strip()
             provenance = _history_provenance(stat)
-            if not stat_name or provenance is None:
-                diagnostics.append("history_statistic_provenance_or_name_missing")
+            if not stat_name or provenance is None or not _source_unchanged_as_of(provenance, selected):
+                diagnostics.append("history_statistic_provenance_or_name_missing_or_updated_after_target")
                 continue
             if not isfinite(value):
                 invalid.append({"field": "history.statistics", "reason": f"Non-finite statistic value for fixture {fixture_id}."})
