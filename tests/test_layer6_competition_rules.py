@@ -1,5 +1,7 @@
 import json
 import unittest
+
+import jsonschema
 from pathlib import Path
 
 from openfooty.layer6_competition_rules import (
@@ -16,6 +18,8 @@ from openfooty.layer6_competition_rules import (
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE_EXTRACT = ROOT / "data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json"
+DEDUCTION_EVENT_SCHEMA = ROOT / "contracts/points-deduction-event.v2.schema.json"
+DEDUCTION_RESULT_SCHEMA = ROOT / "contracts/points-deduction-asof-result.v2.schema.json"
 
 
 def club(team_id, h2h, overall, goals, fair_play):
@@ -332,6 +336,19 @@ class SegundaEventAndScopeTests(unittest.TestCase):
         )
         self.assertEqual(result["rows"][0]["points"], 16)
         self.assertFalse(result["model_feature_eligible"])
+
+    def test_v2_event_and_asof_result_contract_schemas_validate(self):
+        event_schema = json.loads(DEDUCTION_EVENT_SCHEMA.read_text(encoding="utf-8"))
+        result_schema = json.loads(DEDUCTION_RESULT_SCHEMA.read_text(encoding="utf-8"))
+        jsonschema.validate(deduction_event(), event_schema)
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event()],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+        )
+        jsonschema.validate(result, result_schema)
 
     def test_article31_continuation_window_does_not_auto_schedule(self):
         result = classify_segunda_suspended_match(True)
