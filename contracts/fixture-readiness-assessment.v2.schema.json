@@ -204,8 +204,7 @@
                 "minimum": 0
               },
               "limit_hours": {
-                "type": "number",
-                "exclusiveMinimum": 0
+                "const": 24
               },
               "evidence_refs": {
                 "type": "array",
