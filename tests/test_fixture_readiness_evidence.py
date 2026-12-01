@@ -153,6 +153,17 @@ def test_source_kickoff_disagreement_with_reviewed_schedule_blocks_readiness():
     assert row["prediction_ready"] is False
 
 
+def test_equivalent_utc_instants_with_different_local_zone_labels_do_not_conflict():
+    row = assess(
+        row=fixture(kickoff_timezone="UTC"),
+        evidence=schedule_registry(kickoff_timezone="Europe/London"),
+    )["records"][0]
+    assert row["kickoff_at_utc"] == "2026-11-30T19:00:00Z"
+    assert row["kickoff_evidence_status"] == "exact"
+    assert row["schedule_confirmation_status"] == "confirmed"
+    assert row["prediction_ready"] is True
+
+
 def test_exact_schedule_utc_offset_is_normalized_and_can_resolve_local_time():
     row = assess(
         row=fixture(kickoff_date="2026-07-01", kickoff_time_local="20:00"),
