@@ -60,13 +60,26 @@
 
 ### P5 — Standings and team performance (Layer 6)
 
-1. Complete official as-of reconciliation for competition/season standings, tie-breaks, points deductions, postponements and abandoned/awarded matches.
-2. Use the merged as-of deduction evaluator; do not apply an event without official primary evidence and an explicit as-of register-completeness record.
-3. Reconstruct standings from dated results and competition rules; do not treat a current table as historical truth.
-4. Derive overall/home/away form, goals scored/conceded, clean sheets and opponent-strength summaries from validated results.
-5. Keep official tables and calculated tables separate, with exact source timestamps and deterministic ranking logic.
+**Technical status: COMPLETE for the offline reconstruction, comparison and supported rule-ranking pipeline. Official source coverage/adjudication remains partial; no standings have been promoted to canonical or model features.**
 
-**Acceptance:** as-of table values reproduce from validated results plus official, time-bounded events; unresolved conflicts remain blocked and machine-readable.
+Merged implementation:
+- Engine PR [#1093](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1093) and app PR [#687](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/687): deterministic as-of team-performance reconstruction and read-only consumer.
+- Engine PR [#1094](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1094) and app PR [#688](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/688): official snapshot comparison, machine-readable conflicts and opponent-strength summaries.
+- Engine PR [#1095](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1095) and app PR [#689](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/689): evidence-gated rule-based ranking and read-only consumer.
+- Engine PR [#1096](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1096): ranking input hardening and explicit DFL shared-position handling.
+- Latest engine CI: 1,648 tests and 87 subtests passed; Ruff passed. Latest app CI: 1,378 tests and 105 smoke checks passed. Engine/app contract schemas are byte-identical.
+
+Technical coverage:
+- The reconstruction accepts any number of fixtures, derives overall/home/away played, W/D/L, goals, goal difference and clean sheets, and applies strict final-lifecycle, identity, as-of, retrieval/update chronology and provenance checks. Exclusions are reason-coded; no score or missing result is imputed.
+- Points require explicit official points-rule evidence. Final points require complete official result and deduction registers at the same as-of instant. The merged P3 deduction evaluator is reused; an empty event list is not treated as proof of a complete register.
+- Opponent strength is the mean opponent points per match across accepted fixtures, computed only when the complete as-of table and points are available. Opponent IDs and sample counts are carried so the app independently recomputes the value.
+- The official-table comparator requires an exact competition/season/as-of match, complete official register, primary authority, approved review, retained artifact/hash, retrieval/review chronology and verified team identities. It records exact values and conflicts separately; incomplete official snapshots are blocked.
+- Rule ranking currently supports DFL 2026/27 Bundesliga and 2. Bundesliga tie handling, plus RFEF 2026/27 Primera and Segunda final-classification two-club/unique mini-table cases. Unsupported scopes, missing rule evidence and unresolved ties remain blocked with explicit position ranges. Provider positions are not treated as canonical ranks.
+- Both repositories consume versioned contracts read-only across the boundary. Canonical standings and model-feature eligibility remain false; no prediction weights, feature activation or readiness behavior changed.
+
+Remaining Layer 6 evidence limitations are not concealed by the technical completion: official as-of table snapshots and rule evidence are not yet complete across all competitions; RFEF fair-play/remaining multi-club tie evidence may remain unresolved; the Juve Stabia evidence gap and nine Saudi postponements remain source-adjudication blockers. No new natural collection was performed, and this work does not establish live multi-competition coverage.
+
+**Acceptance:** the offline pipeline reconstructs and compares team-performance values when the official evidence is complete, applies only supported/evidenced tie-break rules, and preserves all unsupported or conflicting cases as machine-readable blockers. No canonical/model promotion occurs.
 
 ### P6 — Match statistics (Layer 7)
 
@@ -112,7 +125,7 @@
 
 - No reviewed schedule-evidence v2 snapshot or complete approved canonical fixture/team/scope registry; app fixture selection remains fail-closed.
 - P4 technical history/form contract and retained-scope audit are complete; wider multi-competition current/previous-season coverage is not established, the 11footy snapshot is stale, and all 480 historical candidates remain review-required rather than model-feature-eligible.
-- Layer 6 official points-deduction and postponement adjudication remains partial despite the completed technical as-of evaluator.
+- Layer 6 technical reconstruction/comparison/ranking is complete for the supported rule scopes, but official points-deduction, table-snapshot and postponement source adjudication remains partial; unsupported or incomplete scopes stay blocked.
 - Layer 7 metric definitions and upstream lineage remain incomplete.
 - Layer 8 player availability remains partial and cannot yet supply a validated impact score.
 - App live credential smoke and end-to-end production acceptance remain pending.
