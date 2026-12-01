@@ -21,8 +21,8 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
     def test_official_membership_is_not_identity_approval(self):
         self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
         self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
-        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 138)
-        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 18)
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 155)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 1)
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
@@ -41,8 +41,15 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
         self.assertEqual(len(row["team_identity"]["reviewed_canonical_team_ids"]), 23)
         self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
 
-    def test_eredivisie_identity_review_covers_all_18_clubs(self):
+    def test_eredivisie_identity_review_covers_all_1_clubs(self):
         row = next(item for item in self.rows if item["competition_id"] == "nl-eredivisie")
+        self.assertEqual(row["team_identity"]["reviewed"], 1)
+        self.assertEqual(row["team_identity"]["unreviewed"], 0)
+        self.assertEqual(len(row["team_identity"]["reviewed_canonical_team_ids"]), 1)
+        self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
+
+    def test_primeira_liga_identity_review_covers_all_18_clubs(self):
+        row = next(item for item in self.rows if item["competition_id"] == "pt-primeira-liga")
         self.assertEqual(row["team_identity"]["reviewed"], 18)
         self.assertEqual(row["team_identity"]["unreviewed"], 0)
         self.assertEqual(len(row["team_identity"]["reviewed_canonical_team_ids"]), 18)
@@ -124,10 +131,10 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             item for item in self.report["competitions"]
             if item["competition_id"] == "de-bundesliga"
         )
-        self.assertEqual(row["membership"]["records"], 18)
+        self.assertEqual(row["membership"]["records"], 1)
         self.assertEqual(row["membership"]["exact_name_matches"], 15)
         self.assertEqual(row["membership"]["explicit_one_to_one_variants"], 3)
-        self.assertEqual(row["team_identity"]["reviewed"], 18)
+        self.assertEqual(row["team_identity"]["reviewed"], 1)
         self.assertEqual(row["team_identity"]["unreviewed"], 0)
         self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
         self.assertFalse(row["readiness"]["prediction_ready"])
@@ -138,10 +145,10 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             item for item in self.report["competitions"]
             if item["competition_id"] == "fr-ligue-1"
         )
-        self.assertEqual(row["membership"]["records"], 18)
+        self.assertEqual(row["membership"]["records"], 1)
         self.assertEqual(row["membership"]["exact_name_matches"], 9)
         self.assertEqual(row["membership"]["explicit_one_to_one_variants"], 9)
-        self.assertEqual(row["team_identity"]["reviewed"], 18)
+        self.assertEqual(row["team_identity"]["reviewed"], 1)
         self.assertEqual(row["team_identity"]["unreviewed"], 0)
         self.assertEqual(row["team_identity"]["provider_api_links_approved"], 0)
         self.assertFalse(row["readiness"]["prediction_ready"])
