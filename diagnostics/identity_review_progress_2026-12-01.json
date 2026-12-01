@@ -57,5 +57,26 @@
     "official_competition_url": "https://www.efl.com/competitions/efl-championship/",
     "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
     "note": "Nine unique official EFL profile references were individually reviewed; the other fifteen clubs remain pending because no unique official profile reference is currently attached to their candidate rows."
+  },
+  "championship_profile_reference_discovery": {
+    "season": "2026/27",
+    "new_profile_urls_discovered": 15,
+    "new_pages_extracted": 14,
+    "fetch_blocked": 1,
+    "new_candidate_teams_covered": 15,
+    "all_championship_candidates_have_a_reference_url": true,
+    "total_championship_profile_references": 24,
+    "total_championship_pages_extracted": 23,
+    "official_competition_url": "https://www.efl.com/competitions/efl-championship/",
+    "decision_status": "references_only_pending_manual_identity_and_scope_review",
+    "note": "Fourteen club pages/sections were extracted. Bristol City's official club site returned HTTP 403 and is retained as a blocked URL-only reference. No identity approvals or scope decisions were made in this discovery batch."
+  },
+  "profile_reference_coverage": {
+    "official_profile_urls_discovered": 122,
+    "official_profile_pages_extracted": 121,
+    "unique_candidate_teams_covered": 118,
+    "profile_url_matches": 121,
+    "teams_without_profile_reference": 38,
+    "unmatched_or_ambiguous": 1
   }
 }
