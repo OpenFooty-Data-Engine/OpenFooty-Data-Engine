@@ -1,4 +1,10 @@
-import json\nfrom pathlib import Path\n\nimport jsonschema\n\nfrom openfooty.layer6_standings_reconstruction import reconstruct_standings_asof\n
+import json
+from pathlib import Path
+
+import jsonschema
+
+from openfooty.layer6_standings_reconstruction import reconstruct_standings_asof
+
 
 def provenance(retrieved="2026-11-24T10:00:00Z", updated=None):
     value = {"source_id":"provider-a","source_record_id":"row-1","record_sha256":"a"*64,"source_url":"https://example.org/result/1","retrieved_at_utc":retrieved,"validation_status":"VERIFIED"}
@@ -50,7 +56,10 @@ def test_verified_points_system_and_complete_event_register_produce_points():
       "competition":"Test League","season":"2026/27","coverage_status":"OFFICIAL_REGISTER_COMPLETE","coverage_as_of_utc":"2026-11-25T00:00:00Z","source_authority":"governing_body","source_publisher":"League","source_url":"https://example.org/register","retrieved_at_utc":"2026-11-24T10:00:00Z","payload_sha256":"b"*64,"retained_artifact_ref":"artifact:1","evidence_refs":["official:register"],"reviewer_id":"reviewer","reviewed_at_utc":"2026-11-24T11:00:00Z","review_status":"APPROVED"})
     row=next(item for item in result["rows"] if item["team_id"]=="A")
     assert row["points_before_deductions"]==3 and row["points"]==3
-    assert result["model_feature_eligible"] is False\n    assert result["reconciliation_status"] == "RESULTS_AND_POINTS_RECONCILED"\n    schema=json.loads((Path(__file__).parents[1]/"contracts/standings-reconstruction.v1.schema.json").read_text(encoding="utf-8"))\n    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
+    assert result["model_feature_eligible"] is False
+    assert result["reconciliation_status"] == "RESULTS_AND_POINTS_RECONCILED"
+    schema=json.loads((Path(__file__).parents[1]/"contracts/standings-reconstruction.v1.schema.json").read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
 
 
 def test_future_unverified_and_live_results_are_excluded():
