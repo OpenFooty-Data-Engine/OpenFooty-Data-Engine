@@ -250,6 +250,8 @@ def build_fixture_readiness_assessment(
             freshness_status = "stale"
         elif all(state == "fresh" for state in freshness_states):
             freshness_status = "fresh"
+        else:
+            freshness_status = "unknown"
 
         if lifecycle_status != "scheduled":
             blockers.append("fixture_lifecycle_not_scheduled")
