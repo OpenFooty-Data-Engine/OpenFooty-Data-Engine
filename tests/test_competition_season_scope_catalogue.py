@@ -21,8 +21,8 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
     def test_official_membership_is_not_identity_approval(self):
         self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
         self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
-        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 63)
-        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 93)
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 80)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 76)
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
@@ -79,7 +79,7 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             self.assertEqual(len(source["git_blob_sha1"]), 40)
 
     def test_committed_artifact_matches_rebuild(self):
-        path = ROOT / "diagnostics/competition_season_scope_catalogue_2026-11-30.json"
+        path = ROOT / "diagnostics/competition_season_scope_catalogue_2026-12-01.json"
         with path.open(encoding="utf-8") as handle:
             committed = json.load(handle)
         self.assertEqual(committed["summary"], self.report["summary"])
