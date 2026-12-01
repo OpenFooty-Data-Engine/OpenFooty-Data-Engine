@@ -189,7 +189,14 @@
     "The 11footy normalized records do not carry explicit correction lineage or result-type semantics; this slice is league-only, and the separate FIFA/OpenLigaDB evidence must remain separate.",
     "The 102 unmatched OpenFootball completed rows remain unresolved.",
     "The official 35-match result sample and 139-row cross-source match are samples, not exhaustive all-competition audits.",
-    "No provider-independent source lineage is asserted from repository separation alone."
+    "No provider-independent source lineage is asserted from repository separation alone.",
+    "OpenLigaDB history rows without a matching completed After90Minutes model-feature observation are excluded; a generic final lifecycle status is not sufficient."
   ],
-  "decision": "P4_OFFLINE_EVIDENCE_AUDIT_COMPLETE_FOR_RETAINED_SCOPE; TWO_SEASON_HISTORY_AND_60_40_FORM_RULES_REPRODUCED_FOR_270_AS_OF_FUTURE_TARGETS; INCOMPLETE_VENUE_HISTORY_PRESERVED; NO_MODEL_FEATURE_OR_TRAINING_PROMOTION"
+  "decision": "P4_OFFLINE_EVIDENCE_AUDIT_COMPLETE_FOR_RETAINED_SCOPE; TWO_SEASON_HISTORY_AND_60_40_FORM_RULES_REPRODUCED_FOR_270_AS_OF_FUTURE_TARGETS; INCOMPLETE_VENUE_HISTORY_PRESERVED; NO_MODEL_FEATURE_OR_TRAINING_PROMOTION",
+  "production_score_semantics_policy": {
+    "openligadb": "Require exactly one matching model_feature_match_observations row with model_feature_status=completed and model_feature_score_json.result_type=After90Minutes. Raw results.csv scores alone are not eligible. Unknown and AfterPenalties semantics are excluded.",
+    "corrections": "Preserve correction ID, basis, source URLs, source blob SHA and license when supplied, verified timestamp and model-feature record hash. Verification must predate target kickoff; any supplied regulation score must match the home/away-oriented team score.",
+    "other_providers": "Only normalized provider_final or explicit After90Minutes scores are eligible; unsupported or unknown semantics are excluded.",
+    "app_consumer": "The prediction app independently validates the v2 schema, source consistency, record hashes, correction provenance, verification chronology and regulation-score orientation."
+  }
 }
