@@ -73,11 +73,11 @@
     "note": "Fourteen club pages/sections were extracted. Bristol City's official club site returned HTTP 403 and is retained as a blocked URL-only reference. No identity approvals or scope decisions were made in this discovery batch."
   },
   "profile_reference_coverage": {
-    "official_profile_urls_discovered": 122,
-    "official_profile_pages_extracted": 121,
-    "unique_candidate_teams_covered": 118,
-    "profile_url_matches": 121,
-    "teams_without_profile_reference": 38,
+    "official_profile_urls_discovered": 140,
+    "official_profile_pages_extracted": 139,
+    "unique_candidate_teams_covered": 136,
+    "profile_url_matches": 139,
+    "teams_without_profile_reference": 20,
     "unmatched_or_ambiguous": 1
   },
   "eredivisie_batch": {
@@ -88,5 +88,18 @@
     "official_competition_url": "https://eredivisie.nl/competitie/clubs/",
     "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
     "note": "All 18 Eredivisie candidate teams have extracted official competition club-profile pages and confirmed 2026/27 membership decisions. Exact and explicit-variant display names are preserved; no fuzzy name matching was used."
+  },
+  "primeira_liga_profile_reference_discovery": {
+    "season": "2026/27",
+    "new_profile_urls_discovered": 17,
+    "previously_reviewed_profile_added_to_index": 1,
+    "new_pages_extracted": 17,
+    "references_added_to_index": 18,
+    "unique_candidate_teams_covered": 18,
+    "all_18_primeira_liga_candidates_have_reference_url": true,
+    "fetch_blocked": 0,
+    "official_competition_url": "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario",
+    "decision_status": "references_only_pending_manual_identity_and_scope_review",
+    "note": "All 17 previously uncovered Primeira Liga candidates have official Liga Portugal profile pages extracted. The Académico profile, already used in its 30 November identity decision, was added to reconcile the reference index. No new identity decisions were made."
   }
 }
