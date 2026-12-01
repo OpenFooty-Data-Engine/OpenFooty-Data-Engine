@@ -55,6 +55,9 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             and freshness.get("status") == "fresh"
             and isinstance(freshness.get("limit_hours"), (int, float))
             and freshness.get("limit_hours") == 24
+            and isinstance(freshness.get("age_hours"), (int, float))
+            and not isinstance(freshness.get("age_hours"), bool)
+            and 0 <= freshness["age_hours"] <= 24
             and isinstance(schedule_evidence, dict)
             and schedule_evidence.get("freshness_status") == "fresh"
             and bool(schedule_evidence.get("source_publisher"))
