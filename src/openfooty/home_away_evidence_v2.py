@@ -331,6 +331,8 @@ def validate_home_away_performance_evidence_v2(
         raise HomeAwayEvidenceV2Error("history policy must contain only current and immediately previous season IDs")
     if _instant(target["retrieved_at_utc"], "target fixture retrieval") >= target_kickoff:
         raise HomeAwayEvidenceV2Error("target fixture retrieval must predate kickoff")
+    if target.get("source_updated_at_utc") and _instant(target["source_updated_at_utc"], "target fixture source update") >= target_kickoff:
+        raise HomeAwayEvidenceV2Error("target fixture source was updated at or after kickoff")
 
     for side, role, team_id in (
         ("home_team", "home", target["canonical_home_team_id"]),
@@ -369,6 +371,8 @@ def validate_home_away_performance_evidence_v2(
                     raise HomeAwayEvidenceV2Error("model-feature score fixture identity is not verified")
                 if _instant(source["retrieved_at_utc"], "history evidence retrieval") >= target_kickoff:
                     raise HomeAwayEvidenceV2Error(f"{side} evidence was retrieved at or after target kickoff")
+                if source.get("source_updated_at_utc") and _instant(source["source_updated_at_utc"], "history source update") >= target_kickoff:
+                    raise HomeAwayEvidenceV2Error(f"{side} source evidence was updated at or after target kickoff")
         for match in matches:
             roles = [row["evidence_role"] for row in match["source_provenance"]]
             if match["score_semantics"] == "After90Minutes" and "model_feature_score" not in roles:
