@@ -184,6 +184,11 @@ def build_team_history_profile(
             if (feature_row.get("model_feature_status") or "").strip().casefold() != "completed":
                 diagnostics.append("history_openligadb_model_feature_status_not_completed")
                 continue
+            identity_status = (feature_row.get("fixture_identity_status") or "").strip().upper()
+            if identity_status not in {"MATCHED", "NOT_APPLICABLE"}:
+                diagnostics.append("history_openligadb_fixture_identity_not_verified")
+                continue
+            score_provenance["validation_status"] = identity_status
             try:
                 feature_score = json.loads(feature_row.get("model_feature_score_json") or "null")
             except json.JSONDecodeError:
