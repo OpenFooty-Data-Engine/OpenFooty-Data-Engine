@@ -215,6 +215,7 @@ def build_fixture_selection_catalogue_v2(
                 "confirmed_status": readiness["lifecycle_status"],
                 "confirmation_status": readiness["schedule_confirmation_status"],
             },
+            "schedule_evidence": readiness["schedule_evidence"],
             "provenance": {
                 "source_url": source.get("source_url") or None,
                 "retrieved_at_utc": readiness["retrieved_at_utc"],
