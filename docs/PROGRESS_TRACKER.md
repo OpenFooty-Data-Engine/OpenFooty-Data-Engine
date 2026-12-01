@@ -1,3 +1,17 @@
+## 2 December 2026 — Layer 7 technical completion
+
+- **P6 — Match statistics (Layer 7): TECHNICAL PIPELINE COMPLETE for retained offline evidence scope.** This is not metric approval or model readiness.
+- Reused existing main-branch implementations; no duplicate collector, comparator, lineage linker or coverage audit was created.
+- Retained evidence: 11 fixtures across nine competitions; 75 comparison records (63 exact, four rounded, eight conflicts); 11/11 raw hashes verified; 73 raw-item links (51 unique, 22 ambiguous); 17 metric families inventoried.
+- Existing raw lineage and comparator preserve period/group, provider-native key/name, kind, higher-is, home/away values and ratio totals; require explicit evidence-backed semantic mappings; preserve ambiguity, missingness and conflicts.
+- Remaining blockers: all 17 families unapproved for model use; upstream lineage/official-source independence unresolved; 22 ambiguous raw links; eight comparison conflicts; 13 scalar conflicts; eight historical snapshot-summary/raw-count discrepancies. No metrics activated.
+- Validation: OpenFooty main `75d7292b8bb284241b58d7fe333184595d07eee2` has a successful Tests workflow; the current recorded suite is 1,648 tests + 87 subtests with Ruff passing.
+- No provider calls, natural collection, canonical writes, feature activation, training, predictions, ledger writes or model-weight changes.
+- Detailed evidence: [Layer 7 technical completion review](verification/LAYER7_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md).
+- **Next priority: P7 — Player availability (Layer 8).**
+
+---
+
 ## 1 December 2026 — coordinated two-repository execution update
 
 - **Governing rule:** ADP-08 records the project owner's blanket authorization for intended project uses of publicly accessible material, including collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public-facing app use, redistribution and commercial use. The project owner makes legal/rights decisions; development agents handle technical work only. Technical access controls remain mandatory.
