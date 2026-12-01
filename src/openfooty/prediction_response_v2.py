@@ -293,6 +293,7 @@ def build_prediction_response_v2(
             "confirmed_status": lifecycle,
             "confirmation_status": readiness["schedule_confirmation_status"],
         },
+        "schedule_evidence": readiness["schedule_evidence"],
         "kickoff": {
             "kickoff_at_utc": kickoff,
             "evidence_status": readiness["kickoff_evidence_status"] or kickoff_error or "unknown",
