@@ -1,4 +1,4 @@
-"""Pure, offline evaluators for the explicitly transcribed RFEF Segunda rules.
+"""Pure, offline evaluators for the explicitly transcribed RFEF Primera and Segunda rules.
 
 This module is not wired into ingestion, canonical standings, feature generation,
 training or prediction. It only evaluates supplied evidence and returns unresolved
