@@ -336,7 +336,9 @@ class PrimeraRuleTests(unittest.TestCase):
             rows, competition="Primera División", season="2026/27"
         )
         segunda = rank_segunda_two_club_tie(rows)
-        self.assertEqual(primera, segunda)
+        self.assertEqual(primera["ordered_team_ids"], segunda["ordered_team_ids"])
+        self.assertEqual(primera["status"], "ORDERED_BY_ARTICLE_10_TWO_CLUB_CRITERIA")
+        self.assertEqual(segunda["status"], "ORDERED_BY_ARTICLE_17_TWO_CLUB_CRITERIA")
         self.assertEqual(primera["ordered_team_ids"], ["A", "B"])
 
     def test_primera_multi_club_article10_preserves_mini_table_stop_condition(self):
