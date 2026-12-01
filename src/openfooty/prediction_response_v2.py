@@ -203,9 +203,11 @@ def build_prediction_response_v2(
     results_missing = not (root / "results.csv").is_file()
     statistics_missing = not (root / "match_statistics.csv").is_file()
     seasons_missing = not (root / "seasons.csv").is_file()
+    model_features_missing = not (root / "model_feature_match_observations.csv").is_file()
     results = _read_csv_if_present(root / "results.csv")
     statistics = _read_csv_if_present(root / "match_statistics.csv")
     seasons = _read_csv_if_present(root / "seasons.csv")
+    model_feature_observations = _read_csv_if_present(root / "model_feature_match_observations.csv")
     team_names: dict[str, list[dict[str, str]]] = {}
     for team in teams:
         name = (team.get("name") or "").strip().casefold()
@@ -383,6 +385,10 @@ def build_prediction_response_v2(
         response["diagnostics"]["missing_fields"].append("team_history.match_statistics_dataset")
     if seasons_missing:
         response["diagnostics"]["missing_fields"].append("team_history.season_catalogue")
+    if model_features_missing and source_fixture["source_id"] == "openligadb":
+        response["diagnostics"]["missing_fields"].append(
+            "team_history.model_feature_match_observations_dataset"
+        )
 
     # Team histories are independent evidence projections. They are returned
     # only for teams whose source identities resolve through reviewed links.
@@ -405,6 +411,7 @@ def build_prediction_response_v2(
             "competition_id": source_fixture["competition_id"],
             "season_id": source_fixture["season_id"],
             "history_season_ids": history_season_ids,
+            "model_feature_observations": model_feature_observations,
             "selected_kickoff_utc": kickoff,
             "fixtures": fixtures,
             "results": results,
@@ -433,7 +440,7 @@ def build_prediction_response_v2(
             response["team_profiles"][side] = {
                 **profile,
                 "recent_matches": [
-                    {key: value for key, value in match.items() if key not in {"season_id", "competition_id"}}
+                    {key: value for key, value in match.items() if key not in {"season_id", "competition_id", "score_semantics", "score_correction", "score_provenance"}}
                     for match in profile["recent_matches"]
                 ],
             }
