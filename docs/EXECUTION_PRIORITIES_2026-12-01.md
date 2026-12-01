@@ -143,13 +143,23 @@ Technical corrections merged:
 
 ### P8 — App feature adapter and standard readiness
 
-1. Consume only validated, versioned OpenFooty history, standings, statistics and availability contracts.
-2. Construct the existing model feature schema without changing model weights or source-layer semantics.
-3. Require every standard component and tactical subcomponent for both teams.
-4. Preserve field-level provenance, missingness, freshness and exclusions.
-5. Keep the selected-fixture path read-only to engine storage; no direct provider fallback for an engine-selected fixture.
+**Technical status: COMPLETE for the currently published OpenFooty v1/v2 response contracts. Prediction readiness remains BLOCKED.**
 
-**Acceptance:** deterministic feature snapshots; strict fail-closed readiness; no partial standard prediction.
+Merged in app repository [PR #690](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/690), main commit `2fe0f8b394f5fdb8ac04dc3da33467f7aef60c4d`.
+
+- Reuses existing v1/v2 validators and profile adapters; no duplicate contract implementation.
+- Maps source fixture IDs and UTC kickoffs into the existing model feature-snapshot aliases while preserving source-native history arrays and order.
+- Creates a deterministic, SHA-256-addressed `openfooty-model-evidence-snapshot-v1` containing the existing model feature snapshot, complete model-shaped profiles, statistics, availability, provenance, freshness, v2 home/away evidence and explicit missingness.
+- Supports optional strength-of-schedule, standings-reconstruction, official-standings-comparison and table-ranking contracts through the existing read-only validators.
+- Archives the snapshot in the OpenFooty selected-fixture path before the prediction gate.
+- Missing or invalid optional contracts force standard readiness false. The app never substitutes another provider for an OpenFooty-selected fixture.
+- Every model component score, including all four tactical subcomponents for both teams, remains null in the evidence snapshot. Prediction, ledger-write, imputation and weight-redistribution flags remain false.
+
+**Acceptance:** deterministic evidence snapshots; strict fail-closed readiness; no partial standard prediction; read-only engine boundary. App main passed 1,391 Python tests and 105 deployment-verification checks.
+
+**Remaining contract-delivery blockers:** the current v1/v2 selected-fixture response does not supply the standalone strength-of-schedule, standings-reconstruction, official-standings-comparison and table-ranking artifacts. The adapter records these as `NOT_SUPPLIED` and blocks readiness. The v2 response's history/statistics/availability fields and home/away evidence are validated and preserved, but this does not make Layer 7/8 production-ready or supply approved component scores.
+
+**Evidence:** [P8 app completion review](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/verification/OPENFOOTY_FEATURE_EVIDENCE_SNAPSHOT_V1_COMPLETION_2026-12-02.md).
 
 ### P9 — Prediction ledger, results and learning evaluation
 
