@@ -102,7 +102,7 @@ def schedule_registry(**changes) -> dict:
 def source_fixture(**changes) -> dict:
     row = {
         "source_id": SOURCE, "fixture_id": "legacy-fixture-1",
-        "record_hash": HASH, "competition_id": "eng-pl",
+        "record_hash": HASH, "source_record_id": "target-source-record", "competition_id": "eng-pl",
         "season_id": "eng-pl:2026-27", "home_team_id": "home", "away_team_id": "away",
         "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
         "kickoff_timezone": "Europe/London", "status": "scheduled",
@@ -130,11 +130,11 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
     fixture_rows = [row]
     result_fields = [
         "source_id", "fixture_id", "home_score", "away_score", "result_status",
-        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
     ]
     statistic_fields = [
         "source_id", "fixture_id", "team_id", "statistic", "value",
-        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
     ]
     result_rows = []
     statistic_rows = []
@@ -142,15 +142,15 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
         for index in range(1, 11):
             fixture_id = f"past-{index:02d}"
             fixture_rows.append(source_fixture(
-                fixture_id=fixture_id, record_hash=f"{index:064x}",
-                kickoff_date=f"2026-11-{index:02d}", status="finished",
+                fixture_id=fixture_id, source_record_id=f"fixture-{index:02d}",
+                record_hash=f"{index:064x}", kickoff_date=f"2026-11-{index:02d}", status="finished",
             ))
             result_rows.append({
                 "source_id": SOURCE, "fixture_id": fixture_id,
                 "home_score": str(index % 4), "away_score": str((index + 1) % 3),
                 "result_status": "final", "source_url": "https://example.org/results",
                 "retrieved_at_utc": NOW, "parser_version": "1.0",
-                "source_record_id": f"result-{index:02d}",
+                "source_record_id": f"result-{index:02d}", "record_hash": f"{index + 100:064x}",
             })
             for team_id in ("home", "away"):
                 statistic_rows.append({
@@ -158,7 +158,7 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
                     "team_id": team_id, "statistic": "shots",
                     "value": str(10 + index), "source_url": "https://example.org/stats",
                     "retrieved_at_utc": NOW, "parser_version": "1.0",
-                    "source_record_id": f"stats-{team_id}-{index:02d}",
+                    "source_record_id": f"stats-{team_id}-{index:02d}", "record_hash": f"{index + 200:064x}",
                 })
     with (data_dir / "fixtures.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=row.keys())
@@ -223,7 +223,7 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
     }
     assert response["fixture"]["source_identity"]["source_fixture_id"] == "legacy-fixture-1"
     assert response["fixture_readiness"]["selection_ready"] is True
-    assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v1"
+    assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v2"
     assert response["home_away_evidence"]["home_team"]["history_match_count"] == 0
     assert response["home_away_evidence"]["away_team"]["history_match_count"] == 0
     assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 0
@@ -344,3 +344,29 @@ def test_embedded_home_away_evidence_is_bound_to_exact_v2_fixture_identity(tmp_p
     response["home_away_evidence"]["target_fixture"]["canonical_home_team_id"] = AWAY
     with pytest.raises(PredictionContractV2Error, match="home/away evidence is invalid"):
         validate_prediction_response_v2(response)
+
+
+def test_previous_season_resolution_uses_immediately_preceding_competition_season():
+    from openfooty.prediction_response_v2 import _previous_season_id
+
+    seasons = [
+        {"competition_id": "eng-pl", "season_id": "2024-25", "start_date": "2024-08-01", "end_date": "2025-05-31"},
+        {"competition_id": "eng-pl", "season_id": "2025-26", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+        {"competition_id": "eng-pl", "season_id": "2026-27", "start_date": "2026-08-01", "end_date": "2027-05-31"},
+        {"competition_id": "eng-cup", "season_id": "2025-26-cup", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+    ]
+
+    assert _previous_season_id(seasons, "eng-pl", "2026-27") == "2025-26"
+    assert _previous_season_id(seasons, "eng-pl", "missing") is None
+
+
+def test_previous_season_resolution_fails_closed_on_ambiguous_latest_season():
+    from openfooty.prediction_response_v2 import _previous_season_id
+
+    seasons = [
+        {"competition_id": "eng-pl", "season_id": "current", "start_date": "2026-08-01", "end_date": "2027-05-31"},
+        {"competition_id": "eng-pl", "season_id": "previous-a", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+        {"competition_id": "eng-pl", "season_id": "previous-b", "start_date": "2025-08-01", "end_date": "2026-05-31"},
+    ]
+
+    assert _previous_season_id(seasons, "eng-pl", "current") is None
