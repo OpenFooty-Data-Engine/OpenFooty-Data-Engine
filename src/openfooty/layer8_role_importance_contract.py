@@ -22,7 +22,6 @@ ROLE_FAMILIES = frozenset({
     "attacking_midfield",
     "wide_forward",
     "centre_forward",
-    "unknown",
 })
 
 
@@ -40,20 +39,38 @@ def _nonempty(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _is_pre_kickoff(evidence: Mapping[str, Any], kickoff: datetime) -> bool:
+    published = _utc(evidence.get("published_at_utc"))
+    retrieved = _utc(evidence.get("retrieved_at_utc"))
+    return published < kickoff and retrieved <= kickoff
+
+
+def _identity_status(identity: object) -> str | None:
+    if not isinstance(identity, Mapping):
+        return "BLOCKED_MISSING_PLAYER_IDENTITY"
+    required = (
+        "provider", "provider_player_id", "provider_team_id",
+        "competition_id", "season_id",
+    )
+    if not all(_nonempty(identity.get(key)) for key in required):
+        return "BLOCKED_INCOMPLETE_NAMESPACED_IDENTITY"
+    if (
+        identity.get("identity_mapping_status") != "approved"
+        or not _nonempty(identity.get("canonical_team_id"))
+        or not _nonempty(identity.get("canonical_season_id"))
+    ):
+        return "BLOCKED_TEAM_SEASON_IDENTITY_NOT_APPROVED"
+    return None
+
+
 def classify_role_evidence(
     record: Mapping[str, Any], *, kickoff_utc: str
 ) -> dict[str, Any]:
     """Classify one source-backed role observation against a fixture cutoff."""
     kickoff = _utc(kickoff_utc)
-    identity = record.get("player_identity")
-    if not isinstance(identity, Mapping):
-        return {"status": "BLOCKED_MISSING_PLAYER_IDENTITY", "tactical_role_usable": False}
-    required_identity = (
-        "provider", "provider_player_id", "provider_team_id",
-        "competition_id", "season_id",
-    )
-    if not all(_nonempty(identity.get(key)) for key in required_identity):
-        return {"status": "BLOCKED_INCOMPLETE_NAMESPACED_IDENTITY", "tactical_role_usable": False}
+    identity_status = _identity_status(record.get("player_identity"))
+    if identity_status:
+        return {"status": identity_status, "tactical_role_usable": False}
 
     evidence = record.get("role_evidence")
     if not isinstance(evidence, Mapping):
@@ -63,10 +80,7 @@ def classify_role_evidence(
         raise ValueError("role evidence scope must be roster_position or match_tactical_role")
     if not (_nonempty(evidence.get("source_role_code")) or _nonempty(evidence.get("source_role_label"))):
         return {"status": "BLOCKED_SOURCE_ROLE_MISSING", "tactical_role_usable": False}
-
-    published = _utc(evidence.get("published_at_utc"))
-    retrieved = _utc(evidence.get("retrieved_at_utc"))
-    if published >= kickoff or retrieved > kickoff:
+    if not _is_pre_kickoff(evidence, kickoff):
         return {"status": "BLOCKED_POST_KICKOFF_EVIDENCE", "tactical_role_usable": False}
     if not _nonempty(evidence.get("source_reference")):
         raise ValueError("role evidence requires a source_reference")
@@ -83,8 +97,8 @@ def classify_role_evidence(
     role_family = evidence.get("role_family")
     if role_family is None:
         return {"status": "SOURCE_ROLE_RETAINED_UNMAPPED", "tactical_role_usable": False}
-    if role_family not in ROLE_FAMILIES or role_family == "unknown":
-        raise ValueError("role_family must be a supported, non-unknown reviewed taxonomy value")
+    if role_family not in ROLE_FAMILIES:
+        raise ValueError("role_family must be a supported reviewed taxonomy value")
     if mapping_status != "approved":
         return {"status": "ROLE_MAPPING_PENDING_REVIEW", "tactical_role_usable": False}
     if not _nonempty(evidence.get("reviewer")) or not _nonempty(evidence.get("reviewed_at_utc")):
@@ -115,28 +129,35 @@ def classify_role_evidence(
 def classify_player_importance_evidence(
     record: Mapping[str, Any], *, kickoff_utc: str, role_decision: Mapping[str, Any]
 ) -> dict[str, Any]:
-    """Classify whether inputs exist for later importance evaluation; never score."""
+    """Classify evidence for later importance review; never generate a score."""
     kickoff = _utc(kickoff_utc)
+    identity_status = _identity_status(record.get("player_identity"))
+    if identity_status:
+        return {"status": identity_status, "importance_score_generated": False}
+    if role_decision.get("status") != "VERIFIED_PREMATCH_TACTICAL_ROLE":
+        return {"status": "BLOCKED_ROLE_EVIDENCE_NOT_VERIFIED", "importance_score_generated": False}
+
     historical = record.get("historical_participation") or {}
     expected = record.get("expected_minutes_evidence")
     metrics = record.get("performance_metrics")
     replacement = record.get("replacement_evidence")
     validation = record.get("prospective_validation")
 
-    if role_decision.get("status") != "VERIFIED_PREMATCH_TACTICAL_ROLE":
-        return {"status": "BLOCKED_ROLE_EVIDENCE_NOT_VERIFIED", "importance_score_generated": False}
     if not isinstance(expected, Mapping):
         if isinstance(historical, Mapping) and any(
             historical.get(key) is not None for key in ("minutes", "starts")
         ):
             return {"status": "HISTORICAL_PARTICIPATION_CONTEXT_ONLY", "importance_score_generated": False}
         return {"status": "BLOCKED_EXPECTED_MINUTES_EVIDENCE_MISSING", "importance_score_generated": False}
-
-    expected_time = _utc(expected.get("published_at_utc"))
-    expected_retrieved = _utc(expected.get("retrieved_at_utc"))
-    if expected_time >= kickoff or expected_retrieved > kickoff:
+    if not _is_pre_kickoff(expected, kickoff):
         return {"status": "BLOCKED_POST_KICKOFF_EXPECTED_MINUTES", "importance_score_generated": False}
-    if expected.get("value") is None or not _nonempty(expected.get("source_reference")):
+    expected_value = expected.get("value")
+    if (
+        not isinstance(expected_value, (int, float))
+        or isinstance(expected_value, bool)
+        or expected_value < 0
+        or not _nonempty(expected.get("source_reference"))
+    ):
         return {"status": "BLOCKED_EXPECTED_MINUTES_UNSUPPORTED", "importance_score_generated": False}
 
     if not isinstance(metrics, list) or not metrics:
@@ -146,14 +167,23 @@ def classify_player_importance_evidence(
             return {"status": "BLOCKED_METRIC_SEMANTICS_UNAPPROVED", "importance_score_generated": False}
         if not all(_nonempty(metric.get(key)) for key in ("metric_key", "unit", "denominator", "source_reference")):
             return {"status": "BLOCKED_METRIC_DEFINITION_INCOMPLETE", "importance_score_generated": False}
+        if not _is_pre_kickoff(metric, kickoff):
+            return {"status": "BLOCKED_POST_KICKOFF_PERFORMANCE_EVIDENCE", "importance_score_generated": False}
 
+    identity = record["player_identity"]
     if not isinstance(replacement, Mapping) or not all(
         _nonempty(replacement.get(key))
         for key in ("provider_team_id", "season_id", "role_family", "source_reference")
     ):
         return {"status": "BLOCKED_REPLACEMENT_CONTEXT_MISSING", "importance_score_generated": False}
-    if replacement.get("role_family") != role_decision.get("role_family"):
-        return {"status": "BLOCKED_REPLACEMENT_ROLE_MISMATCH", "importance_score_generated": False}
+    if (
+        replacement.get("provider_team_id") != identity.get("provider_team_id")
+        or replacement.get("season_id") != identity.get("season_id")
+        or replacement.get("role_family") != role_decision.get("role_family")
+    ):
+        return {"status": "BLOCKED_REPLACEMENT_CONTEXT_MISMATCH", "importance_score_generated": False}
+    if not _is_pre_kickoff(replacement, kickoff):
+        return {"status": "BLOCKED_POST_KICKOFF_REPLACEMENT_EVIDENCE", "importance_score_generated": False}
 
     if not isinstance(validation, Mapping) or validation.get("status") != "passed":
         return {"status": "PROSPECTIVE_MULTI_ROUND_VALIDATION_MISSING", "importance_score_generated": False}
@@ -162,8 +192,7 @@ def classify_player_importance_evidence(
     if not _nonempty(validation.get("report_reference")):
         return {"status": "PROSPECTIVE_VALIDATION_EVIDENCE_MISSING", "importance_score_generated": False}
 
-    # Even a complete evidence packet is only a review candidate. This module
-    # intentionally has no scoring function and never activates the model feature.
+    # A complete packet is only a review candidate. No scoring function exists.
     return {
         "status": "EVIDENCE_PACKET_READY_FOR_INDEPENDENT_METHOD_REVIEW",
         "importance_score_generated": False,
