@@ -217,14 +217,18 @@ def build_team_history_profile(
                 ):
                     diagnostics.append("history_score_correction_lineage_incomplete")
                     continue
-                correction_time = datetime.fromisoformat(
-                    str(score_correction["verified_at_utc"]).replace("Z", "+00:00")
-                )
+                try:
+                    correction_time = datetime.fromisoformat(
+                        str(score_correction["verified_at_utc"]).replace("Z", "+00:00")
+                    )
+                except (TypeError, ValueError):
+                    diagnostics.append("history_score_correction_timestamp_invalid")
+                    continue
                 if correction_time.tzinfo is None or correction_time.utcoffset() is None or correction_time >= selected:
                     diagnostics.append("history_score_correction_not_verified_before_target")
                     continue
         else:
-            if score_semantics not in {"provider_final", "After90Minutes"}:
+            if score_semantics != "provider_final":
                 diagnostics.append("history_result_score_semantics_unverified")
                 continue
             try:
