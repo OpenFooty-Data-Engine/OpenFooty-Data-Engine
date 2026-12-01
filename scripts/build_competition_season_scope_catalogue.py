@@ -16,7 +16,7 @@ INPUTS = {
     "layer6_official_rules_adjudication": "data/verification/layer6_official_rules_adjudication_2026-11-30.json",
     "layer6_rfef_primera_rule_extract": "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json",
 }
-OUTPUT = ROOT / "diagnostics/competition_season_scope_catalogue_2026-11-30.json"
+OUTPUT = ROOT / "diagnostics/competition_season_scope_catalogue_2026-12-01.json"
 
 
 def _read(root: Path, path: str) -> tuple[dict[str, Any], bytes]:
@@ -144,11 +144,17 @@ def build_catalogue(root: Path = ROOT) -> dict[str, Any]:
         for key in INPUTS
     }
     reviewed_total = sum(row["team_identity"]["reviewed"] for row in rows)
+    generated_candidates = [
+        str(readiness.get("reviewed_at_utc") or ""),
+        str(data["official_identity_decisions"].get("reviewed_at_utc") or ""),
+    ]
+    generated_at_utc = max((value for value in generated_candidates if value), default=None)
+
     return {
         "schema_version": 1,
         "report_type": "competition_season_scope_catalogue",
         "catalogue_version": "openfooty-official-competition-season-scope-v1",
-        "generated_at_utc": readiness.get("reviewed_at_utc") or data["official_identity_decisions"].get("reviewed_at_utc"),
+        "generated_at_utc": generated_at_utc,
         "source_files": source_files,
         "summary": {
             "competition_season_rows": len(rows),
