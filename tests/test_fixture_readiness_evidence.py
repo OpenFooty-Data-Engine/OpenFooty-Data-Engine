@@ -203,8 +203,13 @@ def test_future_retrieval_timestamp_is_not_fresh():
 
 
 def test_freshness_threshold_must_be_explicitly_positive():
-    with pytest.raises(FixtureReadinessError, match="positive number"):
+    with pytest.raises(FixtureReadinessError, match="ADP-01 value"):
         assess(freshness_limit_hours=0)
+
+
+def test_freshness_threshold_cannot_exceed_or_override_adp01():
+    with pytest.raises(FixtureReadinessError, match="ADP-01 value"):
+        assess(freshness_limit_hours=36)
 
 
 def test_duplicate_schedule_evidence_is_rejected():
