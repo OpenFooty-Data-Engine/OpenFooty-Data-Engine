@@ -115,6 +115,27 @@ class SegundaTieBreakTests(unittest.TestCase):
         self.assertEqual(result["ordered_team_ids"], [])
 
 
+def coverage_evidence(**overrides):
+    evidence = {
+        "competition": "Segunda División",
+        "season": "2026/27",
+        "coverage_status": "OFFICIAL_REGISTER_COMPLETE",
+        "coverage_as_of_utc": "2026-11-25T00:00:00Z",
+        "source_authority": "governing_body",
+        "source_publisher": "RFEF",
+        "source_url": "https://rfef.es/example/disciplinary-register",
+        "retrieved_at_utc": "2026-11-24T10:00:00Z",
+        "payload_sha256": "b" * 64,
+        "retained_artifact_ref": "artifact:official-register:001",
+        "evidence_refs": ["official:disciplinary-register"],
+        "reviewer_id": "reviewer-1",
+        "reviewed_at_utc": "2026-11-24T11:00:00Z",
+        "review_status": "APPROVED",
+    }
+    evidence.update(overrides)
+    return evidence
+
+
 def deduction_event(**overrides):
     event = {
         "event_id": "deduction-001",
@@ -150,6 +171,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points_after_explicit_deductions"], 16)
         self.assertEqual(result["rows"][1]["points_after_explicit_deductions"], 18)
@@ -169,6 +191,15 @@ class SegundaEventAndScopeTests(unittest.TestCase):
         self.assertEqual(row["deduction_event_status"], "NO_EVENT_APPLIED_AT_AS_OF")
         self.assertTrue(row["absence_of_event_is_not_proof_of_no_deduction"])
         self.assertFalse(result["model_feature_eligible"])
+
+    def test_complete_official_register_requires_explicit_coverage_evidence(self):
+        with self.assertRaisesRegex(ValueError, "requires explicit official coverage evidence"):
+            apply_explicit_points_deduction_events(
+                [{"team_id": "A", "points_before_deductions": 20}], [],
+                competition="Segunda División", season="2026/27",
+                as_of_utc="2026-11-25T00:00:00Z",
+                event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            )
 
     def test_complete_official_register_can_support_no_deduction_at_cutoff(self):
         result = apply_explicit_points_deduction_events(
