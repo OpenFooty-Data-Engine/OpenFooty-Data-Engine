@@ -365,6 +365,8 @@ def validate_home_away_performance_evidence_v2(
                 if _instant(source["retrieved_at_utc"], "history evidence retrieval") >= target_kickoff:
                     raise HomeAwayEvidenceV2Error(f"{side} evidence was retrieved at or after target kickoff")
         for match in matches:
+            if match["score_semantics"] == "After90Minutes" and "model_feature_score" not in roles:
+                raise HomeAwayEvidenceV2Error("After90Minutes score semantics require model-feature score provenance")
             if match["score_correction"] is not None:
                 if match["score_semantics"] != "After90Minutes":
                     raise HomeAwayEvidenceV2Error("score correction must explicitly resolve an After90Minutes score")
