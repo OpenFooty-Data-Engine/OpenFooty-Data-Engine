@@ -21,8 +21,7 @@
       "pattern": "Z$"
     },
     "freshness_limit_hours": {
-      "type": "number",
-      "exclusiveMinimum": 0
+      "const": 24
     },
     "records": {
       "type": "array",
