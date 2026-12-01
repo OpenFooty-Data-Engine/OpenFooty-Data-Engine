@@ -196,6 +196,7 @@ def apply_explicit_points_deduction_events(
     as_of_utc: str,
     knowledge_cutoff_utc: str | None = None,
     event_coverage_status: str = "UNKNOWN",
+    event_coverage_evidence: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Apply only verified official deduction events eligible at an explicit as-of cutoff.
 
@@ -220,6 +221,55 @@ def apply_explicit_points_deduction_events(
 
     if knowledge_cutoff < as_of:
         raise ValueError("knowledge_cutoff_utc cannot precede as_of_utc")
+
+    coverage_evidence_output = None
+    if event_coverage_status == "OFFICIAL_REGISTER_COMPLETE":
+        evidence = event_coverage_evidence
+        if not isinstance(evidence, dict):
+            raise ValueError("OFFICIAL_REGISTER_COMPLETE requires explicit official coverage evidence")
+        if evidence.get("competition") != competition or evidence.get("season") != season:
+            raise ValueError("event coverage evidence competition/season scope mismatch")
+        if evidence.get("coverage_status") != "OFFICIAL_REGISTER_COMPLETE":
+            raise ValueError("event coverage evidence must confirm OFFICIAL_REGISTER_COMPLETE")
+        coverage_as_of = _parse_aware_utc(evidence.get("coverage_as_of_utc"), "coverage_as_of_utc")
+        if coverage_as_of != as_of:
+            raise ValueError("event coverage evidence must match the exact standings as-of cutoff")
+        if evidence.get("source_authority") not in {"competition_organiser", "governing_body"}:
+            raise ValueError("official register coverage evidence requires primary authority")
+        if not isinstance(evidence.get("source_publisher"), str) or not evidence["source_publisher"].strip():
+            raise ValueError("event coverage evidence requires source_publisher")
+        if not isinstance(evidence.get("source_url"), str) or not evidence["source_url"].startswith("https://"):
+            raise ValueError("event coverage evidence requires an HTTPS source_url")
+        coverage_hash = evidence.get("payload_sha256")
+        if not isinstance(coverage_hash, str) or len(coverage_hash) != 64 or any(char not in "0123456789abcdef" for char in coverage_hash):
+            raise ValueError("event coverage evidence requires a lowercase SHA-256 payload hash")
+        for field in ("retained_artifact_ref", "reviewer_id"):
+            if not isinstance(evidence.get(field), str) or not evidence[field].strip():
+                raise ValueError(f"event coverage evidence requires {field}")
+        refs = evidence.get("evidence_refs")
+        if not isinstance(refs, list) or not refs or not all(isinstance(ref, str) and ref.strip() for ref in refs):
+            raise ValueError("event coverage evidence requires non-empty evidence_refs")
+        if evidence.get("review_status") != "APPROVED":
+            raise ValueError("event coverage evidence requires APPROVED review_status")
+        coverage_retrieved = _parse_aware_utc(evidence.get("retrieved_at_utc"), "coverage_retrieved_at_utc")
+        coverage_reviewed = _parse_aware_utc(evidence.get("reviewed_at_utc"), "coverage_reviewed_at_utc")
+        if coverage_reviewed < coverage_retrieved:
+            raise ValueError("event coverage review cannot predate retrieval")
+        if coverage_retrieved > knowledge_cutoff or coverage_reviewed > knowledge_cutoff:
+            raise ValueError("event coverage evidence was not retrieved and reviewed by knowledge cutoff")
+        coverage_evidence_output = {
+            "coverage_status": "OFFICIAL_REGISTER_COMPLETE",
+            "coverage_as_of_utc": coverage_as_of.isoformat().replace("+00:00", "Z"),
+            "source_authority": evidence["source_authority"],
+            "source_publisher": evidence["source_publisher"],
+            "source_url": evidence["source_url"],
+            "retrieved_at_utc": coverage_retrieved.isoformat().replace("+00:00", "Z"),
+            "payload_sha256": coverage_hash,
+            "retained_artifact_ref": evidence["retained_artifact_ref"],
+            "evidence_refs": list(refs),
+            "reviewer_id": evidence["reviewer_id"],
+            "reviewed_at_utc": coverage_reviewed.isoformat().replace("+00:00", "Z"),
+        }
 
     base: dict[str, float] = {}
     for row in standings:
@@ -378,6 +428,7 @@ def apply_explicit_points_deduction_events(
             else "RETROSPECTIVE_OFFICIAL_RECONSTRUCTION"
         ),
         "event_coverage_status": event_coverage_status,
+        "event_coverage_evidence": coverage_evidence_output,
         "model_feature_eligible": model_feature_eligible,
         "applied_events": applied_events,
         "excluded_events": excluded_events,
