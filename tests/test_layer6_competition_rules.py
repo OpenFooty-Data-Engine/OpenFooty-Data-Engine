@@ -208,6 +208,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertFalse(result["rows"][0]["absence_of_event_is_not_proof_of_no_deduction"])
         self.assertTrue(result["model_feature_eligible"])
@@ -219,6 +220,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points"], 20)
         self.assertEqual(result["excluded_events"][0]["reason"], "not_effective_by_as_of")
@@ -235,6 +237,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points"], 20)
         self.assertEqual(result["excluded_events"][0]["reason"], "not_published_by_as_of")
@@ -249,6 +252,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points"], 20)
         self.assertEqual(result["excluded_events"][0]["reason"], "not_retrieved_by_knowledge_cutoff")
@@ -265,6 +269,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             as_of_utc="2026-11-25T00:00:00Z",
             knowledge_cutoff_utc="2026-11-27T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points"], 16)
         self.assertEqual(result["evidence_knowledge_mode"], "RETROSPECTIVE_OFFICIAL_RECONSTRUCTION")
@@ -277,6 +282,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points"], 20)
         self.assertEqual(result["excluded_events"][0]["reason"], "not_official_primary_confirmed")
@@ -289,6 +295,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["excluded_events"][0]["reason"], "source_authority_not_primary")
         self.assertFalse(result["model_feature_eligible"])
@@ -300,6 +307,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["excluded_events"][0]["reason"], "incomplete_official_evidence")
         self.assertFalse(result["model_feature_eligible"])
@@ -311,6 +319,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["excluded_events"][0]["reason"], "invalid_event_timestamps")
         self.assertFalse(result["model_feature_eligible"])
@@ -341,6 +350,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(len(result["applied_events"]), 1)
         self.assertEqual(result["excluded_events"][0]["reason"], "duplicate_event_id")
@@ -353,6 +363,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["excluded_events"][0]["reason"], "unknown_team_id")
         self.assertFalse(result["model_feature_eligible"])
@@ -378,6 +389,7 @@ class SegundaEventAndScopeTests(unittest.TestCase):
             competition="Segunda División", season="2026/27",
             as_of_utc="2026-11-25T00:00:00Z",
             event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         jsonschema.validate(result, result_schema)
 
