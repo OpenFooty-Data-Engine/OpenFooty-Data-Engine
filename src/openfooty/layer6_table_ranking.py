@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any, Mapping
 
+from .layer6_standings_reconstruction import _valid_provenance
 from .layer6_competition_rules import (
     rank_dfl_two_club_tie,
     rank_primera_two_club_tie,
@@ -103,7 +104,7 @@ def rank_standings_asof(
     expected_rule_id = _rule_scope(str(competition or ""), str(season or ""))
     if expected_rule_id is None:
         return _blocked(reconstruction, ["unsupported_competition_or_season_rule_scope"])
-    if reconstruction.get("reconciliation_status") != "RESULTS_AND_POINTS_RECONCILED":
+    if (reconstruction.get("reconciliation_status") != "RESULTS_AND_POINTS_RECONCILED" or reconstruction.get("points_system_status") != "OFFICIAL_RULE_VERIFIED" or reconstruction.get("result_coverage_status") != "OFFICIAL_RESULT_REGISTER_COMPLETE" or reconstruction.get("event_coverage_status") != "OFFICIAL_REGISTER_COMPLETE"):
         return _blocked(reconstruction, ["standings_results_and_points_not_fully_reconciled"])
     if reconstruction.get("excluded_fixtures"):
         return _blocked(reconstruction, ["reconstruction_contains_excluded_fixtures"])
@@ -127,7 +128,7 @@ def rank_standings_asof(
         if not isinstance(row, Mapping):
             return _blocked(reconstruction, ["reconstructed_team_row_invalid"])
         team_id = str(row.get("team_id") or "")
-        if not team_id or team_id in row_map or not isinstance(row.get("points"), int):
+        if not team_id or team_id in row_map or not isinstance(row.get("points"), int) or isinstance(row.get("points"), bool):
             return _blocked(reconstruction, ["reconstructed_team_identity_or_points_invalid"])
         row_map[team_id] = row
 
@@ -152,6 +153,9 @@ def rank_standings_asof(
         cutoff = _instant(reconstruction.get("as_of_utc"))
         if kickoff is None or published is None or cutoff is None or kickoff >= cutoff or published > cutoff:
             return _blocked(reconstruction, ["ranking_match_outside_asof_cutoff"])
+        knowledge = _instant(reconstruction.get("knowledge_cutoff_utc"))
+        if knowledge is None or not _valid_provenance(match.get("source_provenance"), cutoff, knowledge):
+            return _blocked(reconstruction, ["ranking_match_provenance_unverified_or_out_of_time"])
         home_id, away_id = str(match.get("home_team_id") or ""), str(match.get("away_team_id") or "")
         if home_id not in row_map or away_id not in row_map or home_id == away_id:
             return _blocked(reconstruction, ["ranking_match_team_identity_unresolved"])
@@ -237,6 +241,9 @@ def rank_standings_asof(
                     mini_points[away_id] += int(points_system["win"])
                     mini_points[home_id] += int(points_system["loss"])
             if len(team_ids) == 2:
+                pair_matches = [match for match in match_rows if {str(match["home_team_id"]), str(match["away_team_id"])} == set(team_ids)]
+                if len(pair_matches) != 2:
+                    result_status = "UNRESOLVED_DIRECT_FIXTURE_EVIDENCE_MISSING"
                 tie_rows = []
                 for team_id in team_ids:
                     h2h_gd = 0
@@ -253,21 +260,26 @@ def rank_standings_asof(
                         "overall_goals_scored": row_map[team_id]["overall"]["goals_for"],
                         "fair_play_rank": fair_play.get(team_id),
                     })
-                if expected_rule_id == "RFEF_PRIMERA_2026_27":
-                    ranked = rank_primera_two_club_tie(tie_rows, competition=competition, season=season)
-                else:
-                    ranked = rank_segunda_two_club_tie(tie_rows)
-                result_status = ranked["status"]
-                ordered_ids = ranked.get("ordered_team_ids", [])
+                if result_status != "UNRESOLVED_DIRECT_FIXTURE_EVIDENCE_MISSING":
+                    if expected_rule_id == "RFEF_PRIMERA_2026_27":
+                        ranked = rank_primera_two_club_tie(tie_rows, competition=competition, season=season)
+                    else:
+                        ranked = rank_segunda_two_club_tie(tie_rows)
+                    result_status = ranked["status"]
+                    ordered_ids = ranked.get("ordered_team_ids", [])
                 criteria = ["points", "head_to_head_goal_difference", "overall_goal_difference", "overall_goals_scored", "fair_play_rank"]
             else:
+                pair_coverage = all(sum(1 for match in match_rows if {str(match["home_team_id"]), str(match["away_team_id"])} == {left, right}) == 2 for index, left in enumerate(team_ids) for right in team_ids[index + 1:])
                 grouped: dict[int, list[str]] = {}
                 for team_id, mini in mini_points.items():
                     grouped.setdefault(mini, []).append(team_id)
-                if all(len(group) == 1 for group in grouped.values()):
+                if pair_coverage and all(len(group) == 1 for group in grouped.values()):
                     ordered_ids = [team for mini in sorted(grouped, reverse=True) for team in grouped[mini]]
                     result_status = "ORDERED_BY_UNIQUE_MINI_TABLE_POINTS"
                     criteria = ["points", "mini_table_points"]
+                elif not pair_coverage:
+                    result_status = "UNRESOLVED_DIRECT_FIXTURE_EVIDENCE_MISSING"
+                    criteria = ["points", "direct_fixture_completeness"]
                 else:
                     result_status = "UNRESOLVED_RFEF_MULTI_CLUB_MINI_TABLE_TIE"
                     criteria = ["points", "mini_table_points"]
