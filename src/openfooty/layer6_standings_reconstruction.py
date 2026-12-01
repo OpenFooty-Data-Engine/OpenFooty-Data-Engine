@@ -81,6 +81,8 @@ def reconstruct_standings_asof(
     events: list[dict[str, Any]] | None = None,
     event_coverage_status: str = "UNKNOWN",
     event_coverage_evidence: dict[str, Any] | None = None,
+    result_coverage_status: str = "UNKNOWN",
+    result_coverage_evidence: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Reconstruct match-derived performance at an explicit cutoff.
 
@@ -98,6 +100,37 @@ def reconstruct_standings_asof(
         raise StandingsReconstructionError("knowledge_cutoff_utc cannot precede as_of_utc")
     if event_coverage_status not in {"OFFICIAL_REGISTER_COMPLETE", "PARTIAL", "UNKNOWN"}:
         raise StandingsReconstructionError("invalid event_coverage_status")
+    if result_coverage_status not in {"OFFICIAL_RESULT_REGISTER_COMPLETE", "PARTIAL", "UNKNOWN"}:
+        raise StandingsReconstructionError("invalid result_coverage_status")
+    if result_coverage_status == "OFFICIAL_RESULT_REGISTER_COMPLETE":
+        evidence = result_coverage_evidence
+        if not isinstance(evidence, Mapping):
+            raise StandingsReconstructionError("complete result coverage requires official coverage evidence")
+        if evidence.get("competition") != competition or evidence.get("season") != season:
+            raise StandingsReconstructionError("result coverage competition/season mismatch")
+        if evidence.get("coverage_status") != "OFFICIAL_RESULT_REGISTER_COMPLETE":
+            raise StandingsReconstructionError("result coverage status evidence mismatch")
+        if _instant(evidence.get("coverage_as_of_utc"), "result_coverage_as_of_utc") != cutoff:
+            raise StandingsReconstructionError("result coverage evidence must match as_of_utc")
+        if evidence.get("source_authority") not in {"competition_organiser", "governing_body"}:
+            raise StandingsReconstructionError("result coverage evidence requires primary authority")
+        for field in ("source_publisher", "retained_artifact_ref", "reviewer_id"):
+            if not isinstance(evidence.get(field), str) or not evidence[field].strip():
+                raise StandingsReconstructionError(f"result coverage evidence requires {field}")
+        if not isinstance(evidence.get("source_url"), str) or not evidence["source_url"].startswith("https://"):
+            raise StandingsReconstructionError("result coverage evidence requires HTTPS source_url")
+        digest = evidence.get("payload_sha256")
+        if not isinstance(digest, str) or len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise StandingsReconstructionError("result coverage evidence requires SHA-256")
+        refs = evidence.get("evidence_refs")
+        if not isinstance(refs, list) or not refs or not all(isinstance(ref, str) and ref.strip() for ref in refs):
+            raise StandingsReconstructionError("result coverage evidence requires evidence_refs")
+        if evidence.get("review_status") != "APPROVED":
+            raise StandingsReconstructionError("result coverage evidence requires APPROVED review")
+        retrieved = _instant(evidence.get("retrieved_at_utc"), "result_coverage_retrieved_at_utc")
+        reviewed = _instant(evidence.get("reviewed_at_utc"), "result_coverage_reviewed_at_utc")
+        if reviewed < retrieved or retrieved > knowledge or reviewed > knowledge:
+            raise StandingsReconstructionError("result coverage evidence is not reviewed by knowledge cutoff")
 
     team_map: dict[str, dict[str, Any]] = {}
     stats: dict[str, dict[str, dict[str, int]]] = {}
@@ -198,11 +231,23 @@ def reconstruct_standings_asof(
             event_row = deduction_by_team[row["team_id"]]
             row["points_after_explicit_deductions"] = event_row["points_after_explicit_deductions"]
             row["deduction_status"] = event_row["deduction_event_status"]
-            if event_coverage_status == "OFFICIAL_REGISTER_COMPLETE" and deduction_result["model_feature_eligible"]:
+            if (
+                event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"
+                and result_coverage_status == "OFFICIAL_RESULT_REGISTER_COMPLETE"
+                and deduction_result["model_feature_eligible"]
+                and not excluded
+            ):
                 row["points"] = event_row["points"]
                 row["deduction_status"] = "OFFICIAL_ASOF_POINTS_RECONCILED"
 
-    fully_reconciled = bool(points_valid) and event_coverage_status == "OFFICIAL_REGISTER_COMPLETE" and deduction_result is not None and deduction_result["model_feature_eligible"] and not excluded
+    fully_reconciled = (
+        bool(points_valid)
+        and result_coverage_status == "OFFICIAL_RESULT_REGISTER_COMPLETE"
+        and event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"
+        and deduction_result is not None
+        and deduction_result["model_feature_eligible"]
+        and not excluded
+    )
     return {
         "contract_version": "openfooty-standings-reconstruction-v1",
         "competition": competition, "season": season,
@@ -213,12 +258,15 @@ def reconstruct_standings_asof(
         "points_system_status": "OFFICIAL_RULE_VERIFIED" if points_valid else "UNVERIFIED",
         "points_system_evidence_ref": points_system.get("evidence_ref") if points_valid else None,
         "event_coverage_status": event_coverage_status,
+        "result_coverage_status": result_coverage_status,
+        "result_coverage_evidence_ref": result_coverage_evidence.get("retained_artifact_ref") if isinstance(result_coverage_evidence, Mapping) else None,
         "applied_events": deduction_result["applied_events"] if deduction_result else [],
         "excluded_events": deduction_result["excluded_events"] if deduction_result else [],
         "table_ranking_status": "NOT_APPLIED_OFFICIAL_COMPETITION_RULE_REQUIRED",
         "opponent_strength_status": "NOT_COMPUTED_REQUIRES_COMPLETE_VALIDATED_TABLE",
-        "standings_status": "RECONSTRUCTED_AS_OF" if fully_reconciled else "RECONSTRUCTED_WITH_UNRESOLVED_EVIDENCE",
+        "standings_status": "RECONSTRUCTED_WITH_UNRESOLVED_EVIDENCE",
+        "reconciliation_status": "RESULTS_AND_POINTS_RECONCILED" if fully_reconciled else "INCOMPLETE_EVIDENCE_OR_EXCLUSIONS",
         "canonical_standings_eligible": False,
-        "model_feature_eligible": bool(fully_reconciled and deduction_result["model_feature_eligible"]),
+        "model_feature_eligible": False,
         "policy": "VALIDATED_FINAL_RESULTS_ONLY_EXPLICIT_ASOF_NO_IMPUTATION_NO_UNVERIFIED_RANKING",
     }
