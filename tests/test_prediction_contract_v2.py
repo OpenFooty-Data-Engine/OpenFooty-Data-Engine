@@ -37,6 +37,13 @@ def response():
             "competition_id": "league-a", "season_id": "league-a:2026-27",
             "home_team_name": "Home FC", "away_team_name": "Away FC",
             "lifecycle": {"source_reported_status": "scheduled", "confirmed_status": "scheduled", "confirmation_status": "confirmed"},
+            "schedule_evidence": {
+                "source_publisher": "Competition organiser",
+                "source_url": "https://official.example/fixture",
+                "retrieved_at_utc": NOW, "payload_sha256": "c" * 64,
+                "retained_artifact_ref": "artifact:official-schedule:123",
+                "freshness_status": "fresh", "age_hours": 0.0, "limit_hours": 24,
+            },
             "kickoff": {"kickoff_at_utc": "2026-11-30T19:00:00Z", "evidence_status": "exact"},
             "provenance": {"source_url": "https://example.org/fixture", "retrieved_at_utc": NOW, "parser_version": "1.0", "snapshot_artifact_id": "artifact-1", "snapshot_run_id": "1234", "collection_commit_sha": "a" * 40, "payload_sha256": "b" * 64},
             "freshness": {"status": "fresh", "age_hours": 0.5, "limit_hours": 24},
@@ -82,6 +89,13 @@ def test_unconfirmed_schedule_cannot_be_selection_ready():
 def test_stale_snapshot_cannot_be_selection_ready():
     item = response()
     item["fixture"]["freshness"]["status"] = "stale"
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
+def test_stale_schedule_evidence_cannot_be_selection_ready():
+    item = response()
+    item["fixture"]["schedule_evidence"]["freshness_status"] = "stale"
     with pytest.raises(PredictionContractV2Error, match="contradicts"):
         validate_prediction_response_v2(item)
 
