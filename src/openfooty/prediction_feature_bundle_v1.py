@@ -26,6 +26,7 @@ CONTRACT_SCHEMAS = {
 IDENTITY_FIELDS = (
     "fixture_id", "competition_id", "season_id",
     "home_team_id", "away_team_id", "kickoff_at_utc",
+    "source_id", "source_fixture_id",
 )
 
 
@@ -62,8 +63,10 @@ def _fixture_identity(response: Mapping[str, Any]) -> dict[str, Any] | None:
         return None
     canonical = fixture.get("canonical_identity")
     kickoff = fixture.get("kickoff")
+    source = fixture.get("source_identity")
     if not isinstance(canonical, Mapping) or not isinstance(kickoff, Mapping):
         return None
+    source = source if isinstance(source, Mapping) else {}
     return {
         "fixture_id": canonical.get("fixture_id"),
         "competition_id": fixture.get("competition_id"),
@@ -71,6 +74,8 @@ def _fixture_identity(response: Mapping[str, Any]) -> dict[str, Any] | None:
         "home_team_id": canonical.get("home_team_id"),
         "away_team_id": canonical.get("away_team_id"),
         "kickoff_at_utc": kickoff.get("kickoff_at_utc"),
+        "source_id": source.get("source_id"),
+        "source_fixture_id": source.get("source_fixture_id"),
     }
 
 
@@ -177,8 +182,11 @@ def _contract_entry(
         target = payload.get("target_fixture", {})
         home = payload.get("home_team", {})
         away = payload.get("away_team", {})
+        # SoS target fixture IDs remain source-native. Bind them through the
+        # v2 response's explicit source identity, while team IDs are canonical.
         exact = (
-            target.get("fixture_id") == fixture.get("fixture_id")
+            target.get("fixture_id") == fixture.get("source_fixture_id")
+            and target.get("source_id") == fixture.get("source_id")
             and target.get("competition_id") == fixture.get("competition_id")
             and target.get("season_id") == fixture.get("season_id")
             and target.get("kickoff_utc") == fixture.get("kickoff_at_utc")
