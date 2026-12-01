@@ -102,7 +102,7 @@ def schedule_registry(**changes) -> dict:
 def source_fixture(**changes) -> dict:
     row = {
         "source_id": SOURCE, "fixture_id": "legacy-fixture-1",
-        "record_hash": HASH, "competition_id": "eng-pl",
+        "record_hash": HASH, "source_record_id": "target-source-record", "competition_id": "eng-pl",
         "season_id": "eng-pl:2026-27", "home_team_id": "home", "away_team_id": "away",
         "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
         "kickoff_timezone": "Europe/London", "status": "scheduled",
@@ -130,11 +130,11 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
     fixture_rows = [row]
     result_fields = [
         "source_id", "fixture_id", "home_score", "away_score", "result_status",
-        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
     ]
     statistic_fields = [
         "source_id", "fixture_id", "team_id", "statistic", "value",
-        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
     ]
     result_rows = []
     statistic_rows = []
@@ -150,7 +150,7 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
                 "home_score": str(index % 4), "away_score": str((index + 1) % 3),
                 "result_status": "final", "source_url": "https://example.org/results",
                 "retrieved_at_utc": NOW, "parser_version": "1.0",
-                "source_record_id": f"result-{index:02d}",
+                "source_record_id": f"result-{index:02d}", "record_hash": f"{index + 100:064x}",
             })
             for team_id in ("home", "away"):
                 statistic_rows.append({
@@ -158,7 +158,7 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
                     "team_id": team_id, "statistic": "shots",
                     "value": str(10 + index), "source_url": "https://example.org/stats",
                     "retrieved_at_utc": NOW, "parser_version": "1.0",
-                    "source_record_id": f"stats-{team_id}-{index:02d}",
+                    "source_record_id": f"stats-{team_id}-{index:02d}", "record_hash": f"{index + 200:064x}",
                 })
     with (data_dir / "fixtures.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=row.keys())
@@ -223,7 +223,7 @@ def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp
     }
     assert response["fixture"]["source_identity"]["source_fixture_id"] == "legacy-fixture-1"
     assert response["fixture_readiness"]["selection_ready"] is True
-    assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v1"
+    assert response["home_away_evidence"]["feature_version"] == "home-away-performance-evidence-v2"
     assert response["home_away_evidence"]["home_team"]["history_match_count"] == 0
     assert response["home_away_evidence"]["away_team"]["history_match_count"] == 0
     assert response["home_away_evidence"]["home_team"]["home_venue"]["match_count"] == 0
