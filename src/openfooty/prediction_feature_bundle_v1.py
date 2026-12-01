@@ -148,7 +148,11 @@ def _contract_entry(
 
     mismatches = [
         field for field in IDENTITY_FIELDS
-        if binding.get(field) != fixture.get(field)
+        if (
+            not fixture.get(field)
+            or field not in binding
+            or binding.get(field) != fixture.get(field)
+        )
     ]
     if mismatches:
         return {
