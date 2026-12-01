@@ -78,7 +78,7 @@ def build_team_history_profile(
             stats_rows[row.get("fixture_id", "")].append(row)
 
     history: list[tuple[str, dict[str, Any]]] = []
-    fixture_id_counts: dict[str, int] = defaultdict(int)
+    fixture_id_counts: dict[tuple[str, str], int] = defaultdict(int)
     for fixture in fixtures:
         if (
             fixture.get("source_id") == source_id
@@ -96,7 +96,7 @@ def build_team_history_profile(
             continue
         fixture_id = (fixture.get("fixture_id") or "").strip()
         if not fixture_id or fixture_id_counts[(fixture_season_id, fixture_id)] != 1:
-            if fixture_id and fixture_id_counts[fixture_id] > 1:
+            if fixture_id and fixture_id_counts[(fixture_season_id, fixture_id)] > 1:
                 invalid.append({"field": "history.fixture_id", "reason": "Duplicate fixture identity in the requested scope."})
             continue
         home_source = fixture.get("home_team_id", "")
@@ -182,6 +182,7 @@ def build_team_history_profile(
         goals_against = away_goals if is_home else home_goals
         match = {
             "source_fixture_id": fixture_id,
+            "competition_id": competition_id,
             "season_id": fixture_season_id,
             "kickoff_at_utc": kickoff,
             "venue": "home" if is_home else "away",
