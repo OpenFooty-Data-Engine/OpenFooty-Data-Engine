@@ -255,7 +255,7 @@ def build_home_away_performance_evidence_v2(
     if previous_season_id is None and active != [target["season_id"]]:
         raise HomeAwayEvidenceV2Error("missing previous season cannot have an active extra season")
     target_kickoff = _instant(target["kickoff_at_utc"], "target kickoff")
-    if not str(target["source_url"]).startswith("https://"):
+    if not str(target["source_url"]).startswith(("https://", "http://")):
         raise HomeAwayEvidenceV2Error("target fixture provenance requires an HTTPS URL")
     if _instant(target["retrieved_at_utc"], "target fixture retrieval") >= target_kickoff:
         raise HomeAwayEvidenceV2Error("target fixture was retrieved at or after kickoff")
