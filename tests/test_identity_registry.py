@@ -257,11 +257,11 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         row for row in payload["canonical_teams"]
         if row["identity_status"] == "evidence_reviewed"
     ]
-    assert len(reviewed) == 63
-    assert len(payload["source_links"]) == 219
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 126
-    assert len(payload["alias_evidence"]) == 63
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 63
+    assert len(reviewed) == 80
+    assert len(payload["source_links"]) == 236
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 160
+    assert len(payload["alias_evidence"]) == 80
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 80
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
@@ -277,7 +277,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         / "official_club_profile_decisions.v1.json"
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
-    assert len(decisions["decisions"]) == 63
+    assert len(decisions["decisions"]) == 80
 
     bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
@@ -302,10 +302,10 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
-    assert decisions["summary"]["candidates_reviewed"] == 63
-    assert decisions["summary"]["openfootball_source_links_approved"] == 63
-    assert decisions["summary"]["official_profile_source_links_approved"] == 63
-    assert decisions["summary"]["official_display_aliases_accepted"] == 63
+    assert decisions["summary"]["candidates_reviewed"] == 80
+    assert decisions["summary"]["openfootball_source_links_approved"] == 80
+    assert decisions["summary"]["official_profile_source_links_approved"] == 80
+    assert decisions["summary"]["official_display_aliases_accepted"] == 80
     assert decisions["summary"]["provider_api_links_approved"] == 0
     new_premier_league_profiles = [
         row for row in decisions["decisions"]
@@ -412,4 +412,57 @@ def test_ligue1_official_profile_review_is_sporting_club_only():
     ]
     assert len(aliases) == 18
     assert all(row["decision_status"] == "accepted" for row in aliases)
+    assert decisions["summary"]["provider_api_links_approved"] == 0
+
+
+def test_laliga_2026_27_official_profile_review_is_sporting_club_only():
+    registry = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "identity_registry.v1.snapshot.json"
+        ).read_text(encoding="utf-8")
+    )
+    decisions = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "official_club_profile_decisions.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    laliga = [
+        row for row in decisions["decisions"]
+        if row["competition_id"] == "es-laliga"
+    ]
+    assert len(laliga) == 20
+    reviewed_batch = [
+        row for row in laliga
+        if row.get("reviewed_at_utc") == "2026-12-01T14:33:20.653Z"
+    ]
+    assert len(reviewed_batch) == 17
+    assert all(row["season_id"] == "es-laliga:2026-27" for row in reviewed_batch)
+    assert all(row["identity_status"] == "evidence_reviewed" for row in reviewed_batch)
+    assert all(row["gender"] == "men" for row in reviewed_batch)
+    assert all(row["age_group"] == "senior" for row in reviewed_batch)
+    assert all(row["team_scope"] == "first_team" for row in reviewed_batch)
+    assert all(row["legal_entity_name"] is None for row in reviewed_batch)
+    assert all(row["association_scope"] is None for row in reviewed_batch)
+    assert all(row["canonical_club_id"] is None for row in reviewed_batch)
+    assert all(row["upstream_lineage_decision"].startswith("not_assessed") for row in reviewed_batch)
+
+    profile_links = [
+        row for row in registry["source_links"]
+        if row["source_id"] == "laliga_official_club_profile"
+    ]
+    assert len(profile_links) == 20
+    assert all(row["link_status"] == "approved" for row in profile_links)
+    aliases = [
+        row for row in registry["alias_evidence"]
+        if row["competition_id"] == "es-laliga"
+        and row["source_id"] == "laliga_official_club_profile"
+    ]
+    assert len(aliases) == 20
+    assert all(row["decision_status"] == "accepted" for row in aliases)
+    assert {
+        row["canonical_name"] for row in reviewed_batch
+        if any("official_2026_27_squad_page" in ref for ref in row["evidence_refs"])
+    } == {"Elche CF", "Málaga CF"}
     assert decisions["summary"]["provider_api_links_approved"] == 0

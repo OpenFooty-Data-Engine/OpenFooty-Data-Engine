@@ -71,17 +71,21 @@ def test_readiness_review_reconciles_layer6_layer7_and_layer8_evidence():
     assert report["layer8_evidence"]["fpl"]["player_records"] == layer8_timeline["summary"]["latest_player_count"] == 675
     assert report["layer8_evidence"]["fpl"]["missing_news_timestamps"] == 275
     assert report["team_identity_evidence"]["canonical_teams"] == len(identity["canonical_teams"]) == 156
-    assert report["team_identity_evidence"]["evidence_reviewed_teams"] == sum(
+    assert report["team_identity_evidence"]["evidence_reviewed_teams"] == 63
+    assert sum(
         row["identity_status"] == "evidence_reviewed" for row in identity["canonical_teams"]
-    ) == 63
+    ) == 80
+    assert sum(
+        row["identity_status"] == "source_seeded_unreviewed" for row in identity["canonical_teams"]
+    ) == 76
     assert report["team_identity_evidence"]["source_seeded_unreviewed_teams"] == 93
     assert report["team_identity_evidence"]["source_links"] == 219
     assert report["team_identity_evidence"]["approved_source_links"] == 126
     assert report["team_identity_evidence"]["accepted_aliases"] == 63
     assert report["team_identity_evidence"]["missing_official_profile_references"] == 34
-    assert identity_decisions["summary"]["candidates_reviewed"] == 63
-    assert identity_decisions["summary"]["openfootball_source_links_approved"] == 63
-    assert identity_decisions["summary"]["official_profile_source_links_approved"] == 63
+    assert identity_decisions["summary"]["candidates_reviewed"] == 80
+    assert identity_decisions["summary"]["openfootball_source_links_approved"] == 80
+    assert identity_decisions["summary"]["official_profile_source_links_approved"] == 80
     assert identity_decisions["summary"]["provider_api_links_approved"] == 0
 
 

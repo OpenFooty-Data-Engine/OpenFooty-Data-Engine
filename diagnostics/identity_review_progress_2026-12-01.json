@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-01T14:33:20.653Z",
+  "scope": "OpenFootball 2026/27 identity registry; evidence review only",
+  "totals": {
+    "canonical_teams": 156,
+    "evidence_reviewed": 80,
+    "evidence_pending": 76,
+    "official_memberships_confirmed": 156,
+    "openfootball_source_links_approved": 80,
+    "official_profile_source_links_approved": 80,
+    "official_display_aliases_accepted": 80,
+    "provider_api_links_approved": 0,
+    "legal_entity_identities_created": 0,
+    "association_scope_values_populated": 0
+  },
+  "reviewed_by_competition": {
+    "eng-pl": 20,
+    "de-bundesliga": 18,
+    "fr-ligue-1": 18,
+    "es-laliga": 20,
+    "it-serie-a": 3,
+    "pt-primeira-liga": 1
+  },
+  "pending_by_competition": {
+    "eng-championship": 24,
+    "it-serie-a": 17,
+    "nl-eredivisie": 18,
+    "pt-primeira-liga": 17
+  },
+  "laliga_batch": {
+    "season": "2026/27",
+    "teams_reviewed": 17,
+    "teams_in_scope": 20,
+    "previously_reviewed": 3,
+    "official_roster_url": "https://www.laliga.com/laliga-easports/clubes",
+    "profile_timeout_fallbacks": [
+      "Elche CF",
+      "Málaga CF"
+    ],
+    "fallback_evidence_type": "Official 2026/27 LALIGA club squad page"
+  },
+  "guardrails": {
+    "canonical_uuids_changed": false,
+    "official_membership_rows_changed": false,
+    "provider_api_links_approved": 0,
+    "fixture_records_changed": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  }
+}
