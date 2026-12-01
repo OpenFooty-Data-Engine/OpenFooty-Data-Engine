@@ -439,8 +439,21 @@ def build_prediction_response_v2(
             profiles_for_evidence[side] = profile
             response["team_profiles"][side] = {
                 **profile,
+                "source_provenance": [
+                    {key: value for key, value in provenance.items() if key != "record_hash"}
+                    for provenance in profile["source_provenance"]
+                ],
                 "recent_matches": [
-                    {key: value for key, value in match.items() if key not in {"season_id", "competition_id", "score_semantics", "score_correction", "score_provenance"}}
+                    {
+                        **{
+                            key: value for key, value in match.items()
+                            if key not in {"season_id", "competition_id", "score_semantics", "score_correction", "score_provenance"}
+                        },
+                        "source_provenance": [
+                            {key: value for key, value in provenance.items() if key != "record_hash"}
+                            for provenance in match["source_provenance"]
+                        ],
+                    }
                     for match in profile["recent_matches"]
                 ],
             }
