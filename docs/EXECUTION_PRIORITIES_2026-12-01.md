@@ -202,17 +202,39 @@ Merged implementation:
 
 **Evidence:** [P10 feature-bundle integration review](verification/P10_FEATURE_BUNDLE_V1_2026-12-02.md).
 
-### P11 — Populate fixture-bound evidence contracts from retained approved artifacts
+### P11 — Source-native SoS fixture identity bridge
 
-1. Resolve competition/season display labels to exact canonical IDs using existing reviewed registries and retained catalogue data. Do not fuzzy-match or mint IDs.
-2. Build fixture-scoped wrappers for the existing strength-of-schedule, standings reconstruction, official standings comparison and table-ranking outputs only when the source artifact, exact scope, fixture/team identities, as-of timestamps, provenance and existing schema all validate.
-3. Reuse the existing producers and consumers; do not recreate standings, ranking, opponent-strength or statistics calculations.
-4. Preserve incomplete ten-match histories, unresolved points/event coverage, unsupported tie-break scopes and unverified official tables as explicit blocked contract payloads or `NOT_SUPPLIED`; do not invent approvals or substitute provider values.
-5. Add cross-repository fixtures proving valid, incomplete, stale, mismatched and unsupported cases, including exact bundle and payload hash verification.
-6. Keep all work independent of natural collection. No daily fixture target, minimum or maximum; no source collection solely to pass CI.
-7. Keep model weights, TVD, feature formulas, ten-match history and 60/40 recency policy unchanged. No prediction or ledger write until the existing standard prediction gate independently passes.
+**TECHNICAL IDENTITY BRIDGE COMPLETE — SOURCE COVERAGE BLOCKED.**
 
-**Acceptance:** at least one existing retained fixture has correctly scoped contract wrappers that the engine bundles and the app validates without scope ambiguity; all unavailable/unsupported evidence remains blocked. This does not by itself approve model component scores or enable prediction.
+The P10 bundle exposed a source/canonical identifier mismatch: the strength-of-schedule producer's `target_fixture.fixture_id` is source-native, while the app's selected fixture ID is canonical. Treating those identifiers as interchangeable would reject valid SoS evidence.
+
+Merged corrections:
+
+- Engine PR #1106 adds `source_id` and `source_fixture_id` to the versioned bundle fixture identity.
+- SoS target matching now requires exact `source_id` + `source_fixture_id` equality against the v2 response's `source_identity`.
+- The same match separately verifies source competition/season, exact UTC kickoff, canonical home/away team IDs and pre-kickoff as-of time.
+- App PR #696 validates both canonical and source identity fields against the v2 response and adapted fixture context.
+- The engine and app schemas and regression fixtures now carry both identity namespaces. No source-native ID is promoted to a canonical ID.
+
+**Validation:** Engine PR #1106: **1,663 tests + 87 subtests passed; Ruff passed**. App PR #696: **1,399 tests passed**. Post-merge main checks are tracked separately.
+
+**Retained evidence limitation:** the latest existing canonical SoS build artifact (workflow run [46688352293](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46688352293)) reports 760 history rows, 270 target fixtures, zero approved source links, zero projected history rows and zero emitted SoS features. The identity bridge is now correct, but it cannot create a feature where upstream exact scoped source links are not approved.
+
+**Acceptance:** source-native fixture IDs are no longer compared as canonical IDs; the bundle and app preserve and validate both namespaces. No source collection, identity approval, model score, prediction or ledger write is performed.
+
+**Evidence:** [P11 source-native SoS fixture binding review](verification/P11_SOURCE_NATIVE_SOS_FIXTURE_BINDING_2026-12-02.md).
+
+### P12 — Canonical competition-season crosswalk and retained contract population
+
+1. Resolve the missing app-to-engine competition/season crosswalk only from exact, reviewed identifiers and retained evidence. The current scope catalogue explicitly reports `NOT_JOINABLE_NO_APPROVED_APP_TO_ENGINE_COMPETITION_SEASON_CROSSWALK`; do not override it.
+2. Reuse existing source-link and identity review artifacts to resolve exact source-to-canonical team links. The latest SoS artifact reports zero approved exact-scoped source links; do not treat candidate links as approved.
+3. Once the required scope evidence exists, populate fixture-scoped SoS, standings reconstruction, official standings comparison and table-ranking wrappers under `data/prediction_feature_contracts/<canonical_fixture_id>/`.
+4. Require exact canonical fixture/team identity, source namespace and source fixture ID, competition/season scope, timezone-aware UTC kickoff, pre-kickoff as-of time, schema validity and retained provenance/hash.
+5. Keep incomplete history, unverified rules, unsupported tie-breaks, missing official as-of times, stale artifacts and unresolved source lineage explicit and ineligible.
+6. Reuse existing producers/consumers only. No direct provider fallback, duplicate calculation, fuzzy ID matching, imputation or fabricated approval.
+7. Keep fixture volume unrestricted and do not initiate natural collection solely to pass technical gates. Preserve model weights, TVD, feature formulas, ten-match history and 60/40 recency policy.
+
+**Acceptance:** at least one existing retained fixture has fully reviewed, fixture-bound contract wrappers that pass the engine bundle and app validators. Until then, the app continues to block standard prediction.
 
 ## Current project-wide blockers
 
