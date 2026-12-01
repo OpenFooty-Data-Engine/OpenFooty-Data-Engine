@@ -187,8 +187,8 @@ jobs:
             --data-dir snapshot/processed
             --team-registry data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json
             --fixture-registry data/identity/fixture_identity_registry.v1.snapshot.json
-            --schedule-evidence data/identity/fixture_schedule_evidence.v1.snapshot.json
-            --freshness-limit-hours 36
+            --schedule-evidence data/identity/fixture_schedule_evidence.v2.snapshot.json
+            --freshness-limit-hours 24
             --output prediction_data_response_v2.json
           )
           if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" || "${CANONICAL_VALID,,}" != "true" ]]; then
