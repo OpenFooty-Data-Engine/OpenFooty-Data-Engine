@@ -49,3 +49,17 @@ imputed or substituted.
 
 The bundle contains payload hashes, validation statuses and a bundle SHA-256.
 The app revalidates the bundle and the underlying payloads before use.
+
+
+## Cross-source fixture identity registry
+
+Every companion bundle also carries the validated
+`data/identity/cross_source_fixture_identity.v1.snapshot.json` registry. The
+current committed snapshot is intentionally empty: it publishes zero approved
+cross-source links. The app validates this registry separately from P11's
+same-source binding. A future approved link must have exact UTC kickoff,
+retained source hashes, canonical fixture/team/scope identity and two distinct
+reviewers. Candidate or blocked links never make SoS eligible.
+
+The registry is embedded in the bundle SHA-256, so the app consumes the same
+versioned identity evidence that was packaged with the four feature contracts.
