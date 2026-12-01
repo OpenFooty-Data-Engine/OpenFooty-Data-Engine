@@ -41,7 +41,7 @@ def snapshot(status="candidate", decision="EXACT_UTC_MATCH"):
             "identity_status": status,
             "canonical_fixture_id": None,
             "evidence_refs": [],
-            "reviewer_id": None,
+            "reviewer_ids": None,
             "reviewed_at_utc": None,
         }],
     }
@@ -59,7 +59,7 @@ def test_approved_link_requires_exact_match_canonical_id_and_review():
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_id"] = "project-review"
+    row["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     result = validate_cross_source_fixture_identity(value)
     assert result["approved_canonical_fixture_count"] == 1
@@ -90,7 +90,7 @@ def test_conflicting_kickoff_cannot_be_approved():
     value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
     value["links"][0]["canonical_fixture_id"] = FIXTURE
     value["links"][0]["evidence_refs"] = ["artifact:a"]
-    value["links"][0]["reviewer_id"] = "reviewer"
+    value["links"][0]["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
     value["links"][0]["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     with pytest.raises(CrossSourceFixtureIdentityError, match="approved link requires exact kickoff"):
         validate_cross_source_fixture_identity(value)
@@ -122,4 +122,27 @@ def test_blocked_link_cannot_claim_canonical_fixture():
     value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
     value["links"][0]["canonical_fixture_id"] = FIXTURE
     with pytest.raises(CrossSourceFixtureIdentityError, match="blocked link cannot carry"):
+        validate_cross_source_fixture_identity(value)
+
+
+
+def test_approved_link_requires_two_distinct_reviewers():
+    value = snapshot("approved")
+    row = value["links"][0]
+    row["canonical_fixture_id"] = FIXTURE
+    row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
+    row["reviewer_ids"] = ["reviewer-one"]
+    row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_approved_link_rejects_duplicate_reviewer_identity():
+    value = snapshot("approved")
+    row = value["links"][0]
+    row["canonical_fixture_id"] = FIXTURE
+    row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
+    row["reviewer_ids"] = ["reviewer-one", "reviewer-one"]
+    row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
         validate_cross_source_fixture_identity(value)
