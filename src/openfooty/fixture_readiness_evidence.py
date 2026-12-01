@@ -8,7 +8,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +42,65 @@ def _utc(value: str, context: str, field: str) -> datetime:
     return parsed
 
 
+def _schedule_evidence_kickoff_utc(schedule: dict[str, Any]) -> tuple[str | None, str | None]:
+    """Resolve kickoff only from the reviewed schedule evidence, never the fixture row."""
+    exact_value = schedule.get("kickoff_at_utc")
+    local_fields = (
+        schedule.get("kickoff_date"),
+        schedule.get("kickoff_time_local"),
+        schedule.get("kickoff_timezone"),
+    )
+    local_complete = all(isinstance(value, str) and value.strip() for value in local_fields)
+
+    if isinstance(exact_value, str) and exact_value.strip():
+        try:
+            parsed = datetime.fromisoformat(exact_value.strip().replace("Z", "+00:00"))
+        except ValueError:
+            return None, "kickoff_timezone_or_clock_invalid"
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return None, "kickoff_timezone_or_clock_invalid"
+        exact_utc = parsed.astimezone(timezone.utc)
+        if local_complete:
+            try:
+                local_date = date.fromisoformat(local_fields[0])
+                local_time = time.fromisoformat(local_fields[1])
+                if local_time.tzinfo is not None:
+                    return None, "kickoff_time_must_be_local_clock_without_offset"
+                zone = ZoneInfo(local_fields[2])
+            except (ValueError, ZoneInfoNotFoundError):
+                return None, "kickoff_timezone_or_clock_invalid"
+            if exact_utc.astimezone(zone).replace(tzinfo=None) != datetime.combine(local_date, local_time):
+                return None, "kickoff_schedule_utc_conflicts_with_local"
+        return exact_utc.isoformat(timespec="seconds").replace("+00:00", "Z"), None
+
+    return _kickoff_utc({
+        "kickoff_date": local_fields[0] or "",
+        "kickoff_time_local": local_fields[1] or "",
+        "kickoff_timezone": local_fields[2] or "",
+    })
+
+
+def _source_schedule_kickoff_conflict(
+    fixture: dict[str, Any],
+    schedule: dict[str, Any],
+    schedule_kickoff_utc: str | None,
+) -> bool:
+    for field in ("kickoff_date", "kickoff_time_local", "kickoff_timezone"):
+        source_value = fixture.get(field)
+        schedule_value = schedule.get(field)
+        if (
+            isinstance(source_value, str) and source_value.strip()
+            and isinstance(schedule_value, str) and schedule_value.strip()
+            and source_value.strip() != schedule_value.strip()
+        ):
+            return True
+    if schedule_kickoff_utc:
+        source_kickoff_utc, _ = _kickoff_utc(fixture)
+        if source_kickoff_utc and source_kickoff_utc != schedule_kickoff_utc:
+            return True
+    return False
+
+
 def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(snapshot, dict):
         raise FixtureReadinessError("schedule evidence registry must be an object")
@@ -61,6 +121,7 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
             "confirmation_status", "evidence_refs", "source_publisher",
             "source_url", "retrieved_at_utc", "payload_sha256",
             "retained_artifact_ref", "reviewer_id", "reviewed_at_utc",
+            "kickoff_date", "kickoff_time_local", "kickoff_timezone", "kickoff_at_utc",
         ):
             if field not in row:
                 raise FixtureReadinessError(f"{context} missing required field {field}")
@@ -179,10 +240,22 @@ def build_fixture_readiness_assessment(
         else:
             blockers.append("reviewed_schedule_confirmation_missing")
 
-        kickoff_utc, kickoff_error = _kickoff_utc(fixture)
-        kickoff_status = "exact" if kickoff_utc else (kickoff_error or "unknown")
-        if kickoff_utc is None:
-            blockers.append(f"kickoff_{kickoff_status}")
+        if schedule is None:
+            kickoff_utc = None
+            kickoff_status = "unknown"
+            blockers.append("kickoff_schedule_evidence_missing")
+        else:
+            kickoff_utc, kickoff_error = _schedule_evidence_kickoff_utc(schedule)
+            kickoff_status = "exact" if kickoff_utc else (kickoff_error or "unknown")
+            if kickoff_status == "kickoff_schedule_utc_conflicts_with_local":
+                schedule_status = "conflicted"
+                blockers.append("schedule_evidence_kickoff_fields_conflict")
+            elif _source_schedule_kickoff_conflict(fixture, schedule, kickoff_utc):
+                schedule_status = "conflicted"
+                kickoff_status = "kickoff_source_schedule_conflict"
+                blockers.append("source_fixture_kickoff_disagrees_with_reviewed_schedule")
+            if kickoff_status != "exact":
+                blockers.append(kickoff_status)
 
         provenance_status = "valid"
         for field in ("source_id", "source_url", "retrieved_at_utc", "parser_version"):
@@ -238,6 +311,11 @@ def build_fixture_readiness_assessment(
                 "retrieved_at_utc": schedule["retrieved_at_utc"],
                 "payload_sha256": schedule["payload_sha256"],
                 "retained_artifact_ref": schedule["retained_artifact_ref"],
+                "kickoff_date": schedule.get("kickoff_date"),
+                "kickoff_time_local": schedule.get("kickoff_time_local"),
+                "kickoff_timezone": schedule.get("kickoff_timezone"),
+                "kickoff_at_utc": kickoff_utc,
+                "kickoff_evidence_status": kickoff_status,
                 "evidence_refs": list(schedule["evidence_refs"]),
                 "reviewer_id": schedule["reviewer_id"],
                 "reviewed_at_utc": schedule["reviewed_at_utc"],
