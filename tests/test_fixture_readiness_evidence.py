@@ -120,6 +120,7 @@ def test_future_schedule_evidence_retrieval_timestamp_blocks_readiness():
         reviewed_at_utc="2026-11-29T19:30:00Z",
     ))["records"][0]
     assert row["schedule_evidence_freshness_status"] == "future_timestamp"
+    assert row["schedule_evidence_age_hours"] == -1.0
     assert "schedule_evidence_retrieval_timestamp_in_future" in row["blockers"]
     assert row["prediction_ready"] is False
 
@@ -250,6 +251,7 @@ def test_incomplete_provenance_blocks_readiness():
 def test_future_retrieval_timestamp_is_not_fresh():
     row = assess(row=fixture(retrieved_at_utc="2026-11-29T19:00:00Z"))["records"][0]
     assert row["freshness_status"] == "future_timestamp"
+    assert row["source_age_hours"] == -1.0
     assert row["prediction_ready"] is False
 
 
