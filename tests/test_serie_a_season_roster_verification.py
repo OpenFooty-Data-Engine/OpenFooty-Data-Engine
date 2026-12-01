@@ -49,8 +49,8 @@ def test_serie_a_2026_27_official_schedule_supplement_is_reproducible():
         and row["source_competition_id"] == "it-serie-a"
     ]
     assert len(serie_a_openfootball) == 20
-    assert sum(row["link_status"] == "approved" for row in serie_a_openfootball) == 3
-    assert sum(row["link_status"] == "candidate" for row in serie_a_openfootball) == 17
+    assert sum(row["link_status"] == "approved" for row in serie_a_openfootball) == 20
+    assert sum(row["link_status"] == "candidate" for row in serie_a_openfootball) == 0
 
 
 def test_serie_a_schedule_team_set_exactly_matches_official_catalog():
