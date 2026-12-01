@@ -195,6 +195,7 @@ def _team_evidence(
                 "record_hash": source.get("record_hash"),
                 "source_url": source_url,
                 "retrieved_at_utc": retrieved.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                "source_updated_at_utc": source.get("source_updated_at_utc"),
                 "parser_version": source.get("parser_version"),
                 "payload_sha256": source.get("payload_sha256"),
                 "validation_status": source.get("validation_status"),
@@ -269,6 +270,8 @@ def build_home_away_performance_evidence_v2(
         raise HomeAwayEvidenceV2Error("target fixture provenance requires an HTTPS URL")
     if _instant(target["retrieved_at_utc"], "target fixture retrieval") >= target_kickoff:
         raise HomeAwayEvidenceV2Error("target fixture was retrieved at or after kickoff")
+    if target.get("source_updated_at_utc") and _instant(target["source_updated_at_utc"], "target fixture source update") >= target_kickoff:
+        raise HomeAwayEvidenceV2Error("target fixture source was updated at or after kickoff")
     if target["canonical_home_team_id"] == target["canonical_away_team_id"]:
         raise HomeAwayEvidenceV2Error("target home and away canonical team IDs must differ")
     feature = {
