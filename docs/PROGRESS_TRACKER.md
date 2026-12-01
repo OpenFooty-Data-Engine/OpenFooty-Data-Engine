@@ -1,3 +1,53 @@
+## 2 December 2026 — P12 coordinated two-repository implementation update
+
+- **P12 overall: TECHNICAL INTERFACES AND VALIDATORS ADVANCED; prediction readiness remains BLOCKED.** No source-to-canonical mapping has been approved and no fixture-scoped optional feature payload is currently eligible.
+
+### P12.1 — app-to-engine competition/season crosswalk
+
+- App PRs #700 and #703/#704 added a read-only CockroachDB evidence exporter and a manual export workflow. Export run [#46771807843](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46771807843) succeeded; artifact #15553431176 contains 4 leagues, 7 seasons, 168 provider links and 3 legacy approval-audit rows. Export JSON SHA-256: `77cb8a86bb7b2fda949463cc17951e12b29f7243bc60a9d5ed131b4a55fa7375`.
+- App PRs #705/#707 added a separate review queue with 3 competition candidates and 3 current-season candidates: app repository IDs `sportmonks:8`, `sportmonks:564`, `sportmonks:384` mapped only as candidates to engine `eng-pl`, `es-laliga`, `it-serie-a`, with their 2026/27 season candidates. The engine scope catalogue remains 0/8 prediction-ready and explicitly says no approved app join.
+- La Liga 2 remains unmapped; all three 2025/26 app seasons remain unmapped because no corresponding engine 2025/26 scope was found in retained reviewed material.
+- The three legacy API-Football audit rows are competition-only and contain no reviewer identity. There are zero season audit rows. They are not two-person approvals.
+- App PR #708 enforces two distinct reviewer IDs, retained evidence and an explicit UTC review time for approved app-to-engine crosswalk mappings. The pinned crosswalk blob hash was refreshed. The approved crosswalk remains empty.
+
+### P12.2 — additive cross-source fixture identity
+
+- Engine PR #1108 added a versioned schema and fail-closed validator that preserves both source namespaces, source fixture IDs, record hashes, source competition/season IDs, canonical fixture/team/scope and exact UTC kickoff. App PR #698 added the corresponding consumer without weakening P11's exact same-source binding.
+- Engine PR #1109 and app PR #699 added the two-distinct-reviewer requirement. Engine PR #1112 and app PR #708 normalize reviewer IDs before uniqueness checks.
+- Retained comparison: 329 exact kickoff candidates and 51 kickoff conflicts. None is approved; the exact matches remain candidates and the conflicts remain blocked.
+
+### P12.3 — 11footy source-to-canonical team candidates
+
+- Engine PR #1110 added a non-approving queue of 20 current-season 2026/27 Premier League candidates, each linked to existing canonical team UUID and official membership evidence references with source row hashes.
+- All 20 remain `NOT_APPROVED`; exact name equality is a discovery aid, not identity proof. The 11footy snapshot was retrieved 24 November and is stale for current fixture selection. No 2025/26 membership is inferred.
+
+### P12.4 — SoS freshness
+
+- App PR #701 enforces ADP-01's 24-hour maximum age across selected fixture source provenance, schedule evidence, SoS target fixture, home/away history provenance and nested opponent provenance. Missing/invalid, future or stale timestamps block readiness.
+- The selected v2 source-record hash must also match the source hash in the approved cross-source registry. The retained 11footy snapshot is stale under ADP-01.
+
+### P12.5 — four fixture-scoped feature contracts
+
+- The P10 bundle continues to publish all four contract entries with explicit `NOT_SUPPLIED`, invalid, mismatched, not-pre-kickoff or scope-unverified states. No missing payload is fabricated.
+- **Actual payload delivery remains blocked:** the retained SoS artifact has 0 projected history rows and 0 emitted features; the standings-family scope has no approved app-to-engine crosswalk. No fixture currently satisfies the P12 wrapper acceptance gate.
+
+### P12.6 — bundle-bound registry integration
+
+- Engine PR #1111 embeds the versioned cross-source identity registry in every feature bundle and covers it with the bundle SHA-256. App PR #702 validates and consumes only that bundle-bound registry; a different external registry or external contract payload cannot override it.
+- The committed registry currently has zero links. This is intentional and keeps SoS fail-closed.
+
+### Current acceptance blockers
+
+1. Two-person review and approval of the 3 competition and 3 season crosswalk candidates; resolve La Liga 2 and the three prior-season scope gaps with retained evidence.
+2. Two-person review of 20 11footy team-link candidates and 329 exact fixture-link candidates; keep 51 kickoff conflicts blocked.
+3. A fresh, ADP-01-compliant source snapshot and complete ten-match history evidence.
+4. At least one fully reviewed fixture-scoped SoS, standings reconstruction, official standings comparison and table-ranking wrapper, all bound to exact canonical fixture/team/competition/season IDs and provenance.
+5. Successful coordinated engine bundle and app readiness validation on a genuinely evidence-complete retained fixture.
+
+No natural collection, provider data writes, crosswalk approvals, predictions, training, ledger writes, TVD changes, model-weight changes or ten-match recency changes were performed in this work.
+
+---
+
 ## 2 December 2026 — P11 source-native SoS fixture identity bridge completed
 
 - **P11 — Source-native SoS fixture binding: TECHNICAL IDENTITY BRIDGE COMPLETE; SoS data coverage remains BLOCKED.**
