@@ -321,6 +321,35 @@ def test_openligadb_raw_final_score_is_not_used_without_model_feature_evidence()
     assert profile["history_match_count"] == 0
     assert "history_openligadb_model_feature_score_missing_or_ambiguous" in diagnostics
 
+
+def test_non_played_fixture_lifecycle_states_never_enter_history():
+    excluded_statuses = ("scheduled", "live", "abandoned", "postponed", "cancelled", "awarded", "unknown")
+    for status in excluded_statuses:
+        fixtures, results = rows()
+        fixtures[0]["status"] = status
+        profile, diagnostics, _ = build(fixtures, results)
+        assert profile["history_match_count"] == 9, status
+        assert "history_fewer_than_10_verified_completed_matches" in diagnostics, status
+
+
+def test_non_final_result_lifecycle_states_never_enter_history():
+    excluded_statuses = ("scheduled", "live", "abandoned", "postponed", "cancelled", "awarded", "unknown")
+    for status in excluded_statuses:
+        fixtures, results = rows()
+        results[0]["result_status"] = status
+        profile, diagnostics, _ = build(fixtures, results)
+        assert profile["history_match_count"] == 9, status
+        assert "history_fewer_than_10_verified_completed_matches" in diagnostics, status
+
+
+def test_missing_or_malformed_source_record_hash_excludes_history_match():
+    fixtures, results = rows()
+    results[0]["record_hash"] = "not-a-sha256"
+    profile, diagnostics, invalid = build(fixtures, results)
+    assert profile["history_match_count"] == 9
+    assert invalid
+    assert "history_fewer_than_10_verified_completed_matches" in diagnostics
+
 def test_result_lifecycle_must_be_final_even_when_fixture_is_marked_finished():
     fixtures, results = rows()
     results[0] = {**results[0], "result_status": "unknown"}
