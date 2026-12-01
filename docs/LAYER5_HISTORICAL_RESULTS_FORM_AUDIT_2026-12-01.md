@@ -27,6 +27,7 @@ The active-scope lifecycle labels are 480 `played` and 280 `scheduled`. This sli
 
 - 760/760 rows have parseable UTC kickoff and retrieval timestamps, HTTPS source URLs and valid 64-character SHA-256 record hashes.
 - 480/480 played rows have non-negative integer home and away scores.
+- The retained 11footy slice does not supply `source_updated_at_utc`; the production contract preserves it when present and rejects post-kickoff source updates.
 - Duplicate source record IDs: 0.
 - Duplicate natural fixture keys: 0.
 - Missing played scores: 0.
