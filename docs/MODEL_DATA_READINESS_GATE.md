@@ -12,7 +12,7 @@ Before a record enters a model workflow:
 1. Its source has a genuinely accessible public route and collection did not bypass technical controls.
 2. Every contributing record has explicit source provenance and passes the record/feature checks below.
 3. Source switches apply only to new network retrieval; an OFF switch does not block offline use of retained public data.
-4. HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle labels and `model_readiness` flags are informational, not private-use permission gates.
+4. HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle labels and `model_readiness` flags are informational, not project-use permission gates.
 
 The owner's public-access authorization does not make records accurate or prediction-ready. Record-level identity, freshness, completeness, lifecycle, chronology and leakage checks determine which rows/features can be used. Exclude only records that fail the specific operation's technical/data-quality requirements.
 
