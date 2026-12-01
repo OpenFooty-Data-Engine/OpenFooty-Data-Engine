@@ -1,0 +1,696 @@
+{
+  "schema_version": "openfooty-11footy-team-source-link-candidate-queue-v1",
+  "generated_at_utc": "2026-12-01T23:21:54.485Z",
+  "source_snapshot": {
+    "source_id": "11footy",
+    "source_release_tag": "11footy-2026-11-10",
+    "source_artifact_id": "15018312949",
+    "source_artifact_run_id": "45607663382",
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "retrieved_at_utc": "2026-11-24T00:47:47Z",
+    "parser_version": "2",
+    "current_season_source_id": "270",
+    "current_season_name": "2026-27",
+    "competition_source_id": "1",
+    "competition_name": "Premier League",
+    "source_fixture_rows": 380,
+    "unique_source_teams": 20,
+    "source_team_fixture_appearances_per_team": 38,
+    "freshness_status": "STALE_FOR_CURRENT_FIXTURE_SELECTION"
+  },
+  "official_membership_reference": {
+    "path": "data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json",
+    "git_blob_sha1": "e66703e393b13276b6065bcbd9e76f6a0e95848b",
+    "competition_id": "eng-pl",
+    "season_id": "eng-pl:2026-27",
+    "membership_decision_count": 20,
+    "identity_approvals_made_by_membership_review": 0,
+    "source_link_approvals_made_by_membership_review": 0
+  },
+  "summary": {
+    "candidate_links": 20,
+    "exact_display_name_candidates": 20,
+    "source_link_approvals": 0,
+    "two_person_reviews_completed": 0,
+    "previous_season_candidates": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "11footy:1:270:652",
+      "source_id": "11footy",
+      "source_team_id": "652",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "AFC Bournemouth",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "official_membership_team_name": "AFC Bournemouth",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "f358d2b7-4811-44df-b727-786ed283e049",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58093",
+          "raw_record_sha256": "4595ad0a6eaf2df247344208cd294f478b17c6aa3759ce9737b1cded08594e37"
+        },
+        {
+          "source_record_id": "58098",
+          "raw_record_sha256": "e510f94b4f2414299b9594f1fa5615bc59f97d4df3944331c222e1c96df9bdbe"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:82",
+      "source_id": "11footy",
+      "source_team_id": "82",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Arsenal",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
+      "official_membership_team_name": "Arsenal",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "1aebe045-2394-45c2-8e0e-e8549ab1c2ee",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58086",
+          "raw_record_sha256": "f264f1972c0774252f02908e6fe496a21add8f68d25928758804223164c51b69"
+        },
+        {
+          "source_record_id": "58105",
+          "raw_record_sha256": "3163fdd884eab15d99518e79b876214884f996dc4d354c8bc54500a91fc57f60"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:213",
+      "source_id": "11footy",
+      "source_team_id": "213",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Aston Villa",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "official_membership_team_name": "Aston Villa",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "6d9a1177-c61f-4737-bd75-ca9203034b3e",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58092",
+          "raw_record_sha256": "448386034b8f28c83cbfe94f97679bf9b29024680f220c7a82e87f0b2f34d297"
+        },
+        {
+          "source_record_id": "58105",
+          "raw_record_sha256": "3163fdd884eab15d99518e79b876214884f996dc4d354c8bc54500a91fc57f60"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:773",
+      "source_id": "11footy",
+      "source_team_id": "773",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Brentford",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
+      "official_membership_team_name": "Brentford",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "6895a98f-5dc8-488b-a097-7c46c86dd43d",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58091",
+          "raw_record_sha256": "f206bf26edae431789a4db83c473dcbdc4bb23293abe060b06225081866bea2f"
+        },
+        {
+          "source_record_id": "58102",
+          "raw_record_sha256": "d3e165604dfbd36fce0faa1491b0764fc7f2acd7357689b5dc6adc91b1b4b15f"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:483",
+      "source_id": "11footy",
+      "source_team_id": "483",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Brighton & Hove Albion",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "c36313fc-b02a-48a7-bf92-3c0c9ae60dec",
+      "official_membership_team_name": "Brighton & Hove Albion",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "ce5143de-c880-4d68-86a5-07281d9c6a2d",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58092",
+          "raw_record_sha256": "448386034b8f28c83cbfe94f97679bf9b29024680f220c7a82e87f0b2f34d297"
+        },
+        {
+          "source_record_id": "58103",
+          "raw_record_sha256": "16d2e269c28fad770f6f34f03f255a0a801872e1cf5776a3a9fe730d5f969b85"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:99",
+      "source_id": "11footy",
+      "source_team_id": "99",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Chelsea",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
+      "official_membership_team_name": "Chelsea",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "3fc26dcb-3574-4429-baff-bb1e59bae404",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58095",
+          "raw_record_sha256": "f643eab88dd7746abe4c62588b3baa4843cb58d37d1631183fa76dd19fd2bfaf"
+        },
+        {
+          "source_record_id": "58103",
+          "raw_record_sha256": "16d2e269c28fad770f6f34f03f255a0a801872e1cf5776a3a9fe730d5f969b85"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:775",
+      "source_id": "11footy",
+      "source_team_id": "775",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Coventry City",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "021b8bc7-32bb-4fc2-833e-a245d2980070",
+      "official_membership_team_name": "Coventry City",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "de67a0c0-218d-4dff-9037-6412b9490d03",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58086",
+          "raw_record_sha256": "f264f1972c0774252f02908e6fe496a21add8f68d25928758804223164c51b69"
+        },
+        {
+          "source_record_id": "58099",
+          "raw_record_sha256": "bdf5a32e692438f55cfe17ea49debbfdd465f82b7def1a86a7bebc424c2b528d"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:320",
+      "source_id": "11footy",
+      "source_team_id": "320",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Crystal Palace",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
+      "official_membership_team_name": "Crystal Palace",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "ac4efcc6-6d81-441e-8b9c-451686430710",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58090",
+          "raw_record_sha256": "7cc5bae4fb0db73f0034a4ef4c72086e8458adf3a39c233cd052f45e7cfa5c12"
+        },
+        {
+          "source_record_id": "58096",
+          "raw_record_sha256": "34cad591e33c8efce3c87bec64e8ec3f2ed68744ba160ee96185353c9425912a"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:559",
+      "source_id": "11footy",
+      "source_team_id": "559",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Everton",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+      "official_membership_team_name": "Everton",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "3716864e-6155-46ab-a720-f7fab8954069",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58090",
+          "raw_record_sha256": "7cc5bae4fb0db73f0034a4ef4c72086e8458adf3a39c233cd052f45e7cfa5c12"
+        },
+        {
+          "source_record_id": "58098",
+          "raw_record_sha256": "e510f94b4f2414299b9594f1fa5615bc59f97d4df3944331c222e1c96df9bdbe"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:712",
+      "source_id": "11footy",
+      "source_team_id": "712",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Fulham",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
+      "official_membership_team_name": "Fulham",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "5a1deba3-d4db-4b28-906b-37350526e1be",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58095",
+          "raw_record_sha256": "f643eab88dd7746abe4c62588b3baa4843cb58d37d1631183fa76dd19fd2bfaf"
+        },
+        {
+          "source_record_id": "58101",
+          "raw_record_sha256": "7d9f142c447de16819ae2370693df8e9d04b8817a9de9502b078e48b6bc448fd"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:545",
+      "source_id": "11footy",
+      "source_team_id": "545",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Hull City",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "046c6f93-9f0c-431a-9036-bdc3f8a15ece",
+      "official_membership_team_name": "Hull City",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "de396d1c-2de2-4cd9-a569-ee8714348a79",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58087",
+          "raw_record_sha256": "1b7ce25c36bfdbd6a027be9a056e23a72cbc3afea189e46c35b84efeda82cba6"
+        },
+        {
+          "source_record_id": "58099",
+          "raw_record_sha256": "bdf5a32e692438f55cfe17ea49debbfdd465f82b7def1a86a7bebc424c2b528d"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:711",
+      "source_id": "11footy",
+      "source_team_id": "711",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Ipswich Town",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "7378b76c-0d65-4793-b75a-0758da540ccf",
+      "official_membership_team_name": "Ipswich Town",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "fe0be257-3f4c-40cb-8923-011b0c6621b8",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58089",
+          "raw_record_sha256": "a0b47fbaca020e2045f1b5b1024b175245443489c312e77afd43b84a7b730ec3"
+        },
+        {
+          "source_record_id": "58104",
+          "raw_record_sha256": "f204b8de1416c9c049bd39252ba269ce55b29e10151f59fed9ffc79e74a95aa6"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:708",
+      "source_id": "11footy",
+      "source_team_id": "708",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Leeds United",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+      "official_membership_team_name": "Leeds United",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "b2703a1e-42e4-4042-b366-b252f07fa2f1",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58088",
+          "raw_record_sha256": "48ac66e5c337f5e93c2dd80ea1ed5f59dd01472334c07c3ab3776deeb06070c5"
+        },
+        {
+          "source_record_id": "58102",
+          "raw_record_sha256": "d3e165604dfbd36fce0faa1491b0764fc7f2acd7357689b5dc6adc91b1b4b15f"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:93",
+      "source_id": "11footy",
+      "source_team_id": "93",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Liverpool",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "official_membership_team_name": "Liverpool",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "0b6983dc-911c-45a4-b37f-932c622f9dad",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58094",
+          "raw_record_sha256": "a1be8cfd99e02efff64f19752d3263a72a0663dff56277551286d98b70a4c234"
+        },
+        {
+          "source_record_id": "58097",
+          "raw_record_sha256": "b9721a26df755fe6b484f362e327a46d3c9e762633d3e2723c373b8dd12ee33c"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:100",
+      "source_id": "11footy",
+      "source_team_id": "100",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Manchester City",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "9c85f7e5-719d-40ee-a97f-fedf9886aaaa",
+      "official_membership_team_name": "Manchester City",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "f753d5b6-84e6-4c26-be63-db375d52bad1",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58093",
+          "raw_record_sha256": "4595ad0a6eaf2df247344208cd294f478b17c6aa3759ce9737b1cded08594e37"
+        },
+        {
+          "source_record_id": "58096",
+          "raw_record_sha256": "34cad591e33c8efce3c87bec64e8ec3f2ed68744ba160ee96185353c9425912a"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:133",
+      "source_id": "11footy",
+      "source_team_id": "133",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Manchester United",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "375866db-1985-4698-8112-d0c5c3eabd5c",
+      "official_membership_team_name": "Manchester United",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "1fa3bf59-2249-4265-bd21-868216b96a55",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58087",
+          "raw_record_sha256": "1b7ce25c36bfdbd6a027be9a056e23a72cbc3afea189e46c35b84efeda82cba6"
+        },
+        {
+          "source_record_id": "58104",
+          "raw_record_sha256": "f204b8de1416c9c049bd39252ba269ce55b29e10151f59fed9ffc79e74a95aa6"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:207",
+      "source_id": "11footy",
+      "source_team_id": "207",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Newcastle United",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
+      "official_membership_team_name": "Newcastle United",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "c986fddc-ca4a-4290-9525-760e256e8a50",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58094",
+          "raw_record_sha256": "a1be8cfd99e02efff64f19752d3263a72a0663dff56277551286d98b70a4c234"
+        },
+        {
+          "source_record_id": "58100",
+          "raw_record_sha256": "3bff58c67be728542923d7076033e270a6d21dc853e4cb1d54a03bf4a7532062"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:648",
+      "source_id": "11footy",
+      "source_team_id": "648",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Nottingham Forest",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "0b503094-f942-433f-8daa-355e4ace4912",
+      "official_membership_team_name": "Nottingham Forest",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "b2d8825c-5ab8-4d37-b9dc-71bc685a188b",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58088",
+          "raw_record_sha256": "48ac66e5c337f5e93c2dd80ea1d5f59dd01472334c07c3ab3776deeb06070c5"
+        },
+        {
+          "source_record_id": "58097",
+          "raw_record_sha256": "b9721a26df755fe6b484f362e327a46d3c9e762633d3e2723c373b8dd12ee33c"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:649",
+      "source_id": "11footy",
+      "source_team_id": "649",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Sunderland",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "official_membership_team_name": "Sunderland",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "e1e6a807-9dac-4fbd-91aa-48686342d37f",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58089",
+          "raw_record_sha256": "a0b47fbaca020e2045f1b5b1024b175245443489c312e77afd43b84a7b730ec3"
+        },
+        {
+          "source_record_id": "58101",
+          "raw_record_sha256": "7d9f142c447de16819ae2370693df8e9d04b8817a9de9502b078e48b6bc448fd"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    },
+    {
+      "candidate_id": "11footy:1:270:159",
+      "source_id": "11footy",
+      "source_team_id": "159",
+      "source_competition_id": "1",
+      "source_season_id": "270",
+      "observed_team_name": "Tottenham Hotspur",
+      "source_fixture_appearances": 38,
+      "canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+      "official_membership_team_name": "Tottenham Hotspur",
+      "canonical_competition_id": "eng-pl",
+      "canonical_season_id": "eng-pl:2026-27",
+      "official_membership_decision_id": "d97fc0c5-b6d8-4812-b09d-f3c1367c193c",
+      "official_membership_decision_reviewer_id": "assistant_technical_review_gpt6",
+      "official_membership_decision_at_utc": "2026-11-30T05:02:59Z",
+      "name_match_basis": "exact_display_name_candidate_only",
+      "source_record_evidence": [
+        {
+          "source_record_id": "58091",
+          "raw_record_sha256": "f206bf26edae431789a4db83c473dcbdc4bb23293abe060b06225081866bea2f"
+        },
+        {
+          "source_record_id": "58100",
+          "raw_record_sha256": "3bff58c67be728542923d7076033e270a6d21dc853e4cb1d54a03bf4a7532062"
+        }
+      ],
+      "candidate_status": "candidate",
+      "approval_status": "NOT_APPROVED",
+      "reviewer_ids": [],
+      "reviewed_at_utc": null,
+      "decision_basis": "Exact observed 11footy team display name equals the official 2026/27 Premier League membership name. This is a review candidate only; names do not prove identity and no source link is approved."
+    }
+  ],
+  "limitations": [
+    "All 20 rows are candidates only; no source-to-canonical team link is approved.",
+    "The name equality is a discovery/review aid, not identity proof. Two distinct reviewers and retained evidence are required before approval.",
+    "The source artifact was retrieved 24 November 2026 and is stale for current fixture selection.",
+    "This queue covers 2026/27 only. No 2025/26 membership is inferred from current-season membership.",
+    "The retained source fixture records contain 38 appearances per source team; only two representative record hashes are included per candidate while the full source archive hash is retained.",
+    "No source collection, provider request, database write, prediction, training or ledger write was performed."
+  ],
+  "guardrails": {
+    "identity_registry_mutated": false,
+    "source_links_approved": false,
+    "canonical_team_ids_created": 0,
+    "provider_requests_performed": 0,
+    "natural_collection_performed": false,
+    "predictions_executed": 0,
+    "training_runs": 0
+  }
+}
