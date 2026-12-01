@@ -218,3 +218,41 @@ def test_invalid_freshness_age_type_or_value_is_rejected(tmp_path, invalid_age):
             canonical_team_to_fpl_id=_mapping(),
             max_age_seconds=invalid_age,
         )
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ("player_id", "invalid or duplicate player IDs"),
+        ("team_id", "invalid or duplicate team IDs"),
+        ("player_team_id", "unmapped team ID"),
+        ("chance", "invalid chance_of_playing_this_round"),
+    ],
+)
+def test_snapshot_verification_rejects_boolean_ids_and_chance_values(
+    tmp_path, mutation, message
+):
+    from openfooty.fpl_pre_match_availability import _snapshot_digest
+
+    _append(tmp_path, "2026-11-25T10:00:00Z")
+    index_path = tmp_path / "archive_index.json"
+    index = json.loads(index_path.read_text())
+    snapshot_path = tmp_path / index["snapshots"][0]["path"]
+    snapshot = json.loads(snapshot_path.read_text())
+
+    if mutation == "player_id":
+        snapshot["players"][0]["element_id"] = True
+    elif mutation == "team_id":
+        snapshot["team_summaries"][0]["team_id"] = True
+    elif mutation == "player_team_id":
+        snapshot["players"][0]["team_id"] = True
+    else:
+        snapshot["players"][0]["chance_of_playing_this_round"] = False
+
+    snapshot["snapshot_sha256"] = _snapshot_digest(snapshot)
+    snapshot_path.write_text(json.dumps(snapshot), encoding="utf-8")
+    index["snapshots"][0]["snapshot_sha256"] = snapshot["snapshot_sha256"]
+    index_path.write_text(json.dumps(index), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=message):
+        load_latest_pre_match_snapshot(tmp_path, "2026-11-28T12:00:00Z")
