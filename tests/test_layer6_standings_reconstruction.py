@@ -52,16 +52,34 @@ def test_missing_rule_evidence_does_not_assume_three_one_zero():
 
 
 def test_verified_points_system_and_complete_event_register_produce_points():
-    result=build([match("f1")],points_system={"status":"OFFICIAL_RULE_VERIFIED","evidence_ref":"official:rules:1","win":3,"draw":1,"loss":0},event_coverage_status="OFFICIAL_REGISTER_COMPLETE",event_coverage_evidence={
-      "competition":"Test League","season":"2026/27","coverage_status":"OFFICIAL_REGISTER_COMPLETE","coverage_as_of_utc":"2026-11-25T00:00:00Z","source_authority":"governing_body","source_publisher":"League","source_url":"https://example.org/register","retrieved_at_utc":"2026-11-24T10:00:00Z","payload_sha256":"b"*64,"retained_artifact_ref":"artifact:1","evidence_refs":["official:register"],"reviewer_id":"reviewer","reviewed_at_utc":"2026-11-24T11:00:00Z","review_status":"APPROVED"})
+    result=build(
+        [match("f1")],
+        points_system={"status":"OFFICIAL_RULE_VERIFIED","evidence_ref":"official:rules:1","win":3,"draw":1,"loss":0},
+        event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+        event_coverage_evidence={
+            "competition":"Test League","season":"2026/27","coverage_status":"OFFICIAL_REGISTER_COMPLETE",
+            "coverage_as_of_utc":"2026-11-25T00:00:00Z","source_authority":"governing_body",
+            "source_publisher":"League","source_url":"https://example.org/register",
+            "retrieved_at_utc":"2026-11-24T10:00:00Z","payload_sha256":"b"*64,
+            "retained_artifact_ref":"artifact:1","evidence_refs":["official:register"],
+            "reviewer_id":"reviewer","reviewed_at_utc":"2026-11-24T11:00:00Z","review_status":"APPROVED"
+        },
+        result_coverage_status="OFFICIAL_RESULT_REGISTER_COMPLETE",
+        result_coverage_evidence={
+            "competition":"Test League","season":"2026/27","coverage_status":"OFFICIAL_RESULT_REGISTER_COMPLETE",
+            "coverage_as_of_utc":"2026-11-25T00:00:00Z","source_authority":"governing_body",
+            "source_publisher":"League","source_url":"https://example.org/results",
+            "retrieved_at_utc":"2026-11-24T10:00:00Z","payload_sha256":"c"*64,
+            "retained_artifact_ref":"results-artifact:1","evidence_refs":["official:results"],
+            "reviewer_id":"reviewer","reviewed_at_utc":"2026-11-24T11:00:00Z","review_status":"APPROVED"
+        }
+    )
     row=next(item for item in result["rows"] if item["team_id"]=="A")
     assert row["points_before_deductions"]==3 and row["points"]==3
     assert result["model_feature_eligible"] is False
-    assert result["reconciliation_status"] == "RESULTS_AND_POINTS_RECONCILED"
+    assert result["reconciliation_status"]=="RESULTS_AND_POINTS_RECONCILED"
     schema=json.loads((Path(__file__).parents[1]/"contracts/standings-reconstruction.v1.schema.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
-
-
 def test_future_unverified_and_live_results_are_excluded():
     result=build([match("future",kickoff_at_utc="2026-11-26T15:00:00Z"),match("unverified",source_provenance=[]),match("live",fixture_status="live")])
     assert {item["reason"] for item in result["excluded_fixtures"]}=={"kickoff_not_before_as_of","result_provenance_unverified_or_out_of_time","fixture_not_final"}
