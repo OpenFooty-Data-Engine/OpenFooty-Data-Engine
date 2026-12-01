@@ -107,7 +107,7 @@ Completed technical work already present on main:
 - Eight snapshot-summary/raw-item-count discrepancies remain flagged for historical artifacts; raw hashes and raw payloads are not rewritten.
 - No Layer 7 metric has been activated as a model feature. This completion does not make the app prediction-ready or authorize feature activation.
 
-**Evidence:** [Layer 7 completion review](verification/LAYER7_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md), [semantic registry](../../data/verification/layer7_metric_semantic_registry_2026-11-30.json), [raw lineage audit](LAYER7_FULL_METRIC_RAW_LINEAGE_2026-11-30.md), [comparison gate](LAYER7_FAIL_CLOSED_METRIC_COMPARISON_GATE_2026-12-01.md).
+**Evidence:** [Layer 7 completion review](verification/LAYER7_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md), [semantic registry](../data/verification/layer7_metric_semantic_registry_2026-11-30.json), [raw lineage audit](LAYER7_FULL_METRIC_RAW_LINEAGE_2026-11-30.md), [comparison gate](LAYER7_FAIL_CLOSED_METRIC_COMPARISON_GATE_2026-12-01.md).
 
 ### P7 — Player availability (Layer 8)
 
