@@ -6,8 +6,8 @@ from typing import Any, Mapping
 
 
 TEAMS = {
-    "albacete": "Albacete BP",
-    "ad_ceuta": "AD Ceuta FC",
+    "albacete": ("Albacete BP", "albacete_result"),
+    "ad_ceuta": ("AD Ceuta FC", "ceuta_result"),
 }
 
 
@@ -66,7 +66,7 @@ def validate_laliga_hypermotion_asof_reconstruction(
     team_checks: dict[str, dict[str, Any]] = {}
     seen_fixtures: set[tuple[str, str, str]] = set()
 
-    for key, team_name in TEAMS.items():
+    for key, (team_name, result_field) in TEAMS.items():
         item = reconstruction.get(key)
         item = item if isinstance(item, Mapping) else {}
         matches = item.get("league_matches_before_cutoff")
@@ -107,7 +107,7 @@ def validate_laliga_hypermotion_asof_reconstruction(
             expected_result = "W" if goals_for > goals_against else (
                 "D" if goals_for == goals_against else "L"
             )
-            if match.get(f"{key}_result") != expected_result:
+            if match.get(result_field) != expected_result:
                 issues.append(f"{key}:match_{index}_result_label_conflicts_with_score")
             if expected_result == "W":
                 wins += 1
