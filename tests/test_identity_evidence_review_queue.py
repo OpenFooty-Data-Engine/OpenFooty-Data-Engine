@@ -336,22 +336,66 @@ def test_championship_profile_reference_discovery_is_attached_without_approval()
     ]
     new_references = [
         row for row in championship
-        if row.get("evidence_status", "").endswith("2026_12_01")
+        if row.get("candidate_matches")
+        and row["candidate_matches"][0].get("competition_id") == "eng-championship"
+        and row.get("evidence_status", "").endswith("2026_12_01")
     ]
     assert len(championship) == 24
     assert len(new_references) == 15
-    assert index["official_profile_urls_discovered"] == 122
-    assert index["official_profile_pages_extracted"] == 121
-    assert index["unique_candidate_teams_covered"] == 118
-    assert index["profile_url_matches"] == 121
+    assert index["official_profile_urls_discovered"] == 140
+    assert index["official_profile_pages_extracted"] == 122
+    assert index["unique_candidate_teams_covered"] == 136
+    assert index["profile_url_matches"] == 139
     assert len(index["unmatched_or_ambiguous"]) == 1
     assert sum("403" in row["evidence_status"] for row in new_references) == 1
     assert all(row["decision"] == "pending_manual_identity_and_scope_review" for row in new_references)
-    assert queue["summary"]["official_profile_reference_urls_attached"] == 121
-    assert queue["summary"]["official_profile_reference_teams_covered"] == 118
-    assert queue["summary"]["official_profile_reference_teams_uncovered"] == 38
+    assert queue["summary"]["official_profile_reference_urls_attached"] == 139
+    assert queue["summary"]["official_profile_reference_teams_covered"] == 136
+    assert queue["summary"]["official_profile_reference_teams_uncovered"] == 20
     assert queue["summary"]["identity_decisions_made"] == 0
     assert queue["summary"]["cross_provider_links_approved"] == 0
     assert all(row["provider_link_creation_allowed"] is False for row in queue["rows"])
     assert all(row["membership_confirmation_allowed"] is False for row in queue["rows"])
     assert all(row["alias_acceptance_allowed"] is False for row in queue["rows"])
+
+
+def test_primeira_liga_official_profile_references_cover_all_18_candidates():
+    index = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "official_club_profile_reference_index.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    queue = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "identity_evidence_review_queue.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    profiles = [
+        row for row in index["profiles"]
+        if row.get("candidate_matches")
+        and row["candidate_matches"][0].get("competition_id") == "pt-primeira-liga"
+    ]
+    new_profiles = [
+        row for row in profiles
+        if row.get("evidence_status") == "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01"
+    ]
+    previously_reviewed = [
+        row for row in profiles
+        if row.get("evidence_status") == "official_liga_portugal_club_profile_previously_reviewed_2026_11_30"
+    ]
+    queue_rows = [
+        row for row in queue["rows"]
+        if row.get("competition_id") == "pt-primeira-liga"
+    ]
+    assert len(profiles) == 18
+    assert len(new_profiles) == 17
+    assert all("cache_miss" in row["evidence_status"] for row in new_profiles)
+    assert len(previously_reviewed) == 1
+    assert all(row["match_status"] == "unique_candidate_match" for row in profiles)
+    assert all(row.get("official_profile_references") for row in queue_rows)
+    assert len(queue_rows) == 18
+    assert all(any("cache_miss" in ref["evidence_status"] for ref in row["official_profile_references"]) for row in queue_rows if row["canonical_team_id"] != profiles[0]["candidate_matches"][0]["canonical_team_id"])
+    assert queue["summary"]["identity_decisions_made"] == 0
+    assert queue["summary"]["cross_provider_links_approved"] == 0

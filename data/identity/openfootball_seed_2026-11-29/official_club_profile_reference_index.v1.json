@@ -1,12 +1,12 @@
 {
   "evidence_index_version": "openfooty-official-club-profile-index-v1",
-  "retrieved_at_utc": "2026-12-01T15:52:00Z",
+  "retrieved_at_utc": "2026-12-01T16:20:00Z",
   "source_candidate_artifact_id": 15293800014,
   "source_candidate_artifact_sha256": "06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
-  "official_profile_urls_discovered": 122,
-  "official_profile_pages_extracted": 121,
-  "unique_candidate_teams_covered": 118,
-  "profile_url_matches": 121,
+  "official_profile_urls_discovered": 140,
+  "official_profile_pages_extracted": 122,
+  "unique_candidate_teams_covered": 136,
+  "profile_url_matches": 139,
   "unmatched_or_ambiguous": [
     {
       "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/oxford-united",
@@ -24,7 +24,8 @@
     "es-laliga": 20,
     "nl-eredivisie": 18,
     "eng-championship": 24,
-    "fr-ligue-1": 18
+    "fr-ligue-1": 18,
+    "pt-primeira-liga": 18
   },
   "profiles": [
     {
@@ -2284,6 +2285,456 @@
       "official_club_website": "https://www.wrexhamafc.co.uk/",
       "supporting_evidence_urls": [],
       "scope_note": "Official page heading is Men's Team; navigation separately lists Women's Team and Academy."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/60/academico",
+      "official_profile_slug": "academico",
+      "official_profile_name_hint": "Académico",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
+          "legacy_team_id": "openfootball:team:22025de8da1894bdfd13",
+          "candidate_name": "Académico de Viseu FC",
+          "official_list_name": "Académico",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_previously_reviewed_2026_11_30",
+      "decision": "already_reviewed",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "60",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "This exact official profile URL was already used in the 30 November 2026 identity decision; this addition reconciles the profile-reference index and does not create a second decision."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/56/casa-pia-ac",
+      "official_profile_slug": "casa-pia-ac",
+      "official_profile_name_hint": "Casa Pia AC",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "e827ca6d-76d0-46c0-8c62-349fd79f822c",
+          "legacy_team_id": "openfootball:team:487e44e0b44626e03486",
+          "candidate_name": "Casa Pia AC",
+          "official_list_name": "Casa Pia AC",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "56",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/88/cd-nacional/cd-nacional/20262027",
+      "official_profile_slug": "cd-nacional",
+      "official_profile_name_hint": "CD Nacional",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "51965cb9-2311-4f32-9cbd-7b9b7a4c7d2c",
+          "legacy_team_id": "openfootball:team:0865900048e1760099a2",
+          "candidate_name": "CD Nacional",
+          "official_list_name": "CD Nacional",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "88",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/98/santa-clara",
+      "official_profile_slug": "santa-clara",
+      "official_profile_name_hint": "Santa Clara",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "3a33d2fe-5bd6-45f3-9b93-736e2f3912ad",
+          "legacy_team_id": "openfootball:team:c56a26b2719f18407406",
+          "candidate_name": "CD Santa Clara",
+          "official_list_name": "Santa Clara",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "98",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/112/estrela-amadora/estrela-amadora/20262027",
+      "official_profile_slug": "estrela-amadora",
+      "official_profile_name_hint": "Estrela Amadora",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "f0715509-f55b-47d0-9d15-a0a42163e345",
+          "legacy_team_id": "openfootball:team:4bc2691ca0b98df42804",
+          "candidate_name": "CF Estrela da Amadora",
+          "official_list_name": "Estrela Amadora",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "112",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/125/maritimo-m.",
+      "official_profile_slug": "maritimo-m",
+      "official_profile_name_hint": "Marítimo M.",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "8fc849ba-4b6c-463a-8f5b-4ce5419a77be",
+          "legacy_team_id": "openfootball:team:12bdf93c8bdd917cfe57",
+          "candidate_name": "CS Marítimo",
+          "official_list_name": "Marítimo M.",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "125",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/135/fc-alverca",
+      "official_profile_slug": "fc-alverca",
+      "official_profile_name_hint": "FC Alverca",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "2760d99a-183a-43b3-85db-7eaba6c1eaf3",
+          "legacy_team_id": "openfootball:team:370fbf52ea2c009ac26a",
+          "candidate_name": "FC Alverca",
+          "official_list_name": "FC Alverca",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "135",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/619/fc-arouca",
+      "official_profile_slug": "fc-arouca",
+      "official_profile_name_hint": "FC Arouca",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "a030a88a-5e20-4217-8154-47b107b00b0e",
+          "legacy_team_id": "openfootball:team:022b6b1b0cee39805766",
+          "candidate_name": "FC Arouca",
+          "official_list_name": "FC Arouca",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "619",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/141/fc-famalicao",
+      "official_profile_slug": "fc-famalicao",
+      "official_profile_name_hint": "FC Famalicão",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "126c0a9d-3fd2-4958-9c46-ac8a97e1229f",
+          "legacy_team_id": "openfootball:team:5e4afbeaae03b11b62bd",
+          "candidate_name": "FC Famalicão",
+          "official_list_name": "FC Famalicão",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "141",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/157/fc-porto",
+      "official_profile_slug": "fc-porto",
+      "official_profile_name_hint": "FC Porto",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "3eab24c0-709e-4123-b886-b5463c8285e2",
+          "legacy_team_id": "openfootball:team:3e91a3a2d129c27b3706",
+          "candidate_name": "FC Porto",
+          "official_list_name": "FC Porto",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "157",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/176/estoril-praia",
+      "official_profile_slug": "estoril-praia",
+      "official_profile_name_hint": "Estoril Praia",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "92ec1dd3-6ff4-42bd-a835-25cc3332018d",
+          "legacy_team_id": "openfootball:team:87faaab80b77aab417af",
+          "candidate_name": "GD Estoril Praia",
+          "official_list_name": "Estoril Praia",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "176",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/162/gil-vicente-fc",
+      "official_profile_slug": "gil-vicente-fc",
+      "official_profile_name_hint": "Gil Vicente FC",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "fb96bdc3-2801-452e-82a6-b8f21da05c01",
+          "legacy_team_id": "openfootball:team:480d72a584bea261ec60",
+          "candidate_name": "Gil Vicente FC",
+          "official_list_name": "Gil Vicente FC",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "162",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/226/moreirense-fc/moreirense-fc/20262027",
+      "official_profile_slug": "moreirense-fc",
+      "official_profile_name_hint": "Moreirense FC",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "d4bf36a2-a99f-4e53-b91e-c795926bc930",
+          "legacy_team_id": "openfootball:team:d164b33a7572ec55ae67",
+          "candidate_name": "Moreirense FC",
+          "official_list_name": "Moreirense FC",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "226",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/241/rio-ave-fc",
+      "official_profile_slug": "rio-ave-fc",
+      "official_profile_name_hint": "Rio Ave FC",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "decab027-6c13-41a7-a9ee-13919895bee5",
+          "legacy_team_id": "openfootball:team:54b7f342dcf170c0cb20",
+          "candidate_name": "Rio Ave FC",
+          "official_list_name": "Rio Ave FC",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "241",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/278/sl-benfica",
+      "official_profile_slug": "sl-benfica",
+      "official_profile_name_hint": "SL Benfica",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "1730bda6-9299-43eb-b8ec-7436d189ff2b",
+          "legacy_team_id": "openfootball:team:ed5de77c1698ff01aea4",
+          "candidate_name": "Sport Lisboa e Benfica",
+          "official_list_name": "SL Benfica",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "278",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/285/sc-braga",
+      "official_profile_slug": "sc-braga",
+      "official_profile_name_hint": "SC Braga",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "e8053050-f287-4729-8842-067c35d2d4e2",
+          "legacy_team_id": "openfootball:team:1e1d469369ea7bc4c717",
+          "candidate_name": "Sporting Clube de Braga",
+          "official_list_name": "SC Braga",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "285",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/303/sporting-cp",
+      "official_profile_slug": "sporting-cp",
+      "official_profile_name_hint": "Sporting CP",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "60493fff-0bc0-4849-9f1f-29d82dd4eba7",
+          "legacy_team_id": "openfootball:team:60332da1e5ffbc6eb794",
+          "candidate_name": "Sporting Clube de Portugal",
+          "official_list_name": "Sporting CP",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "303",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
+    },
+    {
+      "official_profile_url": "https://www.ligaportugal.pt/equipa/337/vitoria-sc",
+      "official_profile_slug": "vitoria-sc",
+      "official_profile_name_hint": "Vitória SC",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "10e62333-810b-4d9f-aa79-32e849d8aa77",
+          "legacy_team_id": "openfootball:team:383aff55ae84a0faa360",
+          "candidate_name": "Vitória Guimarães",
+          "official_list_name": "Vitória SC",
+          "competition_id": "pt-primeira-liga",
+          "season_id": "pt-primeira-liga:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_liga_portugal_club_profile_search_result_found_direct_fetch_cache_miss_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_competition_club_profile",
+      "source_id": "liga_portugal_official_team_profile",
+      "source_team_id": "337",
+      "supporting_evidence_urls": [
+        "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario"
+      ],
+      "scope_note": "Official Liga Portugal search result identifies this club profile URL and display name. Direct page open returned a web-cache miss; full page content retrieval remains pending. Exact 2026/27 membership is separately retained in the official membership ledger. Corporate/SAD labels are not treated as canonical sporting-club identities."
     }
   ],
   "limitations": [
@@ -2294,7 +2745,10 @@
     "No canonical identity decisions, provider links, aliases, or memberships are created.",
     "Matching was rerun using explicit official directory labels and normalized candidate names; unmatched rows remain visible rather than being force-mapped.",
     "A 1 December 2026 supplementary sweep added 15 official club-site references for the 15 previously uncovered Championship candidates. Fourteen page contents were extracted; Bristol City's official site returned 403 and remains a blocked reference.",
-    "Club-owned team pages and club sections are navigation/evidence references only. They do not themselves approve canonical identity, legal-entity identity, national-association scope or provider API crosswalks."
+    "Club-owned team pages and club sections are navigation/evidence references only. They do not themselves approve canonical identity, legal-entity identity, national-association scope or provider API crosswalks.",
+    "A 1 December 2026 supplement added all 17 missing Liga Portugal profile URLs from official-domain search results and indexed the already-reviewed Académico profile. Direct opens of the 17 new pages returned cache miss; full page content retrieval remains pending.",
+    "The Liga Portugal profile pages may display SAD/SDUQ corporate labels; this reference-discovery task does not create or infer legal-entity identities.",
+    "Search-result references are not equivalent to full-page extraction. The 17 Primeira Liga profile URLs remain navigation evidence only until their page content can be retrieved or corroborated by official club pages."
   ],
   "supplemental_retrieval_batches": [
     {
@@ -2306,6 +2760,21 @@
       "fetch_blocked": 1,
       "unique_candidate_teams_covered": 15,
       "source_type": "official_club_websites_and_first_team_sections"
+    },
+    {
+      "retrieved_at_utc": "2026-12-01T16:20:00Z",
+      "competition_id": "pt-primeira-liga",
+      "season_id": "pt-primeira-liga:2026-27",
+      "urls_added_to_index": 18,
+      "new_urls_discovered": 17,
+      "previously_reviewed_profile_added_to_index": 1,
+      "new_pages_extracted": 0,
+      "search_result_snippets_extracted": 17,
+      "unique_candidate_teams_covered": 18,
+      "fetch_blocked": 0,
+      "direct_page_fetch_status": "cache_miss_for_all_17_new_profile_urls",
+      "source_type": "official_liga_portugal_club_profiles",
+      "note": "Official-domain search results identified all 17 missing club profile URLs and display names. Direct opens returned cache miss; these are retained as discovered references, not full page extractions. The previously reviewed Académico page was added to reconcile the index."
     }
   ]
 }
