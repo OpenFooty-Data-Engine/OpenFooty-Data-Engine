@@ -1,12 +1,12 @@
 {
   "evidence_index_version": "openfooty-official-club-profile-index-v1",
-  "retrieved_at_utc": "2026-11-29",
+  "retrieved_at_utc": "2026-12-01",
   "source_candidate_artifact_id": 15293800014,
   "source_candidate_artifact_sha256": "06074761efd9c22bd2f5d5779460e55372bdc41d21966b2983daa51d3a9938f0",
-  "official_profile_urls_discovered": 107,
-  "official_profile_pages_extracted": 107,
-  "unique_candidate_teams_covered": 103,
-  "profile_url_matches": 106,
+  "official_profile_urls_discovered": 108,
+  "official_profile_pages_extracted": 108,
+  "unique_candidate_teams_covered": 104,
+  "profile_url_matches": 107,
   "unmatched_or_ambiguous": [
     {
       "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/oxford-united",
@@ -23,7 +23,7 @@
     "eng-pl": 23,
     "es-laliga": 20,
     "nl-eredivisie": 18,
-    "eng-championship": 9,
+    "eng-championship": 10,
     "fr-ligue-1": 18
   },
   "profiles": [
@@ -1619,6 +1619,24 @@
       "match_status": "unique_candidate_match",
       "evidence_status": "profile_page_successfully_extracted_in_2026_11_29_sweep",
       "decision": "pending_manual_identity_and_scope_review"
+    },
+    {
+      "official_profile_url": "https://www.bcfc.com/pages/en/mens-team",
+      "official_profile_slug": "mens-team",
+      "official_profile_name_hint": "Birmingham City Football Club",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "d109cf69-a508-4fbf-8a28-1b034445c795",
+          "legacy_team_id": "openfootball:team:4ba8a0636e2ffe90d8c4",
+          "candidate_name": "Birmingham City FC",
+          "official_list_name": "Birmingham City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_club_page_manually_verified_on_2026_12_01",
+      "decision": "approved_sporting_club_identity_and_official_display_alias"
     },
     {
       "official_profile_url": "https://ligue1.com/en/club-sheet/l1_championship_club_2026_13/info",
