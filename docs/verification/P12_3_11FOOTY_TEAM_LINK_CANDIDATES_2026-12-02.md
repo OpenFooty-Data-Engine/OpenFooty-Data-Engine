@@ -11,11 +11,12 @@ A non-approving review queue contains **20 candidate source-to-canonical team li
 - Source competition/season IDs: `1` / `270`
 - Canonical competition/season: `eng-pl` / `eng-pl:2026-27`
 - Official membership evidence: `data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json` (20 confirmed 2026/27 EPL membership decisions)
+- Canonical identity/profile evidence: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json` (20 evidence-reviewed canonical team IDs and existing OpenFootball links)
 
 Two representative source-record IDs and SHA-256 hashes are retained per candidate, alongside the full archive hash and the 38-appearance count.
 
 ## Decision boundary
-All 20 remain `candidate` / `NOT_APPROVED`. Exact display-name equality is a review aid, not proof of identity. No source links were inserted into the canonical identity registry and no canonical identity was created. Any approval requires the project's two distinct reviewers and full retained evidence review.
+All 20 remain `candidate` / `NOT_APPROVED`. The queue preserves the existing canonical identity/profile review references and the approved OpenFootball links, but does not promote the 11footy links. The retained profile decision records one reviewer; it is not counted as a two-person review of the new 11footy link. Exact display-name equality is a review aid, not proof of identity. No source links were inserted into the canonical identity registry and no canonical identity was created. Any approval requires the project's two distinct reviewers and full retained evidence review.
 
 The archive is stale for current fixture selection. This packet covers 2026/27 only; it does not infer 2025/26 membership from current-season evidence. The 2025/26 historical membership gap remains open, so the ten-match SoS evidence requirement is not made eligible by this queue.
 
