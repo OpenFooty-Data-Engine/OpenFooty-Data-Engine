@@ -4,7 +4,7 @@
 
 ## 1. Non-negotiable requirements
 
-1. No paid sports APIs, subscription feeds, or API keys.
+1. No paid sports APIs, paid subscription feeds or paid upgrades. Free-tier APIs and free API keys are permitted where technically available; keep credentials in GitHub Actions/Streamlit secrets and never commit them.
 2. Collect from publicly accessible websites and documented public APIs without bypassing technical access controls. Under the project owner's instruction, public accessibility is blanket authorization for all intended project uses, including collection, canonical ingestion, analytics, training, evaluation, prediction, public app use, redistribution and commercial use. The project owner makes legal/rights decisions; this project performs technical work only.
 3. Treat website and API adapters as separate source classes with source-specific technical-access checks, polling rules, caching, provenance, and attribution metadata. Record licence/terms context, but do not make it a private internal-use permission gate.
 4. Support scheduled and user-triggered/on-demand collection.
