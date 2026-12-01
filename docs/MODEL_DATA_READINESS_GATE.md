@@ -2,11 +2,11 @@
 
 ## Purpose
 
-This document defines record/feature-level quality checks for training, evaluation and prediction. Under the project rule, public accessibility = blanket permission for private internal use. Technical access controls and data quality remain independent operational gates.
+This document defines record/feature-level quality checks for training, evaluation and prediction. Under the project-owner rule, public accessibility is blanket authorization for intended project uses, including public app use, redistribution and commercial use. The project owner makes legal/rights decisions; this document governs technical readiness only.
 
 ## Public-access and operational readiness gate
 
-Publicly accessible material may be used for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction under the blanket project rule. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial deployment remain separate.
+Publicly accessible material is authorized for OpenFooty's intended project uses under the owner instruction, including collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public app use, redistribution and commercial deployment. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Do not impose source-specific legal permission gates.
 
 Before a record enters a model workflow:
 1. Its source has a genuinely accessible public route and collection did not bypass technical controls.
@@ -14,7 +14,7 @@ Before a record enters a model workflow:
 3. Source switches apply only to new network retrieval; an OFF switch does not block offline use of retained public data.
 4. HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle labels and `model_readiness` flags are informational, not private-use permission gates.
 
-Public access grants private-use permission; record-level identity, freshness, completeness, lifecycle and leakage checks determine which individual rows/features can be used. Exclude only records that fail the specific operation's minimum data requirements.
+The owner's public-access authorization does not make records accurate or prediction-ready. Record-level identity, freshness, completeness, lifecycle, chronology and leakage checks determine which rows/features can be used. Exclude only records that fail the specific operation's technical/data-quality requirements.
 
 ## Per-record eligibility for training
 
@@ -37,7 +37,7 @@ A selected future fixture can be predicted only when its ordered home/away pairi
 - Do not infer a scheduled state from a provider's generic upcoming/not-finished bucket.
 - Keep conflicting timestamps and source observations in the evidence record.
 - Run predictions only after the user searches for and selects a stored future fixture, as required by the project workflow.
-- Do not trigger on-demand collection unless the selected fixture's required data is missing and the relevant source's collection permission and network switch both allow it.
+- Do not trigger on-demand collection unless the selected fixture's required data is missing, the public route is technically accessible, and the relevant network switch is enabled. Do not require a separate source-specific permission flag.
 
 ## Missing data and feature handling
 
@@ -57,10 +57,10 @@ Every training/evaluation/prediction run should record:
 
 - source IDs, release/snapshot IDs, source-native record IDs and payload hashes;
 - retrieval timestamp, parser/transform version and data window;
-- source status, rights status, approved scope and exact activity permissions;
+- source status, publisher notices, owner-authorization context and activity labels as provenance/context (not separate permission vetoes);
 - candidate, included and excluded row counts;
 - exclusion reasons (identity conflict, missing kickoff, unknown status, missing feature, leakage, duplicate);
 - feature-level coverage denominators and source conflicts;
 - model version, unchanged/changed weight configuration, calibration metrics and evaluation window.
 
-**Decision rule:** public accessibility grants blanket permission for private internal use under the project-owner rule. Do not apply a separate source-specific permission or lifecycle-label gate to those private activities. Technical access controls and applicable law remain in force; record/feature quality, provenance, freshness, identity and leakage checks independently determine which rows/features may be used. Public redistribution and commercial use remain separate.
+**Decision rule:** the project owner has authorized intended project uses of publicly accessible sources, including public app use, redistribution and commercial use. The assistant performs technical work and does not independently decide legal permission or impose source-specific legal vetoes. Technical access controls remain mandatory; record/feature quality, provenance, freshness, identity, chronology and leakage independently determine which rows/features may be used.
