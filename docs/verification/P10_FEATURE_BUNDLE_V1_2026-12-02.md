@@ -66,3 +66,8 @@ The transport is complete; the underlying evidence is not being represented as c
 ## Next priority: P11
 
 Populate fixture-bound contract wrappers from already retained, approved artifacts. First resolve competition/season display labels to exact canonical IDs using reviewed registries; then package existing contract outputs only when their provenance, as-of times, fixture identities and schemas validate. Do not initiate natural collection solely to complete the technical work.
+
+
+## P11 follow-up — source-native fixture identity bridge
+
+The subsequent P11 review identified and corrected a source/canonical fixture ID mismatch for SoS. See [P11 source-native SoS fixture binding review](P11_SOURCE_NATIVE_SOS_FIXTURE_BINDING_2026-12-02.md). The new bundle identity retains both source and canonical fixture namespaces. The existing retained SoS build still emits zero features because it has zero approved exact-scoped source links.
