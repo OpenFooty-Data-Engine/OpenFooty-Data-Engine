@@ -174,7 +174,7 @@ def _team_evidence(
             if not source_record_id and evidence_index == 0:
                 source_record_id = fixture_id
             source_url = str(source.get("source_url") or "").strip()
-            if not source_id or not source_record_id or not source_url.startswith("https://"):
+            if not source_id or not source_record_id or not source_url.startswith(("https://", "http://")):
                 raise HomeAwayEvidenceV2Error(
                     "history provenance requires source IDs and HTTPS URLs"
                 )
