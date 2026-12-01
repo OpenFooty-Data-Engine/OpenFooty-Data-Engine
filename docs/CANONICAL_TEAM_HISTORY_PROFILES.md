@@ -105,9 +105,9 @@ correction must be verified before the selected fixture kickoff. If a regulation
 score is included, its home/away orientation must agree with the team-side goals.
 The app independently validates the same lineage. The engine consumes a
 verified correction; it does not invent one or silently change the source row.
-For other providers, only normalized provider-final scores or explicitly
-supported `After90Minutes` scores are eligible; unknown result semantics are
-excluded.
+For other providers, only normalized `provider_final` scores are eligible
+until a provider-specific, provenance-backed regulation-score contract is
+implemented; unsupported or unknown result semantics are excluded.
 
 ## Boundaries
 
