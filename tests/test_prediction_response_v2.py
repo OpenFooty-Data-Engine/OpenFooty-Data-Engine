@@ -256,7 +256,7 @@ def test_source_status_alone_never_confirms_schedule(tmp_path, monkeypatch):
     response = producer.build_prediction_response_v2(
         request(), data_dir=data_dir, team_registry_path=paths["team"],
         fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
-        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+        freshness_limit_hours=24, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
     )
     assert response["fixture"]["lifecycle"]["source_reported_status"] == "scheduled"
     assert response["fixture"]["lifecycle"]["confirmed_status"] == "unknown"
@@ -286,7 +286,7 @@ def test_missing_history_datasets_remain_explicit_without_failing_fixture_envelo
     response = build_prediction_response_v2(
         request(), data_dir=data_dir, team_registry_path=paths["team"],
         fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
-        freshness_limit_hours=36,
+        freshness_limit_hours=24,
         now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
     )
 
@@ -304,7 +304,7 @@ def test_complete_engine_response_contains_ten_verified_histories_for_both_teams
     response = producer.build_prediction_response_v2(
         request(), data_dir=data_dir, team_registry_path=paths["team"],
         fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
-        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+        freshness_limit_hours=24, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
         snapshot_metadata={"run_id": "history-test-run", "artifact_id": "history-test-artifact", "head_sha": "a" * 40},
     )
     schema_path = Path(__file__).resolve().parents[1] / "contracts" / "prediction-data-response.v2.schema.json"
