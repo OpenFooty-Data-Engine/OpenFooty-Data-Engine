@@ -219,3 +219,99 @@ def classify_segunda_table_scope(
             "promotion_playoff_positions": [3, 4, 5, 6],
         }
     return {"status": "UNKNOWN_STAGE_NOT_INFERRED", "table_scope": None}
+
+
+def rank_dfl_two_club_tie(
+    rows: list[dict[str, Any]],
+    *,
+    both_direct_fixtures_played: bool,
+    classification_stage: str = "ongoing_season",
+) -> dict[str, Any]:
+    """Apply the DFL §2(3) two-club tie sequence without inventing missing evidence.
+
+    This evaluator is limited to two clubs in the 2026/27 Bundesliga or
+    2. Bundesliga. Before both direct fixtures have been played, only overall
+    goal difference and goals scored apply. Later criteria are used only when
+    both direct fixtures are confirmed played. The neutral-venue decider is
+    available only for final classification, never for a live table.
+    """
+    if not isinstance(both_direct_fixtures_played, bool):
+        return {"status": "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG", "ordered_team_ids": []}
+    if classification_stage not in {"ongoing_season", "final_classification"}:
+        return {"status": "UNKNOWN_CLASSIFICATION_STAGE", "ordered_team_ids": []}
+    if len(rows) != 2 or any(not isinstance(row, dict) for row in rows):
+        return {"status": "INVALID_TWO_CLUB_INPUT", "ordered_team_ids": []}
+    ids = [str(row.get("team_id") or "") for row in rows]
+    if not all(ids) or len(set(ids)) != 2:
+        return {"status": "INVALID_TEAM_IDENTITY", "ordered_team_ids": []}
+
+    live_fields = ("overall_goal_difference", "overall_goals_scored")
+    if any(not all(_number(row.get(field)) for field in live_fields) for row in rows):
+        return {
+            "status": "UNRESOLVED_REQUIRED_TIE_BREAK_EVIDENCE_MISSING",
+            "ordered_team_ids": [],
+        }
+
+    def key(row: dict[str, Any], fields: tuple[str, ...]) -> tuple[float, ...]:
+        return tuple(float(row[field]) for field in fields)
+
+    ranked = sorted(
+        rows,
+        key=lambda row: (
+            -float(row["overall_goal_difference"]),
+            -float(row["overall_goals_scored"]),
+        ),
+    )
+    first_live = key(ranked[0], live_fields)
+    second_live = key(ranked[1], live_fields)
+    if first_live != second_live:
+        return {
+            "status": "ORDERED_BY_DFL_LIVE_CRITERIA",
+            "ordered_team_ids": [str(row["team_id"]) for row in ranked],
+            "criteria_applied": ["overall_goal_difference", "overall_goals_scored"],
+        }
+
+    if not both_direct_fixtures_played:
+        return {
+            "status": "SHARED_TABLE_POSITION_BOTH_DIRECT_FIXTURES_NOT_COMPLETED",
+            "ordered_team_ids": [],
+            "criteria_applied": ["overall_goal_difference", "overall_goals_scored"],
+        }
+
+    later_fields = (
+        "head_to_head_goal_difference",
+        "head_to_head_away_goals",
+        "total_away_goals",
+    )
+    if any(not all(_number(row.get(field)) for field in later_fields) for row in rows):
+        return {
+            "status": "UNRESOLVED_REQUIRED_TIE_BREAK_EVIDENCE_MISSING",
+            "ordered_team_ids": [],
+            "criteria_applied": ["overall_goal_difference", "overall_goals_scored"],
+        }
+
+    full_fields = live_fields + later_fields
+    ranked = sorted(
+        rows,
+        key=lambda row: tuple(-float(row[field]) for field in full_fields),
+    )
+    first_key = tuple(float(ranked[0][field]) for field in full_fields)
+    second_key = tuple(float(ranked[1][field]) for field in full_fields)
+    if first_key != second_key:
+        return {
+            "status": "ORDERED_BY_DFL_DIRECT_COMPARISON_CRITERIA",
+            "ordered_team_ids": [str(row["team_id"]) for row in ranked],
+            "criteria_applied": list(full_fields),
+        }
+    if classification_stage == "final_classification":
+        return {
+            "status": "NEUTRAL_VENUE_DECIDER_REQUIRED",
+            "ordered_team_ids": [],
+            "decider": "DFL_DESIGNATED_NEUTRAL_VENUE_MATCH",
+            "criteria_applied": list(full_fields),
+        }
+    return {
+        "status": "SHARED_TABLE_POSITION_ALL_IN_SEASON_CRITERIA_EXHAUSTED",
+        "ordered_team_ids": [],
+        "criteria_applied": list(full_fields),
+    }

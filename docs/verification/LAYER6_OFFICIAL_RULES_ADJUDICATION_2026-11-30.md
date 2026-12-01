@@ -110,3 +110,12 @@ No row is promoted to canonical standings-rule evidence. The provider's tie-brea
 - No raw artifact modification, canonical standings write, fixture promotion, prediction, training or ledger write.
 - No imputation, weight change or missing-component redistribution.
 - No inference from provider zone labels or provider tie-break text to official rules.
+
+
+## Offline DFL two-club tie evaluator
+
+A pure offline evaluator, `openfooty.layer6_competition_rules.rank_dfl_two_club_tie`, now implements the retained DFL §2(3)(a)-(d) semantics for two-club ties in the 2026/27 Bundesliga and 2. Bundesliga. It uses overall goal difference and goals scored during the season before both direct-comparison fixtures have been played; unresolved clubs share the table position. After both direct fixtures, it requires the retained direct-comparison goal difference (aggregate score over both legs), direct-comparison away goals and total away goals. A neutral-venue decider is returned only for a complete tie in final classification, never for an in-season table.
+
+The evaluator rejects missing evidence and unsupported stages rather than inventing an order. It is not wired into standings ingestion, canonical standings, model features, training or prediction. Multi-club ties remain unsupported by this evaluator. The provider summary's two criteria therefore remain only conditionally equivalent to the official live-table rule, and canonical rule eligibility remains false.
+
+Tests cover live criteria, incomplete head-to-head timing, post-head-to-head criteria, missing evidence, final decider, in-season non-decider, invalid identities and unknown stage.
