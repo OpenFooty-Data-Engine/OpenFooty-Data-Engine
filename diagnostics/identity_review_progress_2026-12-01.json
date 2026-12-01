@@ -74,7 +74,7 @@
   },
   "profile_reference_coverage": {
     "official_profile_urls_discovered": 140,
-    "official_profile_pages_extracted": 139,
+    "official_profile_pages_extracted": 122,
     "unique_candidate_teams_covered": 136,
     "profile_url_matches": 139,
     "teams_without_profile_reference": 20,
@@ -93,13 +93,15 @@
     "season": "2026/27",
     "new_profile_urls_discovered": 17,
     "previously_reviewed_profile_added_to_index": 1,
-    "new_pages_extracted": 17,
+    "new_pages_extracted": 0,
+    "search_result_snippets_extracted": 17,
     "references_added_to_index": 18,
     "unique_candidate_teams_covered": 18,
     "all_18_primeira_liga_candidates_have_reference_url": true,
     "fetch_blocked": 0,
+    "direct_page_fetch_status": "cache_miss_for_all_17_new_profile_urls",
     "official_competition_url": "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario",
-    "decision_status": "references_only_pending_manual_identity_and_scope_review",
-    "note": "All 17 previously uncovered Primeira Liga candidates have official Liga Portugal profile pages extracted. The Académico profile, already used in its 30 November identity decision, was added to reconcile the reference index. No new identity decisions were made."
+    "decision_status": "references_only_pending_full_page_retrieval_and_manual_identity_review",
+    "note": "Official-domain search results identified all 17 missing Liga Portugal club profile URLs. Direct page opens returned cache miss, so only search-result snippets are retained; full page content retrieval remains pending. The Académico profile was already reviewed on 30 November and is added to reconcile the reference index. No new identity decisions were made."
   }
 }
