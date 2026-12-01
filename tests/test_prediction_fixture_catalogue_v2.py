@@ -77,6 +77,11 @@ def registries(tmp_path, *, include_schedule=True, record_hash="a" * 64):
                 "source_record_hash": record_hash, "competition_id": "eng-pl",
                 "season_id": "eng-pl:2026-27", "lifecycle_status": "scheduled",
                 "confirmation_status": "confirmed", "evidence_refs": ["official:fixture"],
+                "source_publisher": "Competition organiser",
+                "source_url": "https://official.example/fixture",
+                "retrieved_at_utc": "2026-11-28T10:00:00Z",
+                "payload_sha256": "b" * 64,
+                "retained_artifact_ref": "artifact:official-schedule:5678",
                 "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-28T10:00:00Z",
             }],
         }), encoding="utf-8")
@@ -95,7 +100,7 @@ def build(tmp_path, *, include_registries=True, include_schedule=True, record_ha
     return build_fixture_selection_catalogue_v2(
         request, data_dir=tmp_path, team_registry_path=paths[0],
         fixture_registry_path=paths[1], schedule_evidence_path=paths[2],
-        freshness_limit_hours=36, now=NOW,
+        freshness_limit_hours=24, now=NOW,
         snapshot_metadata={"status": "validated", "run_id": "1234", "artifact_id": "5678", "head_sha": "a" * 40},
     )
 
