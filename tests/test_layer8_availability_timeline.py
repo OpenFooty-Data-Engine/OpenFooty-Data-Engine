@@ -109,6 +109,20 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
             self.assertNotIn("\\\"news\\\":", serialized)
             self.assertNotIn("\\\"description\\\":", serialized)
 
+    def test_all_adapter_status_codes_are_recognized_by_timeline(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            snapshot = _snapshot(
+                "s1",
+                "2026-11-25T10:00:00Z",
+                [_player(1, status="n")],
+            )
+            result = build_availability_timeline(
+                self._write_snapshots(root, [snapshot])
+            )
+            self.assertEqual(result["unknown_status_counts"], {})
+            self.assertEqual(result["validation_errors"], [])
+
     def test_future_news_timestamp_is_flagged_not_used(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
