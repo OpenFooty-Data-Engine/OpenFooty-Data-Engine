@@ -179,6 +179,8 @@ def validate_laliga_hypermotion_asof_reconstruction(
 
     h2h = reconstruction.get("real_sociedad_b_albacete_tiebreak")
     h2h = h2h if isinstance(h2h, Mapping) else {}
+    provider_positions = h2h.get("provider_positions")
+    provider_positions = provider_positions if isinstance(provider_positions, Mapping) else {}
     _add_issue(
         issues,
         h2h.get("rff_circular_article") == "17",
@@ -195,8 +197,8 @@ def validate_laliga_hypermotion_asof_reconstruction(
     _add_issue(
         issues,
         h2h.get("provider_points_equal") is True
-        and h2h.get("provider_positions", {}).get("real_sociedad_b", 999)
-        < h2h.get("provider_positions", {}).get("albacete", -1),
+        and provider_positions.get("real_sociedad_b", 999)
+        < provider_positions.get("albacete", -1),
         "provider_tie_order_not_consistent_with_recorded_head_to_head_result",
     )
     _add_issue(
