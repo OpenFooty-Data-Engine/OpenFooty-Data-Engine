@@ -231,7 +231,7 @@ def reconstruct_standings_asof(
         deduction_by_team = {row["team_id"]: row for row in deduction_result["rows"]}
         for row in rows:
             event_row = deduction_by_team[row["team_id"]]
-            row["points_after_explicit_deductions"] = event_row["points_after_explicit_deductions"]
+            row["points_after_explicit_deductions"] = int(event_row["points_after_explicit_deductions"])
             row["deduction_status"] = event_row["deduction_event_status"]
             if (
                 event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"
@@ -239,7 +239,7 @@ def reconstruct_standings_asof(
                 and deduction_result["model_feature_eligible"]
                 and not excluded
             ):
-                row["points"] = event_row["points"]
+                row["points"] = int(event_row["points"])
                 row["deduction_status"] = "OFFICIAL_ASOF_POINTS_RECONCILED"
 
     fully_reconciled = (
