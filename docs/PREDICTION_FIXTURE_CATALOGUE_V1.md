@@ -31,7 +31,7 @@ This first catalogue is therefore a search/selection aid, not an authorization t
 ## Limits and safety
 
 - Maximum date horizon: 14 days.
-- Maximum returned rows: 250; truncation is explicit.
+- No fixture-count target or row-count cap. Every matching row in the selected snapshot/window is returned; fixture counts are descriptive, not acceptance thresholds.
 - Exact current-season scope only.
 - No fuzzy identity matching, canonical writes, provider requests, prediction calculation or model-weight changes.
 - Raw source provenance is preserved; normalized row hashes are not relabelled as raw payload hashes.

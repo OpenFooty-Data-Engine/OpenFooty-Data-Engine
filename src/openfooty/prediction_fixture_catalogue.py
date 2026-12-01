@@ -72,7 +72,7 @@ def build_fixture_catalogue(
     *,
     data_dir: str | Path,
     now: datetime | None = None,
-    max_results: int = 250,
+    max_results: int | None = None,
 ) -> dict[str, Any]:
     normalized = validate_catalogue_request(request)
     generated = now or datetime.now(timezone.utc)
@@ -143,8 +143,9 @@ def build_fixture_catalogue(
         item["home_team"].casefold(), item["away_team"].casefold(), item["fixture_id"],
     ))
     total = len(selected)
-    truncated = total > max_results
-    selected = selected[:max_results]
+    truncated = max_results is not None and total > max_results
+    if max_results is not None:
+        selected = selected[:max_results]
     warnings = [
         "Catalogue dates are source-calendar dates, not UTC dates.",
         "A future source-calendar date does not prove the fixture is scheduled or its lifecycle is current.",

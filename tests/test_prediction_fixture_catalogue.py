@@ -134,6 +134,30 @@ def test_result_limit_is_reported_without_silent_truncation(tmp_path):
     assert response["diagnostics"]["truncated"] is True
 
 
+def test_default_catalogue_returns_every_matching_fixture_over_250(tmp_path):
+    make_store(tmp_path)
+    path = tmp_path / "fixtures.csv"
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fields = reader.fieldnames
+        rows = list(reader)
+    template = dict(rows[0])
+    for index in range(300):
+        row = dict(template)
+        row["fixture_id"] = f"unbounded-{index:03d}"
+        row["kickoff_date"] = "2026-12-01"
+        row["source_record_id"] = row["fixture_id"]
+        rows.append(row)
+    write_csv(tmp_path, "fixtures", fields, rows)
+
+    response = build_fixture_catalogue(REQUEST, data_dir=tmp_path, now=NOW)
+
+    assert response["diagnostics"]["matched_count"] == 302
+    assert response["diagnostics"]["returned_count"] == 302
+    assert response["diagnostics"]["truncated"] is False
+    assert len(response["fixtures"]) == 302
+
+
 @pytest.mark.parametrize("changes", [
     {"window_days": 0},
     {"window_days": 15},
