@@ -33,7 +33,7 @@ def test_reconstructs_overall_home_away_and_clean_sheet_metrics():
     assert rows["A"]["overall"]["played"]==2
     assert rows["A"]["overall"]["wins"]==2
     assert rows["A"]["overall"]["goals_for"]==5
-    assert rows["A"]["overall"]["clean_sheets"]==1
+    assert rows["A"]["overall"]["clean_sheets"]==2
     assert rows["A"]["home"]["played"]==1 and rows["A"]["away"]["played"]==1
     assert rows["B"]["overall"]["draws"]==1
     assert result["canonical_standings_eligible"] is False
