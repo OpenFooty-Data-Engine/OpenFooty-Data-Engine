@@ -196,6 +196,10 @@ def _team_evidence(
                 "validation_status": source.get("validation_status"),
                 "raw_evidence_ref": source.get("raw_evidence_ref"),
             })
+        if len(provenance) < 2 or provenance[0]["source_id"] != provenance[1]["source_id"]:
+            raise HomeAwayEvidenceV2Error(
+                "fixture and result history provenance must come from the same source"
+            )
         normalized.append({
             "source_fixture_id": fixture_id,
             "competition_id": competition_id,
