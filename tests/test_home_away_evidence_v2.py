@@ -138,6 +138,42 @@ def test_rejects_out_of_scope_season_and_post_kickoff_provenance():
         build(home=bad_retrieval)
 
 
+
+def test_correction_lineage_is_preserved_and_regulation_score_orientation_is_checked():
+    home = profile(HOME)
+    first = home["recent_matches"][0]
+    first["score_semantics"] = "After90Minutes"
+    first["score_correction"] = {
+        "correction_id": "openfootball-wm26-2026-001",
+        "basis": "CC0 reference with explicit regulation score",
+        "source_id": "openfootball",
+        "source_license": "CC0-1.0",
+        "source_urls": ["https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json"],
+        "source_blob_sha": "b" * 64,
+        "verified_at_utc": "2026-11-29T12:00:00Z",
+        "regulation_score": [0, 1],
+    }
+    first["score_provenance"] = {
+        "source_id": "test-source", "source_record_id": "model-feature-0",
+        "record_hash": "c" * 64, "source_url": "https://example.test/model-features.csv",
+        "retrieved_at_utc": "2026-11-29T12:00:00Z",
+        "parser_version": "test-v1", "payload_sha256": None,
+        "validation_status": "accepted", "raw_evidence_ref": "openfootball-wm26-2026-001",
+    }
+    evidence = build(home=home)
+    corrected = evidence["home_team"]["matches"][0]
+    assert corrected["score_semantics"] == "After90Minutes"
+    assert corrected["score_correction"]["source_license"] == "CC0-1.0"
+    assert "model_feature_score" in [row["evidence_role"] for row in corrected["source_provenance"]]
+
+    bad = profile(HOME)
+    bad["recent_matches"][0].update(first)
+    bad["recent_matches"][0]["score_correction"] = {
+        **first["score_correction"], "regulation_score": [1, 0]
+    }
+    with pytest.raises(HomeAwayEvidenceV2Error, match="contradicts team-side score"):
+        build(home=bad)
+
 def test_previous_season_must_be_explicit_and_match_active_scope():
     with pytest.raises(HomeAwayEvidenceV2Error, match="inconsistent"):
         build(history_season_ids=[CURRENT, "eng-pl:2024-25"], previous_season_id=PREVIOUS)
