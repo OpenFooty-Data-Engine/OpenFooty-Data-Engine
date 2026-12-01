@@ -7,7 +7,7 @@ from openfooty.layer6_competition_rules import (
     classify_segunda_suspended_match,
     classify_segunda_table_scope,
     rank_segunda_multi_club_tie,
-    rank_segunda_two_club_tie,
+    rank_segunda_two_club_tie,\n    rank_dfl_two_club_tie,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,6 +194,105 @@ class SegundaEventAndScopeTests(unittest.TestCase):
         result = classify_segunda_table_scope("Primera División", "2026/27", "regular_league")
         self.assertEqual(result["status"], "UNKNOWN_COMPETITION_OR_SEASON_SCOPE")
         self.assertIsNone(result["table_scope"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class DFLTwoClubTieTests(unittest.TestCase):
+    def test_live_table_uses_goal_difference_then_goals_scored(self):
+        result = rank_dfl_two_club_tie(
+            [
+                {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10},
+                {"team_id": "B", "overall_goal_difference": 2, "overall_goals_scored": 20},
+            ],
+            both_direct_fixtures_played=False,
+        )
+        self.assertEqual(result["status"], "ORDERED_BY_DFL_LIVE_CRITERIA")
+        self.assertEqual(result["ordered_team_ids"], ["A", "B"])
+
+    def test_tied_live_criteria_share_position_before_both_direct_fixtures(self):
+        result = rank_dfl_two_club_tie(
+            [
+                {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10},
+                {"team_id": "B", "overall_goal_difference": 4, "overall_goals_scored": 10},
+            ],
+            both_direct_fixtures_played=False,
+        )
+        self.assertEqual(
+            result["status"],
+            "SHARED_TABLE_POSITION_BOTH_DIRECT_FIXTURES_NOT_COMPLETED",
+        )
+        self.assertEqual(result["ordered_team_ids"], [])
+
+    def test_head_to_head_aggregate_result_applies_after_both_fixtures(self):
+        result = rank_dfl_two_club_tie(
+            [
+                {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10,
+                 "head_to_head_aggregate_result": 1, "head_to_head_away_goals": 0, "total_away_goals": 3},
+                {"team_id": "B", "overall_goal_difference": 4, "overall_goals_scored": 10,
+                 "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1, "total_away_goals": 5},
+            ],
+            both_direct_fixtures_played=True,
+        )
+        self.assertEqual(result["status"], "ORDERED_BY_DFL_DIRECT_COMPARISON_CRITERIA")
+        self.assertEqual(result["ordered_team_ids"], ["A", "B"])
+
+    def test_missing_later_criteria_remain_unresolved(self):
+        result = rank_dfl_two_club_tie(
+            [
+                {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10},
+                {"team_id": "B", "overall_goal_difference": 4, "overall_goals_scored": 10},
+            ],
+            both_direct_fixtures_played=True,
+        )
+        self.assertEqual(result["status"], "UNRESOLVED_REQUIRED_TIE_BREAK_EVIDENCE_MISSING")
+        self.assertEqual(result["ordered_team_ids"], [])
+
+    def test_final_complete_tie_requires_neutral_venue_decider(self):
+        common = {
+            "overall_goal_difference": 4, "overall_goals_scored": 10,
+            "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1,
+            "total_away_goals": 3,
+        }
+        result = rank_dfl_two_club_tie(
+            [dict(common, team_id="A"), dict(common, team_id="B")],
+            both_direct_fixtures_played=True,
+            classification_stage="final_classification",
+        )
+        self.assertEqual(result["status"], "NEUTRAL_VENUE_DECIDER_REQUIRED")
+        self.assertEqual(result["ordered_team_ids"], [])
+
+    def test_complete_live_season_tie_never_invokes_neutral_venue_decider(self):
+        common = {
+            "overall_goal_difference": 4, "overall_goals_scored": 10,
+            "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1,
+            "total_away_goals": 3,
+        }
+        result = rank_dfl_two_club_tie(
+            [dict(common, team_id="A"), dict(common, team_id="B")],
+            both_direct_fixtures_played=True,
+        )
+        self.assertEqual(result["status"], "SHARED_TABLE_POSITION_ALL_IN_SEASON_CRITERIA_EXHAUSTED")
+
+    def test_missing_team_or_duplicate_identity_is_rejected(self):
+        result = rank_dfl_two_club_tie(
+            [
+                {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10},
+                {"team_id": "A", "overall_goal_difference": 2, "overall_goals_scored": 9},
+            ],
+            both_direct_fixtures_played=False,
+        )
+        self.assertEqual(result["status"], "INVALID_TEAM_IDENTITY")
+
+    def test_unknown_stage_is_not_inferred(self):
+        result = rank_dfl_two_club_tie(
+            [{"team_id": "A"}, {"team_id": "B"}],
+            both_direct_fixtures_played=False,
+            classification_stage="playoff",
+        )
+        self.assertEqual(result["status"], "UNKNOWN_CLASSIFICATION_STAGE")
 
 
 if __name__ == "__main__":
