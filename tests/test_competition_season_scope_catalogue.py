@@ -21,8 +21,8 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
     def test_official_membership_is_not_identity_approval(self):
         self.assertEqual(self.report["summary"]["confirmed_memberships"], 156)
         self.assertTrue(all(row["membership"]["status"] == "CONFIRMED" for row in self.rows))
-        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 80)
-        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 76)
+        self.assertEqual(self.report["summary"]["identity_reviewed_teams"], 97)
+        self.assertEqual(self.report["summary"]["identity_unreviewed_teams"], 59)
         self.assertEqual(self.report["summary"]["approved_provider_api_links"], 0)
 
 
