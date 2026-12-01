@@ -168,3 +168,25 @@ def test_fetch_payload_does_not_bypass_forbidden_access():
     with pytest.raises(urllib.error.HTTPError):
         adapter.fetch_payload(opener=forbidden, sleeper=lambda _seconds: None)
     assert len(calls) == 1
+
+
+def test_boolean_team_and_player_ids_are_rejected_as_non_integer_ids():
+    payload = sample_payload()
+    payload["teams"][0]["id"] = True
+    snapshot, report = adapter.build_snapshot(
+        payload,
+        b"{}",
+        datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+    )
+    assert report["overall_pass"] is False
+    assert any("team row is missing an integer id" in error for error in report["errors"])
+
+    payload = sample_payload()
+    payload["elements"][0]["id"] = True
+    snapshot, report = adapter.build_snapshot(
+        payload,
+        b"{}",
+        datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+    )
+    assert report["overall_pass"] is False
+    assert any("has no integer id" in error for error in report["errors"])

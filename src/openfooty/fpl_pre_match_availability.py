@@ -69,7 +69,7 @@ def _verify_snapshot(snapshot: dict[str, Any], entry: dict[str, Any]) -> None:
     teams: set[int] = set()
     for team in snapshot["team_summaries"]:
         team_id = team.get("team_id")
-        if not isinstance(team_id, int) or team_id in teams:
+        if not isinstance(team_id, int) or isinstance(team_id, bool) or team_id in teams:
             raise ValueError("FPL snapshot has invalid or duplicate team IDs")
         teams.add(team_id)
 
@@ -77,10 +77,10 @@ def _verify_snapshot(snapshot: dict[str, Any], entry: dict[str, Any]) -> None:
     for player in snapshot["players"]:
         player_id = player.get("element_id")
         team_id = player.get("team_id")
-        if not isinstance(player_id, int) or player_id in players:
+        if not isinstance(player_id, int) or isinstance(player_id, bool) or player_id in players:
             raise ValueError("FPL snapshot has invalid or duplicate player IDs")
         players.add(player_id)
-        if not isinstance(team_id, int) or team_id not in teams:
+        if not isinstance(team_id, int) or isinstance(team_id, bool) or team_id not in teams:
             raise ValueError(f"FPL player {player_id} has an unmapped team ID")
         status = player.get("status")
         if status is not None and status not in VALID_STATUSES:
@@ -90,7 +90,7 @@ def _verify_snapshot(snapshot: dict[str, Any], entry: dict[str, Any]) -> None:
             "chance_of_playing_next_round",
         ):
             chance = player.get(field)
-            if chance is not None and chance not in VALID_CHANCES:
+            if chance is not None and (isinstance(chance, bool) or chance not in VALID_CHANCES):
                 raise ValueError(f"FPL player {player_id} has invalid {field}")
         news_added = player.get("news_added_utc")
         if news_added is not None and _utc(news_added, "news_added_utc") > retrieved:
