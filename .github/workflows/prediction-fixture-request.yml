@@ -197,11 +197,12 @@ jobs:
           python -m openfooty.prediction_response_v2 "${args[@]}"
 
       - name: Build companion prediction feature contract bundle
+        if: always() && steps.validate.outcome == 'success'
         run: |
           PYTHONPATH=src python scripts/build_prediction_feature_bundle_v1.py \
-            --response-json "$RUNNER_TEMP/prediction-response-output/prediction_data_response_v2.json" \
+            --response-json prediction_data_response_v2.json \
             --contracts-dir "data/prediction_feature_contracts" \
-            --output "$RUNNER_TEMP/prediction-response-output/prediction_feature_contract_bundle_v1.json"
+            --output prediction_feature_contract_bundle_v1.json
 
       - name: Publish request and data response artifact
         if: always()
@@ -213,5 +214,6 @@ jobs:
             prediction_fixture_request.json
             prediction_data_response.json
             prediction_data_response_v2.json
+            prediction_feature_contract_bundle_v1.json
           if-no-files-found: warn
           retention-days: 7
