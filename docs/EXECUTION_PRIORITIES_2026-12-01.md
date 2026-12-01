@@ -240,7 +240,7 @@ Merged corrections:
 
 - No reviewed schedule-evidence v2 snapshot or complete approved canonical fixture/team/scope registry; app fixture selection remains fail-closed.
 - P4 technical history/form contract and retained-scope audit are complete; wider multi-competition current/previous-season coverage is not established, the 11footy snapshot is stale, and all 480 historical candidates remain review-required rather than model-feature-eligible.
-- P10 engine-to-app bundle transport and consumption are complete, but no fixture-scoped optional contract payload wrappers are supplied yet; standings-family display-label scope remains unverified. P11 addresses retained-evidence mapping and wrapper population.
+- P10 engine-to-app bundle transport and consumption are complete. P11 corrected the source-native/canonical fixture identity bridge for SoS. P12 remains blocked by the absence of an approved app-to-engine competition/season crosswalk, zero approved exact-scoped SoS source links in the latest retained build, and no fixture-scoped optional contract payload wrappers.
 - Layer 6 technical reconstruction/comparison/ranking is complete for the supported rule scopes, but official points-deduction, table-snapshot and postponement source adjudication remains partial; unsupported or incomplete scopes stay blocked.
 - Layer 7 metric definitions and upstream lineage remain incomplete.
 - Layer 8 player availability remains partial and cannot yet supply a validated impact score.
