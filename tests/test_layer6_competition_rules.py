@@ -283,7 +283,14 @@ class DFLTwoClubTieTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "INVALID_TEAM_IDENTITY")
 
-    def test_non_boolean_head_to_head_completion_is_rejected(self):\n        result = rank_dfl_two_club_tie(\n            [{"team_id": "A"}, {"team_id": "B"}],\n            both_direct_fixtures_played="yes",\n        )\n        self.assertEqual(result["status"], "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG")\n\n    def test_unknown_stage_is_not_inferred(self):
+    def test_non_boolean_head_to_head_completion_is_rejected(self):
+        result = rank_dfl_two_club_tie(
+            [{"team_id": "A"}, {"team_id": "B"}],
+            both_direct_fixtures_played="yes",
+        )
+        self.assertEqual(result["status"], "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG")
+
+    def test_unknown_stage_is_not_inferred(self):
         result = rank_dfl_two_club_tie(
             [{"team_id": "A"}, {"team_id": "B"}],
             both_direct_fixtures_played=False,
