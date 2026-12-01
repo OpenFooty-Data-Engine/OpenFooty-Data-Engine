@@ -11,6 +11,7 @@ def base_reconstruction():
         "competition":"Bundesliga","season":"2026/27",
         "as_of_utc":"2026-11-25T00:00:00Z","knowledge_cutoff_utc":"2026-11-25T00:00:00Z",
         "reconciliation_status":"RESULTS_AND_POINTS_RECONCILED","excluded_fixtures":[],
+        "points_system_status":"OFFICIAL_RULE_VERIFIED","result_coverage_status":"OFFICIAL_RESULT_REGISTER_COMPLETE","event_coverage_status":"OFFICIAL_REGISTER_COMPLETE",
         "included_fixture_ids":["f1","f2"],
         "points_system":{"win":3,"draw":1,"loss":0,"evidence_ref":"rules:points"},
         "rows":[
@@ -22,8 +23,8 @@ def base_reconstruction():
 
 def matches():
     return [
-        {"fixture_id":"f1","competition":"Bundesliga","season":"2026/27","fixture_status":"finished","result_status":"final","home_team_id":"A","away_team_id":"B","kickoff_at_utc":"2026-10-01T15:00:00Z","result_published_at_utc":"2026-10-01T17:00:00Z","home_goals":2,"away_goals":0},
-        {"fixture_id":"f2","competition":"Bundesliga","season":"2026/27","fixture_status":"finished","result_status":"final","home_team_id":"B","away_team_id":"A","kickoff_at_utc":"2026-10-08T15:00:00Z","result_published_at_utc":"2026-10-08T17:00:00Z","home_goals":3,"away_goals":1}
+        {"fixture_id":"f1","competition":"Bundesliga","season":"2026/27","fixture_status":"finished","result_status":"final","home_team_id":"A","away_team_id":"B","kickoff_at_utc":"2026-10-01T15:00:00Z","result_published_at_utc":"2026-10-01T17:00:00Z","home_goals":2,"away_goals":0,"source_provenance":[{"source_id":"p","source_record_id":"f1","record_sha256":"a"*64,"source_url":"https://example.org/f1","retrieved_at_utc":"2026-10-02T00:00:00Z","validation_status":"VERIFIED"}]},
+        {"fixture_id":"f2","competition":"Bundesliga","season":"2026/27","fixture_status":"finished","result_status":"final","home_team_id":"B","away_team_id":"A","kickoff_at_utc":"2026-10-08T15:00:00Z","result_published_at_utc":"2026-10-08T17:00:00Z","home_goals":3,"away_goals":1,"source_provenance":[{"source_id":"p","source_record_id":"f2","record_sha256":"b"*64,"source_url":"https://example.org/f2","retrieved_at_utc":"2026-10-09T00:00:00Z","validation_status":"VERIFIED"}]}
     ]
 
 
@@ -57,6 +58,8 @@ def test_missing_official_rule_evidence_blocks_ranking():
     assert result["ranking_status"]=="BLOCKED_RULE_EVIDENCE_OR_INPUT"
     assert result["rows"]==[]
     assert "official_rule_evidence_missing" in result["blocked_reasons"]
+    schema=json.loads((Path(__file__).parents[1]/"contracts/table-ranking.v1.schema.json").read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
 
 
 def test_unsupported_competition_scope_blocks_ranking():
@@ -75,3 +78,5 @@ def test_unresolved_multi_club_tie_keeps_position_null_and_range():
     assert result["ranking_status"]=="RANKED_WITH_UNRESOLVED_TIES"
     assert all(row["table_position"] is None for row in result["rows"])
     assert all(row["position_range_start"]==1 and row["position_range_end"]==3 for row in result["rows"])
+    schema=json.loads((Path(__file__).parents[1]/"contracts/table-ranking.v1.schema.json").read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
