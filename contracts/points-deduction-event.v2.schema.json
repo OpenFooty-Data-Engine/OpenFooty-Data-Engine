@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:points-deduction-event:v2",
+  "title": "OpenFooty official points deduction event v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "competition",
+    "season",
+    "team_id",
+    "points_delta",
+    "effective_at_utc",
+    "official_published_at_utc",
+    "source_authority",
+    "source_publisher",
+    "source_url",
+    "decision_ref",
+    "evidence_status",
+    "retrieved_at_utc",
+    "payload_sha256",
+    "retained_artifact_ref",
+    "evidence_refs",
+    "reviewer_id",
+    "reviewed_at_utc",
+    "review_status"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "competition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "season": {
+      "type": "string",
+      "minLength": 1
+    },
+    "team_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "points_delta": {
+      "type": "integer",
+      "exclusiveMaximum": 0
+    },
+    "effective_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "official_published_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_authority": {
+      "enum": [
+        "competition_organiser",
+        "governing_body"
+      ]
+    },
+    "source_publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_status": {
+      "const": "OFFICIAL_PRIMARY_CONFIRMED"
+    },
+    "retrieved_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "retained_artifact_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_status": {
+      "const": "APPROVED"
+    }
+  }
+}
