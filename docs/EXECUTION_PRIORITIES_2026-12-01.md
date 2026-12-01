@@ -245,6 +245,9 @@ Merged corrections:
 - **P12.6 bundle integration:** engine PR #1111 embeds the cross-source registry in the bundle hash; app PR #702 validates and consumes only that bundle-bound registry and its contract payloads. The committed registry has zero links, intentionally.
 - **Current status:** the engine bundle and app consumer are technically coordinated, but no fixture meets the full P12 acceptance gate. No natural collection, provider write, approval, prediction, training, ledger write or model-setting change was performed.
 
+- The latest live read-only audit [run #46773794280](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46773794280) reports 7/7 competition-season rows `not_ready`, 0 partially ready, 0 prediction-ready and 0 verified upcoming fixtures. The engine bridge reports 0 approved crosswalk mappings; all seven app rows are `MISSING_APP_CANONICAL_IDENTITY`. The archived reports are [competition readiness](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/diagnostics-reports/reports/competition_readiness/latest.md) and [engine bridge](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/diagnostics-reports/reports/competition_readiness/engine_bridge_latest.md).
+
+
 **Acceptance:** at least one existing retained fixture has fully reviewed, fixture-bound contract wrappers that pass the engine bundle and app validators. Until then, the app continues to block standard prediction.
 
 ## Current project-wide blockers
