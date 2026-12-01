@@ -1,0 +1,23 @@
+# P12.3 — retained 11footy current-season team-link candidates
+
+## Result
+A non-approving review queue contains **20 candidate source-to-canonical team links** for the 2026/27 Premier League only. Each source-native team ID is observed in 38 fixture rows in the retained 11footy archive and is paired with the exact canonical team UUID and official 2026/27 membership decision reference.
+
+## Evidence
+- Source: 11footy release `11footy-2026-11-10`
+- Existing retained workflow artifact: `15018312949`, run `45607663382`
+- Archive SHA-256: `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`
+- Retrieved: `2026-11-24T00:47:47Z`
+- Source competition/season IDs: `1` / `270`
+- Canonical competition/season: `eng-pl` / `eng-pl:2026-27`
+- Official membership evidence: `data/identity/openfootball_seed_2026-11-29/official_membership_decisions.v1.json` (20 confirmed 2026/27 EPL membership decisions)
+
+Two representative source-record IDs and SHA-256 hashes are retained per candidate, alongside the full archive hash and the 38-appearance count.
+
+## Decision boundary
+All 20 remain `candidate` / `NOT_APPROVED`. Exact display-name equality is a review aid, not proof of identity. No source links were inserted into the canonical identity registry and no canonical identity was created. Any approval requires the project's two distinct reviewers and full retained evidence review.
+
+The archive is stale for current fixture selection. This packet covers 2026/27 only; it does not infer 2025/26 membership from current-season evidence. The 2025/26 historical membership gap remains open, so the ten-match SoS evidence requirement is not made eligible by this queue.
+
+## Side effects
+No provider request, natural collection, database write, registry mutation, prediction, training or ledger write.
