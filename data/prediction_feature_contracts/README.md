@@ -26,6 +26,8 @@ Each file must contain:
     "home_team_id": "canonical home team ID",
     "away_team_id": "canonical away team ID",
     "kickoff_at_utc": "timezone-aware UTC kickoff",
+    "source_id": "exact source namespace from the v2 source_identity",
+    "source_fixture_id": "exact source-native fixture ID from the v2 source_identity",
     "competition": "competition display label",
     "season": "season display label"
   },
@@ -34,7 +36,7 @@ Each file must contain:
 ```
 
 Replace the empty `payload` with the complete payload conforming to the matching
-schema in `contracts/`. The binding must match the selected v2 fixture exactly.
+schema in `contracts/`. The binding must match the selected v2 fixture exactly. Strength-of-schedule target fixture IDs are source-native, so the builder matches both `source_id` and `source_fixture_id` from the v2 `source_identity` while separately checking the canonical fixture and team IDs.
 For standings, official-comparison and table-ranking payloads, the display-label
 binding is retained but currently marked `SCOPE_UNVERIFIED` until the engine
 can independently resolve those labels against canonical competition/season
