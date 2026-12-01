@@ -1,3 +1,16 @@
+## 2 December 2026 — P10 engine-to-app feature bundle integration completed
+
+- **P10 — Cross-repository evidence bundle and app consumer: TECHNICAL INTERFACE COMPLETE; optional evidence coverage remains BLOCKED.**
+- Engine PR #1104 merged: versioned `openfooty-prediction-feature-bundle-v1`, schema, offline builder/CLI, fixture-scoped wrapper lookup, pre-kickoff and exact identity binding, per-payload hashes and explicit missing/invalid/mismatched/not-pre-kickoff/scope-unverified statuses.
+- App PR #694 merged: validates bundle schema, request correlation, fixture identity, envelope SHA-256, payload SHA-256 and status/payload coherence; passes contracts through existing consumers into the evidence snapshot before the standard prediction gate.
+- Workflow publishes `prediction_feature_contract_bundle_v1.json` alongside unchanged v1/v2 response artifacts. No provider fallback, provider request, prediction, ledger write, imputation or model-weight change is introduced by this interface.
+- Engine PR validation: 1,662 tests + 87 subtests; Ruff passed. App PR validation: 1,397 tests passed. App deployment verification: 105 checks passed. Post-merge checks tracked separately.
+- **Coverage blocker:** the engine fixture-scoped contract directory currently has no payload wrappers. All four optional entries therefore remain `NOT_SUPPLIED`; standings-family labels remain `SCOPE_UNVERIFIED` until canonical competition/season IDs are independently resolved.
+- Detailed review: [P10 feature-bundle integration review](verification/P10_FEATURE_BUNDLE_V1_2026-12-02.md).
+- **Next priority: P11 — populate fixture-bound evidence contracts from retained approved artifacts.**
+
+---
+
 ## 2 December 2026 — P9 technical controls completed
 
 - **P9 — Prediction ledger, result reconciliation and evaluation integrity: TECHNICAL CONTROLS COMPLETE; actual calibration remains blocked.**
