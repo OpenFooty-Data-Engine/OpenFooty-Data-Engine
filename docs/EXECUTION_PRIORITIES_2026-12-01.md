@@ -183,7 +183,7 @@ No retained calibration report was found. Therefore no accuracy/Brier/log-loss c
 
 ### P10 — Cross-repository evidence bundle and app consumption
 
-<badge>TECHNICAL INTERFACE COMPLETE — EVIDENCE COVERAGE BLOCKED</badge>
+**TECHNICAL INTERFACE COMPLETE — EVIDENCE COVERAGE BLOCKED**
 
 Merged implementation:
 
