@@ -18,6 +18,42 @@ def _read(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+
+
+def _first_present(mapping: dict[str, Any], *keys: str) -> Any:
+    """Return the first explicitly present non-null count without inventing zero."""
+    for key in keys:
+        if key in mapping and mapping[key] is not None:
+            return mapping[key]
+    return None
+
+
+def _count_summary(rows: list[dict[str, Any]], field: str) -> dict[str, int]:
+    values = [row.get(field) for row in rows]
+    valid = [
+        value for value in values
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 0
+    ]
+    return {
+        "expected_fixtures": len(rows),
+        "observed_fixtures": len(valid),
+        "missing_fixtures": sum(value is None for value in values),
+        "invalid_fixtures": sum(
+            value is not None
+            and (not isinstance(value, int) or isinstance(value, bool) or value < 0)
+            for value in values
+        ),
+    }
+
+
+def _complete_sum(rows: list[dict[str, Any]], field: str) -> int | None:
+    """Aggregate only when every fixture supplies a valid non-negative integer."""
+    summary = _count_summary(rows, field)
+    if summary["observed_fixtures"] != summary["expected_fixtures"]:
+        return None
+    return sum(row[field] for row in rows)
+
+
 def build_audit(root: Path) -> dict[str, Any]:
     reports = [_read(root / relative) for relative in INPUTS]
     fixtures = []
@@ -30,17 +66,15 @@ def build_audit(root: Path) -> dict[str, Any]:
             or fixture.get("home_team")
             or fixture.get("opponent")
         )
-        squad_count = (
-            comparison.get("provider_squad_player_count")
-            or comparison.get("squad_player_records")
-            or 0
+        squad_count = _first_present(
+            comparison, "provider_squad_player_count", "squad_player_records"
         )
-        injury_count = comparison.get("provider_players_with_injury_object")
-        if injury_count is None:
-            injury_count = comparison.get("players_with_listed_injury", 0)
-        null_count = comparison.get("provider_players_without_injury_object")
-        if null_count is None:
-            null_count = comparison.get("players_without_listed_injury", 0)
+        injury_count = _first_present(
+            comparison, "provider_players_with_injury_object", "players_with_listed_injury"
+        )
+        null_count = _first_present(
+            comparison, "provider_players_without_injury_object", "players_without_listed_injury"
+        )
         fixtures.append({
             "source_path": relative,
             "audit_id": report.get("audit_id"),
@@ -55,17 +89,13 @@ def build_audit(root: Path) -> dict[str, Any]:
             "squad_player_records": squad_count,
             "players_with_injury_object": injury_count,
             "players_without_injury_object": null_count,
-            "suspension_entries": comparison.get("provider_suspension_entries")
-            if "provider_suspension_entries" in comparison
-            else comparison.get("suspension_entries", 0),
+            "suspension_entries": _first_present(
+                comparison, "provider_suspension_entries", "suspension_entries"
+            ),
             "raw_manifest_hash_verified": comparison.get("raw_manifest_hash_verified"),
             "archive_hash_matches_retained_audit": comparison.get("archive_hash_matches_retained_audit"),
         })
 
-    total_squad = sum(row["squad_player_records"] for row in fixtures)
-    total_injury = sum(row["players_with_injury_object"] for row in fixtures)
-    total_null = sum(row["players_without_injury_object"] for row in fixtures)
-    total_suspensions = sum(row["suspension_entries"] or 0 for row in fixtures)
 
     # Liverpool's per-player assessment labels are reduced to counts only.
     liverpool = reports[1]
@@ -99,10 +129,19 @@ def build_audit(root: Path) -> dict[str, Any]:
             "teams": len(fixtures),
             "fixtures": len({row["provider_event_id"] for row in fixtures}),
             "competitions": len({row["competition"] for row in fixtures}),
-            "squad_player_records": total_squad,
-            "players_with_injury_object": total_injury,
-            "players_without_injury_object": total_null,
-            "suspension_entries": total_suspensions,
+            "squad_player_records": _complete_sum(fixtures, "squad_player_records"),
+            "players_with_injury_object": _complete_sum(fixtures, "players_with_injury_object"),
+            "players_without_injury_object": _complete_sum(fixtures, "players_without_injury_object"),
+            "suspension_entries": _complete_sum(fixtures, "suspension_entries"),
+        },
+        "count_completeness": {
+            field: _count_summary(fixtures, field)
+            for field in (
+                "squad_player_records",
+                "players_with_injury_object",
+                "players_without_injury_object",
+                "suspension_entries",
+            )
         },
         "fixture_coverage": fixtures,
         "official_comparison": {
