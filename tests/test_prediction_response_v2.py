@@ -84,6 +84,11 @@ def schedule_registry(**changes) -> dict:
         "source_record_hash": HASH, "competition_id": "eng-pl",
         "season_id": "eng-pl:2026-27", "lifecycle_status": "scheduled",
         "confirmation_status": "confirmed", "evidence_refs": ["official:fixture"],
+        "source_publisher": "Competition organiser",
+        "source_url": "https://official.example/fixture",
+        "retrieved_at_utc": NOW,
+        "payload_sha256": "b" * 64,
+        "retained_artifact_ref": "artifact:official-schedule:5678",
         "reviewer_id": "reviewer", "reviewed_at_utc": NOW,
     }
     return {
@@ -198,7 +203,7 @@ def build(tmp_path, monkeypatch, *, include_registries=True, fixture_changes=Non
     return build_prediction_response_v2(
         request(), data_dir=data_dir, team_registry_path=paths["team"],
         fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
-        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+        freshness_limit_hours=24, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
         snapshot_metadata={"run_id": "1234", "artifact_id": "5678", "head_sha": "a" * 40},
     )
 
