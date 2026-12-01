@@ -223,13 +223,13 @@ class DFLTwoClubTieTests(unittest.TestCase):
         )
         self.assertEqual(result["ordered_team_ids"], [])
 
-    def test_head_to_head_aggregate_result_applies_after_both_fixtures(self):
+    def test_head_to_head_goal_difference_applies_after_both_fixtures(self):
         result = rank_dfl_two_club_tie(
             [
                 {"team_id": "A", "overall_goal_difference": 4, "overall_goals_scored": 10,
-                 "head_to_head_aggregate_result": 1, "head_to_head_away_goals": 0, "total_away_goals": 3},
+                 "head_to_head_goal_difference": 1, "head_to_head_away_goals": 0, "total_away_goals": 3},
                 {"team_id": "B", "overall_goal_difference": 4, "overall_goals_scored": 10,
-                 "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1, "total_away_goals": 5},
+                 "head_to_head_goal_difference": 0, "head_to_head_away_goals": 1, "total_away_goals": 5},
             ],
             both_direct_fixtures_played=True,
         )
@@ -250,7 +250,7 @@ class DFLTwoClubTieTests(unittest.TestCase):
     def test_final_complete_tie_requires_neutral_venue_decider(self):
         common = {
             "overall_goal_difference": 4, "overall_goals_scored": 10,
-            "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1,
+            "head_to_head_goal_difference": 0, "head_to_head_away_goals": 1,
             "total_away_goals": 3,
         }
         result = rank_dfl_two_club_tie(
@@ -264,7 +264,7 @@ class DFLTwoClubTieTests(unittest.TestCase):
     def test_complete_live_season_tie_never_invokes_neutral_venue_decider(self):
         common = {
             "overall_goal_difference": 4, "overall_goals_scored": 10,
-            "head_to_head_aggregate_result": 0, "head_to_head_away_goals": 1,
+            "head_to_head_goal_difference": 0, "head_to_head_away_goals": 1,
             "total_away_goals": 3,
         }
         result = rank_dfl_two_club_tie(
@@ -283,7 +283,7 @@ class DFLTwoClubTieTests(unittest.TestCase):
         )
         self.assertEqual(result["status"], "INVALID_TEAM_IDENTITY")
 
-    def test_unknown_stage_is_not_inferred(self):
+    def test_non_boolean_head_to_head_completion_is_rejected(self):\n        result = rank_dfl_two_club_tie(\n            [{"team_id": "A"}, {"team_id": "B"}],\n            both_direct_fixtures_played="yes",\n        )\n        self.assertEqual(result["status"], "INVALID_HEAD_TO_HEAD_COMPLETION_FLAG")\n\n    def test_unknown_stage_is_not_inferred(self):
         result = rank_dfl_two_club_tie(
             [{"team_id": "A"}, {"team_id": "B"}],
             both_direct_fixtures_played=False,
