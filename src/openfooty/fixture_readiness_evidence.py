@@ -14,8 +14,8 @@ from typing import Any
 
 from .prediction_data_adapter import _kickoff_utc
 
-SCHEDULE_EVIDENCE_REGISTRY_VERSION = "openfooty-fixture-schedule-evidence-v1"
-READINESS_ASSESSMENT_VERSION = "openfooty-fixture-readiness-assessment-v1"
+SCHEDULE_EVIDENCE_REGISTRY_VERSION = "openfooty-fixture-schedule-evidence-v2"
+READINESS_ASSESSMENT_VERSION = "openfooty-fixture-readiness-assessment-v2"
 
 
 class FixtureReadinessError(ValueError):
@@ -58,8 +58,9 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
         for field in (
             "source_id", "source_fixture_id", "source_record_hash",
             "competition_id", "season_id", "lifecycle_status",
-            "confirmation_status", "evidence_refs", "reviewer_id",
-            "reviewed_at_utc",
+            "confirmation_status", "evidence_refs", "source_publisher",
+            "source_url", "retrieved_at_utc", "payload_sha256",
+            "retained_artifact_ref", "reviewer_id", "reviewed_at_utc",
         ):
             if field not in row:
                 raise FixtureReadinessError(f"{context} missing required field {field}")
@@ -83,6 +84,15 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
             raise FixtureReadinessError(f"{context}.evidence_refs requires non-empty references")
         if len(refs) != len(set(refs)):
             raise FixtureReadinessError(f"{context}.evidence_refs must not contain duplicates")
+        publisher = _text(row, "source_publisher", context)
+        source_url = _text(row, "source_url", context)
+        if not source_url.startswith("https://"):
+            raise FixtureReadinessError(f"{context}.source_url must use HTTPS")
+        _utc(_text(row, "retrieved_at_utc", context), context, "retrieved_at_utc")
+        payload_hash = _text(row, "payload_sha256", context)
+        if len(payload_hash) != 64 or any(char not in "0123456789abcdef" for char in payload_hash):
+            raise FixtureReadinessError(f"{context}.payload_sha256 must be lowercase SHA-256")
+        _text(row, "retained_artifact_ref", context)
         _text(row, "reviewer_id", context)
         _utc(_text(row, "reviewed_at_utc", context), context, "reviewed_at_utc")
     return {"valid": True, "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION, "record_count": len(records), "writes_performed": 0}
@@ -206,6 +216,41 @@ def build_fixture_readiness_assessment(
         else:
             blockers.append("source_freshness_unverifiable")
 
+        schedule_age_hours = None
+        schedule_freshness_status = "unknown"
+        schedule_evidence_output = None
+        if schedule is not None:
+            schedule_retrieved_at = _utc(
+                schedule["retrieved_at_utc"], context, "schedule_evidence.retrieved_at_utc"
+            )
+            schedule_age_hours = (now - schedule_retrieved_at).total_seconds() / 3600
+            if schedule_age_hours < 0:
+                schedule_freshness_status = "future_timestamp"
+                blockers.append("schedule_evidence_retrieval_timestamp_in_future")
+            elif schedule_age_hours <= freshness_limit_hours:
+                schedule_freshness_status = "fresh"
+            else:
+                schedule_freshness_status = "stale"
+                blockers.append("schedule_evidence_stale")
+            schedule_evidence_output = {
+                "source_publisher": schedule["source_publisher"],
+                "source_url": schedule["source_url"],
+                "retrieved_at_utc": schedule["retrieved_at_utc"],
+                "payload_sha256": schedule["payload_sha256"],
+                "retained_artifact_ref": schedule["retained_artifact_ref"],
+                "freshness_status": schedule_freshness_status,
+                "age_hours": round(schedule_age_hours, 3),
+                "limit_hours": float(freshness_limit_hours),
+            }
+
+        freshness_states = [freshness_status, schedule_freshness_status]
+        if "future_timestamp" in freshness_states:
+            freshness_status = "future_timestamp"
+        elif "stale" in freshness_states:
+            freshness_status = "stale"
+        elif all(state == "fresh" for state in freshness_states):
+            freshness_status = "fresh"
+
         if lifecycle_status != "scheduled":
             blockers.append("fixture_lifecycle_not_scheduled")
 
@@ -222,6 +267,7 @@ def build_fixture_readiness_assessment(
             and kickoff_status == "exact"
             and provenance_status == "valid"
             and freshness_status == "fresh"
+            and schedule_freshness_status == "fresh"
         )
         results.append({
             "canonical_fixture_id": projection.get("canonical_fixture_id") if identity_ready else None,
@@ -237,6 +283,9 @@ def build_fixture_readiness_assessment(
             "retrieved_at_utc": fixture.get("retrieved_at_utc") if provenance_status == "valid" else None,
             "freshness_status": freshness_status,
             "source_age_hours": round(age_hours, 3) if age_hours is not None else None,
+            "schedule_evidence": schedule_evidence_output,
+            "schedule_evidence_freshness_status": schedule_freshness_status,
+            "schedule_evidence_age_hours": round(schedule_age_hours, 3) if schedule_age_hours is not None else None,
             "prediction_ready": prediction_ready,
             "blockers": blockers,
         })
