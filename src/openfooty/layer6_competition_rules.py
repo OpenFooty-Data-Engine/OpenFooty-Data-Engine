@@ -136,7 +136,10 @@ def rank_primera_two_club_tie(
             "status": "UNSUPPORTED_COMPETITION_OR_SEASON_SCOPE",
             "ordered_team_ids": [],
         }
-    return rank_segunda_two_club_tie(rows)
+    result = rank_segunda_two_club_tie(rows)
+    if result["status"] == "ORDERED_BY_ARTICLE_17_TWO_CLUB_CRITERIA":
+        result["status"] = "ORDERED_BY_ARTICLE_10_TWO_CLUB_CRITERIA"
+    return result
 
 
 def rank_primera_multi_club_tie(
@@ -151,7 +154,10 @@ def rank_primera_multi_club_tie(
             "status": "UNSUPPORTED_COMPETITION_OR_SEASON_SCOPE",
             "ordered_team_ids": [],
         }
-    return rank_segunda_multi_club_tie(rows)
+    result = rank_segunda_multi_club_tie(rows)
+    if result["status"] == "UNRESOLVED_ARTICLE_17_MULTI_CLUB_MINI_TABLE_TIE":
+        result["status"] = "UNRESOLVED_ARTICLE_10_MULTI_CLUB_MINI_TABLE_TIE"
+    return result
 
 
 def classify_primera_table_scope(
