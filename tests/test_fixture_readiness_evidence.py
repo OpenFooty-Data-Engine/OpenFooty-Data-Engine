@@ -85,6 +85,8 @@ def test_source_status_label_alone_does_not_confirm_schedule():
     assert row["source_reported_status"] == "scheduled"
     assert row["lifecycle_status"] == "unknown"
     assert row["schedule_confirmation_status"] == "unconfirmed"
+    assert row["freshness_status"] == "unknown"
+    assert row["schedule_evidence"] is None
     assert row["prediction_ready"] is False
 
 
