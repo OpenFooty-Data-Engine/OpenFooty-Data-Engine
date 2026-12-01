@@ -435,7 +435,7 @@ def test_laliga_2026_27_official_profile_review_is_sporting_club_only():
     assert len(laliga) == 20
     reviewed_batch = [
         row for row in laliga
-        if row["reviewed_at_utc"] == "2026-12-01T14:33:20.653Z"
+        if row.get("reviewed_at_utc") == "2026-12-01T14:33:20.653Z"
     ]
     assert len(reviewed_batch) == 17
     assert all(row["season_id"] == "es-laliga:2026-27" for row in reviewed_batch)
