@@ -43,6 +43,8 @@ def _blocked(reconstruction: Mapping[str, Any], reasons: list[str]) -> dict[str,
         "blocked_reasons": sorted(set(reasons)),
         "rows": [],
         "rule_evidence_ref": None,
+        "rule_id": None,
+        "classification_stage": None,
         "canonical_standings_eligible": False,
         "model_feature_eligible": False,
     }
