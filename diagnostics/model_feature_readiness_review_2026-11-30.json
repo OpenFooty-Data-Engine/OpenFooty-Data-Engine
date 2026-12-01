@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "model_feature_readiness_review",
-  "review_date": "2026-11-30",
+  "review_date": "2026-12-01",
   "decision": "NOT_PREDICTION_READY; KEEP_WEIGHTED_SCORING_TRAINING_AND_PREDICTION_DISABLED",
   "model_contract": {
     "weight_config_id": "openfooty-original-model-weights-v1",
@@ -153,9 +153,9 @@
     "blockers": [
       "Per-record DataSportsAPI upstream publisher identity remains unknown for all 13 snapshots.",
       "Official publisher as-of timestamps are not exposed; provider retrieval time is not an official table as-of time.",
-      "Current-season official rule text is verified only for selected competition scopes; two scopes are partial/final-classification only, one is prior-season only, two current documents remain unextracted, three are not verified and the Primera scope remains unextracted.",
+      "Current-season official rule text is verified for four scopes; three scopes are partial/final-classification only, one is prior-season only, two current documents remain unextracted and three are not verified. RFEF Primera and Segunda clauses are now separately transcribed; provider and temporal gaps remain.",
       "Provider tie-break equivalence remains conditional or incomplete even where official rules are verified; zero of 13 snapshots is approved for canonical rule use.",
-      "Per-tie head-to-head completion timing, general points deductions, postponed-match timing and split/group-table semantics remain incomplete or competition-specific."
+      "Per-tie head-to-head completion timing, points-deduction decisions beyond Circular 84's exclusion clause, postponed-match as-of effects and competition-specific split/group-table semantics remain incomplete."
     ],
     "raw_lineage": {
       "source": "data/verification/layer6_provider_standings_raw_manifest_2026-11-30.json",
@@ -172,19 +172,21 @@
       ],
       "official_rule_evidence": {
         "official_rules_adjudication_source": "data/verification/layer6_official_rules_adjudication_2026-11-30.json",
-        "official_rules_adjudication_git_blob_sha1": "95e09238d9d6eb9530945182c06e560d6b6b0dca",
+        "official_rules_adjudication_git_blob_sha1": "20257e13491094c37cee7d9e999128400e00433d",
         "verified_current_rule_scopes": 4,
-        "partial_or_final_only_current_rule_scopes": 2,
-        "primary_pdf_content_verified": false,
+        "partial_or_final_only_current_rule_scopes": 3,
+        "primary_pdf_content_verified": true,
         "rfef_segunda_rule_text_retained": true,
-        "rfef_primera_rule_text_extracted": false,
+        "rfef_primera_rule_text_extracted": true,
         "provider_equivalence_approved": 0,
-        "canonical_rule_eligible": 0
+        "canonical_rule_eligible": 0,
+        "official_scope_not_extracted": 0,
+        "rfef_primera_rule_extract_source": "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json"
       },
       "blockers": [
         "Upstream source identity remains unknown.",
         "Official publisher as-of timestamps are not exposed in the retained snapshots.",
-        "Official tie-break rules, deductions, postponed-match timing and split/group-table semantics remain incomplete."
+        "Per-tie head-to-head completion timing, upstream source identity, official publisher as-of state and competition-specific deductions/postponement semantics remain unresolved."
       ]
     },
     "lineage_asof_register": {
@@ -201,11 +203,11 @@
       "season": "2026/27",
       "competition_snapshots": 13,
       "verified_current_rule_scopes": 4,
-      "partial_or_final_only_current_rule_scopes": 2,
+      "partial_or_final_only_current_rule_scopes": 3,
       "prior_season_only": 1,
       "current_document_located_content_unretrieved": 2,
       "not_verified": 3,
-      "official_scope_not_extracted": 1,
+      "official_scope_not_extracted": 0,
       "canonical_rule_eligible": 0,
       "upstream_publisher_known": false,
       "official_publisher_as_of_known": false,
@@ -233,9 +235,9 @@
         },
         {
           "competition": "La Liga",
-          "official_rule_status": "OFFICIAL_CIRCULAR_LOCATED_PRIMERA_SCOPE_NOT_EXTRACTED",
-          "provider_rule_equivalence": "NOT_VERIFIED_PRIMERA_SCOPE",
-          "official_rule_scope_complete": false,
+          "official_rule_status": "VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION",
+          "provider_rule_equivalence": "INCOMPLETE_OR_NOT_EQUIVALENT",
+          "official_rule_scope_complete": true,
           "canonical_rule_eligible": false
         },
         {
@@ -494,7 +496,7 @@
     "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
   ],
   "revision": 4,
-  "reviewed_at_utc": "2026-11-30T19:55:57.794Z",
+  "reviewed_at_utc": "2026-12-01T13:31:31.751Z",
   "team_identity_evidence": {
     "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
     "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
