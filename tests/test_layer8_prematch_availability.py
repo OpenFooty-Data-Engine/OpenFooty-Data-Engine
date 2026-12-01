@@ -43,6 +43,8 @@ def test_missing_or_invalid_counts_remain_unknown_instead_of_becoming_zero(tmp_p
                 "team": f"Team {index}",
                 "provider_event_id": str(index),
                 "kickoff_utc": "2026-11-28T15:00:00Z",
+                "snapshot_lead_seconds": 0,
+                "seconds_from_retrieval_to_kickoff": 123,
             },
             "comparison": {
                 "provider_squad_player_count": 10,
@@ -64,6 +66,7 @@ def test_missing_or_invalid_counts_remain_unknown_instead_of_becoming_zero(tmp_p
     monkeypatch.setattr(module, "INPUTS", tuple(relative_paths))
 
     result = build_audit(tmp_path)
+    assert result["fixture_coverage"][0]["snapshot_lead_seconds"] == 0
     assert result["fixture_coverage"][1]["suspension_entries"] is None
     assert result["fixture_coverage"][2]["players_with_injury_object"] is None
     assert result["fixture_coverage"][3]["players_without_injury_object"] is True
