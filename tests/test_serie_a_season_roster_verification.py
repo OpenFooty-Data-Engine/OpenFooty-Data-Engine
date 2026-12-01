@@ -42,7 +42,7 @@ def test_serie_a_2026_27_official_schedule_supplement_is_reproducible():
     assert len(report["decisions"]) == 20
     assert validate_identity_registry_snapshot(snapshot)["valid"] is True
     assert all(row["membership_status"] == "confirmed" for row in snapshot["team_competition_memberships"] if row["competition_id"] == "it-serie-a")
-    assert sum(row["identity_status"] == "evidence_reviewed" for row in snapshot["canonical_teams"]) == 97
+    assert sum(row["identity_status"] == "evidence_reviewed" for row in snapshot["canonical_teams"]) == 106
     serie_a_openfootball = [
         row for row in snapshot["source_links"]
         if row["source_id"] == "openfootball_football_json"

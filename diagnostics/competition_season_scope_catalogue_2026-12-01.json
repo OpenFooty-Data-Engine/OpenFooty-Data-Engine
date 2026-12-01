@@ -193,9 +193,19 @@
       "team_identity": {
         "identity_approval_scope": "SPORTING_CLUB_PROFILE_ONLY",
         "provider_api_links_approved": 0,
-        "reviewed": 0,
-        "reviewed_canonical_team_ids": [],
-        "unreviewed": 24
+        "reviewed": 9,
+        "reviewed_canonical_team_ids": [
+          "02e8e37a-f5eb-4a87-8845-f8f2621ff4dd",
+          "1d62912d-614c-4d7e-8a62-810fa3764333",
+          "224f45fc-eecb-4671-92b4-6847ddda1415",
+          "43a06adc-ce8a-4da3-9e71-def40e356e47",
+          "54f4c917-95c6-4237-8944-fbd086298a46",
+          "5978881f-513f-475f-a404-14d900cbff6c",
+          "6030c7da-6de6-4472-b2ec-86384b947c70",
+          "6ad026e4-ca68-47df-ae59-d67c7e7cf918",
+          "79f5db19-afe2-4c0e-9460-cbebe63b7e83"
+        ],
+        "unreviewed": 15
       }
     },
     {
@@ -819,7 +829,7 @@
     }
   ],
   "feature_evidence_scope": "GLOBAL_ONLY_NOT_COMPETITION_SEASON_SCOPED",
-  "generated_at_utc": "2026-12-01T14:41:48.813Z",
+  "generated_at_utc": "2026-12-01T15:32:00Z",
   "layer6_official_rules_adjudication": {
     "canonical_rule_eligible": 0,
     "competition_snapshots": 13,
@@ -838,7 +848,7 @@
   },
   "limitations": [
     "This catalogue confirms official 2026/27 team membership only; it does not approve canonical team identities or provider crosswalks.",
-    "97 official sporting-club profile decisions exist; 59 seeded team identities remain unreviewed.",
+    "106 official sporting-club profile decisions exist; 50 seeded team identities remain unreviewed.",
     "Layer 6, Layer 7, Layer 8 and tactical evidence is global or otherwise unscoped to these eight competition-season rows.",
     "Layer 6 official-rule adjudication covers 13 provider snapshots but is not joined to canonical competition-season rows; no rule scope is promoted by name or season-label similarity.",
     "Four current-season official rule scopes are verified and three are partial/final-classification only; Primera and Segunda RFEF rule extracts are retained separately, but provider equivalence and canonical rule eligibility remain unapproved for all 13 snapshots.",
@@ -857,7 +867,7 @@
   "schema_version": 1,
   "source_files": {
     "identity_registry": {
-      "git_blob_sha1": "22a1bf62e9b7c4fd34ce06b9bf7a7a42cb009028",
+      "git_blob_sha1": "253194bd3346e8c87861f7aeae3549ba503fc4a2",
       "path": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json"
     },
     "layer6_official_rules_adjudication": {
@@ -877,7 +887,7 @@
       "path": "data/identity/official_competition_source_catalog_2026-11-29.v1.json"
     },
     "official_identity_decisions": {
-      "git_blob_sha1": "62ce412467b55d5514438e137879413dadd1798d",
+      "git_blob_sha1": "d9343dc9ea5683f10dca35ffc2ab4fdb2b1df005",
       "path": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json"
     },
     "layer6_rfef_primera_rule_extract": {
@@ -891,8 +901,8 @@
     "competition_season_rows": 8,
     "competition_seasons_prediction_ready": 0,
     "confirmed_memberships": 156,
-    "identity_reviewed_teams": 97,
-    "identity_unreviewed_teams": 59,
+    "identity_reviewed_teams": 106,
+    "identity_unreviewed_teams": 50,
     "official_team_memberships": 156
   }
 }
