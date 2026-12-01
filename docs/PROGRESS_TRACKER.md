@@ -8,6 +8,11 @@
 - App PRs #705/#707 added a separate review queue with 3 competition candidates and 3 current-season candidates: app repository IDs `sportmonks:8`, `sportmonks:564`, `sportmonks:384` mapped only as candidates to engine `eng-pl`, `es-laliga`, `it-serie-a`, with their 2026/27 season candidates. The engine scope catalogue remains 0/8 prediction-ready and explicitly says no approved app join.
 - La Liga 2 remains unmapped; all three 2025/26 app seasons remain unmapped because no corresponding engine 2025/26 scope was found in retained reviewed material.
 - The three legacy API-Football audit rows are competition-only and contain no reviewer identity. There are zero season audit rows. They are not two-person approvals.
+
+- Latest live read-only readiness audit [run #46773794280](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46773794280), archived on `diagnostics-reports`: **7/7 competition-season rows `not_ready`, 0 partially ready, 0 prediction-ready and 0 verified upcoming fixtures**. The companion engine bridge reports 0 approved crosswalk mappings and 0 prediction-ready rows; all seven app rows have `MISSING_APP_CANONICAL_IDENTITY`.
+- Stored fixture row counts in that audit: Premier League 2025/26 380; Premier League 2026/27 380; Serie A 2025/26 380; Serie A 2026/27 0; La Liga 2025/26 380; La Liga 2026/27 380; La Liga 2 2026/27 11. These are repository row counts, not readiness or daily-volume targets. The La Liga 2 row also reports 22 participating teams and remains blocked.
+- Archived report: [competition readiness latest](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/diagnostics-reports/reports/competition_readiness/latest.md) and [engine bridge latest](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/diagnostics-reports/reports/competition_readiness/engine_bridge_latest.md).
+
 - App PR #708 enforces two distinct reviewer IDs, retained evidence and an explicit UTC review time for approved app-to-engine crosswalk mappings. The pinned crosswalk blob hash was refreshed. The approved crosswalk remains empty.
 
 ### P12.2 — additive cross-source fixture identity
