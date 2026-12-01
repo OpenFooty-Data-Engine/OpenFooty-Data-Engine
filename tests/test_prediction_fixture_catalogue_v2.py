@@ -82,6 +82,8 @@ def registries(tmp_path, *, include_schedule=True, record_hash="a" * 64):
                 "retrieved_at_utc": "2026-11-28T10:00:00Z",
                 "payload_sha256": "b" * 64,
                 "retained_artifact_ref": "artifact:official-schedule:5678",
+                "kickoff_date": "2026-12-01", "kickoff_time_local": "20:00",
+                "kickoff_timezone": "Europe/London", "kickoff_at_utc": None,
                 "reviewer_id": "reviewer", "reviewed_at_utc": "2026-11-28T10:00:00Z",
             }],
         }), encoding="utf-8")
