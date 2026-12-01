@@ -28,7 +28,7 @@ def _history_provenance(row: dict[str, str]) -> dict[str, Any] | None:
     if (
         provenance is None
         or not source_record_id
-        or not source_url.startswith("https://")
+        or not source_url.startswith(("https://", "http://"))
         or not re.fullmatch(r"[0-9a-f]{64}", record_hash)
     ):
         return None
