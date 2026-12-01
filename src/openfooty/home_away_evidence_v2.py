@@ -362,6 +362,8 @@ def validate_home_away_performance_evidence_v2(
             if roles[:2] != ["fixture", "result"]:
                 raise HomeAwayEvidenceV2Error(f"{side} match must preserve fixture and result provenance")
             for source in match["source_provenance"]:
+                if source["evidence_role"] == "model_feature_score" and source["validation_status"] not in {"MATCHED", "NOT_APPLICABLE"}:
+                    raise HomeAwayEvidenceV2Error("model-feature score fixture identity is not verified")
                 if _instant(source["retrieved_at_utc"], "history evidence retrieval") >= target_kickoff:
                     raise HomeAwayEvidenceV2Error(f"{side} evidence was retrieved at or after target kickoff")
         for match in matches:
