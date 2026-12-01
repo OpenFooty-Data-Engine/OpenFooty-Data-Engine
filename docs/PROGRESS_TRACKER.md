@@ -1,3 +1,16 @@
+## 2 December 2026 — P9 technical controls completed
+
+- **P9 — Prediction ledger, result reconciliation and evaluation integrity: TECHNICAL CONTROLS COMPLETE; actual calibration remains blocked.**
+- App PR #692 requires timezone-aware source timestamps and rejects boolean probabilities/scores; naive source kickoffs cannot be treated as UTC.
+- App PR #693 persists the standard prediction-action decision and component-readiness evidence with each new prediction record; both join the immutable merge set.
+- Existing JSONB ledger writer persists the full record object, including model version, feature snapshot and readiness decision.
+- Repository-visible ledger audit: 9 rows; 4 non-empty kickoff values (all naive), 5 missing, 0 timezone-aware; 3 legacy pre-kickoff flags; 2 verified-result rows and 2 score pairs. All nine are ineligible for pre-match evaluation under the strict timestamp rule.
+- No retained calibration report; no accuracy/Brier/log-loss conclusion and no model-weight changes.
+- Detailed review: [P9 ledger/evaluation integrity review](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/verification/P9_PREDICTION_LEDGER_EVALUATION_INTEGRITY_2026-12-02.md).
+- **Next priority: P10 — cross-repository evidence bundle and release acceptance.**
+
+---
+
 ## 2 December 2026 — P8 app feature integration completed
 
 - **P8 — App feature adapter and standard readiness: TECHNICAL INTEGRATION COMPLETE for published OpenFooty v1/v2 contracts; prediction readiness remains BLOCKED.**
