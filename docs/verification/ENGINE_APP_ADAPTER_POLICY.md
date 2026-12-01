@@ -27,7 +27,7 @@ The app-side mapping and all unresolved policy decisions are documented in the c
 ## Operational gates for continued integration
 
 1. Enforce the approved 24-hour ADP-01 limit independently for source-fixture and reviewed schedule-evidence retrieval timestamps.
-2. Use the project owner's public-access blanket authorization for private internal use (ADP-07); source activity/permission labels are informational, not permission vetoes. Continue to respect technical access controls.
+2. Use the project owner's blanket public-access authorization for intended project uses, including public app use, redistribution and commercial use (ADP-08); source activity/permission labels are informational, not legal permission vetoes. The project owner makes legal/rights decisions; the assistant handles technical work only. Continue to respect technical access controls.
 3. Canonical competition/season and team/fixture registries must expose explicit versions and approved records.
 4. The controlled process for applying human-reviewed identity and schedule decisions must remain auditable.
 5. The request-scoped v2 producer must populate required fields without guessing and keep unresolved candidates blocked/quarantined.
@@ -42,7 +42,7 @@ The implemented v2 catalogue producer remains read-only. This specification does
 
 ## Approved ADP-02 — schedule evidence requirements
 
-ADP-02 defines the technical schedule-evidence requirements: source role, required evidence fields, confirmation, freshness and conflict handling. Under ADP-07, the project owner has authorized private internal use of publicly accessible material; do not block collection, retention or app fixture-selection use solely because a source-specific activity/permission flag is absent or has a restrictive label. Preserve such labels as informational provenance. Respect authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits and other technical access controls; never bypass them. The adapter remains read-only and may not create or infer identities or schedule approvals.
+ADP-02 defines the technical schedule-evidence requirements: source role, required evidence fields, confirmation, freshness and conflict handling. Under ADP-08, the project owner has authorized intended project uses of publicly accessible material, including app use, redistribution and commercial use; do not block collection, retention or app fixture-selection use solely because a source-specific activity/permission flag is absent or has a restrictive label. Preserve such labels as informational provenance. Respect authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits and other technical access controls; never bypass them. The adapter remains read-only and may not create or infer identities or schedule approvals.
 
 This policy does not make any candidate selectable. ADP-03 through ADP-06 and the controlled registry/evidence prerequisites continue to govern technical readiness.
 

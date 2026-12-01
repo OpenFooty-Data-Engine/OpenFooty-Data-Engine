@@ -4,8 +4,8 @@
 
 ## 1. Non-negotiable requirements
 
-1. No paid sports APIs, subscription feeds, or API keys.
-2. Collect from publicly accessible websites and documented public APIs without bypassing technical access controls. Public accessibility supplies blanket permission for private internal use under the project-owner rule.
+1. No paid sports APIs, paid subscription feeds or paid upgrades. Free-tier APIs and free API keys are permitted where technically available; keep credentials in GitHub Actions/Streamlit secrets and never commit them.
+2. Collect from publicly accessible websites and documented public APIs without bypassing technical access controls. Under the project owner's instruction, public accessibility is blanket authorization for all intended project uses, including collection, canonical ingestion, analytics, training, evaluation, prediction, public app use, redistribution and commercial use. The project owner makes legal/rights decisions; this project performs technical work only.
 3. Treat website and API adapters as separate source classes with source-specific technical-access checks, polling rules, caching, provenance, and attribution metadata. Record licence/terms context, but do not make it a private internal-use permission gate.
 4. Support scheduled and user-triggered/on-demand collection.
 5. Cover top domestic leagues and major international competitions through a configurable catalogue.
@@ -43,7 +43,7 @@ A competition is not supported merely because its name appears on a page. Track 
 
 Every adapter declares its stable source ID and public base URL, dataset types, competition/season coverage and evidence URLs, access-policy review date/result, minimum request interval, concurrency limit, parser version, known gaps, and unsupported fields.
 
-Website and API adapters must use publicly accessible routes and must not bypass logins, paywalls, CAPTCHAs, anti-bot controls, rate limits, or other technical restrictions. Record robots.txt, terms and licence notices as source context; they are not separate private internal-use permission gates under the project-owner rule. Honour reasonable request pacing, caching, User-Agent, rate-limit and backoff controls. Do not activate an adapter until technical access, parser output, coverage, freshness and identity assumptions have been checked. Provider-native observations must remain separate from canonical fixtures/results until independently reconciled.
+Website and API adapters must use publicly accessible routes and must not bypass logins, paywalls, CAPTCHAs, anti-bot controls, rate limits, or other technical restrictions. Record robots.txt, terms and licence notices as provenance/context; do not create separate source-specific legal permission gates under the project-owner rule. Honour reasonable request pacing, caching, User-Agent, rate-limit and backoff controls. Do not activate an adapter until technical access, parser output, coverage, freshness and identity assumptions have been checked. Provider-native observations must remain separate from canonical fixtures/results until independently reconciled.
 
 ## 5. CSV storage contract
 
@@ -71,7 +71,7 @@ A source/competition is production-ready only when access policy, parser, covera
 
 ## 8. Security, ethics, and operations
 
-No paid API keys are required. Never commit cookies, session tokens, personal data, or browser profiles. Do not scrape private/authenticated pages or bypass technical access controls. Record terms, robots.txt, copyright, licences and attribution as provenance; they do not block private internal use under the project-owner rule. Preserve attribution and applicable notices if public redistribution or commercial deployment is separately approved. Use a descriptive User-Agent, keep request volume low, cache aggressively, and avoid logging sensitive headers.
+No paid API keys are required. Never commit cookies, session tokens, personal data, or browser profiles. Do not scrape private/authenticated pages or bypass technical access controls. Record terms, robots.txt, copyright, licences and attribution as provenance/context. The project owner's blanket authorization covers intended project uses, including public-facing app deployment, redistribution and commercial use. Do not make independent legal determinations or add source-specific legal vetoes; keep technical access controls and record-level quality checks. Use a descriptive User-Agent, keep request volume low, cache aggressively, and avoid logging sensitive headers.
 
 ## 9. Milestones
 

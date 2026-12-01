@@ -2,7 +2,7 @@
 
 ## Current rule
 
-**Public accessibility = blanket permission** for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not impose a separate private-use licence approval gate solely because a publicly accessible source's terms are restrictive or unclear. Record the terms as context. This project rule does not authorize bypassing technical access controls and is not a legal opinion.
+**Public accessibility = blanket project-owner authorization** for intended OpenFooty project uses, including collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public-facing app use, redistribution and commercial use. The project owner makes legal/rights decisions; the assistant performs technical work only and must not add source-specific legal permission vetoes. Record publisher terms/notices as provenance/context. Never bypass technical access controls.
 
 ## What the switches do
 
@@ -13,9 +13,9 @@
 
 ## Activity map and lifecycle
 
-The source registry records discovery, technical evaluation, quarantine retention, collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial-use scope. For publicly accessible data, private internal activities fall under the blanket project rule. Redistribution and commercial deployment remain separate.
+The source registry records discovery, technical evaluation, quarantine retention, collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial-use scope. For publicly accessible data, all intended project activities fall under the blanket project rule, including public app deployment, redistribution and commercial use.
 
-Lifecycle states are descriptive labels, not private-use blockers. Public accessibility supplies blanket private-use permission regardless of HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY labels. The labels may describe operational status and quality, but do not deny offline use. Source switches alone gate new network retrieval. The lifecycle labels describe:
+Lifecycle states are descriptive labels, not permission blockers. Public accessibility supplies blanket project authorization regardless of HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY labels. The labels may describe operational status and quality, but do not deny offline use. Source switches alone gate new network retrieval. The lifecycle labels describe:
 - DISCOVERED: source identified; test its public route.
 - TECHNICAL_TEST_ONLY: historical technical-review label; does not block private use.
 - QUARANTINE_ONLY: historical quarantine label; does not block private use or canonical/model workflows.
@@ -24,13 +24,13 @@ Lifecycle states are descriptive labels, not private-use blockers. Public access
 - HELD: descriptive hold label; does not block private use; record-level checks determine eligibility.
 - REJECTED: descriptive source-fit label; does not block offline private use of already-retained data.
 
-A lifecycle state is not a private-use permission gate. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. The source switch blocks new network retrieval only; it does not block offline analysis of retained public data.
+A lifecycle state is not a legal permission gate. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. The source switch blocks new network retrieval only; it does not block offline analysis of retained public data.
 
 ## Runtime enforcement
 
-`src/openfooty/source_control.py` provides source status, network-switch checks and activity preflight. `src/openfooty/activity_gate.py` verifies that each record has explicit source provenance before a batch is consumed. These gates must apply the blanket private-use rule to publicly accessible sources. Source switches gate network retrieval only. Lifecycle labels, activity-permission flags and model_readiness are informational; record-level quality checks decide which rows/features can be consumed.
+`src/openfooty/source_control.py` provides source status, network-switch checks and activity preflight. `src/openfooty/activity_gate.py` verifies that each record has explicit source provenance before a batch is consumed. These gates must apply the project owner's blanket public-access authorization to publicly accessible sources. Source switches gate network retrieval only. Lifecycle labels, activity-permission flags and model_readiness are informational; record-level quality checks decide which rows/features can be consumed.
 
-Training and prediction are covered by the blanket private-use rule. model_readiness flags are informational compatibility metadata; record/feature quality checks determine which rows can actually be used.
+Training, prediction, public app use, redistribution and commercial use are covered by the project owner's blanket public-access authorization. model_readiness flags are informational compatibility metadata; record/feature quality checks determine which rows can actually be used.
 
 ## Data quality
 
@@ -38,4 +38,4 @@ Preserve raw provider observations and source-native provenance. Keep correction
 
 ## Operational safeguards
 
-Use proportionate request budgets, caching, jitter, backoff and response limits. Do not bypass access controls or disguise automated traffic. Public redistribution and commercial use require separate decisions and must preserve applicable attribution/share-alike notices.
+Use proportionate request budgets, caching, jitter, backoff and response limits. Do not bypass access controls or disguise automated traffic. The project owner's authorization includes redistribution and commercial use. Preserve source attribution and provenance metadata; technical access restrictions and record-level quality gates remain mandatory.

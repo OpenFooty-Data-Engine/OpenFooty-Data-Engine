@@ -1,5 +1,7 @@
 # OpenFooty execution priorities — 28 November 2026
 
+> **Superseded:** this 28 November checkpoint is retained as historical evidence. The authoritative current execution sequence is [docs/EXECUTION_PRIORITIES_2026-12-01.md](EXECUTION_PRIORITIES_2026-12-01.md), updated after the shared contract, unlimited fixture acceptance, v2 adapter and as-of deduction work were merged. Apply ADP-08 for the current project-owner public-access rule.
+
 **Purpose:** superseding execution checkpoint for the two-repository project. This is an engineering sequence, not a source promotion or model-activation decision.
 
 ## Governing boundary

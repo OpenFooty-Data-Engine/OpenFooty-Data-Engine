@@ -1,6 +1,6 @@
 # Engine-to-app adapter policy decision register
 
-**Status:** ADP-01 through ADP-06 are approved; read-only v2 integration is implemented and CI-verified. Live credential smoke testing and per-fixture evidence readiness remain pending.  
+**Status:** ADP-01 through ADP-08 are approved; read-only v2 integration and the as-of deduction evaluator are implemented and CI-verified. Live credential smoke testing and per-fixture evidence readiness remain pending.  
 **Scope:** offline governance and implementation readiness only. This register does not approve any source, identity, schedule, fixture, or production action.
 
 This register records the approved technical policies and the remaining operational evidence gates for the read-only engine-to-app integration. Missing per-fixture evidence remains a readiness blocker; it is not a source-permission veto.
@@ -15,7 +15,8 @@ This register records the approved technical policies and the remaining operatio
 | ADP-04 | Canonical identity promotion | Exact approval workflow; authorized reviewer; immutable decision record; registry versioning; reversal/correction process | **APPROVED — 2026-11-30; controlled two-person identity promotion** | Canonical fixture/team UUID assignment only through approved registry workflow |
 | ADP-05 | Competition and season scope | Exact source-to-canonical competition/season crosswalk and season membership evidence | **APPROVED — 2026-11-30; exact-ID scope registry** | Scope mapping for candidates lacking complete exact-ID evidence |
 | ADP-06 | Unmatched-candidate reporting | Versioned, request-correlated unmatched-candidate diagnostic sidecar; quarantine remains authoritative | **APPROVED — 2026-11-30; sidecar v1** | Live artifact verification |
-| ADP-07 | Public-access private-use authorization | Project-wide owner authorization for private internal use of publicly accessible material; technical access controls remain mandatory | **APPROVED — 2026-11-29; project-owner instruction** | No source-specific permission flag is required as a separate private-use veto |
+| ADP-07 | Public-access private-use authorization | Historical project-owner authorization for private internal use only | **APPROVED — 2026-11-29; SUPERSEDED by ADP-08** | Historical record only |
+| ADP-08 | Project-wide public-access authorization | Public accessibility is blanket owner authorization for intended project uses, including public app use, redistribution and commercial use; owner makes legal/rights decisions, assistant handles technical work only | **APPROVED — 2026-11-30; project-owner instruction** | Technical access controls and record-level data-quality gates remain mandatory |
 
 ## Approved decision record: ADP-01
 
@@ -36,7 +37,7 @@ This register records the approved technical policies and the remaining operatio
 - **Approval recorded:** 2026-11-30T01:03:54.750Z (UTC).
 - **Effective date:** 2026-11-30.
 - **Scope:** technical evidence eligibility for the read-only engine-to-app fixture catalogue. It does not approve any individual canonical identity, schedule state, kickoff or fixture.
-- **Use authorization:** private internal use of publicly accessible material is authorized project-wide under ADP-07. Do not require source-specific activity or downstream-use flags as separate permission gates. Preserve those flags as informational provenance/context. Respect technical access controls; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other restrictions.
+- **Use authorization:** all intended project uses of publicly accessible material are authorized under ADP-08, including public app use, redistribution and commercial use. Do not require source-specific activity or downstream-use flags as separate permission gates. Preserve those flags as informational provenance/context. Respect technical access controls; do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other restrictions.
 - **Evidence fields:** every observation used for readiness must preserve source ID and publisher/operator; source-native event ID; exact source URL/stable reference; actual UTC retrieval timestamp; immutable payload SHA-256 and retained artifact/run reference; parser/software version where available; explicit source competition/season IDs and participant IDs; source-reported date and kickoff clock with IANA timezone or exact UTC instant; exact source lifecycle/status code/text; and explicit correction/supersession reference where supplied. Missing values remain missing and block any gate that requires them. Names, browser locale, venue geography, page-modified time and file timestamps are not substitutes.
 - **Evidence roles:** classify a source's role per competition, season and schedule-data category in a versioned source assessment. A primary schedule publisher is the competition organiser or participating club publishing its own current schedule directly for the relevant scope. Other publishers are corroborating sources unless separately reviewed and explicitly classified. Do not infer role from popularity, search rank, provider marketing, domain count or API wrappers.
 - **Confirmation:** one complete, current, eligible primary schedule observation may establish the schedule state when no material conflict exists. If the primary observation is incomplete, ambiguous or contradicted, require independent corroboration and keep the candidate blocked until the conflict is resolved. Multiple redistributors of one upstream feed count as one evidence origin. Corroboration from secondary sources does not by itself override or silently replace primary evidence.
@@ -44,15 +45,26 @@ This register records the approved technical policies and the remaining operatio
 - **Conflict handling:** preserve every observation and hash. Any material disagreement about event identity, participants, competition/season, date, kickoff/timezone or lifecycle blocks `selection_ready`. Do not majority-vote, average times, auto-select the newest observation or resolve by names. A correction may supersede an earlier record only when the source explicitly identifies the correction relationship; retain both observations and re-evaluate freshness. Postponement, cancellation, abandonment or rescheduling requires an explicit current status observation; absence from a listing is not proof. Unresolved cases remain quarantined/blocked with machine-readable reason codes.
 - **Non-effects:** this is technical project policy, not legal advice or an external rights determination. It does not create canonical mappings, approve kickoff evidence, confirm lifecycle or make any fixture selectable. ADP-03 through ADP-06 remain the applicable evidence and workflow requirements.
 
-## Approved decision record: ADP-07 — public-access private-use authorization
+## Historical decision record: ADP-07 — public-access private-use authorization (superseded)
 
 - **Decision:** publicly accessible material is authorized for private internal use within this project, including discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not require source-specific collection/downstream-use status flags as separate permission gates.
 - **Approver:** project owner, explicit instruction in the project conversation on 2026-11-29.
 - **Approval timestamp:** not captured in the repository record; the instruction date is retained rather than inventing a time.
 - **Effective date:** 2026-11-29.
 - **Technical controls:** use public routes and respect authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits and other technical access controls. Never bypass them. Source activity/permission flags and publisher statements remain preserved as provenance/context, not private-use vetoes.
-- **Scope limitation:** this decision covers private internal project use. Public redistribution, resale, sublicensing or external commercial deployment are not inferred from this authorization and require a separate owner instruction.
+- **Supersession:** ADP-08, approved 2026-11-30, extends the project-owner authorization to all intended project uses, including public app use, redistribution and commercial use. ADP-07 is retained as historical decision context only.
 - **Non-effects:** this does not make records accurate, fresh, correctly identified or prediction-ready. All technical data-quality, identity, schedule, timezone, conflict and provenance checks remain mandatory.
+
+## Approved decision record: ADP-08 — project-wide public-access authorization
+
+- **Decision:** public accessibility is blanket project-owner authorization for intended OpenFooty project uses, including discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public-facing app use, redistribution, public release, resale, sublicensing and commercial use.
+- **Approver:** project owner; explicit instruction in the project conversation on 2026-11-30.
+- **Approval timestamp:** not captured in the repository record; the instruction date is retained rather than inventing a time.
+- **Effective date:** 2026-11-30.
+- **Operating responsibility:** the project owner makes legal/rights decisions. The assistant and development agents handle technical implementation, source accessibility, data integrity, architecture, testing and operational controls only. Do not independently make legal determinations or add source-specific legal permission vetoes.
+- **Permission evidence:** preserve evidence that the source/material is publicly accessible and record publisher terms/notices as provenance/context. Do not require source-specific collection/downstream-use approval flags as separate permission gates for the authorized project uses.
+- **Technical controls:** use genuinely accessible public routes. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Source switches, request budgets and technical exclusions remain enforceable.
+- **Non-effects:** blanket authorization does not make a source accurate, independent, fresh, complete, correctly identified or prediction-ready. All technical provenance, identity, lifecycle, timezone, conflict, freshness, completeness, leakage and model-readiness checks remain mandatory.
 
 ## Decision record requirements
 

@@ -1,0 +1,120 @@
+# OpenFooty + Football Prediction App — execution priorities
+
+**Updated:** 1 December 2026  
+**Purpose:** authoritative technical execution order for the coordinated two-repository project. This supersedes earlier priority checkpoints where they conflict.
+
+## Governing rules
+
+1. **Project-owner public-access rule (ADP-08):** public accessibility is blanket owner authorization for intended project uses, including collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, public-facing app use, redistribution and commercial use. The project owner makes legal/rights decisions; the assistant and development agents handle technical work only. Do not add source-specific legal permission vetoes.
+2. **Technical access controls remain mandatory:** do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other access controls. Source switches and request budgets remain operational controls.
+3. **Unlimited fixture acceptance:** accept any number of valid fixtures returned by a source. There is no minimum or maximum daily fixture count, no required target volume, and no highlight cap. Zero fixtures is a valid collection outcome; one, seven, twenty, one hundred or more are also valid. Pagination, batching and deduplication must scale to the returned volume. Data quality—not count—controls verification and canonical promotion.
+4. **Repository ownership:** OpenFooty owns source discovery, collection, raw evidence, normalization, canonical identity, provenance, lifecycle and data contracts. The prediction app consumes versioned engine outputs read-only and owns feature construction, readiness, predictions, ledger, result reconciliation and model evaluation.
+5. **No fabricated data:** preserve missing, ambiguous, conflicting and stale values explicitly. No imputation, guessed timezone, hidden defaults or missing-component weight redistribution.
+6. **Prediction protection:** retain the agreed model weights and ten-match window (latest five 60%, preceding five 40%). Do not tune weights until sufficient chronological evaluation evidence exists.
+7. **Offline-first execution:** work on code, contracts, tests, retained artifacts and documentation without initiating new natural collection or provider calls unless the project owner explicitly requests them.
+
+## Completed priorities
+
+### P1 — Shared contract and unlimited fixture acceptance
+
+**Technical status: COMPLETE.**
+
+- Engine PR #1088 merged: removed the fixture-count cap from the OpenFooty catalogue.
+- The system accepts zero or any number of valid fixture candidates; count targets are not acceptance gates.
+- Volume handling belongs in pagination/batching and diagnostics, not row rejection.
+
+### P2 — Read-only engine/app integration and fixture-readiness validation
+
+**Implementation status: COMPLETE; operational evidence gates remain open.**
+
+- Engine PR #1089 merged: schedule-evidence v2, separate 24-hour freshness checks, reviewed schedule-derived kickoff, timezone/DST validation and source/schedule conflict handling.
+- App PR #684 merged: matching v2 schema and semantic validation; app remains read-only.
+- CI: engine 1,596 tests and 87 subtests passed; app 1,355 tests and 105 deployment smoke checks passed.
+- The reviewed schedule-evidence v2 snapshot and approved canonical fixture/team/scope registry are not yet populated. Live credential smoke testing remains pending. Until those inputs exist, zero fixtures may be selectable; this is a correct fail-closed outcome, not a collection-count failure.
+
+### P3 — As-of standings deduction event safety
+
+**Technical status: COMPLETE; source adjudication remains partial.**
+
+- Engine PR #1090 merged: official-primary evidence requirements, explicit standings as-of and evidence-knowledge cutoffs, no-look-ahead behavior, retrospective reconstruction marked ineligible for model features, explicit register-completeness evidence and v2 event/result schemas.
+- CI: 1,610 tests and 87 subtests passed; Ruff passed.
+- This does not promote 11footy observations into official disciplinary decisions, resolve the Juve Stabia as-of evidence gap, or adjudicate the nine Saudi postponements. Layer 6 source adjudication remains partial.
+
+## Remaining execution order
+
+### P4 — Historical results and form (Layer 5)
+
+**Next priority. Offline audit and technical completion; no new collection required.**
+
+1. Inventory retained results by source, competition, season, retrieval time and result lifecycle.
+2. Enforce the active scope: current season plus immediately preceding season. Older retained data remains audit-only unless the owner changes scope.
+3. Validate completed status, home/away identity, scores, kickoff chronology, duplicate IDs, source hashes and correction lineage.
+4. Separate played results from scheduled, live, abandoned, postponed, cancelled, awarded and unknown states.
+5. Build deterministic pre-kickoff history windows for both teams. Validate the last ten completed matches, latest-five 60% / preceding-five 40% weighting, and strict exclusion of post-kickoff or future results.
+6. Report per-feature denominators, missingness and source conflicts. Missing results remain unknown; do not infer a 0–0 or a missing match.
+7. Produce a reproducible audit, regression tests and an app-consumable versioned history contract only after the engine-side evidence passes.
+
+**Acceptance:** every included result has exact fixture identity, completed lifecycle, valid score, chronology and provenance; no leakage; no imputation; history-window membership is reproducible.
+
+### P5 — Standings and team performance (Layer 6)
+
+1. Complete official as-of reconciliation for competition/season standings, tie-breaks, points deductions, postponements and abandoned/awarded matches.
+2. Use the merged as-of deduction evaluator; do not apply an event without official primary evidence and an explicit as-of register-completeness record.
+3. Reconstruct standings from dated results and competition rules; do not treat a current table as historical truth.
+4. Derive overall/home/away form, goals scored/conceded, clean sheets and opponent-strength summaries from validated results.
+5. Keep official tables and calculated tables separate, with exact source timestamps and deterministic ranking logic.
+
+**Acceptance:** as-of table values reproduce from validated results plus official, time-bounded events; unresolved conflicts remain blocked and machine-readable.
+
+### P6 — Match statistics (Layer 7)
+
+1. Continue metric-specific official comparisons across competitions.
+2. Preserve provider-native field names, values, units, periods and numerator/denominator semantics.
+3. Keep xG definitions separate until model equivalence is demonstrated.
+4. Track exact, rounded, conflicting, missing and unverified metrics independently.
+5. Do not activate a metric from sample-size alone; verify definitions, scope, source lineage and pre-kickoff availability.
+
+**Acceptance:** each activated feature has a stable definition, units, period, denominator, source lineage, chronology and reproducible comparison evidence.
+
+### P7 — Player availability (Layer 8)
+
+1. Keep injury, suspension, squad registration, predicted lineup, confirmed XI and bench as separate evidence types.
+2. Preserve unknown/stale states; absence of a record is not proof of availability.
+3. Expand team coverage and validate timestamps against kickoff.
+4. Require player identity, source provenance and explicit status semantics before calculating impact.
+5. Keep player-impact scoring blocked until evidence is sufficiently complete and validated.
+
+**Acceptance:** player availability is timestamped, identity-resolved, status-specific and demonstrably known before kickoff.
+
+### P8 — App feature adapter and standard readiness
+
+1. Consume only validated, versioned OpenFooty history, standings, statistics and availability contracts.
+2. Construct the existing model feature schema without changing model weights or source-layer semantics.
+3. Require every standard component and tactical subcomponent for both teams.
+4. Preserve field-level provenance, missingness, freshness and exclusions.
+5. Keep the selected-fixture path read-only to engine storage; no direct provider fallback for an engine-selected fixture.
+
+**Acceptance:** deterministic feature snapshots; strict fail-closed readiness; no partial standard prediction.
+
+### P9 — Prediction ledger, results and learning evaluation
+
+1. Store immutable pre-kickoff predictions, model version, feature snapshot and readiness decision.
+2. Reconcile verified final results without rewriting prior forecasts.
+3. Evaluate accuracy, Brier score, log loss and calibration with explicit denominators and chronological cohorts.
+4. Separate competitions and prediction markets.
+5. Propose model changes only after sufficient evidence and a measured comparison against the unchanged baseline.
+
+**Acceptance:** reproducible end-to-end predictions and evaluation with no target leakage, silent corrections or premature weight changes.
+
+## Current project-wide blockers
+
+- No reviewed schedule-evidence v2 snapshot or complete approved canonical fixture/team/scope registry; app fixture selection remains fail-closed.
+- Historical results and form require a current offline quality/chronology audit before feature use.
+- Layer 6 official points-deduction and postponement adjudication remains partial despite the completed technical as-of evaluator.
+- Layer 7 metric definitions and upstream lineage remain incomplete.
+- Layer 8 player availability remains partial and cannot yet supply a validated impact score.
+- App live credential smoke and end-to-end production acceptance remain pending.
+
+## Reporting rules
+
+Report candidate, observed, valid, verified, canonical, prediction-ready and model-feature-eligible counts separately. Never infer completion from source count, fixture count, test count or a passing adapter alone. State exact blockers and evidence dates. Do not call an unverified fixture invalid solely because optional fields are missing; preserve it with explicit readiness reasons.
