@@ -173,6 +173,7 @@ jobs:
           python -m openfooty.snapshot_provenance --response prediction_data_response.json
 
       - name: Build evidence-gated prediction response v2
+        id: v2_response
         if: always() && steps.validate.outcome == 'success'
         env:
           SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
@@ -197,7 +198,7 @@ jobs:
           python -m openfooty.prediction_response_v2 "${args[@]}"
 
       - name: Build companion prediction feature contract bundle
-        if: always() && steps.validate.outcome == 'success'
+        if: always() && steps.v2_response.outcome == 'success'
         run: |
           PYTHONPATH=src python scripts/build_prediction_feature_bundle_v1.py \
             --response-json prediction_data_response_v2.json \
