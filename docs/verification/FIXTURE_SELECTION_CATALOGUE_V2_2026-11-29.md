@@ -11,6 +11,7 @@ The v1 catalogue remains a date-based search aid. V2 adds the canonical identity
 
 - Producer: `src/openfooty/prediction_fixture_catalogue_v2.py`
 - Schema: `contracts/fixture-selection-catalogue.v2.schema.json`
+- Schedule evidence registry schema: `contracts/fixture-schedule-evidence.v2.schema.json`
 - Workflow: `.github/workflows/prediction-fixture-catalogue.yml`
 - Artifact member: `fixture_selection_catalogue_v2.json`
 
@@ -30,9 +31,9 @@ A row has `selection_ready=true` only when the canonical fixture identity is rev
 
 ## Current evidence state
 
-The repository has a reviewed team identity registry snapshot, but the workflow paths for a reviewed fixture identity registry and reviewed schedule evidence registry are currently absent. The producer uses empty in-memory registries solely to report missing evidence. It does not create, approve or persist registry records.
+The repository has a reviewed team identity registry snapshot, but the workflow paths for a reviewed fixture identity registry and reviewed schedule evidence v2 registry are currently absent. The producer uses empty in-memory registries solely to report missing evidence. The v2 schedule registry requires its own publisher, HTTPS URL, retrieval timestamp, payload SHA-256, retained artifact reference, evidence references and reviewer metadata. It does not create, approve or persist registry records.
 
-Consequently, the workflow is expected to return candidate rows with `NO_SELECTION_READY_FIXTURES` until reviewed fixture identity and schedule evidence are supplied. This is an intentional fail-closed result.
+Consequently, the workflow is expected to return candidate rows with `NO_SELECTION_READY_FIXTURES` until reviewed fixture identity and schedule evidence v2 are supplied. Both the source-fixture observation and the reviewed schedule observation must independently satisfy the fixed 24-hour ADP-01 limit. This is an intentional fail-closed result.
 
 ## Response status
 
