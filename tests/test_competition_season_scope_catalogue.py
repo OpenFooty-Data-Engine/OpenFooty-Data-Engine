@@ -54,7 +54,8 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
         evidence = self.report["layer6_official_rules_adjudication"]
         self.assertEqual(evidence["competition_snapshots"], 13)
         self.assertEqual(evidence["verified_current_rule_scopes"], 4)
-        self.assertEqual(evidence["partial_or_final_only_current_rule_scopes"], 2)
+        self.assertEqual(evidence["partial_or_final_only_current_rule_scopes"], 3)
+        self.assertEqual(evidence["official_scope_not_extracted"], 0)
         self.assertEqual(evidence["canonical_rule_eligible"], 0)
         self.assertFalse(evidence["upstream_publisher_known"])
         self.assertFalse(evidence["official_publisher_as_of_known"])
@@ -67,6 +68,11 @@ class CompetitionSeasonScopeCatalogueTests(unittest.TestCase):
             self.assertEqual(rule["scope"], "GLOBAL_ONLY_NOT_COMPETITION_SEASON_SCOPED")
             self.assertEqual(rule["canonical_rule_eligible"], 0)
             self.assertFalse(row["readiness"]["prediction_ready"])
+
+    def test_primera_rule_extract_is_pinned_as_a_catalogue_input(self):
+        source = self.report["source_files"]["layer6_rfef_primera_rule_extract"]
+        self.assertEqual(source["path"], "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json")
+        self.assertEqual(len(source["git_blob_sha1"]), 40)
 
     def test_source_files_are_hash_pinned(self):
         for source in self.report["source_files"].values():

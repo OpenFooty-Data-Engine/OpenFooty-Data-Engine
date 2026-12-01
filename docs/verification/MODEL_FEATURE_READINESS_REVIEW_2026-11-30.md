@@ -260,3 +260,12 @@ The identity registry now records 63 evidence-reviewed teams across six competit
 These approvals are limited to sporting-club identity and official display aliases. Country/association scope, legal-entity relationships and upstream provider independence remain unresolved. No API provider crosswalk links were approved. The competition-season catalogue remains at zero prediction-ready rows, and no model, prediction or ledger behaviour was changed.
 
 Source evidence: `data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json`, `official_club_profile_reference_index.v1.json`, `official_membership_decisions.v1.json`, and the official Ligue 1 profile URLs recorded in the identity registry.
+
+
+## Revision 8 — RFEF Primera Article 10 extraction, 1 December 2026
+
+The official RFEF Circular 84 PDF has now been read for the 2026/27 Primera provisions. Articles 6 and 7 establish one group of 20 clubs and 38 home-and-away matchdays. Article 10 sets two-club and multi-club final-classification tie-breaks; Articles 11 and 31 establish non-appearance exclusion and suspended-match timing. The corresponding rule extraction and scoped offline evaluators are retained in `data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json` and `src/openfooty/layer6_competition_rules.py`.
+
+The official-rule register now records four fully verified current-season scopes and three partial/final-classification-only scopes; the Primera scope is no longer unextracted. The provider's generic La Liga tie-break string remains incomplete/not equivalent because it does not specify the official head-to-head goal-difference measure, fair-play criterion or neutral-venue decider. Article 10 does not specify the head-to-head completion cutoff. Upstream publisher identity and official publisher as-of timestamps remain unknown; canonical rule eligibility remains zero of 13.
+
+The overall model decision remains **NOT PREDICTION READY**. No provider requests, natural collection, canonical standings promotion, feature activation, training, prediction, imputation or model-weight changes occurred.

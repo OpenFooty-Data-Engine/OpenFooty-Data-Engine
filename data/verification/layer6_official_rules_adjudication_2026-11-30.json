@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "layer6_official_rules_adjudication",
-  "generated_on_utc_date": "2026-11-30",
+  "generated_on_utc_date": "2026-12-01",
   "season": "2026/27",
   "provider_archive": {
     "provider": "DataSportsAPI",
@@ -27,7 +27,7 @@
     },
     "rfef_rules_audit": {
       "path": "docs/verification/RFEF_CIRCULAR_84_STANDINGS_RULES_2026-27.md",
-      "git_blob_sha1": "4ebe8f63f1476f9f0841460142d48ef4e284423f"
+      "git_blob_sha1": "fc28854ebef3d372f27181d716823b47a81b1dd5"
     },
     "layer6_previous_update": {
       "path": "docs/verification/LAYER6_STANDINGS_VALIDATION_UPDATE_2026-11-29.md",
@@ -40,6 +40,10 @@
     "corrected_snapshot_tests": {
       "path": "tests/test_datasportsapi_feature_snapshots.py",
       "git_blob_sha1": "c3e3d8ba5a6d63944de0fa989ab1ecf9e72dbe69"
+    },
+    "rfef_primera_rule_extract": {
+      "path": "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json",
+      "git_blob_sha1": "96ba5b983bcfb450cd72a7bdd72fc922aa381454"
     }
   },
   "policy": {
@@ -54,14 +58,14 @@
   "summary": {
     "competition_snapshots": 13,
     "verified_current_rule_scopes": 4,
-    "partial_or_final_only_current_rule_scopes": 2,
+    "partial_or_final_only_current_rule_scopes": 3,
     "prior_season_only": 1,
     "current_document_located_content_unretrieved": 2,
     "not_verified": 3,
     "canonical_rule_eligible": 0,
     "upstream_publisher_known": false,
     "official_publisher_as_of_known": false,
-    "official_scope_not_extracted": 1
+    "official_scope_not_extracted": 0
   },
   "key_findings": [
     "The 13 retained provider snapshots contain 282 standing rows, raw hashes and request-level retrieval timestamps. Every response is HTTP 200.",
@@ -70,10 +74,11 @@
     "The DFL 2026/27 rule applies to Bundesliga and 2. Bundesliga. The provider's goal-difference/goals summary is only conditionally equivalent: once both head-to-head fixtures have been played, DFL criteria 3–5 also apply.",
     "Serie A 2026/27 Section 9 contains multi-team mini-table criteria and special title and 17th/18th playoffs; the provider's generic tie-break string is incomplete.",
     "RFEF Circular 84 Article 17 provides different two-team and multi-team tie-break sequences for Segunda. The provider's generic string omits fair-play and neutral-match criteria.",
-    "The RFEF Circular 84 local transcription covers the Segunda provisions. Do not transfer those rules to Primera by assumption.",
     "No competition in this adjudication is approved for canonical standings-rule use yet; the official rule and exact temporal application must both be complete.",
     "The 2026/27 UEFA Europa League and Conference League regulations, Article 18, use ten league-phase tie-break criteria. The provider summary contains only the first five and is incomplete.",
-    "UEFA Articles 27 and 28 provide current rescheduling and suspended-match completion rules; Article 18 applies after league-phase completion, not as a complete mid-phase tie-break."
+    "UEFA Articles 27 and 28 provide current rescheduling and suspended-match completion rules; Article 18 applies after league-phase completion, not as a complete mid-phase tie-break.",
+    "RFEF Circular 84 Article 10 (Primera) and Article 17 (Segunda) are now extracted separately for 2026/27. Both define two-club and multi-club final-classification tie-breaks; the official text does not specify when both head-to-head fixtures must be complete.",
+    "Primera Articles 6 and 7 specify one group of 20 clubs and 38 home-and-away matchdays. Provider zone labels are not evidence of a split or group phase."
   ],
   "competitions": [
     {
@@ -224,20 +229,32 @@
         "Europa League",
         "Relegation"
       ],
-      "official_rule_status": "OFFICIAL_CIRCULAR_LOCATED_PRIMERA_SCOPE_NOT_EXTRACTED",
-      "official_rule_source": "RFEF Circular 84, 2026/27, official title covers Primera and Segunda; retained local transcription currently covers the Segunda provisions only",
+      "official_rule_status": "VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION",
+      "official_rule_source": "RFEF Circular 84, 2026/27, Articles 6, 7, 10, 11 and 31",
       "official_rule_url": "https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55",
-      "official_rule_scope": "Primera División rule text not yet extracted into the retained adjudication.",
-      "official_rule_criteria": [],
-      "in_season_semantics": "NOT_VERIFIED",
-      "deduction_semantics": "NOT_VERIFIED",
-      "postponement_semantics": "NOT_VERIFIED",
-      "split_group_semantics": "NOT_VERIFIED",
-      "provider_rule_equivalence": "NOT_VERIFIED_PRIMERA_SCOPE",
-      "provider_rule_equivalence_note": "Do not transfer the Segunda Article 17 rules to Primera by assumption.",
-      "official_rule_scope_complete": false,
+      "official_rule_scope": "Articles 6 and 7 establish one group of 20 clubs and 38 home-and-away matchdays. Article 10 defines two-club and multi-club final-classification tie-breaks. Articles 11 and 31 define non-appearance exclusion and suspended-match timing.",
+      "official_rule_criteria": [
+        "Two clubs: head-to-head goal difference",
+        "Two clubs: overall competition goal difference",
+        "Two clubs: overall goals scored",
+        "Two clubs: fair-play classification",
+        "Two clubs: RFEF-designated neutral-venue match",
+        "More than two clubs: points in a mini-table among tied clubs",
+        "More than two clubs: goal difference in matches among tied clubs",
+        "More than two clubs: overall competition goal difference",
+        "More than two clubs: overall goals scored",
+        "More than two clubs: fair-play classification",
+        "More than two clubs: RFEF-designated neutral-venue match"
+      ],
+      "in_season_semantics": "ARTICLE_10_FINAL_CLASSIFICATION_ONLY; HEAD_TO_HEAD_COMPLETION_TIMING_NOT_SPECIFIED",
+      "deduction_semantics": "NO_GENERAL_DISCRETIONARY_POINTS_DEDUCTION_SCHEDULE_ESTABLISHED; ARTICLE_11_TWO_NON_APPEARANCES_OR_WITHDRAWAL_MEANS_LAST_PLACE_ZERO_POINTS",
+      "postponement_semantics": "ARTICLE_31_AWAY_TEAM_REMAINS_NEAR_LOCALITY_FOR_POSSIBLE_24_HOUR_CONTINUATION; OTHERWISE_LALIGA_SETS_NEW_DATE_AFTER_HEARING_CLUBS_AND_RFEF",
+      "split_group_semantics": "SINGLE_GROUP_OF_20_CLUBS; NO_SPLIT_OR_GROUP_PHASE_IN_ARTICLES_6_AND_7",
+      "provider_rule_equivalence": "INCOMPLETE_OR_NOT_EQUIVALENT",
+      "provider_rule_equivalence_note": "The retained provider string does not specify the Article 10 head-to-head goal-difference measure, fair-play classification or neutral-venue decider. Article 10 is final-classification-only and does not specify the head-to-head completion cutoff.",
+      "official_rule_scope_complete": true,
       "canonical_rule_eligible": false,
-      "canonical_rule_blocker": "No complete current-season official-rule and per-tie temporal evidence package has been approved for canonical standings interpretation."
+      "canonical_rule_blocker": "Official final-classification rules are extracted, but provider equivalence, head-to-head completion timing, upstream publisher lineage and official publisher as-of evidence remain unresolved."
     },
     {
       "competition": "Ligue 1",

@@ -54,10 +54,20 @@ class Layer6OfficialRulesAdjudicationTests(unittest.TestCase):
         self.assertFalse(segunda["official_rule_scope_complete"])
         self.assertIn("fair-play", " ".join(segunda["official_rule_criteria"]).lower())
 
-    def test_primera_is_not_inferred_from_segunda_rules(self):
+    def test_primera_article10_is_extracted_as_final_classification_only(self):
         row = self.rows["La Liga"]
-        self.assertEqual(row["official_rule_status"], "OFFICIAL_CIRCULAR_LOCATED_PRIMERA_SCOPE_NOT_EXTRACTED")
+        self.assertEqual(row["official_rule_status"], "VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION")
+        self.assertEqual(row["provider_rule_equivalence"], "INCOMPLETE_OR_NOT_EQUIVALENT")
+        self.assertTrue(row["official_rule_scope_complete"])
         self.assertFalse(row["canonical_rule_eligible"])
+        self.assertIn("HEAD_TO_HEAD_COMPLETION_TIMING_NOT_SPECIFIED", row["in_season_semantics"])
+        extract_path = ROOT / "data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json"
+        extract = json.loads(extract_path.read_text(encoding="utf-8"))
+        self.assertEqual(extract["articles"]["6"]["grouping"], "SINGLE_GROUP")
+        self.assertEqual(extract["articles"]["7"]["regular_matchdays"], 38)
+        self.assertEqual(extract["articles"]["10"]["classification_scope"], "FINAL_COMPETITION_CLASSIFICATION")
+        self.assertEqual(self.report["summary"]["official_scope_not_extracted"], 0)
+        self.assertEqual(self.report["summary"]["partial_or_final_only_current_rule_scopes"], 3)
 
     def test_provider_zone_labels_are_not_official_split_rules(self):
         row = self.rows["Premiership"]

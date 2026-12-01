@@ -18,7 +18,7 @@
 | 2. Bundesliga | VERIFIED_CURRENT_SEASON | CONDITIONAL_EQUIVALENCE_ONLY | No |
 | Bundesliga | VERIFIED_CURRENT_SEASON | CONDITIONAL_EQUIVALENCE_ONLY | No |
 | Championship | CURRENT_SEASON_REGULATIONS_INDEX_LOCATED_CONTENT_NOT_RETRIEVED | NOT_VERIFIED_CURRENT_SEASON | No |
-| La Liga | OFFICIAL_CIRCULAR_LOCATED_PRIMERA_SCOPE_NOT_EXTRACTED | NOT_VERIFIED_PRIMERA_SCOPE | No |
+| La Liga | VERIFIED_CURRENT_SEASON_FINAL_CLASSIFICATION | INCOMPLETE_OR_NOT_EQUIVALENT | No |
 | Ligue 1 | PRIOR_SEASON_ONLY | PRIOR_SEASON_COMPARISON_ONLY | No |
 | Premier League | CURRENT_SEASON_HANDBOOK_LOCATED_CONTENT_NOT_RETRIEVED | NOT_VERIFIED_CURRENT_SEASON | No |
 | Premiership | NOT_VERIFIED | NOT_VERIFIED | No |
@@ -52,6 +52,22 @@ This is a partial current-season rule scope. Section 9 does not fully establish 
 
 Official source: [Lega Serie A — Regolamento Generale Competizioni 2026/2027, Section 9](https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf).
 
+### Primera División — RFEF Circular 84
+
+The official 2026/27 Circular 84 annex has now been read and Articles 6, 7, 10, 11 and 31 have been transcribed into [the Primera rule extract](../../data/verification/layer6_rfef_primera_rule_extract_2026-12-01.json).
+
+- Articles 6 and 7 establish one group of 20 clubs and 38 home-and-away matchdays, with three points for a win, one for a draw and zero for a defeat.
+- Article 10 final-classification tie-break for two clubs: head-to-head goal difference, overall goal difference, overall goals scored, fair-play classification, then an RFEF-designated neutral-venue match.
+- For more than two clubs, Article 10 first uses points in a mini-table among tied clubs. If all are distinct, no further criteria apply; the second criterion is used only if two clubs remain level. It then applies head-to-head goal difference, overall goal difference, goals scored, fair play and a neutral-venue match.
+- Article 11 treats exclusion after two non-appearances (except force majeure) or withdrawal as non-participation, last place and zero points. It is not a general discretionary deduction schedule.
+- Article 31 sets the shared 24-hour continuation / LALIGA new-date procedure for suspended matches.
+
+Article 10 concerns final classification and does not specify when both head-to-head fixtures must have been completed before applying the head-to-head criterion. Fair-play ordering requires an official ordered classification; no numeric direction is inferred. The retained provider tie-break string does not establish the Article 10 head-to-head goal-difference measure, fair-play criterion or neutral-venue decider. Provider equivalence remains incomplete/not equivalent.
+
+The Primera official-rule text is therefore verified for final classification, but no canonical rule use is approved. The 20-club single-group structure also means provider zone labels are not evidence of a split or group phase.
+
+Official source: [RFEF Circular 84, 2026/27](https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55). Detailed transcription: [Primera Article 10 extraction](LAYER6_RFEF_PRIMERA_RULE_EXTRACTION_2026-12-01.md).
+
 ### Segunda División — RFEF Circular 84
 
 The retained transcription of RFEF Circular 84 (2026/27) covers Segunda División:
@@ -64,7 +80,7 @@ Article 31 addresses suspended matches: the away team remains in or near the loc
 
 Official source: [RFEF Circular 84, 2026/27](https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55). Retained transcription: [RFEF Circular 84 rules audit](RFEF_CIRCULAR_84_STANDINGS_RULES_2026-27.md).
 
-The local transcription does not yet extract the Primera rule section. The Segunda rules must not be transferred to La Liga Primera by assumption.
+The Primera Article 10 and Segunda Article 17 rules are separately extracted. Their shared wording is now grounded in the same Circular 84 PDF; the distinct article numbers and competition scopes remain explicit.
 
 ## UEFA Europa League and Conference League — 2026/27
 
@@ -119,3 +135,8 @@ A pure offline evaluator, `openfooty.layer6_competition_rules.rank_dfl_two_club_
 The evaluator rejects missing evidence and unsupported stages rather than inventing an order. It is not wired into standings ingestion, canonical standings, model features, training or prediction. Multi-club ties remain unsupported by this evaluator. The provider summary's two criteria therefore remain only conditionally equivalent to the official live-table rule, and canonical rule eligibility remains false.
 
 Tests cover live criteria, incomplete head-to-head timing, post-head-to-head criteria, missing evidence, final decider, in-season non-decider, invalid identities and unknown stage.
+
+
+## Revision — RFEF Primera Article 10 extracted, 1 December 2026
+
+The official Circular 84 PDF content is now verified for Primera Articles 6, 7, 10, 11 and 31. The summary is now four fully verified current-season scopes, three partial/final-classification-only scopes, one prior-season-only scope, two current documents located but not extracted, and three unverified scopes. The previously unextracted Primera scope is now verified for final classification only. Canonical rule eligibility remains 0/13; upstream publisher identity and official publisher as-of timestamps remain unknown.
