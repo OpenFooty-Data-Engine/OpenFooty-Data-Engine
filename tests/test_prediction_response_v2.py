@@ -89,6 +89,8 @@ def schedule_registry(**changes) -> dict:
         "retrieved_at_utc": NOW,
         "payload_sha256": "b" * 64,
         "retained_artifact_ref": "artifact:official-schedule:5678",
+        "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
+        "kickoff_timezone": "Europe/London", "kickoff_at_utc": None,
         "reviewer_id": "reviewer", "reviewed_at_utc": NOW,
     }
     return {
