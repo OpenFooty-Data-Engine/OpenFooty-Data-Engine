@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T16:05:00Z",
+  "generated_at_utc": "2026-12-01T16:32:00Z",
   "scope": "OpenFootball 2026/27 identity registry; evidence review only",
   "totals": {
     "canonical_teams": 156,
-    "evidence_reviewed": 138,
-    "evidence_pending": 18,
+    "evidence_reviewed": 155,
+    "evidence_pending": 1,
     "official_memberships_confirmed": 156,
-    "openfootball_source_links_approved": 138,
-    "official_profile_source_links_approved": 138,
-    "official_display_aliases_accepted": 138,
+    "openfootball_source_links_approved": 155,
+    "official_profile_source_links_approved": 155,
+    "official_display_aliases_accepted": 155,
     "provider_api_links_approved": 0,
     "legal_entity_identities_created": 0,
     "association_scope_values_populated": 0
@@ -20,14 +20,14 @@
     "fr-ligue-1": 18,
     "es-laliga": 20,
     "it-serie-a": 20,
-    "pt-primeira-liga": 1,
+    "pt-primeira-liga": 18,
     "eng-championship": 23,
     "nl-eredivisie": 18
   },
   "pending_by_competition": {
     "eng-championship": 1,
     "nl-eredivisie": 0,
-    "pt-primeira-liga": 17
+    "pt-primeira-liga": 0
   },
   "serie_a_batch": {
     "season": "2026/27",
@@ -103,5 +103,16 @@
     "official_competition_url": "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario",
     "decision_status": "references_only_pending_full_page_retrieval_and_manual_identity_review",
     "note": "Official-domain search results identified all 17 missing Liga Portugal club profile URLs. Direct page opens returned cache miss, so only search-result snippets are retained; full page content retrieval remains pending. The Académico profile was already reviewed on 30 November and is added to reconcile the reference index. No new identity decisions were made."
+  },
+  "primeira_liga_identity_review_batch": {
+    "season": "2026/27",
+    "new_identities_reviewed": 17,
+    "already_reviewed_identity": "Académico de Viseu FC",
+    "total_teams_in_scope": 18,
+    "teams_reviewed": 18,
+    "pending": 0,
+    "official_competition_url": "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario",
+    "evidence_limitation": "The 17 official Liga Portugal profile references were identified from official-domain search-result snippets; direct page opens returned cache miss and full page contents were not retrieved.",
+    "decision_boundary": "Approved sporting-club identity, men's senior first-team scope and official display alias only. No legal-entity, country, national-association or provider-lineage inference."
   }
 }
