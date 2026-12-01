@@ -108,7 +108,11 @@ def build_snapshot(
 
     team_names: dict[int, str] = {}
     for team in teams:
-        if not isinstance(team, dict) or not isinstance(team.get("id"), int):
+        if (
+            not isinstance(team, dict)
+            or not isinstance(team.get("id"), int)
+            or isinstance(team.get("id"), bool)
+        ):
             errors.append("A team row is missing an integer id")
             continue
         team_id = team["id"]
