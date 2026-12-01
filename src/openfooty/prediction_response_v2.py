@@ -24,7 +24,6 @@ from .fixture_readiness_evidence import (
 )
 from .identity_registry import IDENTITY_REGISTRY_VERSION
 from .prediction_contract_v2 import validate_prediction_response_v2
-from .prediction_data_adapter import _kickoff_utc
 from .prediction_request import validate_request
 
 CONTRACT_VERSION = "openfooty-prediction-data-v2"
