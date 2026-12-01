@@ -1,3 +1,16 @@
+## 2 December 2026 — P8 app feature integration completed
+
+- **P8 — App feature adapter and standard readiness: TECHNICAL INTEGRATION COMPLETE for published OpenFooty v1/v2 contracts; prediction readiness remains BLOCKED.**
+- App PR #690 merged: deterministic `openfooty-model-evidence-snapshot-v1`, strict schema, exact fixture/request identity, v1/v2 history aliases, statistics/availability/provenance preservation, v2 home/away evidence and optional contract validation.
+- Selected-fixture path archives evidence before the OpenFooty prediction gate. Incomplete or invalid optional contracts force readiness false. No provider fallback, prediction or ledger write.
+- Standalone strength-of-schedule, standings-reconstruction, official-standings-comparison and table-ranking artifacts remain `NOT_SUPPLIED` by the current selected-fixture response wrapper. The app records these blockers; no local substitution.
+- App main commit `2fe0f8b394f5fdb8ac04dc3da33467f7aef60c4d`: 1,391 Python tests and 105 deployment-verification checks passed.
+- Model weights, TVD and 10-match 60/40 recency policy unchanged. All component scores remain null; no partial prediction.
+- Detailed evidence: [P8 app completion review](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/verification/OPENFOOTY_FEATURE_EVIDENCE_SNAPSHOT_V1_COMPLETION_2026-12-02.md).
+- **Next priority: P9 — prediction ledger, result reconciliation and evaluation integrity.**
+
+---
+
 ## 2 December 2026 — Layer 8 technical controls completed
 
 - **P7 — Player availability (Layer 8): TECHNICAL CONTROLS COMPLETE for retained evidence scope; data coverage and feature readiness remain PARTIAL.**
