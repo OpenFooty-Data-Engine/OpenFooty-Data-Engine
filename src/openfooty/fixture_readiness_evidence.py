@@ -145,7 +145,7 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
             raise FixtureReadinessError(f"{context}.evidence_refs requires non-empty references")
         if len(refs) != len(set(refs)):
             raise FixtureReadinessError(f"{context}.evidence_refs must not contain duplicates")
-        publisher = _text(row, "source_publisher", context)
+        _text(row, "source_publisher", context)
         source_url = _text(row, "source_url", context)
         if not source_url.startswith("https://"):
             raise FixtureReadinessError(f"{context}.source_url must use HTTPS")
@@ -155,7 +155,38 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
             raise FixtureReadinessError(f"{context}.payload_sha256 must be lowercase SHA-256")
         _text(row, "retained_artifact_ref", context)
         _text(row, "reviewer_id", context)
-        _utc(_text(row, "reviewed_at_utc", context), context, "reviewed_at_utc")
+        retrieved_at = _utc(_text(row, "retrieved_at_utc", context), context, "retrieved_at_utc")
+        reviewed_at = _utc(_text(row, "reviewed_at_utc", context), context, "reviewed_at_utc")
+        if reviewed_at < retrieved_at:
+            raise FixtureReadinessError(f"{context}.reviewed_at_utc cannot predate evidence retrieval")
+        for field in ("kickoff_date", "kickoff_time_local", "kickoff_timezone", "kickoff_at_utc"):
+            value = row[field]
+            if value is not None and not isinstance(value, str):
+                raise FixtureReadinessError(f"{context}.{field} must be a string or null")
+        if row["kickoff_date"]:
+            try:
+                date.fromisoformat(row["kickoff_date"])
+            except ValueError as error:
+                raise FixtureReadinessError(f"{context}.kickoff_date must be an ISO date") from error
+        if row["kickoff_time_local"]:
+            try:
+                parsed_local_time = time.fromisoformat(row["kickoff_time_local"])
+            except ValueError as error:
+                raise FixtureReadinessError(f"{context}.kickoff_time_local must be an ISO local time") from error
+            if parsed_local_time.tzinfo is not None:
+                raise FixtureReadinessError(f"{context}.kickoff_time_local must not include a UTC offset")
+        if row["kickoff_timezone"]:
+            try:
+                ZoneInfo(row["kickoff_timezone"])
+            except ZoneInfoNotFoundError as error:
+                raise FixtureReadinessError(f"{context}.kickoff_timezone must be a valid IANA timezone") from error
+        if row["kickoff_at_utc"]:
+            try:
+                exact_kickoff = datetime.fromisoformat(row["kickoff_at_utc"].replace("Z", "+00:00"))
+            except ValueError as error:
+                raise FixtureReadinessError(f"{context}.kickoff_at_utc must be an ISO timestamp") from error
+            if exact_kickoff.tzinfo is None or exact_kickoff.utcoffset() is None:
+                raise FixtureReadinessError(f"{context}.kickoff_at_utc must include UTC or an explicit offset")
     return {"valid": True, "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION, "record_count": len(records), "writes_performed": 0}
 
 
