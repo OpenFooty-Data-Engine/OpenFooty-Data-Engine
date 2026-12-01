@@ -1,5 +1,7 @@
 import json
 import unittest
+
+import jsonschema
 from pathlib import Path
 
 from openfooty.layer6_competition_rules import (
@@ -16,6 +18,8 @@ from openfooty.layer6_competition_rules import (
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE_EXTRACT = ROOT / "data/verification/layer6_rfef_circular84_rule_extract_2026-11-30.json"
+DEDUCTION_EVENT_SCHEMA = ROOT / "contracts/points-deduction-event.v2.schema.json"
+DEDUCTION_RESULT_SCHEMA = ROOT / "contracts/points-deduction-asof-result.v2.schema.json"
 
 
 def club(team_id, h2h, overall, goals, fair_play):
@@ -111,62 +115,283 @@ class SegundaTieBreakTests(unittest.TestCase):
         self.assertEqual(result["ordered_team_ids"], [])
 
 
+def coverage_evidence(**overrides):
+    evidence = {
+        "competition": "Segunda División",
+        "season": "2026/27",
+        "coverage_status": "OFFICIAL_REGISTER_COMPLETE",
+        "coverage_as_of_utc": "2026-11-25T00:00:00Z",
+        "source_authority": "governing_body",
+        "source_publisher": "RFEF",
+        "source_url": "https://rfef.es/example/disciplinary-register",
+        "retrieved_at_utc": "2026-11-24T10:00:00Z",
+        "payload_sha256": "b" * 64,
+        "retained_artifact_ref": "artifact:official-register:001",
+        "evidence_refs": ["official:disciplinary-register"],
+        "reviewer_id": "reviewer-1",
+        "reviewed_at_utc": "2026-11-24T11:00:00Z",
+        "review_status": "APPROVED",
+    }
+    evidence.update(overrides)
+    return evidence
+
+
+def deduction_event(**overrides):
+    event = {
+        "event_id": "deduction-001",
+        "competition": "Segunda División",
+        "season": "2026/27",
+        "team_id": "A",
+        "points_delta": -4,
+        "effective_at_utc": "2026-11-20T12:00:00Z",
+        "official_published_at_utc": "2026-11-20T12:00:00Z",
+        "source_authority": "governing_body",
+        "source_publisher": "RFEF",
+        "source_url": "https://rfef.es/example/decision",
+        "decision_ref": "RFEF-decision-001",
+        "evidence_status": "OFFICIAL_PRIMARY_CONFIRMED",
+        "retrieved_at_utc": "2026-11-20T13:00:00Z",
+        "payload_sha256": "a" * 64,
+        "retained_artifact_ref": "artifact:official-decision:001",
+        "evidence_refs": ["official:decision"],
+        "reviewer_id": "reviewer-1",
+        "reviewed_at_utc": "2026-11-20T14:00:00Z",
+        "review_status": "APPROVED",
+    }
+    event.update(overrides)
+    return event
+
+
 class SegundaEventAndScopeTests(unittest.TestCase):
-    def test_explicit_deduction_event_is_applied_only_to_exact_team_and_season(self):
+    def test_official_confirmed_deduction_applies_only_with_exact_scope_and_asof_evidence(self):
         result = apply_explicit_points_deduction_events(
             [{"team_id": "A", "points_before_deductions": 20},
              {"team_id": "B", "points_before_deductions": 18}],
-            [{
-                "competition": "Segunda División", "season": "2026/27",
-                "team_id": "A", "points_delta": -4,
-                "effective_at": "2026-11-20T12:00:00Z",
-                "decision_ref": "RFEF-decision-001",
-                "source_url": "https://rfef.es/example/decision",
-            }],
+            [deduction_event()],
             competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
         )
         self.assertEqual(result["rows"][0]["points_after_explicit_deductions"], 16)
         self.assertEqual(result["rows"][1]["points_after_explicit_deductions"], 18)
-        self.assertEqual(result["policy"], "EXPLICIT_SOURCE_BACKED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE")
+        self.assertEqual(result["applied_events"][0]["event_id"], "deduction-001")
+        self.assertTrue(result["model_feature_eligible"])
+        self.assertEqual(result["policy"], "AS_OF_OFFICIAL_PRIMARY_CONFIRMED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE")
 
-    def test_absence_of_deduction_event_is_not_evidence_of_no_deduction(self):
+    def test_absence_of_event_is_not_evidence_without_complete_official_register(self):
         result = apply_explicit_points_deduction_events(
             [{"team_id": "A", "points_before_deductions": 20}],
             [],
             competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
         )
         row = result["rows"][0]
         self.assertEqual(row["points_after_explicit_deductions"], 20)
-        self.assertEqual(row["deduction_event_status"], "NO_EXPLICIT_EVENT_IN_INPUT")
+        self.assertEqual(row["deduction_event_status"], "NO_EVENT_APPLIED_AT_AS_OF")
         self.assertTrue(row["absence_of_event_is_not_proof_of_no_deduction"])
+        self.assertFalse(result["model_feature_eligible"])
 
-    def test_deduction_event_without_timezone_or_source_is_rejected(self):
-        event = {
-            "competition": "Segunda División", "season": "2026/27",
-            "team_id": "A", "points_delta": -4,
-            "effective_at": "2026-11-20T12:00:00",
-            "decision_ref": "RFEF-decision-001",
-            "source_url": "https://rfef.es/example/decision",
-        }
-        with self.assertRaisesRegex(ValueError, "timezone"):
+    def test_complete_official_register_requires_explicit_coverage_evidence(self):
+        with self.assertRaisesRegex(ValueError, "requires explicit official coverage evidence"):
             apply_explicit_points_deduction_events(
-                [{"team_id": "A", "points_before_deductions": 20}], [event],
+                [{"team_id": "A", "points_before_deductions": 20}], [],
                 competition="Segunda División", season="2026/27",
+                as_of_utc="2026-11-25T00:00:00Z",
+                event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
             )
+
+    def test_complete_official_register_can_support_no_deduction_at_cutoff(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertFalse(result["rows"][0]["absence_of_event_is_not_proof_of_no_deduction"])
+        self.assertTrue(result["model_feature_eligible"])
+
+    def test_future_effective_event_is_not_applied_to_earlier_standings(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(effective_at_utc="2026-11-26T12:00:00Z")],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["rows"][0]["points"], 20)
+        self.assertEqual(result["excluded_events"][0]["reason"], "not_effective_by_as_of")
+        self.assertTrue(result["model_feature_eligible"])
+
+    def test_decision_published_after_asof_is_not_applied(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(
+                official_published_at_utc="2026-11-26T12:00:00Z",
+                retrieved_at_utc="2026-11-26T13:00:00Z",
+                reviewed_at_utc="2026-11-26T14:00:00Z",
+            )],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["rows"][0]["points"], 20)
+        self.assertEqual(result["excluded_events"][0]["reason"], "not_published_by_as_of")
+
+    def test_event_retrieved_after_knowledge_cutoff_is_not_model_eligible(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(
+                retrieved_at_utc="2026-11-26T13:00:00Z",
+                reviewed_at_utc="2026-11-26T14:00:00Z",
+            )],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["rows"][0]["points"], 20)
+        self.assertEqual(result["excluded_events"][0]["reason"], "not_retrieved_by_knowledge_cutoff")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_retrospective_official_reconstruction_is_not_model_feature_eligible(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(
+                retrieved_at_utc="2026-11-26T13:00:00Z",
+                reviewed_at_utc="2026-11-26T14:00:00Z",
+            )],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            knowledge_cutoff_utc="2026-11-27T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["rows"][0]["points"], 16)
+        self.assertEqual(result["evidence_knowledge_mode"], "RETROSPECTIVE_OFFICIAL_RECONSTRUCTION")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_third_party_dataset_event_is_not_treated_as_official_decision(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(evidence_status="THIRD_PARTY_DATASET_OBSERVATION")],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["rows"][0]["points"], 20)
+        self.assertEqual(result["excluded_events"][0]["reason"], "not_official_primary_confirmed")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_secondary_source_cannot_apply_deduction(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(source_authority="secondary_publisher")],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["excluded_events"][0]["reason"], "source_authority_not_primary")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_missing_payload_hash_or_artifact_is_not_applied(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(payload_sha256=None)],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["excluded_events"][0]["reason"], "incomplete_official_evidence")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_timezone_missing_from_event_timestamp_is_not_applied(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(effective_at_utc="2026-11-20T12:00:00")],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["excluded_events"][0]["reason"], "invalid_event_timestamps")
+        self.assertFalse(result["model_feature_eligible"])
 
     def test_wrong_competition_or_season_deduction_event_is_rejected(self):
-        event = {
-            "competition": "Primera División", "season": "2026/27",
-            "team_id": "A", "points_delta": -4,
-            "effective_at": "2026-11-20T12:00:00Z",
-            "decision_ref": "RFEF-decision-001",
-            "source_url": "https://rfef.es/example/decision",
-        }
         with self.assertRaisesRegex(ValueError, "scope mismatch"):
             apply_explicit_points_deduction_events(
-                [{"team_id": "A", "points_before_deductions": 20}], [event],
+                [{"team_id": "A", "points_before_deductions": 20}],
+                [deduction_event(competition="Primera División")],
                 competition="Segunda División", season="2026/27",
+                as_of_utc="2026-11-25T00:00:00Z",
             )
+
+    def test_knowledge_cutoff_cannot_precede_standings_asof(self):
+        with self.assertRaisesRegex(ValueError, "cannot precede"):
+            apply_explicit_points_deduction_events(
+                [{"team_id": "A", "points_before_deductions": 20}], [],
+                competition="Segunda División", season="2026/27",
+                as_of_utc="2026-11-25T00:00:00Z",
+                knowledge_cutoff_utc="2026-11-24T00:00:00Z",
+            )
+
+    def test_duplicate_event_id_is_excluded_and_blocks_feature_eligibility(self):
+        event = deduction_event()
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [event, dict(event)],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(len(result["applied_events"]), 1)
+        self.assertEqual(result["excluded_events"][0]["reason"], "duplicate_event_id")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_unknown_team_id_is_excluded_and_blocks_feature_eligibility(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event(team_id="UNKNOWN")],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        self.assertEqual(result["excluded_events"][0]["reason"], "unknown_team_id")
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_partial_event_coverage_never_marks_features_eligible(self):
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event()],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="PARTIAL",
+        )
+        self.assertEqual(result["rows"][0]["points"], 16)
+        self.assertFalse(result["model_feature_eligible"])
+
+    def test_v2_event_and_asof_result_contract_schemas_validate(self):
+        event_schema = json.loads(DEDUCTION_EVENT_SCHEMA.read_text(encoding="utf-8"))
+        result_schema = json.loads(DEDUCTION_RESULT_SCHEMA.read_text(encoding="utf-8"))
+        jsonschema.validate(deduction_event(), event_schema)
+        result = apply_explicit_points_deduction_events(
+            [{"team_id": "A", "points_before_deductions": 20}],
+            [deduction_event()],
+            competition="Segunda División", season="2026/27",
+            as_of_utc="2026-11-25T00:00:00Z",
+            event_coverage_status="OFFICIAL_REGISTER_COMPLETE",
+            event_coverage_evidence=coverage_evidence(),
+        )
+        jsonschema.validate(result, result_schema)
 
     def test_article31_continuation_window_does_not_auto_schedule(self):
         result = classify_segunda_suspended_match(True)

@@ -76,6 +76,18 @@ The retained OpenLigaDB audit records the official LALIGA fixture in its origina
 | Rayo–Athletic reschedule | Official reschedule recorded; wrong OpenLigaDB pairing quarantined | Fixture/date example only |
 | Official timing rules | UEFA and RFEF scoped rules retained | Competition-specific, not generalized |
 
+## Technical as-of deduction application gate
+
+The offline rule evaluator now has a separate, versioned points-deduction event contract and an as-of reconstruction result contract:
+
+- contracts/points-deduction-event.v2.schema.json requires an official primary decision, exact competition/season/team scope, negative integer points delta, effective and official publication timestamps, source authority/publisher/URL, decision reference, retrieved payload SHA-256 and retained artifact, evidence references, reviewer and approved review status.
+- apply_explicit_points_deduction_events now requires an explicit as_of_utc and a separate knowledge_cutoff_utc. It applies only events effective and officially published by the standings cutoff, and only when the evidence was retrieved and reviewed by the knowledge cutoff.
+- A later knowledge cutoff may support a retrospective official-table reconstruction, but the result is explicitly not eligible as a historical model feature. Events published or effective after the as-of cutoff are excluded rather than backfilled.
+- Event-register completeness is explicit (OFFICIAL_REGISTER_COMPLETE, PARTIAL or UNKNOWN). OFFICIAL_REGISTER_COMPLETE additionally requires a separately retained official coverage record with exact competition/season, the same as-of timestamp, publisher, HTTPS URL, retrieval time, payload hash, artifact reference, evidence references and approved reviewer. An empty event list is not treated as proof of no deduction without that record and no event-evidence gaps.
+- Third-party dataset ledgers, incomplete provenance, secondary-source claims, future evidence and duplicate event IDs cannot be silently applied.
+
+This is a technical safeguard only. It does not promote the 11footy Everton/Nottingham Forest observations into official disciplinary decisions, does not authorize the Juve Stabia deduction for a historical model feature without a precise as-of decision record, and does not resolve the nine Saudi postponements. The current Layer 6 adjudication remains partial.
+
 ## Safeguards
 
 - No provider/API requests or new public-source retrieval.
