@@ -142,8 +142,8 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
         for index in range(1, 11):
             fixture_id = f"past-{index:02d}"
             fixture_rows.append(source_fixture(
-                fixture_id=fixture_id, record_hash=f"{index:064x}",
-                kickoff_date=f"2026-11-{index:02d}", status="finished",
+                fixture_id=fixture_id, source_record_id=f"fixture-{index:02d}",
+                record_hash=f"{index:064x}", kickoff_date=f"2026-11-{index:02d}", status="finished",
             ))
             result_rows.append({
                 "source_id": SOURCE, "fixture_id": fixture_id,
