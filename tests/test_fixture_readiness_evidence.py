@@ -108,6 +108,49 @@ def test_source_and_reviewed_lifecycle_disagreement_is_conflicted():
     assert row["prediction_ready"] is False
 
 
+@pytest.mark.parametrize(
+    ("source_status", "lifecycle_status"),
+    [
+        ("live", "live"),
+        ("finished", "completed"),
+        ("postponed", "postponed"),
+        ("cancelled", "cancelled"),
+        ("canceled", "cancelled"),
+        ("abandoned", "abandoned"),
+        ("TBD", "unknown"),
+    ],
+)
+def test_non_scheduled_lifecycle_is_preserved_and_explicitly_blocked(source_status, lifecycle_status):
+    row = assess(
+        row=fixture(status=source_status),
+        evidence=schedule_registry(lifecycle_status=lifecycle_status),
+    )["records"][0]
+    assert row["lifecycle_status"] == lifecycle_status
+    assert row["schedule_confirmation_status"] == "confirmed"
+    assert row["prediction_ready"] is False
+    assert "fixture_lifecycle_not_scheduled" in row["blockers"]
+
+
+def test_ambiguous_daylight_saving_kickoff_is_not_guessed():
+    row = assess(row=fixture(
+        kickoff_date="2026-10-25", kickoff_time_local="01:30",
+        kickoff_timezone="Europe/London",
+    ))["records"][0]
+    assert row["kickoff_at_utc"] is None
+    assert row["kickoff_evidence_status"] == "kickoff_local_time_ambiguous"
+    assert row["prediction_ready"] is False
+
+
+def test_nonexistent_daylight_saving_kickoff_is_not_guessed():
+    row = assess(row=fixture(
+        kickoff_date="2026-03-29", kickoff_time_local="01:30",
+        kickoff_timezone="Europe/London",
+    ))["records"][0]
+    assert row["kickoff_at_utc"] is None
+    assert row["kickoff_evidence_status"] == "kickoff_local_time_nonexistent"
+    assert row["prediction_ready"] is False
+
+
 def test_schedule_evidence_hash_mismatch_is_conflicted():
     row = assess(evidence=schedule_registry(source_record_hash="b" * 64))["records"][0]
     assert row["schedule_confirmation_status"] == "conflicted"
