@@ -347,7 +347,7 @@ def test_missing_or_malformed_source_record_hash_excludes_history_match():
     results[0]["record_hash"] = "not-a-sha256"
     profile, diagnostics, invalid = build(fixtures, results)
     assert profile["history_match_count"] == 9
-    assert invalid
+    assert "history_result_or_fixture_provenance_missing" in diagnostics
     assert "history_fewer_than_10_verified_completed_matches" in diagnostics
 
 def test_result_lifecycle_must_be_final_even_when_fixture_is_marked_finished():
