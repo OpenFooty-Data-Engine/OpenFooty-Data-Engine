@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "retrieved_at_utc": "2026-12-01T15:52:00Z",
+  "purpose": "Discover and attach official club website/team-section references for the 15 Championship candidates not covered by the original EFL profile directory sweep. Reference discovery only; no identity decisions.",
+  "official_competition_context": {
+    "competition_id": "eng-championship",
+    "season_id": "eng-championship:2026-27",
+    "authority": "English Football League",
+    "title": "EFL Championship 2026/27",
+    "url": "https://www.efl.com/competitions/efl-championship/",
+    "teams_in_scope": 24
+  },
+  "summary": {
+    "new_urls_discovered": 15,
+    "new_pages_extracted": 14,
+    "fetch_blocked": 1,
+    "unique_candidate_teams_covered": 15,
+    "identity_decisions_made": 0,
+    "provider_api_links_approved": 0
+  },
+  "profiles": [
+    {
+      "official_profile_url": "https://web-new-bir-fa.yinzcam.com/blues-store",
+      "official_profile_slug": "birmingham-city-mens-team",
+      "official_profile_name_hint": "Birmingham City",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "d109cf69-a508-4fbf-8a28-1b034445c795",
+          "legacy_team_id": "openfootball:team:4ba8a0636e2ffe90d8c4",
+          "candidate_name": "Birmingham City FC",
+          "official_list_name": "Birmingham City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_club_section_search_extracted_first_team_squad_announcement_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.bcfc.com/",
+      "supporting_evidence_urls": [
+        "https://www.bcfc.com/"
+      ],
+      "scope_note": "Official club section separates Men's, Women's and Academy and carries the 2026/27 Men's First Team squad-number announcement; direct team route unavailable."
+    },
+    {
+      "official_profile_url": "https://www.bcfc.co.uk/",
+      "official_profile_slug": "bristol-city-first-team",
+      "official_profile_name_hint": "Bristol City",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "9eb5e0ef-5884-407b-b5a3-be7ee091eddf",
+          "legacy_team_id": "openfootball:team:b1e993cb4ee3e6dfe63e",
+          "candidate_name": "Bristol City FC",
+          "official_list_name": "Bristol City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_club_homepage_fetch_blocked_403_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.bcfc.co.uk/",
+      "supporting_evidence_urls": [
+        "https://www.bcfc.co.uk/teams/first-team/"
+      ],
+      "scope_note": "Official club domain identified; homepage and first-team route returned HTTP 403. URL-only blocked reference."
+    },
+    {
+      "official_profile_url": "https://www.bwfc.co.uk/squad/68",
+      "official_profile_slug": "bolton-wanderers-first-team",
+      "official_profile_name_hint": "Bolton Wanderers",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "d3a948b5-085d-4cd6-b0f1-f434f960744f",
+          "legacy_team_id": "openfootball:team:51653258d0d6e195dd3f",
+          "candidate_name": "Bolton Wanderers FC",
+          "official_list_name": "Bolton Wanderers",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_first_team_squad_page_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.bwfc.co.uk/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page heading is First Team and lists the senior squad."
+    },
+    {
+      "official_profile_url": "https://www.cafc.co.uk/taxonomy/term/2?page=2",
+      "official_profile_slug": "charlton-athletic-mens-first-team",
+      "official_profile_name_hint": "Charlton Athletic",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
+          "legacy_team_id": "openfootball:team:37fd7781c1294adbe4f9",
+          "candidate_name": "Charlton Athletic FC",
+          "official_list_name": "Charlton Athletic",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_first_team_section_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.cafc.co.uk/",
+      "supporting_evidence_urls": [
+        "https://www.cafc.co.uk/staff",
+        "https://www.cafc.co.uk/news/matchday-info-charlton-v-derby-county"
+      ],
+      "scope_note": "Official Men's First-Team news section; staff page separately distinguishes Men's First-Team Manager and Women's First-Team Head Coach."
+    },
+    {
+      "official_profile_url": "https://www.weareimps.com/squad/122",
+      "official_profile_slug": "lincoln-city-mens-team",
+      "official_profile_name_hint": "Lincoln City",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "a98fc755-4e2e-464e-818a-ca73537156a7",
+          "legacy_team_id": "openfootball:team:94442994e875b6cb2b47",
+          "candidate_name": "Lincoln City FC",
+          "official_list_name": "Lincoln City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_team_squad_page_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.weareimps.com/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page heading is Men's Team and lists the senior squad."
+    },
+    {
+      "official_profile_url": "https://www.portsmouthfc.co.uk/teams/",
+      "official_profile_slug": "portsmouth-men",
+      "official_profile_name_hint": "Portsmouth",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
+          "legacy_team_id": "openfootball:team:842aa05bb1446bb78d83",
+          "candidate_name": "Portsmouth FC",
+          "official_list_name": "Portsmouth",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_men_team_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.portsmouthfc.co.uk/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official Teams page exposes Men, Women and Academy sections and a men's squad."
+    },
+    {
+      "official_profile_url": "https://www.pnefc.net/teams/",
+      "official_profile_slug": "preston-north-end-men",
+      "official_profile_name_hint": "Preston North End",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
+          "legacy_team_id": "openfootball:team:a63f80f894a1e0a9fe00",
+          "candidate_name": "Preston North End FC",
+          "official_list_name": "Preston North End",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_men_team_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.pnefc.net/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official Teams page exposes Men, U21s, U19s and Women sections and a men's squad."
+    },
+    {
+      "official_profile_url": "https://www.qpr.co.uk/teams/",
+      "official_profile_slug": "queens-park-rangers-first-team",
+      "official_profile_name_hint": "Queens Park Rangers",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
+          "legacy_team_id": "openfootball:team:ae5f79d3630abf39e0c4",
+          "candidate_name": "Queens Park Rangers FC",
+          "official_list_name": "Queens Park Rangers",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_first_team_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.qpr.co.uk/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official Teams page separates First Team, Development Squad, Under-18s and Women and lists the First Team squad."
+    },
+    {
+      "official_profile_url": "https://www.southamptonfc.com/en/teams/mens-team",
+      "official_profile_slug": "southampton-mens-team",
+      "official_profile_name_hint": "Southampton",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
+          "legacy_team_id": "openfootball:team:75849d35315cf031b60d",
+          "candidate_name": "Southampton FC",
+          "official_list_name": "Southampton",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_team_page_title_and_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.southamptonfc.com/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page title is Men; navigation distinguishes the men's squad from women's and academy teams."
+    },
+    {
+      "official_profile_url": "https://www.stokecityfc.com/teams/",
+      "official_profile_slug": "stoke-city-first-team",
+      "official_profile_name_hint": "Stoke City",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
+          "legacy_team_id": "openfootball:team:05e131197c0757d10ec0",
+          "candidate_name": "Stoke City FC",
+          "official_list_name": "Stoke City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_first_team_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.stokecityfc.com/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official Teams page separates First Team, U21, U18 and Women and lists the senior squad."
+    },
+    {
+      "official_profile_url": "https://www.swanseacity.com/players/149",
+      "official_profile_slug": "swansea-city-players",
+      "official_profile_name_hint": "Swansea City",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
+          "legacy_team_id": "openfootball:team:e14e67fe0037cedd40e3",
+          "candidate_name": "Swansea City AFC",
+          "official_list_name": "Swansea City",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_players_page_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.swanseacity.com/",
+      "supporting_evidence_urls": [
+        "https://www.swanseacity.com/news/swansea-city-confirm-2025-26-mens-squad-numbers"
+      ],
+      "scope_note": "Official player page lists the current senior squad; supporting men's squad-number article is from 2025/26."
+    },
+    {
+      "official_profile_url": "https://www.wba.co.uk/club/club-directory",
+      "official_profile_slug": "west-bromwich-albion-club-directory",
+      "official_profile_name_hint": "West Bromwich Albion",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "3b4ce79b-25ec-4e0c-b6c7-56ecb852542a",
+          "legacy_team_id": "openfootball:team:35edaf387693b86b0d48",
+          "candidate_name": "West Bromwich Albion FC",
+          "official_list_name": "West Bromwich Albion",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_club_directory_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.wba.co.uk/",
+      "supporting_evidence_urls": [
+        "https://www.wba.co.uk/news/202627-sky-bet-championship-line-confirmed"
+      ],
+      "scope_note": "Official directory distinguishes Men's First Team Staff and Women's First Team Staff; official club news confirms 2026/27 membership."
+    },
+    {
+      "official_profile_url": "https://www.whufc.com/en/teams/mens-team",
+      "official_profile_slug": "west-ham-united-mens-team",
+      "official_profile_name_hint": "West Ham United",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "ddc8886e-7d4c-40d4-b373-83f395214a33",
+          "legacy_team_id": "openfootball:team:909f2600f84d37eceb6e",
+          "candidate_name": "West Ham United FC",
+          "official_list_name": "West Ham United",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_first_team_page_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.whufc.com/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page heading is Men's First Team."
+    },
+    {
+      "official_profile_url": "https://www.wolves.co.uk/teams/mens-first-team/",
+      "official_profile_slug": "wolverhampton-wanderers-mens-first-team",
+      "official_profile_name_hint": "Wolverhampton Wanderers",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "d10a685e-481b-47f6-a9b7-4f85fc105dc6",
+          "legacy_team_id": "openfootball:team:41b9bb7371e75f873645",
+          "candidate_name": "Wolverhampton Wanderers FC",
+          "official_list_name": "Wolverhampton Wanderers",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_first_team_page_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.wolves.co.uk/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page heading is Men's First-Team; navigation separately lists Women's First-Team, U21s and U18s."
+    },
+    {
+      "official_profile_url": "https://www.wrexhamafc.co.uk/teams/mens-team",
+      "official_profile_slug": "wrexham-afc-mens-team",
+      "official_profile_name_hint": "Wrexham",
+      "candidate_matches": [
+        {
+          "canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
+          "legacy_team_id": "openfootball:team:40b7624c10005ee6dbfd",
+          "candidate_name": "Wrexham AFC",
+          "official_list_name": "Wrexham",
+          "competition_id": "eng-championship",
+          "season_id": "eng-championship:2026-27"
+        }
+      ],
+      "match_status": "unique_candidate_match",
+      "evidence_status": "official_mens_team_page_search_extracted_2026_12_01",
+      "decision": "pending_manual_identity_and_scope_review",
+      "reference_type": "official_club_website_or_team_section",
+      "official_club_website": "https://www.wrexhamafc.co.uk/",
+      "supporting_evidence_urls": [],
+      "scope_note": "Official page heading is Men's Team; navigation separately lists Women's Team and Academy."
+    }
+  ],
+  "limitations": [
+    "All 15 profile URLs are uniquely matched to retained canonical team IDs and exact 2026/27 EFL membership decisions, but the records remain pending manual identity and scope review.",
+    "Bristol City's official club website returned HTTP 403; its URL is retained as a blocked reference only.",
+    "Birmingham City's official club platform exposed the Men's First Team squad-number announcement and Men's/Women's/Academy navigation, but the direct team route was unavailable.",
+    "Some official club pages are team directories or news sections rather than season-specific profiles; use the exact-season EFL table for membership and retain the page scope notes.",
+    "No canonical identity, gender, age-group, team-scope, country, association, legal-entity, alias, provider-link or membership decisions were created by this discovery batch."
+  ]
+}
