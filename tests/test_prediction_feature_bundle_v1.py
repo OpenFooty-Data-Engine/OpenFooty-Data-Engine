@@ -32,6 +32,8 @@ def _binding(fixture: dict, *, season_id: str | None = None) -> dict:
         "home_team_id": fixture["home_team_id"],
         "away_team_id": fixture["away_team_id"],
         "kickoff_at_utc": fixture["kickoff_at_utc"],
+        "source_id": fixture.get("source_id"),
+        "source_fixture_id": fixture.get("source_fixture_id"),
         "competition": "Premier League",
         "season": "2026/27",
     }
@@ -62,6 +64,8 @@ def test_competition_season_contract_is_schema_validated_but_scope_unverified(tm
         "home_team_id": response["fixture"]["canonical_identity"]["home_team_id"],
         "away_team_id": response["fixture"]["canonical_identity"]["away_team_id"],
         "kickoff_at_utc": response["fixture"]["kickoff"]["kickoff_at_utc"],
+        "source_id": response["fixture"]["source_identity"]["source_id"],
+        "source_fixture_id": response["fixture"]["source_identity"]["source_fixture_id"],
     }
     wrapper = {"binding": _binding(fixture), "payload": _table_ranking()}
     bundle = build_prediction_feature_bundle_v1(
