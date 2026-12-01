@@ -87,6 +87,8 @@ def test_fixture_binding_mismatch_is_not_accepted(tmp_path, monkeypatch):
         "home_team_id": response["fixture"]["canonical_identity"]["home_team_id"],
         "away_team_id": response["fixture"]["canonical_identity"]["away_team_id"],
         "kickoff_at_utc": response["fixture"]["kickoff"]["kickoff_at_utc"],
+        "source_id": response["fixture"]["source_identity"]["source_id"],
+        "source_fixture_id": response["fixture"]["source_identity"]["source_fixture_id"],
     }
     wrapper = {
         "binding": _binding(fixture, season_id="wrong-season"),
@@ -108,6 +110,8 @@ def test_non_pre_kickoff_contract_is_blocked(tmp_path, monkeypatch):
         "home_team_id": response["fixture"]["canonical_identity"]["home_team_id"],
         "away_team_id": response["fixture"]["canonical_identity"]["away_team_id"],
         "kickoff_at_utc": response["fixture"]["kickoff"]["kickoff_at_utc"],
+        "source_id": response["fixture"]["source_identity"]["source_id"],
+        "source_fixture_id": response["fixture"]["source_identity"]["source_fixture_id"],
     }
     wrapper = {
         "binding": _binding(fixture),
@@ -129,6 +133,8 @@ def test_invalid_contract_schema_is_explicit(tmp_path, monkeypatch):
         "home_team_id": response["fixture"]["canonical_identity"]["home_team_id"],
         "away_team_id": response["fixture"]["canonical_identity"]["away_team_id"],
         "kickoff_at_utc": response["fixture"]["kickoff"]["kickoff_at_utc"],
+        "source_id": response["fixture"]["source_identity"]["source_id"],
+        "source_fixture_id": response["fixture"]["source_identity"]["source_fixture_id"],
     }
     bundle = build_prediction_feature_bundle_v1(
         response,
@@ -153,6 +159,8 @@ def test_contract_directory_uses_fixture_scoped_files(tmp_path, monkeypatch):
             "home_team_id": response["fixture"]["canonical_identity"]["home_team_id"],
             "away_team_id": response["fixture"]["canonical_identity"]["away_team_id"],
             "kickoff_at_utc": response["fixture"]["kickoff"]["kickoff_at_utc"],
+        "source_id": response["fixture"]["source_identity"]["source_id"],
+        "source_fixture_id": response["fixture"]["source_identity"]["source_fixture_id"],
             "competition": "Premier League",
             "season": "2026/27",
         },
