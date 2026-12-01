@@ -148,13 +148,17 @@ def build_snapshot(
             continue
         player_id = player.get("id")
         team_id = player.get("team")
-        if not isinstance(player_id, int):
+        if not isinstance(player_id, int) or isinstance(player_id, bool):
             errors.append(f"Player row {index} has no integer id")
             continue
         if player_id in seen_player_ids:
             errors.append(f"Duplicate player id: {player_id}")
         seen_player_ids.add(player_id)
-        if not isinstance(team_id, int) or team_id not in team_summaries:
+        if (
+            not isinstance(team_id, int)
+            or isinstance(team_id, bool)
+            or team_id not in team_summaries
+        ):
             errors.append(f"Player id {player_id} has unmapped team id")
             continue
 
