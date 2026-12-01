@@ -257,11 +257,11 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         row for row in payload["canonical_teams"]
         if row["identity_status"] == "evidence_reviewed"
     ]
-    assert len(reviewed) == 120
-    assert len(payload["source_links"]) == 276
-    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 240
-    assert len(payload["alias_evidence"]) == 120
-    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 120
+    assert len(reviewed) == 138
+    assert len(payload["source_links"]) == 294
+    assert sum(row["link_status"] == "approved" for row in payload["source_links"]) == 276
+    assert len(payload["alias_evidence"]) == 138
+    assert sum(row["decision_status"] == "accepted" for row in payload["alias_evidence"]) == 138
     assert len(payload["team_competition_memberships"]) == 156
     assert all(row["membership_status"] == "confirmed" for row in payload["team_competition_memberships"])
     assert all(row["canonical_club_id"] is None for row in reviewed)
@@ -277,7 +277,7 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
         / "official_club_profile_decisions.v1.json"
     )
     decisions = json.loads(decision_path.read_text(encoding="utf-8"))
-    assert len(decisions["decisions"]) == 120
+    assert len(decisions["decisions"]) == 138
 
     bournemouth_id = "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b"
     bournemouth = next(row for row in payload["canonical_teams"] if row["canonical_team_id"] == bournemouth_id)
@@ -302,10 +302,10 @@ def test_2026_11_30_official_profile_review_snapshot_validates():
     )
     assert decisions["summary"]["provider_api_links_approved"] == 0
 
-    assert decisions["summary"]["candidates_reviewed"] == 120
-    assert decisions["summary"]["openfootball_source_links_approved"] == 120
-    assert decisions["summary"]["official_profile_source_links_approved"] == 120
-    assert decisions["summary"]["official_display_aliases_accepted"] == 120
+    assert decisions["summary"]["candidates_reviewed"] == 138
+    assert decisions["summary"]["openfootball_source_links_approved"] == 138
+    assert decisions["summary"]["official_profile_source_links_approved"] == 138
+    assert decisions["summary"]["official_display_aliases_accepted"] == 138
     assert decisions["summary"]["provider_api_links_approved"] == 0
     new_premier_league_profiles = [
         row for row in decisions["decisions"]
@@ -568,4 +568,57 @@ def test_efl_championship_2026_27_profile_review_is_sporting_club_only():
         ).read_text(encoding="utf-8")
     )
     assert [row["canonical_team_name"] for row in pending_queue["records"] if row["source_competition_id"] == "eng-championship"] == ["Bristol City FC"]
+    assert decisions["summary"]["provider_api_links_approved"] == 0
+
+
+def test_eredivisie_2026_27_profiles_preserve_official_display_variants():
+    registry = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "identity_registry.v1.snapshot.json"
+        ).read_text(encoding="utf-8")
+    )
+    decisions = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "official_club_profile_decisions.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    eredivisie = [
+        row for row in decisions["decisions"]
+        if row["competition_id"] == "nl-eredivisie"
+    ]
+    assert len(eredivisie) == 18
+    assert all(row["source_id"] == "eredivisie_official_club_profile" for row in eredivisie)
+    assert all(row["official_membership_name_match_basis"] in {"exact", "explicit_variant"} for row in eredivisie)
+    assert all(row["gender"] == "men" for row in eredivisie)
+    assert all(row["age_group"] == "senior" for row in eredivisie)
+    assert all(row["team_scope"] == "first_team" for row in eredivisie)
+    assert all(row["country_alpha2"] is None for row in eredivisie)
+    assert all(row["association_scope"] is None for row in eredivisie)
+    assert all(row["canonical_club_id"] is None for row in eredivisie)
+    assert all(row["legal_entity_name"] is None for row in eredivisie)
+    assert all(row["upstream_lineage_decision"].startswith("not_assessed") for row in eredivisie)
+    source_links = [
+        row for row in registry["source_links"]
+        if row["source_id"] == "eredivisie_official_club_profile"
+    ]
+    assert len(source_links) == 18
+    assert all(row["link_status"] == "approved" for row in source_links)
+    aliases = {
+        row["canonical_name"]: row["display_name"]
+        for row in eredivisie
+        if row["official_membership_name_match_basis"] == "explicit_variant"
+    }
+    assert aliases == {
+        "AFC Ajax": "Ajax",
+        "SBV Excelsior": "Excelsior Rotterdam",
+        "FC Twente '65": "FC Twente",
+        "Feyenoord Rotterdam": "Feyenoord",
+        "NEC": "N.E.C. Nijmegen",
+        "SC Cambuur-Leeuwarden": "SC Cambuur",
+        "SC Heerenveen": "sc Heerenveen",
+        "Telstar 1963": "Telstar",
+        "Willem II Tilburg": "Willem II",
+    }
     assert decisions["summary"]["provider_api_links_approved"] == 0
