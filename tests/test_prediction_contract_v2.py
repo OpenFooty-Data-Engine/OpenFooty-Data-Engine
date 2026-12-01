@@ -119,6 +119,13 @@ def test_schedule_freshness_limit_cannot_override_adp01():
         validate_prediction_response_v2(item)
 
 
+def test_fixture_kickoff_must_match_reviewed_schedule_evidence():
+    item = response()
+    item["fixture"]["schedule_evidence"]["kickoff_at_utc"] = "2026-11-30T20:00:00Z"
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
 def test_prediction_action_requires_approved_model_evidence():
     item = response()
     item["prediction_action_ready"] = True
