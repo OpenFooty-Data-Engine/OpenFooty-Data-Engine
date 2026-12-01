@@ -1,4 +1,10 @@
-import json\nfrom pathlib import Path\n\nimport jsonschema\n\nfrom openfooty.layer6_table_ranking import rank_standings_asof\n
+import json
+from pathlib import Path
+
+import jsonschema
+
+from openfooty.layer6_table_ranking import rank_standings_asof
+
 
 def base_reconstruction():
     return {
@@ -41,7 +47,10 @@ def test_dfl_two_club_tie_uses_direct_away_goals_when_required():
     assert rows["A"]["table_position"]==1
     assert rows["B"]["table_position"]==2
     assert rows["A"]["tie_break_status"]=="ORDERED_BY_DFL_DIRECT_COMPARISON_CRITERIA"
-    assert result["canonical_standings_eligible"] is False\n    schema=json.loads((Path(__file__).parents[1]/"contracts/table-ranking.v1.schema.json").read_text(encoding="utf-8"))\n    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)\n
+    assert result["canonical_standings_eligible"] is False
+    schema=json.loads((Path(__file__).parents[1]/"contracts/table-ranking.v1.schema.json").read_text(encoding="utf-8"))
+    jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
+
 
 def test_missing_official_rule_evidence_blocks_ranking():
     result=rank_standings_asof(base_reconstruction(),matches(),ranking_rules=None)
