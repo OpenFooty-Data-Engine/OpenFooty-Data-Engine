@@ -166,6 +166,10 @@ def _team_evidence(
                 f"{target_role} history requires fixture and result provenance"
             )
         provenance: list[dict[str, Any]] = []
+        if match.get("score_provenance") is not None:
+            score_source = dict(match["score_provenance"])
+            score_source["evidence_role"] = "model_feature_score"
+            source_rows = [*source_rows, score_source]
         for evidence_index, source in enumerate(source_rows):
             if not isinstance(source, Mapping):
                 raise HomeAwayEvidenceV2Error("history provenance rows must be objects")
@@ -183,7 +187,7 @@ def _team_evidence(
                 raise HomeAwayEvidenceV2Error(
                     "history evidence was retrieved at or after target kickoff"
                 )
-            role = "fixture" if evidence_index == 0 else "result" if evidence_index == 1 else "team_statistics"
+            role = source.get("evidence_role") or ("fixture" if evidence_index == 0 else "result" if evidence_index == 1 else "team_statistics")
             provenance.append({
                 "evidence_role": role,
                 "source_id": source_id,
@@ -209,6 +213,8 @@ def _team_evidence(
             "canonical_opponent_id": opponent_id,
             "goals_for": goals_for,
             "goals_against": goals_against,
+            "score_semantics": match.get("score_semantics") or "provider_final",
+            "score_correction": match.get("score_correction"),
             "outcome": outcome,
             "points": points,
             "source_provenance": provenance,
