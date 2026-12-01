@@ -1,0 +1,125 @@
+from copy import deepcopy
+
+import pytest
+
+from openfooty.cross_source_fixture_identity import (
+    CrossSourceFixtureIdentityError,
+    REGISTRY_VERSION,
+    validate_cross_source_fixture_identity,
+)
+
+HOME = "10000000-0000-4000-8000-000000000001"
+AWAY = "10000000-0000-4000-8000-000000000002"
+FIXTURE = "20000000-0000-4000-8000-000000000001"
+HASH_A = "a" * 64
+HASH_B = "b" * 64
+
+
+def source(source_id, fixture_id, kickoff):
+    return {
+        "source_id": source_id,
+        "source_fixture_id": fixture_id,
+        "source_competition_id": "premier-league",
+        "source_season_id": "2026",
+        "source_record_sha256": HASH_A if source_id == "11footy" else HASH_B,
+        "source_kickoff_at_utc": kickoff,
+    }
+
+
+def snapshot(status="candidate", decision="EXACT_UTC_MATCH"):
+    return {
+        "registry_version": REGISTRY_VERSION,
+        "generated_at_utc": "2026-12-02T10:00:00Z",
+        "links": [{
+            "source_a": source("11footy", "old-123", "2026-12-05T15:00:00Z"),
+            "source_b": source("openfootball_football_json", "of-456", "2026-12-05T15:00:00Z"),
+            "canonical_competition_id": "eng-pl",
+            "canonical_season_id": "eng-pl:2026-27",
+            "canonical_home_team_id": HOME,
+            "canonical_away_team_id": AWAY,
+            "kickoff_decision": decision,
+            "identity_status": status,
+            "canonical_fixture_id": None,
+            "evidence_refs": [],
+            "reviewer_id": None,
+            "reviewed_at_utc": None,
+        }],
+    }
+
+
+def test_exact_cross_source_candidate_is_valid_but_not_approved():
+    result = validate_cross_source_fixture_identity(snapshot())
+    assert result["valid"] is True
+    assert result["status_counts"]["candidate"] == 1
+    assert result["approved_canonical_fixture_count"] == 0
+
+
+def test_approved_link_requires_exact_match_canonical_id_and_review():
+    value = snapshot("approved")
+    row = value["links"][0]
+    row["canonical_fixture_id"] = FIXTURE
+    row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
+    row["reviewer_id"] = "project-review"
+    row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
+    result = validate_cross_source_fixture_identity(value)
+    assert result["approved_canonical_fixture_count"] == 1
+
+
+def test_different_source_namespaces_are_required():
+    value = snapshot()
+    value["links"][0]["source_b"]["source_id"] = "11footy"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="distinct source namespaces"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_exact_claim_rejects_different_kickoffs():
+    value = snapshot()
+    value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="equal explicit UTC instants"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_kickoff_conflict_must_remain_blocked():
+    value = snapshot("blocked", "KICKOFF_CONFLICT")
+    value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
+    assert validate_cross_source_fixture_identity(value)["status_counts"]["blocked"] == 1
+
+
+def test_conflicting_kickoff_cannot_be_approved():
+    value = snapshot("approved", "KICKOFF_CONFLICT")
+    value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
+    value["links"][0]["canonical_fixture_id"] = FIXTURE
+    value["links"][0]["evidence_refs"] = ["artifact:a"]
+    value["links"][0]["reviewer_id"] = "reviewer"
+    value["links"][0]["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="approved link requires exact kickoff"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_duplicate_source_identity_is_rejected():
+    value = snapshot()
+    value["links"].append(deepcopy(value["links"][0]))
+    with pytest.raises(CrossSourceFixtureIdentityError, match="duplicate source fixture identity"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_source_record_hash_must_be_sha256():
+    value = snapshot()
+    value["links"][0]["source_a"]["source_record_sha256"] = "not-a-hash"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="lowercase SHA-256"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_timezone_naive_kickoff_is_rejected():
+    value = snapshot()
+    value["links"][0]["source_a"]["source_kickoff_at_utc"] = "2026-12-05T15:00:00"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="explicit UTC"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_blocked_link_cannot_claim_canonical_fixture():
+    value = snapshot("blocked", "KICKOFF_CONFLICT")
+    value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
+    value["links"][0]["canonical_fixture_id"] = FIXTURE
+    with pytest.raises(CrossSourceFixtureIdentityError, match="blocked link cannot carry"):
+        validate_cross_source_fixture_identity(value)
