@@ -90,11 +90,24 @@ evidence is supplied.
 
 A generic completed/final lifecycle label is not sufficient to infer regulation
 time, extra time or penalty semantics. Source-native result type meaning must be
-preserved. For OpenLigaDB, use `resultTypeKind`; `Unknown` is not a regulation
-score, and `AfterPenalties` is a cumulative post-shootout score rather than the
-penalty-only tally. A correction or normalization is usable only when its
-lineage is retained and validated. This profile builder does not invent or
-silently apply score corrections.
+preserved. For OpenLigaDB, the profile builder never uses the raw
+`results.csv` score by itself. It requires exactly one matching
+`model_feature_match_observations.csv` row with `model_feature_status=completed`
+and an explicit `model_feature_score_json.result_type=After90Minutes`. Missing,
+ambiguous, incomplete or `Unknown` semantics exclude the result from history.
+`AfterPenalties` is a cumulative post-shootout score rather than the
+penalty-only tally.
+
+When an OpenLigaDB model-feature row carries a correction, the evidence preserves
+the correction ID, basis, source URLs, source blob hash when supplied, source
+license when supplied, verification timestamp and model-feature row hash. The
+correction must be verified before the selected fixture kickoff. If a regulation
+score is included, its home/away orientation must agree with the team-side goals.
+The app independently validates the same lineage. The engine consumes a
+verified correction; it does not invent one or silently change the source row.
+For other providers, only normalized provider-final scores or explicitly
+supported `After90Minutes` scores are eligible; unknown result semantics are
+excluded.
 
 ## Boundaries
 
