@@ -70,6 +70,8 @@ def test_missing_or_invalid_counts_remain_unknown_instead_of_becoming_zero(tmp_p
     assert result["totals"]["suspension_entries"] is None
     assert result["totals"]["players_with_injury_object"] is None
     assert result["totals"]["players_without_injury_object"] is None
+    assert result["official_comparison"]["aberdeen_positive_injury_records_correlated"] is None
+    assert result["official_comparison"]["napoli_official_callup_names_matched"] is None
     assert result["count_completeness"]["suspension_entries"] == {
         "expected_fixtures": 4,
         "observed_fixtures": 3,
