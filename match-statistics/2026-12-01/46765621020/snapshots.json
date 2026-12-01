@@ -1,0 +1,2533 @@
+{
+  "generated_at_utc": "2026-12-01T23:01:09.068827Z",
+  "qualification_provenance": {
+    "run_id": "46745065875",
+    "artifact_id": "15541675092",
+    "report_sha256": "db08ab2e568704bda7c42c25ddea3a784b1731fec6a9f8a047950ca18c11a51f",
+    "generated_at_utc": "2026-12-01T21:11:46.535749Z"
+  },
+  "fixture_statistics": [
+    {
+      "competition": "2. Bundesliga",
+      "provider_event_id": "1221780",
+      "provider_competition_id": "132906",
+      "provider_season_id": null,
+      "home_team_id": "49173",
+      "home_team": "Eintracht Braunschweig",
+      "away_team_id": "132661",
+      "away_team": "VfL Wolfsburg",
+      "kickoff_utc": "2026-11-29T12:30:00Z",
+      "lifecycle_raw": "finished",
+      "home_score": 1,
+      "away_score": 1,
+      "status": "OBSERVED",
+      "data_items": 1,
+      "periods_observed": 3,
+      "statistic_groups_observed": 21,
+      "statistic_entries": 129,
+      "unique_statistic_fields": 45,
+      "statistic_field_counts": {
+        "accurateCrosses": 3,
+        "accurateLongBalls": 3,
+        "accuratePasses": 3,
+        "aerialDuelsWon": 3,
+        "averageRating": 1,
+        "ballPossession": 3,
+        "bigChances": 3,
+        "bigChancesMissed": 3,
+        "bigChancesScored": 3,
+        "clearances": 3,
+        "cornerKicks": 3,
+        "dispossessed": 3,
+        "diveSaves": 1,
+        "duelsWonPercentage": 3,
+        "expectedGoals": 6,
+        "expectedGoalsOnTarget": 3,
+        "finalThirdEntries": 3,
+        "finalThirdPhaseStatistic": 1,
+        "fouledFinalThird": 3,
+        "fouls": 3,
+        "freeKicks": 3,
+        "goalKicks": 3,
+        "goalsPrevented": 1,
+        "groundDuelsWon": 3,
+        "highClaims": 1,
+        "injuries": 1,
+        "interceptions": 3,
+        "kilometersCoveredOutfieldPlayers": 1,
+        "numberOfSprints": 1,
+        "offsides": 3,
+        "passes": 3,
+        "recoveries": 3,
+        "saves": 6,
+        "shotsBlocked": 3,
+        "shotsInsideBox": 3,
+        "shotsOffGoal": 3,
+        "shotsOnGoal": 3,
+        "shotsOutsideBox": 3,
+        "successfulDribbles": 3,
+        "tackles": 6,
+        "tacklesWon": 3,
+        "throwIns": 3,
+        "totalShots": 6,
+        "touchesInPenaltyArea": 1,
+        "yellowCards": 3
+      },
+      "statistic_observations": [
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "ballPossession",
+          "metric_name": "Ball possession",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "30%",
+            "value": 30,
+            "total": null
+          },
+          "away": {
+            "display": "70%",
+            "value": 70,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "kilometersCoveredOutfieldPlayers",
+          "metric_name": "Distance covered by outfield players",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "101.1 km",
+            "value": 101.1,
+            "total": null
+          },
+          "away": {
+            "display": "101.2 km",
+            "value": 101.21,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.72",
+            "value": 0.72,
+            "total": null
+          },
+          "away": {
+            "display": "0.82",
+            "value": 0.82,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "bigChances",
+          "metric_name": "Big chances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          },
+          "away": {
+            "display": "17",
+            "value": 17,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "saves",
+          "metric_name": "Goalkeeper saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "numberOfSprints",
+          "metric_name": "Number of sprints",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "83",
+            "value": 83,
+            "total": null
+          },
+          "away": {
+            "display": "95",
+            "value": 95,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "cornerKicks",
+          "metric_name": "Corner kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "fouls",
+          "metric_name": "Fouls",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          },
+          "away": {
+            "display": "14",
+            "value": 14,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "passes",
+          "metric_name": "Passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "302",
+            "value": 302,
+            "total": null
+          },
+          "away": {
+            "display": "728",
+            "value": 728,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "tackles",
+          "metric_name": "Tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "20",
+            "value": 20,
+            "total": null
+          },
+          "away": {
+            "display": "21",
+            "value": 21,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "freeKicks",
+          "metric_name": "Free kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "14",
+            "value": 14,
+            "total": null
+          },
+          "away": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "yellowCards",
+          "metric_name": "Yellow cards",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "averageRating",
+          "metric_name": "Average rating",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "7.04",
+            "value": 7.04,
+            "total": null
+          },
+          "away": {
+            "display": "7.84",
+            "value": 7.84,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "injuries",
+          "metric_name": "Injuries",
+          "kind": "value",
+          "higher_is": null,
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          },
+          "away": {
+            "display": "17",
+            "value": 17,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOnGoal",
+          "metric_name": "Shots on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.72",
+            "value": 0.72,
+            "total": null
+          },
+          "away": {
+            "display": "0.82",
+            "value": 0.82,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoalsOnTarget",
+          "metric_name": "Expected goals on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1.15",
+            "value": 1.15,
+            "total": null
+          },
+          "away": {
+            "display": "0.66",
+            "value": 0.66,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOffGoal",
+          "metric_name": "Shots off target",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsBlocked",
+          "metric_name": "Blocked shots",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsInsideBox",
+          "metric_name": "Shots inside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          },
+          "away": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOutsideBox",
+          "metric_name": "Shots outside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesScored",
+          "metric_name": "Big chances scored",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesMissed",
+          "metric_name": "Big chances missed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "touchesInPenaltyArea",
+          "metric_name": "Touches in penalty area",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "18",
+            "value": 18,
+            "total": null
+          },
+          "away": {
+            "display": "37",
+            "value": 37,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "fouledFinalThird",
+          "metric_name": "Fouled in final third",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "offsides",
+          "metric_name": "Offsides",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accuratePasses",
+          "metric_name": "Accurate passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "220",
+            "value": 220,
+            "total": null
+          },
+          "away": {
+            "display": "635",
+            "value": 635,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "throwIns",
+          "metric_name": "Throw-ins",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "14",
+            "value": 14,
+            "total": null
+          },
+          "away": {
+            "display": "16",
+            "value": 16,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "finalThirdEntries",
+          "metric_name": "Final third entries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "36",
+            "value": 36,
+            "total": null
+          },
+          "away": {
+            "display": "99",
+            "value": 99,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "finalThirdPhaseStatistic",
+          "metric_name": "Final third phase",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "50/81 (62%)",
+            "value": 50,
+            "total": 81
+          },
+          "away": {
+            "display": "170/222 (77%)",
+            "value": 170,
+            "total": 222
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateLongBalls",
+          "metric_name": "Long balls",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "13/52 (25%)",
+            "value": 13,
+            "total": 52
+          },
+          "away": {
+            "display": "28/59 (47%)",
+            "value": 28,
+            "total": 59
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateCrosses",
+          "metric_name": "Crosses",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "2/14 (14%)",
+            "value": 2,
+            "total": 14
+          },
+          "away": {
+            "display": "3/16 (19%)",
+            "value": 3,
+            "total": 16
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "duelsWonPercentage",
+          "metric_name": "Duels",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "44%",
+            "value": 44,
+            "total": null
+          },
+          "away": {
+            "display": "56%",
+            "value": 56,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "dispossessed",
+          "metric_name": "Dispossessed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "groundDuelsWon",
+          "metric_name": "Ground duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "39/78 (50%)",
+            "value": 39,
+            "total": 78
+          },
+          "away": {
+            "display": "39/78 (50%)",
+            "value": 39,
+            "total": 78
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "aerialDuelsWon",
+          "metric_name": "Aerial duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "6/24 (25%)",
+            "value": 6,
+            "total": 24
+          },
+          "away": {
+            "display": "18/24 (75%)",
+            "value": 18,
+            "total": 24
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "successfulDribbles",
+          "metric_name": "Dribbles",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "5/16 (31%)",
+            "value": 5,
+            "total": 16
+          },
+          "away": {
+            "display": "11/25 (44%)",
+            "value": 11,
+            "total": 25
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tacklesWon",
+          "metric_name": "Tackles won",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "70%",
+            "value": 14,
+            "total": 20
+          },
+          "away": {
+            "display": "67%",
+            "value": 14,
+            "total": 21
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tackles",
+          "metric_name": "Total tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "20",
+            "value": 20,
+            "total": null
+          },
+          "away": {
+            "display": "21",
+            "value": 21,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "interceptions",
+          "metric_name": "Interceptions",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "recoveries",
+          "metric_name": "Recoveries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "60",
+            "value": 60,
+            "total": null
+          },
+          "away": {
+            "display": "57",
+            "value": 57,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "clearances",
+          "metric_name": "Clearances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "26",
+            "value": 26,
+            "total": null
+          },
+          "away": {
+            "display": "22",
+            "value": 22,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "saves",
+          "metric_name": "Total saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "goalsPrevented",
+          "metric_name": "Goals prevented",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "-0.34",
+            "value": -0.3379,
+            "total": null
+          },
+          "away": {
+            "display": "0.15",
+            "value": 0.1498,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "diveSaves",
+          "metric_name": "Big saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "highClaims",
+          "metric_name": "High claims",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "all",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "goalKicks",
+          "metric_name": "Goal kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "ballPossession",
+          "metric_name": "Ball possession",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "28%",
+            "value": 28,
+            "total": null
+          },
+          "away": {
+            "display": "72%",
+            "value": 72,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.05",
+            "value": 0.05,
+            "total": null
+          },
+          "away": {
+            "display": "0.53",
+            "value": 0.53,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "bigChances",
+          "metric_name": "Big chances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "12",
+            "value": 12,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "saves",
+          "metric_name": "Goalkeeper saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "cornerKicks",
+          "metric_name": "Corner kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "fouls",
+          "metric_name": "Fouls",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "passes",
+          "metric_name": "Passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "149",
+            "value": 149,
+            "total": null
+          },
+          "away": {
+            "display": "389",
+            "value": 389,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "tackles",
+          "metric_name": "Tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          },
+          "away": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "freeKicks",
+          "metric_name": "Free kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "yellowCards",
+          "metric_name": "Yellow cards",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "12",
+            "value": 12,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOnGoal",
+          "metric_name": "Shots on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.05",
+            "value": 0.05,
+            "total": null
+          },
+          "away": {
+            "display": "0.53",
+            "value": 0.53,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoalsOnTarget",
+          "metric_name": "Expected goals on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.00",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "0.07",
+            "value": 0.07,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOffGoal",
+          "metric_name": "Shots off target",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "7",
+            "value": 7,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsBlocked",
+          "metric_name": "Blocked shots",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsInsideBox",
+          "metric_name": "Shots inside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOutsideBox",
+          "metric_name": "Shots outside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesScored",
+          "metric_name": "Big chances scored",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesMissed",
+          "metric_name": "Big chances missed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "fouledFinalThird",
+          "metric_name": "Fouled in final third",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "offsides",
+          "metric_name": "Offsides",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accuratePasses",
+          "metric_name": "Accurate passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "105",
+            "value": 105,
+            "total": null
+          },
+          "away": {
+            "display": "340",
+            "value": 340,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "throwIns",
+          "metric_name": "Throw-ins",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          },
+          "away": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "finalThirdEntries",
+          "metric_name": "Final third entries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "12",
+            "value": 12,
+            "total": null
+          },
+          "away": {
+            "display": "47",
+            "value": 47,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateLongBalls",
+          "metric_name": "Long balls",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "5/26 (19%)",
+            "value": 5,
+            "total": 26
+          },
+          "away": {
+            "display": "8/22 (36%)",
+            "value": 8,
+            "total": 22
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateCrosses",
+          "metric_name": "Crosses",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "1/7 (14%)",
+            "value": 1,
+            "total": 7
+          },
+          "away": {
+            "display": "3/6 (50%)",
+            "value": 3,
+            "total": 6
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "duelsWonPercentage",
+          "metric_name": "Duels",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "44%",
+            "value": 44,
+            "total": null
+          },
+          "away": {
+            "display": "56%",
+            "value": 56,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "dispossessed",
+          "metric_name": "Dispossessed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "groundDuelsWon",
+          "metric_name": "Ground duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "18/35 (51%)",
+            "value": 18,
+            "total": 35
+          },
+          "away": {
+            "display": "17/35 (49%)",
+            "value": 17,
+            "total": 35
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "aerialDuelsWon",
+          "metric_name": "Aerial duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "2/10 (20%)",
+            "value": 2,
+            "total": 10
+          },
+          "away": {
+            "display": "8/10 (80%)",
+            "value": 8,
+            "total": 10
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "successfulDribbles",
+          "metric_name": "Dribbles",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "3/7 (43%)",
+            "value": 3,
+            "total": 7
+          },
+          "away": {
+            "display": "4/11 (36%)",
+            "value": 4,
+            "total": 11
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tacklesWon",
+          "metric_name": "Tackles won",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "70%",
+            "value": 7,
+            "total": 10
+          },
+          "away": {
+            "display": "56%",
+            "value": 5,
+            "total": 9
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tackles",
+          "metric_name": "Total tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          },
+          "away": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "interceptions",
+          "metric_name": "Interceptions",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "recoveries",
+          "metric_name": "Recoveries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "30",
+            "value": 30,
+            "total": null
+          },
+          "away": {
+            "display": "32",
+            "value": 32,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "clearances",
+          "metric_name": "Clearances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          },
+          "away": {
+            "display": "11",
+            "value": 11,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "saves",
+          "metric_name": "Total saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period1",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "goalKicks",
+          "metric_name": "Goal kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "ballPossession",
+          "metric_name": "Ball possession",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "32%",
+            "value": 32,
+            "total": null
+          },
+          "away": {
+            "display": "68%",
+            "value": 68,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.67",
+            "value": 0.67,
+            "total": null
+          },
+          "away": {
+            "display": "0.28",
+            "value": 0.28,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "bigChances",
+          "metric_name": "Big chances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          },
+          "away": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "saves",
+          "metric_name": "Goalkeeper saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "cornerKicks",
+          "metric_name": "Corner kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "fouls",
+          "metric_name": "Fouls",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "passes",
+          "metric_name": "Passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "153",
+            "value": 153,
+            "total": null
+          },
+          "away": {
+            "display": "339",
+            "value": 339,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "tackles",
+          "metric_name": "Tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          },
+          "away": {
+            "display": "12",
+            "value": 12,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "freeKicks",
+          "metric_name": "Free kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "9",
+            "value": 9,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "matchOverview",
+          "group_name": "Match overview",
+          "metric_key": "yellowCards",
+          "metric_name": "Yellow cards",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "totalShots",
+          "metric_name": "Total shots",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          },
+          "away": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOnGoal",
+          "metric_name": "Shots on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoals",
+          "metric_name": "Expected goals",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "0.67",
+            "value": 0.67,
+            "total": null
+          },
+          "away": {
+            "display": "0.28",
+            "value": 0.28,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "expectedGoalsOnTarget",
+          "metric_name": "Expected goals on target",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1.15",
+            "value": 1.15,
+            "total": null
+          },
+          "away": {
+            "display": "0.59",
+            "value": 0.59,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOffGoal",
+          "metric_name": "Shots off target",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsBlocked",
+          "metric_name": "Blocked shots",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsInsideBox",
+          "metric_name": "Shots inside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "shots",
+          "group_name": "Shots",
+          "metric_key": "shotsOutsideBox",
+          "metric_name": "Shots outside box",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesScored",
+          "metric_name": "Big chances scored",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "bigChancesMissed",
+          "metric_name": "Big chances missed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "0",
+            "value": 0,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "fouledFinalThird",
+          "metric_name": "Fouled in final third",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "attack",
+          "group_name": "Attack",
+          "metric_key": "offsides",
+          "metric_name": "Offsides",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accuratePasses",
+          "metric_name": "Accurate passes",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "115",
+            "value": 115,
+            "total": null
+          },
+          "away": {
+            "display": "295",
+            "value": 295,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "throwIns",
+          "metric_name": "Throw-ins",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "8",
+            "value": 8,
+            "total": null
+          },
+          "away": {
+            "display": "6",
+            "value": 6,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "finalThirdEntries",
+          "metric_name": "Final third entries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "24",
+            "value": 24,
+            "total": null
+          },
+          "away": {
+            "display": "52",
+            "value": 52,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateLongBalls",
+          "metric_name": "Long balls",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "8/26 (31%)",
+            "value": 8,
+            "total": 26
+          },
+          "away": {
+            "display": "20/37 (54%)",
+            "value": 20,
+            "total": 37
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "passes",
+          "group_name": "Passes",
+          "metric_key": "accurateCrosses",
+          "metric_name": "Crosses",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "1/7 (14%)",
+            "value": 1,
+            "total": 7
+          },
+          "away": {
+            "display": "0/10 (0%)",
+            "value": 0,
+            "total": 10
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "duelsWonPercentage",
+          "metric_name": "Duels",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "44%",
+            "value": 44,
+            "total": null
+          },
+          "away": {
+            "display": "56%",
+            "value": 56,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "dispossessed",
+          "metric_name": "Dispossessed",
+          "kind": "value",
+          "higher_is": "worse",
+          "home": {
+            "display": "5",
+            "value": 5,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "groundDuelsWon",
+          "metric_name": "Ground duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "21/43 (49%)",
+            "value": 21,
+            "total": 43
+          },
+          "away": {
+            "display": "22/43 (51%)",
+            "value": 22,
+            "total": 43
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "aerialDuelsWon",
+          "metric_name": "Aerial duels",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "4/14 (29%)",
+            "value": 4,
+            "total": 14
+          },
+          "away": {
+            "display": "10/14 (71%)",
+            "value": 10,
+            "total": 14
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "duels",
+          "group_name": "Duels",
+          "metric_key": "successfulDribbles",
+          "metric_name": "Dribbles",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "2/9 (22%)",
+            "value": 2,
+            "total": 9
+          },
+          "away": {
+            "display": "7/14 (50%)",
+            "value": 7,
+            "total": 14
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tacklesWon",
+          "metric_name": "Tackles won",
+          "kind": "ratio",
+          "higher_is": "better",
+          "home": {
+            "display": "70%",
+            "value": 7,
+            "total": 10
+          },
+          "away": {
+            "display": "75%",
+            "value": 9,
+            "total": 12
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "tackles",
+          "metric_name": "Total tackles",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "10",
+            "value": 10,
+            "total": null
+          },
+          "away": {
+            "display": "12",
+            "value": 12,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "interceptions",
+          "metric_name": "Interceptions",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "2",
+            "value": 2,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "recoveries",
+          "metric_name": "Recoveries",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "30",
+            "value": 30,
+            "total": null
+          },
+          "away": {
+            "display": "25",
+            "value": 25,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "defending",
+          "group_name": "Defending",
+          "metric_key": "clearances",
+          "metric_name": "Clearances",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "17",
+            "value": 17,
+            "total": null
+          },
+          "away": {
+            "display": "11",
+            "value": 11,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "saves",
+          "metric_name": "Total saves",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "3",
+            "value": 3,
+            "total": null
+          }
+        },
+        {
+          "period": "period2",
+          "group_key": "goalkeeping",
+          "group_name": "Goalkeeping",
+          "metric_key": "goalKicks",
+          "metric_name": "Goal kicks",
+          "kind": "value",
+          "higher_is": "better",
+          "home": {
+            "display": "1",
+            "value": 1,
+            "total": null
+          },
+          "away": {
+            "display": "4",
+            "value": 4,
+            "total": null
+          }
+        }
+      ],
+      "team_ids_in_statistics": [],
+      "source": null
+    }
+  ]
+}
