@@ -174,6 +174,21 @@ def test_correction_lineage_is_preserved_and_regulation_score_orientation_is_che
     with pytest.raises(HomeAwayEvidenceV2Error, match="contradicts team-side score"):
         build(home=bad)
 
+
+def test_source_updates_at_or_after_target_kickoff_are_rejected():
+    target_fixture = target()
+    target_fixture["source_updated_at_utc"] = "2026-12-01T00:00:00Z"
+    with pytest.raises(HomeAwayEvidenceV2Error, match="source was updated"):
+        build_home_away_performance_evidence_v2(
+            target_fixture, profile(HOME), profile(AWAY),
+            history_season_ids=[CURRENT, PREVIOUS], previous_season_id=PREVIOUS,
+        )
+
+    home = profile(HOME)
+    home["recent_matches"][0]["source_provenance"][0]["source_updated_at_utc"] = "2026-12-01T00:00:00Z"
+    with pytest.raises(HomeAwayEvidenceV2Error, match="source evidence was updated"):
+        build(home=home)
+
 def test_previous_season_must_be_explicit_and_match_active_scope():
     with pytest.raises(HomeAwayEvidenceV2Error, match="inconsistent"):
         build(history_season_ids=[CURRENT, "eng-pl:2024-25"], previous_season_id=PREVIOUS)
