@@ -30,7 +30,7 @@
     "link": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_a", "source_b", "canonical_competition_id", "canonical_season_id", "canonical_home_team_id", "canonical_away_team_id", "kickoff_decision", "identity_status", "canonical_fixture_id", "evidence_refs", "reviewer_id", "reviewed_at_utc"],
+      "required": ["source_a", "source_b", "canonical_competition_id", "canonical_season_id", "canonical_home_team_id", "canonical_away_team_id", "kickoff_decision", "identity_status", "canonical_fixture_id", "evidence_refs", "reviewer_ids", "reviewed_at_utc"],
       "properties": {
         "source_a": {"$ref": "#/$defs/source"},
         "source_b": {"$ref": "#/$defs/source"},
@@ -42,7 +42,7 @@
         "identity_status": {"enum": ["candidate", "approved", "blocked"]},
         "canonical_fixture_id": {"oneOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
         "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
-        "reviewer_id": {"type": ["string", "null"]},
+        "reviewer_ids": {"oneOf": [{"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}, {"type": "null"}]},
         "reviewed_at_utc": {"oneOf": [{"$ref": "#/$defs/utc"}, {"type": "null"}]}
       }
     }

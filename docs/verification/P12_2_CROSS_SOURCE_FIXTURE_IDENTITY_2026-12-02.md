@@ -12,8 +12,8 @@ This contract adds an explicit relationship between two source records and a can
 
 Each link retains both source namespaces, source fixture IDs, source competition/season IDs, raw record SHA-256 hashes and source-reported UTC kickoff values. It also carries the independently established canonical competition, season and ordered home/away team UUIDs.
 
-- `candidate`: exact explicit UTC kickoff match; no canonical fixture UUID, reviewer or approval timestamp.
-- `approved`: exact UTC kickoff match plus canonical fixture UUID, evidence references, reviewer and UTC review timestamp.
+- `candidate`: exact explicit UTC kickoff match; no canonical fixture UUID, reviewer identities or approval timestamp.
+- `approved`: exact UTC kickoff match plus canonical fixture UUID, evidence references, two distinct reviewers and UTC review timestamp.
 - `blocked`: kickoff conflict or unverifiable kickoff; no canonical fixture UUID or review metadata.
 - Source keys are unique across the registry. One source-native ID is never treated as the other source's ID.
 - Reversed home/away order is not equivalent.
@@ -39,3 +39,8 @@ The retained 11footy snapshot was retrieved 24 November and its latest played fi
 ## App integration required before consumption
 
 The app must validate the selected OpenFootball response using P11 as before, then separately validate the SoS source-native identity against an approved cross-source link whose canonical fixture/team/scope/kickoff tuple exactly matches the selected canonical fixture. Candidate, blocked, stale, missing, duplicate or hash-mismatched links remain ineligible. Until that consumer integration and registry review exist, no SoS payload may become feature-eligible through this contract.
+
+
+## Review-control alignment
+
+Approved links require **two distinct reviewer identities**, evidence references and a UTC review timestamp. A single reviewer, duplicate reviewer identity or missing review evidence cannot approve a canonical fixture relationship. This preserves the project's existing two-person canonical identity review control; the validator never performs the approval itself.
