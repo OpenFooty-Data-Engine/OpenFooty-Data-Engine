@@ -85,7 +85,14 @@ def _source_schedule_kickoff_conflict(
     schedule: dict[str, Any],
     schedule_kickoff_utc: str | None,
 ) -> bool:
-    for field in ("kickoff_date", "kickoff_time_local", "kickoff_timezone"):
+    source_kickoff_utc, _ = _kickoff_utc(fixture)
+    if schedule_kickoff_utc and source_kickoff_utc:
+        return source_kickoff_utc != schedule_kickoff_utc
+
+    # If either side lacks enough timezone evidence for UTC comparison, compare
+    # only the local fields both sources actually supplied. Missing values are
+    # not guessed; a complete authoritative schedule may supply the timezone.
+    for field in ("kickoff_date", "kickoff_time_local"):
         source_value = fixture.get(field)
         schedule_value = schedule.get(field)
         if (
@@ -94,10 +101,14 @@ def _source_schedule_kickoff_conflict(
             and source_value.strip() != schedule_value.strip()
         ):
             return True
-    if schedule_kickoff_utc:
-        source_kickoff_utc, _ = _kickoff_utc(fixture)
-        if source_kickoff_utc and source_kickoff_utc != schedule_kickoff_utc:
-            return True
+    source_timezone = fixture.get("kickoff_timezone")
+    schedule_timezone = schedule.get("kickoff_timezone")
+    if (
+        isinstance(source_timezone, str) and source_timezone.strip()
+        and isinstance(schedule_timezone, str) and schedule_timezone.strip()
+        and source_timezone.strip() != schedule_timezone.strip()
+    ):
+        return True
     return False
 
 
