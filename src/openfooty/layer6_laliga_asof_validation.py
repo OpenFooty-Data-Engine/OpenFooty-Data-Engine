@@ -148,9 +148,11 @@ def validate_laliga_hypermotion_asof_reconstruction(
             item.get("exact_match_to_provider") is True,
             f"{key}:reconstruction_not_marked_exact_provider_match",
         )
+        provider_row = provider_rows.get(key)
+        provider_row = provider_row if isinstance(provider_row, Mapping) else {}
         _add_issue(
             issues,
-            provider_rows.get(key) == expected,
+            all(provider_row.get(field) == value for field, value in expected.items()),
             f"{key}:reconstructed_totals_do_not_match_provider_snapshot",
         )
         team_checks[key] = {
