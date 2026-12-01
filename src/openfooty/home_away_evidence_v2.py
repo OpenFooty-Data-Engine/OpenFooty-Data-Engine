@@ -374,6 +374,11 @@ def validate_home_away_performance_evidence_v2(
                 corrected_at = _instant(match["score_correction"]["verified_at_utc"], "score correction verification")
                 if corrected_at >= target_kickoff:
                     raise HomeAwayEvidenceV2Error("score correction was verified at or after target kickoff")
+                regulation_score = match["score_correction"].get("regulation_score")
+                if regulation_score is not None:
+                    expected_pair = (regulation_score[0], regulation_score[1]) if match["venue"] == "home" else (regulation_score[1], regulation_score[0])
+                    if expected_pair != (match["goals_for"], match["goals_against"]):
+                        raise HomeAwayEvidenceV2Error("corrected regulation score contradicts team-side score")
         if team["home_venue"] != _summary([row for row in matches if row["venue"] == "home"]):
             raise HomeAwayEvidenceV2Error(f"{side} home venue summary contradicts match evidence")
         if team["away_venue"] != _summary([row for row in matches if row["venue"] == "away"]):
