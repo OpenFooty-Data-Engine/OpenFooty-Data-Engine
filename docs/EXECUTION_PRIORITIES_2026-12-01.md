@@ -234,6 +234,17 @@ Merged corrections:
 6. Reuse existing producers/consumers only. No direct provider fallback, duplicate calculation, fuzzy ID matching, imputation or fabricated approval.
 7. Keep fixture volume unrestricted and do not initiate natural collection solely to pass technical gates. Preserve model weights, TVD, feature formulas, ten-match history and 60/40 recency policy.
 
+### P12 implementation status — 2 December 2026
+
+- **P12.1 export:** app read-only CockroachDB export succeeded in workflow run [#46771807843](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46771807843): 4 leagues, 7 seasons, 168 provider links and 3 legacy approval-audit rows. The separate app-to-engine review queue has 3 competition and 3 current-season candidates. The 3 legacy audit rows are competition-only and lack reviewer identities; there are no season approval-audit rows. La Liga 2 and the three 2025/26 app seasons remain unmapped. The approved crosswalk remains empty.
+- **P12.1 approval gate:** app PR #708 enforces two distinct reviewer identities, evidence references and an explicit UTC review timestamp for approved competition/season mappings. The pinned crosswalk blob was refreshed.
+- **P12.2 identity bridge:** engine PR #1108 and app PR #698 added the additive cross-source fixture identity schema/consumer while preserving P11 exact same-source checks. Engine/app PRs #1109/#699 added two-person review. Engine PR #1112 and app PR #708 reject whitespace-normalized duplicate reviewer identities. Retained fixture comparison remains 329 exact candidates and 51 kickoff conflicts; none is approved.
+- **P12.3 team candidates:** engine PR #1110 added 20 current-season 11footy EPL team-link candidates. All remain unapproved; the retained source snapshot is stale and no 2025/26 membership is inferred.
+- **P12.4 freshness:** app PR #701 enforces ADP-01's 24-hour maximum across selected fixture, schedule, SoS target and historical/opponent provenance. The selected v2 source-record hash must match the bundle-bound cross-source registry.
+- **P12.5 wrappers:** all four contract entries continue to be published with explicit `NOT_SUPPLIED`/blocked states when payloads are absent. No feature values or wrapper evidence are fabricated. Actual fixture-scoped payload delivery remains blocked by identity/scope/history evidence gaps.
+- **P12.6 bundle integration:** engine PR #1111 embeds the cross-source registry in the bundle hash; app PR #702 validates and consumes only that bundle-bound registry and its contract payloads. The committed registry has zero links, intentionally.
+- **Current status:** the engine bundle and app consumer are technically coordinated, but no fixture meets the full P12 acceptance gate. No natural collection, provider write, approval, prediction, training, ledger write or model-setting change was performed.
+
 **Acceptance:** at least one existing retained fixture has fully reviewed, fixture-bound contract wrappers that pass the engine bundle and app validators. Until then, the app continues to block standard prediction.
 
 ## Current project-wide blockers
