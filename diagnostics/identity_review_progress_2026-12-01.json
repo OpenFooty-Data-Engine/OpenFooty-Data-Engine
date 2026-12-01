@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-01T15:32:00Z",
+  "generated_at_utc": "2026-12-01T15:55:00Z",
   "scope": "OpenFootball 2026/27 identity registry; evidence review only",
   "totals": {
     "canonical_teams": 156,
-    "evidence_reviewed": 106,
-    "evidence_pending": 50,
+    "evidence_reviewed": 120,
+    "evidence_pending": 36,
     "official_memberships_confirmed": 156,
-    "openfootball_source_links_approved": 106,
-    "official_profile_source_links_approved": 106,
-    "official_display_aliases_accepted": 106,
+    "openfootball_source_links_approved": 120,
+    "official_profile_source_links_approved": 120,
+    "official_display_aliases_accepted": 120,
     "provider_api_links_approved": 0,
     "legal_entity_identities_created": 0,
     "association_scope_values_populated": 0
@@ -21,10 +21,10 @@
     "es-laliga": 20,
     "it-serie-a": 20,
     "pt-primeira-liga": 1,
-    "eng-championship": 9
+    "eng-championship": 23
   },
   "pending_by_competition": {
-    "eng-championship": 15,
+    "eng-championship": 1,
     "nl-eredivisie": 18,
     "pt-primeira-liga": 17
   },
@@ -51,12 +51,12 @@
   },
   "championship_batch": {
     "season": "2026/27",
-    "teams_reviewed": 9,
+    "teams_reviewed": 23,
     "teams_in_scope": 24,
-    "pending_for_profile_evidence": 15,
+    "pending_for_profile_evidence": 1,
     "official_competition_url": "https://www.efl.com/competitions/efl-championship/",
     "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
-    "note": "Nine unique official EFL profile references were individually reviewed; the other fifteen clubs remain pending because no unique official profile reference is currently attached to their candidate rows."
+    "note": "Twenty-three Championship sporting-club identities are now evidence reviewed. Bristol City remains pending because its official club website and first-team route returned HTTP 403."
   },
   "championship_profile_reference_discovery": {
     "season": "2026/27",
