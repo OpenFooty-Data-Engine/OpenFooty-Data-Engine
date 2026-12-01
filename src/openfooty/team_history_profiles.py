@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import datetime
 from math import isfinite
+import re
 from typing import Any
 
 from .identity_registry import validate_identity_registry_snapshot
@@ -16,6 +17,27 @@ from .prediction_data_adapter import _kickoff_utc, _provenance
 
 PROFILE_VERSION = "openfooty-canonical-team-history-profile-v1"
 MINIMUM_HISTORY_MATCHES = 10
+
+
+def _history_provenance(row: dict[str, str]) -> dict[str, Any] | None:
+    """Require stable source identity, HTTPS location, retrieval time and row hash."""
+    provenance = _provenance(row)
+    record_hash = (row.get("record_hash") or "").strip().lower()
+    source_record_id = (row.get("source_record_id") or "").strip()
+    source_url = (row.get("source_url") or "").strip()
+    if (
+        provenance is None
+        or not source_record_id
+        or not source_url.startswith("https://")
+        or not re.fullmatch(r"[0-9a-f]{64}", record_hash)
+    ):
+        return None
+    return {
+        **provenance,
+        "record_hash": record_hash,
+        "payload_sha256": (row.get("payload_sha256") or "").strip() or None,
+        "raw_evidence_ref": (row.get("raw_evidence_ref") or row.get("correction_ref") or "").strip() or None,
+    }
 
 
 def _approved_links(registry: dict[str, Any]) -> dict[tuple[str, str, str, str], list[str]]:
@@ -132,8 +154,8 @@ def build_team_history_profile(
         result = matching_results[0]
         if (result.get("result_status") or "").strip().casefold() not in {"final", "completed", "finished", "ft"}:
             continue
-        result_provenance = _provenance(result)
-        fixture_provenance = _provenance(fixture)
+        result_provenance = _history_provenance(result)
+        fixture_provenance = _history_provenance(fixture)
         if result_provenance is None or fixture_provenance is None:
             diagnostics.append("history_result_or_fixture_provenance_missing")
             continue
@@ -164,7 +186,7 @@ def build_team_history_profile(
                 invalid.append({"field": "history.statistics", "reason": f"Invalid statistic value for fixture {fixture_id}."})
                 continue
             stat_name = (stat.get("statistic") or "").strip()
-            provenance = _provenance(stat)
+            provenance = _history_provenance(stat)
             if not stat_name or provenance is None:
                 diagnostics.append("history_statistic_provenance_or_name_missing")
                 continue
