@@ -1,3 +1,17 @@
+## 2 December 2026 — Layer 8 technical controls completed
+
+- **P7 — Player availability (Layer 8): TECHNICAL CONTROLS COMPLETE for retained evidence scope; data coverage and feature readiness remain PARTIAL.**
+- Reused existing FPL snapshot collector, pre-kickoff consumer, availability timeline, DataSportsAPI aggregate audit, role/importance evidence contract and player-impact readiness builder.
+- Merged fixes: PR #1098 aligned raw status/chance vocabularies; PR #1099 preserved missing counts instead of defaulting to zero; PR #1100 rejected boolean team/player IDs and boolean chance values.
+- Retained evidence: five FPL snapshots, 675 unique players, 3,371 records, 275 latest missing news timestamps; four DataSportsAPI team/fixture audits across four competitions, 118 squad records, 17 injury objects, 101 without, zero suspension entries.
+- Remaining blockers: FPL EPL-only scope; selected four-team DataSportsAPI sample; missing news timestamps; unreported missing-chance count; canonical player/team/season mapping gaps; no official tactical-role join; no validated expected-minutes, replacement-adjusted or prospective player-impact method; suspension completeness and upstream lineage unresolved.
+- Validation on OpenFooty main `29a7483a2bec7fce8c1f03a5e660f2b8dbc46cb8`: 1,655 tests, 87 subtests and Ruff passed.
+- 5% model weight unchanged; no score, feature activation, training or prediction. No new player-availability source collection or snapshot write was initiated.
+- Detailed evidence: [Layer 8 technical completion review](verification/LAYER8_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md).
+- **Next priority: P8 — App feature adapter and standard readiness.**
+
+---
+
 ## 2 December 2026 — Layer 7 technical completion
 
 - **P6 — Match statistics (Layer 7): TECHNICAL PIPELINE COMPLETE for retained offline evidence scope.** This is not metric approval or model readiness.

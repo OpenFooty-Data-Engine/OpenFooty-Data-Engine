@@ -111,13 +111,35 @@ Completed technical work already present on main:
 
 ### P7 — Player availability (Layer 8)
 
-1. Keep injury, suspension, squad registration, predicted lineup, confirmed XI and bench as separate evidence types.
-2. Preserve unknown/stale states; absence of a record is not proof of availability.
-3. Expand team coverage and validate timestamps against kickoff.
-4. Require player identity, source provenance and explicit status semantics before calculating impact.
-5. Keep player-impact scoring blocked until evidence is sufficiently complete and validated.
+**Technical status: COMPLETE for the retained evidence scope. Data coverage and player-impact readiness remain PARTIAL; the 5% feature remains inactive.**
 
-**Acceptance:** player availability is timestamped, identity-resolved, status-specific and demonstrably known before kickoff.
+Existing implementation verified and retained:
+
+- The FPL collector stores minimal availability metadata with provider-scoped player/team IDs, raw status codes, chance values, news timestamps, season minutes/starts and payload/snapshot hashes. Names and free-text injury news are excluded.
+- The FPL consumer selects the latest integrity-verified snapshot retrieved strictly before target kickoff, requires exact one-to-one canonical-team mapping, reports caller-defined freshness, and supports the Premier League only. Unsupported competitions fail closed.
+- The Layer 8 timeline records adjacent status/chance/timestamp/participation changes and counts missing, invalid and future timestamps without imputing values.
+- The DataSportsAPI audit preserves injury-object, null-object, official call-up, team-news and suspension evidence as distinct categories. Null injury objects remain unknown; call-up absence is not proof of injury; zero suspension entries do not establish completeness.
+- The role/importance contract requires provider-scoped player identity, approved canonical team/season mapping, source-backed roster/tactical-role distinction, pre-kickoff timestamps, validated performance metric semantics, same-team/season/role replacement evidence and prospective multi-round validation.
+- The player-impact readiness builder explicitly blocks scoring, training and prediction until the evidence requirements pass.
+
+Technical corrections merged:
+- [PR #1098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1098): aligned the timeline's status/chance vocabulary with the FPL adapter, including valid raw status code `n`.
+- [PR #1099](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1099): removed silent zero defaults for missing squad, injury, suspension and official-comparison counts; totals are now emitted only when all fixture counts are valid and complete, with explicit completeness summaries.
+- [PR #1100](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1100): rejects booleans where integer IDs or chance values are required, avoiding Python's `bool`-is-an-`int` equivalence.
+
+**Acceptance:** retained observations are source-scoped, timestamp-checked, status-preserving and fail-closed; missing/stale evidence remains unknown; the system does not generate an unvalidated player-impact score. Main CI for commit `29a7483a2bec7fce8c1f03a5e660f2b8dbc46cb8` passed 1,655 tests, 87 subtests and Ruff.
+
+**Remaining evidence limitations (not hidden by technical completion):**
+
+- Five retained FPL snapshots cover the Premier League only: 675 unique players and 3,371 records. The latest snapshot has 275 missing news timestamps.
+- Four selected DataSportsAPI team/fixture audits cover four teams across four competitions: 118 squad records, 17 with injury objects, 101 without injury objects and zero suspension entries. This is not broad competition coverage.
+- The retained readiness report does not provide a missing-chance count; it remains unreported rather than assumed zero.
+- Approved player-to-canonical-team/season mappings and official match-specific tactical-role joins are not available across the retained evidence.
+- Expected minutes, player importance, replacement-adjusted impact and prospective player-to-team outcome impact remain unvalidated.
+- Suspension completeness and upstream provider independence remain unresolved.
+- No player-impact score or Layer 8 feature has been activated. The existing 5% weight is unchanged.
+
+**Evidence:** [Layer 8 technical completion review](verification/LAYER8_TECHNICAL_COMPLETION_REVIEW_2026-12-02.md), [availability timeline](../data/verification/layer8_availability_timeline_2026-11-30.json), [player-impact readiness](../data/verification/layer8_player_impact_readiness_2026-11-30.json), [role/importance contract](../data/verification/layer8_role_importance_contract_2026-12-01.json).
 
 ### P8 — App feature adapter and standard readiness
 
