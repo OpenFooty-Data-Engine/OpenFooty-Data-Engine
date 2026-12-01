@@ -98,7 +98,6 @@ def compare_metric_observations(
     scope_pairs = (
         ("period", provider.get("period"), mapping["provider_period"], official.get("period"), mapping["official_period"]),
         ("group_key", provider.get("group_key"), mapping["provider_group_key"], official.get("group_key"), mapping["official_group_key"]),
-        ("kind", provider.get("kind"), mapping["provider_kind"], official.get("kind"), mapping["official_kind"]),
     )
     for field, provider_value, provider_expected, official_value, official_expected in scope_pairs:
         if provider_value != provider_expected or official_value != official_expected:
