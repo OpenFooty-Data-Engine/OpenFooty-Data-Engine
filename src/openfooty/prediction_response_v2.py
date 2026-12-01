@@ -497,6 +497,7 @@ def build_prediction_response_v2(
             "source_record_hash": source_fixture["record_hash"],
             "source_url": source_url,
             "retrieved_at_utc": provenance_retrieved,
+            "source_updated_at_utc": source_fixture.get("source_updated_at_utc"),
             "competition_id": source_fixture["competition_id"],
             "season_id": source_fixture["season_id"],
             "kickoff_at_utc": kickoff,
