@@ -44,17 +44,19 @@
 
 ### P4 — Historical results and form (Layer 5)
 
-**Next priority. Offline audit and technical completion; no new collection required.**
+**Technical status: COMPLETE for retained evidence scope. Wider multi-competition data coverage and model-feature approval remain open; no new collection was performed.**
 
-1. Inventory retained results by source, competition, season, retrieval time and result lifecycle.
-2. Enforce the active scope: current season plus immediately preceding season. Older retained data remains audit-only unless the owner changes scope.
-3. Validate completed status, home/away identity, scores, kickoff chronology, duplicate IDs, source hashes and correction lineage.
-4. Separate played results from scheduled, live, abandoned, postponed, cancelled, awarded and unknown states.
-5. Build deterministic pre-kickoff history windows for both teams. Validate the last ten completed matches, latest-five 60% / preceding-five 40% weighting, and strict exclusion of post-kickoff or future results.
-6. Report per-feature denominators, missingness and source conflicts. Missing results remain unknown; do not infer a 0–0 or a missing match.
-7. Produce a reproducible audit, regression tests and an app-consumable versioned history contract only after the engine-side evidence passes.
-
-**Acceptance:** every included result has exact fixture identity, completed lifecycle, valid score, chronology and provenance; no leakage; no imputation; history-window membership is reproducible.
+- Engine PR [#1092](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1092) merged as `9b3cb495f9e52445af7a531c4d8a79fe01b3b187`.
+- App PR [#686](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/686) merged as `62c33f1e3938556488778ba78bf23fc57c56e4ff`.
+- Engine CI: 1,626 tests and 87 subtests passed; Ruff passed. App CI: 1,361 tests and 105 deployment/import smoke checks passed.
+- The engine resolves the selected season and its immediately preceding season from retained `seasons.csv`; missing or ambiguous metadata fails closed. The app pins and independently validates the same v2 evidence schema read-only.
+- The v2 contract carries per-match season IDs, fixture/result/model-feature provenance, 64-character record hashes, optional source-update timestamps, score semantics and correction lineage.
+- Both sides enforce exact fixture/team/competition identity, completed/final lifecycle, strict pre-kickoff chronology, retrieval-before-kickoff and source-update-before-kickoff when supplied. No imputation or model-score calculation is performed.
+- History is chronological, ten matches maximum, latest five weighted 60% and preceding five 40%. Weighted features remain null unless all ten matches exist; venue-specific history remains partial when evidence is insufficient.
+- OpenLigaDB raw result scores are not used alone: history requires one matching completed model-feature observation, fixture identity status `MATCHED` or `NOT_APPLICABLE`, and explicit `After90Minutes` semantics. Corrections preserve their ID, basis, source URLs, available source hash/license and verification time; unknown/after-penalties semantics are excluded.
+- Offline audit of the retained 11footy Premier League slice: 760 records (480 played, 280 scheduled); 270 future-dated targets at snapshot time; 540 team-side histories and 5,400 pre-kickoff history references passed chronology checks with zero leakage. 459/540 venue samples had ten matches; 81 remained at five without imputation.
+- Separate retained checks: official result sample 35/35 exact score agreements; OpenFootball cross-source sample 139/139 matched score agreements; 102 unmatched OpenFootball rows remain unresolved.
+- No historical record was promoted to model features or training. All 480 11footy historical candidates still require review; the retained snapshot is stale and does not establish broad multi-competition coverage.
 
 ### P5 — Standings and team performance (Layer 6)
 
@@ -109,7 +111,7 @@
 ## Current project-wide blockers
 
 - No reviewed schedule-evidence v2 snapshot or complete approved canonical fixture/team/scope registry; app fixture selection remains fail-closed.
-- Historical results and form require a current offline quality/chronology audit before feature use.
+- P4 technical history/form contract and retained-scope audit are complete; wider multi-competition current/previous-season coverage is not established, the 11footy snapshot is stale, and all 480 historical candidates remain review-required rather than model-feature-eligible.
 - Layer 6 official points-deduction and postponement adjudication remains partial despite the completed technical as-of evaluator.
 - Layer 7 metric definitions and upstream lineage remain incomplete.
 - Layer 8 player availability remains partial and cannot yet supply a validated impact score.
