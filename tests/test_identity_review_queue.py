@@ -149,8 +149,8 @@ def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals(
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(checked_in)
     assert checked_in == regenerated
-    assert checked_in["summary"]["candidate_count"] == 93
-    assert checked_in["summary"]["source_scope_group_count"] == 5
+    assert checked_in["summary"]["candidate_count"] == 76
+    assert checked_in["summary"]["source_scope_group_count"] == 4
     assert checked_in["summary"]["review_decisions_made"] == 0
     assert checked_in["summary"]["identity_approvals_made"] == 0
     assert all(group["competition_id"] not in {"de-bundesliga", "fr-ligue-1"} for group in checked_in["summary"]["groups"])
