@@ -200,7 +200,7 @@ def _team_evidence(
                 "validation_status": source.get("validation_status"),
                 "raw_evidence_ref": source.get("raw_evidence_ref"),
             })
-        if len(provenance) < 2 or provenance[0]["source_id"] != provenance[1]["source_id"]:
+        if len(provenance) < 2 or any(source["source_id"] != target["source_id"] for source in provenance):
             raise HomeAwayEvidenceV2Error(
                 "fixture and result history provenance must come from the same source"
             )
@@ -364,6 +364,16 @@ def validate_home_away_performance_evidence_v2(
             for source in match["source_provenance"]:
                 if _instant(source["retrieved_at_utc"], "history evidence retrieval") >= target_kickoff:
                     raise HomeAwayEvidenceV2Error(f"{side} evidence was retrieved at or after target kickoff")
+        for match in matches:
+            if match["score_correction"] is not None:
+                if match["score_semantics"] != "After90Minutes":
+                    raise HomeAwayEvidenceV2Error("score correction must explicitly resolve an After90Minutes score")
+                roles = [row["evidence_role"] for row in match["source_provenance"]]
+                if "model_feature_score" not in roles:
+                    raise HomeAwayEvidenceV2Error("score correction requires model-feature score provenance")
+                corrected_at = _instant(match["score_correction"]["verified_at_utc"], "score correction verification")
+                if corrected_at >= target_kickoff:
+                    raise HomeAwayEvidenceV2Error("score correction was verified at or after target kickoff")
         if team["home_venue"] != _summary([row for row in matches if row["venue"] == "home"]):
             raise HomeAwayEvidenceV2Error(f"{side} home venue summary contradicts match evidence")
         if team["away_venue"] != _summary([row for row in matches if row["venue"] == "away"]):
