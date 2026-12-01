@@ -231,7 +231,7 @@ def reconstruct_standings_asof(
         deduction_by_team = {row["team_id"]: row for row in deduction_result["rows"]}
         for row in rows:
             event_row = deduction_by_team[row["team_id"]]
-            row["points_after_explicit_deductions"] = int(event_row["points_after_explicit_deductions"])
+            row["points_after_explicit_deductions"] = (\n                int(event_row["points_after_explicit_deductions"])\n                if event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"\n                else None\n            )
             row["deduction_status"] = event_row["deduction_event_status"]
             if (
                 event_coverage_status == "OFFICIAL_REGISTER_COMPLETE"
@@ -259,6 +259,7 @@ def reconstruct_standings_asof(
         "included_fixture_ids": included, "excluded_fixtures": excluded, "rows": rows,
         "points_system_status": "OFFICIAL_RULE_VERIFIED" if points_valid else "UNVERIFIED",
         "points_system_evidence_ref": points_system.get("evidence_ref") if points_valid else None,
+        "points_system": (\n            {"win": points_system["win"], "draw": points_system["draw"], "loss": points_system["loss"], "evidence_ref": points_system["evidence_ref"]}\n            if points_valid else None\n        ),
         "event_coverage_status": event_coverage_status,
         "result_coverage_status": result_coverage_status,
         "result_coverage_evidence_ref": result_coverage_evidence.get("retained_artifact_ref") if isinstance(result_coverage_evidence, Mapping) else None,
