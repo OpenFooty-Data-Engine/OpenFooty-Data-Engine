@@ -47,15 +47,15 @@ def test_official_roster_membership_decisions_are_complete_and_reproducible():
     validation = validate_identity_registry_snapshot(snapshot)
     assert validation["valid"] is True
     assert validation["canonical_team_count"] == 156
-    assert validation["source_link_count"] == 236
+    assert validation["source_link_count"] == 253
     assert validation["membership_count"] == 156
-    assert validation["identity_event_count"] == 397
+    assert validation["identity_event_count"] == 414
     assert all(row["membership_status"] == "confirmed" for row in snapshot["team_competition_memberships"])
-    assert sum(row["identity_status"] == "evidence_reviewed" for row in snapshot["canonical_teams"]) == 80
-    assert sum(row["identity_status"] == "source_seeded_unreviewed" for row in snapshot["canonical_teams"]) == 76
-    assert sum(row["link_status"] == "approved" for row in snapshot["source_links"]) == 160
-    assert sum(row["link_status"] == "candidate" for row in snapshot["source_links"]) == 76
-    assert len(snapshot["alias_evidence"]) == 80
+    assert sum(row["identity_status"] == "evidence_reviewed" for row in snapshot["canonical_teams"]) == 97
+    assert sum(row["identity_status"] == "source_seeded_unreviewed" for row in snapshot["canonical_teams"]) == 59
+    assert sum(row["link_status"] == "approved" for row in snapshot["source_links"]) == 194
+    assert sum(row["link_status"] == "candidate" for row in snapshot["source_links"]) == 59
+    assert len(snapshot["alias_evidence"]) == 97
     assert all(row["decision_status"] == "accepted" for row in snapshot["alias_evidence"])
 
 
