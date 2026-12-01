@@ -452,14 +452,14 @@ def test_laliga_2026_27_official_profile_review_is_sporting_club_only():
         row for row in registry["source_links"]
         if row["source_id"] == "laliga_official_club_profile"
     ]
-    assert len(profile_links) == 17
+    assert len(profile_links) == 20
     assert all(row["link_status"] == "approved" for row in profile_links)
     aliases = [
         row for row in registry["alias_evidence"]
         if row["competition_id"] == "es-laliga"
         and row["source_id"] == "laliga_official_club_profile"
     ]
-    assert len(aliases) == 17
+    assert len(aliases) == 20
     assert all(row["decision_status"] == "accepted" for row in aliases)
     assert {
         row["canonical_name"] for row in reviewed_batch
