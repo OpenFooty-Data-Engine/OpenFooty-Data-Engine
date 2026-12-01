@@ -181,22 +181,44 @@ No retained calibration report was found. Therefore no accuracy/Brier/log-loss c
 
 **Evidence:** [P9 ledger/evaluation integrity review](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/verification/P9_PREDICTION_LEDGER_EVALUATION_INTEGRITY_2026-12-02.md).
 
-### P10 — Cross-repository evidence bundle and release acceptance
+### P10 — Cross-repository evidence bundle and app consumption
 
-1. Publish a separate versioned engine feature-evidence bundle (do not mutate the existing v1/v2 response contracts) that joins the already implemented schedule/fixture evidence, history, strength-of-schedule, standings reconstruction, official comparison, table ranking, statistics and availability contracts.
-2. Bind every bundle to one exact fixture, competition, season, canonical home/away identities and timezone-aware UTC kickoff; retain source lineage, as-of times, freshness, raw status, missingness and content hashes.
-3. Reuse existing engine producers and app read-only validators; do not duplicate calculations or introduce direct provider fallbacks.
-4. Deliver the bundle through the OpenFooty selected-fixture workflow and have the app validate the complete bundle before building the final evidence snapshot.
-5. Missing, stale, invalid, mismatched or unsupported contract sections must remain explicit blockers; no imputation, substitution, score redistribution or partial standard prediction.
-6. Complete cross-repository schema compatibility tests, workflow artifact retention, app deployment verification and live credential smoke without changing model weights.
-7. Keep fixture volume unrestricted. Do not impose a daily minimum or maximum and do not initiate natural collection solely to make a technical gate pass.
+<badge>TECHNICAL INTERFACE COMPLETE — EVIDENCE COVERAGE BLOCKED</badge>
 
-**Acceptance:** a single selected fixture can be traced from source evidence through the engine bundle, app feature snapshot, readiness decision, immutable prediction ledger and verified-result evaluation, with every step reproducible and fail-closed.
+Merged implementation:
+
+- Engine PR #1104 adds `openfooty-prediction-feature-bundle-v1`, its strict schema, offline builder and CLI. It packages the existing strength-of-schedule, standings reconstruction, official standings comparison and table-ranking contract wrappers for one exact v2 fixture.
+- The engine validates each supplied contract schema, exact fixture/team/competition/season/kickoff binding and strict pre-kickoff timing. It records payload hashes and emits explicit `NOT_SUPPLIED`, `INVALID`, `MISMATCHED`, `NOT_PRE_KICKOFF` and `SCOPE_UNVERIFIED` statuses.
+- The prediction fixture workflow publishes `prediction_feature_contract_bundle_v1.json` alongside the existing v1/v2 response artifacts. The v1/v2 contracts themselves remain unchanged.
+- App PR #694 adds the bundle consumer. The app validates schema, request correlation, exact fixture identity, envelope SHA-256, per-contract payload SHA-256 and status/payload consistency before exposing payloads to the existing contract consumers.
+- The selected-fixture evidence snapshot records the bundle and blocks any missing, invalid, mismatched, scope-unverified or non-feature-eligible contract. No direct provider fallback or duplicate calculation was introduced.
+- Fixture volume remains unrestricted. The workflow uses retained artifacts only; no natural collection is required to exercise the technical interface.
+
+**Validation:** Engine PR #1104: 1,662 tests and 87 subtests passed; Ruff passed. App PR #694: 1,397 Python tests passed. Post-merge main-branch validation is tracked independently. App deployment verification: 105 checks passed.
+
+**Important coverage limitation:** `data/prediction_feature_contracts/<canonical_fixture_id>/` currently contains the input-format README but no fixture-scoped payload wrappers. Therefore all four optional contract entries are currently `NOT_SUPPLIED`. When standings, official-comparison or table-ranking wrappers are supplied, the engine conservatively marks their competition/season label scope `SCOPE_UNVERIFIED` until canonical competition/season ID resolution is independently verified. A published bundle is not the same as feature eligibility or prediction readiness.
+
+**Acceptance:** the read-only engine-to-app transport, request/fixture binding, hashes, contract-status propagation, app snapshot integration and fail-closed behavior are implemented and tested. No model score is activated, no prediction or ledger write is made by the bundle workflow, and no weight changes occur.
+
+**Evidence:** [P10 feature-bundle integration review](verification/P10_FEATURE_BUNDLE_V1_2026-12-02.md).
+
+### P11 — Populate fixture-bound evidence contracts from retained approved artifacts
+
+1. Resolve competition/season display labels to exact canonical IDs using existing reviewed registries and retained catalogue data. Do not fuzzy-match or mint IDs.
+2. Build fixture-scoped wrappers for the existing strength-of-schedule, standings reconstruction, official standings comparison and table-ranking outputs only when the source artifact, exact scope, fixture/team identities, as-of timestamps, provenance and existing schema all validate.
+3. Reuse the existing producers and consumers; do not recreate standings, ranking, opponent-strength or statistics calculations.
+4. Preserve incomplete ten-match histories, unresolved points/event coverage, unsupported tie-break scopes and unverified official tables as explicit blocked contract payloads or `NOT_SUPPLIED`; do not invent approvals or substitute provider values.
+5. Add cross-repository fixtures proving valid, incomplete, stale, mismatched and unsupported cases, including exact bundle and payload hash verification.
+6. Keep all work independent of natural collection. No daily fixture target, minimum or maximum; no source collection solely to pass CI.
+7. Keep model weights, TVD, feature formulas, ten-match history and 60/40 recency policy unchanged. No prediction or ledger write until the existing standard prediction gate independently passes.
+
+**Acceptance:** at least one existing retained fixture has correctly scoped contract wrappers that the engine bundles and the app validates without scope ambiguity; all unavailable/unsupported evidence remains blocked. This does not by itself approve model component scores or enable prediction.
 
 ## Current project-wide blockers
 
 - No reviewed schedule-evidence v2 snapshot or complete approved canonical fixture/team/scope registry; app fixture selection remains fail-closed.
 - P4 technical history/form contract and retained-scope audit are complete; wider multi-competition current/previous-season coverage is not established, the 11footy snapshot is stale, and all 480 historical candidates remain review-required rather than model-feature-eligible.
+- P10 engine-to-app bundle transport and consumption are complete, but no fixture-scoped optional contract payload wrappers are supplied yet; standings-family display-label scope remains unverified. P11 addresses retained-evidence mapping and wrapper population.
 - Layer 6 technical reconstruction/comparison/ranking is complete for the supported rule scopes, but official points-deduction, table-snapshot and postponement source adjudication remains partial; unsupported or incomplete scopes stay blocked.
 - Layer 7 metric definitions and upstream lineage remain incomplete.
 - Layer 8 player availability remains partial and cannot yet supply a validated impact score.
