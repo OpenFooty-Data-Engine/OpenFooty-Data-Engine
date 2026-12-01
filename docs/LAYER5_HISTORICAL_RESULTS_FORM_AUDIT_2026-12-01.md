@@ -58,7 +58,7 @@ Separate retained evidence provides useful safeguards:
 - OpenFootball/Open-Matchday comparison: 139 matched results, all 139 scores agree; 102 OpenFootball completed rows remain unmatched and unresolved.
 - FIFA World Cup 2026: 104/104 fixture pairings and cumulative final outcomes agree; nine after-extra-time results agree; four penalty tallies agree after normalization. Only 95 rows have regulation-time evidence. `Unknown` must not be relabelled as regulation-time, and `AfterPenalties` is a cumulative score rather than the penalty-only tally.
 
-These are retained research reconciliations, not automatic canonical promotion.
+These are retained research reconciliations, not automatic canonical promotion. The production history contract now requires OpenLigaDB history to have exactly one matching completed model-feature observation with explicit `After90Minutes` semantics; raw final scores, `Unknown` and `AfterPenalties` are not accepted on their own. Any correction ID, basis, source URL/hash/license and verification timestamp are retained and checked by both repositories. A correction must predate the target kickoff, and any regulation score must agree with the home/away-oriented goals.
 
 ## Model and training controls
 
