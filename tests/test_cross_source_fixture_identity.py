@@ -142,7 +142,7 @@ def test_approved_link_rejects_duplicate_reviewer_identity():
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_ids"] = ["reviewer-one", "reviewer-one"]
+    row["reviewer_ids"] = ["reviewer-one", " reviewer-one "]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
         validate_cross_source_fixture_identity(value)
