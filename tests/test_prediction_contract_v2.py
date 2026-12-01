@@ -42,6 +42,8 @@ def response():
                 "source_url": "https://official.example/fixture",
                 "retrieved_at_utc": NOW, "payload_sha256": "c" * 64,
                 "retained_artifact_ref": "artifact:official-schedule:123",
+                "evidence_refs": ["official:fixture-page"],
+                "reviewer_id": "reviewer-1", "reviewed_at_utc": NOW,
                 "freshness_status": "fresh", "age_hours": 0.0, "limit_hours": 24,
             },
             "kickoff": {"kickoff_at_utc": "2026-11-30T19:00:00Z", "evidence_status": "exact"},
