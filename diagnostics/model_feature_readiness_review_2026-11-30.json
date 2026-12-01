@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "model_feature_readiness_review",
-  "review_date": "2026-11-30",
+  "review_date": "2026-12-01",
   "decision": "NOT_PREDICTION_READY; KEEP_WEIGHTED_SCORING_TRAINING_AND_PREDICTION_DISABLED",
   "model_contract": {
     "weight_config_id": "openfooty-original-model-weights-v1",
@@ -494,26 +494,26 @@
     "Layer 8 availability observations remain Premier League-only and do not establish player-to-team impact."
   ],
   "revision": 4,
-  "reviewed_at_utc": "2026-11-30T19:55:57.794Z",
+  "reviewed_at_utc": "2026-12-01T12:39:04Z",
   "team_identity_evidence": {
     "source": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
     "decision_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_decisions.v1.json",
     "canonical_teams": 156,
-    "evidence_reviewed_teams": 63,
-    "source_seeded_unreviewed_teams": 93,
-    "source_links": 219,
-    "approved_source_links": 126,
-    "accepted_aliases": 63,
+    "evidence_reviewed_teams": 64,
+    "source_seeded_unreviewed_teams": 92,
+    "source_links": 220,
+    "approved_source_links": 128,
+    "accepted_aliases": 64,
     "confirmed_memberships": 156,
     "provider_api_links_approved": 0,
-    "missing_official_profile_references": 34,
+    "missing_official_profile_references": 33,
     "association_scope_populated_for_reviewed_teams": 0,
     "upstream_lineage_assessed": false,
     "legal_entity_records_created": 0,
     "blockers": [
-      "93 canonical identities remain unreviewed.",
-      "34 teams still lack a matched official profile reference.",
-      "Association scope remains null for the 63 reviewed profiles.",
+      "92 canonical identities remain unreviewed.",
+      "33 teams still lack a matched official profile reference.",
+      "Association scope remains null for the 64 reviewed profiles.",
       "No API provider crosswalk links are approved; upstream independence remains not assessed."
     ]
   }
