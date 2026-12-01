@@ -80,3 +80,33 @@ def test_unresolved_multi_club_tie_keeps_position_null_and_range():
     assert all(row["position_range_start"]==1 and row["position_range_end"]==3 for row in result["rows"])
     schema=json.loads((Path(__file__).parents[1]/"contracts/table-ranking.v1.schema.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
+
+
+
+def test_dfl_equal_all_criteria_preserves_shared_position():
+    fixtures = matches()
+    fixtures[0]["home_goals"], fixtures[0]["away_goals"] = 1, 0
+    fixtures[1]["home_goals"], fixtures[1]["away_goals"] = 1, 0
+    reconstruction = base_reconstruction()
+    reconstruction["rows"][0]["overall"] = {"goal_difference": 0, "goals_for": 1}
+    reconstruction["rows"][0]["away"] = {"goals_for": 0}
+    reconstruction["rows"][1]["overall"] = {"goal_difference": 0, "goals_for": 1}
+    reconstruction["rows"][1]["away"] = {"goals_for": 0}
+    result = rank_standings_asof(reconstruction, fixtures, ranking_rules=rule_evidence())
+    assert result["ranking_status"] == "RANKED"
+    assert {row["table_position"] for row in result["rows"]} == {1}
+    assert all(row["tie_break_status"] == "SHARED_TABLE_POSITION_ALL_IN_SEASON_CRITERIA_EXHAUSTED" for row in result["rows"])
+
+
+def test_boolean_points_and_duplicate_fixture_ids_fail_closed():
+    reconstruction = base_reconstruction()
+    reconstruction["rows"][0]["points"] = True
+    result = rank_standings_asof(reconstruction, matches(), ranking_rules=rule_evidence())
+    assert result["ranking_status"] == "BLOCKED_RULE_EVIDENCE_OR_INPUT"
+    assert "reconstructed_team_identity_or_points_invalid" in result["blocked_reasons"]
+
+    reconstruction = base_reconstruction()
+    reconstruction["included_fixture_ids"] = ["f1", "f1"]
+    result = rank_standings_asof(reconstruction, matches(), ranking_rules=rule_evidence())
+    assert result["ranking_status"] == "BLOCKED_RULE_EVIDENCE_OR_INPUT"
+    assert "ranking_matches_do_not_match_reconstruction_fixture_set" in result["blocked_reasons"]
