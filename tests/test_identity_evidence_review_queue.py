@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -313,3 +314,44 @@ def test_profile_reference_count_mismatch_fails_closed():
         attach_official_profile_reference_index(
             queue, index, reference_index_path="profile-index.json"
         )
+
+
+def test_championship_profile_reference_discovery_is_attached_without_approval():
+    index = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "official_club_profile_reference_index.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    queue = json.loads(
+        (
+            ROOT / "data" / "identity" / "openfootball_seed_2026-11-29"
+            / "identity_evidence_review_queue.v1.json"
+        ).read_text(encoding="utf-8")
+    )
+    championship = [
+        row for row in index["profiles"]
+        if row.get("candidate_matches")
+        and row["candidate_matches"][0].get("competition_id") == "eng-championship"
+    ]
+    new_references = [
+        row for row in championship
+        if row.get("evidence_status", "").endswith("2026_12_01")
+    ]
+    assert len(championship) == 24
+    assert len(new_references) == 15
+    assert index["official_profile_urls_discovered"] == 122
+    assert index["official_profile_pages_extracted"] == 121
+    assert index["unique_candidate_teams_covered"] == 118
+    assert index["profile_url_matches"] == 121
+    assert len(index["unmatched_or_ambiguous"]) == 1
+    assert sum("403" in row["evidence_status"] for row in new_references) == 1
+    assert all(row["decision"] == "pending_manual_identity_and_scope_review" for row in new_references)
+    assert queue["summary"]["official_profile_reference_urls_attached"] == 121
+    assert queue["summary"]["official_profile_reference_teams_covered"] == 118
+    assert queue["summary"]["official_profile_reference_teams_uncovered"] == 38
+    assert queue["summary"]["identity_decisions_made"] == 0
+    assert queue["summary"]["cross_provider_links_approved"] == 0
+    assert all(row["provider_link_creation_allowed"] is False for row in queue["rows"])
+    assert all(row["membership_confirmation_allowed"] is False for row in queue["rows"])
+    assert all(row["alias_acceptance_allowed"] is False for row in queue["rows"])

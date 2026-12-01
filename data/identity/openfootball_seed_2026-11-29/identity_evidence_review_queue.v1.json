@@ -27,11 +27,11 @@
       "pt-primeira-liga": 18
     },
     "official_evidence_candidates_attached": 7,
-    "official_profile_urls_discovered": 107,
-    "official_profile_pages_extracted": 107,
-    "official_profile_reference_urls_attached": 106,
-    "official_profile_reference_teams_covered": 103,
-    "official_profile_reference_teams_uncovered": 53,
+    "official_profile_urls_discovered": 122,
+    "official_profile_pages_extracted": 121,
+    "official_profile_reference_urls_attached": 121,
+    "official_profile_reference_teams_covered": 118,
+    "official_profile_reference_teams_uncovered": 38,
     "official_profile_reference_unmatched_or_ambiguous": 1
   },
   "review_policy": {
@@ -257,7 +257,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://web-new-bir-fa.yinzcam.com/blues-store",
+          "official_profile_slug": "birmingham-city-mens-team",
+          "official_profile_name_hint": "Birmingham City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_club_section_search_extracted_first_team_squad_announcement_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
@@ -359,7 +371,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bwfc.co.uk/squad/68",
+          "official_profile_slug": "bolton-wanderers-first-team",
+          "official_profile_name_hint": "Bolton Wanderers",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_first_team_squad_page_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
@@ -518,7 +542,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.bcfc.co.uk/",
+          "official_profile_slug": "bristol-city-first-team",
+          "official_profile_name_hint": "Bristol City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_club_homepage_fetch_blocked_403_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
@@ -677,7 +713,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.cafc.co.uk/taxonomy/term/2?page=2",
+          "official_profile_slug": "charlton-athletic-mens-first-team",
+          "official_profile_name_hint": "Charlton Athletic",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_first_team_section_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
@@ -1259,7 +1307,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.weareimps.com/squad/122",
+          "official_profile_slug": "lincoln-city-mens-team",
+          "official_profile_name_hint": "Lincoln City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_team_squad_page_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
@@ -1760,7 +1820,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.portsmouthfc.co.uk/teams/",
+          "official_profile_slug": "portsmouth-men",
+          "official_profile_name_hint": "Portsmouth",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_men_team_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
@@ -1805,7 +1877,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.pnefc.net/teams/",
+          "official_profile_slug": "preston-north-end-men",
+          "official_profile_name_hint": "Preston North End",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_men_team_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
@@ -1850,7 +1934,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.qpr.co.uk/teams/",
+          "official_profile_slug": "queens-park-rangers-first-team",
+          "official_profile_name_hint": "Queens Park Rangers",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_first_team_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "5978881f-513f-475f-a404-14d900cbff6c",
@@ -1952,7 +2048,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.southamptonfc.com/en/teams/mens-team",
+          "official_profile_slug": "southampton-mens-team",
+          "official_profile_name_hint": "Southampton",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_team_page_title_and_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
@@ -1997,7 +2105,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.stokecityfc.com/teams/",
+          "official_profile_slug": "stoke-city-first-team",
+          "official_profile_name_hint": "Stoke City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_first_team_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
@@ -2099,7 +2219,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.swanseacity.com/players/149",
+          "official_profile_slug": "swansea-city-players",
+          "official_profile_name_hint": "Swansea City",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_players_page_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
@@ -2258,7 +2390,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.wba.co.uk/club/club-directory",
+          "official_profile_slug": "west-bromwich-albion-club-directory",
+          "official_profile_name_hint": "West Bromwich Albion",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_club_directory_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "ddc8886e-7d4c-40d4-b373-83f395214a33",
@@ -2303,7 +2447,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.whufc.com/en/teams/mens-team",
+          "official_profile_slug": "west-ham-united-mens-team",
+          "official_profile_name_hint": "West Ham United",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_first_team_page_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "d10a685e-481b-47f6-a9b7-4f85fc105dc6",
@@ -2348,7 +2504,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.wolves.co.uk/teams/mens-first-team/",
+          "official_profile_slug": "wolverhampton-wanderers-mens-first-team",
+          "official_profile_name_hint": "Wolverhampton Wanderers",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_first_team_page_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
@@ -2393,7 +2561,19 @@
       ],
       "provider_link_creation_allowed": false,
       "membership_confirmation_allowed": false,
-      "alias_acceptance_allowed": false
+      "alias_acceptance_allowed": false,
+      "official_profile_references": [
+        {
+          "official_profile_url": "https://www.wrexhamafc.co.uk/teams/mens-team",
+          "official_profile_slug": "wrexham-afc-mens-team",
+          "official_profile_name_hint": "Wrexham",
+          "match_status": "unique_candidate_match",
+          "evidence_status": "official_mens_team_page_search_extracted_2026_12_01",
+          "reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json"
+        }
+      ],
+      "official_profile_reference_count": 1,
+      "official_profile_reference_status": "pending_manual_identity_and_scope_review"
     },
     {
       "canonical_team_id": "799a6e51-0750-4976-9f12-ac336356af09",
@@ -8470,10 +8650,10 @@
   },
   "official_profile_reference_index": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
   "official_profile_reference_integration": {
-    "profile_pages_extracted": 107,
-    "candidate_references_attached": 106,
-    "distinct_candidate_teams_covered": 103,
-    "candidate_teams_without_profile_reference": 53,
+    "profile_pages_extracted": 121,
+    "candidate_references_attached": 121,
+    "distinct_candidate_teams_covered": 118,
+    "candidate_teams_without_profile_reference": 38,
     "unmatched_or_ambiguous_profiles": [
       {
         "official_profile_url": "https://www.efl.com/fantasy-efl/championship-club-profiles/oxford-united",
