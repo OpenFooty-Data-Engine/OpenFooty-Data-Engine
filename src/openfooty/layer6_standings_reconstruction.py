@@ -94,6 +94,8 @@ def reconstruct_standings_asof(
         raise StandingsReconstructionError("exact competition and season are required")
     if not isinstance(teams, list) or not isinstance(matches, list):
         raise StandingsReconstructionError("teams and matches must be lists")
+    if not teams:
+        raise StandingsReconstructionError("at least one competition team is required")
     cutoff = _instant(as_of_utc, "as_of_utc")
     knowledge = _instant(knowledge_cutoff_utc, "knowledge_cutoff_utc")
     if knowledge < cutoff:
