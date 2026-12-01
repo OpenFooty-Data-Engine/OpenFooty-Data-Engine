@@ -1,10 +1,10 @@
 {
   "review_queue_version": "openfooty-team-identity-review-queue-v1",
-  "generated_at_utc": "2026-12-01T14:41:48.813Z",
+  "generated_at_utc": "2026-12-01T15:32:00Z",
   "source_registry_version": "openfooty-team-identity-registry-v1",
-  "source_registry_generated_at_utc": "2026-12-01T14:41:48.813Z",
+  "source_registry_generated_at_utc": "2026-12-01T15:32:00Z",
   "summary": {
-    "candidate_count": 59,
+    "candidate_count": 50,
     "source_scope_group_count": 3,
     "review_decisions_made": 0,
     "identity_approvals_made": 0,
@@ -13,7 +13,7 @@
         "source_id": "openfootball_football_json",
         "competition_id": "eng-championship",
         "season_id": "eng-championship:2026-27",
-        "candidate_count": 24
+        "candidate_count": 15
       },
       {
         "source_id": "openfootball_football_json",
@@ -52,34 +52,6 @@
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:5de5500714a03190eb463022f06b06e6e7e6282b0f03d7029bd8634f53fae432",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "300ab653-e55f-4861-8048-92b129928287",
-      "canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
-      "canonical_team_name": "Blackburn Rovers FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:81948260acdf92009ded",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Blackburn Rovers FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:489b16466dab913471fe844a1a9d4d5b385606d2826d495744c0c86bea17ffb1",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:489b16466dab913471fe844a1a9d4d5b385606d2826d495744c0c86bea17ffb1",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
       ],
       "review_status": "pending_human_review",
@@ -143,62 +115,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "8b725a15-fdcd-474c-a183-15b877b660ac",
-      "canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
-      "canonical_team_name": "Burnley FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:cff7045f88f32161e6c2",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Burnley FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:adb73916635e5e9ccaa7951a1a6ff33934554100590fa2c7db28b92c60e5a999",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:adb73916635e5e9ccaa7951a1a6ff33934554100590fa2c7db28b92c60e5a999",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "797602fc-55e5-48a2-9bb3-2f4ff411efbe",
-      "canonical_team_id": "224f45fc-eecb-4671-92b4-6847ddda1415",
-      "canonical_team_name": "Cardiff City FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:db10c912206e4acdbf9b",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Cardiff City FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:5ca2b49920be4b90bd7b015c4a10e6c6ac80494fd0933a723e7305e2a1e290fc",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:5ca2b49920be4b90bd7b015c4a10e6c6ac80494fd0933a723e7305e2a1e290fc",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "6808eaac-5dda-40e4-b58a-714496de91fd",
       "canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
       "canonical_team_name": "Charlton Athletic FC",
@@ -227,34 +143,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "12c142f6-53d5-49d3-b207-a9efc190227b",
-      "canonical_team_id": "02e8e37a-f5eb-4a87-8845-f8f2621ff4dd",
-      "canonical_team_name": "Derby County FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:bd50b4d5fe571a4c3ac3",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Derby County FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:c5b0f3551f0d27c257b5c8be7133c6bb28e3577360159f845da4d6b47263bbe2",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:c5b0f3551f0d27c257b5c8be7133c6bb28e3577360159f845da4d6b47263bbe2",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "098f1fb7-7d1f-43c6-9716-1faa43cc5a0f",
       "canonical_team_id": "a98fc755-4e2e-464e-818a-ca73537156a7",
       "canonical_team_name": "Lincoln City FC",
@@ -276,90 +164,6 @@
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:88afaaacf27b7ea9daa8965dd3bd43788cdce9a994f13efa578207f0418bb14b",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "a50d639f-b79a-49e0-baad-4eb3f7784932",
-      "canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
-      "canonical_team_name": "Middlesbrough FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:a2e7b468793394b76721",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Middlesbrough FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:0921cab1d0cb82877ebc2c5a4d7f2afbb52a190ebdf1c43194ac0ec9c4287daa",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:0921cab1d0cb82877ebc2c5a4d7f2afbb52a190ebdf1c43194ac0ec9c4287daa",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "9d5fb317-4e18-43ea-8cff-2d3c51158f93",
-      "canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
-      "canonical_team_name": "Millwall FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:67f7ab89a959c41c3f4d",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Millwall FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:59e1e04bcedef5a662de3a290d6f685811cac8e4b5f7329d291d3377677e972d",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:59e1e04bcedef5a662de3a290d6f685811cac8e4b5f7329d291d3377677e972d",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "43bdb8f3-bb32-45f7-9038-da7d765ef0d7",
-      "canonical_team_id": "6ad026e4-ca68-47df-ae59-d67c7e7cf918",
-      "canonical_team_name": "Norwich City FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:b6888b17afde011b5c1f",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Norwich City FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:9ca46f43aa1be36b9b2c015100c321c93f394b330d54daff9b039754475bf049",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:9ca46f43aa1be36b9b2c015100c321c93f394b330d54daff9b039754475bf049",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
       ],
       "review_status": "pending_human_review",
@@ -451,34 +255,6 @@
       "decided_at_utc": null
     },
     {
-      "candidate_id": "13820010-89f9-4e0b-93ec-7d18213bb995",
-      "canonical_team_id": "5978881f-513f-475f-a404-14d900cbff6c",
-      "canonical_team_name": "Sheffield United FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:cdd003ec323adc70182b",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Sheffield United FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4a39ec43afd100ef23e83285558fca7fdf2a71bc8cf34cceea8414ece26a04f9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4a39ec43afd100ef23e83285558fca7fdf2a71bc8cf34cceea8414ece26a04f9",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
       "candidate_id": "514b0255-aaa7-4f2f-b8c1-9e10395a4515",
       "canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
       "canonical_team_name": "Southampton FC",
@@ -556,34 +332,6 @@
         "artifact:15293800014#teams.csv",
         "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
         "source-row-sha256:9f869aeb7cdd7e35bea83cf109e86d25dd438ecb9e3f96e7b725c1e7117710ce",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "review_status": "pending_human_review",
-      "reviewer_id": null,
-      "decided_at_utc": null
-    },
-    {
-      "candidate_id": "30305f35-1693-4d93-8616-7ec607941b17",
-      "canonical_team_id": "79f5db19-afe2-4c0e-9460-cbebe63b7e83",
-      "canonical_team_name": "Watford FC",
-      "team_identity_status": "source_seeded_unreviewed",
-      "source_id": "openfootball_football_json",
-      "source_team_id": "openfootball:team:6659d9b7114fcf3393f7",
-      "source_competition_id": "eng-championship",
-      "source_season_id": "eng-championship:2026-27",
-      "observed_team_name": "Watford FC",
-      "link_status": "candidate",
-      "decision_basis": "Same retained OpenFootball source row only; candidate source crosswalk, not an independently corroborated identity decision.",
-      "source_link_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4af3e623f50e3b10587cdd40c25f97618a67b8d0414ef5ffd2604d6ef5ab0e86",
-        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
-      ],
-      "canonical_team_evidence_refs": [
-        "artifact:15293800014#teams.csv",
-        "sha256:teams.csv:44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
-        "source-row-sha256:4af3e623f50e3b10587cdd40c25f97618a67b8d0414ef5ffd2604d6ef5ab0e86",
         "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json"
       ],
       "review_status": "pending_human_review",
