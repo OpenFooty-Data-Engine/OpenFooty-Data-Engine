@@ -16,6 +16,9 @@
     "rows",
     "points_system_status",
     "points_system_evidence_ref",
+    "result_coverage_status",
+    "result_coverage_evidence_ref",
+    "reconciliation_status",
     "event_coverage_status",
     "applied_events",
     "excluded_events",
@@ -142,6 +145,25 @@
     },
     "policy": {
       "const": "VALIDATED_FINAL_RESULTS_ONLY_EXPLICIT_ASOF_NO_IMPUTATION_NO_UNVERIFIED_RANKING"
+    },
+    "result_coverage_status": {
+      "enum": [
+        "OFFICIAL_RESULT_REGISTER_COMPLETE",
+        "PARTIAL",
+        "UNKNOWN"
+      ]
+    },
+    "result_coverage_evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reconciliation_status": {
+      "enum": [
+        "RESULTS_AND_POINTS_RECONCILED",
+        "INCOMPLETE_EVIDENCE_OR_EXCLUSIONS"
+      ]
     }
   },
   "$defs": {
