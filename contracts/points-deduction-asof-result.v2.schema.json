@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:points-deduction-asof-result:v2",
+  "title": "OpenFooty as-of points deduction reconstruction result v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "competition",
+    "season",
+    "as_of_utc",
+    "knowledge_cutoff_utc",
+    "evidence_knowledge_mode",
+    "event_coverage_status",
+    "model_feature_eligible",
+    "applied_events",
+    "excluded_events",
+    "rows",
+    "policy"
+  ],
+  "properties": {
+    "competition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "season": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "knowledge_cutoff_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "evidence_knowledge_mode": {
+      "enum": [
+        "AS_OF_KNOWN_EVIDENCE",
+        "RETROSPECTIVE_OFFICIAL_RECONSTRUCTION"
+      ]
+    },
+    "event_coverage_status": {
+      "enum": [
+        "OFFICIAL_REGISTER_COMPLETE",
+        "PARTIAL",
+        "UNKNOWN"
+      ]
+    },
+    "model_feature_eligible": {
+      "type": "boolean"
+    },
+    "applied_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/applied_event"
+      }
+    },
+    "excluded_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/excluded_event"
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    },
+    "policy": {
+      "const": "AS_OF_OFFICIAL_PRIMARY_CONFIRMED_EVENTS_ONLY_NO_ARITHMETIC_INFERENCE"
+    }
+  },
+  "$defs": {
+    "applied_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "team_id",
+        "points_delta",
+        "effective_at_utc",
+        "official_published_at_utc",
+        "decision_ref",
+        "source_url",
+        "payload_sha256",
+        "retained_artifact_ref"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "team_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "points_delta": {
+          "type": "integer",
+          "exclusiveMaximum": 0
+        },
+        "effective_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "official_published_at_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "decision_ref": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "retained_artifact_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "excluded_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "team_id",
+        "reason"
+      ],
+      "properties": {
+        "event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "team_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "team_id",
+        "points_before_deductions",
+        "explicit_deduction_points_delta",
+        "deduction_events_applied",
+        "applied_deduction_event_ids",
+        "points_after_explicit_deductions",
+        "points",
+        "deduction_event_status",
+        "deduction_event_coverage_status",
+        "model_feature_eligible",
+        "absence_of_event_is_not_proof_of_no_deduction"
+      ],
+      "properties": {
+        "team_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "points_before_deductions": {
+          "type": "number"
+        },
+        "explicit_deduction_points_delta": {
+          "type": "integer"
+        },
+        "deduction_events_applied": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applied_deduction_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "points_after_explicit_deductions": {
+          "type": "number"
+        },
+        "points": {
+          "type": "number"
+        },
+        "deduction_event_status": {
+          "enum": [
+            "EXPLICIT_EVENTS_APPLIED",
+            "NO_EVENT_APPLIED_AT_AS_OF"
+          ]
+        },
+        "deduction_event_coverage_status": {
+          "enum": [
+            "OFFICIAL_REGISTER_COMPLETE",
+            "PARTIAL",
+            "UNKNOWN"
+          ]
+        },
+        "model_feature_eligible": {
+          "type": "boolean"
+        },
+        "absence_of_event_is_not_proof_of_no_deduction": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
