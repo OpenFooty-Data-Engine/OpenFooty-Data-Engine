@@ -78,6 +78,9 @@ def test_verified_points_system_and_complete_event_register_produce_points():
     assert row["points_before_deductions"]==3 and row["points"]==3
     assert result["model_feature_eligible"] is False
     assert result["reconciliation_status"]=="RESULTS_AND_POINTS_RECONCILED"
+    assert row["opponent_strength"]["method"]=="MEAN_OPPONENT_POINTS_PER_MATCH"
+    assert row["opponent_strength"]["mean_opponent_points_per_match"]==0.0
+    assert result["opponent_strength_status"]=="PARTIAL_INSUFFICIENT_OPPONENT_HISTORY"
     schema=json.loads((Path(__file__).parents[1]/"contracts/standings-reconstruction.v1.schema.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator(schema,format_checker=jsonschema.FormatChecker()).validate(result)
 def test_future_unverified_and_live_results_are_excluded():
