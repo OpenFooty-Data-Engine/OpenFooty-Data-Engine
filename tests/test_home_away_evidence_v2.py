@@ -158,7 +158,7 @@ def test_correction_lineage_is_preserved_and_regulation_score_orientation_is_che
         "record_hash": "c" * 64, "source_url": "https://example.test/model-features.csv",
         "retrieved_at_utc": "2026-11-29T12:00:00Z",
         "parser_version": "test-v1", "payload_sha256": None,
-        "validation_status": "accepted", "raw_evidence_ref": "openfootball-wm26-2026-001",
+        "validation_status": "NOT_APPLICABLE", "raw_evidence_ref": "openfootball-wm26-2026-001",
     }
     evidence = build(home=home)
     corrected = evidence["home_team"]["matches"][0]
