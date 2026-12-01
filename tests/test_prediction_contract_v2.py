@@ -107,6 +107,13 @@ def test_schedule_evidence_age_cannot_exceed_fresh_limit():
         validate_prediction_response_v2(item)
 
 
+def test_schedule_freshness_limit_cannot_override_adp01():
+    item = response()
+    item["fixture"]["freshness"]["limit_hours"] = 36
+    with pytest.raises(PredictionContractV2Error, match="contradicts"):
+        validate_prediction_response_v2(item)
+
+
 def test_prediction_action_requires_approved_model_evidence():
     item = response()
     item["prediction_action_ready"] = True
