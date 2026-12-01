@@ -9,7 +9,7 @@ import re
 from datetime import datetime
 from typing import Any, Mapping
 
-UTC_RE = re.compile(r"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$")
+UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 ROLE_FAMILIES = frozenset({
