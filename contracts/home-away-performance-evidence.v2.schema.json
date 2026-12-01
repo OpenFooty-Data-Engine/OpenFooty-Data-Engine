@@ -19,6 +19,7 @@
         "evidence_role",
         "source_id",
         "source_record_id",
+        "record_hash",
         "source_url",
         "retrieved_at_utc"
       ],
@@ -37,6 +38,10 @@
         "source_record_id": {
           "type": "string",
           "minLength": 1
+        },
+        "record_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
         },
         "source_url": {
           "type": "string",
