@@ -161,3 +161,13 @@ def test_fixture_catalogue_v2_does_not_approve_or_write(tmp_path):
     assert response["diagnostics"]["source_snapshot"]["status"] == "validated"
     assert response["diagnostics"]["selection_ready_count"] == 1
     assert response["diagnostics"]["warnings"]
+
+
+def test_fixture_catalogue_workflow_uses_adp01_freshness_and_v2_schedule_registry():
+    root = Path(__file__).parents[1]
+    for workflow_name in (
+        "prediction-fixture-catalogue.yml", "prediction-fixture-request.yml",
+    ):
+        workflow = (root / ".github" / "workflows" / workflow_name).read_text()
+        assert "--freshness-limit-hours 24" in workflow
+        assert "fixture_schedule_evidence.v2.snapshot.json" in workflow
