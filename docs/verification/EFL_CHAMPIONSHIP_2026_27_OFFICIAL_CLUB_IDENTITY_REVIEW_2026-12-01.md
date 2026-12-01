@@ -1,54 +1,68 @@
 # EFL Championship 2026/27 official club identity review — 1 December 2026
 
-**Result: nine additional sporting-club identities reviewed; the EFL profile-backed subset is now 9/9 reviewed.** The other 15 Championship identities remain pending official profile evidence.
+**Cumulative result: 23 of 24 sporting-club identities reviewed. Bristol City remains pending because its official club website returned HTTP 403.**
 
 ## Scope and evidence
 
-The 2026/27 EFL Championship official league table lists 24 clubs. The retained membership ledger already contains 24 confirmed 2026/27 membership decisions with no duplicate canonical targets or official-name mismatches.
+The official EFL 2026/27 Championship table and retained membership ledger confirm all 24 competition-season memberships. Identity decisions were made only where a unique official club reference could be matched to the exact retained canonical team ID and OpenFootball source row.
 
-This batch reviewed the nine candidate rows that had a unique official EFL club-profile reference in the retained profile reference index. Each review joined:
-- the exact canonical team UUID and retained OpenFootball source row/hash;
-- the existing confirmed EFL Championship 2026/27 membership decision;
-- the unique official EFL club profile page and display name;
-- the official club website destination.
+Two evidence batches are recorded:
+1. Nine clubs with unique official EFL club-profile pages.
+2. Fourteen clubs with official club-owned team, squad or club-directory pages.
 
-The EFL club profile pages were used for club-name identity only. They are not treated as season-specific membership evidence; the official 2026/27 EFL Championship table supplies that scope.
+The EFL profile pages and club pages are used for sporting-club identity and display-name evidence. The official EFL 2026/27 table supplies exact-season membership. Each record retains its own scope and retrieval note.
 
 ## Reviewed clubs
 
-| Canonical OpenFootball name | Official EFL profile display | Official EFL profile | Official club website |
-|---|---|---|---|
-| Blackburn Rovers FC | Blackburn Rovers | https://www.efl.com/fantasy-efl/championship-club-profiles/blackburn-rovers | https://www.rovers.co.uk/ |
-| Burnley FC | Burnley | https://www.efl.com/fantasy-efl/championship-club-profiles/burnley | https://www.burnleyfootballclub.com/ |
-| Cardiff City FC | Cardiff City | https://www.efl.com/fantasy-efl/championship-club-profiles/cardiff-city | https://www.cardiffcityfc.co.uk/ |
-| Derby County FC | Derby County | https://www.efl.com/fantasy-efl/championship-club-profiles/derby-county | https://www.dcfc.co.uk/ |
-| Middlesbrough FC | Middlesbrough | https://www.efl.com/fantasy-efl/championship-club-profiles/middlesbrough | https://www.mfc.co.uk/ |
-| Millwall FC | Millwall | https://www.efl.com/fantasy-efl/championship-club-profiles/millwall | https://www.millwallfc.co.uk/ |
-| Norwich City FC | Norwich City | https://www.efl.com/fantasy-efl/championship-club-profiles/norwich-city | https://www.canaries.co.uk/ |
-| Sheffield United FC | Sheffield United | https://www.efl.com/fantasy-efl/championship-club-profiles/sheffield-united | https://www.sufc.co.uk/ |
-| Watford FC | Watford | https://www.efl.com/fantasy-efl/championship-club-profiles/watford | https://www.watfordfc.com/ |
+| Canonical club | Official display name | Evidence source |
+|---|---|---|
+| Blackburn Rovers FC | Blackburn Rovers | Official EFL club profile and club website |
+| Burnley FC | Burnley | Official EFL club profile and club website |
+| Cardiff City FC | Cardiff City | Official EFL club profile and club website |
+| Derby County FC | Derby County | Official EFL club profile and club website |
+| Middlesbrough FC | Middlesbrough | Official EFL club profile and club website |
+| Millwall FC | Millwall | Official EFL club profile and club website |
+| Norwich City FC | Norwich City | Official EFL club profile and club website |
+| Sheffield United FC | Sheffield United | Official EFL club profile and club website |
+| Watford FC | Watford | Official EFL club profile and club website |
+| Birmingham City FC | Birmingham City | Official club website/team page (https://web-new-bir-fa.yinzcam.com/blues-store) |
+| Bolton Wanderers FC | Bolton Wanderers | Official club website/team page (https://www.bwfc.co.uk/squad/68) |
+| Charlton Athletic FC | Charlton Athletic | Official club website/team page (https://www.cafc.co.uk/taxonomy/term/2?page=2) |
+| Lincoln City FC | Lincoln City | Official club website/team page (https://www.weareimps.com/squad/122) |
+| Portsmouth FC | Portsmouth | Official club website/team page (https://www.portsmouthfc.co.uk/teams/) |
+| Preston North End FC | Preston North End | Official club website/team page (https://www.pnefc.net/teams/) |
+| Queens Park Rangers FC | Queens Park Rangers | Official club website/team page (https://www.qpr.co.uk/teams/) |
+| Southampton FC | Southampton | Official club website/team page (https://www.southamptonfc.com/en/teams/mens-team) |
+| Stoke City FC | Stoke City | Official club website/team page (https://www.stokecityfc.com/teams/) |
+| Swansea City AFC | Swansea City | Official club website/team page (https://www.swanseacity.com/players/149) |
+| West Bromwich Albion FC | West Bromwich Albion | Official club website/team page (https://www.wba.co.uk/club/club-directory) |
+| West Ham United FC | West Ham United | Official club website/team page (https://www.whufc.com/en/teams/mens-team) |
+| Wolverhampton Wanderers FC | Wolverhampton Wanderers | Official club website/team page (https://www.wolves.co.uk/teams/mens-first-team/) |
+| Wrexham AFC | Wrexham | Official club website/team page (https://www.wrexhamafc.co.uk/teams/mens-team) |
+
+## Held club
+
+- **Bristol City FC** — official website URL identified, but the homepage and first-team route returned HTTP 403. The profile reference is retained as blocked; no identity approval was made.
 
 ## Decision boundaries
 
-For all nine reviewed candidates:
+For the 23 reviewed clubs:
 - sporting-club identity: **evidence reviewed**;
-- men's senior first-team scope: **reviewed** in the context of the EFL Championship competition;
-- official EFL display alias: **accepted**;
+- competition scope: **EFL Championship 2026/27**;
+- gender and team scope: **men's senior first team**;
+- official display alias: **accepted**;
 - exact OpenFootball source link: **approved**;
-- official EFL profile source link: **approved**.
+- official club profile source link: **approved**.
 
-The following remain deliberately unasserted:
-- country and national-association scope remain null, including for Welsh clubs participating in the English league system;
-- legal-entity identities and corporate/SAD relationships were not created;
-- upstream provider lineage and independence were not assessed;
-- no provider API crosswalk was approved.
+For all 24 candidates, country and national-association scope remain null, including for Welsh clubs participating in the EFL system. No legal-entity identities or corporate/SAD relationships were created. Upstream provider lineage and independence remain unassessed.
 
-## Remaining Championship queue
+## Registry totals after this batch
 
-15 of 24 Championship identities remain pending because no unique official profile reference is attached to their retained candidate rows. This batch did not use name-only matching or create new profile URLs from guesses.
+- 156 canonical teams and 156 confirmed memberships.
+- 120 identities reviewed; 36 pending.
+- 276 source links; 240 approved.
+- 120 accepted aliases; 437 identity events.
+- Provider API links approved: **0**.
+- Eight competition-season catalogue rows; prediction-ready rows: **0**.
 
-## Validation and production boundary
-
-The registry still contains 156 canonical teams and 156 confirmed memberships. It now records 106 evidence-reviewed identities, 50 pending identities, 212 approved source links and 106 accepted aliases. Provider API links approved: **0**.
-
-No natural collection, provider calls, fixture changes, prediction writes, model feature activation, training, prediction or model-weight changes were performed.
+No natural collection, provider calls, fixture changes, prediction writes, model feature activation, training, predictions or model-weight changes were performed.
