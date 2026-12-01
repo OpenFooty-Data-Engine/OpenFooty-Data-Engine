@@ -162,6 +162,8 @@ def validate_schedule_evidence_registry(snapshot: dict[str, Any]) -> dict[str, A
             value = row[field]
             if value is not None and not isinstance(value, str):
                 raise FixtureReadinessError(f"{context}.{field} must be a string or null")
+            if isinstance(value, str) and not value.strip():
+                raise FixtureReadinessError(f"{context}.{field} must be null or a non-empty string")
         if row["kickoff_date"]:
             try:
                 date.fromisoformat(row["kickoff_date"])
