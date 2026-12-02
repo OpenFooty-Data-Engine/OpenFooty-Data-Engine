@@ -1,19 +1,18 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
 
-QUEUE_PATH = (
-    Path(__file__).parents[1]
-    / "data"
-    / "identity"
-    / "11footy_epl_2026-27_source_link_candidates.v1.json"
-)
+ROOT = Path(__file__).parents[1]
+QUEUE_PATH = ROOT / "data" / "identity" / "11footy_epl_2026-27_source_link_candidates.v1.json"
+IDENTITY_REGISTRY_PATH = ROOT / "data" / "identity" / "openfootball_seed_2026-11-29" / "identity_registry.v1.snapshot.json"
 
 
 class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+        cls.registry = json.loads(IDENTITY_REGISTRY_PATH.read_text(encoding="utf-8"))
 
     def test_twenty_current_season_candidates_are_present(self):
         self.assertEqual(self.queue["summary"]["candidate_links"], 20)
@@ -67,6 +66,47 @@ class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
         )
         self.assertEqual(self.queue["summary"]["previous_season_candidates"], 0)
         self.assertTrue(any("No 2025/26 membership is inferred" in item for item in self.queue["limitations"]))
+
+
+    def test_official_membership_reference_is_blob_pinned(self):
+        reference = self.queue["official_membership_reference"]
+        evidence_path = ROOT / reference["path"]
+        raw = evidence_path.read_bytes()
+        git_blob = hashlib.sha1(
+            b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+        ).hexdigest()
+        self.assertEqual(reference["git_blob_sha1"], git_blob)
+
+    def test_each_candidate_matches_a_confirmed_official_membership_decision(self):
+        decisions_path = ROOT / self.queue["official_membership_reference"]["path"]
+        decisions = json.loads(decisions_path.read_text(encoding="utf-8"))["decisions"]
+        confirmed = {
+            (
+                row["membership_id"],
+                row["canonical_team_id"],
+                row["competition_id"],
+                row["season_id"],
+            ): row
+            for row in decisions
+            if row["decision"] == "confirmed"
+        }
+        for candidate in self.queue["candidates"]:
+            key = (
+                candidate["official_membership_decision_id"],
+                candidate["canonical_team_id"],
+                candidate["canonical_competition_id"],
+                candidate["canonical_season_id"],
+            )
+            self.assertIn(key, confirmed)
+            self.assertEqual(
+                confirmed[key]["official_team_name"],
+                candidate["official_membership_team_name"],
+            )
+
+    def test_no_11footy_link_has_been_promoted_to_identity_registry(self):
+        self.assertFalse(
+            any(row["source_id"] == "11footy" for row in self.registry["source_links"])
+        )
 
     def test_no_side_effects(self):
         self.assertFalse(self.queue["guardrails"]["identity_registry_mutated"])
