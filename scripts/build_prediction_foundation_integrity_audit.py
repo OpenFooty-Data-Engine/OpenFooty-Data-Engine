@@ -114,7 +114,7 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
         "historical_form_freshness": {
             "status": "BLOCKED" if history.get("blockers_and_limits") else "REVIEW",
             "retrieved_at_utc": (history.get("primary_retained_artifact") or {}).get("retrieved_at_utc"),
-            "last_played_kickoff_utc": (history.get("season_inventory", {}).get("current_season") or {}).get("last_played_kickoff_utc"),
+            "last_played_kickoff_utc": (history.get("season_inventory") or {}).get("current_season_last_played_kickoff_utc"),
             "team_sides_with_ten_pre_kickoff_matches": history_window.get("team_sides_with_10_completed_pre_kickoff_matches"),
             "team_sides_evaluated": history_window.get("team_sides_evaluated_for_future_targets"),
             "same_venue_sides_with_ten_matches": venue.get("team_sides_with_at_least_10_same_venue_matches"),
