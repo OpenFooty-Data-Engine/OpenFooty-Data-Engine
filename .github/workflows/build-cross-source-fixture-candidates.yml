@@ -71,7 +71,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B automation/p12-cross-source-fixture-candidates
-          git add data/identity/cross_source_fixture_identity.v1.snapshot.json
-          git add reports/cross_source_fixture_identity_candidate_build/latest.json
+          git add -f data/identity/cross_source_fixture_identity.v1.snapshot.json
+          git add -f reports/cross_source_fixture_identity_candidate_build/latest.json
           git commit -m "Add retained cross-source fixture identity candidates"
           git push --force origin automation/p12-cross-source-fixture-candidates
