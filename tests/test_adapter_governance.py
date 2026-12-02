@@ -117,6 +117,27 @@ class IdentityGovernanceTests(unittest.TestCase):
                 evidence_refs=["review:checked"], rationale="Owner approval.",
             )["events"][-1]["event_type"] == "approval")
 
+    def test_non_owner_cannot_propose_identity_decision(self):
+        with self.assertRaisesRegex(GovernanceError, "authenticated project owner"):
+            append_identity_proposal(
+                ledger(), proposal(), event_id="event-1", decision_id="decision-1",
+                proposer_id="github:someone-else", occurred_at_utc=NOW,
+            )
+
+    def test_non_owner_cannot_review_identity_decision(self):
+        proposed = append_identity_proposal(
+            seed_approved_teams(ledger()), proposal(), event_id="event-1",
+            decision_id="decision-1", proposer_id="github:jacksonader003-ship-it",
+            occurred_at_utc=NOW,
+        )
+        with self.assertRaisesRegex(GovernanceError, "authenticated project owner"):
+            append_identity_review(
+                proposed, event_id="event-2", decision_id="decision-1",
+                reviewer_id="github:someone-else", reviewed_at_utc=NOW,
+                outcome="approve", evidence_refs=["review:checked"],
+                rationale="Non-owner review must be rejected.",
+            )
+
     def test_fixture_proposal_requires_prior_independent_team_approvals(self):
         with self.assertRaisesRegex(GovernanceError, "independently approved"):
             append_identity_proposal(
