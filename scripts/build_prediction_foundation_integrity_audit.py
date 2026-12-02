@@ -26,7 +26,7 @@ def _load(root: Path, relative_path: str) -> tuple[dict[str, Any], bytes]:
 
 
 def _blob_sha1(raw: bytes) -> str:
-    return hashlib.sha1(f"blob {len(raw)}\\0".encode("utf-8") + raw).hexdigest()
+    return hashlib.sha1(f"blob {len(raw)}\0".encode("utf-8") + raw).hexdigest()
 
 
 def build_audit(root: Path = ROOT) -> dict[str, Any]:
@@ -178,7 +178,7 @@ def write_audit(root: Path = ROOT) -> dict[str, Any]:
     report = build_audit(root)
     destination = root / OUTPUT
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return report
 
 
