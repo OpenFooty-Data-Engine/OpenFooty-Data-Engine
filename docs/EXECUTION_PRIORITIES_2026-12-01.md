@@ -284,3 +284,8 @@ Merged corrections:
 ## Reporting rules
 
 Report candidate, observed, valid, verified, canonical, prediction-ready and model-feature-eligible counts separately. Never infer completion from source count, fixture count, test count or a passing adapter alone. State exact blockers and evidence dates. Do not call an unverified fixture invalid solely because optional fields are missing; preserve it with explicit readiness reasons.
+
+
+### 2 December 2026 — owner-authorized single-human approval policy
+
+The project owner explicitly authorized one authenticated project-owner approval to replace the two-distinct-human requirements for Phase A and Phase C. The authenticated GitHub login is `jacksonader003-ship-it`. The app and engine approval validators, schemas, tests and decision documentation are being aligned to require exactly this one owner identity. This policy change does not approve any individual mapping or resolve any candidate; all source evidence, scope, kickoff and conflict gates remain in force. No natural collection, database writes, predictions or model changes are authorized by this amendment.
