@@ -73,7 +73,7 @@ def _canonical_json(value: Any) -> bytes:
 
 
 def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate append-only proposal/review events and two-person approval."""
+    """Validate append-only proposal/review events under single project-owner approval."""
     if ledger.get("registry_version") != GOVERNANCE_VERSION:
         raise GovernanceError("unsupported identity decision ledger version")
     events = ledger.get("events")
