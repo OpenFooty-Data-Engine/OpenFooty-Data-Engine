@@ -1,3 +1,10 @@
+### P12 update — 2 December 2026: catalogue pin and team-link approval controls
+
+- App PR #711 corrected the exact P12.1 engine catalogue path and Git blob pin; the three candidate competition-season rows now match the committed engine diagnostics catalogue. App Python 3.11 checks, tests and smoke-check passed (run #46812282950). The stale predecessor PR #706 was closed.
+- Engine PR #1118 added a targeted two-person approval gate for future approved 11footy source links in the identity-registry schema and validator. It rejects a single reviewer, duplicate IDs after whitespace normalization, mismatched primary reviewer identity, and candidate rows carrying review metadata. Existing non-11footy source links remain backward-compatible.
+- Candidate evidence tests verify the membership file's Git blob pin, exact 20 membership decision joins and absence of any promoted 11footy registry link. Engine tests/lint and offline qualification passed (runs #46812745460 and #46812745514).
+- No 11footy links were approved; all 20 candidates remain unapproved and stale for current fixture selection. No natural collection, provider requests, DB writes, predictions or training occurred.
+
 # OpenFooty + Football Prediction App — execution priorities
 
 **Updated:** 2 December 2026  
