@@ -1,3 +1,10 @@
+### P12.2 evidence recheck — 2 December 2026
+
+- Engine PR #1120 adds an offline regression test for the retained 380-link cross-source fixture candidate snapshot: 329 exact candidates, 51 blocked kickoff conflicts, zero approved, 380 unreviewed timezone assumptions. Tests/Ruff and offline qualification passed (runs #46813183292 and #46813183230).
+- Latest canonical SoS offline build run #46812832011 used the retained 11footy artifact only: 760 history inputs, 0 projected, 270 targets, 270 blocked, 0 features. The identity registry validates, but the 11footy source namespace has 0 approved exact-scope source links.
+- OpenFootball source documentation does not define the timezone for its date/time fields. The Europe/London interpretation therefore remains an unreviewed cross-source assumption; no candidate fixture link can be approved while that state remains unreviewed.
+- No new collection, provider calls, approvals, canonical fixture IDs, predictions or training.
+
 ### P12 update — 2 December 2026: catalogue pin and team-link approval controls
 
 - App PR #711 corrected the exact P12.1 engine catalogue path and Git blob pin; the three candidate competition-season rows now match the committed engine diagnostics catalogue. App Python 3.11 checks, tests and smoke-check passed (run #46812282950). The stale predecessor PR #706 was closed.
