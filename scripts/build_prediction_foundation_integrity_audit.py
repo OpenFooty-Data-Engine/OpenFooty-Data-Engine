@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +57,18 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
     canonical_assigned = 0
     missing_source_timezone = 0
     malformed_links = 0
+    source_record_rows = 0
+    valid_record_hashes = 0
+    missing_record_hashes = 0
+    valid_retrieval_timestamps = 0
+    missing_retrieval_timestamps = 0
+    valid_kickoff_timestamps = 0
+    missing_kickoff_timestamps = 0
+    missing_source_ids = 0
+    missing_source_fixture_ids = 0
+    timezone_offset_pattern = re.compile(r"(?:Z|[+-]\\d{2}:?\\d{2})$")
+    timezone_missing_retrieval_timestamps = 0
+    timezone_missing_kickoff_timestamps = 0
     for row in links:
         if not isinstance(row, dict):
             malformed_links += 1
@@ -69,6 +82,28 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
         source_b = row.get("source_b") or {}
         if not source_a.get("source_kickoff_timezone") or not source_b.get("source_kickoff_timezone"):
             missing_source_timezone += 1
+        for source in (source_a, source_b):
+            source_record_rows += 1
+            if re.fullmatch(r"[0-9a-f]{64}", str(source.get("source_record_sha256") or "")):
+                valid_record_hashes += 1
+            else:
+                missing_record_hashes += 1
+            retrieved = str(source.get("source_retrieved_at_utc") or "")
+            kickoff_at = str(source.get("source_kickoff_at_utc") or "")
+            if retrieved and not timezone_offset_pattern.search(retrieved):
+                timezone_missing_retrieval_timestamps += 1
+            if kickoff_at and not timezone_offset_pattern.search(kickoff_at):
+                timezone_missing_kickoff_timestamps += 1
+            if retrieved and timezone_offset_pattern.search(retrieved):
+                valid_retrieval_timestamps += 1
+            else:
+                missing_retrieval_timestamps += 1
+            if kickoff_at and timezone_offset_pattern.search(kickoff_at):
+                valid_kickoff_timestamps += 1
+            else:
+                missing_kickoff_timestamps += 1
+            missing_source_ids += not bool(source.get("source_id"))
+            missing_source_fixture_ids += not bool(source.get("source_fixture_id"))
 
     reviewed = identity["evidence_reviewed"]
     pending = identity["evidence_pending"]
@@ -109,7 +144,29 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
             "kickoff_decision_counts": kickoff_decisions,
             "canonical_fixture_ids_assigned": canonical_assigned,
             "rows_missing_a_source_reported_timezone": missing_source_timezone,
+            "source_record_rows": source_record_rows,
+            "valid_source_record_hashes": valid_record_hashes,
+            "missing_or_invalid_source_record_hashes": missing_record_hashes,
+            "valid_retrieval_timestamps_with_offset": valid_retrieval_timestamps,
+            "missing_or_invalid_retrieval_timestamps": missing_retrieval_timestamps,
+            "valid_kickoff_timestamps_with_offset": valid_kickoff_timestamps,
+            "missing_or_invalid_kickoff_timestamps": missing_kickoff_timestamps,
+            "retrieval_timestamps_without_timezone_offset": timezone_missing_retrieval_timestamps,
+            "kickoff_timestamps_without_timezone_offset": timezone_missing_kickoff_timestamps,
+            "missing_source_ids": missing_source_ids,
+            "missing_source_fixture_ids": missing_source_fixture_ids,
             "malformed_rows": malformed_links,
+        },
+        "historical_lifecycle_and_provenance": {
+            "status": "REVIEW",
+            "scope": "RETAINED_11FOOTY_PREMIER_LEAGUE_TWO_SEASON_SLICE_ONLY",
+            "played": (history.get("lifecycle_inventory") or {}).get("played"),
+            "scheduled": (history.get("lifecycle_inventory") or {}).get("scheduled"),
+            "unknown": (history.get("lifecycle_inventory") or {}).get("unknown"),
+            "raw_record_hashes_valid": (history.get("integrity_checks", {}).get("raw_record_sha256_valid") or {}).get("valid"),
+            "raw_record_hashes_total": (history.get("integrity_checks", {}).get("raw_record_sha256_valid") or {}).get("total"),
+            "source_correction_lineage": (history.get("integrity_checks") or {}).get("correction_lineage_fields_in_primary_11footy_record"),
+            "note": "Lifecycle and raw-hash checks are valid only for this retained source slice; correction lineage is not supplied and the slice is not a universal lifecycle audit.",
         },
         "historical_form_freshness": {
             "status": "BLOCKED" if history.get("blockers_and_limits") else "REVIEW",
