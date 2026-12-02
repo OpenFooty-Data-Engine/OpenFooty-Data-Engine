@@ -9,6 +9,7 @@ on:
       - "src/openfooty/cross_source_fixture_candidate_builder.py"
       - "scripts/build_cross_source_fixture_candidates.py"
       - ".github/workflows/build-cross-source-fixture-candidates.yml"
+      - "docs/verification/P12_2_CANDIDATE_BUILD_TRIGGER.txt"
 
 permissions:
   actions: read
