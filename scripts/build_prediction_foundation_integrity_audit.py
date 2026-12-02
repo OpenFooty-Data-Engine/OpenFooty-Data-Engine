@@ -66,7 +66,7 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
     missing_kickoff_timestamps = 0
     missing_source_ids = 0
     missing_source_fixture_ids = 0
-    timezone_offset_pattern = re.compile(r"(?:Z|[+-]\\d{2}:?\\d{2})$")
+    timezone_offset_pattern = re.compile(r"(?:Z|[+-]\d{2}:?\d{2})$")
     timezone_missing_retrieval_timestamps = 0
     timezone_missing_kickoff_timestamps = 0
     for row in links:
