@@ -6,6 +6,7 @@ from uuid import UUID
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import ValidationError
 
 from openfooty.identity_registry import (
     IDENTITY_REGISTRY_VERSION,
@@ -165,6 +166,8 @@ def test_approved_11footy_source_link_requires_two_distinct_reviewers():
         evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
     )
     payload = snapshot(canonical_teams=[team()], source_links=[approved])
+    with pytest.raises(ValidationError):
+        Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
     with pytest.raises(IdentityRegistryError, match="two distinct reviewer_ids"):
         validate_identity_registry_snapshot(payload)
 
