@@ -22,3 +22,16 @@ The archive is stale for current fixture selection. This packet covers 2026/27 o
 
 ## Side effects
 No provider request, natural collection, database write, registry mutation, prediction, training or ledger write.
+
+
+## Registry approval enforcement
+
+The identity-registry schema and validator now apply an explicit two-person gate to any future `approved` source link whose `source_id` is `11footy`:
+
+- At least two non-empty, distinct `reviewer_ids` are required.
+- Reviewer IDs are compared after whitespace normalization.
+- The legacy `reviewer_id` must be one of those two reviewer identities.
+- Candidate rows cannot carry reviewer IDs or decision timestamps.
+- Existing non-11footy source-link approval records retain their existing single-reviewer contract; this targeted rule does not rewrite legacy OpenFootball links.
+
+Regression tests also verify that the official-membership evidence file's Git blob SHA matches the candidate packet, each of the 20 candidates references a confirmed 2026/27 membership decision for the exact canonical team/scope, and no 11footy link has been inserted into the identity registry. The 20 candidates remain unapproved, and the stale source snapshot remains ineligible for current fixture selection.
