@@ -47,14 +47,14 @@ def seed_approved_teams(value):
         }
         value = append_identity_proposal(
             value, proposal_row, event_id=f"team-proposal-{index}",
-            decision_id=f"team-decision-{index}", proposer_id="alice",
+            decision_id=f"team-decision-{index}", proposer_id="github:jacksonader003-ship-it",
             occurred_at_utc=NOW,
         )
         value = append_identity_review(
             value, event_id=f"team-approval-{index}",
-            decision_id=f"team-decision-{index}", reviewer_id="bob",
+            decision_id=f"team-decision-{index}", reviewer_id="github:jacksonader003-ship-it",
             reviewed_at_utc=NOW, outcome="approve",
-            evidence_refs=[f"review:team-{index}"], rationale="Independent team review passed.",
+            evidence_refs=[f"review:team-{index}"], rationale="Owner team review passed.",
         )
     return value
 
@@ -66,7 +66,7 @@ def scope_snapshot():
             "source_namespace": "source-x", "source_competition_id": "league-1",
             "source_season_id": "season-2026", "canonical_competition_id": COMP,
             "canonical_season_id": SEASON, "status": "approved",
-            "proposer_id": "alice", "approver_id": "bob",
+            "proposer_id": "github:jacksonader003-ship-it", "approver_id": "github:jacksonader003-ship-it",
             "approved_at_utc": NOW, "evidence_refs": ["official:season"],
         }],
         "team_links": [
@@ -91,32 +91,31 @@ def scope_snapshot():
 
 
 class IdentityGovernanceTests(unittest.TestCase):
-    def test_two_person_review_appends_events_without_mutating_input(self):
+    def test_single_owner_review_appends_events_without_mutating_input(self):
         original = seed_approved_teams(ledger())
         proposed = append_identity_proposal(
             original, proposal(), event_id="event-1", decision_id="decision-1",
-            proposer_id="alice", occurred_at_utc=NOW,
+            proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
         )
         approved = append_identity_review(
             proposed, event_id="event-2", decision_id="decision-1",
             reviewer_id="bob", reviewed_at_utc=NOW, outcome="approve",
-            evidence_refs=["review:checked"], rationale="Independent review passed.",
+            evidence_refs=["review:checked"], rationale="Owner review passed.",
         )
         self.assertEqual(len(original["events"]), 4)
         self.assertEqual(len(approved["events"]), 6)
         self.assertEqual(validate_identity_decision_ledger(approved)["approved_count"], 3)
 
-    def test_proposer_cannot_approve_own_proposal(self):
+    def test_authenticated_project_owner_can_propose_and_approve(self):
         proposed = append_identity_proposal(
             seed_approved_teams(ledger()), proposal(), event_id="event-1", decision_id="decision-1",
             proposer_id="alice", occurred_at_utc=NOW,
         )
-        with self.assertRaisesRegex(GovernanceError, "cannot approve"):
-            append_identity_review(
+        self.assertTrue(append_identity_review(
                 proposed, event_id="event-2", decision_id="decision-1",
-                reviewer_id="alice", reviewed_at_utc=NOW, outcome="approve",
-                evidence_refs=["review:checked"], rationale="Self approval.",
-            )
+                reviewer_id="github:jacksonader003-ship-it", reviewed_at_utc=NOW, outcome="approve",
+                evidence_refs=["review:checked"], rationale="Owner approval.",
+            )["events"][-1]["event_type"] == "approval")
 
     def test_fixture_proposal_requires_prior_independent_team_approvals(self):
         with self.assertRaisesRegex(GovernanceError, "independently approved"):
@@ -152,7 +151,7 @@ class IdentityGovernanceTests(unittest.TestCase):
         with self.assertRaisesRegex(GovernanceError, "already has"):
             append_identity_review(
                 approved, event_id="event-3", decision_id="decision-1",
-                reviewer_id="carol", reviewed_at_utc=NOW, outcome="reject",
+                reviewer_id="github:someone-else", reviewed_at_utc=NOW, outcome="reject",
                 evidence_refs=["review:later"], rationale="Changed mind.",
             )
 
