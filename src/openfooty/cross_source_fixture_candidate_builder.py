@@ -19,7 +19,6 @@ COMPETITION_ID = "eng-pl"
 SEASON_ID = "eng-pl:2026-27"
 FOOTY_COMPETITION_ID = "1"
 FOOTY_SEASON_ID = "270"
-LOCAL_KICKOFF_ZONE = ZoneInfo("Europe/London")
 FOOTY_ARTIFACT_REF = "artifact:11footy:workflow_run:45607663382:artifact:15018312949"
 OPENFOOTBALL_ARTIFACT_REF = "artifact:openfootball:workflow_run:46634223094:artifact:15481630152"
 RECONCILIATION_REF = (
@@ -48,7 +47,7 @@ def _hash(value: Any, field: str) -> str:
     return value
 
 
-def _openfootball_kickoff_utc(row: dict[str, str]) -> tuple[str, str | None, str]:
+def _openfootball_kickoff_utc(row: dict[str, str], fallback_timezone: str) -> tuple[str, str | None, str]:
     date = row.get("kickoff_date", "")
     local_time = row.get("kickoff_time_local", "")
     if not date or not local_time:
@@ -66,7 +65,10 @@ def _openfootball_kickoff_utc(row: dict[str, str]) -> tuple[str, str | None, str
         basis = "SOURCE_REPORTED"
         recorded_timezone: str | None = source_timezone
     else:
-        zone = LOCAL_KICKOFF_ZONE
+        try:
+            zone = ZoneInfo(fallback_timezone)
+        except Exception as error:
+            raise CrossSourceCandidateBuildError("fallback competition timezone is unsupported") from error
         basis = "CROSS_SOURCE_COMPETITION_ASSUMPTION"
         recorded_timezone = None
     return (
@@ -189,7 +191,10 @@ def build_cross_source_candidate_registry(
         used_openfootball_fixtures.add(of_fixture_id)
 
         footy_kickoff = _utc(footy.get("kickoff_utc"), "11footy.kickoff_utc")
-        of_kickoff_text, of_timezone, of_timezone_basis = _openfootball_kickoff_utc(of)
+        footy_timezone = str(footy.get("competition_timezone") or "")
+        if not footy_timezone:
+            raise CrossSourceCandidateBuildError("11footy competition timezone is missing")
+        of_kickoff_text, of_timezone, of_timezone_basis = _openfootball_kickoff_utc(of, footy_timezone)
         of_kickoff = _utc(of_kickoff_text, "openfootball.derived_kickoff_utc")
         exact = footy_kickoff == of_kickoff
         decision = "EXACT_UTC_MATCH" if exact else "KICKOFF_CONFLICT"
@@ -198,9 +203,6 @@ def build_cross_source_candidate_registry(
         conflict_count += int(not exact)
         has_assumption = of_timezone_basis == "CROSS_SOURCE_COMPETITION_ASSUMPTION"
         assumption_count += int(has_assumption)
-        footy_timezone = str(footy.get("competition_timezone") or "")
-        if not footy_timezone:
-            raise CrossSourceCandidateBuildError("11footy competition timezone is missing")
 
         evidence_refs = [
             FOOTY_ARTIFACT_REF,
