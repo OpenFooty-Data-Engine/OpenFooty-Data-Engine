@@ -65,7 +65,7 @@ def test_approved_link_requires_exact_match_canonical_id_and_review():
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
+    row["reviewer_ids"] = ["github:jacksonader003-ship-it"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     result = validate_cross_source_fixture_identity(value)
     assert result["approved_canonical_fixture_count"] == 1
@@ -132,23 +132,23 @@ def test_blocked_link_cannot_claim_canonical_fixture():
 
 
 
-def test_approved_link_requires_two_distinct_reviewers():
+def test_approved_link_rejects_non_owner_reviewer():
     value = snapshot("approved")
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_ids"] = ["reviewer-one"]
+    row["reviewer_ids"] = ["github:someone-else"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
-    with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
+    with pytest.raises(CrossSourceFixtureIdentityError, match="authenticated project owner"):
         validate_cross_source_fixture_identity(value)
 
 
-def test_approved_link_rejects_duplicate_reviewer_identity():
+def test_approved_link_rejects_multiple_reviewer_identities():
     value = snapshot("approved")
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_ids"] = ["reviewer-one", " reviewer-one "]
+    row["reviewer_ids"] = ["github:jacksonader003-ship-it", "github:someone-else"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
         validate_cross_source_fixture_identity(value)
