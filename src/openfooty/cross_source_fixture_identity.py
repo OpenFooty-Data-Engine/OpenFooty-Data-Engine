@@ -12,6 +12,7 @@ from uuid import UUID
 from typing import Any
 
 REGISTRY_VERSION = "openfooty-cross-source-fixture-identity-v1"
+PROJECT_OWNER_REVIEWER_ID = "github:jacksonader003-ship-it"
 
 
 class CrossSourceFixtureIdentityError(ValueError):
@@ -162,12 +163,11 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
             if (
                 not evidence
                 or not isinstance(reviewers, list)
-                or len(reviewers) < 2
-                or any(not isinstance(item, str) or not item.strip() for item in reviewers)
-                or len({item.strip() for item in reviewers}) != len(reviewers)
+                or len(reviewers) != 1
+                or reviewers[0] != PROJECT_OWNER_REVIEWER_ID
             ):
                 raise CrossSourceFixtureIdentityError(
-                    f"{label} approved link requires two distinct reviewers and evidence"
+                    f"{label} approved link requires the authenticated project owner and evidence"
                 )
             _utc(reviewed_at, f"{label}.reviewed_at_utc")
             if canonical_fixture_id in seen_canonical_fixtures:
