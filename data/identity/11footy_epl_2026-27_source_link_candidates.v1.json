@@ -1019,12 +1019,12 @@
   ],
   "limitations": [
     "All 20 rows are candidates only; no source-to-canonical team link is approved.",
-    "The name equality is a discovery/review aid, not identity proof. Two distinct reviewers and retained evidence are required before approval.",
+    "The name equality is a discovery/review aid, not identity proof. The authenticated project owner (`github:jacksonader003-ship-it`) and retained evidence are required before approval.",
     "The source artifact was retrieved 24 November 2026 and is stale for current fixture selection.",
     "This queue covers 2026/27 only. No 2025/26 membership is inferred from current-season membership.",
     "The retained source fixture records contain 38 appearances per source team; only two representative record hashes are included per candidate while the full source archive hash is retained.",
     "No source collection, provider request, database write, prediction, training or ledger write was performed.",
-    "Canonical team IDs and existing OpenFootball profile decisions are preserved as registry references; this queue does not approve the 11footy link. The existing profile decision records one reviewer, while any new 11footy source-link approval must satisfy the two-distinct-reviewer contract."
+    "Canonical team IDs and existing OpenFootball profile decisions are preserved as registry references; this queue does not approve the 11footy link. The existing profile decision records one reviewer, while any new 11footy source-link approval must satisfy the single authenticated project-owner approval contract."
   ],
   "guardrails": {
     "identity_registry_mutated": false,

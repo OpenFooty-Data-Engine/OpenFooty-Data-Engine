@@ -13,6 +13,7 @@ from uuid import UUID
 from typing import Any, Mapping
 
 GOVERNANCE_VERSION = "openfooty-adapter-governance-v1"
+PROJECT_OWNER_ID = "github:jacksonader003-ship-it"
 SCOPE_VERSION = "openfooty-competition-season-crosswalk-v1"
 UNMATCHED_REPORT_VERSION = "openfooty-unmatched-candidate-report-v1"
 
@@ -72,7 +73,7 @@ def _canonical_json(value: Any) -> bytes:
 
 
 def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate append-only proposal/review events and two-person approval."""
+    """Validate append-only proposal/review events under single project-owner approval."""
     if ledger.get("registry_version") != GOVERNANCE_VERSION:
         raise GovernanceError("unsupported identity decision ledger version")
     events = ledger.get("events")
@@ -94,7 +95,9 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
             entity_type = event.get("entity_type")
             if entity_type not in {"team", "fixture"}:
                 raise GovernanceError(f"{context}.entity_type must be team or fixture")
-            _text(event.get("proposer_id"), context + ".proposer_id")
+            proposer_id = _text(event.get("proposer_id"), context + ".proposer_id")
+            if proposer_id != PROJECT_OWNER_ID:
+                raise GovernanceError("identity proposal must be made by the authenticated project owner")
             _text(event.get("source_namespace"), context + ".source_namespace")
             _text(event.get("source_native_id"), context + ".source_native_id")
             _sha256(event.get("source_record_hash"), context + ".source_record_hash")
@@ -114,7 +117,9 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
             if decision_id in reviews:
                 raise GovernanceError(f"decision {decision_id} has more than one final review")
             reviews[decision_id] = event
-            _text(event.get("reviewer_id"), context + ".reviewer_id")
+            reviewer_id = _text(event.get("reviewer_id"), context + ".reviewer_id")
+            if reviewer_id != PROJECT_OWNER_ID:
+                raise GovernanceError("identity decision must be reviewed by the authenticated project owner")
             _utc(event.get("reviewed_at_utc"), context + ".reviewed_at_utc")
             _refs(event.get("evidence_refs"), context + ".evidence_refs")
             _text(event.get("rationale"), context + ".rationale")
@@ -131,8 +136,13 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
         proposal = proposals.get(decision_id)
         if proposal is None:
             raise GovernanceError(f"review references missing proposal {decision_id}")
-        if review.get("reviewer_id") == proposal.get("proposer_id"):
-            raise GovernanceError("proposer cannot approve or reject their own proposal")
+        if (
+            proposal.get("proposer_id") != PROJECT_OWNER_ID
+            or review.get("reviewer_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "identity decision must use the authenticated project owner for proposal and review"
+            )
     for event in events:
         if event["event_type"] == "supersession":
             old_id = event["supersedes_decision_id"]
@@ -210,8 +220,8 @@ def append_identity_review(
     if any(row.get("decision_id") == decision_id and row.get("event_type") in {"approval", "rejection"}
            for row in ledger["events"]):
         raise GovernanceError("proposal already has a final review")
-    if reviewer_id == proposals[decision_id]["proposer_id"]:
-        raise GovernanceError("proposer cannot approve or reject their own proposal")
+    if _text(reviewer_id, "reviewer_id") != PROJECT_OWNER_ID:
+        raise GovernanceError("identity decision must be reviewed by the authenticated project owner")
     event = {
         "event_id": _text(event_id, "event_id"), "decision_id": _text(decision_id, "decision_id"),
         "event_type": "approval" if outcome == "approve" else "rejection",
@@ -227,7 +237,7 @@ def append_identity_review(
 
 
 def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate exact native-ID crosswalks and independently approved season members."""
+    """Validate exact native-ID crosswalks and project-owner-approved season members."""
     if snapshot.get("registry_version") != SCOPE_VERSION:
         raise GovernanceError("unsupported competition/season crosswalk version")
     _utc(snapshot.get("generated_at_utc"), "generated_at_utc")
@@ -249,10 +259,13 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         _refs(row.get("evidence_refs"), "competition/season evidence_refs")
         if row.get("status") != "approved":
             raise GovernanceError("only approved competition/season links can be used")
-        if row.get("proposer_id") == row.get("approver_id"):
-            raise GovernanceError("competition/season proposer and approver must differ")
-        _text(row.get("proposer_id"), "proposer_id")
-        _text(row.get("approver_id"), "approver_id")
+        if (
+            _text(row.get("proposer_id"), "proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "approver_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "competition/season decisions require the authenticated project owner"
+            )
         _utc(row.get("approved_at_utc"), "approved_at_utc")
     team_keys: set[tuple[str, str, str, str]] = set()
     for row in teams:
@@ -265,10 +278,13 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         team_keys.add(key)
         _uuid(row.get("canonical_team_id"), "canonical_team_id")
         _refs(row.get("evidence_refs"), "team evidence_refs")
-        if row.get("status") != "approved" or row.get("proposer_id") == row.get("approver_id"):
-            raise GovernanceError("team links require approved two-person review")
-        _text(row.get("proposer_id"), "team proposer_id")
-        _text(row.get("approver_id"), "team approver_id")
+        if row.get("status") != "approved":
+            raise GovernanceError("team links require approved owner review")
+        if (
+            _text(row.get("proposer_id"), "team proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "team approver_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError("team links require the authenticated project owner")
         _utc(row.get("approved_at_utc"), "team approved_at_utc")
     membership_keys: set[tuple[str, str, str]] = set()
     for row in memberships:
@@ -279,10 +295,15 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
             raise GovernanceError("duplicate canonical team/competition/season membership")
         membership_keys.add(key)
         _refs(row.get("evidence_refs"), "membership evidence_refs")
-        if row.get("status") != "approved" or row.get("proposer_id") == row.get("approver_id"):
-            raise GovernanceError("season memberships require approved two-person review")
-        _text(row.get("proposer_id"), "membership proposer_id")
-        _text(row.get("approver_id"), "membership approver_id")
+        if row.get("status") != "approved":
+            raise GovernanceError("season memberships require approved owner review")
+        if (
+            _text(row.get("proposer_id"), "membership proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "membership approver_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "season memberships require the authenticated project owner"
+            )
         _utc(row.get("approved_at_utc"), "membership approved_at_utc")
     return {
         "valid": True, "scope_count": len(scopes), "team_link_count": len(teams),

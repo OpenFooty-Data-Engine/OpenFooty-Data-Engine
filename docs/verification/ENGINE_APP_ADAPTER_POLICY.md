@@ -56,7 +56,7 @@ Accept an exact UTC instant or explicit numeric offset. Local clock conversion r
 
 ## Approved ADP-04 — canonical identity promotion
 
-The engine must apply the two-person, append-only identity review process in the decision register. Exact source namespace/native IDs, immutable hashes and retained evidence are required; no name/fuzzy fallback, alias-only promotion or automated identity inference is permitted. Team identity approval precedes fixture identity approval. Registry changes must carry immutable decision IDs, distinct proposer/approver identities, UTC timestamps, rationale, evidence references and before/after registry versions. Reversals are new versioned decisions. No source or fixture is approved by this policy.
+The engine must apply the single authenticated project-owner, append-only identity decision process in the decision register. The project owner may propose and approve their own decision through separate immutable proposal and review events; both events must use `github:jacksonader003-ship-it`. Exact source namespace/native IDs, immutable hashes and retained evidence are required; no name/fuzzy fallback, alias-only promotion or automated identity inference is permitted. Team identity approval precedes fixture identity approval. Registry changes must carry immutable decision IDs, distinct proposer/approver identities, UTC timestamps, rationale, evidence references and before/after registry versions. Reversals are new versioned decisions. No source or fixture is approved by this policy.
 
 ## Approved ADP-05 — competition and season scope
 

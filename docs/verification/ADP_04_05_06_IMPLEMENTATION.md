@@ -3,7 +3,7 @@
 This implementation adds offline, pure governance and diagnostic functions. It is
 not a live registry writer and does not activate a source or promote a fixture.
 
-## ADP-04: two-person identity decisions
+## ADP-04: single authenticated project-owner identity decisions
 
 `openfooty.adapter_governance` stores proposals and final review outcomes as
 separate append-only events. Every proposal preserves the exact source namespace,
