@@ -1,3 +1,12 @@
+## 2 December 2026 — offline fixture review packet expanded
+
+- Main-branch workflow [#46813587182](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46813587182) successfully rebuilt the existing retained-artifact fixture review packet and exported the human-review worksheet. It used the exact retained OpenFootball artifact (run #46219666784, artifact #15293800014); no provider requests or source collection were performed.
+- The expanded worksheet contains **2,916 unique fixture rows across eight competitions**: 30 previously audited rows preserved unchanged and 2,886 explicitly unaudited rows appended. Competition counts: Bundesliga 306, Championship 552, Premier League 380, La Liga 380, Ligue 1 306, Serie A 380, Eredivisie 306, Primeira Liga 306.
+- All 2,916 rows remain `selection_ready=false`, identity review pending, schedule lifecycle unknown and confirmation unconfirmed. All require current-schedule reconfirmation; all 2,916 source timezone fields are blank. All review decision fields are blank. No canonical fixture/team IDs, mappings or schedule approvals were created.
+- The 30 audited rows retain 30/30 official fixture-identity corroborations, 29 official kickoff-time verifications and one broadcaster-only time. OpenFootball clock outcomes: 9 match, 12 mismatch, 8 missing and 1 broadcaster-only match. These are historical cross-check results, not current schedule confirmation.
+- Raw source status counts across the 2,916 rows: 441 completed and 2,475 unknown. The packet has 2,916 unique review keys and no missing source record/team hashes.
+- Artifact #15572103647 contains the original 30-row packet, the 2,916-row expanded packet and `fixture_human_review.csv`. The CSV preserves evidence and leaves reviewer/decision fields blank.
+
 ## 2 December 2026 — P12.2 retained fixture audit and SoS recheck
 
 - **Engine PR #1120 merged**: added an offline integration regression test for the committed cross-source fixture candidate snapshot. It validates all 380 rows against the build report: 329 exact-kickoff candidates, 51 blocked kickoff conflicts, 0 approved links, 380 unreviewed timezone assumptions, both source namespaces, record hashes, null canonical fixture IDs and absent review metadata. Engine tests and Ruff passed in workflow run [#46813183292](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46813183292); offline qualification passed in [#46813183230](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46813183230).

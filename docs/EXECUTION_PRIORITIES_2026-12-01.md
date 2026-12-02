@@ -1,3 +1,10 @@
+### Offline fixture review packet — 2 December 2026
+
+- Workflow [#46813587182](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46813587182) successfully expanded the existing retained OpenFootball artifact into a 2,916-row review queue: 30 audited rows preserved and 2,886 explicitly unaudited rows added, across eight competitions.
+- All 2,916 remain not selection-ready, with identity pending, lifecycle unknown, confirmation unconfirmed, current-schedule reconfirmation required and source timezone blank. No IDs, mappings or approvals were created.
+- The 30-row historical official cross-check records 30/30 fixture identity corroborations, 29 official time verifications and one broadcaster-only time; OpenFootball clock outcomes are 9 match, 12 mismatch, 8 missing and one broadcaster match.
+- Artifact #15572103647 includes the expanded JSON packet and blank-decision human-review CSV. This is a review aid, not an app picker catalogue or verified current schedule. No provider requests or collection occurred.
+
 ### P12.2 evidence recheck — 2 December 2026
 
 - Engine PR #1120 adds an offline regression test for the retained 380-link cross-source fixture candidate snapshot: 329 exact candidates, 51 blocked kickoff conflicts, zero approved, 380 unreviewed timezone assumptions. Tests/Ruff and offline qualification passed (runs #46813183292 and #46813183230).
