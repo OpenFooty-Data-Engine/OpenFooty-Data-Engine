@@ -15,7 +15,7 @@
 ### P12 update — 2 December 2026: catalogue pin and team-link approval controls
 
 - App PR #711 corrected the exact P12.1 engine catalogue path and Git blob pin; the three candidate competition-season rows now match the committed engine diagnostics catalogue. App Python 3.11 checks, tests and smoke-check passed (run #46812282950). The stale predecessor PR #706 was closed.
-- Engine PR #1118 added a targeted two-person approval gate for future approved 11footy source links in the identity-registry schema and validator. It rejects a single reviewer, duplicate IDs after whitespace normalization, mismatched primary reviewer identity, and candidate rows carrying review metadata. Existing non-11footy source links remain backward-compatible.
+- Engine PR #1118 added a targeted two-person approval gate for future approved 11footy source links. **Superseded on 2 December 2026** by the single authenticated owner rule implemented in engine PR #1123. Preserve PR #1118 as historical implementation evidence; do not treat its two-person count as the current requirement. Candidate rows still cannot carry review metadata.
 - Candidate evidence tests verify the membership file's Git blob pin, exact 20 membership decision joins and absence of any promoted 11footy registry link. Engine tests/lint and offline qualification passed (runs #46812745460 and #46812745514).
 - No 11footy links were approved; all 20 candidates remain unapproved and stale for current fixture selection. No natural collection, provider requests, DB writes, predictions or training occurred.
 
@@ -118,7 +118,6 @@ Completed technical work already present on main:
 - Offline regression tests cover raw hash validation, unique and ambiguous links, period-specific matching, missing raw records, conflict preservation, metric-family denominators and comparator behavior.
 
 **Acceptance:** the retained comparison and raw-lineage pipeline is reproducible, source-native semantics are preserved, and unresolved/missing/conflicting observations remain explicitly blocked. The latest main CI for commit `75d7292b8bb284241b58d7fe333184595d07eee2` passed the engine test workflow (1,648 tests plus 87 subtests) and Ruff.
-
 **Remaining evidence limitations (not technical pipeline failures):**
 
 - All 17 semantic families remain unapproved for model use.
@@ -238,7 +237,6 @@ Merged corrections:
 - The engine and app schemas and regression fixtures now carry both identity namespaces. No source-native ID is promoted to a canonical ID.
 
 **Validation:** Engine PR #1106: **1,663 tests + 87 subtests passed; Ruff passed**. App PR #696: **1,399 tests passed**. Post-merge main checks are tracked separately.
-
 **Retained evidence limitation:** the latest existing canonical SoS build artifact (workflow run [46688352293](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46688352293)) reports 760 history rows, 270 target fixtures, zero approved source links, zero projected history rows and zero emitted SoS features. The identity bridge is now correct, but it cannot create a feature where upstream exact scoped source links are not approved.
 
 **Acceptance:** source-native fixture IDs are no longer compared as canonical IDs; the bundle and app preserve and validate both namespaces. No source collection, identity approval, model score, prediction or ledger write is performed.
@@ -258,8 +256,8 @@ Merged corrections:
 ### P12 implementation status — 2 December 2026
 
 - **P12.1 export:** app read-only CockroachDB export succeeded in workflow run [#46771807843](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46771807843): 4 leagues, 7 seasons, 168 provider links and 3 legacy approval-audit rows. The separate app-to-engine review queue has 3 competition and 3 current-season candidates. The 3 legacy audit rows are competition-only and lack reviewer identities; there are no season approval-audit rows. La Liga 2 and the three 2025/26 app seasons remain unmapped. The approved crosswalk remains empty.
-- **P12.1 approval gate:** app PR #708 enforces two distinct reviewer identities, evidence references and an explicit UTC review timestamp for approved competition/season mappings. The pinned crosswalk blob was refreshed.
-- **P12.2 identity bridge:** engine PR #1108 and app PR #698 added the additive cross-source fixture identity schema/consumer while preserving P11 exact same-source checks. Engine/app PRs #1109/#699 added two-person review. Engine PR #1112 and app PR #708 reject whitespace-normalized duplicate reviewer identities. Retained fixture comparison remains 329 exact candidates and 51 kickoff conflicts; none is approved.
+- **P12.1 approval gate (historical implementation):** app PR #708 originally enforced two distinct reviewer identities, evidence references and an explicit UTC review timestamp. The two-reviewer requirement was superseded on 2 December 2026 by the authenticated single-owner policy; see app PR #715 and `docs/PROJECT_OWNER_APPROVAL_POLICY_V1.md`. The pinned crosswalk blob was refreshed.
+- **P12.2 identity bridge:** engine PR #1108 and app PR #698 added the additive cross-source fixture identity schema/consumer while preserving P11 exact same-source checks. Engine/app PRs #1109/#699 originally added two-person review; that human-count requirement was superseded on 2 December 2026 by the single-owner policy and the follow-up alignment in engine PR #1123 and app PR #715. Engine PR #1112 and app PR #708 reject whitespace-normalized duplicate reviewer identities. Retained fixture comparison remains 329 exact candidates and 51 kickoff conflicts; none is approved.
 - **P12.3 team candidates:** engine PR #1110 added 20 current-season 11footy EPL team-link candidates. All remain unapproved; the retained source snapshot is stale and no 2025/26 membership is inferred.
 - **P12.4 freshness:** app PR #701 enforces ADP-01's 24-hour maximum across selected fixture, schedule, SoS target and historical/opponent provenance. The selected v2 source-record hash must match the bundle-bound cross-source registry.
 - **P12.5 wrappers:** all four contract entries continue to be published with explicit `NOT_SUPPLIED`/blocked states when payloads are absent. No feature values or wrapper evidence are fabricated. Actual fixture-scoped payload delivery remains blocked by identity/scope/history evidence gaps.
@@ -288,4 +286,4 @@ Report candidate, observed, valid, verified, canonical, prediction-ready and mod
 
 ### 2 December 2026 — owner-authorized single-human approval policy
 
-The project owner explicitly authorized one authenticated project-owner approval to replace the two-distinct-human requirements for Phase A and Phase C. The authenticated GitHub login is `jacksonader003-ship-it`. The app and engine approval validators, schemas, tests and decision documentation are being aligned to require exactly this one owner identity. This policy change does not approve any individual mapping or resolve any candidate; all source evidence, scope, kickoff and conflict gates remain in force. No natural collection, database writes, predictions or model changes are authorized by this amendment.
+The project owner explicitly authorized one authenticated project-owner approval to replace the two-distinct-human requirements for Phase A and Phase C. The authenticated GitHub login is `jacksonader003-ship-it`. The alignment was merged in engine PR #1123 (commit `9fb6746022082b44da956b9fbbb64db64d62630a`) and app PR #715 (commit `bfed0396ff9674b7d0ebfe2681b3edbedf1efa05`). Engine CI passed 1,703 tests plus 87 subtests and Ruff; app CI passed 1,443 tests, compile and app smoke-check. The follow-up documentation corrections in this branch make the older two-person checkpoints explicitly historical/superseded. This policy change does not approve any individual mapping or resolve any candidate; all source evidence, scope, kickoff and conflict gates remain in force. No natural collection, database writes, predictions or model changes are authorized by this amendment.
