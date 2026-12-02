@@ -96,7 +96,7 @@ def test_conflicting_kickoff_cannot_be_approved():
     value["links"][0]["source_b"]["source_kickoff_at_utc"] = "2026-12-05T16:00:00Z"
     value["links"][0]["canonical_fixture_id"] = FIXTURE
     value["links"][0]["evidence_refs"] = ["artifact:a"]
-    value["links"][0]["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
+    value["links"][0]["reviewer_ids"] = ["github:jacksonader003-ship-it"]
     value["links"][0]["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     with pytest.raises(CrossSourceFixtureIdentityError, match="approved link requires exact kickoff"):
         validate_cross_source_fixture_identity(value)
@@ -150,7 +150,7 @@ def test_approved_link_rejects_multiple_reviewer_identities():
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
     row["reviewer_ids"] = ["github:jacksonader003-ship-it", "github:someone-else"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
-    with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
+    with pytest.raises(CrossSourceFixtureIdentityError, match="authenticated project owner"):
         validate_cross_source_fixture_identity(value)
 
 
@@ -169,7 +169,7 @@ def test_approved_link_requires_timezone_assumption_review():
     row = value["links"][0]
     row["canonical_fixture_id"] = FIXTURE
     row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
-    row["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
+    row["reviewer_ids"] = ["github:jacksonader003-ship-it"]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     row["source_b"]["source_kickoff_timezone"] = None
     row["source_b"]["source_kickoff_timezone_basis"] = "CROSS_SOURCE_COMPETITION_ASSUMPTION"
