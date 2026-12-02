@@ -89,6 +89,7 @@ class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
             ): row
             for row in decisions
             if row["decision"] == "confirmed"
+            and row["source_id"] == "openfootball_football_json"
         }
         for candidate in self.queue["candidates"]:
             key = (
