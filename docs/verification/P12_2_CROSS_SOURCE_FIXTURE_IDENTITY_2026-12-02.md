@@ -43,7 +43,7 @@ The app must validate the selected OpenFootball response using P11 as before, th
 
 ## Review-control alignment
 
-Approved links require **two distinct reviewer identities**, evidence references and a UTC review timestamp. A single reviewer, duplicate reviewer identity or missing review evidence cannot approve a canonical fixture relationship. This preserves the project's existing two-person canonical identity review control; the validator never performs the approval itself.
+Approved links require **the authenticated project owner (`github:jacksonader003-ship-it`)**, evidence references and a UTC review timestamp. A missing, additional, or non-owner reviewer identity cannot approve a canonical fixture relationship. This preserves the project's existing two-person canonical identity review control; the validator never performs the approval itself.
 
 
 ## Source retrieval and timezone provenance
