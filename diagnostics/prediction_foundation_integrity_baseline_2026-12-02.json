@@ -65,7 +65,18 @@
       },
       "canonical_fixture_ids_assigned": 0,
       "rows_missing_a_source_reported_timezone": 380,
-      "malformed_rows": 0
+      "malformed_rows": 0,
+      "source_record_rows": 760,
+      "valid_source_record_hashes": 760,
+      "missing_or_invalid_source_record_hashes": 0,
+      "valid_retrieval_timestamps_with_offset": 760,
+      "missing_or_invalid_retrieval_timestamps": 0,
+      "valid_kickoff_timestamps_with_offset": 760,
+      "missing_or_invalid_kickoff_timestamps": 0,
+      "retrieval_timestamps_without_timezone_offset": 0,
+      "kickoff_timestamps_without_timezone_offset": 0,
+      "missing_source_ids": 0,
+      "missing_source_fixture_ids": 0
     },
     "historical_form_freshness": {
       "status": "BLOCKED",
@@ -97,6 +108,17 @@
       "status": "BLOCKED",
       "decision": "NOT_PREDICTION_READY; KEEP_WEIGHTED_SCORING_TRAINING_AND_PREDICTION_DISABLED",
       "all_components_production_ready": false
+    },
+    "historical_lifecycle_and_provenance": {
+      "status": "REVIEW",
+      "scope": "RETAINED_11FOOTY_PREMIER_LEAGUE_TWO_SEASON_SLICE_ONLY",
+      "played": 480,
+      "scheduled": 280,
+      "unknown": 0,
+      "raw_record_hashes_valid": 760,
+      "raw_record_hashes_total": 760,
+      "source_correction_lineage": "not supplied",
+      "note": "Lifecycle and raw-hash checks are valid only for this retained source slice; correction lineage is not supplied and the slice is not a universal lifecycle audit."
     }
   },
   "policy": {
