@@ -59,7 +59,15 @@ def test_bundle_marks_missing_contracts_explicit_and_is_hashable(tmp_path, monke
     }
     assert len(bundle["bundle_sha256"]) == 64
     assert bundle["cross_source_fixture_identity_registry"]["registry_version"] == "openfooty-cross-source-fixture-identity-v1"
-    assert bundle["cross_source_fixture_identity_registry"]["links"] == []
+    registry_links = bundle["cross_source_fixture_identity_registry"]["links"]
+    assert registry_links
+    assert all(link["identity_status"] != "approved" for link in registry_links)
+    assert all(link["canonical_fixture_id"] is None for link in registry_links)
+    assert any(link["identity_status"] == "candidate" for link in registry_links)
+    assert all(
+        link["kickoff_assumption_review_status"] == "UNREVIEWED"
+        for link in registry_links
+    )
 
 
 def test_competition_season_contract_is_schema_validated_but_scope_unverified(tmp_path, monkeypatch):
