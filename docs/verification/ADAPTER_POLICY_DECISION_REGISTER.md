@@ -152,3 +152,13 @@ This document is a decision register, not legal advice or a determination of ext
 - **App behavior:** display sidecar content only as diagnostics/review links. It must not create picker rows, predictions, ledger entries, training examples or selectable fixtures. App v2 readiness is calculated independently; a missing/failed sidecar cannot upgrade or downgrade an individual fixture's identity evidence.
 - **Retention and provenance:** the engine retains the full evidence and audit trail. Sidecar retains exact artifact/report references and hashes; no raw provider payload duplication is required in the app.
 - **Non-effects:** this decision does not approve unmatched candidates, identity mappings, source activity, collection, prediction use or app selection. It defines reporting only.
+
+
+## Owner-authorized amendment — ADP-04 single-human approval
+
+- **Authorization:** Project owner explicitly authorized one authenticated project-owner approval to replace the two-distinct-human requirement on 2 December 2026.
+- **Authenticated GitHub identity:** `github:jacksonader003-ship-it`.
+- **Supersedes:** ADP-04's earlier two-person proposer/approver separation for this project's Phase A and Phase C identity decisions.
+- **New control:** proposal and review remain separate append-only events, but both must be attributed to the authenticated project owner. The owner may approve their own proposal. The validators reject any missing, additional or different owner identity.
+- **Evidence requirements:** exact namespaced source identity, immutable record hashes, exact competition/season scope, evidence references, rationale, UTC timestamps, and before/after registry versions remain mandatory. Team identity must still precede fixture identity.
+- **Non-effects:** this amendment does not approve any individual team, fixture, competition, season, source link, timezone assumption or schedule. It does not authorize data collection, DB writes, production changes, predictions or model changes.
