@@ -73,7 +73,7 @@ class ElevenFootyTeamCandidateQueueTests(unittest.TestCase):
         evidence_path = ROOT / reference["path"]
         raw = evidence_path.read_bytes()
         git_blob = hashlib.sha1(
-            b"blob " + str(len(raw)).encode("ascii") + b"\\0" + raw
+            b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
         ).hexdigest()
         self.assertEqual(reference["git_blob_sha1"], git_blob)
 
