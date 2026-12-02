@@ -72,20 +72,20 @@ def scope_snapshot():
         "team_links": [
             {"source_namespace": "source-x", "source_team_id": "home-1",
              "competition_id": COMP, "season_id": SEASON, "canonical_team_id": TEAM_A,
-             "status": "approved", "proposer_id": "alice", "approver_id": "bob",
+             "status": "approved", "proposer_id": "github:jacksonader003-ship-it", "approver_id": "github:jacksonader003-ship-it",
              "approved_at_utc": NOW, "evidence_refs": ["official:home"]},
             {"source_namespace": "source-x", "source_team_id": "away-1",
              "competition_id": COMP, "season_id": SEASON, "canonical_team_id": TEAM_B,
-             "status": "approved", "proposer_id": "alice", "approver_id": "bob",
+             "status": "approved", "proposer_id": "github:jacksonader003-ship-it", "approver_id": "github:jacksonader003-ship-it",
              "approved_at_utc": NOW, "evidence_refs": ["official:away"]},
         ],
         "season_memberships": [
             {"canonical_team_id": TEAM_A, "canonical_competition_id": COMP,
-             "canonical_season_id": SEASON, "status": "approved", "proposer_id": "alice",
-             "approver_id": "bob", "approved_at_utc": NOW, "evidence_refs": ["roster:a"]},
+             "canonical_season_id": SEASON, "status": "approved", "proposer_id": "github:jacksonader003-ship-it",
+             "approver_id": "github:jacksonader003-ship-it", "approved_at_utc": NOW, "evidence_refs": ["roster:a"]},
             {"canonical_team_id": TEAM_B, "canonical_competition_id": COMP,
-             "canonical_season_id": SEASON, "status": "approved", "proposer_id": "alice",
-             "approver_id": "bob", "approved_at_utc": NOW, "evidence_refs": ["roster:b"]},
+             "canonical_season_id": SEASON, "status": "approved", "proposer_id": "github:jacksonader003-ship-it",
+             "approver_id": "github:jacksonader003-ship-it", "approved_at_utc": NOW, "evidence_refs": ["roster:b"]},
         ],
     }
 
@@ -99,7 +99,7 @@ class IdentityGovernanceTests(unittest.TestCase):
         )
         approved = append_identity_review(
             proposed, event_id="event-2", decision_id="decision-1",
-            reviewer_id="bob", reviewed_at_utc=NOW, outcome="approve",
+            reviewer_id="github:jacksonader003-ship-it", reviewed_at_utc=NOW, outcome="approve",
             evidence_refs=["review:checked"], rationale="Owner review passed.",
         )
         self.assertEqual(len(original["events"]), 4)
@@ -109,7 +109,7 @@ class IdentityGovernanceTests(unittest.TestCase):
     def test_authenticated_project_owner_can_propose_and_approve(self):
         proposed = append_identity_proposal(
             seed_approved_teams(ledger()), proposal(), event_id="event-1", decision_id="decision-1",
-            proposer_id="alice", occurred_at_utc=NOW,
+            proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
         )
         self.assertTrue(append_identity_review(
                 proposed, event_id="event-2", decision_id="decision-1",
@@ -121,7 +121,7 @@ class IdentityGovernanceTests(unittest.TestCase):
         with self.assertRaisesRegex(GovernanceError, "independently approved"):
             append_identity_proposal(
                 ledger(), proposal(), event_id="event-1", decision_id="decision-1",
-                proposer_id="alice", occurred_at_utc=NOW,
+                proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
             )
 
     def test_fixture_proposal_requires_stable_event_evidence_and_distinct_teams(self):
@@ -129,23 +129,23 @@ class IdentityGovernanceTests(unittest.TestCase):
             append_identity_proposal(
                 ledger(), proposal(stable_event_evidence_refs=[]),
                 event_id="event-1", decision_id="decision-1",
-                proposer_id="alice", occurred_at_utc=NOW,
+                proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
             )
         with self.assertRaises(GovernanceError):
             append_identity_proposal(
                 ledger(), proposal(away_canonical_team_id=TEAM_A),
                 event_id="event-1", decision_id="decision-1",
-                proposer_id="alice", occurred_at_utc=NOW,
+                proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
             )
 
     def test_review_event_is_immutable_and_cannot_be_repeated(self):
         proposed = append_identity_proposal(
             seed_approved_teams(ledger()), proposal(), event_id="event-1", decision_id="decision-1",
-            proposer_id="alice", occurred_at_utc=NOW,
+            proposer_id="github:jacksonader003-ship-it", occurred_at_utc=NOW,
         )
         approved = append_identity_review(
             proposed, event_id="event-2", decision_id="decision-1",
-            reviewer_id="bob", reviewed_at_utc=NOW, outcome="approve",
+            reviewer_id="github:jacksonader003-ship-it", reviewed_at_utc=NOW, outcome="approve",
             evidence_refs=["review:checked"], rationale="Passed.",
         )
         with self.assertRaisesRegex(GovernanceError, "already has"):
