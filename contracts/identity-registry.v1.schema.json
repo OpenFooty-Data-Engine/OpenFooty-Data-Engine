@@ -259,7 +259,8 @@
             "array",
             "null"
           ],
-          "minItems": 2,
+          "minItems": 1,
+          "maxItems": 1,
           "uniqueItems": true,
           "items": {
             "type": "string",
