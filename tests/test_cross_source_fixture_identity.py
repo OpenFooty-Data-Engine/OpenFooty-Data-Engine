@@ -22,7 +22,10 @@ def source(source_id, fixture_id, kickoff):
         "source_competition_id": "premier-league",
         "source_season_id": "2026",
         "source_record_sha256": HASH_A if source_id == "11footy" else HASH_B,
+        "source_retrieved_at_utc": "2026-12-02T10:00:00Z",
         "source_kickoff_at_utc": kickoff,
+        "source_kickoff_timezone": "Europe/London",
+        "source_kickoff_timezone_basis": "SOURCE_REPORTED",
     }
 
 
@@ -38,6 +41,7 @@ def snapshot(status="candidate", decision="EXACT_UTC_MATCH"):
             "canonical_home_team_id": HOME,
             "canonical_away_team_id": AWAY,
             "kickoff_decision": decision,
+            "kickoff_assumption_review_status": "NOT_REQUIRED",
             "identity_status": status,
             "canonical_fixture_id": None,
             "evidence_refs": [],
@@ -145,4 +149,35 @@ def test_approved_link_rejects_duplicate_reviewer_identity():
     row["reviewer_ids"] = ["reviewer-one", " reviewer-one "]
     row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
     with pytest.raises(CrossSourceFixtureIdentityError, match="two distinct reviewers"):
+        validate_cross_source_fixture_identity(value)
+
+
+
+def test_unreviewed_cross_source_timezone_assumption_can_only_be_candidate():
+    value = snapshot()
+    row = value["links"][0]
+    row["source_b"]["source_kickoff_timezone"] = None
+    row["source_b"]["source_kickoff_timezone_basis"] = "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+    row["kickoff_assumption_review_status"] = "UNREVIEWED"
+    assert validate_cross_source_fixture_identity(value)["status_counts"]["candidate"] == 1
+
+
+def test_approved_link_requires_timezone_assumption_review():
+    value = snapshot("approved")
+    row = value["links"][0]
+    row["canonical_fixture_id"] = FIXTURE
+    row["evidence_refs"] = ["artifact:openfootball", "artifact:11footy"]
+    row["reviewer_ids"] = ["reviewer-one", "reviewer-two"]
+    row["reviewed_at_utc"] = "2026-12-02T11:00:00Z"
+    row["source_b"]["source_kickoff_timezone"] = None
+    row["source_b"]["source_kickoff_timezone_basis"] = "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+    row["kickoff_assumption_review_status"] = "UNREVIEWED"
+    with pytest.raises(CrossSourceFixtureIdentityError, match="explicit review of the kickoff timezone assumption"):
+        validate_cross_source_fixture_identity(value)
+
+
+def test_source_retrieval_timestamp_is_required():
+    value = snapshot()
+    value["links"][0]["source_a"]["source_retrieved_at_utc"] = None
+    with pytest.raises(CrossSourceFixtureIdentityError):
         validate_cross_source_fixture_identity(value)
