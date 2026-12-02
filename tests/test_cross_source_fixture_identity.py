@@ -1,4 +1,6 @@
 from copy import deepcopy
+import json
+from pathlib import Path
 
 import pytest
 
@@ -181,3 +183,18 @@ def test_source_retrieval_timestamp_is_required():
     value["links"][0]["source_a"]["source_retrieved_at_utc"] = None
     with pytest.raises(CrossSourceFixtureIdentityError):
         validate_cross_source_fixture_identity(value)
+
+
+
+def test_checked_in_cross_source_registry_is_valid_and_has_no_approved_links():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "identity"
+        / "cross_source_fixture_identity.v1.snapshot.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    result = validate_cross_source_fixture_identity(registry)
+    assert result["valid"] is True
+    assert result["status_counts"]["approved"] == 0
+    assert sum(result["status_counts"].values()) == result["link_count"]
