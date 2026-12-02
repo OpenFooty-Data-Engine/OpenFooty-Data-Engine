@@ -44,3 +44,8 @@ The app must validate the selected OpenFootball response using P11 as before, th
 ## Review-control alignment
 
 Approved links require **two distinct reviewer identities**, evidence references and a UTC review timestamp. A single reviewer, duplicate reviewer identity or missing review evidence cannot approve a canonical fixture relationship. This preserves the project's existing two-person canonical identity review control; the validator never performs the approval itself.
+
+
+## Source retrieval and timezone provenance
+
+The source schema now preserves `source_retrieved_at_utc`, `source_kickoff_timezone` and `source_kickoff_timezone_basis` for both source records. If either source kickoff timezone is derived from the other source's competition timezone, the link must carry `kickoff_assumption_review_status=UNREVIEWED` or `REVIEWED`. An approved link with a cross-source timezone assumption is rejected until that assumption is explicitly reviewed. The retained OpenFootball EPL data has a blank timezone field; the 11footy-reported `Europe/London` timezone is therefore recorded as an unreviewed assumption, not source-reported OpenFootball metadata.

@@ -52,7 +52,7 @@ def _utc(value: Any, field: str, *, nullable: bool = False) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def _source(value: Any, label: str) -> tuple[str, str]:
+def _source(value: Any, label: str) -> tuple[str, str, str]:
     if not isinstance(value, Mapping):
         raise CrossSourceFixtureIdentityError(f"{label} must be an object")
     source_id = _text(value.get("source_id"), f"{label}.source_id")
@@ -62,8 +62,19 @@ def _source(value: Any, label: str) -> tuple[str, str]:
     digest = _text(value.get("source_record_sha256"), f"{label}.source_record_sha256")
     if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
         raise CrossSourceFixtureIdentityError(f"{label}.source_record_sha256 must be lowercase SHA-256")
+    _utc(value.get("source_retrieved_at_utc"), f"{label}.source_retrieved_at_utc")
     _utc(value.get("source_kickoff_at_utc"), f"{label}.source_kickoff_at_utc", nullable=True)
-    return source_id, fixture_id
+    timezone_basis = value.get("source_kickoff_timezone_basis")
+    if timezone_basis == "SOURCE_REPORTED":
+        _text(value.get("source_kickoff_timezone"), f"{label}.source_kickoff_timezone")
+    elif timezone_basis == "CROSS_SOURCE_COMPETITION_ASSUMPTION":
+        if value.get("source_kickoff_timezone") is not None:
+            raise CrossSourceFixtureIdentityError(
+                f"{label} assumed timezone must not be represented as source-reported"
+            )
+    else:
+        raise CrossSourceFixtureIdentityError(f"{label}.source_kickoff_timezone_basis is unsupported")
+    return source_id, fixture_id, timezone_basis
 
 
 def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[str, Any]:
@@ -104,6 +115,20 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
 
         decision = link.get("kickoff_decision")
         status = link.get("identity_status")
+        assumption_review = link.get("kickoff_assumption_review_status")
+        has_timezone_assumption = (
+            key_a[2] == "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+            or key_b[2] == "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+        )
+        if has_timezone_assumption:
+            if assumption_review not in {"UNREVIEWED", "REVIEWED"}:
+                raise CrossSourceFixtureIdentityError(
+                    f"{label} must explicitly record the cross-source timezone assumption review state"
+                )
+        elif assumption_review != "NOT_REQUIRED":
+            raise CrossSourceFixtureIdentityError(
+                f"{label} without timezone assumptions must use NOT_REQUIRED review status"
+            )
         if decision not in {"EXACT_UTC_MATCH", "KICKOFF_CONFLICT", "KICKOFF_UNVERIFIABLE"}:
             raise CrossSourceFixtureIdentityError(f"{label}.kickoff_decision is unsupported")
         if status not in counts:
@@ -128,6 +153,10 @@ def validate_cross_source_fixture_identity(snapshot: Mapping[str, Any]) -> dict[
         reviewed_at = link.get("reviewed_at_utc")
 
         if status == "approved":
+            if has_timezone_assumption and assumption_review != "REVIEWED":
+                raise CrossSourceFixtureIdentityError(
+                    f"{label} approved link requires explicit review of the kickoff timezone assumption"
+                )
             if decision != "EXACT_UTC_MATCH" or canonical_fixture_id is None:
                 raise CrossSourceFixtureIdentityError(f"{label} approved link requires exact kickoff and canonical fixture UUID")
             if (

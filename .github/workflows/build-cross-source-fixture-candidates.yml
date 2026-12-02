@@ -1,0 +1,77 @@
+name: Build retained cross-source fixture candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/openfooty/cross_source_fixture_candidate_builder.py"
+      - "scripts/build_cross_source_fixture_candidates.py"
+      - ".github/workflows/build-cross-source-fixture-candidates.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  build-retained-candidates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out engine repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download retained 11footy artifact (no collection)
+        uses: actions/download-artifact@v4
+        with:
+          repository: OpenFooty-Data-Engine/OpenFooty-Data-Engine
+          run-id: 45607663382
+          name: 11footy-offline-two-season-scope-45607663382
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/11footy
+
+      - name: Download retained OpenFootball artifact (no collection)
+        uses: actions/download-artifact@v4
+        with:
+          repository: OpenFooty-Data-Engine/OpenFooty-Data-Engine
+          run-id: 46634223094
+          name: openfooty-csv-46634223094
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/openfootball
+
+      - name: Install validator dependency
+        run: python -m pip install jsonschema
+
+      - name: Build and validate candidate registry
+        run: |
+          python scripts/build_cross_source_fixture_candidates.py \
+            --footy-dir artifacts/11footy \
+            --openfootball-dir artifacts/openfootball
+
+      - name: Upload candidate registry and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: retained-cross-source-fixture-candidates-${{ github.run_id }}
+          path: |
+            data/identity/cross_source_fixture_identity.v1.snapshot.json
+            reports/cross_source_fixture_identity_candidate_build/latest.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish generated candidate registry on a review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B automation/p12-cross-source-fixture-candidates
+          git add data/identity/cross_source_fixture_identity.v1.snapshot.json
+          git add reports/cross_source_fixture_identity_candidate_build/latest.json
+          git commit -m "Add retained cross-source fixture identity candidates"
+          git push --force origin automation/p12-cross-source-fixture-candidates
