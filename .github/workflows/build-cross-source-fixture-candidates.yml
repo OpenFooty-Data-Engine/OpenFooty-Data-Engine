@@ -67,8 +67,6 @@ jobs:
           retention-days: 30
 
       - name: Publish generated candidate registry on a review branch
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -76,4 +74,4 @@ jobs:
           git add data/identity/cross_source_fixture_identity.v1.snapshot.json
           git add reports/cross_source_fixture_identity_candidate_build/latest.json
           git commit -m "Add retained cross-source fixture identity candidates"
-          git push --force-with-lease origin automation/p12-cross-source-fixture-candidates
+          git push --force origin automation/p12-cross-source-fixture-candidates
