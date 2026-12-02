@@ -136,8 +136,13 @@ def validate_identity_decision_ledger(ledger: Mapping[str, Any]) -> dict[str, An
         proposal = proposals.get(decision_id)
         if proposal is None:
             raise GovernanceError(f"review references missing proposal {decision_id}")
-        if proposal.get("proposer_id") != PROJECT_OWNER_ID or review.get("reviewer_id") != PROJECT_OWNER_ID:
-            raise GovernanceError("identity decision must use the authenticated project owner for proposal and review")
+        if (
+            proposal.get("proposer_id") != PROJECT_OWNER_ID
+            or review.get("reviewer_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "identity decision must use the authenticated project owner for proposal and review"
+            )
     for event in events:
         if event["event_type"] == "supersession":
             old_id = event["supersedes_decision_id"]
@@ -232,7 +237,7 @@ def append_identity_review(
 
 
 def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[str, Any]:
-    """Validate exact native-ID crosswalks and independently approved season members."""
+    """Validate exact native-ID crosswalks and project-owner-approved season members."""
     if snapshot.get("registry_version") != SCOPE_VERSION:
         raise GovernanceError("unsupported competition/season crosswalk version")
     _utc(snapshot.get("generated_at_utc"), "generated_at_utc")
@@ -254,8 +259,13 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         _refs(row.get("evidence_refs"), "competition/season evidence_refs")
         if row.get("status") != "approved":
             raise GovernanceError("only approved competition/season links can be used")
-        if _text(row.get("proposer_id"), "proposer_id") != PROJECT_OWNER_ID or _text(row.get("approver_id"), "approver_id") != PROJECT_OWNER_ID:
-            raise GovernanceError("competition/season decisions require the authenticated project owner")
+        if (
+            _text(row.get("proposer_id"), "proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "approver_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "competition/season decisions require the authenticated project owner"
+            )
         _utc(row.get("approved_at_utc"), "approved_at_utc")
     team_keys: set[tuple[str, str, str, str]] = set()
     for row in teams:
@@ -270,7 +280,10 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         _refs(row.get("evidence_refs"), "team evidence_refs")
         if row.get("status") != "approved":
             raise GovernanceError("team links require approved owner review")
-        if _text(row.get("proposer_id"), "team proposer_id") != PROJECT_OWNER_ID or _text(row.get("approver_id"), "team approver_id") != PROJECT_OWNER_ID:
+        if (
+            _text(row.get("proposer_id"), "team proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "team approver_id") != PROJECT_OWNER_ID
+        ):
             raise GovernanceError("team links require the authenticated project owner")
         _utc(row.get("approved_at_utc"), "team approved_at_utc")
     membership_keys: set[tuple[str, str, str]] = set()
@@ -284,8 +297,13 @@ def validate_competition_season_crosswalk(snapshot: Mapping[str, Any]) -> dict[s
         _refs(row.get("evidence_refs"), "membership evidence_refs")
         if row.get("status") != "approved":
             raise GovernanceError("season memberships require approved owner review")
-        if _text(row.get("proposer_id"), "membership proposer_id") != PROJECT_OWNER_ID or _text(row.get("approver_id"), "membership approver_id") != PROJECT_OWNER_ID:
-            raise GovernanceError("season memberships require the authenticated project owner")
+        if (
+            _text(row.get("proposer_id"), "membership proposer_id") != PROJECT_OWNER_ID
+            or _text(row.get("approver_id"), "membership approver_id") != PROJECT_OWNER_ID
+        ):
+            raise GovernanceError(
+                "season memberships require the authenticated project owner"
+            )
         _utc(row.get("approved_at_utc"), "membership approved_at_utc")
     return {
         "valid": True, "scope_count": len(scopes), "team_link_count": len(teams),
