@@ -28,6 +28,17 @@ class PredictionFoundationIntegrityAuditTests(unittest.TestCase):
         self.assertEqual(summary["cross_source_fixture_candidates_with_canonical_id"], 0)
         self.assertEqual(summary["cross_source_fixture_rows_missing_source_timezone"], 380)
         self.assertEqual(report["gates"]["cross_source_fixture_identity"]["status"], "BLOCKED")
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["source_record_rows"], 760)
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["valid_source_record_hashes"], 760)
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["valid_retrieval_timestamps_with_offset"], 760)
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["valid_kickoff_timestamps_with_offset"], 760)
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["missing_source_ids"], 0)
+        self.assertEqual(report["gates"]["cross_source_fixture_identity"]["missing_source_fixture_ids"], 0)
+        lifecycle = report["gates"]["historical_lifecycle_and_provenance"]
+        self.assertEqual(lifecycle["played"], 480)
+        self.assertEqual(lifecycle["scheduled"], 280)
+        self.assertEqual(lifecycle["unknown"], 0)
+        self.assertEqual(lifecycle["source_correction_lineage"], "not supplied")
         self.assertEqual(report["gates"]["competition_season_scope"]["status"], "BLOCKED")
 
     def test_kickoff_conflicts_and_candidate_matches_are_separately_counted(self):
