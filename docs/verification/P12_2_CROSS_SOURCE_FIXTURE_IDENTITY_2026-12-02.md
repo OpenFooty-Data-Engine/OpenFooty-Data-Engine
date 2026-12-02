@@ -13,7 +13,7 @@ This contract adds an explicit relationship between two source records and a can
 Each link retains both source namespaces, source fixture IDs, source competition/season IDs, raw record SHA-256 hashes and source-reported UTC kickoff values. It also carries the independently established canonical competition, season and ordered home/away team UUIDs.
 
 - `candidate`: exact explicit UTC kickoff match; no canonical fixture UUID, reviewer identities or approval timestamp.
-- `approved`: exact UTC kickoff match plus canonical fixture UUID, evidence references, two distinct reviewers and UTC review timestamp.
+- `approved`: exact UTC kickoff match plus canonical fixture UUID, evidence references, exactly one authenticated project-owner reviewer (`github:jacksonader003-ship-it`) and UTC review timestamp.
 - `blocked`: kickoff conflict or unverifiable kickoff; no canonical fixture UUID or review metadata.
 - Source keys are unique across the registry. One source-native ID is never treated as the other source's ID.
 - Reversed home/away order is not equivalent.
