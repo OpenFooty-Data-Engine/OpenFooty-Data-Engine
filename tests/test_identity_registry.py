@@ -157,27 +157,27 @@ def test_approved_source_link_requires_review_and_evidence():
 
 
 
-def test_approved_11footy_source_link_requires_two_distinct_reviewers():
+def test_approved_11footy_source_link_rejects_non_owner_reviewer():
     approved = source_link(
         source_id="11footy",
         link_status="approved",
-        reviewer_id="reviewer-one",
+        reviewer_id="github:someone-else",
         decided_at_utc=NOW,
         evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
     )
     payload = snapshot(canonical_teams=[team()], source_links=[approved])
     with pytest.raises(ValidationError):
         Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
-    with pytest.raises(IdentityRegistryError, match="two distinct reviewer_ids"):
+    with pytest.raises(IdentityRegistryError, match="authenticated project owner"):
         validate_identity_registry_snapshot(payload)
 
 
-def test_approved_11footy_source_link_accepts_two_distinct_reviewers():
+def test_approved_11footy_source_link_accepts_single_project_owner():
     approved = source_link(
         source_id="11footy",
         link_status="approved",
-        reviewer_id="reviewer-one",
-        reviewer_ids=["reviewer-one", "reviewer-two"],
+        reviewer_id="github:jacksonader003-ship-it",
+        reviewer_ids=["github:jacksonader003-ship-it"],
         decided_at_utc=NOW,
         evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
     )
@@ -191,17 +191,17 @@ def test_approved_11footy_source_link_rejects_whitespace_duplicate_reviewers():
         source_id="11footy",
         link_status="approved",
         reviewer_id="reviewer-one",
-        reviewer_ids=["reviewer-one", " reviewer-one "],
+        reviewer_ids=["github:jacksonader003-ship-it", " github:jacksonader003-ship-it "],
         decided_at_utc=NOW,
         evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
     )
     payload = snapshot(canonical_teams=[team()], source_links=[approved])
-    with pytest.raises(IdentityRegistryError, match="two distinct reviewer_ids"):
+    with pytest.raises(IdentityRegistryError, match="authenticated project owner"):
         validate_identity_registry_snapshot(payload)
 
 
 def test_candidate_11footy_source_link_cannot_carry_reviewer_ids():
-    candidate = source_link(source_id="11footy", reviewer_ids=["reviewer-one", "reviewer-two"])
+    candidate = source_link(source_id="11footy", reviewer_ids=["github:jacksonader003-ship-it"])
     payload = snapshot(canonical_teams=[team()], source_links=[candidate])
     with pytest.raises(IdentityRegistryError, match="candidate records cannot carry reviewer_ids"):
         validate_identity_registry_snapshot(payload)
