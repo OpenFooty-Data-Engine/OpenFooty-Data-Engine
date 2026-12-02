@@ -6,6 +6,8 @@ from openfooty.cross_source_fixture_candidate_builder import (
     CrossSourceCandidateBuildError,
     build_cross_source_candidate_registry,
 )
+from openfooty.cross_source_fixture_identity import validate_cross_source_fixture_identity
+
 
 HOME = "10000000-0000-4000-8000-000000000001"
 AWAY = "10000000-0000-4000-8000-000000000002"
@@ -110,6 +112,48 @@ class CrossSourceCandidateBuilderTests(unittest.TestCase):
             and row["reviewer_ids"] is None
             for row in registry["links"]
         ))
+
+
+    def test_retained_candidate_snapshot_matches_report_and_remains_unapproved(self):
+        from pathlib import Path
+        import json
+
+        root = Path(__file__).parents[1]
+        registry = json.loads(
+            (root / "data" / "identity" / "cross_source_fixture_identity.v1.snapshot.json")
+            .read_text(encoding="utf-8")
+        )
+        report = json.loads(
+            (root / "reports" / "cross_source_fixture_identity_candidate_build" / "latest.json")
+            .read_text(encoding="utf-8")
+        )
+        result = validate_cross_source_fixture_identity(registry)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["link_count"], 380)
+        self.assertEqual(result["status_counts"], {"candidate": 329, "approved": 0, "blocked": 51})
+        self.assertEqual(report["fixture_count"], 380)
+        self.assertEqual(report["candidate_exact_kickoff_count"], 329)
+        self.assertEqual(report["blocked_kickoff_conflict_count"], 51)
+        self.assertEqual(report["approved_link_count"], 0)
+        self.assertEqual(report["timezone_assumption_unreviewed_count"], 380)
+        self.assertEqual(result["status_counts"]["candidate"], report["candidate_exact_kickoff_count"])
+        self.assertEqual(result["status_counts"]["blocked"], report["blocked_kickoff_conflict_count"])
+        for row in registry["links"]:
+            self.assertEqual(row["source_a"]["source_id"], "11footy")
+            self.assertEqual(row["source_b"]["source_id"], "openfootball_football_json")
+            self.assertEqual(row["kickoff_assumption_review_status"], "UNREVIEWED")
+            self.assertIsNone(row["canonical_fixture_id"])
+            self.assertIsNone(row["reviewer_ids"])
+            self.assertIsNone(row["reviewed_at_utc"])
+            for source in (row["source_a"], row["source_b"]):
+                digest = source["source_record_sha256"]
+                self.assertEqual(len(digest), 64)
+                self.assertTrue(all(char in "0123456789abcdef" for char in digest))
+            if row["identity_status"] == "candidate":
+                self.assertEqual(row["kickoff_decision"], "EXACT_UTC_MATCH")
+            else:
+                self.assertEqual(row["identity_status"], "blocked")
+                self.assertEqual(row["kickoff_decision"], "KICKOFF_CONFLICT")
 
     def test_timezone_assumption_is_explicitly_preserved(self):
         registry, _ = self.build()
