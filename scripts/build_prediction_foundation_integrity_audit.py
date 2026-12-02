@@ -138,7 +138,7 @@ def build_audit(root: Path = ROOT) -> dict[str, Any]:
             "prediction_ready": scope_ready,
         },
         "cross_source_fixture_identity": {
-            "status": "PASS" if links and canonical_assigned == len(links) and missing_source_timezone == 0 and malformed_links == 0 else "BLOCKED",
+            "status": "PASS" if links and canonical_assigned == len(links) and missing_source_timezone == 0 and malformed_links == 0 and missing_record_hashes == 0 and missing_retrieval_timestamps == 0 and missing_kickoff_timestamps == 0 and missing_source_ids == 0 and missing_source_fixture_ids == 0 else "BLOCKED",
             "rows": len(links),
             "identity_status_counts": identity_states,
             "kickoff_decision_counts": kickoff_decisions,
