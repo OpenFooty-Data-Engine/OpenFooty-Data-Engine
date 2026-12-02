@@ -6,6 +6,7 @@ from uuid import UUID
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema.exceptions import ValidationError
 
 from openfooty.identity_registry import (
     IDENTITY_REGISTRY_VERSION,
@@ -153,6 +154,70 @@ def test_approved_source_link_requires_review_and_evidence():
     payload = snapshot(canonical_teams=[team()], source_links=[approved])
     result = validate_identity_registry_snapshot(payload)
     assert result["source_link_count"] == 1
+
+
+
+def test_approved_11footy_source_link_requires_two_distinct_reviewers():
+    approved = source_link(
+        source_id="11footy",
+        link_status="approved",
+        reviewer_id="reviewer-one",
+        decided_at_utc=NOW,
+        evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
+    )
+    payload = snapshot(canonical_teams=[team()], source_links=[approved])
+    with pytest.raises(ValidationError):
+        Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
+    with pytest.raises(IdentityRegistryError, match="two distinct reviewer_ids"):
+        validate_identity_registry_snapshot(payload)
+
+
+def test_approved_11footy_source_link_accepts_two_distinct_reviewers():
+    approved = source_link(
+        source_id="11footy",
+        link_status="approved",
+        reviewer_id="reviewer-one",
+        reviewer_ids=["reviewer-one", "reviewer-two"],
+        decided_at_utc=NOW,
+        evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
+    )
+    payload = snapshot(canonical_teams=[team()], source_links=[approved])
+    Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
+    assert validate_identity_registry_snapshot(payload)["source_link_count"] == 1
+
+
+def test_approved_11footy_source_link_rejects_whitespace_duplicate_reviewers():
+    approved = source_link(
+        source_id="11footy",
+        link_status="approved",
+        reviewer_id="reviewer-one",
+        reviewer_ids=["reviewer-one", " reviewer-one "],
+        decided_at_utc=NOW,
+        evidence_refs=["11footy:source-row:58093", "official:membership:decision"],
+    )
+    payload = snapshot(canonical_teams=[team()], source_links=[approved])
+    with pytest.raises(IdentityRegistryError, match="two distinct reviewer_ids"):
+        validate_identity_registry_snapshot(payload)
+
+
+def test_candidate_11footy_source_link_cannot_carry_reviewer_ids():
+    candidate = source_link(source_id="11footy", reviewer_ids=["reviewer-one", "reviewer-two"])
+    payload = snapshot(canonical_teams=[team()], source_links=[candidate])
+    with pytest.raises(IdentityRegistryError, match="candidate records cannot carry reviewer_ids"):
+        validate_identity_registry_snapshot(payload)
+
+
+def test_other_provider_approved_source_link_keeps_existing_single_reviewer_contract():
+    approved = source_link(
+        source_id="openfootball_football_json",
+        link_status="approved",
+        reviewer_id="reviewer-one",
+        decided_at_utc=NOW,
+        evidence_refs=["official:club-profile"],
+    )
+    payload = snapshot(canonical_teams=[team()], source_links=[approved])
+    Draft202012Validator(SCHEMA, format_checker=FormatChecker()).validate(payload)
+    assert validate_identity_registry_snapshot(payload)["source_link_count"] == 1
 
 
 def test_duplicate_scoped_source_key_is_rejected_even_if_target_is_same():

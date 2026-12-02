@@ -218,8 +218,32 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
             _fail("source_links", index, f"unsupported link_status {status!r}")
         if status == "candidate":
             _candidate_unreviewed(row, "source_links", index)
+            if row.get("reviewer_ids") is not None:
+                _fail("source_links", index, "candidate records cannot carry reviewer_ids")
         else:
             _review_decision(row, "source_links", index)
+            reviewer_ids = row.get("reviewer_ids")
+            if source_id == "11footy" and status == "approved":
+                if (
+                    not isinstance(reviewer_ids, list)
+                    or len(reviewer_ids) < 2
+                    or any(not isinstance(value, str) or not value.strip() for value in reviewer_ids)
+                    or len({value.strip() for value in reviewer_ids}) != len(reviewer_ids)
+                ):
+                    _fail(
+                        "source_links", index,
+                        "approved 11footy source links require two distinct reviewer_ids",
+                    )
+                if row.get("reviewer_id") not in {value.strip() for value in reviewer_ids}:
+                    _fail(
+                        "source_links", index,
+                        "reviewer_id must be one of the approved 11footy reviewer_ids",
+                    )
+            elif reviewer_ids is not None:
+                _fail(
+                    "source_links", index,
+                    "reviewer_ids are reserved for approved 11footy source links",
+                )
     _unique(link_ids, "source_links", "link_id")
     if len(source_keys) != len(set(source_keys)):
         _fail("source_links", None, "duplicate scoped source identity key")
