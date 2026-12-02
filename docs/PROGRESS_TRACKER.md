@@ -1,3 +1,10 @@
+## 2 December 2026 — P12.1 catalogue pin and P12.3 identity review gate
+
+- **App PR #711 merged**: corrected the P12.1 candidate queue's engine scope-catalogue path to the committed `diagnostics/competition_season_scope_catalogue_2026-12-01.json`, refreshed its exact Git blob SHA (`c61859fb3af7e872056ec23a9fb7b6cc63a6edbb`) and generated timestamp, and rebuilt the three embedded rows from the current engine catalogue. App Python 3.11 compile, full unit tests and entrypoint/import smoke-check passed in workflow run [#46812282950](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46812282950). Superseded app PR #706 was closed.
+- **Engine PR #1118 merged**: the provider-neutral identity-registry schema and validator now require two distinct reviewer IDs for any future approved `11footy` source link; whitespace-normalized duplicate identities are rejected and the legacy primary reviewer must be one of the two. Candidate links cannot carry approval reviewer metadata. Existing non-11footy source-link approvals retain their prior single-reviewer contract.
+- P12.3 tests now verify the official-membership evidence file's Git blob SHA, exact canonical-team/competition/season membership decision joins for all 20 11footy candidates, and that no 11footy link has been inserted into the identity registry. Engine tests/lint and offline qualification passed in workflow runs [#46812745460](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46812745460) and [#46812745514](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46812745514).
+- **Data state unchanged**: 20 11footy source links remain candidates, zero are approved, and the 24 November archive remains stale for current fixture selection. No new collection, registry mutation, approvals, predictions or training occurred.
+
 ## 2 December 2026 — P12 coordinated two-repository implementation update
 
 - **P12 overall: TECHNICAL INTERFACES AND VALIDATORS ADVANCED; prediction readiness remains BLOCKED.** No source-to-canonical mapping has been approved and no fixture-scoped optional feature payload is currently eligible.
