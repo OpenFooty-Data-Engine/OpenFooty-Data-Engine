@@ -76,6 +76,11 @@ class PredictionFoundationIntegrityAuditTests(unittest.TestCase):
         self.assertEqual(set(report["source_files"]), set(INPUTS))
         self.assertTrue(all(len(row["git_blob_sha1"]) == 40 for row in report["source_files"].values()))
 
+    def test_committed_baseline_matches_current_source_rebuild(self):
+        committed_path = ROOT / "diagnostics/prediction_foundation_integrity_baseline_2026-12-02.json"
+        committed = json.loads(committed_path.read_text(encoding="utf-8"))
+        self.assertEqual(committed, build_audit(ROOT))
+
     def test_committed_baseline_is_reproducible(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
