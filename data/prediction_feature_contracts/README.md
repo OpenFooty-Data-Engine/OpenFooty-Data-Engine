@@ -58,8 +58,7 @@ Every companion bundle also carries the validated
 current committed snapshot is intentionally empty: it publishes zero approved
 cross-source links. The app validates this registry separately from P11's
 same-source binding. A future approved link must have exact UTC kickoff,
-retained source hashes, canonical fixture/team/scope identity and two distinct
-reviewers. Candidate or blocked links never make SoS eligible.
+retained source hashes, canonical fixture/team/scope identity and the authenticated project owner (`github:jacksonader003-ship-it`). Candidate or blocked links never make SoS eligible.
 
 The registry is embedded in the bundle SHA-256, so the app consumes the same
 versioned identity evidence that was packaged with the four feature contracts.
