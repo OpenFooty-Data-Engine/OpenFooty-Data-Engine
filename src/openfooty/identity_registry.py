@@ -14,6 +14,7 @@ from uuid import UUID
 
 
 IDENTITY_REGISTRY_VERSION = "openfooty-team-identity-registry-v1"
+PROJECT_OWNER_REVIEWER_ID = "github:jacksonader003-ship-it"
 COLLECTIONS = (
     "canonical_teams",
     "source_links",
@@ -226,18 +227,17 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
             if source_id == "11footy" and status == "approved":
                 if (
                     not isinstance(reviewer_ids, list)
-                    or len(reviewer_ids) < 2
-                    or any(not isinstance(value, str) or not value.strip() for value in reviewer_ids)
-                    or len({value.strip() for value in reviewer_ids}) != len(reviewer_ids)
+                    or len(reviewer_ids) != 1
+                    or reviewer_ids[0] != PROJECT_OWNER_REVIEWER_ID
                 ):
                     _fail(
                         "source_links", index,
-                        "approved 11footy source links require two distinct reviewer_ids",
+                        "approved 11footy source links require the authenticated project owner",
                     )
-                if row.get("reviewer_id") not in {value.strip() for value in reviewer_ids}:
+                if row.get("reviewer_id") != PROJECT_OWNER_REVIEWER_ID:
                     _fail(
                         "source_links", index,
-                        "reviewer_id must be one of the approved 11footy reviewer_ids",
+                        "reviewer_id must be the authenticated project owner",
                     )
             elif reviewer_ids is not None:
                 _fail(
