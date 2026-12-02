@@ -48,7 +48,7 @@ def _hash(value: Any, field: str) -> str:
     return value
 
 
-def _openfootball_kickoff_utc(row: dict[str, str]) -> str:
+def _openfootball_kickoff_utc(row: dict[str, str]) -> tuple[str, str | None, str]:
     date = row.get("kickoff_date", "")
     local_time = row.get("kickoff_time_local", "")
     if not date or not local_time:
@@ -57,7 +57,23 @@ def _openfootball_kickoff_utc(row: dict[str, str]) -> str:
         local = datetime.strptime(f"{date}T{local_time}", "%Y-%m-%dT%H:%M")
     except ValueError as error:
         raise CrossSourceCandidateBuildError("OpenFootball local kickoff is invalid") from error
-    return local.replace(tzinfo=LOCAL_KICKOFF_ZONE).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    source_timezone = row.get("kickoff_timezone") or ""
+    if source_timezone:
+        try:
+            zone = ZoneInfo(source_timezone)
+        except Exception as error:
+            raise CrossSourceCandidateBuildError("OpenFootball source timezone is unsupported") from error
+        basis = "SOURCE_REPORTED"
+        recorded_timezone: str | None = source_timezone
+    else:
+        zone = LOCAL_KICKOFF_ZONE
+        basis = "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+        recorded_timezone = None
+    return (
+        local.replace(tzinfo=zone).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        recorded_timezone,
+        basis,
+    )
 
 
 def _load_team_maps(
@@ -134,9 +150,6 @@ def build_cross_source_candidate_registry(
         raise CrossSourceCandidateBuildError("retained source scope is empty")
 
     of_by_pair: dict[tuple[str, str], dict[str, str]] = {}
-    of_team_link_by_canonical: dict[str, dict[str, Any]] = {}
-    for row in openfootball_map.values():
-        of_team_link_by_canonical[row["canonical_team_id"]] = row
     for row in of_records:
         home_link = openfootball_map.get(row.get("home_team_id", ""))
         away_link = openfootball_map.get(row.get("away_team_id", ""))
@@ -176,14 +189,18 @@ def build_cross_source_candidate_registry(
         used_openfootball_fixtures.add(of_fixture_id)
 
         footy_kickoff = _utc(footy.get("kickoff_utc"), "11footy.kickoff_utc")
-        of_kickoff_text = _openfootball_kickoff_utc(of)
+        of_kickoff_text, of_timezone, of_timezone_basis = _openfootball_kickoff_utc(of)
         of_kickoff = _utc(of_kickoff_text, "openfootball.derived_kickoff_utc")
         exact = footy_kickoff == of_kickoff
         decision = "EXACT_UTC_MATCH" if exact else "KICKOFF_CONFLICT"
         status = "candidate" if exact else "blocked"
         exact_count += int(exact)
         conflict_count += int(not exact)
-        assumption_count += 1
+        has_assumption = of_timezone_basis == "CROSS_SOURCE_COMPETITION_ASSUMPTION"
+        assumption_count += int(has_assumption)
+        footy_timezone = str(footy.get("competition_timezone") or "")
+        if not footy_timezone:
+            raise CrossSourceCandidateBuildError("11footy competition timezone is missing")
 
         evidence_refs = [
             FOOTY_ARTIFACT_REF,
@@ -209,7 +226,7 @@ def build_cross_source_candidate_registry(
                     "11footy.retrieved_at_utc",
                 ).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source_kickoff_at_utc": footy_kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "source_kickoff_timezone": str(footy.get("competition_timezone") or "Europe/London"),
+                "source_kickoff_timezone": footy_timezone,
                 "source_kickoff_timezone_basis": "SOURCE_REPORTED",
             },
             "source_b": {
@@ -222,15 +239,15 @@ def build_cross_source_candidate_registry(
                     of.get("retrieved_at_utc"), "openfootball.retrieved_at_utc"
                 ).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source_kickoff_at_utc": of_kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "source_kickoff_timezone": None,
-                "source_kickoff_timezone_basis": "CROSS_SOURCE_COMPETITION_ASSUMPTION",
+                "source_kickoff_timezone": of_timezone,
+                "source_kickoff_timezone_basis": of_timezone_basis,
             },
             "canonical_competition_id": COMPETITION_ID,
             "canonical_season_id": SEASON_ID,
             "canonical_home_team_id": canonical_home,
             "canonical_away_team_id": canonical_away,
             "kickoff_decision": decision,
-            "kickoff_assumption_review_status": "UNREVIEWED",
+            "kickoff_assumption_review_status": "UNREVIEWED" if has_assumption else "NOT_REQUIRED",
             "identity_status": status,
             "canonical_fixture_id": None,
             "evidence_refs": evidence_refs,
