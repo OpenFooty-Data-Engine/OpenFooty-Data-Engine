@@ -488,3 +488,36 @@ For each reviewed row, the owner should record:
 - Rationale and any unresolved limitations
 
 No owner decision is prefilled in this worksheet.
+
+
+## D. AI technical recommendations (non-authorizing)
+
+These are technical recommendations only. They are not owner decisions, do not satisfy the authenticated-owner approval requirement, and must not be copied into owner-decision or owner-timestamp fields.
+
+| Queue | Current evidence | AI technical recommendation | Production eligibility |
+|---|---|---|---|
+| 3 competition crosswalk candidates | Existing evidence lacks an authenticated owner review record for these mappings | HOLD all 3. Reconcile each app-native competition ID to exactly one canonical competition ID and retain the evidence/version used. Then present each exact mapping for owner review. | Not eligible |
+| 3 season crosswalk candidates | Candidate season IDs exist, but exact competition-season scope must be confirmed independently | HOLD all 3. Require a valid parent competition mapping, exact season identity, season boundaries and source-native namespace. Do not infer La Liga 2 or 2025/26 scopes absent from the engine catalogue. | Not eligible |
+| 20 11footy team-link candidates | Candidate packet contains source IDs, hashes, canonical UUIDs and membership references; archive is dated 24 November 2026 | HOLD all 20. Refresh the source evidence for the intended use, verify each source ID/hash and canonical UUID against current official membership/profile evidence, then retain a row-level review packet. The old archive may support historical audit only, not current fixture selection. | Not eligible |
+| 329 cross-source fixture identity candidates | Ordered team pairing and exact stored kickoff comparison exist; all rows rely on an unreviewed OpenFootball timezone interpretation | HOLD all 329. Do not promote until the OpenFootball kickoff timezone is established from source-specific evidence or independently corroborated for the relevant fixture/season, and both team links are approved. Preserve source namespaces and exact source IDs. | Not eligible |
+| 51 blocked kickoff conflicts | The retained evidence contains conflicting kickoff values | BLOCK all 51 unless new primary-source evidence resolves each conflict. Never resolve by choosing the preferred provider or by applying an undocumented offset. | Not eligible |
+| 380 timezone assumptions | The retained snapshot records timezone assumptions, not source-supplied timezone proof | HOLD all 380 assumptions for review. A competition timezone is not automatically proof of the timezone used by an individual source's naive timestamp. Require provenance and an explicit conversion rule per source/season. | Not eligible |
+
+### Technical execution order
+
+1. Keep every candidate and blocked record outside the production-approved identity registry.
+2. Refresh 11footy evidence and verify archive integrity/provenance before using it for any current-scope work.
+3. Establish OpenFootball timestamp semantics from source documentation or independent primary evidence; record the result by source and season. Do not assume all historical seasons share the same timezone behavior.
+4. Rebuild the cross-source candidate snapshot from the refreshed evidence without a daily fixture ceiling. The number of valid fixtures may be any number, including zero.
+5. Re-run duplicate, source-namespace, ordered home/away, kickoff, hash, season-scope and evidence-reference validation.
+6. Present the resulting exact mapping records to the authenticated project owner. Only an owner-authenticated review can change mapping status to approved.
+7. After approval, verify the app's read-only resolver against the approved registry and run a fresh database-backed parity audit before considering any consumer cutover.
+
+### Non-negotiable safeguards
+
+- Do not strip provider/source prefixes to manufacture identifier equivalence. Compare identifiers within their declared namespaces or use an explicit, evidence-backed crosswalk.
+- Do not coerce timezone-naive timestamps to UTC. Preserve the raw value, timezone-awareness state, source provenance and any reviewed conversion separately.
+- Do not use a fixture limit in collection, candidate generation, parity auditing or acceptance criteria. An audit may report the actual full scope; it must not silently truncate it.
+- Do not populate owner decision, reviewer identity or owner review timestamp on behalf of the owner.
+- No app write-back to the engine registry or database. The app remains a read-only consumer.
+- No prediction, model-training or ledger activation follows from candidate generation or this worksheet.
