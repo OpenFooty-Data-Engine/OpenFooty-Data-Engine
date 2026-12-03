@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -39,6 +40,19 @@ def link(link_id, source_team_id, canonical_team_id):
         "evidence_refs": ["evidence:link"], "created_at_utc": "2026-11-28T10:00:00Z",
         "created_by": "test", "reviewer_id": "reviewer", "decided_at_utc": "2026-11-28T10:00:00Z",
     }
+
+
+def _compute_source_record_hash(source_fixture_id, source_competition_id, source_season_id, home_team_id, away_team_id):
+    """Deterministically computes a SHA-256 hash of the synthetic source record payload."""
+    payload = {
+        "source_fixture_id": source_fixture_id,
+        "source_competition_id": source_competition_id,
+        "source_season_id": source_season_id,
+        "home_canonical_team_id": home_team_id,
+        "away_canonical_team_id": away_team_id,
+    }
+    payload_str = json.dumps(payload, sort_keys=True)
+    return hashlib.sha256(payload_str.encode("utf-8")).hexdigest()
 
 
 def registries(tmp_path, *, include_schedule=True, record_hash="a" * 64):
