@@ -534,7 +534,8 @@ def test_11footy_offline_scope_audit_is_manual_only_and_uses_retained_artifact()
 def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     text = _workflow("tests.yml")
     assert "offline-fixture-summary:\n    if: always()" in text
-    assert "source-change-gate:\n    # Always report a successful decision" in text
+    assert "source-change-gate:\n" in text
+    assert "source-change-gate:\n    if:" not in text
     assert "source-smoke:\n    if: always()" in text
     assert "football-txt-candidate-smoke:\n    name: Live Football.TXT candidate smoke test\n    if: always()" in text
     assert "no provider requests were made" in text
