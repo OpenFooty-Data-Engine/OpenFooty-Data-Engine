@@ -128,6 +128,19 @@ def build(tmp_path, *, include_registries=True, include_schedule=True, record_ha
     )
 
 
+
+
+def test_default_source_record_hash_is_deterministic_sha256(tmp_path):
+    _, fixture_path, _ = registries(tmp_path)
+    payload = json.loads(fixture_path.read_text(encoding="utf-8"))
+    digest = payload["canonical_fixtures"][0]["source_record_hash"]
+    assert digest == _compute_source_record_hash(
+        "future-1", "eng-pl", "eng-pl:2026-27", "ars", "che",
+    )
+    assert len(digest) == 64
+    assert all(character in "0123456789abcdef" for character in digest)
+
+
 def test_reviewed_fixture_is_selection_ready_and_schema_valid(tmp_path):
     response = build(tmp_path)
     schema = json.loads((Path(__file__).parents[1] / "contracts" / "fixture-selection-catalogue.v2.schema.json").read_text())
