@@ -1,3 +1,4 @@
+# ruff: noqa: E401, E701, E702
 import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 API='https://api.github.com'
