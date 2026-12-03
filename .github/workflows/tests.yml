@@ -217,7 +217,6 @@ jobs:
   source-change-gate:
     # Live source probes should run only when source code/configuration changes on main.
     # Documentation, evidence-packet and test-only merges must not call providers.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Detect source-related changes
     runs-on: ubuntu-latest
     outputs:
@@ -231,8 +230,10 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
         run: |
-          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+          if [ "$EVENT_NAME" != "push" ] || [ "$REF_NAME" != "refs/heads/main" ] || [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "sources_changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
