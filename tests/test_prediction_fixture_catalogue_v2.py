@@ -45,15 +45,30 @@ def link(link_id, source_team_id, canonical_team_id):
 
 
 
-def _compute_source_record_hash(source_fixture_id, source_competition_id, source_season_id, home_source_team_id, away_source_team_id):
-    """Return a deterministic SHA-256 for the synthetic provider-native fixture record."""
-    payload = {
-        "source_fixture_id": source_fixture_id,
-        "source_competition_id": source_competition_id,
-        "source_season_id": source_season_id,
-        "home_source_team_id": home_source_team_id,
-        "away_source_team_id": away_source_team_id,
+def _source_record_payload(timezone_value="Europe/London"):
+    """Mirror the provider-native CSV fields emitted by make_store for future-1."""
+    return {
+        "source_id": SOURCE,
+        "source_url": "https://github.com/openfootball/football.json",
+        "retrieved_at_utc": "2026-11-28T10:00:00Z",
+        "parser_version": "openfootball-parser-v1",
+        "source_record_id": "",
+        "fixture_id": "future-1",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "home_team_id": "ars",
+        "away_team_id": "che",
+        "kickoff_date": "2026-12-01",
+        "kickoff_time_local": "20:00",
+        "kickoff_timezone": timezone_value,
+        "status": "scheduled",
+        "venue": "",
+        "round": "15",
     }
+
+
+def _compute_source_record_hash(payload):
+    """Return the deterministic SHA-256 of the exact provider-native source row."""
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
@@ -63,9 +78,7 @@ def registries(tmp_path, *, include_schedule=True, record_hash=None):
     fixture_path = tmp_path / "fixture-registry.json"
     schedule_path = tmp_path / "schedule-evidence.json"
     if record_hash is None:
-        record_hash = _compute_source_record_hash(
-            "future-1", "eng-pl", "eng-pl:2026-27", "ars", "che",
-        )
+        record_hash = _compute_source_record_hash(_source_record_payload())
     team_path.write_text(json.dumps({
         "registry_version": IDENTITY_REGISTRY_VERSION,
         "generated_at_utc": "2026-11-28T10:00:00Z",
@@ -113,6 +126,19 @@ def registries(tmp_path, *, include_schedule=True, record_hash=None):
 
 def build(tmp_path, *, include_registries=True, include_schedule=True, record_hash=None):
     make_store(tmp_path, timezone_value="Europe/London")
+    source_hash = _compute_source_record_hash(_source_record_payload())
+    fixtures_path = tmp_path / "fixtures.csv"
+    with fixtures_path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        fields = reader.fieldnames
+        rows = list(reader)
+    for row in rows:
+        if row["fixture_id"] == "future-1":
+            row["record_hash"] = source_hash
+    with fixtures_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
     paths = registries(
         tmp_path, include_schedule=include_schedule, record_hash=record_hash,
     ) if include_registries else (
@@ -134,9 +160,7 @@ def test_default_source_record_hash_is_deterministic_sha256(tmp_path):
     _, fixture_path, _ = registries(tmp_path)
     payload = json.loads(fixture_path.read_text(encoding="utf-8"))
     digest = payload["canonical_fixtures"][0]["source_record_hash"]
-    assert digest == _compute_source_record_hash(
-        "future-1", "eng-pl", "eng-pl:2026-27", "ars", "che",
-    )
+    assert digest == _compute_source_record_hash(_source_record_payload())
     assert len(digest) == 64
     assert all(character in "0123456789abcdef" for character in digest)
 
