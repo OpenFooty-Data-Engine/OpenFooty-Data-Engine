@@ -1,3 +1,4 @@
+# ruff: noqa: E401, E701, E702
 """Tests for the three-role capabilities and SHA-bound handoffs."""
 import unittest
 from scripts.cloud_agent.role_contract import Action, HandoffManifest, Role, permits
