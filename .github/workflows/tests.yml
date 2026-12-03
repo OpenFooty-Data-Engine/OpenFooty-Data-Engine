@@ -300,20 +300,28 @@ jobs:
 
   football-txt-candidate-smoke:
     name: Live Football.TXT candidate smoke test
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+    if: always()
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Record Football.TXT smoke as not applicable
+        if: needs.test.result != 'success' || github.event_name != 'pull_request' || github.head_ref != 'feature/issue-111-football-txt-adapter'
+        run: echo "Football.TXT candidate smoke not applicable; no provider requests were made."
       - uses: actions/checkout@v4
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
       - uses: actions/setup-python@v5
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         with:
           python-version: "3.12"
       - name: Install collector
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: python -m pip install -e .
       - name: Verify Git transport
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: git --version
       - name: Collect Football.TXT candidates into quarantine
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: |
           openfooty collect-openfootball-text \
             --config config/openfootball_text_candidates.toml \
