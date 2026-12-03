@@ -4,6 +4,10 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - '.github/workflows/agent-independent-auditor.yml'
+      - '.github/workflows/agent-evidence-review.yml'
+      - '.github/workflows/agent-eligible-auto-merge.yml'
+      - 'scripts/agent_roles/merge_eligible_pr.py'
+      - 'scripts/cloud_agent/access_policy.py'
       - 'scripts/agent_roles/**'
       - 'scripts/cloud_agent/**'
       - 'test_agent_role_pr_review.py'
