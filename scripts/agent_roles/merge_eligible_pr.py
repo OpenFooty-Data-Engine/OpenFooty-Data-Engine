@@ -1,4 +1,4 @@
-# ruff: noqa: E401, E701, E702
+# ruff: noqa: E401, E402, E701, E702
 """SHA-bound eligible auto-merge gate; never approves or bypasses protection."""
 import json, os, re, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, unittest
 from pathlib import Path
