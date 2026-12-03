@@ -52,7 +52,7 @@ The app contract requires a correlated request identifier, freshness evidence, c
 
 ## 4. Retained integrity baseline — limitations are material
 
-The draft Milestone A audit in [PR #1128](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1128) is an offline, read-only snapshot based on retained evidence. It is not a live collection result, does not represent production promotion, and must not be described as prediction readiness.
+The rebased Milestone A audit in [PR #1139](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1139) is an offline, read-only snapshot based on retained evidence. It is not a live collection result, does not represent production promotion, and must not be described as prediction readiness.
 
 Its reported findings are:
 

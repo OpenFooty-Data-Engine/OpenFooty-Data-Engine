@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "report_type": "prediction_foundation_integrity_baseline",
+  "audit_date": "2026-12-02",
+  "retrieval_mode": "offline_read_only_no_provider_requests",
+  "source_files": {
+    "identity_review_progress": {
+      "path": "diagnostics/identity_review_progress_2026-12-01.json",
+      "git_blob_sha1": "8481155b39b17f11f168da13f123bcd3e01920e9"
+    },
+    "competition_season_catalogue": {
+      "path": "diagnostics/competition_season_scope_catalogue_2026-12-01.json",
+      "git_blob_sha1": "c61859fb3af7e872056ec23a9fb7b6cc63a6edbb"
+    },
+    "cross_source_fixture_identity": {
+      "path": "data/identity/cross_source_fixture_identity.v1.snapshot.json",
+      "git_blob_sha1": "35627b1daa893a7ca287cc36835b79ca51a5dd44"
+    },
+    "layer5_history_audit": {
+      "path": "diagnostics/layer5_historical_results_form_audit_2026-12-01.json",
+      "git_blob_sha1": "f08391b18165650f6f05e2be8df266b427a0a64f"
+    },
+    "model_feature_readiness": {
+      "path": "diagnostics/model_feature_readiness_review_2026-11-30.json",
+      "git_blob_sha1": "1e1c6a542b1633a9fb418637fa1af9b28b97abf5"
+    }
+  },
+  "summary": {
+    "overall_status": "BLOCKED",
+    "milestone_a_integrity_baseline_established": true,
+    "competition_season_rows": 8,
+    "competition_seasons_prediction_ready": 0,
+    "canonical_teams": 156,
+    "official_profile_evidence_reviewed": 138,
+    "official_profile_evidence_pending": 18,
+    "approved_provider_api_links": 0,
+    "cross_source_fixture_candidates": 380,
+    "cross_source_fixture_candidates_with_canonical_id": 0,
+    "cross_source_fixture_rows_missing_source_timezone": 380
+  },
+  "gates": {
+    "team_identity_review": {
+      "status": "BLOCKED",
+      "reviewed": 138,
+      "pending": 18,
+      "total": 156,
+      "provider_api_links_approved": 0,
+      "note": "Official sporting-club profile review is distinct from provider API crosswalk approval and from the identity-registry evidence_reviewed state."
+    },
+    "competition_season_scope": {
+      "status": "BLOCKED",
+      "rows": 8,
+      "prediction_ready": 0
+    },
+    "cross_source_fixture_identity": {
+      "status": "BLOCKED",
+      "rows": 380,
+      "identity_status_counts": {
+        "candidate": 329,
+        "blocked": 51
+      },
+      "kickoff_decision_counts": {
+        "EXACT_UTC_MATCH": 329,
+        "KICKOFF_CONFLICT": 51
+      },
+      "canonical_fixture_ids_assigned": 0,
+      "rows_missing_a_source_reported_timezone": 380,
+      "malformed_rows": 0,
+      "source_record_rows": 760,
+      "valid_source_record_hashes": 760,
+      "missing_or_invalid_source_record_hashes": 0,
+      "valid_retrieval_timestamps_with_offset": 760,
+      "missing_or_invalid_retrieval_timestamps": 0,
+      "valid_kickoff_timestamps_with_offset": 760,
+      "missing_or_invalid_kickoff_timestamps": 0,
+      "retrieval_timestamps_without_timezone_offset": 0,
+      "kickoff_timestamps_without_timezone_offset": 0,
+      "missing_source_ids": 0,
+      "missing_source_fixture_ids": 0
+    },
+    "historical_form_freshness": {
+      "status": "BLOCKED",
+      "retrieved_at_utc": "2026-11-24T00:47:47Z",
+      "last_played_kickoff_utc": "2026-11-08T16:30:00Z",
+      "team_sides_with_ten_pre_kickoff_matches": 540,
+      "team_sides_evaluated": 540,
+      "same_venue_sides_with_ten_matches": 459,
+      "same_venue_sides_incomplete": [
+        {
+          "team": "Coventry City",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        },
+        {
+          "team": "Hull City",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        },
+        {
+          "team": "Ipswich Town",
+          "side_count": 27,
+          "available_same_venue_matches": 5
+        }
+      ],
+      "note": "A retained offline audit is not proof of current freshness or production promotion."
+    },
+    "model_activation": {
+      "status": "BLOCKED",
+      "decision": "NOT_PREDICTION_READY; KEEP_WEIGHTED_SCORING_TRAINING_AND_PREDICTION_DISABLED",
+      "all_components_production_ready": false
+    },
+    "historical_lifecycle_and_provenance": {
+      "status": "REVIEW",
+      "scope": "RETAINED_11FOOTY_PREMIER_LEAGUE_TWO_SEASON_SLICE_ONLY",
+      "played": 480,
+      "scheduled": 280,
+      "unknown": 0,
+      "raw_record_hashes_valid": 760,
+      "raw_record_hashes_total": 760,
+      "source_correction_lineage": "not supplied",
+      "note": "Lifecycle and raw-hash checks are valid only for this retained source slice; correction lineage is not supplied and the slice is not a universal lifecycle audit."
+    }
+  },
+  "policy": {
+    "unreviewed_identity_is_not_promoted": true,
+    "candidate_fixture_is_not_canonical": true,
+    "timezone_assumption_is_not_source_evidence": true,
+    "missing_data_is_not_imputed": true,
+    "no_fixture_count_cap": true,
+    "no_provider_requests_or_production_writes": true,
+    "model_weights_changed": false,
+    "training_enabled": false,
+    "prediction_enabled": false
+  },
+  "limitations": [
+    "This is a read-only baseline audit; it does not approve team, provider, competition, season or fixture identities.",
+    "Official sporting-club profile evidence review is a different control from provider API crosswalk approval and the identity registry's own evidence_reviewed status.",
+    "Cross-source fixture matches with a competition-timezone assumption remain unreviewed and are not canonical fixture identities.",
+    "Kickoff conflicts remain blocked; no source is silently preferred.",
+    "Historical form evidence is limited to the retained 11footy two-season Premier League slice and is stale for current-season played data.",
+    "Venue history remains incomplete for some team sides; no history-window extension or imputation is permitted.",
+    "Global feature evidence does not establish prediction readiness for any exact competition-season scope."
+  ]
+}
