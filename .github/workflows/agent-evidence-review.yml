@@ -52,12 +52,12 @@ jobs:
               return;
             }
             const { owner, repo } = context.repo;
-            const associated = await github.request(
-              "GET /repos/{owner}/{repo}/commits/{ref}/pulls",
-              { owner, repo, ref: sha, headers: { accept: "application/vnd.github+json" } }
-            );
-            const matches = associated.data.filter(pr =>
-              pr.state === "open" &&
+            // Resolve against the open PR list rather than the commit-to-PR
+            // association endpoint, which can omit valid head commits.
+            const openPulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", per_page: 100
+            });
+            const matches = openPulls.filter(pr =>
               pr.head?.sha === sha &&
               pr.base?.repo?.full_name === owner + "/" + repo &&
               pr.head?.repo?.full_name === owner + "/" + repo
