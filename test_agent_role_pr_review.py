@@ -1,3 +1,4 @@
+# ruff: noqa: E401, E701, E702
 """Tests for the independent Auditor's fail-closed review rules."""
 import unittest
 from scripts.agent_roles.pr_review import approval_eligibility_findings, changed_path_findings, check_state, secret_findings
