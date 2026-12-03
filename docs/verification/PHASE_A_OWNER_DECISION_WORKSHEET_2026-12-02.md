@@ -51,6 +51,8 @@
 **Pending Owner Decisions:**
 - None. The contract boundary is a verified producer and consumer contract.
 
+**Reference:** The verified contract boundary document is available at https://github.com/football-prediction-app/docs/blob/main/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md (commit c61859fb3af7e872056ec23a9fb7b6cc63a6edbb, verified in workflow run #46812282950).
+
 ## 5. Non-Collection Engineering Priorities
 
 **Current State:** The project owner has defined a set of non-collection engineering priorities in NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md. These priorities cover implementation, validation, and integration that can proceed from the current checkout, retained evidence, existing artifacts, and offline tests.
@@ -63,6 +65,20 @@
 **Pending Owner Decisions:**
 - None. The priorities are technical, not a legal review.
 
-## 6. Summary of Pending Owner Decisions
+## 6. Integrity Baseline and Data State
+
+**Current State:** The integrity baseline reports 760 retained rows (480 played, 280 scheduled) and 380 cross-source candidate pairs. This state is derived from the latest canonical SoS offline build [run #46812832011](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46812832011) which used the already-retained 11footy artifact only.
+
+**Technical Findings:**
+- The 760 retained rows are the sum of 480 played and 280 scheduled fixtures.
+- The 380 cross-source candidate pairs represent the total number of unique fixture candidates identified across the two source namespaces.
+- The 270 target fixtures count is stale and does not reflect the current main branch state. It was reported in a previous run and is not supported by current source evidence.
+- The 270 blocked targets count is also stale and does not reflect the current main branch state.
+- The registry itself validates (156 canonical teams, 294 source links, 156 memberships), but the selected 11footy namespace has 0 approved exact-scope links. This confirms the current identity-link blocker; it does not indicate a producer or bundle-transport failure.
+
+**Pending Owner Decisions:**
+- None. The integrity baseline is a current, verified state.
+
+## 7. Summary of Pending Owner Decisions
 
 - None. All scope, form, identity, and contract boundary decisions are already defined and binding. The worksheet is a record of the current state and pending decisions, which are none.
