@@ -142,7 +142,7 @@ jobs:
           fi
 
   offline-fixture-summary:
-    if: github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+    if: always()
     name: Rebuild private Layer 9 summary by stratum
     needs: [test]
     runs-on: ubuntu-latest
@@ -151,13 +151,20 @@ jobs:
       actions: read
       contents: read
     steps:
+      - name: Record offline summary as not applicable
+        if: needs.test.result != 'success' || github.event_name != 'pull_request' || github.head_ref != 'ci/layer9-offline-summary-backfill-2026-11-21'
+        run: echo "Private Layer 9 summary rebuild not applicable; no private artifact was accessed."
       - uses: actions/checkout@v4
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
       - uses: actions/setup-python@v5
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         with:
           python-version: "3.12"
       - name: Install offline summary tool
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         run: python -m pip install -e .
       - name: Download frozen private 46-record evidence artifact
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         uses: actions/download-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-44846575643
@@ -165,6 +172,7 @@ jobs:
           run-id: 44846575643
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Rebuild exact per-stratum verification summary
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         run: |
           test -s private/fixture-evidence/fixture_sample_manifest.json
           test -s private/fixture-evidence/verification_records.json
@@ -173,6 +181,7 @@ jobs:
             --records private/fixture-evidence/verification_records.json \
             --output private/fixture_verification_summary.json
       - name: Report aggregate coverage without exposing fixture payloads
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         run: |
           python - <<'PY'
           import json
@@ -197,6 +206,7 @@ jobs:
               output.write("\n".join(lines) + "\n")
           PY
       - name: Upload private per-stratum summary artifact
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
         uses: actions/upload-artifact@v4
         with:
           name: fixture-verification-summary-by-stratum-${{ github.run_id }}
@@ -207,7 +217,6 @@ jobs:
   source-change-gate:
     # Live source probes should run only when source code/configuration changes on main.
     # Documentation, evidence-packet and test-only merges must not call providers.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Detect source-related changes
     runs-on: ubuntu-latest
     outputs:
@@ -221,8 +230,10 @@ jobs:
         env:
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
         run: |
-          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+          if [ "$EVENT_NAME" != "push" ] || [ "$REF_NAME" != "refs/heads/main" ] || [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "sources_changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -240,12 +251,15 @@ jobs:
           fi
 
   source-smoke:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.source-change-gate.outputs.sources_changed == 'true'
+    if: always()
     name: Live OpenFootball source smoke test
     needs: [test, source-change-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Record live source smoke as not applicable
+        if: needs.test.result != 'success' || needs.source-change-gate.outputs.sources_changed != 'true'
+        run: echo "Live source smoke not applicable; no provider requests were made."
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -255,18 +269,22 @@ jobs:
       - name: Verify Git transport
         run: git --version
       - name: Collect and audit configured source files
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: openfooty collect-openfootball
       - name: Exercise reusable extraction on OpenFootball 2026/27 JSON
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: |
           openfooty-extract-public-source openfootball \
             https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json \
             --evidence-dir data/quarantine/raw_website_evidence
       - name: Exercise independent StatsBomb catalogue extraction (metadata only)
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: |
           openfooty-extract-public-source statsbomb \
             https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json \
             --evidence-dir data/quarantine/raw_website_evidence
       - name: Generate current-season coverage report
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
       - name: Upload live-source CSV, audit and coverage reports
         if: always()
@@ -282,20 +300,28 @@ jobs:
 
   football-txt-candidate-smoke:
     name: Live Football.TXT candidate smoke test
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+    if: always()
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Record Football.TXT smoke as not applicable
+        if: needs.test.result != 'success' || github.event_name != 'pull_request' || github.head_ref != 'feature/issue-111-football-txt-adapter'
+        run: echo "Football.TXT candidate smoke not applicable; no provider requests were made."
       - uses: actions/checkout@v4
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
       - uses: actions/setup-python@v5
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         with:
           python-version: "3.12"
       - name: Install collector
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: python -m pip install -e .
       - name: Verify Git transport
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: git --version
       - name: Collect Football.TXT candidates into quarantine
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
         run: |
           openfooty collect-openfootball-text \
             --config config/openfootball_text_candidates.toml \

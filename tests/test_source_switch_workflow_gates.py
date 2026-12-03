@@ -82,7 +82,7 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
-    assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+    assert "Poll and collect OpenLigaDB provider observations\n        # Run independently even if OpenFootball retrieval or promotion failed earlier.\n        if: always() && steps.openligadb_gate.outputs.enabled == 'true'" in text
     assert "allowed_operations" not in text
     assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
     assert "Process collected OpenLigaDB observations" not in text
@@ -176,7 +176,10 @@ def test_p0_workflows_support_configurable_self_hosted_runner_without_fork_expos
         assert "OPENFOOTY_RUNNER_LABELS" in workflow
         assert "fromJSON(" in workflow
         assert "github.event.pull_request.head.repo.full_name != github.repository" in workflow
-    assert "if: github.event_name == 'push' && github.ref == 'refs/heads/main'" in tests
+    assert "EVENT_NAME: ${{ github.event_name }}" in tests
+    assert "REF_NAME: ${{ github.ref }}" in tests
+    assert 'if: always()' in tests
+    assert 'EVENT_NAME" != "push"' in tests
     assert "11footy qualification mode:" in release
     assert "provider_requests_sent=0" in release
 
@@ -526,3 +529,15 @@ def test_11footy_offline_scope_audit_is_manual_only_and_uses_retained_artifact()
     assert "Provider network requests: **0**" in text
     assert "retention-days: 90" in text
     assert "curl --fail" not in text
+
+
+def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
+    text = _workflow("tests.yml")
+    assert "offline-fixture-summary:\n    if: always()" in text
+    assert "source-change-gate:\n" in text
+    assert "source-change-gate:\n    if:" not in text
+    assert "source-smoke:\n    if: always()" in text
+    assert "football-txt-candidate-smoke:\n    name: Live Football.TXT candidate smoke test\n    if: always()" in text
+    assert "no provider requests were made" in text
+    assert "needs.source-change-gate.outputs.sources_changed == 'true'" in text
+    assert "github.head_ref == 'feature/issue-111-football-txt-adapter'" in text

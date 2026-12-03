@@ -102,16 +102,17 @@ jobs:
           print("- Diff requests made: 0")
           PY
       - name: Record OpenFootball collection skip
-        if: steps.openfootball_gate.outputs.enabled != 'true'
+        if: always() && steps.openfootball_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openfootball --operation collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
-        if: steps.openligadb_gate.outputs.enabled == 'true'
+        # Run independently even if OpenFootball retrieval or promotion failed earlier.
+        if: always() && steps.openligadb_gate.outputs.enabled == 'true'
         run: openfooty collect-openligadb
         id: collect_openligadb
       - name: Record OpenLigaDB collection skip
-        if: steps.openligadb_gate.outputs.enabled != 'true'
+        if: always() && steps.openligadb_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
