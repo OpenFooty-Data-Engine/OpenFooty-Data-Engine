@@ -1,68 +1,76 @@
 # Phase A Owner Decision Worksheet
-**Date:** 2026-12-02
-**Milestone A Integrity Baseline:** Milestone A (Current)
-**Status:** Draft awaiting Owner Review
 
-## 1. Project Scope and Season Boundaries
+**Updated:** 2026-12-03  
+**Status:** Open for owner review  
+**Scope:** Technical work may continue within the binding project rules; the decisions listed in Section 3 remain reserved for the project owner.
 
-**Current State:** The project owner has established a binding season scope in PROJECT_GUIDELINES.md and config/project_scope.json. The scope is limited to the current season and the immediately preceding season. Older seasons are preserved for audit but are outside active collection and model scope.
+## 1. Binding owner decisions
 
-**Technical Findings:**
-- The current season scope includes future fixtures, completed fixtures, results, standings, available match statistics, and team performance.
-- The previous season scope includes completed results, team performance, and match statistics where available.
-- The project owner has explicitly confirmed redistribution and commercial use on 30 November 2026.
+### 1.1 Season scope and retention
 
-**Pending Owner Decisions:**
-- None. The scope is already defined and binding.
+The binding scope is the current season and the immediately preceding season only. Older retained records may remain unchanged for audit, but must not be retrieved or expanded into active collection or model scope.
 
-## 2. Model Form and Data Imputation
+**Source:** [PROJECT_GUIDELINES.md](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/PROJECT_GUIDELINES.md) and [config/project_scope.json](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/config/project_scope.json), effective 25 November 2026.
 
-**Current State:** The project owner has defined a 10-match form window with 60% weight for the latest five matches and 40% for the preceding five matches. The policy explicitly forbids imputation or silent extension beyond the two-season scope.
+### 1.2 Form window and missing-data policy
 
-**Technical Findings:**
-- The form window is implemented in config/project_scope.json.
-- The policy against imputation is enforced in the model configuration.
-- The current state of the engine and app does not support any form-based prediction or feature activation.
+The existing form calculation remains a 10-match window: the latest five matches carry 60% and matches 6–10 carry 40%. Missing coverage remains missing; do not impute or silently extend the window beyond the two-season scope.
 
-**Pending Owner Decisions:**
-- None. The form policy is already defined and binding.
+**Source:** [PROJECT_GUIDELINES.md](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/PROJECT_GUIDELINES.md) and [config/project_scope.json](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/config/project_scope.json).
 
-## 3. Identity and Source Linking
+### 1.3 Public-source use authorization
 
-**Current State:** The engine has a provider-neutral canonical team identity registry. The identity-registry schema and validator now require two distinct reviewer IDs for any future approved `11footy` source link. Existing non-11footy source-link approvals retain their prior single-reviewer contract.
+The repository's governing project-owner instruction records blanket project authorization for publicly accessible source material, including collection, retention, analysis, training, evaluation, prediction, redistribution and commercial use. The same instruction explicitly says this does not bypass technical access controls or establish accuracy, completeness or model readiness.
 
-**Technical Findings:**
-- The identity registry is a technical component, not a production-ready mapping.
-- The current state of the engine and app does not support any identity-based prediction or feature activation.
-- The contract boundary between the engine's offline review packet and the app's selection catalogue must be respected.
+**Source:** [PROJECT_GUIDELINES.md](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/PROJECT_GUIDELINES.md), governing project-owner rule dated 30 November 2026.
 
-**Pending Owner Decisions:**
-- None. The identity registry is a technical component, not a production-ready mapping.
+## 2. Technical work agents can continue without further owner decisions
 
-## 4. Contract Boundary and Integration
+- Complete deterministic identity-registry validation and evidence review. Do not convert official club-profile review into provider API crosswalk approval or canonical fixture approval.
+- Continue Layer 6/7 validation, availability evidence timelines, competition evidence matrices, and offline reliability/provenance work using retained evidence and offline tests.
+- Preserve provider-native identifiers, source provenance, unknown values and conflicting observations. Do not impute missing values or promote unreviewed identities, fixtures or provider links.
+- Keep prediction/training activation blocked until the exact competition-season, identity, fixture, history and freshness gates are independently satisfied.
+- Preserve all current model weights and the 10-match 60/40 recency policy.
 
-**Current State:** The engine's offline review workflow emits `openfooty-fixture-candidate-review-packet-v1`. The app's picker accepts a different contract: `openfooty-fixture-selection-catalogue-v2`. These contracts are not wire-compatible.
+These are technical implementation and validation tasks; they do not authorize changes to owner-defined policy or production promotion.
 
-**Technical Findings:**
-- The contract boundary is a verified producer and consumer contract.
-- The current state is a verified contract boundary, not a completed producer-to-consumer adapter.
-- A future adapter requires an explicitly agreed mapping and policy for request correlation, freshness limits, current schedule reconfirmation, and the lifecycle evidence needed by the app.
+## 3. Decisions requiring owner agreement
 
-**Pending Owner Decisions:**
-- None. The contract boundary is a verified producer and consumer contract.
+### 3.1 Producer-to-consumer adapter strategy
 
-## 5. Non-Collection Engineering Priorities
+The Engine emits `openfooty-fixture-candidate-review-packet-v1` for human review. The app picker accepts `openfooty-fixture-selection-catalogue-v2`. These contracts are not wire-compatible, and the human-review packet must not be passed directly to the app picker.
 
-**Current State:** The project owner has defined a set of non-collection engineering priorities in NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md. These priorities cover implementation, validation, and integration that can proceed from the current checkout, retained evidence, existing artifacts, and offline tests.
+**Source:** [Verified cross-repository contract boundary](https://github.com/OpenFooty-Data-Engine/football-prediction-app/blob/main/docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md).
 
-**Technical Findings:**
-- The priorities include E0 (Provider-neutral canonical team identity registry), E1 (Layer 7 statistics semantics and validation), E2 (Layer 6 standings validation), E3 (Availability evidence timeline), E4 (Competition evidence matrix), and E5 (Offline reliability and provenance).
-- The priorities are technical, not a legal review.
-- The priorities do not require, dispatch, or wait for a new natural collection run.
+**Owner decision required:** Agree on whether an adapter should be built and the high-level mapping strategy. No agent should infer or silently choose this policy.
 
-**Pending Owner Decisions:**
-- None. The priorities are technical, not a legal review.
+### 3.2 Request correlation, freshness and schedule reconfirmation
 
-## 6. Summary of Pending Owner Decisions
+The app contract requires a correlated request identifier, freshness evidence, current schedule reconfirmation and lifecycle evidence. The boundary document identifies these as requirements for a future adapter but does not define the agreed policy values or mapping.
 
-- None. All scope, form, identity, and contract boundary decisions are already defined and binding. The worksheet is a record of the current state and pending decisions, which are none.
+**Owner decision required:** Agree on the request-correlation approach, acceptable freshness limits, schedule-reconfirmation rule and minimum lifecycle evidence before the adapter is used by the app. Until then, candidate review data remains unselectable.
+
+## 4. Retained integrity baseline — limitations are material
+
+The draft Milestone A audit in [PR #1128](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/1128) is an offline, read-only snapshot based on retained evidence. It is not a live collection result, does not represent production promotion, and must not be described as prediction readiness.
+
+Its reported findings are:
+
+- 8 competition-season scopes; 0 prediction-ready.
+- 156 canonical teams; 138 official club-profile evidence reviews and 18 pending. This is not the identity registry's own review status.
+- 0 approved provider API links.
+- 380 cross-source fixture identity candidates: 329 exact UTC timestamp matches remain candidates because source-reported timezone evidence is missing; 51 kickoff conflicts are blocked.
+- 0 canonical fixture IDs assigned. All 380 candidate pairs lack source-reported timezone evidence on at least one side.
+- 760 source observations have structurally valid source IDs, source fixture IDs, record hashes, retrieval timestamps and timezone-aware kickoff timestamps. Structural integrity does not establish identity approval.
+- The retained history slice contains 480 played and 280 scheduled rows. It was retrieved on 24 November 2026; its latest current-season played kickoff is 8 November 2026, so it is stale for current-season played-data freshness.
+- Same-venue history is incomplete for 81 of 540 evaluated team sides. Missing venue history is not extended or imputed.
+- Weighted scoring, training and prediction remain disabled by the baseline's readiness decision.
+
+The baseline is useful for identifying blockers, not for declaring any competition-season prediction-ready.
+
+## 5. Summary of owner decisions still required
+
+1. Whether and how to build the producer-to-consumer adapter between the two incompatible contracts.
+2. The adapter's request-correlation, freshness, schedule-reconfirmation and minimum lifecycle-evidence policy.
+
+All other work listed in Section 2 may continue within the binding decisions in Section 1 and the fail-closed limitations in Section 4.
