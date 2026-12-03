@@ -1,6 +1,13 @@
 # ruff: noqa: E401, E701, E702
 import json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
+
+# When this file is executed by path from GitHub Actions, Python places
+# scripts/agent_roles on sys.path rather than the repository root. Ensure
+# repository packages such as scripts.cloud_agent are importable.
+_REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPOSITORY_ROOT))
 API='https://api.github.com'
 REPO='OpenFooty-Data-Engine/OpenFooty-Data-Engine'
 OWNER='jacksonader003-ship-it'
