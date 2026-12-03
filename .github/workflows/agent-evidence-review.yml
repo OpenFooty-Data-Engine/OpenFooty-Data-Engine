@@ -74,15 +74,40 @@ jobs:
             const finalMarker = "<!-- openfooty-evidence-final:" + sha + " -->";
             const packets = comments.filter(c => (c.body || "").includes(packetMarker));
             if (packets.length !== 1 ||
-                !(packets[0].body || "").includes("Status: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization") ||
                 !(packets[0].body || "").includes("PR: #" + pr.number) ||
                 !(packets[0].body || "").includes("Exact head SHA: " + sha)) {
-              core.setFailed("The unique SHA-bound READY packet is missing or invalid.");
+              core.setFailed("The unique SHA-bound evidence packet is missing or invalid.");
               return;
             }
+            const packetBody = packets[0].body || "";
+            const readyStatus = packetBody.includes(
+              "Status: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization"
+            );
             const finals = comments.filter(c => (c.body || "").includes(finalMarker));
             if (finals.length > 1) {
               core.setFailed("Duplicate final SHA markers make the handoff ambiguous.");
+              return;
+            }
+            if (!readyStatus) {
+              // A NOT READY packet is a valid evidence-review outcome (for
+              // example, protected files require owner review). Record that
+              // outcome and stop here; never dispatch the merge gate.
+              if (finals.length === 0) {
+                const statusLine = packetBody.split("\\n").find(line => line.startsWith("Status:")) ||
+                  "Status: NOT READY";
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: pr.number,
+                  body: [
+                    finalMarker,
+                    "## Evidence Review completed — merge handoff withheld",
+                    "PR: #" + pr.number,
+                    "Head SHA: " + sha,
+                    statusLine,
+                    "No auto-merge gate was dispatched. Owner review or remediation is required."
+                  ].join("\\n")
+                });
+              }
+              core.notice("Evidence packet is valid but NOT READY; merge gate was not dispatched.");
               return;
             }
             if (finals.length === 0) {
@@ -94,7 +119,7 @@ jobs:
                   "PR: #" + pr.number,
                   "Head SHA: " + sha,
                   "READY FOR HUMAN REVIEW ONLY — this is not approval or merge authorization."
-                ].join("\n")
+                ].join("\\n")
               });
             }
             const auditorLogin = "openfooty-independent-auditor[bot]";
