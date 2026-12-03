@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -42,10 +43,29 @@ def link(link_id, source_team_id, canonical_team_id):
     }
 
 
-def registries(tmp_path, *, include_schedule=True, record_hash="a" * 64):
+
+
+def _compute_source_record_hash(source_fixture_id, source_competition_id, source_season_id, home_source_team_id, away_source_team_id):
+    """Return a deterministic SHA-256 for the synthetic provider-native fixture record."""
+    payload = {
+        "source_fixture_id": source_fixture_id,
+        "source_competition_id": source_competition_id,
+        "source_season_id": source_season_id,
+        "home_source_team_id": home_source_team_id,
+        "away_source_team_id": away_source_team_id,
+    }
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def registries(tmp_path, *, include_schedule=True, record_hash=None):
     team_path = tmp_path / "team-registry.json"
     fixture_path = tmp_path / "fixture-registry.json"
     schedule_path = tmp_path / "schedule-evidence.json"
+    if record_hash is None:
+        record_hash = _compute_source_record_hash(
+            "future-1", "eng-pl", "eng-pl:2026-27", "ars", "che",
+        )
     team_path.write_text(json.dumps({
         "registry_version": IDENTITY_REGISTRY_VERSION,
         "generated_at_utc": "2026-11-28T10:00:00Z",
@@ -91,7 +111,7 @@ def registries(tmp_path, *, include_schedule=True, record_hash="a" * 64):
     return team_path, fixture_path, schedule_path
 
 
-def build(tmp_path, *, include_registries=True, include_schedule=True, record_hash="a" * 64):
+def build(tmp_path, *, include_registries=True, include_schedule=True, record_hash=None):
     make_store(tmp_path, timezone_value="Europe/London")
     paths = registries(
         tmp_path, include_schedule=include_schedule, record_hash=record_hash,
