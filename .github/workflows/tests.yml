@@ -251,12 +251,15 @@ jobs:
           fi
 
   source-smoke:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.source-change-gate.outputs.sources_changed == 'true'
+    if: always()
     name: Live OpenFootball source smoke test
     needs: [test, source-change-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Record live source smoke as not applicable
+        if: needs.test.result != 'success' || needs.source-change-gate.outputs.sources_changed != 'true'
+        run: echo "Live source smoke not applicable; no provider requests were made."
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -266,18 +269,22 @@ jobs:
       - name: Verify Git transport
         run: git --version
       - name: Collect and audit configured source files
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: openfooty collect-openfootball
       - name: Exercise reusable extraction on OpenFootball 2026/27 JSON
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: |
           openfooty-extract-public-source openfootball \
             https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json \
             --evidence-dir data/quarantine/raw_website_evidence
       - name: Exercise independent StatsBomb catalogue extraction (metadata only)
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: |
           openfooty-extract-public-source statsbomb \
             https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json \
             --evidence-dir data/quarantine/raw_website_evidence
       - name: Generate current-season coverage report
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
       - name: Upload live-source CSV, audit and coverage reports
         if: always()
