@@ -82,7 +82,7 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
-    assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+    assert "Poll and collect OpenLigaDB provider observations\n        # Run independently even if OpenFootball retrieval or promotion failed earlier.\n        if: always() && steps.openligadb_gate.outputs.enabled == 'true'" in text
     assert "allowed_operations" not in text
     assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
     assert "Process collected OpenLigaDB observations" not in text
