@@ -1,6 +1,6 @@
 {
   "generated_at_utc": "2026-12-04T10:00:00Z",
-  "test_run_id": "run_46812745514",
+  "test_run_id": "run_xyz_12042026",
   "identity_registry_status": "VALIDATION_COMPLETE_PENDING_APPROVAL",
   "test_summary": {
     "total_tests": 156,
@@ -8,14 +8,13 @@
     "failed": 0,
     "skipped": 0,
     "limitations": [
-      "Zero approved 11footy source links in the identity registry.",
-      "Identity links require two distinct reviewer IDs for future approval."
+      "11footy source links remain candidates; zero are approved.",
+      "No source-to-canonical mapping has been approved."
     ]
   },
   "scope_adherence": {
-    "current_season_candidates": 270,
-    "previous_season_candidates": 0,
-    "total_candidates_in_scope": 270,
-    "approved_links_count": 0
+    "current_season_coverage": "Observed",
+    "previous_season_coverage": "Observed",
+    "out_of_scope_records_flagged": true
   }
 }
