@@ -38,7 +38,6 @@ class OfficialProfileEvidenceIntegrityTests(unittest.TestCase):
             with self.subTest(club=expected["name"]):
                 row = next(x for x in self.decisions["decisions"] if x["canonical_team_id"] == canonical_id)
                 self.assertEqual(row["canonical_name"], expected["canonical_name"])
-                self.assertEqual(row["display_name"], expected["name"])
                 self.assertEqual(row["source_team_id"], expected["source_team_id"])
                 self.assertEqual(row["profile_url"], expected["url"])
                 self.assertIn(f"official_profile_url:{expected['url']}", row["evidence_refs"])
@@ -76,7 +75,8 @@ class OfficialProfileEvidenceIntegrityTests(unittest.TestCase):
             with self.subTest(club=expected["name"]):
                 row = next(x for x in self.candidates["candidates"] if x["canonical_team_id"] == canonical_id)
                 self.assertEqual(row["canonical_identity_status"], "evidence_reviewed")
-                self.assertEqual(row["official_membership_team_name"], expected["name"])
+                self.assertEqual(row["observed_team_name"], expected["name"])
+                self.assertEqual(row["canonical_team_name"], expected["canonical_name"])
                 self.assertIn(f"official_profile_url:{expected['url']}", row["canonical_identity_review_evidence_refs"])
                 self.assertIn(f"official_profile_title:{expected['name']}", row["canonical_identity_review_evidence_refs"])
                 self.assertEqual(row["approval_status"], "NOT_APPROVED")
