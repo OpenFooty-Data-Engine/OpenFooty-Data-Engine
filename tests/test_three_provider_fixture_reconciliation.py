@@ -5,12 +5,12 @@ from openfooty.three_provider_fixture_reconciliation import (
 )
 from datetime import datetime, timezone
 
-def normalize_datetime_to_iso(dt):
-    """Normalizes a datetime object to a timezone-aware ISO-8601 string (UTC)."""
-    if dt.tzinfo is None or dt.tzinfo.utcoffset(dt) is None:
-        # Assume naive timestamps in tests should be treated as UTC for strict comparison if no TZ is present
-        return dt.replace(tzinfo=timezone.utc).isoformat().replace('+00:00', 'Z')
-    return dt.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
+def normalize_dt_to_iso(dt_obj):
+    """Normalizes datetime object to timezone-aware ISO-8601 string."""
+    if dt_obj.tzinfo is None or dt_obj.tzinfo.utcoffset(dt_obj) is None:
+        # Assume UTC if naive, as per strict contract requirement for comparison
+        return dt_obj.replace(tzinfo=timezone.utc).isoformat().replace('+00:00', 'Z')
+    return dt_obj.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
 
 def test_strict_normalization_only_folds_accents_and_punctuation():
     assert normalize_strict("Atlético de Madrid") == "atletico de madrid"
@@ -24,9 +24,9 @@ def test_candidate_normalization_is_explicitly_separate():
 
 
 def test_strict_pair_match_requires_ordered_teams_and_date():
-    # Convert naive datetime objects to timezone-aware ISO strings at the test boundary
-    start_time_dt = datetime(2026, 11, 29, 15, 0, 0)
-    start_time_iso = normalize_datetime_to_iso(start_time_dt)
+    # Convert naive datetime to timezone-aware ISO string at test boundary
+    start_time_naive = datetime(2026, 11, 29, 15, 0, 0)
+    start_time_iso = normalize_dt_to_iso(start_time_naive)
 
     left = [{
         "league": "epl",
@@ -46,9 +46,9 @@ def test_strict_pair_match_requires_ordered_teams_and_date():
 
 
 def test_reversed_teams_do_not_match():
-    # Convert naive datetime objects to timezone-aware ISO strings at the test boundary
-    start_time_dt = datetime(2026, 11, 29, 15, 0, 0)
-    start_time_iso = normalize_datetime_to_iso(start_time_dt)
+    # Convert naive datetime to timezone-aware ISO string at test boundary
+    start_time_naive = datetime(2026, 11, 29, 15, 0, 0)
+    start_time_iso = normalize_dt_to_iso(start_time_naive)
 
     left = [{
         "league": "epl",
