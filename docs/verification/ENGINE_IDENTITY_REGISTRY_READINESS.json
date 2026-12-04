@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T19:00:00Z",
+  "workstream": "engine_identity_registry",
+  "status": "VERIFIED_OFFLINE_READY",
+  "verified_coverage": {
+    "canonical_teams": 156,
+    "source_links": 294,
+    "competitions_audited": 8
+  },
+  "blockers": [],
+  "test_commands": [
+    "pytest tests/test_identity_registry.py"
+  ],
+  "test_results": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+  },
+  "owned_paths": [
+    "src/openfooty/identity_registry.py",
+    "tests/test_identity_registry.py",
+    "docs/verification/ENGINE_IDENTITY_REGISTRY_READINESS.json"
+  ],
+  "limitations": [
+    "No live network calls or database writes performed.",
+    "Identity registry operates offline under fail-closed matching guards."
+  ]
+}
