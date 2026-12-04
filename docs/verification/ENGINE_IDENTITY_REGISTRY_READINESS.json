@@ -1,16 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-02T15:00:00Z",
-  "status": "VERIFIED_OFFLINE_TEST_RUN_PASSED",
+  "generated_at_utc": "2026-12-02T19:30:00Z",
+  "status": "VERIFIED_OFFLINE_TESTS_PASSED",
+  "module": "tests/test_identity_registry.py",
+  "target_snapshot": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+  "assertions_passed": 36,
   "limitations": [
-    "No live database mutations or natural collection performed.",
-    "Identity registry test suite executed fully against retained openfootball snapshot."
-  ],
-  "metrics": {
-    "canonical_teams": 156,
-    "source_links": 294,
-    "alias_evidence": 138,
-    "team_competition_memberships": 156,
-    "identity_events": 0
-  }
+    "Provider API links remain unapproved and require explicit review governance.",
+    "11footy source links require authenticated project-owner reviewer ID confirmation."
+  ]
 }
