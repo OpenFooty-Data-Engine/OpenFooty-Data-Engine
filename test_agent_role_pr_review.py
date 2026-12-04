@@ -1,5 +1,6 @@
 # ruff: noqa: E401, E701, E702
 """Tests for the independent Auditor's fail-closed review rules."""
+import os
 import unittest
 from unittest.mock import patch
 from scripts.agent_roles import pr_review
@@ -38,6 +39,22 @@ class AuditorTests(unittest.TestCase):
         ]), patch.object(pr_review.time, 'sleep'):
             with self.assertRaisesRegex(RuntimeError, 'did not stabilize'):
                 pr_review.stable_snapshot(1143, 'a' * 40, attempts=3, interval=0)
+
+    def test_main_retries_review_against_new_sha_after_head_moves(self):
+        old = 'a' * 40
+        latest = 'b' * 40
+        with patch.dict(os.environ, {
+            'ROLE_MODE': 'auditor',
+            'HEAD_SHA': old,
+            'PR_NUMBER': '1143',
+            'GITHUB_OUTPUT': '',
+        }), patch.object(
+            pr_review, 'audit', side_effect=[RuntimeError('PR head SHA changed; refusing stale review'), latest]
+        ) as audit, patch.object(
+            pr_review, 'api', return_value={'state': 'open', 'head': {'sha': latest}}
+        ), patch.object(pr_review.time, 'sleep'):
+            pr_review.main()
+        self.assertEqual([call.args for call in audit.call_args_list], [(1143, old), (1143, latest)])
 
     def test_forks_and_self_authored_prs_are_rejected(self):
         base={'state':'open','draft':False,'base':{'repo':{'full_name':'OpenFooty-Data-Engine/OpenFooty-Data-Engine'}},'head':{'repo':{'full_name':'OpenFooty-Data-Engine/OpenFooty-Data-Engine'}},'user':{'login':'contributor'}}
