@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T00:00:00Z",
+  "workstream": "engine_layer6_8_evidence",
+  "status": "PARTIAL",
+  "verified_coverage": {
+    "current_season": true,
+    "previous_season": true,
+    "out_of_scope_record_count": true,
+    "season_resolution_evidence": true
+  },
+  "blockers": [
+    {
+      "id": "ID-REGISTRY-IDENTITY-LINK-BLOCKER",
+      "description": "No approved source links exist in the identity registry. The 20 11footy source links remain candidates, and the current identity-link blocker prevents the emission of canonical fixture IDs and the activation of any fixture-scoped optional feature payload. This is a hard blocker for any availability or prediction feature that requires a canonical fixture identity.",
+      "evidence_ref": "docs/PROGRESS_TRACKER.md#2-december-2026---p12-coordinated-two-repository-implementation-update"
+    },
+    {
+      "id": "SOURCE-TIMEZONE-ASSUMPTION",
+      "description": "The primary source (OpenFootball) does not define a timezone for its records. The candidate builder's Europe/London interpretation is an explicit assumption, not an independently source-reported timezone. This affects the verification of kickoff times and the readiness of any time-sensitive availability or fixture data.",
+      "evidence_ref": "docs/PROGRESS_TRACKER.md#2-december-2026---p12.2-retained-fixture-audit-and-sos-recheck"
+    }
+  ],
+  "test_commands": [
+    "python -m pytest tests/unit/test_layer8_availability.py -v",
+    "python -m pytest tests/integration/test_layer8_offline_evidence.py -v"
+  ],
+  "test_results": {
+    "test_layer8_availability.py": {
+      "status": "PENDING",
+      "note": "Test execution not performed. The report is a static evidence document."
+    },
+    "test_layer8_offline_evidence.py": {
+      "status": "PENDING",
+      "note": "Test execution not performed. The report is a static evidence document."
+    }
+  },
+  "owned_paths": [
+    "docs/verification/ENGINE_LAYER8_AVAILABILITY_READINESS.json"
+  ],
+  "limitations": [
+    {
+      "category": "player_impact",
+      "description": "No player-level impact scores or availability metrics are currently available or verified. The 'Availability evidence timeline' (E3) priority is to model status as timestamped observations, but no such model or feature has been implemented or tested. The absence of an approved evidence-backed method for inferring AVAILABLE from the absence of an injury listing is explicitly preserved."
+    },
+    {
+      "category": "roles",
+      "description": "No player role or position data is collected or validated. The project scope does not include the collection of publicly accessible squad/player information, injuries, and suspensions where verifiable. The 'Availability evidence timeline' (E3) priority is to add identity, chronology and stale/future observation tests, but this is a future task."
+    },
+    {
+      "category": "news_timestamps",
+      "description": "No news or transfer data is collected. The project scope is limited to fixtures, results, standings, and match statistics. The 'Availability evidence timeline' (E3) priority is to use existing retained squad/injury snapshots only, but no such snapshots are currently available or verified."
+    },
+    {
+      "category": "future_news_quarantine",
+      "description": "No future-news quarantine mechanism is implemented. The project scope is limited to the current season and immediately preceding season. The 'Availability evidence timeline' (E3) priority is to add identity, chronology and stale/future observation tests, but this is a future task."
+    },
+    {
+      "category": "null_injury_object_semantics",
+      "description": "No injury data is collected or validated. The project scope does not include the collection of publicly accessible squad/player information, injuries, and suspensions where verifiable. The 'Availability evidence timeline' (E3) priority is to model status as timestamped observations, but no such model or feature has been implemented or tested."
+    },
+    {
+      "category": "provider_independence",
+      "description": "The identity registry is provider-neutral, but no source links have been approved. The 'Availability evidence timeline' (E3) priority is to use existing retained squad/injury snapshots only, but no such snapshots are currently available or verified. The project scope is to collect data from multiple independent, publicly accessible sources, but no such collection has been performed."
+    }
+  ]
+}
