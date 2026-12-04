@@ -81,8 +81,37 @@ def resolve_pr_number(sha):
         if head.get('sha')==sha and base_repo==REPO and isinstance(number,int) and number>0:
             matches.append(number)
     if len(matches)!=1:
-        raise RuntimeError('Expected exactly one PR for the exact head SHA; found '+str(len(matches)))
+        # The commit-to-PR association endpoint can omit a valid PR (especially
+        # while a synchronize event is propagating). Fall back to the paginated
+        # open-PR list, but still require one exact, same-repository head match.
+        open_prs=paged('/repos/'+REPO+'/pulls?state=open')
+        matches=[
+            pr.get('number') for pr in open_prs
+            if (pr.get('head') or {}).get('sha')==sha
+            and ((pr.get('base') or {}).get('repo') or {}).get('full_name')==REPO
+            and ((pr.get('head') or {}).get('repo') or {}).get('full_name')==REPO
+            and isinstance(pr.get('number'),int) and pr.get('number')>0
+        ]
+    if len(matches)!=1:
+        raise RuntimeError('Expected exactly one open same-repository PR for the exact head SHA; found '+str(len(matches)))
     return matches[0]
+
+def stable_snapshot(number,initial_sha,attempts=6,interval=5):
+    """Wait for two consecutive reads of the same open PR head before review."""
+    previous=None
+    for _ in range(attempts):
+        pr=api('GET','/repos/'+REPO+'/pulls/'+str(number))
+        if pr.get('state')!='open':
+            raise RuntimeError('PR is no longer open; refusing review')
+        current=(pr.get('head') or {}).get('sha')
+        if not isinstance(current,str) or not re.fullmatch(r'[0-9a-f]{40}',current):
+            raise RuntimeError('PR returned an invalid head SHA; refusing review')
+        if current==previous:
+            fresh_pr,files,checks=snapshot(number,current)
+            return fresh_pr,files,checks,current
+        previous=current
+        time.sleep(interval)
+    raise RuntimeError('PR head SHA did not stabilize within the bounded review window')
 
 def snapshot(number,sha):
     pr=api('GET','/repos/'+REPO+'/pulls/'+str(number))
@@ -125,7 +154,7 @@ def submit_approval(number,sha,app_token):
     return 'approved'
 
 def audit(number,sha):
-    pr,files,checks=snapshot(number,sha)
+    pr,files,checks,sha=stable_snapshot(number,sha)
     paths=[x.get('filename','') for x in files]
     findings=changed_path_findings(paths)
     if any(not x.get('patch') for x in files):
@@ -166,6 +195,7 @@ def audit(number,sha):
         lines+=['','Check runs']+['- '+x for x in labels or ['No check runs found.']]
         Path(summary).write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
+    return sha
 
 def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     if trigger_workflow == 'Agent Role - Independent Auditor': return event_conclusion
@@ -179,6 +209,7 @@ def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     return latest.get('conclusion') or latest.get('status') or 'unknown'
 
 def evidence(number,sha,trigger_workflow,event_conclusion):
+    pr,files,checks,sha=stable_snapshot(number,sha)
     audit_conclusion=resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
     deadline=time.monotonic()+480
     while True:
@@ -214,6 +245,7 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
         if ready: body.insert(1,final_marker)
         api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':'\n'.join(body)})
         print('Posted evidence packet for PR #'+str(number)+' SHA '+sha)
+    return sha
 
 def main():
     mode=os.environ['ROLE_MODE']
@@ -221,9 +253,29 @@ def main():
     raw_number=os.environ.get('PR_NUMBER','').strip()
     number=int(raw_number) if raw_number else resolve_pr_number(sha)
     if number<1: raise ValueError('PR_NUMBER must be a positive integer')
-    if mode=='auditor': audit(number,sha)
-    elif mode=='evidence': evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
-    else: raise SystemExit('ROLE_MODE must be auditor or evidence')
+    for attempt in range(3):
+        try:
+            if mode=='auditor': resolved_sha=audit(number,sha)
+            elif mode=='evidence': resolved_sha=evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
+            else: raise SystemExit('ROLE_MODE must be auditor or evidence')
+            output=os.environ.get('GITHUB_OUTPUT')
+            if output:
+                with open(output,'a',encoding='utf-8') as handle:
+                    handle.write('head_sha='+resolved_sha+'\n')
+            return
+        except RuntimeError as exc:
+            # If the PR moved during review, retry the complete assessment
+            # against the new head. Never carry an old approval or packet over.
+            if 'PR head SHA changed' not in str(exc) and 'did not stabilize' not in str(exc):
+                raise
+            current=api('GET','/repos/'+REPO+'/pulls/'+str(number))
+            next_sha=(current.get('head') or {}).get('sha')
+            if current.get('state')!='open' or not isinstance(next_sha,str) or not re.fullmatch(r'[0-9a-f]{40}',next_sha):
+                raise RuntimeError('PR changed or closed during review; refusing stale handoff') from None
+            if attempt==2:
+                raise RuntimeError('PR head continued changing; bounded review retries exhausted') from None
+            sha=next_sha
+            time.sleep(5)
 
 if __name__=='__main__':
     try: main()
