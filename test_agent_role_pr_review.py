@@ -1,6 +1,8 @@
 # ruff: noqa: E401, E701, E702
 """Tests for the independent Auditor's fail-closed review rules."""
 import unittest
+from unittest.mock import patch
+from scripts.agent_roles import pr_review
 from scripts.agent_roles.pr_review import approval_eligibility_findings, changed_path_findings, check_state, secret_findings
 
 class AuditorTests(unittest.TestCase):
@@ -15,6 +17,28 @@ class AuditorTests(unittest.TestCase):
         self.assertEqual(check_state([{'name':'tests','status':'completed','conclusion':'success'}])[0],'passed')
         self.assertEqual(check_state([{'name':'tests','status':'in_progress'}])[0],'pending')
         self.assertEqual(check_state([])[0],'unknown')
+    def test_stable_snapshot_waits_for_same_sha_twice_and_uses_latest_head(self):
+        old = 'a' * 40
+        latest = 'b' * 40
+        pr = {'state': 'open', 'head': {'sha': latest}}
+        with patch.object(pr_review, 'api', side_effect=[
+            {'state': 'open', 'head': {'sha': old}},
+            {'state': 'open', 'head': {'sha': latest}},
+            {'state': 'open', 'head': {'sha': latest}},
+        ]), patch.object(pr_review, 'snapshot', return_value=(pr, [], [])) as snap, patch.object(pr_review.time, 'sleep'):
+            result = pr_review.stable_snapshot(1143, old, attempts=3, interval=0)
+        self.assertEqual(result, (pr, [], [], latest))
+        snap.assert_called_once_with(1143, latest)
+
+    def test_stable_snapshot_fails_closed_if_sha_never_stabilizes(self):
+        with patch.object(pr_review, 'api', side_effect=[
+            {'state': 'open', 'head': {'sha': 'a' * 40}},
+            {'state': 'open', 'head': {'sha': 'b' * 40}},
+            {'state': 'open', 'head': {'sha': 'c' * 40}},
+        ]), patch.object(pr_review.time, 'sleep'):
+            with self.assertRaisesRegex(RuntimeError, 'did not stabilize'):
+                pr_review.stable_snapshot(1143, 'a' * 40, attempts=3, interval=0)
+
     def test_forks_and_self_authored_prs_are_rejected(self):
         base={'state':'open','draft':False,'base':{'repo':{'full_name':'OpenFooty-Data-Engine/OpenFooty-Data-Engine'}},'head':{'repo':{'full_name':'OpenFooty-Data-Engine/OpenFooty-Data-Engine'}},'user':{'login':'contributor'}}
         self.assertEqual(approval_eligibility_findings(base,'openfooty-independent-auditor'),[])
