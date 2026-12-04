@@ -337,7 +337,10 @@ def validate_identity_registry_snapshot(snapshot: Mapping[str, Any]) -> dict[str
             _fail("identity_events", index, f"unsupported entity_type {entity_type!r}")
         entity_id = _uuid(row["entity_id"], "identity_events", index, "entity_id")
         if entity_id not in entity_ids[entity_type]:
-            _fail("identity_events", index, "entity_id does not exist in its declared collection")
+            _fail(
+                "identity_events", index,
+                "entity_id does not exist in its declared collection"
+            )
         _text(row["event_type"], "identity_events", index, "event_type")
         _timestamp(row["occurred_at_utc"], "identity_events", index, "occurred_at_utc")
         _text(row["actor_id"], "identity_events", index, "actor_id")
