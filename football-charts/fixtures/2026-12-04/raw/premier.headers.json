@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "headers": {
+    "Date": "Fri, 04 Dec 2026 14:44:07 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "cf-cache-status": "DYNAMIC",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "rndr-id": "52b4204e-d218-4ad1",
+    "Server": "cloudflare",
+    "vary": "Accept-Encoding, origin",
+    "x-content-type-options": "nosniff",
+    "x-fc-hint": "Free key = 200/day once its email address is confirmed (100 until then): POST /api/v1/keys/register/ {\"email\": ...} or https://www.football-charts.com/developers",
+    "x-frame-options": "DENY",
+    "x-ratelimit-limit": "25",
+    "x-ratelimit-remaining": "24",
+    "x-render-origin-server": "gunicorn",
+    "CF-RAY": "a64b965a9f1838c9-IAD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "request_url": "https://api.football-charts.com/api/v1/leagues/premier/fixtures/",
+  "retrieved_at_utc": "2026-12-04T14:44:07.365859+00:00"
+}
