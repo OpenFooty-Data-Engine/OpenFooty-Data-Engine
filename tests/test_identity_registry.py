@@ -156,7 +156,6 @@ def test_approved_source_link_requires_review_and_evidence():
     assert result["source_link_count"] == 1
 
 
-
 def test_approved_11footy_source_link_rejects_non_owner_reviewer():
     approved = source_link(
         source_id="11footy",
@@ -389,7 +388,6 @@ def test_registry_version_mismatch_is_rejected():
         validate_identity_registry_snapshot(snapshot(registry_version="openfooty-team-identity-registry-v2"))
 
 
-
 def test_bundesliga_official_profile_review_is_sporting_club_only():
     registry = json.loads(
         (
@@ -432,7 +430,6 @@ def test_bundesliga_official_profile_review_is_sporting_club_only():
     assert len(aliases) == 18
     assert all(row["decision_status"] == "accepted" for row in aliases)
     assert decisions["summary"]["provider_api_links_approved"] == 0
-
 
 
 def test_ligue1_official_profile_review_is_sporting_club_only():
