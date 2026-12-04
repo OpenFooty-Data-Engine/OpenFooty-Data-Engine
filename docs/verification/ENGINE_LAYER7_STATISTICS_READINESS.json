@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "workstream": "engine_layer6_8_evidence",
+  "generated_at_utc": "2026-12-03T00:00:00+00:00",
+  "status": "PENDING",
+  "verified_coverage": [],
+  "blockers": [
+    {
+      "metric_family": "xG",
+      "reason": "Provider-native raw lineage and methodology equivalence not documented. xG excluded from comparability scope until evidence is provided."
+    },
+    {
+      "metric_family": "Expected Goals",
+      "reason": "No approved denominator-equivalence mapping for xG models."
+    }
+  ],
+  "test_commands": [
+    "python -m pytest tests/test_layer7_metric_comparison_gate.py -v"
+  ],
+  "test_results": [],
+  "owned_paths": [
+    "src/openfooty/layer7_metric_comparison_gate.py",
+    "tests/test_layer7_metric_comparison_gate.py"
+  ],
+  "limitations": [
+    {
+      "metric": "xG",
+      "reason": "Methodology equivalence not documented."
+    },
+    {
+      "metric": "Expected Goals",
+      "reason": "No approved denominator-equivalence mapping."
+    }
+  ]
+}
