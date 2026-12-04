@@ -71,12 +71,15 @@ class OfficialProfileEvidenceIntegrityTests(unittest.TestCase):
                 self.assertTrue(all(f"official_profile_url:{expected['url']}" in x["evidence_refs"] for x in aliases))
 
     def test_11footy_candidates_reference_correct_profiles_but_remain_unapproved(self):
+        canonical_teams = {
+            x["canonical_team_id"]: x for x in self.registry["canonical_teams"]
+        }
         for canonical_id, expected in EXPECTED.items():
             with self.subTest(club=expected["name"]):
                 row = next(x for x in self.candidates["candidates"] if x["canonical_team_id"] == canonical_id)
                 self.assertEqual(row["canonical_identity_status"], "evidence_reviewed")
                 self.assertEqual(row["observed_team_name"], expected["name"])
-                self.assertEqual(row["canonical_team_name"], expected["canonical_name"])
+                self.assertEqual(canonical_teams[canonical_id]["canonical_name"], expected["canonical_name"])
                 self.assertIn(f"official_profile_url:{expected['url']}", row["canonical_identity_review_evidence_refs"])
                 self.assertIn(f"official_profile_title:{expected['name']}", row["canonical_identity_review_evidence_refs"])
                 self.assertEqual(row["approval_status"], "NOT_APPROVED")
@@ -86,7 +89,7 @@ class OfficialProfileEvidenceIntegrityTests(unittest.TestCase):
     def test_correction_events_are_append_only_and_owner_attributed(self):
         events = [
             x for x in self.registry["identity_events"]
-            if x["event_type"] == "official_profile_evidence_corrected"
+            if x["event_type"] == "corrected" and "official profile URL/title evidence" in x["reason"]
         ]
         self.assertEqual(len(events), 2)
         self.assertEqual({x["entity_id"] for x in events}, set(EXPECTED))
