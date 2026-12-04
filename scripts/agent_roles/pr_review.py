@@ -261,7 +261,7 @@ def main():
             output=os.environ.get('GITHUB_OUTPUT')
             if output:
                 with open(output,'a',encoding='utf-8') as handle:
-                    handle.write('head_sha='+resolved_sha+'\\n')
+                    handle.write('head_sha='+resolved_sha+'\n')
             return
         except RuntimeError as exc:
             # If the PR moved during review, retry the complete assessment
