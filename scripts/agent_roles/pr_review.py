@@ -266,7 +266,7 @@ def main():
             next_sha=(current.get('head') or {}).get('sha')
             if current.get('state')!='open' or not isinstance(next_sha,str) or not re.fullmatch(r'[0-9a-f]{40}',next_sha):
                 raise RuntimeError('PR changed or closed during review; refusing stale handoff') from None
-            if next_sha==sha or attempt==2:
+            if attempt==2:
                 raise RuntimeError('PR head continued changing; bounded review retries exhausted') from None
             sha=next_sha
             time.sleep(5)
