@@ -51,6 +51,7 @@ jobs:
           repositories: OpenFooty-Data-Engine
           permission-pull-requests: write
       - name: Audit exact PR snapshot and approve only eligible changes
+        id: audit
         env:
           GITHUB_TOKEN: ${{ github.token }}
           AUDITOR_APP_TOKEN: ${{ steps.auditor-token.outputs.token }}
@@ -62,7 +63,7 @@ jobs:
       - name: Retain auditor report
         uses: actions/upload-artifact@v4
         with:
-          name: auditor-report-${{ github.event.pull_request.number || 'resolved' }}-${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+          name: auditor-report-${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number || 'resolved' }}-${{ steps.audit.outputs.head_sha }}
           path: role-review-report.json
           if-no-files-found: error
           retention-days: 14
