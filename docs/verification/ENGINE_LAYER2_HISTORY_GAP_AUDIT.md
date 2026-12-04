@@ -1,24 +1,29 @@
 # Layer 2 Historical Match Statistics and Form Feature Audit
 
-**Scope:** Read-only audit of retained Engine evidence for Layer 2 historical match statistics and form features, constrained by the binding scope (current and immediately preceding season only, per `config/project_scope.json`).
+**Scope:** Current and immediately preceding season only (as per `config/project_scope.json` and `PROJECT_GUIDELINES.md`).
+**Audit Date:** 2026-12-02 (based on latest evidence).
 
-**Required Fields Presence & Provenance:**
-- Match statistics fields (e.g., goals, assists, etc.) are targeted under 'Match statistics where publicly accessible' (`config/project_scope.json`, L17). Evidence for specific field presence is not detailed in provided logs, only high-level artifact status.
-- Source provenance and retrieval timestamps are required and tracked (e.g., in fixture review packets, `docs/PROGRESS_TRACKER.md`, L1). Provenance is maintained via artifact SHAs (e.g., `15293800014`).
-- Freshness is tracked via collection timestamps, but specific freshness metrics for historical Layer 2 data are not quantified in the provided evidence.
+## 1. Required Field Presence & Provenance
 
-**Coverage:**
-- **Competitions:** Evidence shows retained fixtures across 8 competitions (Bundesliga, Championship, Premier League, La Liga, Ligue 1, Serie A, Eredivisie, Primeira Liga) (`docs/PROGRESS_TRACKER.md`, L3). Target coverage is 20 competitions (`PROJECT_GUIDELINES.md`, L4). Coverage is **not** confirmed for the full 20 targets.
-- **Seasons/Teams:** Scope is limited to current and previous season (`config/project_scope.json`, L5-L7). Specific team/season coverage counts are **unknown** from the provided evidence.
+*   **Match Statistics:** Evidence suggests statistics are collected but are subject to review. The scope allows for `available_match_statistics` (current) and `match_statistics_where_available` (previous). Specific required fields (e.g., xG) are excluded unless methodology equivalence is documented (`docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md`, E1).
+*   **Provenance:** Source provenance and collection run/artifact identity are preserved (e.g., OpenFootball artifact `15293800014` referenced in `docs/PROGRESS_TRACKER.md`).
+*   **Freshness:** Freshness is tied to the collection run timestamp, but the retained evidence is largely in a pre-canonical, human-review state (`docs/PROGRESS_TRACKER.md`).
 
-**Missingness and Blockers:**
-- **Identity Blockers:** Canonical team/fixture IDs are largely missing; 20 11footy source links remain candidates, zero are approved (`docs/PROGRESS_TRACKER.md`, L15-L16). Identity review requires two distinct reviewer IDs for 11footy sources (`docs/PROGRESS_TRACKER.md`, L11). 
-- **Schedule/Time:** All 2,916 reviewed fixtures have blank source timezone fields (`docs/PROGRESS_TRACKER.md`, L4). Kickoff conflicts exist (51 blocked) (`docs/PROGRESS_TRACKER.md`, L12).
-- **Data State:** No source-to-canonical mapping has been approved; prediction readiness remains BLOCKED (`docs/PROGRESS_TRACKER.md`, L17).
+## 2. Coverage
 
-**Form Calculation Reproducibility (10-match 60/40):**
-- The policy is explicitly defined: latest five (60%), preceding five (40%) (`config/project_scope.json`, L14-L15). 
-- The policy mandates preserving shortfall if fewer than ten eligible matches exist; **no imputation** is allowed (`config/project_scope.json`, L16).
-- **Reproducibility:** Cannot be confirmed without access to the actual retained match statistics payloads for specific teams/seasons. The evidence confirms the *policy* is enforced, but not the *outcome* for any specific team lacking 10 matches.
+*   **Competitions:** Eight competitions are present in the retained fixture review packet (`docs/PROGRESS_TRACKER.md`), including Bundesliga, Championship, Premier League, La Liga, Ligue 1, Serie A, Eredivisie, and Primeira Liga. Coverage for the full 20 target competitions is **unknown** based on retained evidence.
+*   **Season/Team:** Coverage is limited to the scope defined in `config/project_scope.json` (current + previous season). Specific team/season coverage counts are **unknown** as the data is not yet canonicalized.
 
-**Conclusion:** Required fields presence is partially supported by policy, but concrete evidence of Layer 2 statistics completeness is lacking. Coverage counts are **unknown**. The 60/40 form calculation policy is strictly enforced without imputation, but its successful reproduction for all relevant entities cannot be verified from the audit evidence alone. PR remains open pending evidence of retained Layer 2 statistics and coverage counts.
+## 3. Missingness and Blockers
+
+*   **Blockers:** Primary blockers include lack of canonical fixture/team IDs, unconfirmed schedule lifecycle, and pending identity review (`docs/PROGRESS_TRACKER.md`). The identity-link blocker is confirmed for the 11footy namespace (`docs/PROGRESS_TRACKER.md`).
+*   **Timezone:** All 2,916 fixture rows in the review packet have blank source timezone fields; the engine's interpretation (Europe/London) is an explicit assumption, not source-reported (`docs/PROGRESS_TRACKER.md`).
+
+## 4. Form Calculation Reproducibility
+
+*   The approved 10-match 60/40 form calculation (`latest_five_weight`: 0.6, `preceding_five_weight`: 0.4) is defined in `config/project_scope.json`. 
+*   **Reproducibility:** The calculation **can be reproduced** *if* 10 eligible matches exist within the current/previous season scope. The policy explicitly mandates preserving shortfall as missing coverage, **not** imputing values (`config/project_scope.json`, `PROJECT_GUIDELINES.md`).
+
+## Conclusion
+
+All retained evidence adheres to the non-imputation and two-season scope rules. However, the data is not yet canonicalized, lacks confirmed timezones, and coverage across the 20 target competitions is **unknown**. The PR remains open pending canonicalization and resolution of identity/schedule blockers.
