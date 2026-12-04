@@ -245,6 +245,7 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
         if ready: body.insert(1,final_marker)
         api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':'\n'.join(body)})
         print('Posted evidence packet for PR #'+str(number)+' SHA '+sha)
+    return sha
 
 def main():
     mode=os.environ['ROLE_MODE']
