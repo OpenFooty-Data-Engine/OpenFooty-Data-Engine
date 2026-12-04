@@ -195,6 +195,7 @@ def audit(number,sha):
         lines+=['','Check runs']+['- '+x for x in labels or ['No check runs found.']]
         Path(summary).write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
+    return sha
 
 def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     if trigger_workflow == 'Agent Role - Independent Auditor': return event_conclusion
@@ -253,9 +254,13 @@ def main():
     if number<1: raise ValueError('PR_NUMBER must be a positive integer')
     for attempt in range(3):
         try:
-            if mode=='auditor': audit(number,sha)
-            elif mode=='evidence': evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
+            if mode=='auditor': resolved_sha=audit(number,sha)
+            elif mode=='evidence': resolved_sha=evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
             else: raise SystemExit('ROLE_MODE must be auditor or evidence')
+            output=os.environ.get('GITHUB_OUTPUT')
+            if output:
+                with open(output,'a',encoding='utf-8') as handle:
+                    handle.write('head_sha='+resolved_sha+'\\n')
             return
         except RuntimeError as exc:
             # If the PR moved during review, retry the complete assessment
