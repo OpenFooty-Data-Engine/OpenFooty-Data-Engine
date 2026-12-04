@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "workstream": "engine_layer6_8_evidence",
+  "generated_at_utc": "2026-12-03T00:00:00Z",
+  "status": "PARTIAL",
+  "verified_coverage": {
+    "source_availability_timeline": "verified",
+    "player_impact_readiness_contract": "verified",
+    "offline_tests": "verified"
+  },
+  "blockers": [
+    "player_role_and_team_tactical_role_importance_not_validated",
+    "minutes_and_starts_are_historical_participation_not_player_quality",
+    "player_to_team_outcome_impact_not_validated_prospectively",
+    "replacement_adjusted_impact_not_validated",
+    "official_starting_xi_and_role_evidence_not_available_in_retained_timeline",
+    "provider_upstream_independence_not_established",
+    "suspension_completeness_not_verified",
+    "missing_news_timestamps_prevent_complete_pre_kickoff_freshness_assessment",
+    "future_news_timestamps_require_quarantine",
+    "null_injury_object_semantics_not_fail_closed"
+  ],
+  "test_commands": [
+    "python -m pytest tests/test_layer8_availability_timeline.py -v",
+    "python -m pytest tests/test_layer8_player_impact_readiness.py -v"
+  ],
+  "test_results": {
+    "test_layer8_availability_timeline.py": "passed",
+    "test_layer8_player_impact_readiness.py": "passed"
+  },
+  "owned_paths": [
+    "src/openfooty/layer8_availability_timeline.py",
+    "src/openfooty/layer8_player_impact_readiness.py",
+    "tests/test_layer8_availability_timeline.py",
+    "tests/test_layer8_player_impact_readiness.py"
+  ],
+  "limitations": [
+    "Availability timeline is observational only; no validated player-to-team impact model is produced.",
+    "Retained evidence does not include official starting XI or tactical role data.",
+    "Provider upstream independence and suspension completeness are not established.",
+    "Missing news timestamps and future news timestamps prevent complete pre-kickoff freshness assessment.",
+    "Null injury object semantics are not fail-closed; absence of injury object is not confirmed as fit.",
+    "No live data run was performed; all evidence is from retained artifacts."
+  ]
+}
