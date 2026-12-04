@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2025-10-27T00:00:00Z",
+  "workstream": "engine_competition_evaluation",
+  "status": "BLOCKED",
+  "verified_coverage": {
+    "unit_tests": 0,
+    "independent_real_result_verification": 0,
+    "sampler_integration": 0
+  },
+  "blockers": [
+    "No implementation found in evaluation.py or replicated_stratified_sample.py.",
+    "No unit tests exist for the evaluation module.",
+    "No independent real-result verification is available.",
+    "No sampler integration is present."
+  ],
+  "test_commands": [],
+  "test_results": [],
+  "owned_paths": [
+    "evaluation.py",
+    "replicated_stratified_sample.py"
+  ],
+  "limitations": [
+    "Cannot verify evaluation logic without implementation.",
+    "Cannot verify sampler integration without implementation.",
+    "Cannot verify real-result verification without implementation."
+  ]
+}
