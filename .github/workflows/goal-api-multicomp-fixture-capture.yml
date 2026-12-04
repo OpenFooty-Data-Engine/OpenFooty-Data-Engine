@@ -48,6 +48,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: goal-api-multicomp-fixtures-${{ github.run_id }}
-          path: data/goal_api_trials/multi_competition/$GITHUB_RUN_ID/
-          if-no-files-found: warn
+          path: data/goal_api_trials/multi_competition/${{ github.run_id }}/
+          if-no-files-found: error
           retention-days: 90
