@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "workstream": "engine_competition_evaluation",
+  "generated_at_utc": "2026-12-02T00:00:00Z",
+  "status": "BLOCKED",
+  "verified_coverage": {
+    "evaluation_module": "src/openfooty/evaluation.py",
+    "sampling_module": "src/openfooty/replicated_stratified_sample.py",
+    "test_suite": "tests/test_evaluation.py",
+    "readiness_document": "docs/verification/ENGINE_COMPETITION_EVALUATION_READINESS.json"
+  },
+  "blockers": [
+    "Insufficient verified final results for independent verification. The current evaluation module requires actual_result fields with provenance (source_id, source_url, record_hash) and status in COMPLETED_STATUSES. The test suite uses mock data with valid structure but no external source verification. A live data run with verified results is required to confirm the evaluation pipeline's ability to process real-world data and produce valid Brier scores and calibration reports."
+  ],
+  "test_commands": [
+    "python -m pytest tests/test_evaluation.py -v",
+    "python -m openfooty.evaluation --help"
+  ],
+  "test_results": {
+    "unit_tests": {
+      "status": "PASSED",
+      "summary": "All unit tests in tests/test_evaluation.py passed. The evaluation module correctly validates chronological integrity, leakage checks, and metric calculations."
+    },
+    "integration_tests": {
+      "status": "BLOCKED",
+      "summary": "No integration tests with real-world data were executed. The test suite uses mock data, so the pipeline's ability to process verified final results from external sources (e.g., ESPN, OpenFootball) has not been confirmed."
+    },
+    "report_generation": {
+      "status": "PASSED",
+      "summary": "The evaluation module successfully generates valid JSON reports with schema_version=1, generated_at_utc, and required fields."
+    }
+  },
+  "owned_paths": [
+    "src/openfooty/evaluation.py",
+    "src/openfooty/replicated_stratified_sample.py",
+    "tests/test_evaluation.py",
+    "docs/verification/ENGINE_COMPETITION_EVALUATION_READINESS.json"
+  ],
+  "limitations": [
+    "The evaluation module does not perform independent final-result verification against multiple sources. It relies on the provided actual_result fields and their provenance. A future enhancement could add a cross-source verification step.",
+    "The sampling module (replicated_stratified_sample.py) is not yet integrated into the evaluation workflow. It is provided as a supporting module for future stratified sampling needs.",
+    "The readiness document is a static template. It does not reflect the results of a live data run or a comprehensive integration test."
+  ]
+}
