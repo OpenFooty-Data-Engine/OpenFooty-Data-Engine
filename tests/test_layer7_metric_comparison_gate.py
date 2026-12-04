@@ -1,6 +1,6 @@
 import unittest
 
-from openfooty.layer7_metric_comparison_gate import compare_metric_observations
+from openfooty.layer7_metric_comparison_gate import compare_metric_observations, generate_layer7_readiness_report
 
 
 def value_mapping(**overrides):
@@ -233,6 +233,38 @@ class Layer7MetricComparisonGateTests(unittest.TestCase):
             compare_metric_observations(provider, official, self.ratio_mapping())["status"],
             "DENOMINATOR_MISMATCH",
         )
+
+    def test_report_generation(self):
+        report = generate_layer7_readiness_report(
+            workstream="engine_layer6_8_evidence",
+            status="PENDING",
+            test_commands=["python -m pytest tests/test_layer7_metric_comparison_gate.py -v"],
+        )
+        self.assertEqual(report["schema_version"], 1)
+        self.assertEqual(report["workstream"], "engine_layer6_8_evidence")
+        self.assertIn("generated_at_utc", report)
+        self.assertEqual(report["status"], "PENDING")
+        self.assertEqual(report["test_commands"], ["python -m pytest tests/test_layer7_metric_comparison_gate.py -v"])
+
+    def test_report_missing_evidence_is_marked_blocked(self):
+        report = generate_layer7_readiness_report(
+            workstream="engine_layer6_8_evidence",
+            status="BLOCKED",
+            blockers=[{"reason": "No provider-native raw lineage available for metric xG."}],
+        )
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertEqual(len(report["blockers"]), 1)
+        self.assertEqual(report["blockers"][0]["reason"], "No provider-native raw lineage available for metric xG.")
+
+    def test_report_incomparable_metrics_are_marked_partial(self):
+        report = generate_layer7_readiness_report(
+            workstream="engine_layer6_8_evidence",
+            status="PARTIAL",
+            limitations=[{"metric": "xG", "reason": "Methodology equivalence not documented."}],
+        )
+        self.assertEqual(report["status"], "PARTIAL")
+        self.assertEqual(len(report["limitations"]), 1)
+        self.assertEqual(report["limitations"][0]["metric"], "xG")
 
 
 if __name__ == "__main__":

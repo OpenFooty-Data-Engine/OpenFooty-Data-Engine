@@ -3,9 +3,15 @@
 This module is diagnostic only. It does not approve mappings, create canonical features,
 or enable model use. A comparison is evaluated only after a reviewer supplies an
 explicit, evidence-backed equivalence mapping with matching scope metadata.
+
+Metric definitions, units, and provider-native raw lineage are preserved. No unit
+conversion, period inference, group inference, side swapping, denominator inference
+or missing-value imputation is performed. Incomparable metrics and missing statistics
+are explicitly marked and not coerced.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any, Mapping
 
@@ -203,3 +209,48 @@ def compare_metric_observations(
         maximum_absolute_difference=str(maximum_difference),
         differences=[str(value) for value in differences],
     )
+
+
+def generate_layer7_readiness_report(
+    workstream: str,
+    generated_at_utc: datetime | None = None,
+    status: str = "PENDING",
+    verified_coverage: list[dict[str, Any]] | None = None,
+    blockers: list[dict[str, Any]] | None = None,
+    test_commands: list[str] | None = None,
+    test_results: list[dict[str, Any]] | None = None,
+    owned_paths: list[str] | None = None,
+    limitations: list[str] | None = None,
+) -> dict[str, Any]:
+    """Generate a deterministic, machine-readable Layer 7 statistics readiness report.
+
+    The report contains only verified facts. Missing evidence is marked as BLOCKED
+    or PARTIAL with explanations. No imputation or live data collection is performed.
+    """
+    if generated_at_utc is None:
+        generated_at_utc = datetime.now(timezone.utc)
+    if verified_coverage is None:
+        verified_coverage = []
+    if blockers is None:
+        blockers = []
+    if test_commands is None:
+        test_commands = []
+    if test_results is None:
+        test_results = []
+    if owned_paths is None:
+        owned_paths = []
+    if limitations is None:
+        limitations = []
+
+    return {
+        "schema_version": 1,
+        "workstream": workstream,
+        "generated_at_utc": generated_at_utc.isoformat(timespec="seconds"),
+        "status": status,
+        "verified_coverage": verified_coverage,
+        "blockers": blockers,
+        "test_commands": test_commands,
+        "test_results": test_results,
+        "owned_paths": owned_paths,
+        "limitations": limitations,
+    }
