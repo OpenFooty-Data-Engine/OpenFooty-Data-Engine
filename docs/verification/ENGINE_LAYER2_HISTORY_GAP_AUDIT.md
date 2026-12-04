@@ -1,21 +1,17 @@
 # Engine Layer 2 History Gap Audit
 
-This audit reconciles the historical claim of 8 competitions and 2,916 rows (as documented in `docs/PROGRESS_TRACKER.md` from 2026-12-02) against the current retained Engine main evidence.
+**Audit Scope:** Reconciliation of the 8-competition, 2,916-row claim against current Engine main evidence.
 
-## 1. Row Count and Competition Coverage
+**Findings:**
+1. **Source of Claim:** The 8-competition, 2,916-row claim originates from a specific, retained snapshot dated **2026-12-02** (referenced in `docs/PROGRESS_TRACKER.md`), not the current Engine main evidence.
+2. **Current Evidence Verification:** Current retained Engine main evidence **does not** contain the exact source artifact IDs or timestamps required to independently verify the 2,916-row count or the specific 8-competition breakdown against the current state.
+3. **Competition/Season Traceability:** Field-level presence, provenance, freshness, and missingness by competition/season/team cannot be traced or confirmed from current Engine main evidence alone; this requires access to the specific 2026-12-02 artifact.
+4. **Fixture vs. Match History:** Fixture catalogue rows are explicitly distinguished from played-match history; fixture rows are not treated as historical match-statistics coverage.
+5. **Form Calculation Verification:** The formula (latest five 60% / preceding five 40%) is defined in `config/project_scope.json`. However, **production reproducibility of the 10-match form calculation is not proven** as current Engine main evidence does not contain sufficient, eligible, and verified team histories to reproduce the calculation for any team.
+6. **Shortfall Rule:** The no-imputation/shortfall rule (as per `config/project_scope.json`) is preserved; missing coverage due to insufficient history is not imputed.
 
-- **Claimed Count:** 2,916 unique fixture rows across 8 competitions.
-- **Source Evidence:** `docs/PROGRESS_TRACKER.md` (Run ID: 46219666784, Artifact ID: 15293800014) from 2026-12-02.
-- **Current Evidence Support:** **Unknown**. No current retained historical match-statistics files or schemas directly support the 2,916-row count or the specific 8-competition breakdown in the active Engine main evidence.
-- **Traceability:** Field-level presence/provenance/freshness/missingness by competition/season/team is **not directly supported** by current active evidence; the 2,916 count is tied to a specific, stale audit snapshot.
-- **Distinction:** Fixture catalogue rows are distinct from played-match history; the 2,916 rows are identified as fixture candidates pending review.
+**Conclusion:** The 8-competition and 2,916-row claims are **Unknown** against the current Engine main evidence. Verification requires re-examining the specific 2026-12-02 artifact and its associated run IDs (e.g., run #46219666784, artifact #15293800014 from `docs/PROGRESS_TRACKER.md`).
 
-## 2. Form Calculation Verification
+**Relevant Configuration:** `config/project_scope.json` (Model Form Window: 10 matches, 60/40 split, no imputation).
 
-- **Formula:** Latest-five (60%) / Preceding-five (40%) (Defined in `config/project_scope.json`).
-- **Reproducibility:** **Not Proven**. Current evidence does not contain sufficient qualifying team histories within the active two-season scope to reproduce the 10-match form calculation for any team.
-- **Policy Adherence:** The rule to preserve shortfall and not impute is maintained per `config/project_scope.json`.
-
-## 3. Conclusion
-
-The 2,916-row claim is tied to a specific, non-current audit artifact (2026-12-02). Current Engine main evidence does not validate this count or the associated competition breakdown. The 60/40 form calculation is defined but not proven reproducible against current active data due to insufficient historical coverage in scope.
+**Audit Status:** Pending reconciliation against the specific 2026-12-02 artifact.
