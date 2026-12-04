@@ -6,10 +6,9 @@ from openfooty.three_provider_fixture_reconciliation import (
 from datetime import datetime, timezone
 
 def normalize_dt_to_iso(dt_obj):
-    """Normalizes datetime object to timezone-aware ISO-8601 string."""
+    """Normalizes datetime object to timezone-aware ISO-8601 string. Raises ValueError if naive."""
     if dt_obj.tzinfo is None or dt_obj.tzinfo.utcoffset(dt_obj) is None:
-        # Assume UTC if naive, as per strict contract requirement for comparison
-        return dt_obj.replace(tzinfo=timezone.utc).isoformat().replace('+00:00', 'Z')
+        raise ValueError("Datetime object must be timezone-aware.")
     return dt_obj.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
 
 def test_strict_normalization_only_folds_accents_and_punctuation():
@@ -48,9 +47,9 @@ def test_candidate_pair_rejection_for_naive_vs_utc_time():
 
 
 def test_strict_pair_match_requires_ordered_teams_and_date():
-    # Convert naive datetime to timezone-aware ISO string at test boundary
-    start_time_naive = datetime(2026, 11, 29, 15, 0, 0)
-    start_time_iso = normalize_dt_to_iso(start_time_naive)
+    # Use explicit UTC timestamp string for both inputs to satisfy requirement (2)
+    start_time_aware = datetime(2026, 11, 29, 15, 0, 0, tzinfo=timezone.utc)
+    start_time_iso = start_time_aware.isoformat().replace('+00:00', 'Z')
 
     left = [{
         "league": "epl",
@@ -70,9 +69,9 @@ def test_strict_pair_match_requires_ordered_teams_and_date():
 
 
 def test_reversed_teams_do_not_match():
-    # Convert naive datetime to timezone-aware ISO string at test boundary
-    start_time_naive = datetime(2026, 11, 29, 15, 0, 0)
-    start_time_iso = normalize_dt_to_iso(start_time_naive)
+    # Use explicit UTC timestamp string for both inputs to satisfy requirement (2)
+    start_time_aware = datetime(2026, 11, 29, 15, 0, 0, tzinfo=timezone.utc)
+    start_time_iso = start_time_aware.isoformat().replace('+00:00', 'Z')
 
     left = [{
         "league": "epl",
