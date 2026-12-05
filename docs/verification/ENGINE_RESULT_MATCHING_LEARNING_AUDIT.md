@@ -1,89 +1,101 @@
-# Engine Result Matching and Learning Audit
+# Engine Result Matching and Learning Boundary Audit
 
-**Date:** 2026-12-02
-**Status:** Audit of Retained Evidence and Implementation State
+**Audit date:** 2026-12-05  
+**Scope:** Engine-side result retention and canonical fixture identity, plus the boundary to the app's forecast ledger, result verification and learning pipeline.  
+**Decision:** BLOCKED — provider-native result observations can be retained, but the Engine has not assigned canonical fixture IDs or approved source-to-canonical links for the current candidate set. The app has downstream ledger/evaluation/learning code, but it cannot yet consume an OpenFooty canonical fixture end-to-end.
 
-## 1. Executive Summary
+## Executive summary
 
-This audit traces the sources of retained results, evaluates the existence and state of a canonical fixture result matching mechanism, and assesses the readiness of evaluation and learning/training paths. The analysis is based on the current state of the repository's retained evidence, project guidelines, and implementation progress.
+The earlier draft incorrectly treated prediction storage, evaluation and learning as missing Engine features. They are app responsibilities by design. The Engine is the upstream fixture/result evidence producer; it should not own the app's forecast ledger or production model training.
 
-**Key Findings:**
-- **Result Retention:** Results are retained as part of the `completed_fixtures` and `results` collection rules for the current and previous seasons. The `PROJECT_GUIDELINES.md` explicitly mandates the retention of source-native identifiers and original source evidence.
-- **Canonical Fixture Matching:** A mechanism to link a final result to the exact canonical fixture and store a prediction without ambiguous IDs is **not implemented**. The current state is defined by a 'candidate' status with no approved links, as evidenced by the offline build reports and identity registry state.
-- **Evaluation and Learning:** The paths for evaluation and learning/training are **blocked**. The `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` workplan explicitly excludes prediction-feature activation, training, and model-weight changes. The `PROJECT_GUIDELINES.md` also restricts model form to the current and immediately preceding season, with no imputation of missing data.
+The actual Engine-side blocker is canonical identity: the current fixture catalogue has candidate rows but no approved canonical fixture IDs or provider-to-canonical mappings. The app has a generic forecast ledger, provider-specific final-result verification, evaluation and offline learning dataset code. However, the current app ledger/result path does not yet preserve a validated link between the Engine canonical fixture ID and the provider-native fixture ID used to retrieve the final result.
 
-## 2. Retained Result Sources
+## 1. Engine result-retention scope
 
-### 2.1 Source Evidence
-The primary source of retained results is the `OpenFootball` artifact, as evidenced by the `PROGRESS_TRACKER.md` and the offline build reports.
+- `config/project_scope.json` includes completed fixtures and results in the current-season and immediately preceding-season collection rules. This defines intended retention scope; it is not evidence that every candidate has complete result data.
+- `PROJECT_GUIDELINES.md` requires collection of completed results and historical match data where available, retaining source-native identifiers and original evidence.
+- `PROGRESS_TRACKER.md` (2 December 2026 entry) records a retained-artifact review of 2,916 fixture rows across eight competitions. These are fixture-catalogue rows, not 2,916 verified historical results.
+- The retained Layer 9/fixture review evidence records 380 cross-source fixture candidates, 329 exact-UTC candidate pairs and 51 kickoff conflicts. Exact-time pairing is candidate evidence only; it does not assign a canonical fixture ID or prove source identity.
 
-- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
-  - **Content:** References the use of the exact retained OpenFootball artifact (run #46219666784, artifact #15293800014) to rebuild the retained-artifact fixture review packet.
-  - **Relevance:** Confirms that results are being retained from a specific, historical source artifact.
+## 2. Canonical fixture and result identity are not yet established
 
-- **Evidence File:** `PROJECT_GUIDELINES.md` (Section 2. Core objectives)
-  - **Content:** "Collect completed results and historical match data where available."
-  - **Relevance:** Defines the scope of result collection, which includes completed results for the current and previous seasons.
+The current retained readiness evidence reports:
 
-- **Evidence File:** `config/project_scope.json` (Section `collection_rules`)
-  - **Content:** Defines the `current_season` and `previous_season` collection rules, which include `completed_fixtures` and `results`.
-  - **Relevance:** Provides the machine-readable policy for which results are to be retained.
+- Eight competition-season catalogue rows, with zero prediction-ready rows.
+- 156 canonical team profile records, 138 review-complete and 18 pending review.
+- Zero approved provider API links in the Engine identity registry readiness report.
+- Zero canonical fixture IDs assigned to the current candidate fixture set.
+- The candidate rows remain `selection_ready=false`; source-native team/fixture identities and kickoff evidence have not all passed the canonical approval gates.
 
-### 2.2 Retention State
-The `PROGRESS_TRACKER.md` provides a detailed snapshot of the retention state for the current fixture selection cycle.
+Relevant evidence includes:
 
-- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
-  - **Content:** The expanded worksheet contains **2,916 unique fixture rows** across eight competitions. All 2,916 rows remain `selection_ready=false`, identity review pending, and have no canonical fixture/team IDs, mappings, or schedule approvals.
-  - **Relevance:** This state confirms that while results are retained, they are in a 'candidate' state and have not been linked to a canonical fixture or approved for downstream use.
+- `diagnostics/competition_season_scope_catalogue_2026-12-01.json`
+- `diagnostics/identity_review_progress_2026-12-02.json`
+- `docs/verification/ENGINE_IDENTITY_REGISTRY_READINESS.json`
+- `PROGRESS_TRACKER.md`, 2 December 2026 entry
+- The retained fixture-history and exact-UTC candidate reports referenced by that tracker
 
-## 3. Canonical Fixture Result Matching
+The 329 exact-UTC candidate pairs are not 329 approved canonical fixtures. The 51 kickoff conflicts remain unresolved. A provider-native result cannot be safely linked to an app forecast until the fixture's competition, season, home team, away team, kickoff and source identities have been reconciled and approved.
 
-### 3.1 Implemented Mechanisms
-There is **no implemented mechanism** to link a final result to the exact canonical fixture and store a prediction without ambiguous IDs.
+## 3. Engine/app responsibility boundary
 
-- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
-  - **Content:** The latest canonical SoS offline build (run #46812832011) reports 0 approved exact-scope links. The identity registry itself validates, but the selected 11footy namespace has 0 approved exact-scope links.
-  - **Relevance:** This confirms the current identity-link blocker and the absence of approved links.
+### 3.1 Engine responsibility
 
-- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
-  - **Content:** The offline integration regression test (Engine PR #1120) validates all 380 rows against the build report. It reports 0 approved links, 380 unreviewed timezone assumptions, and null canonical fixture IDs.
-  - **Relevance:** This test explicitly validates the absence of a matching mechanism.
+The Engine owns upstream fixture and result observations, source provenance, canonical competition/season/team/fixture identity, and the versioned read-only consumer response. It does not own the app's prediction ledger, prediction evaluation or production model training.
 
-### 3.2 Absent Mechanisms
-The following mechanisms are absent or not yet implemented:
+- `src/openfooty/prediction_response_v2.py` builds the versioned fixture/data response and keeps model readiness separate from fixture identity/readiness.
+- `src/openfooty/prediction_contract_v2.py` validates the Engine response contract.
+- `src/openfooty/model_feature_record.py` builds pre-match evidence/features without scoring or predicting.
+- The current Engine v2 producer remains fail-closed: model readiness is blocked, `approved_evidence_ref` is null and `prediction_action_ready` is false. It does not create app forecast records.
 
-- **Canonical Fixture ID Assignment:** The `PROGRESS_TRACKER.md` confirms that no canonical fixture/team IDs, mappings, or schedule approvals have been created for the 2,916 rows.
-- **Result-to-Fixture Linking:** The `PROGRESS_TRACKER.md` confirms that the 2,916 rows are in a `selection_ready=false` state, indicating that the result-to-fixture linking process is not complete.
-- **Prediction Storage:** The `PROJECT_GUIDELINES.md` and `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` explicitly exclude the storage of predictions in the engine.
+No Engine prediction-ledger or training path is missing; those are intentionally outside the Engine's upstream-producer role.
 
-## 4. Evaluation and Learning/Training Paths
+### 3.2 App responsibility and existing implementation
 
-### 4.1 Evaluation Paths
-The current state of evaluation is limited to offline validation and identity review.
+The app repository already contains downstream code:
 
-- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
-  - **Content:** The offline integration regression test (Engine PR #1120) validates the candidate snapshot. The offline qualification tests (workflow runs #46813183230) also pass.
-  - **Relevance:** This indicates that evaluation is currently limited to validating the integrity of the retained evidence and the correctness of the offline build process.
+- `prediction_storage.py`: PostgreSQL-compatible forecast-ledger persistence using a stable record ID and JSONB payload.
+- `prediction_evaluation.py`: prediction-record construction, exact result verification and evaluation metrics.
+- `prediction_results.py` and `sync_prediction_results.py`: Sportmonks completed-fixture result verification and updates.
+- `free_fixture_result_sync.py`: provider-native final-result verification for OpenLigaDB, OpenFootball, Open Matchday, LiveScoreFootball, Bzzoiro, Highlightly and API Ninjas, with source metadata and entity-crosswalk checks.
+- `engine.py::build_prediction_feature_snapshot`: versioned `prediction-features-v2` snapshots with target-fixture identity, team histories, observations and source provenance.
+- `learning_dataset.py`: leakage-safe, chronological offline dataset construction.
+- `learning_governance.py`: sample, performance, human-approval and rollback/monitoring gates.
 
-- **Evidence File:** `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (Section E4 — Competition evidence matrix)
-  - **Content:** The task is to generate a read-only audit matrix for each target competition, separating hard blockers from improvement targets.
-  - **Relevance:** This defines the current scope of evaluation as a read-only, offline audit of the data quality and coverage.
+These app modules implement generic downstream functions. Their existence does not prove that an OpenFooty canonical fixture can currently be stored, result-matched and admitted to learning.
 
-### 4.2 Learning/Training Paths
-The paths for learning and training are **blocked** by explicit project-owner and engineering priorities.
+## 4. Exact cross-repository result-identity gap
 
-- **Evidence File:** `PROJECT_GUIDELINES.md` (Section Binding season scope)
-  - **Content:** The model form window is limited to the current and immediately preceding season. There is no imputation of missing data, and older seasons are excluded from active collection and model scope.
-  - **Relevance:** This defines the strict boundaries for any future learning/training work.
+The app's current provider-native result verifiers expect a provider-scoped fixture identity, such as `openfootball:<provider_fixture_id>`, and source metadata that can be checked against the saved prediction.
 
-- **Evidence File:** `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (Section Explicit exclusions)
-  - **Content:** The workplan explicitly excludes prediction-feature activation, training, prediction or model-weight changes.
-  - **Relevance:** This confirms that the current engineering priorities do not include the development of learning or training paths.
+The current OpenFooty integration has two concrete mismatches:
 
-- **Evidence File:** `football-prediction-app/docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md` (Section Integration decision)
-  - **Content:** The current state is a verified contract boundary, not a completed producer-to-consumer adapter. A future adapter requires an explicitly agreed mapping and policy.
-  - **Relevance:** This highlights that the engine is not yet in a state to support the prediction app's needs, which would be a prerequisite for any learning/training work.
+1. In `app.py`, the OpenFooty readiness gate can inspect `prediction_fixture.source_provider`, but the later `build_prediction_record` call sets `fixture_provider=(selected_fixture_provider or "sportmonks")`. The selected-provider variable is populated in the Sportmonks staging path; the ledger call does not use the same `prediction_fixture.source_provider` fallback.
+2. The same record-construction call populates top-level `league_id`, `season_id`, `home_team_id` and `away_team_id` only in `sportmonks_mode`. The free-source result verifier uses those canonical IDs and provider entity crosswalks when they are present. The Engine canonical fixture ID and provider-native result fixture ID are not currently persisted as a validated, separate pair.
 
-## 5. Conclusion
+Additional downstream constraints:
 
-The audit confirms that the OpenFooty Data Engine is in a state of **retaining evidence** but has not yet implemented the **canonical fixture result matching** or **evaluation/learning/training** paths. The current state is defined by a 'candidate' status for results, with no approved links or predictions. The project's guidelines and engineering priorities explicitly block the activation of these paths until the necessary identity review, canonical mapping, and contract boundary work is completed.
+- `free_fixture_result_sync.py` supports provider-native result providers, not `fixture_provider="openfooty"`.
+- `prediction_evaluation.py::_verified_actual_score` accepts Sportmonks or the supported provider-native free sources, not an Engine-level `openfooty` fixture provider.
+- `learning_dataset.py::SUPPORTED_LEARNING_FIXTURE_PROVIDERS` also excludes `openfooty`.
+
+Do not simply add `openfooty` to a provider allow-list. The safe mapping must retain both the Engine canonical fixture identity and the exact source-provider fixture identity, then prove they refer to the same competition, season, teams and timezone-aware kickoff.
+
+## 5. Current downstream learning evidence
+
+The latest retained app learning-readiness report located in the repository is `football-prediction-app/reports/learning_readiness/archive/20261127T082907Z.json`, generated 2026-11-27. It reports 74 ledger records received, zero eligible records and zero unique verified fixtures. Exclusions include 33 missing feature snapshots, 33 missing or invalid result-verification timestamps, four predictions not captured before kickoff and four unsupported fixture providers.
+
+This is a historical retained report, not a fresh live database query. It shows that the app's generic learning code exists but had no eligible verified sample in that audit.
+
+## 6. Minimum safe end-to-end path
+
+1. Complete Engine source-to-canonical competition, season, team and fixture identity approval for one real upcoming fixture. Preserve the exact source fixture IDs and source provenance.
+2. Keep the Engine canonical fixture ID separate from every provider-native fixture/result ID.
+3. Once a final result exists, retain the result observation with provider, provider fixture ID, canonical fixture ID, source URL/raw-evidence reference, retrieval timestamp, final-status evidence and unambiguous 90-minute score.
+4. Update the app adapter/ledger to persist the Engine canonical fixture ID, canonical competition/season/team IDs and provider-native fixture/result identity as separate fields.
+5. Require the app result verifier to resolve the provider-native result to that exact Engine canonical fixture and re-check sides, competition, season, kickoff and score semantics.
+6. Only then allow the existing evaluation and learning-dataset code to consume the row. Keep the 30-match offline experiment gate and the stronger human-governed promotion gates; one match proves pipeline linkage, not model-training readiness.
+
+## Conclusion
+
+The Engine currently retains source evidence but has not completed canonical fixture identity approval for the candidate set. The app already implements a generic forecast ledger, result verification, evaluation and offline learning, but the OpenFooty canonical fixture identity is not yet linked to the provider-native result identity those app functions require. The Engine should remain the upstream evidence producer; the app should own prediction storage and learning. End-to-end readiness remains BLOCKED until the canonical identity and cross-repository result mapping are proven on one real fixture.
