@@ -76,7 +76,7 @@ def _status_and_blockers(
 ) -> tuple[str, list[str]]:
     if component_name == "player_availability":
         observations = feature_component.get("observations")
-        if observations is None:
+        if not isinstance(observations, Mapping) or not observations:
             return "not_supplied", ["availability_observations_not_supplied"]
         if feature_component.get("status", {}).get("complete") is not True:
             return "observations_only", [
