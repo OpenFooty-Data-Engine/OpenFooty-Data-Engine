@@ -131,11 +131,14 @@ def test_naive_kickoff_is_rejected():
         build_model_component_evidence_v1(feature_record(), target)
 
 
-def test_missing_component_fails_instead_of_being_invented():
+def test_missing_component_is_reported_not_supplied():
     record = feature_record()
     del record["components"]["goals_scored"]
-    with pytest.raises((KeyError, TypeError)):
-        build_model_component_evidence_v1(record, canonical_target())
+    envelope = build_model_component_evidence_v1(record, canonical_target())
+    item = envelope["components"]["goals_scored"]
+    assert item["status"] == "not_supplied"
+    assert item["score"] is None
+    assert "goals_scored_feature_not_supplied" in item["blockers"]
 
 
 def test_no_source_hashes_does_not_invent_evidence_references():
