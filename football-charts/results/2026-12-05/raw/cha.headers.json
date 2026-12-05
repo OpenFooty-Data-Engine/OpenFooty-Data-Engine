@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 15:32:35 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "cf-cache-status": "DYNAMIC",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "rndr-id": "6da1d51b-4218-486c",
+    "Server": "cloudflare",
+    "vary": "Cookie, Accept-Encoding, origin",
+    "x-content-type-options": "nosniff",
+    "x-fc-hint": "Free key = 200/day once its email address is confirmed (100 until then): POST /api/v1/keys/register/ {\"email\": ...} or https://www.football-charts.com/developers",
+    "x-frame-options": "DENY",
+    "x-ratelimit-limit": "25",
+    "x-ratelimit-remaining": "8",
+    "x-render-origin-server": "gunicorn",
+    "CF-RAY": "a6541ab9fd40dc14-IAD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "request_url": "https://api.football-charts.com/api/v1/leagues/cha/results/?season=2026-2027",
+  "retrieved_at_utc": "2026-12-05T15:32:35.474880+00:00"
+}
