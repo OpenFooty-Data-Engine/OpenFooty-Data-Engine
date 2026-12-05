@@ -8,12 +8,11 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from .prediction_contract_v2 import validate_prediction_response_v2
-
 from .model_component_evidence_v1 import (
     build_model_component_evidence_v1,
     build_not_supplied_model_component_evidence_v1,
 )
+from .prediction_contract_v2 import validate_prediction_response_v2
 
 
 def canonical_target_from_response(response: dict[str, Any]) -> dict[str, Any]:
