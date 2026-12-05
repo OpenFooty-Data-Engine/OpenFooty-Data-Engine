@@ -208,7 +208,7 @@ jobs:
       - name: Build model component evidence v1 artifact
         if: always() && steps.v2_response.outcome == 'success'
         run: |
-          if python -c 'import json; from pathlib import Path; response=json.loads(Path("prediction_data_response_v2.json").read_text()); raise SystemExit(0 if response.get("response_status") == "DATA_AVAILABLE" else 1)'; then
+          if python -c 'import json; from pathlib import Path; r=json.loads(Path("prediction_data_response_v2.json").read_text()); f=r.get("fixture") or {}; c=f.get("canonical_identity") or {}; s=f.get("source_identity") or {}; k=f.get("kickoff") or {}; ok=r.get("response_status") == "DATA_AVAILABLE" and all(isinstance(v, str) and v.strip() for v in (c.get("fixture_id"), c.get("home_team_id"), c.get("away_team_id"), f.get("competition_id"), f.get("season_id"), k.get("kickoff_at_utc"), s.get("source_fixture_id"), s.get("source_id"))); raise SystemExit(0 if ok else 1)'; then
             python -m openfooty.model_component_evidence_producer_v1 \
               --response-json prediction_data_response_v2.json \
               --output model_component_evidence_v1.json
