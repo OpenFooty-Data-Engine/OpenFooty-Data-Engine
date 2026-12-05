@@ -209,8 +209,8 @@ jobs:
         if: always() && steps.v2_response.outcome == 'success'
         run: |
           if python -c 'import json; from pathlib import Path; response=json.loads(Path("prediction_data_response_v2.json").read_text()); raise SystemExit(0 if response.get("response_status") == "DATA_AVAILABLE" else 1)'; then
-            python -m openfooty.model_component_evidence_producer_v1 \\
-              --response-json prediction_data_response_v2.json \\
+            python -m openfooty.model_component_evidence_producer_v1 \
+              --response-json prediction_data_response_v2.json \
               --output model_component_evidence_v1.json
           else
             echo "No DATA_AVAILABLE fixture response; component evidence artifact is not emitted."
