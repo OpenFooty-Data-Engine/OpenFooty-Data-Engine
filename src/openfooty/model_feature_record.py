@@ -559,7 +559,7 @@ def build_unified_pre_match_feature_record(
 def write_feature_record(
     record: Mapping[str, Any], output_dir: str | Path
 ) -> Path:
-    """Write an idempotent content-addressed record; never overwrite different content."""
+    """Write an idempotent content-addressed record; never overwrite different content.""" 
     fixture_id = str(record.get("target_fixture", {}).get("fixture_id") or "")
     season_id = str(record.get("target_fixture", {}).get("season_id") or "")
     competition_id = str(record.get("target_fixture", {}).get("competition_id") or "")
