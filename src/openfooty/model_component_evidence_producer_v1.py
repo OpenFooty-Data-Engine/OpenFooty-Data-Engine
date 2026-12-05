@@ -47,9 +47,9 @@ def build_from_files(
     feature_record_path: str | Path | None = None,
 ) -> dict[str, Any]:
     response = json.loads(Path(response_path).read_text(encoding="utf-8"))
-    validate_prediction_response_v2(response)
     if response.get("response_status") != "DATA_AVAILABLE":
         raise ValueError("model component evidence requires a DATA_AVAILABLE v2 response")
+    validate_prediction_response_v2(response)
     target = canonical_target_from_response(response)
     if feature_record_path:
         feature_record = json.loads(Path(feature_record_path).read_text(encoding="utf-8"))
