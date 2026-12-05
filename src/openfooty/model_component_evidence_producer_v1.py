@@ -51,10 +51,8 @@ def build_from_files(
     if feature_record_path:
         feature_record = json.loads(Path(feature_record_path).read_text(encoding="utf-8"))
         envelope = build_model_component_evidence_v1(feature_record, target)
-        input_status = "FEATURE_RECORD_BOUND"
     else:
         envelope = build_not_supplied_model_component_evidence_v1(target)
-        input_status = "FEATURE_RECORD_NOT_SUPPLIED"
 
     root = Path(__file__).resolve().parents[2]
     schema = json.loads(
