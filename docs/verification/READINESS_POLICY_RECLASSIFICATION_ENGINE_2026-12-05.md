@@ -1,30 +1,32 @@
-# Readiness Policy Reclassification — Engine 2026-12-05
+# Readiness Policy Reclassification - Engine v2 (2026-12-05)
 
-## Overview
-This document defines the reclassification of readiness signals to separate source-data integrity (intrinsic to engine records) from downstream model usage requirements (extrinsic to source fidelity). The Engine v2 contract now exposes granular blockers and missing-field reasons without fabrication of missing canonical IDs, scores, or results.
+## 1. Core Distinctions
 
-## Reclassification Criteria
+This policy establishes a strict separation of concerns to prevent the propagation of incomplete or unverifiable data from the Engine into the Prediction Application.
 
-### 1. Intrinsic (Source/Fixture Integrity & Identity)
-These requirements reside within the Data Engine as pre-conditions for data availability. Failure here blocks the record regardless of downstream needs.
-- **Temporal Integrity:** Valid source-retrieval timestamps and timezone-aware kickoff evidence.
-- **Canonical Identity:** Verified links between source records and canonical teams/fixtures.
-- **Lifecycle Evidence:** Confirmed match status (scheduled, postponed, completed) through independent schedule registry.
-- **Data Provenance:** Documented retrieval source, parser version, and immutable snapshot reference.
+- **Selection Readiness (Engine-side):** 
+  - Defines the integrity of the canonical identity, schedule confirmation, kickoff time veracity, and provenance.
+  - Enforced by `prediction_response_v2.py` and `prediction_contract_v2.py`.
+  - Represents the Engine's assertion that a match is 'ready for selection' by the app.
 
-### 2. Extrinsic (Model Scoring/Learning)
-These remain external to the Engine-only integrity scope; Engine v2 exposes these as `blocked` for internal model/app consumers.
-- **Tactical/Statistical Aggregation:** Validated compatibility formulas and impact scoring.
-- **Prediction/Training Readiness:** Authorized features, weighted scoring, and model-versioned calibration.
-- **Result Matching:** Full result-completeness across required historical matches.
+- **Model Readiness (App-side):**
+  - Defines whether a match is ready for full-model scoring, including complete historical feature coverage and approved compatibility formulae.
+  - Represents the App's assertion that the match can be passed into the prediction model.
 
-## Versioned Contract Shape (v2)
-The engine emits a `fixture_readiness` assessment envelope distinct from `model_readiness`.
-- `selection_ready`: Boolean; indicates record meets intrinsic integrity criteria.
-- `blockers`: List[str]; granular list of diagnostic blockers for both categories (e.g., `team_identity_registry_missing`).
-- `missing_fields`: Sorted list of missing diagnostic/evidence paths.
+## 2. Readiness Contract Shape (v2)
 
-## Safeguards
-- **No Imputation:** Missing histories or identity conflicts result in null profiles, never silent extensions or data filling.
-- **Fail-Closed:** Any ambiguity in identity link or schedule corroboration triggers `DATA_AVAILABLE` status but `selection_ready=false`.
-- **Read-Only:** No prediction-side write-back is permitted; records serve as evidence of unavailability, not instructions for state correction.
+The versioned response object provides:
+
+1. `fixture_readiness` (Engine-controlled): `selection_ready` (boolean) and `blockers` (list[str]).
+2. `model_readiness` (App-controlled/Diagnostic): `status` (blocked/approved) and `blockers`.
+3. `diagnostics`: Explicitly lists `missing_fields` and `conflicts` (e.g., identity resolution mismatches, missing datasets).
+
+## 3. Compatibility Safeguards
+
+- **No Imputation:** The Engine must never impute missing IDs, scores, or timezones.
+- **Fail-Closed Identity:** If canonical identity cannot be resolved through the `identity_registry` with a high-confidence link, the match is marked as `selection_ready: false` with the explicit blocker `team_profiles_side_canonical_identity_unresolved`.
+- **Provenanced Readiness:** `selection_ready` requires an audited `schedule_evidence` registry entry. If no audit exists, the match is blocked, and the reason `reviewed_schedule_evidence_registry_missing` is appended to the diagnostic output.
+
+## 4. Operational Guardrails
+
+- The Engine emits diagnostics for missing/conflicting records. The Prediction App must not ignore these; it must treat an Engine diagnostic report as a non-starter for any downstream model training or score calculation.
