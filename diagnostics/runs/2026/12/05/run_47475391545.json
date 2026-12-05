@@ -1,0 +1,1144 @@
+{
+  "evidence": [
+    {
+      "available": true,
+      "path": "current_season_coverage.json",
+      "sha256": "bd99c5c5c0b04dc2aff95dcfb5bfb66e08579c8cc02b01b983ee9f7bbeb37e12",
+      "size_bytes": 50473
+    },
+    {
+      "available": true,
+      "path": "fixtures.csv",
+      "sha256": "779f6547eed24424c9d487d187c52624bc7cd895bd4f5cdea4ae248fdd119bc2",
+      "size_bytes": 1116958
+    },
+    {
+      "available": true,
+      "path": "match_statistics.csv",
+      "sha256": "2ef4f6ded34255504457773730128511fdd1d669015ddbb5ff1a504c850b4682",
+      "size_bytes": 123
+    },
+    {
+      "available": true,
+      "path": "openfootball_collection_progress.json",
+      "sha256": "0ea0b50059763cc827845bb70ffb014a310997b014014ce7e533299a0e56adf6",
+      "size_bytes": 2333
+    },
+    {
+      "available": true,
+      "path": "openfootball_fixture_change_report.json",
+      "sha256": "6dddbda356a8850e99355c8613b393f6e39b59823983a68e917bb534847e34d6",
+      "size_bytes": 2498
+    },
+    {
+      "available": true,
+      "path": "openfootball_promotion_report.json",
+      "sha256": "75ce7ab7e0b62b7cdeddc4ba1b36db00ba13029abf964ccc6216d0c9d40f06bf",
+      "size_bytes": 158
+    },
+    {
+      "available": true,
+      "path": "results.csv",
+      "sha256": "93a925b4072251bc5464d842acee682d72e866568c700fc2609ef08d30020c47",
+      "size_bytes": 109981
+    },
+    {
+      "available": true,
+      "path": "teams.csv",
+      "sha256": "5588688df3874cf1e42a2d32cd71ac9529e47858cfe7fb94e302dd54cdc85ce5",
+      "size_bytes": 40297
+    }
+  ],
+  "generated_at_utc": "2026-12-05T03:50:16.712538+00:00",
+  "limitations": [
+    "A step marked skipped is not a successful empty collection.",
+    "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
+    "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
+    "Project policy: public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Public redistribution and commercial use remain separate.",
+    "The activity_permissions and model_readiness fields are retained as source metadata for compatibility and audit. They are informational and do not gate private internal use; record-level quality, freshness, identity, chronology and feature-readiness checks still apply.",
+    "A source switch controls new network retrieval only; it does not block offline use of retained public observations. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+    "Historical reports may contain superseded policy wording; use the current project policy and dated source evidence."
+  ],
+  "parser_version": "0.1.0",
+  "report_id": "47475391545",
+  "run": {
+    "commit_sha": "bb802389c62668a0f7bff6925ee0395daad0a542",
+    "event": "schedule",
+    "finished_at_utc": "2026-12-05T03:50:16.712528+00:00",
+    "job_status": "SUCCESS",
+    "ref": "refs/heads/main",
+    "run_attempt": 1,
+    "run_id": "47475391545",
+    "started_at_utc": null,
+    "workflow": "Collect Football Data"
+  },
+  "schema_version": 2,
+  "sources": [
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "11footy",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "source_id": "api-football",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "source_id": "api-ninjas",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "caf_afcon_2027",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "datasportsapi",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "espn",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "fifa-world-cup-2026",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "football-charts-free-api",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "football-data-co-uk",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "football-data-org",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "fpl",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "highlightly",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "lega_b_serie_b",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "lfp_ligue_2",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "source_id": "livescorefootball-api",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
+      "source_id": "open-matchday",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
+      "source_id": "openfootapi",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": true,
+        "training": true
+      },
+      "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
+      "source_id": "openfootball",
+      "status": "DOWNSTREAM_USE_APPROVED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
+      "source_id": "openfootball_football_txt",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+      "source_id": "openfootball_worldcup_2026",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": true,
+        "training": true
+      },
+      "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
+      "source_id": "openligadb",
+      "status": "DOWNSTREAM_USE_APPROVED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "openplay",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "openplay_event_dataset",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "source_id": "openscores",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "source_id": "reep-register",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "source_id": "reep-v0",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "rfef_segunda",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "saudi_pro_league",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "spl-fantasy-mirror",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "source_id": "sportmonks",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
+      "source_id": "sportsapipro",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "sportsevents24",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "sportstatsapi-saudi",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+      "source_id": "statsbomb",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "strikerapi",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
+      "source_id": "thesportsdb",
+      "status": "REJECTED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "uefa",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
+      "source_id": "voetbalinbelgie",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "worldcup26",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+      "source_id": "xgtables_understat_archive",
+      "status": "QUARANTINE_ONLY"
+    }
+  ],
+  "status": "PARTIAL",
+  "steps": [
+    {
+      "fixture_records_observed": null,
+      "operation": "reporting",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": null,
+      "status": "SUCCESS",
+      "step_id": "current_season_coverage",
+      "team_records_observed": null
+    },
+    {
+      "fixture_records_observed": null,
+      "operation": "canonical_ingestion",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": "openfootball",
+      "status": "SUCCESS",
+      "step_id": "openfootball_canonical_promotion",
+      "team_records_observed": null
+    },
+    {
+      "fixture_records_observed": 2916,
+      "operation": "collection",
+      "raw_bytes_observed": 394101,
+      "records_held": null,
+      "records_observed": 3529,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": 441,
+      "source_files_attempted": 8,
+      "source_files_failed": 0,
+      "source_files_succeeded": 8,
+      "source_id": "openfootball",
+      "status": "SUCCESS",
+      "step_id": "openfootball_collection",
+      "team_records_observed": 156
+    },
+    {
+      "fixture_records_observed": null,
+      "operation": "collection",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": "openligadb",
+      "status": "SKIPPED",
+      "step_id": "openligadb_collection",
+      "team_records_observed": null
+    }
+  ],
+  "summary": {
+    "evidence_files_available": 8,
+    "evidence_files_missing": 0,
+    "fixture_records_observed": 2916,
+    "provider_requests_attempted": null,
+    "provider_requests_failed": null,
+    "provider_requests_succeeded": null,
+    "raw_bytes_observed": 394101,
+    "records_held": null,
+    "records_observed": 3529,
+    "records_stale": null,
+    "records_verified": null,
+    "result_records_observed": 441,
+    "source_files_attempted": 8,
+    "source_files_failed": 0,
+    "source_files_succeeded": 8,
+    "steps_cancelled": 0,
+    "steps_failed": 0,
+    "steps_skipped": 1,
+    "steps_succeeded": 3,
+    "steps_total": 4,
+    "team_records_observed": 156
+  }
+}
