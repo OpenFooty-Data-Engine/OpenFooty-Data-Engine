@@ -94,21 +94,7 @@ def _status_and_blockers(
     return status, blockers
 
 
-def build_model_component_evidence_v1(
-    feature_record: Mapping[str, Any],
-    canonical_target: Mapping[str, Any],
-    *,
-    generated_at_utc: str | None = None,
-) -> dict[str, Any]:
-    """Build a fail-closed envelope from an existing feature record.
-
-    canonical_target must be an independently reviewed identity mapping. Every
-    identity and kickoff field must exactly match the source feature record;
-    this function does not resolve or infer canonical identities.
-    """
-    source_target = feature_record.get("target_fixture")
-    if not isinstance(source_target, Mapping):
-        raise ValueError("feature record is missing target_fixture")
+def _validate_target(canonical_target: Mapping[str, Any]) -> tuple[str, ...]:
     required = (
         "canonical_fixture_id",
         "canonical_home_team_id",
@@ -119,23 +105,106 @@ def build_model_component_evidence_v1(
     )
     if any(not str(canonical_target.get(key) or "").strip() for key in required):
         raise ValueError("canonical_target is missing a required identity field")
+    return required
 
+
+def _validate_source_target(
+    source_target: Mapping[str, Any], canonical_target: Mapping[str, Any]
+) -> tuple[str, ...]:
+    required = _validate_target(canonical_target)
+    # Source feature records use provider-native fixture IDs. The canonical
+    # fixture ID is deliberately not compared with that source-native ID.
+    source_required = ("source_fixture_id", "source_id")
+    if any(not str(canonical_target.get(key) or "").strip() for key in source_required):
+        raise ValueError("canonical_target is missing source fixture binding fields")
     expected = {
-        "canonical_fixture_id": source_target.get("fixture_id"),
+        "source_fixture_id": source_target.get("fixture_id"),
+        "source_id": source_target.get("source_id"),
         "canonical_home_team_id": source_target.get("home_team_id"),
         "canonical_away_team_id": source_target.get("away_team_id"),
         "competition_id": source_target.get("competition_id"),
         "season_id": source_target.get("season_id"),
         "kickoff_at_utc": source_target.get("kickoff_utc"),
     }
-    for key in required:
+    for key, expected_value in expected.items():
         actual_value = canonical_target.get(key)
-        expected_value = expected[key]
         if key == "kickoff_at_utc":
             if _utc_z(str(actual_value), key) != _utc_z(str(expected_value), "feature kickoff"):
                 raise ValueError("canonical target kickoff does not match feature record")
         elif str(actual_value) != str(expected_value):
             raise ValueError(f"canonical target {key} does not match feature record")
+    return required
+
+
+def _base_envelope(
+    canonical_target: Mapping[str, Any],
+    *,
+    generated_at_utc: str | None = None,
+) -> dict[str, Any]:
+    required = _validate_target(canonical_target)
+    generated = _utc_z(
+        generated_at_utc or datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc",
+    )
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "weight_config_id": WEIGHT_CONFIG_ID,
+        "generated_at_utc": generated,
+        "scoring_enabled": False,
+        "target_fixture": {key: canonical_target[key] for key in required},
+        "components": {},
+        "blockers": [],
+    }
+
+
+def build_not_supplied_model_component_evidence_v1(
+    canonical_target: Mapping[str, Any],
+    *,
+    reason: str = "fixture_specific_feature_record_not_available",
+    generated_at_utc: str | None = None,
+) -> dict[str, Any]:
+    """Emit an explicit blocked envelope when no feature record is available."""
+    if not str(reason).strip():
+        raise ValueError("reason must be non-empty")
+    envelope = _base_envelope(
+        canonical_target, generated_at_utc=generated_at_utc
+    )
+    envelope["components"] = {
+        name: {
+            "weight_percent": weight,
+            "status": "not_supplied",
+            "score": None,
+            "score_unit": None,
+            "algorithm_version": None,
+            "evidence_refs": [],
+            "blockers": [reason],
+        }
+        for name, weight in WEIGHTS.items()
+    }
+    envelope["blockers"] = [
+        reason,
+        "weighted_scoring_not_implemented",
+        "prediction_and_training_use_disabled",
+    ]
+    return envelope
+
+
+def build_model_component_evidence_v1(
+    feature_record: Mapping[str, Any],
+    canonical_target: Mapping[str, Any],
+    *,
+    generated_at_utc: str | None = None,
+) -> dict[str, Any]:
+    """Build a fail-closed envelope from an existing feature record.
+
+    The source fixture ID and source ID bind the provider-native feature record
+    to the separately validated canonical v2 response. Canonical fixture ID is
+    not assumed to equal the provider-native fixture ID.
+    """
+    source_target = feature_record.get("target_fixture")
+    if not isinstance(source_target, Mapping):
+        raise ValueError("feature record is missing target_fixture")
+    required = _validate_source_target(source_target, canonical_target)
 
     feature_components = feature_record.get("components")
     if not isinstance(feature_components, Mapping):
@@ -182,16 +251,9 @@ def build_model_component_evidence_v1(
         "feature_completeness_does_not_equal_production_approval",
         *[str(item) for item in (feature_record.get("blockers") or [])],
     })
-    generated = _utc_z(
-        generated_at_utc or datetime.now(timezone.utc).isoformat(),
-        "generated_at_utc",
+    envelope = _base_envelope(
+        canonical_target, generated_at_utc=generated_at_utc
     )
-    return {
-        "contract_version": CONTRACT_VERSION,
-        "weight_config_id": WEIGHT_CONFIG_ID,
-        "generated_at_utc": generated,
-        "scoring_enabled": False,
-        "target_fixture": {key: canonical_target[key] for key in required},
-        "components": components,
-        "blockers": blockers,
-    }
+    envelope["components"] = components
+    envelope["blockers"] = blockers
+    return envelope
