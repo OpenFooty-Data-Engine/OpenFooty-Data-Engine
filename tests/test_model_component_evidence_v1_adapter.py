@@ -40,7 +40,8 @@ def feature_record():
     return {
         "feature_record_sha256": "a" * 64,
         "target_fixture": {
-            "fixture_id": "fixture:001",
+            "fixture_id": "provider-fixture:001",
+            "source_id": "provider-x",
             "home_team_id": "team:home",
             "away_team_id": "team:away",
             "competition_id": "competition:001",
@@ -60,7 +61,9 @@ def feature_record():
 
 def canonical_target():
     return {
-        "canonical_fixture_id": "fixture:001",
+        "canonical_fixture_id": "canonical-fixture:001",
+        "source_fixture_id": "provider-fixture:001",
+        "source_id": "provider-x",
         "canonical_home_team_id": "team:home",
         "canonical_away_team_id": "team:away",
         "competition_id": "competition:001",
@@ -109,7 +112,9 @@ def test_missing_availability_is_not_supplied_not_zero():
 @pytest.mark.parametrize(
     ("key", "value"),
     [
-        ("canonical_fixture_id", "fixture:other"),
+        ("canonical_fixture_id", "canonical-fixture:other"),
+        ("source_fixture_id", "provider-fixture:other"),
+        ("source_id", "provider-y"),
         ("canonical_home_team_id", "team:other"),
         ("canonical_away_team_id", "team:other"),
         ("competition_id", "competition:other"),
