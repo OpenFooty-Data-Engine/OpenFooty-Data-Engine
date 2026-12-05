@@ -351,8 +351,6 @@ def build_prediction_response_v2(
     }
 
     selection_ready = readiness["prediction_ready"] is True
-    # DATA_AVAILABLE means the exact retained fixture envelope exists; the
-    # independent selection_ready flag carries identity/schedule readiness.
     response_status = "DATA_AVAILABLE"
     conflicts: list[dict[str, str]] = []
     if identity["identity_status"] == "identity_conflict":
@@ -390,8 +388,6 @@ def build_prediction_response_v2(
             "team_history.model_feature_match_observations_dataset"
         )
 
-    # Team histories are independent evidence projections. They are returned
-    # only for teams whose source identities resolve through reviewed links.
     profiles_for_evidence: dict[str, Any] = {"home": None, "away": None}
     previous_season_id = _previous_season_id(
         seasons, source_fixture["competition_id"], source_fixture["season_id"]
@@ -471,9 +467,6 @@ def build_prediction_response_v2(
             "team_profiles.away.reviewed_canonical_team_identity_or_kickoff",
         ])
 
-    # The home/away component is a descriptive evidence projection only.
-    # It is emitted only when the target fixture has reviewed canonical IDs
-    # and both side profiles were built from approved source links.
     if (
         identity["identity_status"] == "evidence_reviewed"
         and identity["canonical_fixture_id"]
@@ -558,7 +551,9 @@ def main() -> int:
             blockers=["retained_snapshot_unavailable_or_invalid"],
             missing=["canonical_snapshot"],
         )
-        response["error"] = {
+        response[
+            "error"
+        ] = {
             "code": "NO_VALID_CANONICAL_SNAPSHOT",
             "message": args.snapshot_error.strip(),
         }
