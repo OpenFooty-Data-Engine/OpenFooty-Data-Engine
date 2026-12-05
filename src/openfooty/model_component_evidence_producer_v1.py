@@ -61,7 +61,6 @@ def build_from_files(
         (root / "contracts" / "model-component-evidence.v1.schema.json").read_text(encoding="utf-8")
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(envelope)
-    envelope["producer_status"] = input_status
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(envelope, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -77,7 +76,7 @@ def main() -> int:
     envelope = build_from_files(args.response_json, args.output, args.feature_record)
     print(json.dumps({
         "contract_version": envelope["contract_version"],
-        "producer_status": envelope["producer_status"],
+        "producer_status": "FEATURE_RECORD_BOUND" if args.feature_record else "FEATURE_RECORD_NOT_SUPPLIED",
         "scoring_enabled": envelope["scoring_enabled"],
         "component_statuses": {
             name: component["status"]
