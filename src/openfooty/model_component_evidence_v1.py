@@ -46,7 +46,7 @@ def _utc_z(value: str, field: str) -> str:
     return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def _component_status(feature_component: Mapping[str, Any], name: str) -> str:
+def _component_status(feature_component: Mapping[str, Any]) -> str:
     status = feature_component.get("status") or {}
     if status.get("complete") is True:
         # Completeness is not equivalent to production validation or approval.
@@ -70,7 +70,8 @@ def _evidence_refs(
 
 
 def _status_and_blockers(
-    feature_record: Mapping[str, Any], component_name: str,
+    feature_record: Mapping[str, Any],
+    component_name: str,
     feature_component: Mapping[str, Any],
 ) -> tuple[str, list[str]]:
     if component_name == "player_availability":
@@ -81,7 +82,7 @@ def _status_and_blockers(
             return "observations_only", [
                 "availability_observations_do_not_validate_team_impact"
             ]
-    status = _component_status(feature_component, component_name)
+    status = _component_status(feature_component)
     blockers: list[str] = []
     if status == "incomplete":
         reason = (feature_component.get("status") or {}).get("reason")
@@ -140,26 +141,31 @@ def build_model_component_evidence_v1(
     if not isinstance(feature_components, Mapping):
         raise ValueError("feature record is missing components")
 
-    tactical = feature_components.get("tactical_analysis") or {}
+    tactical = feature_components.get("tactical_analysis")
+    tactical = tactical if isinstance(tactical, Mapping) else {}
     mapped_features = {
-        "recent_form": feature_components.get("recent_form") or {},
-        "goals_scored": feature_components.get("goals_scored") or {},
-        "goals_conceded": feature_components.get("goals_conceded") or {},
-        "home_away": feature_components.get("home_away") or {},
-        "strength_of_schedule": feature_components.get("strength_of_schedule") or {},
-        "player_availability": feature_components.get("player_availability") or {},
-        "playing_style": tactical.get("playing_style") or {},
-        "defensive_structure": tactical.get("defensive_structure") or {},
-        "attacking_approach": tactical.get("attacking_approach") or {},
-        "tactical_compatibility": tactical.get("tactical_compatibility") or {},
+        "recent_form": feature_components.get("recent_form"),
+        "goals_scored": feature_components.get("goals_scored"),
+        "goals_conceded": feature_components.get("goals_conceded"),
+        "home_away": feature_components.get("home_away"),
+        "strength_of_schedule": feature_components.get("strength_of_schedule"),
+        "player_availability": feature_components.get("player_availability"),
+        "playing_style": tactical.get("playing_style"),
+        "defensive_structure": tactical.get("defensive_structure"),
+        "attacking_approach": tactical.get("attacking_approach"),
+        "tactical_compatibility": tactical.get("tactical_compatibility"),
     }
 
     components: dict[str, Any] = {}
     for name, weight in WEIGHTS.items():
         feature_component = mapped_features[name]
-        status, blockers = _status_and_blockers(
-            feature_record, name, feature_component
-        )
+        if not isinstance(feature_component, Mapping):
+            status = "not_supplied"
+            blockers = [f"{name}_feature_not_supplied"]
+        else:
+            status, blockers = _status_and_blockers(
+                feature_record, name, feature_component
+            )
         components[name] = {
             "weight_percent": weight,
             "status": status,
