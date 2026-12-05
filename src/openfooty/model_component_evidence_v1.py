@@ -204,7 +204,7 @@ def build_model_component_evidence_v1(
     source_target = feature_record.get("target_fixture")
     if not isinstance(source_target, Mapping):
         raise ValueError("feature record is missing target_fixture")
-    required = _validate_source_target(source_target, canonical_target)
+    _validate_source_target(source_target, canonical_target)
 
     feature_components = feature_record.get("components")
     if not isinstance(feature_components, Mapping):
