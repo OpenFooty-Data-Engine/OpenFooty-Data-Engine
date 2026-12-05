@@ -205,6 +205,17 @@ jobs:
             --contracts-dir "data/prediction_feature_contracts" \
             --output prediction_feature_contract_bundle_v1.json
 
+      - name: Build model component evidence v1 artifact
+        if: always() && steps.v2_response.outcome == 'success'
+        run: |
+          if python -c 'import json; from pathlib import Path; response=json.loads(Path("prediction_data_response_v2.json").read_text()); raise SystemExit(0 if response.get("response_status") == "DATA_AVAILABLE" else 1)'; then
+            python -m openfooty.model_component_evidence_producer_v1 \\
+              --response-json prediction_data_response_v2.json \\
+              --output model_component_evidence_v1.json
+          else
+            echo "No DATA_AVAILABLE fixture response; component evidence artifact is not emitted."
+          fi
+
       - name: Publish request and data response artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -216,5 +227,6 @@ jobs:
             prediction_data_response.json
             prediction_data_response_v2.json
             prediction_feature_contract_bundle_v1.json
+            model_component_evidence_v1.json
           if-no-files-found: warn
           retention-days: 7
