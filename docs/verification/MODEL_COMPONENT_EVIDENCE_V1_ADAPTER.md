@@ -12,11 +12,13 @@ execute predictions, write a prediction ledger, or enable training.
 
 ## Identity requirements
 
-The caller must provide an independently reviewed `canonical_target` mapping
-containing canonical fixture, home-team, away-team, competition and season IDs,
-plus the exact UTC kickoff. The adapter compares all six values with the
-unified feature record and rejects any mismatch. It does not resolve provider
-IDs, infer canonical IDs from names, or create crosswalks.
+The producer derives canonical fixture, home-team, away-team, competition and
+season IDs plus exact UTC kickoff from the validated v2 response. A source
+feature record is separately bound by exact source fixture ID, source ID,
+canonical team IDs, competition, season and kickoff. Provider-native fixture
+IDs are not incorrectly assumed to equal canonical fixture IDs. The adapter
+does not resolve provider IDs, infer canonical IDs from names, or create
+crosswalks.
 
 ## Status mapping
 
