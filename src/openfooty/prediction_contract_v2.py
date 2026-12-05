@@ -99,7 +99,9 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
             or target["canonical_home_team_id"] != identity.get("home_team_id")
             or target["canonical_away_team_id"] != identity.get("away_team_id")
             or target["competition_id"] != fixture.get("competition_id")
-            or target["season_id"] != fixture.get("season_id")
+            or target["season_id"] != fixture.get(
+                "season_id"
+            )
             or target["kickoff_at_utc"] != (fixture.get("kickoff") or {}).get("kickoff_at_utc")
         ):
             raise PredictionContractV2Error("home/away evidence does not match v2 fixture identity")
@@ -140,7 +142,9 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         if any(left >= right for left, right in zip(kickoffs, kickoffs[1:])):
             raise PredictionContractV2Error(f"{side} team history must be strictly oldest-to-newest")
 
-    if response.get("response_status") != "DATA_AVAILABLE":
+    if response.get(
+        "response_status"
+    ) != "DATA_AVAILABLE":
         if fixture is not None or selection_ready or action_ready:
             raise PredictionContractV2Error("non-available response cannot expose a ready fixture")
     return {"valid": True, "contract_version": "openfooty-prediction-data-v2"}
