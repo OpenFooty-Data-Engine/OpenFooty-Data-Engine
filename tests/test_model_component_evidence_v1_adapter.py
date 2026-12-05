@@ -152,3 +152,11 @@ def test_no_source_hashes_does_not_invent_evidence_references():
     envelope = build_model_component_evidence_v1(record, canonical_target())
     assert envelope["components"]["recent_form"]["evidence_refs"] == []
     assert "no_verified_content_hash_reference_available" in envelope["components"]["recent_form"]["blockers"]
+
+
+
+def test_empty_availability_object_is_not_supplied():
+    record = feature_record()
+    record["components"]["player_availability"]["observations"] = {}
+    envelope = build_model_component_evidence_v1(record, canonical_target())
+    assert envelope["components"]["player_availability"]["status"] == "not_supplied"
