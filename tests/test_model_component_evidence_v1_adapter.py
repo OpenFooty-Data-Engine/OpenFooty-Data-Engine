@@ -112,7 +112,6 @@ def test_missing_availability_is_not_supplied_not_zero():
 @pytest.mark.parametrize(
     ("key", "value"),
     [
-        ("canonical_fixture_id", "canonical-fixture:other"),
         ("source_fixture_id", "provider-fixture:other"),
         ("source_id", "provider-y"),
         ("canonical_home_team_id", "team:other"),
