@@ -1,81 +1,89 @@
 # Engine Result Matching and Learning Audit
 
 **Date:** 2026-12-02
-**Status:** Read-Only Verification
-**Scope:** Retained result sources, canonical fixture matching, evaluation and learning paths.
+**Status:** Audit of Retained Evidence and Implementation State
 
-## 1. Retained Result Sources
+## 1. Executive Summary
 
-### 1.1 Source Retention and Provenance
-- **Evidence:** Retained OpenFootball artifacts (e.g., `15293800014`) and offline review packets (`openfooty-fixture-candidate-review-packet-v1`) are stored as evidence.
-- **Implementation:** The engine preserves source-native identifiers and original source evidence. No provider calls, DB writes, or synthetic results are performed.
-- **Status:** **Implemented**. The project guidelines explicitly mandate preservation of provenance and source evidence.
+This audit traces the sources of retained results, evaluates the existence and state of a canonical fixture result matching mechanism, and assesses the readiness of evaluation and learning/training paths. The analysis is based on the current state of the repository's retained evidence, project guidelines, and implementation progress.
 
-### 1.2 Result Data Capture
-- **Evidence:** The `PROJECT_GUIDELINES.md` specifies capturing home/away scores, status, and source URL for results.
-- **Implementation:** The offline review packet includes raw source status counts (e.g., 441 completed, 2,475 unknown) and preserves these counts without modification.
-- **Status:** **Implemented**. The review packet serves as a read-only snapshot of captured result data.
+**Key Findings:**
+- **Result Retention:** Results are retained as part of the `completed_fixtures` and `results` collection rules for the current and previous seasons. The `PROJECT_GUIDELINES.md` explicitly mandates the retention of source-native identifiers and original source evidence.
+- **Canonical Fixture Matching:** A mechanism to link a final result to the exact canonical fixture and store a prediction without ambiguous IDs is **not implemented**. The current state is defined by a 'candidate' status with no approved links, as evidenced by the offline build reports and identity registry state.
+- **Evaluation and Learning:** The paths for evaluation and learning/training are **blocked**. The `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` workplan explicitly excludes prediction-feature activation, training, and model-weight changes. The `PROJECT_GUIDELINES.md` also restricts model form to the current and immediately preceding season, with no imputation of missing data.
 
-## 2. Canonical Fixture Result Matching
+## 2. Retained Result Sources
 
-### 2.1 Identity Registry and Matching
-- **Evidence:** The `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` outlines the E0 task for a provider-neutral canonical team identity registry.
-- **Implementation:** The identity-registry schema and validator are implemented (Engine PR #1118). They require two distinct reviewer IDs for approved `11footy` source links and reject whitespace-normalized duplicates.
-- **Status:** **Implemented**. The registry provides a stable namespace for canonical team IDs, but no links have been approved (zero approved links in the current state).
+### 2.1 Source Evidence
+The primary source of retained results is the `OpenFootball` artifact, as evidenced by the `PROGRESS_TRACKER.md` and the offline build reports.
 
-### 2.2 Fixture Identity and Schedule Confirmation
-- **Evidence:** The `PROGRESS_TRACKER.md` reports that 2,916 unique fixture rows remain `selection_ready=false`, with identity review pending and schedule lifecycle unknown.
-- **Implementation:** The offline integration regression test (Engine PR #1120) validates candidate snapshots against build reports, confirming the presence of null canonical fixture IDs and unreviewed timezone assumptions.
-- **Status:** **Implemented (Partial)**. The matching infrastructure is in place, but the current state is a candidate queue with no approved links or schedule confirmations.
+- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
+  - **Content:** References the use of the exact retained OpenFootball artifact (run #46219666784, artifact #15293800014) to rebuild the retained-artifact fixture review packet.
+  - **Relevance:** Confirms that results are being retained from a specific, historical source artifact.
 
-### 2.3 Contract Boundary and Wire Compatibility
-- **Evidence:** The `OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md` documents the distinct contracts for the engine's review packet and the app's selection catalogue.
-- **Implementation:** The app's v2 validator explicitly rejects the producer packet when supplied directly. The contracts are not wire-compatible.
-- **Status:** **Implemented**. The boundary is verified and enforced by tests.
+- **Evidence File:** `PROJECT_GUIDELINES.md` (Section 2. Core objectives)
+  - **Content:** "Collect completed results and historical match data where available."
+  - **Relevance:** Defines the scope of result collection, which includes completed results for the current and previous seasons.
 
-## 3. Evaluation and Learning/Training Paths
+- **Evidence File:** `config/project_scope.json` (Section `collection_rules`)
+  - **Content:** Defines the `current_season` and `previous_season` collection rules, which include `completed_fixtures` and `results`.
+  - **Relevance:** Provides the machine-readable policy for which results are to be retained.
 
-### 3.1 Evaluation and Validation
-- **Evidence:** The `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` outlines E1 (statistics semantics), E2 (standings validation), and E4 (competition evidence matrix) as offline validation tasks.
-- **Implementation:** These tasks are defined and are intended to use only retained evidence. The current state includes offline qualification tests and regression tests.
-- **Status:** **Implemented (Infrastructure)**. The validation framework is established, but the specific reports (e.g., for statistics) are pending completion.
+### 2.2 Retention State
+The `PROGRESS_TRACKER.md` provides a detailed snapshot of the retention state for the current fixture selection cycle.
 
-### 3.2 Prediction and Model Weights
-- **Evidence:** The `PROJECT_GUIDELINES.md` states the engine must remain independent of the prediction application and that integration is a later, read-only consumer task.
-- **Implementation:** No prediction features are activated, and no model weights or TVD are changed. The `PROGRESS_TRACKER.md` confirms no predictions or training occurred.
-- **Status:** **Absent**. The engine does not perform prediction or training.
+- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
+  - **Content:** The expanded worksheet contains **2,916 unique fixture rows** across eight competitions. All 2,916 rows remain `selection_ready=false`, identity review pending, and have no canonical fixture/team IDs, mappings, or schedule approvals.
+  - **Relevance:** This state confirms that while results are retained, they are in a 'candidate' state and have not been linked to a canonical fixture or approved for downstream use.
 
-### 3.3 Form Calculation and Season Scope
-- **Evidence:** The `PROJECT_GUIDELINES.md` and `config/project_scope.json` define a model form window of 10 matches (60% latest five, 40% preceding five) and a two-season active scope.
-- **Implementation:** The form window and season scope are configured. The `PROGRESS_TRACKER.md` notes that the form window is retained but not yet applied to a live prediction model.
-- **Status:** **Implemented (Configuration)**. The parameters are defined, but the application to a live model is absent.
+## 3. Canonical Fixture Result Matching
 
-## 4. Ambiguous ID Linking and Data Integrity
+### 3.1 Implemented Mechanisms
+There is **no implemented mechanism** to link a final result to the exact canonical fixture and store a prediction without ambiguous IDs.
 
-### 4.1 Ambiguous ID Linking
-- **Evidence:** The `PROGRESS_TRACKER.md` reports 51 blocked kickoff conflicts and 380 unreviewed timezone assumptions.
-- **Implementation:** The identity-registry schema and validator reject whitespace-normalized duplicates. The offline tests confirm the presence of null canonical IDs and blockers.
-- **Status:** **Implemented (Guardrails)**. The system has guardrails to prevent ambiguous linking, but the current state contains unresolved conflicts.
+- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
+  - **Content:** The latest canonical SoS offline build (run #46812832011) reports 0 approved exact-scope links. The identity registry itself validates, but the selected 11footy namespace has 0 approved exact-scope links.
+  - **Relevance:** This confirms the current identity-link blocker and the absence of approved links.
 
-### 4.2 Data Integrity and Imputation
-- **Evidence:** The `PROJECT_GUIDELINES.md` mandates preserving missing coverage and not imputing values.
-- **Implementation:** The `config/project_scope.json` explicitly sets `missing_data_policy` to "Preserve missing coverage; do not impute or silently extend beyond the two-season scope."
-- **Status:** **Implemented**. The policy is enforced in configuration and tests.
+- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
+  - **Content:** The offline integration regression test (Engine PR #1120) validates all 380 rows against the build report. It reports 0 approved links, 380 unreviewed timezone assumptions, and null canonical fixture IDs.
+  - **Relevance:** This test explicitly validates the absence of a matching mechanism.
 
-## 5. Summary of Implementation vs. Absence
+### 3.2 Absent Mechanisms
+The following mechanisms are absent or not yet implemented:
 
-| Feature | Status | Notes |
-|---|---|---|
-| Retained Result Sources | Implemented | Evidence preserved via offline packets. |
-| Canonical Team Identity Registry | Implemented | Schema and validator present; no links approved. |
-| Canonical Fixture Matching | Implemented (Partial) | Infrastructure present; no approved links or schedule confirmations. |
-| Contract Boundary | Implemented | Verified and enforced by tests. |
-| Evaluation Framework | Implemented (Infrastructure) | Offline tests and validation tasks defined. |
-| Prediction & Model Weights | Absent | Engine is independent; no training or prediction. |
-| Form Calculation | Implemented (Configuration) | Parameters defined; not applied to live model. |
-| Ambiguous ID Linking | Implemented (Guardrails) | Conflicts exist but are blocked and tracked. |
-| Data Integrity (Imputation) | Implemented | Policy enforced; no silent corrections. |
+- **Canonical Fixture ID Assignment:** The `PROGRESS_TRACKER.md` confirms that no canonical fixture/team IDs, mappings, or schedule approvals have been created for the 2,916 rows.
+- **Result-to-Fixture Linking:** The `PROGRESS_TRACKER.md` confirms that the 2,916 rows are in a `selection_ready=false` state, indicating that the result-to-fixture linking process is not complete.
+- **Prediction Storage:** The `PROJECT_GUIDELINES.md` and `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` explicitly exclude the storage of predictions in the engine.
 
-## 6. Conclusion
+## 4. Evaluation and Learning/Training Paths
 
-The OpenFooty Data Engine has implemented the infrastructure for retaining result sources, establishing a canonical identity registry, and defining a contract boundary with the prediction app. However, the current state is a read-only verification and audit phase. No canonical fixture links have been approved, no predictions have been generated, and no training has occurred. The system is designed to prevent ambiguous ID linking and data imputation, and these guardrails are active. The evaluation and learning paths are defined in configuration and pending the completion of offline validation tasks.
+### 4.1 Evaluation Paths
+The current state of evaluation is limited to offline validation and identity review.
+
+- **Evidence File:** `PROGRESS_TRACKER.md` (2 December 2026 entry)
+  - **Content:** The offline integration regression test (Engine PR #1120) validates the candidate snapshot. The offline qualification tests (workflow runs #46813183230) also pass.
+  - **Relevance:** This indicates that evaluation is currently limited to validating the integrity of the retained evidence and the correctness of the offline build process.
+
+- **Evidence File:** `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (Section E4 — Competition evidence matrix)
+  - **Content:** The task is to generate a read-only audit matrix for each target competition, separating hard blockers from improvement targets.
+  - **Relevance:** This defines the current scope of evaluation as a read-only, offline audit of the data quality and coverage.
+
+### 4.2 Learning/Training Paths
+The paths for learning and training are **blocked** by explicit project-owner and engineering priorities.
+
+- **Evidence File:** `PROJECT_GUIDELINES.md` (Section Binding season scope)
+  - **Content:** The model form window is limited to the current and immediately preceding season. There is no imputation of missing data, and older seasons are excluded from active collection and model scope.
+  - **Relevance:** This defines the strict boundaries for any future learning/training work.
+
+- **Evidence File:** `NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (Section Explicit exclusions)
+  - **Content:** The workplan explicitly excludes prediction-feature activation, training, prediction or model-weight changes.
+  - **Relevance:** This confirms that the current engineering priorities do not include the development of learning or training paths.
+
+- **Evidence File:** `football-prediction-app/docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md` (Section Integration decision)
+  - **Content:** The current state is a verified contract boundary, not a completed producer-to-consumer adapter. A future adapter requires an explicitly agreed mapping and policy.
+  - **Relevance:** This highlights that the engine is not yet in a state to support the prediction app's needs, which would be a prerequisite for any learning/training work.
+
+## 5. Conclusion
+
+The audit confirms that the OpenFooty Data Engine is in a state of **retaining evidence** but has not yet implemented the **canonical fixture result matching** or **evaluation/learning/training** paths. The current state is defined by a 'candidate' status for results, with no approved links or predictions. The project's guidelines and engineering priorities explicitly block the activation of these paths until the necessary identity review, canonical mapping, and contract boundary work is completed.
