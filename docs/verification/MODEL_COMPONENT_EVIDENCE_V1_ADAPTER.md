@@ -47,5 +47,21 @@ non-promotion of complete features, availability observations-only behavior,
 missing availability, missing hash references, and exact fixture/team/
 competition/season/kickoff mismatch rejection.
 
-The adapter is not yet wired into the scheduled fixture response workflow or
-the app transport. This commit establishes the serializer and its tests only.
+## Workflow artifact
+
+The prediction-fixture-request workflow now emits
+`model_component_evidence_v1.json` beside the v2 response whenever the v2
+response is `DATA_AVAILABLE`. The producer validates the v2 response before
+deriving the canonical fixture identity, then validates the emitted envelope
+against the v1 schema.
+
+The workflow currently has no fixture-specific unified feature-record input.
+Therefore its default artifact reports all ten components as
+`not_supplied`, with null scores and scoring disabled. The producer accepts an
+explicit `--feature-record` path for a future upstream feature-record producer;
+it rejects source fixture, source, team, competition, season or kickoff
+mismatches. It does not search for or guess a feature-record file.
+
+The app transport/consumer is not yet wired. This milestone establishes a
+real, fixture-bound blocked artifact in the Engine workflow, not production
+component evidence and not end-to-end prediction readiness.
