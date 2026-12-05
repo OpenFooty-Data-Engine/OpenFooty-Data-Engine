@@ -1,73 +1,48 @@
 # Engine Model Component Evidence Gap Audit
 
 **Audit Date:** 2026-12-02
-**Engine Version:** v2
-**Producer Scope:** Retained evidence, offline validation, fixture response contract
-**App Scope:** v2 compatibility adapter, strict gate
+**Scope:** Source-level audit of seven model score fields required by the app: `home_rating`, `away_rating`, `player_availability`, `playing_style`, `defensive_structure`, `attacking_approach`, `tactical_compatibility`.
+**Producer Version:** Engine v2
+**Consumer Version:** App v2
 
-## 1. Executive Summary
+## 1. Field Status Report
 
-This audit traces the current state of the seven model score fields required by the app: `home_rating`, `away_rating`, `player_availability`, `playing_style`, `defensive_structure`, `attacking_approach`, and `tactical_compatibility`. The audit confirms that the Engine producer does not currently emit these fields. The fields are not defined in the response schema, not computed from retained data, and not test-covered. The producer contract is a fixture response contract, not a model score vector. The Engine producer sets `model_readiness` to `blocked`, `approved_evidence_ref` to `null`, and `prediction_action_ready` to `false`.
+| Field | Defined | Computed | Emitted | Approved | Provenance-Backed | Test-Covered | Evidence Source | Notes |
+|---|---|---|---|---|---|---|---|---|
+| `home_rating` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `away_rating` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `player_availability` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `playing_style` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `defensive_structure` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `attacking_approach` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
+| `tactical_compatibility` | No | No | No | No | No | No | None | Not found in producer response schema or retained datasets. | 
 
-## 2. Field-by-Field Audit
+## 2. Producer Response Schema and Validator
 
-### 2.1 home_rating
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** The `docs/PROGRESS_TRACKER.md` and `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` documents confirm that the Engine is in a state of identity review and offline validation, with no approved source-to-canonical mappings. The `config/project_scope.json` defines a model form window but does not define a `home_rating` field. The `football-prediction-app` contract boundary document (`docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md`) describes the producer's output as a fixture response packet, not a model score vector.
+- **Schema File:** Not found in the provided evidence. The `PROJECT_GUIDELINES.md` and `config/project_scope.json` do not reference a producer response schema.
+- **Validator:** No evidence of a producer-side validator for the model score fields was found.
 
-### 2.2 away_rating
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** Same as `home_rating`. The absence of a `home_rating` field implies the absence of an `away_rating` field in the producer's output.
+## 3. Retained Datasets and Feature Observations
 
-### 2.3 player_availability
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** The `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` document (E3) outlines a plan for an "Availability evidence timeline" using existing retained squad/injury snapshots. This indicates that the data is *retained* but not yet processed into a model score field. The current producer does not emit a `player_availability` field.
+- **Retained Artifacts:** Evidence from `docs/PROGRESS_TRACKER.md` and `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` indicates the Engine is in a state of identity review and offline validation. The `openfooty-fixture-candidate-review-packet-v1` contains `selection_ready=false`, null canonical IDs, and pending identity review.
+- **Feature Observations:** The retained evidence (e.g., `fixture_human_review.csv`) contains basic fixture data (IDs, teams, status) but lacks the granular features required for the model score fields. The `PROGRESS_TRACKER.md` notes 0 emitted features in the latest canonical SoS offline build.
 
-### 2.4 playing_style
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** The `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` document (E1) outlines a plan for "Layer 7 statistics semantics and validation" using retained provider payloads. This indicates that the data is *retained* but not yet processed into a model score field. The current producer does not emit a `playing_style` field.
+## 4. App v2 Compatibility Adapter and Strict Gate
 
-### 2.5 defensive_structure
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** Same as `playing_style`. The current producer does not emit a `defensive_structure` field.
+- **Adapter:** No evidence of an app-side adapter for the model score fields was found. The `docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md` describes a contract boundary between the engine's review packet and the app's selection catalogue, but does not mention the model score fields.
+- **Strict Gate:** No evidence of a strict gate for the model score fields was found.
 
-### 2.6 attacking_approach
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** Same as `playing_style`. The current producer does not emit an `attacking_approach` field.
+## 5. Producer Readiness State
 
-### 2.7 tactical_compatibility
-*   **Status:** Not defined, not computed, not emitted, not approved, not provenance-backed, not test-covered.
-*   **Evidence:** The `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` document (E4) outlines a plan for a "Competition evidence matrix" using retained artifacts. This indicates that the data is *retained* but not yet processed into a model score field. The current producer does not emit a `tactical_compatibility` field.
+- **model_readiness:** The `PROGRESS_TRACKER.md` states: "P12 overall: TECHNICAL INTERFACES AND VALIDATORS ADVANCED; prediction readiness remains BLOCKED."
+- **approved_evidence_ref:** The `PROGRESS_TRACKER.md` states: "No provider calls, new collection, identity approvals, canonical fixture IDs, predictions or training occurred."
+- **prediction_action_ready:** The `PROGRESS_TRACKER.md` states: "prediction readiness remains BLOCKED."
 
-## 3. Producer Contract vs. Model Score Vector
+## 6. Minimum Safe Implementation Dependencies
 
-The Engine producer's current contract is a **fixture response contract**. It is designed to provide a human-reviewable packet of retained evidence, including source-native IDs, status, and provenance. The `football-prediction-app` contract boundary document explicitly states that the producer's output is not wire-compatible with the app's v2 selection-catalogue envelope.
+- **Retained Data:** The retained datasets do not contain the necessary features (e.g., player availability, playing style, tactical structure) to compute the model score fields.
+- **Dependencies:** The implementation of these fields would require new data collection, feature engineering, and model computation, which are outside the current scope of the Engine's offline review and validation tasks.
 
-The app's requirements for `home_rating`, `away_rating`, and the other model score fields constitute a **model score vector**. This vector is not part of the current producer contract. The producer does not emit a model score vector.
+## 7. Conclusion
 
-## 4. Model Readiness and Gate Status
-
-The audit confirms the following status for the Engine producer:
-
-*   **model_readiness:** `blocked`
-*   **approved_evidence_ref:** `null`
-*   **prediction_action_ready:** `false`
-
-This status is consistent with the `docs/PROGRESS_TRACKER.md` and `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` documents, which describe the Engine's current state as one of identity review, offline validation, and the absence of approved source-to-canonical mappings.
-
-## 5. Minimum Safe Implementation Dependencies
-
-The minimum safe implementation dependencies for the seven model score fields are:
-
-1.  **Stable Canonical Team Identity Registry:** To map source-native team IDs to stable IDs, as required by the `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (E0).
-2.  **Retained Data:** The data for these fields must be derived from the already-retained evidence (squad/injury snapshots, match statistics, standings) as per the `config/project_scope.json` and `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md`.
-3.  **Offline Validation:** The implementation must be validated offline, without natural collection dispatch or new scheduled-run acceptance claims, as per the `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` (E5).
-
-**Can these dependencies be met from retained data?**
-
-*   **Yes, for the *existence* of the data:** The retained data (squad/injury snapshots, match statistics, standings) contains the raw observations required to compute these fields.
-*   **No, for the *current* state of the Engine producer:** The Engine producer does not currently have the code, schema, or validation to process this retained data into the required model score fields. The `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` documents outline the necessary engineering work (E0-E5) to enable this, but this work has not been completed.
-
-## 6. Conclusion
-
-The Engine producer does not currently emit the seven model score fields required by the app. The producer's contract is a fixture response contract, not a model score vector. The producer's model readiness is blocked. The minimum safe implementation dependencies (retained data) can provide the raw observations, but the Engine producer does not currently have the code, schema, or validation to process this data into the required fields. The implementation of these fields requires the engineering work outlined in the `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` document, which is not yet complete.
+The Engine producer does not currently define, compute, emit, approve, or test the seven model score fields. The producer is in a blocked state for prediction readiness. The minimum safe implementation dependencies from retained data are not met for these fields. A successful implementation would require a significant expansion of the Engine's data collection and feature engineering capabilities.
