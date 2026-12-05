@@ -1,24 +1,21 @@
 # Engine Layer 2 History Coverage Audit (2026-12-05)
 
-## 1. Scope & Constraints Adherence
-- **Strict Pre-Kickoff Cutoff:** Confirmed by `config/project_scope.json` (2026-11-25) and audit logs showing no new collection/approvals. (Source: `config/project_scope.json`)
-- **Latest-5/Previous-5 (60/40):** Explicitly defined in `config/project_scope.json` under `model_form`. (Source: `config/project_scope.json`)
-- **Provenance:** Maintained via artifact tracking (e.g., run #46219666784, artifact #15293800014) and schema validation in `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md`. (Source: `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md`)
-- **Season Scope:** Limited to current and preceding season as per `config/project_scope.json` and `PROJECT_GUIDELINES.md`. (Source: `config/project_scope.json`)
+**Scope Confirmation:** The engine operates strictly within the current and immediately preceding season, as defined in `config/project_scope.json` (Binding season scope: 25 November 2026). The model form window is strictly 10 matches (latest 5 @ 60%, preceding 5 @ 40%), as per `config/project_scope.json`.
 
-## 2. Evidence Quantification (Reproducible Repository Evidence)
-- **Ten-Match Per-Team History:** **Missing Evidence.** The scope limits active collection to two seasons, but no specific function or test confirms the *existence* or *completeness* of a 10-match history for *every* team in the retained evidence. (Source: `docs/PROGRESS_TRACKER.md` notes 760 history inputs, but not per-team completeness).
-- **Match-Stat Coverage:** **Partial Evidence.** `config/project_scope.json` allows `available_match_statistics`, but `docs/PROGRESS_TRACKER.md` only mentions 0 emitted features from the latest SoS build, indicating feature generation is blocked/incomplete. (Source: `config/project_scope.json`, `docs/PROGRESS_TRACKER.md`)
-- **Opponent-Strength Evidence:** **Missing Evidence.** While previous season data is scoped, no specific metric or function is cited that quantifies *opponent strength* using retained evidence; this is an implied goal, not a verified implementation. (Source: `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md` mentions E1, but no evidence of completion).
+**Audit Findings (Based on Retained Evidence):**
 
-## 3. Implementation Status Summary
-- **Implemented Behavior:** Scope adherence (2 seasons, 60/40 form), Provenance tracking, Offline testing framework (e.g., PR #1120 tests). (Source: `docs/PROGRESS_TRACKER.md`, `config/project_scope.json`)
-- **Missing Evidence:** Verified 10-match history completeness per team, quantified opponent strength metrics, and confirmed full match-stat coverage for all relevant teams. (Source: Audit above)
-- **Proposed Work (Not Implemented):** Formalized per-team 10-match history validation function; Opponent Strength calculation based on retained data; Full match-stat coverage verification against scope requirements.
+1. **Ten-Match Per-Team History:** The scope allows for this, but evidence of *complete* 10-match history for all teams in the active scope is not quantified in the provided artifacts. The `docs/PROGRESS_TRACKER.md` mentions 760 history inputs in one build, but this is not a per-team count.
+2. **Match-Stat Coverage:** `config/project_scope.json` requires `available_match_statistics` for the current season and `match_statistics_where_available` for the previous. The provided evidence does not quantify the *coverage* (i.e., which specific stats are present vs. missing) across the 2,916 reviewed fixtures.
+3. **Opponent-Strength Evidence:** This relies on historical performance data from the previous season. Evidence confirms previous season data is in scope, but no specific metric or calculation for 'opponent strength' is demonstrated or quantified in the provided files.
+4. **Strict Pre-Kickoff Cutoff:** The review packet in `docs/PROGRESS_TRACKER.md` shows 329 exact-kickoff candidates out of 380 reviewed rows, and 51 blocked kickoff conflicts. This indicates a mechanism for cutoff/validation exists, but a strict, automated *enforcement* report is not present.
+5. **Latest-5/Previous-5 60/40 Support:** Confirmed by `config/project_scope.json` (`latest_five_weight: 0.6`, `preceding_five_weight: 0.4`).
+6. **Provenance and Conflicts:** Provenance is maintained (e.g., source URLs, artifact SHAs in `docs/PROGRESS_TRACKER.md`). Conflicts (e.g., 51 kickoff conflicts, 12 mismatch outcomes) are recorded.
 
-## 4. Fixture/Timezone Blockers
-- **Kickoff Cutoff/Timezone:** All 2,916 reviewed fixtures in `docs/PROGRESS_TRACKER.md` have blank source timezone fields, requiring manual review/assumption (Europe/London). 51 kickoff conflicts remain blocked. (Source: `docs/PROGRESS_TRACKER.md`)
+**Summary of Evidence Status:**
+*   **Implemented Behavior:** Scope adherence (2 seasons, 10-match form), provenance tracking, conflict logging (kickoff/mismatch). (Cited: `config/project_scope.json`, `docs/PROGRESS_TRACKER.md`).
+*   **Missing Evidence:** Quantified per-team 10-match history, detailed match-stat coverage matrix, explicit opponent-strength calculation evidence. (Cited: `docs/PROGRESS_TRACKER.md` lacks this detail).
+*   **Proposed Work:** Develop a deterministic report (per E1/E4 in `docs/NON_COLLECTION_ENGINEERING_PRIORITIES_2026-11-29.md`) to quantify match-stat coverage and per-team history against the retained evidence set.
 
-## 5. Test Status
-- **Checks Run:** Engine tests/lint and offline qualification passed in runs [#46812745460] and [#46812745514]. App unit tests passed in run [#46812282950]. (Source: `docs/PROGRESS_TRACKER.md`)
-- **Checks Not Run:** Specific tests verifying per-team 10-match history completeness, opponent strength quantification, or full match-stat coverage against the scope are not documented as run. (Source: `docs/PROGRESS_TRACKER.md`)
+**Test Status:**
+*   Checks Run: Engine tests/lint and offline qualification passed in workflow runs [#46812745460] and [#46812745514] (Cited: `docs/PROGRESS_TRACKER.md`).
+*   Checks Not Run: Full match-stat coverage validation, opponent-strength calculation verification, and automated 10-match history completeness check against the retained artifact.
