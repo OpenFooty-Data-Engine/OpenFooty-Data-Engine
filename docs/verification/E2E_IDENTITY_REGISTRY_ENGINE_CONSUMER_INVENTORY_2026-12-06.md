@@ -7,11 +7,10 @@
 ## 1. Core Identity Concepts
 
 ### 1.1 Engine Legacy/Source-Facing IDs
-The Engine's primary team identifiers are **legacy/source-facing IDs**. These are not provider-native IDs, nor are they the proposed canonical UUIDs. They are generated deterministically by the Engine's adapters to ensure stable, reproducible references to source teams within the Engine's own data model.
+The Engine's primary team identifiers are **legacy/source-facing IDs**. These are generated deterministically by the Engine's adapters to ensure stable, reproducible references to source teams within the Engine's own data model.
 
 - **Generation Function:** `src/openfooty/adapters/openfootball.py::_stable_id`
-- **Input Parameters:** `namespace` (e.g., `"openfootball:team"`), `country` (e.g., `"England"`), `team_name` (e.g., `"Arsenal"`)
-- **Output:** A stable, non-UUID string identifier (e.g., `"openfootball:team:England:Arsenal"`).
+- **Output:** A stable, non-UUID string identifier in the format `openfootball:team:<20-hex-digest>`.
 - **Scope:** This ID is scoped to the Engine's internal CSV datasets (`teams.csv`, `fixtures.csv`). It is **not** a provider-native ID and should not be used as a cross-provider canonical identifier.
 
 **Evidence:**
@@ -30,13 +29,13 @@ Provider-native IDs are retained as observation fields in the Engine's datasets.
 - **OpenLigaDB:** The provider-native team IDs are `team1_id` and `team2_id` in the `provider_match_observations.csv` file. These are treated as raw observation data.
 
 **Evidence:**
-- Evidence: `docs/SOURCE_REGISTER.md:140-144`
-- Excerpt: `OpenLigaDB team ID 356: Issue [#171](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171) remains open. Six La Liga rows and eight UCL match-detail rows remain identity-quarantined; no global remap or provider-record rewrite is permitted without direct maintainer clarification or independently reproducible provider-side history.`
+- Evidence: `docs/SOURCE_REGISTER.md:138-144`
+- Excerpt: `Implementation: `openfooty collect-openligadb` polls the documented season catalogue and result-type catalogue, then checks one current-group last-change marker per available league per run. It writes provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never creates canonical team/fixture IDs or writes `fixtures.csv` or `results.csv`.`
 
 ## 2. Engine Identity Registry Components
 
 ### 2.1 `schemas.py::SCHEMAS`
-This module defines the schema for the Engine's identity registry. It is a read-only definition and does not perform validation or writes.
+This module defines the schema for the Engine's identity registry. It is a read-only definition and **does not contain `canonical_teams` or `team_source_links`**.
 
 - **Status:** Schema definition only.
 - **Function:** Defines the structure of the registry's tables and their relationships.
@@ -45,7 +44,7 @@ This module defines the schema for the Engine's identity registry. It is a read-
 This class is responsible for the storage and retrieval of the Engine's CSV datasets, including the identity registry.
 
 - **Status:** Storage and retrieval layer.
-- **Function:** Handles schema validation, transaction writes, and data persistence for the Engine's datasets.
+- **Function:** Handles generic CSV storage, validation, and transactions for the Engine's datasets.
 
 **Evidence:**
 - Evidence: `docs/PROGRESS_TRACKER.md:2 December 2026 — offline fixture review packet expanded`
@@ -55,7 +54,7 @@ This class is responsible for the storage and retrieval of the Engine's CSV data
 This module defines the natural key for teams, which is used for identity resolution and deduplication.
 
 - **Status:** Identity resolution logic.
-- **Function:** Defines the criteria for identifying a unique team across different sources and seasons.
+- **Function:** Defines the criteria for identifying a unique team across different sources and seasons, **deduplicating by `team_id` and NOT mapping cross-provider identities**.
 
 ### 2.4 `prediction_canonical_snapshot.py`
 This module validates the existing v6 `teams.csv`/`fixtures.csv` ID references. Despite its module name, it does not validate the proposed opaque UUID registry.
@@ -87,7 +86,7 @@ This document outlines the design for a future provider-neutral registry. It exp
 
 ## 4. App Integration Status
 
-The prediction app is a **read-only consumer** of the Engine's data. The app does not currently consume the proposed canonical UUID registry. The Engine's legacy IDs are the current source of truth for the app's fixture and team references. A future adapter will be required to map the Engine's legacy IDs to the proposed canonical UUIDs.
+The prediction app is a **read-only consumer** of the Engine's data. The app uses its own canonical ID namespace, and the Engine's legacy IDs are **NOT** the app source of truth. The v2 picker is **not** wire-compatible with Engine v6.
 
 **Evidence:**
 - Evidence: `docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md`
