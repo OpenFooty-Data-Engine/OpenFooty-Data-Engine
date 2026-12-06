@@ -1,0 +1,101 @@
+name: Goal API History Probe
+
+on:
+  workflow_dispatch:
+    inputs: {}
+  # Removed scheduled triggers as per instructions
+
+concurrency:
+  group: goal-api-history-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run Goal API History Probe
+        id: probe_run
+        run: | 
+          set -e
+          if [ -z "$GOAL_API_KEY" ]; then
+            echo "Error: GOAL_API_KEY environment variable is not set."
+            exit 1
+          fi
+          
+          # Execute probe logic in a Python heredoc
+          python3 - <<EOF
+import os
+from pathlib import Path
+from openfooty.goal_api_history_probe import probe_goal_api_history
+from openfooty.goal_api_fixture_collection import REQUEST_GAP_SECONDS
+
+# Candidate context
+CANDIDATE_CONTEXT = {
+    "team_home": "Everton",
+    "team_away": "Fulham",
+    "fixture_id": "cmu74jmj3p3u8qu07wiaw9f4i",
+    "kickoff": "2026-12-06T14:00:00Z",
+    "competition": "Premier League 2026-27"
+}
+
+output_dir = Path('data/goal_api_trials/history_probe') / os.environ['GITHUB_RUN_ID']
+output_dir.mkdir(parents=True, exist_ok=True)
+
+# Call probe function
+probe_result = probe_goal_api_history(
+    api_key=os.environ['GOAL_API_KEY'],
+    home_id='cmr7hvaw43yv8rx0660amc6is',
+    away_id='cmr7hvaw63yvarx06ut7n85z0',
+    default_gap=REQUEST_GAP_SECONDS,
+    context=CANDIDATE_CONTEXT
+)
+
+# Write report.json
+report_path = output_dir / 'report.json'
+report_data = {
+    "results": probe_result,
+    "manifest": {
+        "stopped": str(probe_result.get('stopped', False)).lower(),
+        "stop_reason": probe_result.get('stop_reason', 'Completed successfully')
+    },
+    "candidate_context": CANDIDATE_CONTEXT
+}
+
+import json
+with open(report_path, 'w') as f:
+    json.dump(report_data, f, indent=2)
+
+# Print non-secret summary
+print(f"Summary: Probe completed. Stopped: {probe_result.get('stopped', False)}")
+
+# Set GITHUB_OUTPUT
+print(f":set-output name=stopped::{str(probe_result.get('stopped', False)).lower()}")
+EOF
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal-api-history-probe-output
+          path: data/goal_api_trials/history_probe/
+          retention-days: 90
+
+      - name: Fail if probe stopped
+        if: steps.probe_run.outputs.stopped == 'true'
+        run: | 
+          echo "Probe reported stopped=true. Failing workflow as required."
+          exit 1
