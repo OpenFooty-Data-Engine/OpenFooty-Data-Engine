@@ -2,71 +2,92 @@ name: Goal API History Probe
 
 on:
   workflow_dispatch:
-    inputs:
-      home_team_id:
-        description: 'Home Team ID'
-        required: true
-        type: 'number'
-      away_team_id:
-        description: 'Away Team ID'
-        required: true
-        type: 'number'
-      output_dir:
-        description: 'Output directory path'
-        required: true
-        type: 'string'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goal-api-history-probe
+  cancel-in-progress: false
 
 jobs:
-  probe_history:
+  probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.12"
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt # Assuming requirements.txt exists and includes necessary packages
+      - name: Install project dependencies
+        run: python -m pip install -e ".[dev]"
 
-      - name: Run Goal API History Probe
+      - name: Run four-request GOAL API history probe
         id: probe
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
-        run: | 
+        run: |
+          set -euo pipefail
+          if [ -z "${GOAL_API_KEY:-}" ]; then
+            echo "::error::GOAL_API_KEY secret is not configured."
+            exit 1
+          fi
           python - <<'PY'
-import os
-import json
-from pathlib import Path
-from openfooty.goal_api_history_probe import probe_goal_api_history
-from openfooty.goal_api_fixture_collection import REQUEST_GAP_SECONDS
+          import json
+          import os
+          from pathlib import Path
 
-HOME_TEAM_ID = ${{ github.event.inputs.home_team_id }}
-AWAY_TEAM_ID = ${{ github.event.inputs.away_team_id }}
-OUTPUT_DIR = Path('${{ github.event.inputs.output_dir }}')
+          from openfooty.goal_api_fixture_collection import REQUEST_GAP_SECONDS
+          from openfooty.goal_api_history_probe import probe_goal_api_history
 
-output_dir = OUTPUT_DIR
+          output_dir = Path("data/goal_api_trials/history_probe") / os.environ["GITHUB_RUN_ID"]
+          output_dir.mkdir(parents=True, exist_ok=True)
 
-# Execute the real probe function
-report = probe_goal_api_history(
-    api_key=os.environ['GOAL_API_KEY'], 
-    output=output_dir, 
-    home_team_id=HOME_TEAM_ID, 
-    away_team_id=AWAY_TEAM_ID, 
-    gap=REQUEST_GAP_SECONDS
-)
+          report = probe_goal_api_history(
+              api_key=os.environ["GOAL_API_KEY"],
+              output=output_dir,
+              home_team_id="cmr7hvaw43yv8rx0660amc6is",
+              away_team_id="cmr7hvaw63yvarx06ut7n85z0",
+              gap=REQUEST_GAP_SECONDS,
+          )
+          report["candidate_context"] = {
+              "fixture": "Everton vs Fulham",
+              "provider_fixture_id": "cmu74jmj3p3u8qu07wiaw9f4i",
+              "kickoff_utc": "2026-12-06T14:00:00Z",
+              "competition": "Premier League",
+              "season": "2026-27",
+          }
 
-# Add candidate context to report
-report['candidate_context'] = 'Manual dispatch via workflow_dispatch for PR #1250 fix'
+          report_path = output_dir / "report.json"
+          with report_path.open("w", encoding="utf-8") as handle:
+              json.dump(report, handle, indent=2, ensure_ascii=False, sort_keys=True)
 
-# Dump the actual returned report to a file
-report_path = output_dir / 'probe_report.json'
-with open(report_path, 'w') as f:
-    json.dump(report, f, indent=2)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write(f"stopped={str(bool(report.get('stopped'))).lower()}\n")
 
-# Set 'stopped' output using GITHUB_OUTPUT environment variable
-with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-    f.write('stopped=' + str(report['stopped']).lower() + '\n')
-PY
+          print(json.dumps({
+              "requests": report.get("requests"),
+              "result_count": len(report.get("results", [])),
+              "stopped": report.get("stopped"),
+              "stop_reason": report.get("stop_reason"),
+          }, sort_keys=True))
+          PY
+
+      - name: Upload raw responses and probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal-api-history-probe-${{ github.run_id }}
+          path: data/goal_api_trials/history_probe/${{ github.run_id }}/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Fail if the probe stopped early
+        if: steps.probe.outputs.stopped == 'true'
+        run: |
+          echo "::error::GOAL API history probe stopped before all four requests completed."
+          exit 1
