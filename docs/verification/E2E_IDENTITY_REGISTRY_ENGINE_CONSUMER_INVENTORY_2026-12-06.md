@@ -47,7 +47,7 @@ This is a generic CSV persistence layer, not an identity-registry store.
 - **Functions:** `read`, `write`, `write_many_atomic`, `append`, and `upsert` operate on datasets described by `SCHEMAS`; they do not create canonical UUID identities or provider links.
 
 ### 2.3 `src/openfooty/promotion.py`
-Promotion validates staged dataset rows and uses the existing dataset key map. For `teams`, `validate_promotion_batch` and `promote_staged_observations` key records by `team_id`. This is legacy dataset deduplication, not cross-provider identity resolution or canonical mapping.
+Promotion validates staged dataset rows and uses the existing dataset key map. For `teams`, `validate_promotion_batch` and `promote_staged_observations` key records by `team_id`. This is legacy dataset deduplication by `team_id` and does not map cross-provider identities.
 
 - **Status:** Staged-observation promotion guard.
 - **Function:** Checks the existing dataset natural keys and promotion eligibility; it does not link provider-native IDs across sources.
@@ -84,7 +84,7 @@ This document outlines the design for a future provider-neutral registry. It exp
 
 ## 4. App Integration Status
 
-The prediction app is a **read-only consumer** of the Engine's data. The app uses its own canonical ID namespace, and the Engine's legacy IDs are **NOT** the app source of truth. The v2 picker is **not** wire-compatible with Engine v6.
+The prediction app is a **read-only consumer** of the Engine's data. The app uses its own canonical ID namespace, and the Engine's legacy IDs are **NOT** the app source of truth. The Engine-to-app bridge is missing, and the v2 picker is **not** wire-compatible with Engine v6.
 
 **Evidence:**
 - Evidence: `docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md`
