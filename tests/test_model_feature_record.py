@@ -339,3 +339,23 @@ def test_availability_impact_requires_validation_and_calibration():
     })
     with pytest.raises(ValueError, match="without validation metadata"):
         _build(availability=availability)
+
+
+def test_original_component_weights_are_preserved():
+    record = _build()
+    assert record["components"]["recent_form"]["weight_percent"] == 20
+    assert record["components"]["goals_scored"]["weight_percent"] == 10
+    assert record["components"]["goals_conceded"]["weight_percent"] == 10
+    assert record["components"]["home_away"]["weight_percent"] == 10
+    assert record["components"]["strength_of_schedule"]["weight_percent"] == 15
+    assert record["components"]["player_availability"]["weight_percent"] == 5
+    assert record["components"]["tactical_analysis"]["weight_percent"] == 30
+
+
+def test_incomplete_components_disable_prediction_and_training():
+    record = _build(temporal=_temporal(complete=False))
+    assert record["prediction_ready"] is False
+    assert record["prediction_score"] is None
+    assert record["prediction_probabilities"] is None
+    assert record["weights_applied"] is False
+    assert record["missing_component_renormalization_applied"] is False
