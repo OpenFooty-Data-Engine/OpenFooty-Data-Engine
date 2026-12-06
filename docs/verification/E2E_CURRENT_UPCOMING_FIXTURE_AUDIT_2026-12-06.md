@@ -2,9 +2,9 @@
 
 ## Upcoming Fixture Status (As of 2026-12-06)
 
-No genuinely upcoming fixture(s) as of 2026-12-06 can be confirmed from retained evidence. The retained fixture review packet contains 2,916 unique rows, but all remain `selection_ready=false` and require human review.
+For the fixture Millwall FC vs Sheffield United FC (fixture_id `openfootball:fixture:071b0b4702a2656a88f0`, competition `eng-championship`, season `eng-championship:2026-27`, date `2026-12-08`), fixture existence is evidenced by one source (`openfootball_football_json`). However, the status remains `unknown` due to a blank timezone, blank source_record_id, and lack of provider-native ID confirmation. Completed results show Millwall 8 and Sheffield United 6, below the required 10 for full model history sufficiency.
 
-**Candidate Fixture Existence:** Not established for a specific upcoming fixture as of 2026-12-06. The retained packet contains 270 target fixtures from the latest canonical SoS offline build (run #46812832011), but these are blocked/unreviewed.
+**Candidate Fixture Existence:** Existence is evidenced by one source for the specified fixture, but it is not confirmed for general upcoming fixtures as of 2026-12-06. The retained fixture review packet contains 270 target fixtures from the latest canonical SoS offline build (run #46812832011), but these are blocked/unreviewed.
 
 ## Component Family Readiness Assessment
 
