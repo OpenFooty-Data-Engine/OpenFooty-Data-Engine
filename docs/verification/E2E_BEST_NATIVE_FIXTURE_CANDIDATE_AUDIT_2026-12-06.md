@@ -46,3 +46,11 @@ The retained artifact proves one-source fixture existence and preserves the prov
 The GOAL API Everton–Fulham record is the strongest retained candidate for the next single-source probe because it has a true provider fixture ID, provider team IDs, scheduled lifecycle, UTC kickoff, retrieval timestamp and payload hash. It still fails canonical identity admission because source links and a canonical fixture ID are not approved. Its 10-match history and statistics coverage are unknown because the relevant GOAL API endpoints have not been queried. The Millwall–Sheffield United OpenFootball record proves fixture existence from one source, but lacks timezone/native source identity and has only 8/6 retained completed results.
 
 No second provider is required to establish fixture existence. Do not create or approve identity links, ingest records, predict, write the ledger, train, impute missing values, or change model weights as part of this audit.
+
+## 2025/26 history volume update (raw availability only)
+
+The prior-season OpenFootball Championship file `2025-26/en.2.json` (commit `f27dcbef681db2c3195f9def62316ce497278781`, 2026-05-26) contains 44 full-time-score records involving Millwall and 45 involving Sheffield United. This means the candidate has abundant raw history volume in the immediately preceding season, in addition to current-season counts of 8 and 6.
+
+It does **not** change the readiness decision: the OpenFootball source has no native match IDs or declared timezone, and the adapter leaves source_record_id, kickoff_timezone and row record_hash blank. Those records are not eligible for the strict UTC/provenance history window. The current-season file was last updated upstream on 2026-09-22, so the retained 2026-12-06 artifact is stale for current-season results.
+
+GOAL API Everton–Fulham remains the stronger candidate for the next probe because the retained schedule response contains a provider-native fixture ID, provider team IDs, exact UTC kickoff and retrieval/hash evidence. Its team links still require approval, and its history/statistics endpoints remain unprobed.
