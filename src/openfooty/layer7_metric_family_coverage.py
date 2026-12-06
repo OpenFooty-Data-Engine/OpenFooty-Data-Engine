@@ -97,6 +97,10 @@ def _rows(document: dict[str, Any], source_path: str) -> list[dict[str, Any]]:
                 "source_row": index,
             })
 
+    if not isinstance(document, dict):
+        raise ValueError(
+            f"Document at {source_path} is not a dict (type: {type(document).__name__})."
+        )
     if isinstance(document.get("fixtures"), list):
         for index, fixture in enumerate(document["fixtures"]):
             if not isinstance(fixture, dict):
@@ -329,7 +333,6 @@ def main() -> None:
     args = parser.parse_args()
     report = build_audit(args.root)
     args.json_output.parent.mkdir(parents=True, exist_ok=True)
-    args.markdown_output.parent.mkdir(parents=True, exist_ok=True)
     args.json_output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     args.markdown_output.write_text(render_markdown(report), encoding="utf-8")
     if not report["comparison_denominators_match_consolidated_report"]:
