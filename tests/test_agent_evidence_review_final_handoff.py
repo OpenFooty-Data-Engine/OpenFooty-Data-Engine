@@ -58,9 +58,7 @@ class EvidenceReviewHandoffTests(unittest.TestCase):
     def test_open_pr_returns_exact_head_and_pr_number(self):
         expected_sha = "b" * 40
         output = self._run_main(api_result={"state": "open"}, evidence_result=expected_sha)
-        self.assertIn("skip=false", output)
-        self.assertIn("head_sha=" + expected_sha, output)
-        self.assertIn("pr_number=123", output)
+        self.assertEqual(output.splitlines(), ["skip=false", "head_sha=" + expected_sha, "pr_number=123"])
 
     def test_workflow_finalizer_uses_pr_number_and_skips_stale_handoffs(self):
         workflow = (
