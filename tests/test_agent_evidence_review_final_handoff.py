@@ -15,7 +15,7 @@ class EvidenceReviewHandoffTests(unittest.TestCase):
             env = {
                 "ROLE_MODE": "evidence",
                 "HEAD_SHA": "a" * 40,
-                "PR_NUMBER": "123",
+                "PR_NUMBER": "" if resolve_error is not None else "123",
                 "GITHUB_OUTPUT": str(output),
                 "TRIGGER_WORKFLOW": "Tests",
                 "AUDIT_CONCLUSION": "success",
