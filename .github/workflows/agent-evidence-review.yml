@@ -157,6 +157,16 @@ jobs:
               core.setFailed("Independent Auditor has not approved this exact SHA; merge gate was not dispatched.");
               return;
             }
+            // Recheck immediately before dispatch: the PR may have closed or
+            // advanced while the auditor approval was being polled.
+            const latestResponse = await github.rest.pulls.get({
+              owner, repo, pull_number: prNumber
+            });
+            const latestPr = latestResponse.data;
+            if (latestPr.state !== "open" || latestPr.head?.sha !== sha) {
+              core.notice("PR closed or advanced during auditor wait; skipping stale merge handoff.");
+              return;
+            }
             await github.rest.actions.createWorkflowDispatch({
               owner, repo,
               workflow_id: "agent-eligible-auto-merge.yml",
