@@ -89,3 +89,40 @@ def test_laliga_hypermotion_is_not_collapsed_into_top_flight():
     assert key == "datasportsapi:1065000"
     assert competition == "LaLiga Hypermotion"
     assert competition != "La Liga"
+
+
+def test_malformed_report_shape_raises_error():
+    document = {
+        "fixture": {"competition": "Test", "provider_event_id": "1"},
+        "comparisons": [
+            {"metric_key": "test_metric"},
+        ],
+    }
+    try:
+        _rows(document, "malformed.json")
+        assert False, "Expected ValueError for malformed report shape"
+    except ValueError as e:
+        assert "missing required comparison status field" in str(e)
+
+
+def test_invalid_metric_row_raises_error():
+    document = {
+        "fixture": {"competition": "Test", "provider_event_id": "1"},
+        "comparisons": [
+            {"match": "EXACT"},
+        ],
+    }
+    try:
+        _rows(document, "invalid_metric.json")
+        assert False, "Expected ValueError for invalid metric row"
+    except ValueError as e:
+        assert "no metric key" in str(e)
+
+
+def test_empty_input_report_is_supported():
+    document = {
+        "fixture": {"competition": "Test", "provider_event_id": "1"},
+        "comparisons": [],
+    }
+    rows = _rows(document, "empty.json")
+    assert len(rows) == 0

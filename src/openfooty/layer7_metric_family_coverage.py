@@ -80,6 +80,10 @@ def _rows(document: dict[str, Any], source_path: str) -> list[dict[str, Any]]:
                 or row.get("result")
                 or row.get("status")
             )
+            if status_value is None:
+                raise ValueError(
+                    f"Row {index} in {source_path} is missing required comparison status field."
+                )
             output.append({
                 "fixture_key": key,
                 "competition": competition,
