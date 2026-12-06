@@ -16,7 +16,7 @@ def probe_goal_api_history(api_key: str, output: Path, home_team_id: str, away_t
         f"/teams/{away_team_id}/statistics"
     ]
     
-    results: List[tuple[str, dict[str, Any]]] = []
+    results: List[Dict[str, Any]] = []
     
     for path in paths_to_check:
         if client.stopped:
@@ -27,13 +27,17 @@ def probe_goal_api_history(api_key: str, output: Path, home_team_id: str, away_t
         if response is None:
             break
         
-        # Report data type/keys if not a list, otherwise count list items
-        if isinstance(response.get('data'), list):
-            data_summary = f"List of {len(response['data'])} items"
-        else:
-            data_summary = f"Type: {type(response.get('data')).__name__}, Keys: {list(response.get('data', {}).keys())}"
-            
-        results.append((path, {"data": response.get('data'), "summary": data_summary}))
+        data = response.get('data')
+        top_level_keys = sorted(list(data.keys())) if isinstance(data, dict) else []
+        data_type = type(data).__name__ if data is not None else "missing"
+        data_count = len(data) if isinstance(data, (list, dict)) else None
+
+        results.append({
+            "path": path,
+            "top_level_keys": top_level_keys,
+            "data_type": data_type,
+            "data_count": data_count
+        })
 
     return {
         "results": results,
