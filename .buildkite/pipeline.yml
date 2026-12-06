@@ -1,0 +1,11 @@
+agents:
+  queue: "linux-small"
+
+image: "python:3.12-slim"
+
+steps:
+  - label: ":python: Pytest + Ruff"
+    command: "python scripts/run_buildkite_ci.py"
+    timeout_in_minutes: 30
+    artifact_paths:
+      - "ci-reports/buildkite-ci-report.json"
