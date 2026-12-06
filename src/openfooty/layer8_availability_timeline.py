@@ -17,9 +17,11 @@ KNOWN_STATUS_CODES = VALID_STATUSES
 CHANCE_VALUES = VALID_CHANCES
 
 
-def _parse_utc(value: str | None) -> datetime | None:
-    if not value:
+def _parse_utc(value: Any) -> datetime | None:
+    if value is None or value == "":
         return None
+    if isinstance(value, bool) or not isinstance(value, str):
+        raise ValueError(f"Timestamp must be a string: {value!r}")
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if parsed.tzinfo is None:
         raise ValueError(f"Timestamp must include a timezone: {value}")
@@ -44,16 +46,26 @@ def build_availability_timeline(
         path = Path(item)
         snapshot, file_sha256 = _read_snapshot(path)
         retrieved_at = snapshot.get("retrieved_at_utc")
-        retrieved_dt = _parse_utc(retrieved_at)
+        try:
+            retrieved_dt = _parse_utc(retrieved_at)
+        except ValueError as err:
+            raise ValueError(f"Invalid retrieved_at_utc in {path}: {err}") from err
         if retrieved_dt is None:
             raise ValueError(f"Missing retrieved_at_utc in {path}")
         if not isinstance(snapshot.get("players"), list):
             raise ValueError(f"Missing players array in {path}")
         loaded.append((path, snapshot, file_sha256, retrieved_dt))
 
-    loaded.sort(key=lambda row: row[3])
     if not loaded:
         raise ValueError("At least one retained snapshot is required")
+
+    loaded.sort(
+        key=lambda row: (
+            row[3],
+            str(row[1].get("snapshot_id") or ""),
+            str(row[0]),
+        )
+    )
 
     timeline: dict[str, list[dict[str, Any]]] = {}
     snapshot_manifest: list[dict[str, Any]] = []
@@ -67,11 +79,18 @@ def build_availability_timeline(
     invalid_chance_total = 0
     unknown_status_total: dict[str, int] = {}
     player_record_count = 0
+    valid_snapshot_players: list[dict[str, dict[str, Any]]] = []
 
     for path, snapshot, file_sha256, retrieved_dt in loaded:
         seen_ids: set[str] = set()
-        snapshot_id = str(snapshot.get("snapshot_id") or snapshot["retrieved_at_utc"])
+        raw_snapshot_id = snapshot.get("snapshot_id")
+        if raw_snapshot_id is not None and not isinstance(raw_snapshot_id, bool) and str(raw_snapshot_id).strip():
+            snapshot_id = str(raw_snapshot_id)
+        else:
+            snapshot_id = str(snapshot["retrieved_at_utc"])
+
         players = snapshot["players"]
+        valid_players_map: dict[str, dict[str, Any]] = {}
         missing_news = 0
         future_news = 0
         invalid_news = 0
@@ -81,15 +100,24 @@ def build_availability_timeline(
         unknown_statuses: dict[str, int] = {}
         invalid_chance = 0
         for index, player in enumerate(players):
+            if not isinstance(player, dict):
+                validation_errors.append(f"malformed_player_row:{path.name}:{index}")
+                continue
+
             element_id = player.get("element_id")
             if element_id is None:
                 validation_errors.append(f"missing_element_id:{path.name}:{index}")
                 continue
+            if isinstance(element_id, bool) or not isinstance(element_id, (int, str)):
+                validation_errors.append(f"invalid_element_id:{path.name}:{index}")
+                continue
+
             player_id = str(element_id)
             if player_id in seen_ids:
                 validation_errors.append(f"duplicate_element_id:{path.name}:{player_id}")
                 continue
             seen_ids.add(player_id)
+            valid_players_map[player_id] = player
 
             status = player.get("status")
             if status not in KNOWN_STATUS_CODES:
@@ -104,7 +132,7 @@ def build_availability_timeline(
                 value = player.get(field)
                 if value is None:
                     missing_chance += 1
-                elif not isinstance(value, int) or value not in CHANCE_VALUES:
+                elif isinstance(value, bool) or not isinstance(value, int) or value not in CHANCE_VALUES:
                     invalid_chance += 1
                     validation_errors.append(
                         f"invalid_{field}:{path.name}:{player_id}"
@@ -152,8 +180,12 @@ def build_availability_timeline(
             timeline.setdefault(player_id, []).append(event)
             player_record_count += 1
 
+        valid_snapshot_players.append(valid_players_map)
         missing_news_total += missing_news
         future_news_total += future_news
+        team_summaries = snapshot.get("team_summaries")
+        team_count = len(team_summaries) if isinstance(team_summaries, list) else 0
+
         snapshot_manifest.append(
             {
                 "snapshot_id": snapshot_id,
@@ -162,7 +194,7 @@ def build_availability_timeline(
                 "snapshot_sha256": snapshot.get("snapshot_sha256"),
                 "payload_sha256": snapshot.get("payload_sha256"),
                 "file_sha256": file_sha256,
-                "team_count": len(snapshot.get("team_summaries", [])),
+                "team_count": team_count,
                 "player_count": len(players),
                 "missing_news_timestamp_count": missing_news,
                 "future_news_timestamp_count": future_news,
@@ -184,16 +216,8 @@ def build_availability_timeline(
     for index in range(1, len(loaded)):
         previous = loaded[index - 1][1]
         current = loaded[index][1]
-        previous_players = {
-            str(row["element_id"]): row
-            for row in previous["players"]
-            if row.get("element_id") is not None
-        }
-        current_players = {
-            str(row["element_id"]): row
-            for row in current["players"]
-            if row.get("element_id") is not None
-        }
+        previous_players = valid_snapshot_players[index - 1]
+        current_players = valid_snapshot_players[index]
         matched_ids = previous_players.keys() & current_players.keys()
         status_changes = 0
         this_chance_changes = 0
