@@ -17,6 +17,7 @@
 ### 2.1 Fixture Record
 - **Source URL:** https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json
 - **Source Fixture ID:** openfootball:fixture:a614ad212f9d8e049c8f
+- **Source Fixture Record SHA256:** be1f15ab459c8b652fe4ea1be0fb47fa4c9e1b43d3df5c8d1f5441d528aaa585
 - **Raw Payload SHA256:** bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2
 - **Artifact ID:** 15913916175
 - **Run ID:** 47475391545
