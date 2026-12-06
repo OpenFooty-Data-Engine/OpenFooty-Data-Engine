@@ -359,3 +359,45 @@ def test_incomplete_components_disable_prediction_and_training():
     assert record["prediction_probabilities"] is None
     assert record["weights_applied"] is False
     assert record["missing_component_renormalization_applied"] is False
+
+
+def test_older_season_fallback_is_rejected_for_temporal():
+    temporal = _temporal()
+    temporal["history_policy"]["older_season_fallback"] = True
+    with pytest.raises(ValueError, match="older-season fallback"):
+        _build(temporal=temporal)
+
+
+def test_older_season_fallback_is_rejected_for_strength():
+    strength = _strength()
+    strength["history_policy"]["older_season_fallback"] = True
+    with pytest.raises(ValueError, match="older-season fallback"):
+        _build(strength=strength)
+
+
+def test_older_season_fallback_is_rejected_for_tactical():
+    tactical = _tactical()
+    tactical["history_policy"]["older_season_fallback"] = True
+    with pytest.raises(ValueError, match="older-season fallback"):
+        _build(tactical=tactical)
+
+
+def test_target_fixtures_current_season_only_is_rejected_for_temporal():
+    temporal = _temporal()
+    temporal["history_policy"]["target_fixtures_current_season_only"] = False
+    with pytest.raises(ValueError, match="does not restrict targets to current season"):
+        _build(temporal=temporal)
+
+
+def test_target_fixtures_current_season_only_is_rejected_for_strength():
+    strength = _strength()
+    strength["history_policy"]["target_fixtures_current_season_only"] = False
+    with pytest.raises(ValueError, match="does not restrict targets to current season"):
+        _build(strength=strength)
+
+
+def test_target_fixtures_current_season_only_is_rejected_for_tactical():
+    tactical = _tactical()
+    tactical["history_policy"]["target_fixtures_current_season_only"] = False
+    with pytest.raises(ValueError, match="does not restrict targets to current season"):
+        _build(tactical=tactical)
