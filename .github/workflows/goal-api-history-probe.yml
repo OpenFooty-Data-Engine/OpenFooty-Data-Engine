@@ -1,0 +1,72 @@
+name: Goal API History Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      home_team_id:
+        description: 'Home Team ID'
+        required: true
+        type: 'number'
+      away_team_id:
+        description: 'Away Team ID'
+        required: true
+        type: 'number'
+      output_dir:
+        description: 'Output directory path'
+        required: true
+        type: 'string'
+
+jobs:
+  probe_history:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt # Assuming requirements.txt exists and includes necessary packages
+
+      - name: Run Goal API History Probe
+        id: probe
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: | 
+          python - <<'PY'
+import os
+import json
+from pathlib import Path
+from openfooty.goal_api_history_probe import probe_goal_api_history
+from openfooty.goal_api_fixture_collection import REQUEST_GAP_SECONDS
+
+HOME_TEAM_ID = ${{ github.event.inputs.home_team_id }}
+AWAY_TEAM_ID = ${{ github.event.inputs.away_team_id }}
+OUTPUT_DIR = Path('${{ github.event.inputs.output_dir }}')
+
+output_dir = OUTPUT_DIR
+
+# Execute the real probe function
+report = probe_goal_api_history(
+    api_key=os.environ['GOAL_API_KEY'], 
+    output=output_dir, 
+    home_team_id=HOME_TEAM_ID, 
+    away_team_id=AWAY_TEAM_ID, 
+    gap=REQUEST_GAP_SECONDS
+)
+
+# Add candidate context to report
+report['candidate_context'] = 'Manual dispatch via workflow_dispatch for PR #1250 fix'
+
+# Dump the actual returned report to a file
+report_path = output_dir / 'probe_report.json'
+with open(report_path, 'w') as f:
+    json.dump(report, f, indent=2)
+
+# Set 'stopped' output using GITHUB_OUTPUT environment variable
+with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+    f.write('stopped=' + str(report['stopped']).lower() + '\n')
+PY
