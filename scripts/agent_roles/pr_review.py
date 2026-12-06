@@ -195,8 +195,8 @@ def load_reconnaissance(expected_sha):
     }
 
 def audit(number,sha):
-    reconnaissance = load_reconnaissance(sha)
     pr,files,checks,sha=stable_snapshot(number,sha)
+    reconnaissance = load_reconnaissance(sha)
     paths=[x.get('filename','') for x in files]
     findings=changed_path_findings(paths)
     if any(not x.get('patch') for x in files):
@@ -251,8 +251,8 @@ def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     return latest.get('conclusion') or latest.get('status') or 'unknown'
 
 def evidence(number,sha,trigger_workflow,event_conclusion):
-    reconnaissance = load_reconnaissance(sha)
     pr,files,checks,sha=stable_snapshot(number,sha)
+    reconnaissance = load_reconnaissance(sha)
     audit_conclusion=resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
     deadline=time.monotonic()+480
     while True:
