@@ -113,7 +113,9 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(profile, dict):
             raise PredictionContractV2Error(f"{side} team profile must be an object or null")
         matches = profile.get("recent_matches")
-        count = profile.get("history_match_count")
+        count = profile.get(
+            "history_match_count"
+        )
         complete = profile.get("history_complete")
         if (
             profile.get("profile_version") != "openfooty-canonical-team-history-profile-v1"
@@ -140,7 +142,9 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         if any(left >= right for left, right in zip(kickoffs, kickoffs[1:])):
             raise PredictionContractV2Error(f"{side} team history must be strictly oldest-to-newest")
 
-    if response.get("response_status") != "DATA_AVAILABLE":
+    if response.get(
+        "response_status"
+    ) != "DATA_AVAILABLE":
         if fixture is not None or selection_ready or action_ready:
             raise PredictionContractV2Error("non-available response cannot expose a ready fixture")
     return {"valid": True, "contract_version": "openfooty-prediction-data-v2"}
