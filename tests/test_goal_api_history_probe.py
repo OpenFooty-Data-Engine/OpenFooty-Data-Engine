@@ -87,6 +87,52 @@ def test_history_probe_makes_four_ordered_calls_and_retains_hashes(tmp_path):
     assert "test-secret" not in json.dumps(report)
 
 
+def test_history_probe_handles_various_json_payloads(tmp_path):
+    headers = {
+        "X-RateLimit-Limit": "60",
+        "X-RateLimit-Remaining": "56",
+        "X-RateLimit-Reset": "1234",
+    }
+    # Payloads: {'data':'text'}, {'data':42}, {'other':'missing'}, {'data':None}
+    responses = [
+        FakeResponse(json.dumps({"data": "text"}), headers=headers),
+        FakeResponse(json.dumps({"data": 42}), headers=headers),
+        FakeResponse(json.dumps({"other": "missing"}), headers=headers),
+        FakeResponse(json.dumps({"data": None}), headers=headers),
+    ]
+    calls = []
+    report = probe_goal_api_history(
+        "test-secret",
+        tmp_path,
+        "home-id",
+        "away-id",
+        opener=make_opener(responses, calls),
+        sleep=lambda _: None,
+        gap=0,
+    )
+
+    assert len(calls) == 4
+    assert report["requests"] == 4
+    assert report["stopped"] is False
+    assert report["stop_reason"] is None
+    assert len(report["results"]) == 4
+    
+    # Assertions based on required data_type and data_count
+    # 1. {'data':'text'} -> str, count=None (or 1 if string length is counted, but requirement implies None for non-list/dict structure or specific handling)
+    # Based on previous test structure, we expect specific types/counts.
+    # For 'text', data_type should be 'str'. Data count for a string payload is typically None in this context.
+    assert report["results"][0]["data_type"] == "str" and report["results"][0]["data_count"] is None
+    
+    # 2. {'data':42} -> int, count=None (or 1 if scalar is counted)
+    assert report["results"][1]["data_type"] == "int" and report["results"][1]["data_count"] is None
+    
+    # 3. {'other':'missing'} -> missing, count=None
+    assert report["results"][2]["data_type"] == "missing" and report["results"][2]["data_count"] is None
+    
+    # 4. {'data':None} -> missing, count=None
+    assert report["results"][3]["data_type"] == "missing" and report["results"][3]["data_count"] is None
+
+
 def test_history_probe_stops_after_http_429(tmp_path):
     calls = []
     url = "https://api.goal-api.com/v1/teams/home-id/results"
