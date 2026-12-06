@@ -1,30 +1,30 @@
 # E2E History Window Policy Audit (2026-12-06)
 
-## Policy Alignment Check
+## Binding scope
 
-1. **Agreed Model Requirement:** 10 most recent completed matches per team (Newest 5 @ 60%, Previous 5 @ 40%).
-2. **Implementation Check (src/openfooty/model_feature_record.py):** The code enforces `target_fixtures_current_season_only=True` and `older_season_fallback=False` (see src/openfooty/model_feature_record.py:297-299).
-3. **Project Scope Check (PROJECT_GUIDELINES.md & config/project_scope.json):** The binding policy mandates collection and use of **the current season and immediately preceding season only** (PROJECT_GUIDELINES.md:Binding season scope).
+PROJECT_GUIDELINES.md (Binding season scope, 25 November 2026) and config/project_scope.json define:
+- Target fixtures for selection are from the current season.
+- Active collection and model inputs may use the current season and the immediately preceding season only (maximum two active seasons).
+- The model form window remains the ten most recent eligible completed matches per team; the latest five carry 60% and the preceding five 40%.
+- Records older than the immediately preceding season must not be retrieved or used to extend the history window. If the two-season scope does not provide ten eligible matches, preserve the shortfall; do not impute or silently reach further back.
 
-**Conclusion:** The current implementation is a direct and compliant enforcement of the binding project-owner policy; the current-season-only restriction is not an unapproved extra gate but a necessary constraint derived from the two-season scope.
+## Code interpretation
 
-## Cross-Season Acceptance Criteria (For Future Safe Expansion)
+src/openfooty/model_feature_record.py validates declared history-policy fields:
+- target_fixtures_current_season_only=true means the target fixture itself must belong to the current season. It does not mean historical matches must all be from the current season.
+- older_season_fallback=false prevents extending beyond the permitted previous-season boundary; it must not be interpreted as forbidding the immediately preceding season.
 
-If cross-season acceptance beyond the current/previous two seasons were ever required, the following criteria must be met to preserve invariants and policy integrity:
+The feature-record validator checks these policy declarations and strict pre-kickoff chronology. It does not, by itself, prove that every upstream temporal, strength-of-schedule and tactical collector actually includes valid previous-season rows. That requires source-builder-level verification and tests.
 
-*   **Team Identity:** Same canonical team identity across seasons.
-*   **Competition Continuity:** Match belongs to a continuous competition structure.
-*   **Result Verification:** Completed, verified result present in source evidence.
-*   **Fixture Identity:** Unique native fixture identity preserved.
-*   **Chronology:** Strict pre-target-kickoff chronology maintained.
-*   **Provenance/Freshness:** Source provenance and freshness metadata intact.
-*   **Integrity:** No duplicate rows introduced.
-*   **Weighting Preservation:** Latest-5/Previous-5 weighting (60%/40%) must be strictly maintained; no modification to the 10-match window is permitted.
+## Required upstream verification
 
-## Impact and Testing
+1. Confirm the temporal builder selects the ten most recent completed matches across the current and immediately preceding seasons, in strict pre-target-kickoff order.
+2. Confirm strength-of-schedule uses opponent strength as of each historical match kickoff and respects the same two-season boundary.
+3. Confirm tactical features use comparable, correctly scoped history and preserve missingness when the two-season scope is insufficient.
+4. Confirm home/away venue history does not silently expand beyond the same two-season scope.
+5. Add tests where current-season rows are fewer than ten but previous-season rows complete the ten-match window; add a separate case where the two-season scope still has fewer than ten and the shortfall remains explicit.
+6. Preserve exact competition-season IDs, source provenance, retrieval timestamps, unique provider-native fixture identities and the 60/40 recency split.
 
-*   **Current Candidates:** All current candidates must adhere to the two-season scope as defined in config/project_scope.json.
-*   **Tests Needed:** New tests must verify that feature generation correctly handles the `older_season_fallback=False` constraint, ensuring no data is silently imputed or extended beyond the two-season window (e.g., testing a team with <10 matches in the two-season scope results in a preserved shortfall, as per PROJECT_GUIDELINES.md:Model form window).
+## Conclusion
 
-**Citation:** Implementation code enforces scope: src/openfooty/model_feature_record.py:297-299.
-**Citation:** Policy confirmation: PROJECT_GUIDELINES.md:Binding season scope.
+The binding policy is not current-season-only history. It is current-season target fixtures with historical inputs drawn from the current plus immediately preceding season only. The code flags quoted above are not sufficient proof of previous-season inclusion; upstream feature builders must be audited before declaring the two-season history path complete. No policy, data, model weight, prediction or training changes were made.
