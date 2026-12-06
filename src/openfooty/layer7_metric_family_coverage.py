@@ -73,6 +73,10 @@ def _rows(document: dict[str, Any], source_path: str) -> list[dict[str, Any]]:
     def add(fixture: dict[str, Any], rows: list[dict[str, Any]], prefix: str) -> None:
         key, competition = _fixture_identity(fixture, f"{source_path}:{prefix}")
         for index, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise ValueError(
+                    f"Row {index} in {source_path} is not a dict (type: {type(row).__name__})."
+                )
             metric = _metric(row)
             status_value = (
                 row.get("match")
@@ -95,6 +99,10 @@ def _rows(document: dict[str, Any], source_path: str) -> list[dict[str, Any]]:
 
     if isinstance(document.get("fixtures"), list):
         for index, fixture in enumerate(document["fixtures"]):
+            if not isinstance(fixture, dict):
+                raise ValueError(
+                    f"Fixture {index} in {source_path} is not a dict (type: {type(fixture).__name__})."
+                )
             rows = fixture.get("metrics") or fixture.get("comparisons") or []
             add(fixture, rows, str(index))
     elif isinstance(document.get("field_mappings"), list):
