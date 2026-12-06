@@ -32,7 +32,7 @@ Provider-native IDs are retained as observation fields in the Engine's datasets.
 - Evidence: `docs/SOURCE_REGISTER.md:138-144`
 - Excerpt: `Implementation: `openfooty collect-openligadb` polls the documented season catalogue and result-type catalogue, then checks one current-group last-change marker per available league per run. It writes provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never creates canonical team/fixture IDs or writes `fixtures.csv` or `results.csv`.`
 
-## 2. Engine Identity Registry Components
+## 2. Existing Engine ID storage and consumers (not a canonical registry)
 
 ### 2.1 `src/openfooty/schemas.py::SCHEMAS`
 This is the current CSV dataset header map, not an identity-registry schema. The `teams` dataset uses `team_id`; `team_aliases` uses `team_id` and `source_team_id`; `fixtures` references `home_team_id` and `away_team_id`. It contains no `canonical_teams` or `team_source_links` tables.
