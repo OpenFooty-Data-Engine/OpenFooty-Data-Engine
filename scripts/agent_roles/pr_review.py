@@ -117,7 +117,9 @@ def snapshot(number,sha):
     pr=api('GET','/repos/'+REPO+'/pulls/'+str(number))
     if pr.get('head',{}).get('sha')!=sha: raise RuntimeError('PR head SHA changed; refusing stale review')
     files=paged('/repos/'+REPO+'/pulls/'+str(number)+'/files')
-    data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100'); checks=data.get('check_runs',[])
+    data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
+    if not isinstance(data,dict) or 'check_runs' not in data: raise RuntimeError('Malformed or missing check_runs in API response')
+    checks=data.get('check_runs',[])
     if data.get('total_count',len(checks))>100: raise RuntimeError('Too many checks; refusing incomplete assessment')
     return pr,files,checks
 
@@ -203,6 +205,8 @@ def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     # access can be restricted. The exact-SHA check-runs endpoint is already
     # available to the read-only auditor and identifies its check directly.
     data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
+    if not isinstance(data,dict) or 'check_runs' not in data:
+        return 'missing'
     checks=[x for x in data.get('check_runs',[]) if x.get('name')=='Read-only PR audit']
     if not checks: return 'missing'
     latest=max(checks,key=lambda x:(x.get('completed_at') or x.get('started_at') or '',x.get('id') or 0))
@@ -278,6 +282,7 @@ def main():
             time.sleep(5)
 
 if __name__=='__main__':
-    try: main()
+    try:
+        main()
     except (KeyError,ValueError,OSError,RuntimeError) as exc:
         print('Role review failed closed: '+str(exc),file=sys.stderr); raise SystemExit(1)
