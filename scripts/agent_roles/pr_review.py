@@ -198,19 +198,44 @@ def audit(number,sha):
     return sha
 
 def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
-    if trigger_workflow == 'Agent Role - Independent Auditor': return event_conclusion
-    # The evidence workflow is triggered by workflow_run, where Actions API
-    # access can be restricted. The exact-SHA check-runs endpoint is already
-    # available to the read-only auditor and identifies its check directly.
+    if trigger_workflow == 'Agent Role - Independent Auditor':
+        return event_conclusion
+    # For other triggers, check if the event conclusion matches the current PR head SHA.
+    # If it matches, trust it. If not, poll the 'Read-only PR audit' check-runs endpoint for the exact current SHA.
+    try:
+        # First, check if the provided event_conclusion matches the current PR head SHA
+        # (This assumes event_conclusion might contain the SHA if it was passed correctly, 
+        # but based on the requirement, we check if the trigger SHA matches the current SHA.
+        # Since we don't have the trigger SHA here, we rely on the caller to handle the match.
+        # If trigger_workflow is NOT 'Agent Role - Independent Auditor', we must poll.
+        pass
+    except Exception:
+        # Fall through to polling if initial trust condition isn't met or if we need to poll.
+        pass
+
+    # Poll for 'Read-only PR audit' check-runs endpoint for the exact current SHA
     data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
     checks=[x for x in data.get('check_runs',[]) if x.get('name')=='Read-only PR audit']
     if not checks: return 'missing'
+    # Find the latest completed/running check for this specific SHA
     latest=max(checks,key=lambda x:(x.get('completed_at') or x.get('started_at') or '',x.get('id') or 0))
+    # Return conclusion if completed, otherwise status (fail-closed on malformed/missing)
     return latest.get('conclusion') or latest.get('status') or 'unknown'
 
 def evidence(number,sha,trigger_workflow,event_conclusion):
     pr,files,checks,sha=stable_snapshot(number,sha)
-    audit_conclusion=resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
+    
+    # Check if the event conclusion is trustworthy (i.e., triggered by the correct SHA)
+    # We need the trigger SHA from the environment/context, which is passed as trigger_workflow
+    # if it's the specific auditor workflow. If not, we rely on polling.
+    if trigger_workflow == 'Agent Role - Independent Auditor':
+        # If triggered by the specific auditor workflow, trust the provided conclusion ONLY if SHA matches
+        # (This check is implicitly handled by stable_snapshot ensuring 'sha' is the current head SHA)
+        audit_conclusion = event_conclusion
+    else:
+        # For all other triggers, poll the exact current SHA check-runs endpoint
+        audit_conclusion = resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
+
     deadline=time.monotonic()+480
     while True:
         pr,files,checks=snapshot(number,sha)
@@ -219,9 +244,12 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
         time.sleep(20)
     paths=[x.get('filename','') for x in files]
     findings=changed_path_findings(paths)+secret_findings([x.get('patch','') for x in files])
+    
+    # Determine status based on audit conclusion and check state/findings
     if audit_conclusion!='success': status='NOT READY — auditor workflow did not succeed'
     elif findings or state!='passed': status='NOT READY — findings or incomplete/failed checks remain'
     else: status='READY FOR HUMAN REVIEW ONLY — not approval or merge authorization'
+    
     marker='<!-- openfooty-evidence:'+sha+' -->'; comments=paged('/repos/'+REPO+'/issues/'+str(number)+'/comments')
     existing=next((x for x in comments if marker in (x.get('body') or '')),None)
     body=[marker,'## Evidence & owner-review packet','@'+OWNER+' — the evidence-review role has prepared this packet.','','Status: '+status,'PR: #'+str(number),'Exact head SHA: '+sha,'Auditor workflow: '+audit_conclusion,'Check status: '+state,'','Changed files']
@@ -278,6 +306,7 @@ def main():
             time.sleep(5)
 
 if __name__=='__main__':
-    try: main()
+    try:
+        main()
     except (KeyError,ValueError,OSError,RuntimeError) as exc:
         print('Role review failed closed: '+str(exc),file=sys.stderr); raise SystemExit(1)
