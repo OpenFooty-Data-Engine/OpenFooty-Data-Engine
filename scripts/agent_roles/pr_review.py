@@ -247,23 +247,56 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
         print('Posted evidence packet for PR #'+str(number)+' SHA '+sha)
     return sha
 
+def write_outputs(**values):
+    output=os.environ.get('GITHUB_OUTPUT')
+    if not output: return
+    with open(output,'a',encoding='utf-8') as handle:
+        for key,value in values.items():
+            handle.write(str(key)+'='+str(value)+chr(10))
+
 def main():
     mode=os.environ['ROLE_MODE']
     sha=os.environ['HEAD_SHA']
     raw_number=os.environ.get('PR_NUMBER','').strip()
-    number=int(raw_number) if raw_number else resolve_pr_number(sha)
+    if mode not in {'auditor','evidence'}:
+        raise SystemExit('ROLE_MODE must be auditor or evidence')
+    try:
+        number=int(raw_number) if raw_number else resolve_pr_number(sha)
+    except RuntimeError as exc:
+        if mode=='evidence' and 'Expected exactly one open same-repository PR' in str(exc):
+            print('Evidence Review skipped: no open PR is associated with this workflow run.')
+            write_outputs(skip='true')
+            return
+        raise
     if number<1: raise ValueError('PR_NUMBER must be a positive integer')
+    if mode=='evidence':
+        try:
+            current=api('GET','/repos/'+REPO+'/pulls/'+str(number))
+        except RuntimeError as exc:
+            if 'HTTP 404' in str(exc):
+                print('Evidence Review skipped: the associated PR no longer exists.')
+                write_outputs(skip='true',pr_number=number)
+                return
+            raise
+        if current.get('state')!='open':
+            print('Evidence Review skipped: PR #'+str(number)+' is already closed or merged.')
+            write_outputs(skip='true',pr_number=number)
+            return
     for attempt in range(3):
         try:
             if mode=='auditor': resolved_sha=audit(number,sha)
-            elif mode=='evidence': resolved_sha=evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
-            else: raise SystemExit('ROLE_MODE must be auditor or evidence')
-            output=os.environ.get('GITHUB_OUTPUT')
-            if output:
-                with open(output,'a',encoding='utf-8') as handle:
-                    handle.write('head_sha='+resolved_sha+'\n')
+            else: resolved_sha=evidence(number,sha,os.environ.get('TRIGGER_WORKFLOW',''),os.environ.get('AUDIT_CONCLUSION',''))
+            write_outputs(skip='false',head_sha=resolved_sha,pr_number=number)
             return
         except RuntimeError as exc:
+            if mode=='evidence' and any(marker in str(exc) for marker in (
+                'PR is no longer open',
+                'PR changed or closed during review',
+                'PR head continued changing',
+            )):
+                print('Evidence Review skipped: PR closed or changed during review; a newer workflow run will assess the current head.')
+                write_outputs(skip='true',pr_number=number)
+                return
             # If the PR moved during review, retry the complete assessment
             # against the new head. Never carry an old approval or packet over.
             if 'PR head SHA changed' not in str(exc) and 'did not stabilize' not in str(exc):
@@ -271,8 +304,16 @@ def main():
             current=api('GET','/repos/'+REPO+'/pulls/'+str(number))
             next_sha=(current.get('head') or {}).get('sha')
             if current.get('state')!='open' or not isinstance(next_sha,str) or not re.fullmatch(r'[0-9a-f]{40}',next_sha):
+                if mode=='evidence':
+                    print('Evidence Review skipped: PR closed or changed during review.')
+                    write_outputs(skip='true',pr_number=number)
+                    return
                 raise RuntimeError('PR changed or closed during review; refusing stale handoff') from None
             if attempt==2:
+                if mode=='evidence':
+                    print('Evidence Review skipped: PR head continued changing; a newer workflow run will assess the current head.')
+                    write_outputs(skip='true',pr_number=number)
+                    return
                 raise RuntimeError('PR head continued changing; bounded review retries exhausted') from None
             sha=next_sha
             time.sleep(5)
