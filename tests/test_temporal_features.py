@@ -162,6 +162,20 @@ def test_short_history_is_incomplete_and_does_not_fall_back_to_older_seasons():
     assert "INCOMPLETE_LAST_10_HISTORY" in result["home_team"]["quality_flags"]
 
 
+def test_short_history_is_incomplete_and_weighted_features_are_none():
+    rows = _ten_match_history()[:9]
+    result = build_pre_match_team_features(
+        rows, [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    history = result["home_team"]["history"]
+    assert history["used_match_count"] == 9
+    assert history["coverage_complete"] is False
+    assert history["weighted_features"] is None
+    assert history["preceding_five"] is None
+
+
 def test_target_fixture_must_be_current_season():
     with pytest.raises(ValueError, match="outside current season"):
         build_pre_match_team_features(
@@ -255,8 +269,11 @@ def test_target_fixture_cannot_also_appear_in_history():
     rows = _ten_match_history()
     target = _target()
     rows.append(_match(
-        target["fixture_id"], target["kickoff_utc"],
-        target["home_team_id"], target["away_team_id"], 2, 0,
+        target["fixture_id"],
+        target["kickoff_utc"],
+        target["home_team_id"],
+        target["away_team_id"],
+        2, 0,
     ))
     with pytest.raises(ValueError, match="also present in history"):
         build_pre_match_team_features(
