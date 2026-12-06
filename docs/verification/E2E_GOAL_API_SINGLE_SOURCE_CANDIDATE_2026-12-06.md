@@ -29,12 +29,12 @@ The Premier League date query itself completed successfully. The overall multi-c
 
 ## Identity status
 
-- Existing Engine canonical team IDs from official-profile/membership evidence: Everton 9a1b3a22-3f75-4e27-ab05-244db9bcf971; Fulham afc8affa-f823-454d-baee-826ec761f2d0.
-- These are **Engine canonical team IDs recorded in the official-profile/membership evidence** and are only proposed mapping targets for the GOAL API provider IDs; they do not approve a GOAL API source link.
+- Engine canonical-team UUID candidates recorded in official-profile/membership evidence (not yet persisted as canonical registry records): Everton 9a1b3a22-3f75-4e27-ab05-244db9bcf971; Fulham afc8affa-f823-454d-baee-826ec761f2d0.
+- These UUIDs are **candidate Engine canonical_team_id values** recorded in evidence and are only proposed mapping targets for the GOAL API provider IDs. The identity-registry design is approved for implementation planning only; the canonical_teams/team_source_links registry schema and production records are not yet implemented. These UUIDs do not approve a GOAL API source link.
 - No GOAL API team_source_links are approved in the Engine identity registry.
 - No canonical fixture ID has been assigned.
 - No canonical ingestion or prediction has occurred.
-- These UUIDs are Engine canonical_team_id values, not the app's legacy Sportmonks-derived canonical_entity_id namespace. Engine remains the identity authority. The app's existing provider_entity_links table is legacy compatibility data, not the Engine crosswalk. The Engine-side source mapping belongs in team_source_links.
+- These proposed UUIDs belong to the Engine canonical-team namespace, not the app's legacy Sportmonks-derived canonical_entity_id namespace. Engine remains the identity authority. The app's existing provider_entity_links table is legacy compatibility data, not the Engine crosswalk. The Engine-side source mapping belongs in team_source_links.
 
 ## Admission conclusion
 
