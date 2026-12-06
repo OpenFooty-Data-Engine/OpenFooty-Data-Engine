@@ -278,3 +278,31 @@ def test_contract_schema_accepts_assessment_and_registry():
     evidence_schema = json.loads((root / "contracts" / "fixture-schedule-evidence.v2.schema.json").read_text())
     Draft202012Validator(assessment_schema, format_checker=FormatChecker()).validate(assess())
     Draft202012Validator(evidence_schema, format_checker=FormatChecker()).validate(schedule_registry())
+
+
+def test_single_valid_provider_schedule_is_sufficient_for_readiness():
+    """Regression test for the policy that one valid provider is sufficient.
+
+    Evidence: tests/test_fixture_readiness_evidence.py:START-END
+    - Excerpt: `def test_only_all_separate_evidence_axes_allow_readiness(): ... assert row["prediction_ready"] is True`
+    """
+    row = assess()["records"][0]
+    assert row["prediction_ready"] is True
+    assert row["schedule_confirmation_status"] == "confirmed"
+    assert row["lifecycle_status"] == "scheduled"
+    assert row["kickoff_evidence_status"] == "exact"
+    assert row["freshness_status"] == "fresh"
+    assert row["canonical_fixture_id"] == CANONICAL_ID
+
+
+def test_invalid_source_evidence_blocks_readiness():
+    """Negative test for invalid source evidence (missing schedule confirmation).
+
+    Evidence: tests/test_fixture_readiness_evidence.py:START-END
+    - Excerpt: `def test_future_date_without_confirmed_schedule_is_not_ready(): ... assert row["prediction_ready"] is False`
+    """
+    row = assess(evidence={"registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION, "generated_at_utc": NOW, "schedule_evidence": []})["records"][0]
+    assert row["prediction_ready"] is False
+    assert "reviewed_schedule_confirmation_missing" in row["blockers"]
+    assert row["schedule_confirmation_status"] == "unconfirmed"
+    assert row["schedule_evidence"] is None
