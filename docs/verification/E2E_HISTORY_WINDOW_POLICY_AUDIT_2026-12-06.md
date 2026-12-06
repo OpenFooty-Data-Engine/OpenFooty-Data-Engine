@@ -28,3 +28,22 @@ The feature-record validator checks these policy declarations and strict pre-kic
 ## Conclusion
 
 The binding policy is not current-season-only history. It is current-season target fixtures with historical inputs drawn from the current plus immediately preceding season only. The code flags quoted above are not sufficient proof of previous-season inclusion; upstream feature builders must be audited before declaring the two-season history path complete. No policy, data, model weight, prediction or training changes were made.
+
+## 2025/26 OpenFootball Championship source check — 2026-12-06
+
+A direct read-only inspection of the same public source repository found the immediately preceding season file:
+
+- Source: `openfootball/football.json`
+- File: `2025-26/en.2.json`
+- Upstream commit: `f27dcbef681db2c3195f9def62316ce497278781`
+- Upstream commit time: `2026-05-26T08:25:18Z`
+- Payload name: English Championship 2025/26
+- Match rows: 557
+- Millwall FC appearances: 48; rows with a full-time score: 44
+- Sheffield United FC appearances: 46; rows with a full-time score: 45
+
+This establishes that raw prior-season results are available from the same OpenFootball source; it does not make them eligible model history. The source match objects contain round/date/time/team names/score but no provider-native match ID or timezone. The current adapter (`src/openfooty/adapters/openfootball.py`) deliberately leaves `kickoff_timezone`, `source_record_id` and row `record_hash` blank. The temporal and canonical team-history paths require timezone-aware kickoff evidence and row-level provenance/hash, so these rows cannot yet be promoted into the ten-match model window. Do not manufacture a provider-native ID or infer a timezone.
+
+The current-season file `2026-27/en.2.json` has upstream commit `e6744429ee395bc86f247348c6184bb08d4eb361` dated `2026-09-22T09:33:49Z`. The retained collection artifact was retrieved on 2026-12-06 but its current-season results stop at 2026-09-19 (Millwall 8; Sheffield United 6). The source commit age explains why the artifact does not contain later current-season results; retrieval freshness alone does not make the upstream data current.
+
+**Conclusion:** the two-season scope has sufficient raw match volume, but this OpenFootball feed does not currently provide the timezone/native-record/hash evidence required to count those rows as eligible model history. The ten-match model gate remains blocked for this source.
