@@ -187,7 +187,6 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
             self.assertIsNone(event["minutes"])
             self.assertIsNone(event["starts"])
 
-
     def test_team_change_is_recorded_not_assumed_to_be_identity_failure(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -201,6 +200,54 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
             self.assertEqual(
                 result["adjacent_comparisons"][0]["team_id_changed_players"], 1
             )
+
+    def test_malformed_player_row_and_boolean_element_id_are_flagged(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            players = [
+                "not-a-dict",
+                _player(1),
+                {"element_id": True, "status": "a"},
+            ]
+            snapshot = _snapshot("s1", "2026-11-25T10:00:00Z", players)
+            result = build_availability_timeline(
+                self._write_snapshots(root, [snapshot])
+            )
+            self.assertEqual(result["unique_player_count"], 1)
+            self.assertIn(
+                "malformed_player_row:snapshot-0.json:0",
+                result["validation_errors"],
+            )
+            self.assertIn(
+                "invalid_element_id:snapshot-0.json:2",
+                result["validation_errors"],
+            )
+
+    def test_timestamp_ties_are_sorted_deterministically(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            s_b = _snapshot("s_b", "2026-11-25T10:00:00Z", [_player(1, status="b")])
+            s_a = _snapshot("s_a", "2026-11-25T10:00:00Z", [_player(1, status="a")])
+            p1 = root / "snapshot-1.json"
+            p1.write_text(json.dumps(s_b), encoding="utf-8")
+            p0 = root / "snapshot-0.json"
+            p0.write_text(json.dumps(s_a), encoding="utf-8")
+
+            result = build_availability_timeline([p1, p0])
+            self.assertEqual(result["snapshot_count"], 2)
+            manifest_ids = [s["snapshot_id"] for s in result["snapshots"]]
+            self.assertEqual(manifest_ids, ["s_a", "s_b"])
+
+    def test_invalid_snapshot_metadata_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            bad_retrieved = _snapshot("s1", 12345, [_player(1)])
+            p = root / "snapshot-0.json"
+            p.write_text(json.dumps(bad_retrieved), encoding="utf-8")
+
+            with self.assertRaises(ValueError) as cm:
+                build_availability_timeline([p])
+            self.assertIn("Invalid retrieved_at_utc", str(cm.exception))
 
     def test_retained_five_snapshot_summary_is_name_free_and_fail_closed(self):
         report = json.loads(RETAINED_REPORT_PATH.read_text(encoding="utf-8"))
@@ -226,7 +273,6 @@ class Layer8AvailabilityTimelineTests(unittest.TestCase):
         self.assertNotIn('"news":', serialized)
         self.assertFalse(report["summary"]["availability_feature_activated"])
         self.assertFalse(report["summary"]["player_to_team_impact_validated"])
-
 
     def test_model_readiness_stays_disabled(self):
         with tempfile.TemporaryDirectory() as temp_dir:
