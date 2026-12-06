@@ -69,7 +69,8 @@ class EvidenceReviewHandoffTests(unittest.TestCase):
             / "workflows"
             / "agent-evidence-review.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("TARGET_PR_NUMBER: \${{ steps.review.outputs.pr_number }}", workflow)
+        expected_output = "TARGET_PR_NUMBER: " + chr(36) + "{{ steps.review.outputs.pr_number }}"
+        self.assertIn(expected_output, workflow)
         self.assertIn("steps.review.outputs.skip != 'true'", workflow)
         self.assertIn("github.rest.pulls.get", workflow)
         self.assertIn("PR closed or advanced during auditor wait", workflow)
