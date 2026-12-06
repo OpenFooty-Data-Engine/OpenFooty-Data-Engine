@@ -197,20 +197,30 @@ def audit(number,sha):
     print(json.dumps(report,indent=2))
     return sha
 
-def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
-    if trigger_workflow == 'Agent Role - Independent Auditor': return event_conclusion
-    # The evidence workflow is triggered by workflow_run, where Actions API
-    # access can be restricted. The exact-SHA check-runs endpoint is already
-    # available to the read-only auditor and identifies its check directly.
-    data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
-    checks=[x for x in data.get('check_runs',[]) if x.get('name')=='Read-only PR audit']
-    if not checks: return 'missing'
-    latest=max(checks,key=lambda x:(x.get('completed_at') or x.get('started_at') or '',x.get('id') or 0))
-    return latest.get('conclusion') or latest.get('status') or 'unknown'
+def resolve_audit_conclusion(number,sha,trigger_sha,event_conclusion):
+    if trigger_sha == sha: # Trust event conclusion only if SHAs match
+        return event_conclusion
+    
+    # If SHAs differ, poll for the exact trigger_sha's 'Read-only PR audit' check-run
+    deadline=time.monotonic()+480
+    while time.monotonic() < deadline:
+        try:
+            data=api('GET','/repos/'+REPO+'/commits/'+trigger_sha+'/check-runs?per_page=100')
+            checks=[x for x in data.get('check_runs',[]) if x.get('name')=='Read-only PR audit']
+            if checks:
+                latest=max(checks,key=lambda x:(x.get('completed_at') or x.get('started_at') or '',x.get('id') or 0))
+                return latest.get('conclusion') or latest.get('status') or 'unknown'
+        except RuntimeError: # API error, treat as not found/failed for now
+            pass
+        time.sleep(20)
+    
+    # Fail-closed if deadline reached or no checks found for trigger_sha
+    return 'missing'
 
 def evidence(number,sha,trigger_workflow,event_conclusion):
     pr,files,checks,sha=stable_snapshot(number,sha)
-    audit_conclusion=resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
+    # Pass original workflow-run SHA (HEAD_SHA) as trigger_sha
+    audit_conclusion=resolve_audit_conclusion(number,sha,os.environ.get('HEAD_SHA'),event_conclusion)
     deadline=time.monotonic()+480
     while True:
         pr,files,checks=snapshot(number,sha)
@@ -278,6 +288,7 @@ def main():
             time.sleep(5)
 
 if __name__=='__main__':
-    try: main()
+    try:
+        main()
     except (KeyError,ValueError,OSError,RuntimeError) as exc:
         print('Role review failed closed: '+str(exc),file=sys.stderr); raise SystemExit(1)
