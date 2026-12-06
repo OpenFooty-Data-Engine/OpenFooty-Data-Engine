@@ -21,8 +21,8 @@ The Engine's primary team identifiers are **legacy/source-facing IDs**. These ar
 ### 1.2 Proposed Canonical UUIDs
 The Engine is in the process of defining a new, provider-neutral namespace for canonical team identities. These are proposed opaque UUIDs that will be used for cross-provider mapping and future app integration. This namespace is **not** the same as the Engine's legacy IDs.
 
-- **Status:** Proposed, not yet implemented or seeded.
-- **Scope:** This namespace is for future use in the Engine's canonical registry and, eventually, the prediction app's database.
+- **Status:** Proposed, not yet implemented or seeded. **The Engine canonical UUID registry is not implemented.**
+- **Scope:** This namespace is for future use in the Engine's canonical registry and, eventually, the prediction app's database. **The bridge to the app's separate canonical ID namespace is missing.**
 
 ### 1.3 Provider-Native IDs (Observation Fields)
 Provider-native IDs are retained as observation fields in the Engine's datasets. They are not used for identity resolution or canonical mapping.
@@ -36,13 +36,13 @@ Provider-native IDs are retained as observation fields in the Engine's datasets.
 ## 2. Engine Identity Registry Components
 
 ### 2.1 `schemas.py::SCHEMAS`
-This module defines the schema for the Engine's identity registry. It is a read-only definition and does not perform validation or writes.
+This module defines the schema for the Engine's CSV dataset headers/maps, **not** an identity registry schema. It is a read-only definition and does not perform validation or writes.
 
 - **Status:** Schema definition only.
-- **Function:** Defines the structure of the registry's tables and their relationships.
+- **Function:** Defines the structure of the Engine's CSV datasets.
 
 ### 2.2 `csv_store.py::CsvStore`
-This class is responsible for the storage and retrieval of the Engine's CSV datasets, including the identity registry.
+This class is responsible for the storage and retrieval of the Engine's CSV datasets, including validation and transaction handling. It is a generic CSV storage utility, **not** a registry store.
 
 - **Status:** Storage and retrieval layer.
 - **Function:** Handles schema validation, transaction writes, and data persistence for the Engine's datasets.
@@ -52,7 +52,7 @@ This class is responsible for the storage and retrieval of the Engine's CSV data
 - Excerpt: `The expanded worksheet contains **2,916 unique fixture rows across eight competitions**: 30 previously audited rows preserved unchanged and 2,886 explicitly unaudited rows appended.`
 
 ### 2.3 `promotion.py` Team Natural Key
-This module defines the natural key for teams, which is used for identity resolution and deduplication.
+This module defines the natural key for teams, which is used for identity resolution and deduplication. **It deduplicates within the teams dataset by `team_id` and does not define cross-source or cross-season club identity.**
 
 - **Status:** Identity resolution logic.
 - **Function:** Defines the criteria for identifying a unique team across different sources and seasons.
@@ -87,7 +87,7 @@ This document outlines the design for a future provider-neutral registry. It exp
 
 ## 4. App Integration Status
 
-The prediction app is a **read-only consumer** of the Engine's data. The app does not currently consume the proposed canonical UUID registry. The Engine's legacy IDs are the current source of truth for the app's fixture and team references. A future adapter will be required to map the Engine's legacy IDs to the proposed canonical UUIDs.
+The prediction app is a **read-only consumer** of the Engine's data. The Engine's legacy IDs are the current source of truth for the app's fixture and team references. **Engine legacy IDs are not the app's source of truth.** A future adapter will be required to map the Engine's legacy IDs to the proposed canonical UUIDs.
 
 **Evidence:**
 - Evidence: `docs/OPENFOOTY_CROSS_REPOSITORY_CONTRACT_BOUNDARY.md`
@@ -107,6 +107,5 @@ The Engine's identity registry is validated through offline tests and diagnostic
 - **Separated ID Namespaces:** Clearly distinguished between Engine legacy IDs and proposed canonical UUIDs.
 - **Clarified Registry Scope:** Stated that `team_aliases` is not a cross-provider registry.
 - **Documented Observation Fields:** Documented OpenLigaDB's `team1_id`/`team2_id` as observation fields.
+- **Updated App Status:** Clarified that the app is a read-only consumer and does not currently consume the proposed registry. **It is explicitly noted that the v2 picker is not wire-compatible with Engine v6.**
 - **Removed Fabricated Data:** Removed all fabricated line numbers and unsupported claims.
-- **Updated App Status:** Clarified that the app is a read-only consumer and does not currently consume the proposed registry.
-- **Validated Runtime Symbols:** Cited exact runtime symbols and code-backed classifications from the source evidence.
