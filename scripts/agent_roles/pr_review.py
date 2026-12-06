@@ -252,7 +252,7 @@ def write_outputs(**values):
     if not output: return
     with open(output,'a',encoding='utf-8') as handle:
         for key,value in values.items():
-            handle.write(str(key)+'='+str(value)+'\\n')
+            handle.write(str(key)+'='+str(value)+chr(10))
 
 def main():
     mode=os.environ['ROLE_MODE']
