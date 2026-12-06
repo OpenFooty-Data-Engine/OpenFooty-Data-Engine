@@ -1,28 +1,45 @@
-# Goal API Single Source Candidate Verification (2026-12-06)
+# GOAL API Single-Source Candidate Verification — 2026-12-06
 
-This document verifies the successful retrieval of fixture data using the Goal API, adhering strictly to the single-source mandate.
+## Source and retained evidence
 
-**Source Configuration:**
-- Repository: `src/openfooty/goal_api_fixture_collection.py`
-- Base URL: `https://api.goal-api.com/v1`
-- Authentication: Requires `secrets.GOAL_API_KEY` to be present in the execution environment.
+- **Provider/source ID:** goal_api
+- **Collector:** src/openfooty/goal_api_fixture_collection.py
+- **Base URL:** https://api.goal-api.com/v1
+- **Authentication:** the workflow uses the repository secret GOAL_API_KEY
+- **Artifact:** #15932846882 (workflow run #47520748263)
+- **Raw response:** raw/003_544e33edf516.json
+- **Request:** GET https://api.goal-api.com/v1/fixtures/date/2026-12-06
+- **Request result:** HTTP 200 / COMPLETE
+- **Retrieved at:** 2026-12-05T12:38:56.626309Z
+- **Response SHA-256:** 544e33edf5160c0e6cb93739d9cead83ba6cc214c16f41654bf3653a777223bd
+- **Raw response cache marker:** source=cache
 
-**Fixture Retrieval Details:**
-- Artifact ID: #15932846882
-- Raw Data File: `raw/003_544e33edf516.json`
-- API Endpoint: GET `/fixtures/date/2026-12-06`
-- HTTP Status: 200/COMPLETE
-- Retrieval Timestamp: `2026-12-05T12:38:56.626309Z`
-- Response SHA-256: `544e33edf5160c0e6cb93739d9cead83ba6cc214c16f41654bf3653a777223bd`
-- Fixture ID: `cmu74jmj3p3u8qu07wiaw9f4i`
-- Competition: Premier League (`eng-pl`), Season: `eng-pl:2026-27`
-- Everton Provider Team: `cmr7hvaw43yv8rx0660amc6is`
-- Fulham Provider Team: `cmr7hvaw63yvarx06ut7n85z0`
-- Kickoff Time: `2026-12-06T14:00:00Z`
-- Status: SCHEDULED
+## Single-source fixture candidate
 
-**Verification Notes:**
-- This successful Premier League query is distinct from unrelated overall collector STOPPED/HTTP_400 events.
-- One provider suffices; corroboration is not required.
-- Canonical Everton ID: `9a1b3a22-3f75-4e27-ab05-244db9bcf971`
-- Canonical Fulham ID: `afc8affa-f823-454d-baee-826ec761f2d0`
+- **Fixture:** Everton vs Fulham
+- **Provider fixture ID:** cmu74jmj3p3u8qu07wiaw9f4i
+- **Everton provider team ID:** cmr7hvaw43yv8rx0660amc6is
+- **Fulham provider team ID:** cmr7hvaw63yvarx06ut7n85z0
+- **Competition mapping candidate:** Premier League, Engine canonical competition eng-pl
+- **Season mapping candidate:** 2026/2027, Engine canonical season eng-pl:2026-27
+- **Kickoff:** 2026-12-06T14:00:00Z
+- **Provider lifecycle:** SCHEDULED
+
+The Premier League date query itself completed successfully. The overall multi-competition collector later reported STOPPED after an HTTP 400 on an unrelated competition; that unrelated failure does not invalidate this completed Premier League request.
+
+## Identity status
+
+- Existing Engine canonical team IDs from official-profile/membership evidence: Everton 9a1b3a22-3f75-4e27-ab05-244db9bcf971; Fulham afc8affa-f823-454d-baee-826ec761f2d0.
+- These are **proposed Engine canonical mapping candidates**, not approved GOAL API provider links.
+- No GOAL API provider_entity_links are approved.
+- No canonical fixture ID has been assigned.
+- No canonical ingestion or prediction has occurred.
+- These UUIDs are Engine canonical_team_id values, not the app's legacy Sportmonks-derived canonical_entity_id namespace. Engine remains the identity authority.
+
+## Admission conclusion
+
+One valid provider is sufficient for fixture consideration; a second-source corroboration is not required. This GOAL API record supplies a provider fixture ID, provider team IDs, SCHEDULED lifecycle, exact UTC kickoff, retrieval time and retained response hash. It is therefore a valid **single-source fixture candidate** for identity review.
+
+It is not yet an approved canonical fixture: the GOAL API team links and canonical fixture ID remain unassigned. Do not treat the provider IDs as canonical IDs, write app-side crosswalks, or infer that this document approves ingestion, prediction or training.
+
+No licensing or redistribution determination is made by this collector or this review.
