@@ -30,16 +30,16 @@ The Premier League date query itself completed successfully. The overall multi-c
 ## Identity status
 
 - Existing Engine canonical team IDs from official-profile/membership evidence: Everton 9a1b3a22-3f75-4e27-ab05-244db9bcf971; Fulham afc8affa-f823-454d-baee-826ec761f2d0.
-- These are **proposed Engine canonical mapping candidates**, not approved GOAL API provider links.
-- No GOAL API provider_entity_links are approved.
+- These are **Engine canonical team IDs recorded in the official-profile/membership evidence** and are only proposed mapping targets for the GOAL API provider IDs; they do not approve a GOAL API source link.
+- No GOAL API team_source_links are approved in the Engine identity registry.
 - No canonical fixture ID has been assigned.
 - No canonical ingestion or prediction has occurred.
-- These UUIDs are Engine canonical_team_id values, not the app's legacy Sportmonks-derived canonical_entity_id namespace. Engine remains the identity authority.
+- These UUIDs are Engine canonical_team_id values, not the app's legacy Sportmonks-derived canonical_entity_id namespace. Engine remains the identity authority. The app's existing provider_entity_links table is legacy compatibility data, not the Engine crosswalk. The Engine-side source mapping belongs in team_source_links.
 
 ## Admission conclusion
 
 One valid provider is sufficient for fixture consideration; a second-source corroboration is not required. This GOAL API record supplies a provider fixture ID, provider team IDs, SCHEDULED lifecycle, exact UTC kickoff, retrieval time and retained response hash. It is therefore a valid **single-source fixture candidate** for identity review.
 
-It is not yet an approved canonical fixture: the GOAL API team links and canonical fixture ID remain unassigned. Do not treat the provider IDs as canonical IDs, write app-side crosswalks, or infer that this document approves ingestion, prediction or training.
+It is not yet an approved canonical fixture: the GOAL API team_source_links and canonical fixture ID remain unassigned. Do not treat the provider IDs as canonical IDs or write app-side crosswalks. The app's current identity namespace is Sportmonks-derived and differs from Engine canonical_team_id; a reviewed Engine-to-app bridge or versioned identity-aware contract is still required before the legacy app prediction ledger can consume this fixture. The v2 picker is read-only and does not execute predictions. This document approves no ingestion, prediction or training.
 
 No licensing or redistribution determination is made by this collector or this review.
