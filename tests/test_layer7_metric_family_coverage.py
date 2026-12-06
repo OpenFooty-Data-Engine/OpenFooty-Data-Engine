@@ -126,3 +126,53 @@ def test_empty_input_report_is_supported():
     }
     rows = _rows(document, "empty.json")
     assert len(rows) == 0
+
+
+def test_empty_fixtures_list_is_supported():
+    document = {
+        "fixtures": []
+    }
+    rows = _rows(document, "empty_fixtures.json")
+    assert rows == []
+
+def test_fixture_in_list_is_not_a_dict_raises_error():
+    document = {
+        "fixtures": ["not-a-dict"]
+    }
+    try:
+        _rows(document, "fixtures_list.json")
+        assert False, "Expected ValueError for fixture not being a dict"
+    except ValueError as e:
+        assert "Fixture 0 in fixtures_list.json is not a dict" in str(e)
+
+def test_row_in_metrics_list_is_not_a_dict_raises_error():
+    document = {
+        "fixtures": [{
+            "competition": "Test",
+            "provider_event_id": "1",
+            "metrics": [
+                "not-a-dict"
+            ]
+        }]
+    }
+    try:
+        _rows(document, "metrics_list.json")
+        assert False, "Expected ValueError for row not being a dict"
+    except ValueError as e:
+        assert "Row 0 in metrics_list.json is not a dict" in str(e)
+
+def test_unsupported_comparison_status_raises_error():
+    document = {
+        "fixture": {
+            "competition": "Test",
+            "provider_event_id": "1",
+        },
+        "comparisons": [
+            {"metric_key": "goals", "match": "NOT_VALID"}
+        ]
+    }
+    try:
+        _rows(document, "bad_status.json")
+        assert False, "Expected ValueError for unsupported comparison status"
+    except ValueError as e:
+        assert "Unsupported comparison status" in str(e)
