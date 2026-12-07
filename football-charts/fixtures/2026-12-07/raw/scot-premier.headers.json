@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "headers": {
+    "Date": "Mon, 07 Dec 2026 19:07:36 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "rndr-id": "cf6e5222-dd3d-46e5",
+    "Server": "cloudflare",
+    "vary": "Accept-Encoding, origin",
+    "x-content-type-options": "nosniff",
+    "x-fc-hint": "Free key = 200/day once its email address is confirmed (100 until then): POST /api/v1/keys/register/ {\"email\": ...} or https://www.football-charts.com/developers",
+    "x-frame-options": "DENY",
+    "x-ratelimit-limit": "25",
+    "x-ratelimit-remaining": "12",
+    "x-render-origin-server": "gunicorn",
+    "cf-cache-status": "DYNAMIC",
+    "CF-RAY": "a665d06e8e92abe9-IAD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "request_url": "https://api.football-charts.com/api/v1/leagues/scot-premier/fixtures/",
+  "retrieved_at_utc": "2026-12-07T19:07:36.060426+00:00"
+}
