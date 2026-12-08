@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-08T15:49:28.368285Z",
+  "provider": "datasportsapi",
+  "status": "COMPLETED_NO_RECENT_TARGET_RESULTS",
+  "request_budget": {
+    "max_requests": 12,
+    "rate_gap_seconds": 6.1,
+    "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
+    "fixture_qualification_local_cap": 45,
+    "standings_and_squad_snapshot_local_cap": 40,
+    "fixture_statistics_local_cap": 12,
+    "combined_conservative_daily_budget": 97,
+    "conservative_prior_daily_quota_reference": 100,
+    "current_documented_free_daily_quota": 1000
+  },
+  "source_permission": {
+    "source_id": "datasportsapi",
+    "source_enabled": true,
+    "global_enabled": true,
+    "status": "QUARANTINE_ONLY",
+    "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+    "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+    "activity_permissions": {
+      "discovery": true,
+      "technical_evaluation": true,
+      "quarantine_retention": true,
+      "collection_retention": true,
+      "canonical_ingestion": true,
+      "analytics": true,
+      "training": true,
+      "evaluation": true,
+      "prediction": true,
+      "redistribution": true,
+      "commercial_use": true
+    },
+    "owner_authorized_use": false,
+    "project_owner_public_use_authorization": {
+      "authorized": true,
+      "authorization_date": "2026-11-30",
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "excluded_operations": [],
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "qualification_provenance": {
+    "run_id": "48081645326",
+    "artifact_id": "16177605858",
+    "report_sha256": "6e5e575b20cf6fa27e526de8a42093a7b7e2f5c5c6f0674bfd5b45cf58a2aa2b",
+    "generated_at_utc": "2026-12-08T14:28:14.255990Z"
+  },
+  "requests_attempted": 0,
+  "stop_reason": null,
+  "selected_fixtures": [],
+  "fixture_statistics": [],
+  "raw_response_manifest": [],
+  "limitations": [
+    "One latest finished fixture per competition is sampled from the qualification report's recent seven-day window.",
+    "Provider statistics are not official validation; field definitions and source provenance remain separate.",
+    "Provider-native metric names, kinds, periods, home/away values and display strings are preserved; no official metric-definition validation is implied.",
+    "No canonical ingestion, feature scoring, model activation, training or prediction is performed."
+  ]
+}
