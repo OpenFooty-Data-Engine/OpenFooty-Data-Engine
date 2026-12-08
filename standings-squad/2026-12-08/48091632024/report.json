@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-08T15:17:13.644434Z",
+  "provider": "datasportsapi",
+  "target_season": "2026/2027",
+  "status": "PARTIAL_STOPPED",
+  "request_budget": {
+    "max_requests": 54,
+    "rate_gap_seconds": 6.1,
+    "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
+    "existing_fixture_qualification_local_cap": 45,
+    "feature_snapshot_local_cap": 54,
+    "squad_teams_per_competition": 2,
+    "combined_qualification_and_feature_budget": 99,
+    "statistics_snapshot_additional_request_budget": 12,
+    "combined_with_statistics_snapshot_budget": 111,
+    "conservative_prior_daily_quota_reference": 100,
+    "current_documented_free_daily_quota": 1000
+  },
+  "source_permission": {
+    "source_id": "datasportsapi",
+    "source_enabled": true,
+    "global_enabled": true,
+    "status": "QUARANTINE_ONLY",
+    "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+    "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+    "activity_permissions": {
+      "discovery": true,
+      "technical_evaluation": true,
+      "quarantine_retention": true,
+      "collection_retention": true,
+      "canonical_ingestion": true,
+      "analytics": true,
+      "training": true,
+      "evaluation": true,
+      "prediction": true,
+      "redistribution": true,
+      "commercial_use": true
+    },
+    "owner_authorized_use": false,
+    "project_owner_public_use_authorization": {
+      "authorized": true,
+      "authorization_date": "2026-11-30",
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "excluded_operations": [],
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "requests_attempted": 1,
+  "requests_by_endpoint": {
+    "seasons": 1,
+    "standings": 0,
+    "squad": 0
+  },
+  "stop_reason": "HTTP_402",
+  "season_results": [],
+  "standings_snapshots": [],
+  "squad_snapshots": [],
+  "raw_response_manifest": [
+    {
+      "name": "seasons_2. Bundesliga_132906",
+      "url": "https://api.datasportsapi.com/v2/leagues/132906/seasons",
+      "http_status": 402,
+      "retrieved_at_utc": "2026-12-08T15:17:14.264854Z",
+      "body_bytes": 299,
+      "sha256": "1ca1e647b776c5cfd54e38a5d9ee6dc2ffbfc22f98cdeece8a16d8762ce1a180",
+      "raw_file": "raw/seasons_2. Bundesliga_132906.raw",
+      "response_headers": {
+        "date": "Tue, 08 Dec 2026 15:17:14 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": "HTTP_402"
+    }
+  ],
+  "limitations": [
+    "The squad sample is two teams per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
+    "A null injury field means no injury is listed by this source; it is not proof that a player is fit.",
+    "An empty suspension list is not proof that no suspension exists outside provider coverage.",
+    "Standings and squads are provider observations, not official validation or canonical ingestion.",
+    "No player-to-team impact score, model feature activation, training or prediction is performed."
+  ],
+  "summary": {
+    "mapped_leagues": 13,
+    "current_seasons_found": 0,
+    "standings_snapshots_observed": 0,
+    "squad_teams_requested": 28,
+    "squad_teams_observed": 0,
+    "players_observed": 0,
+    "players_with_listed_injury": 0,
+    "suspension_entries": 0
+  }
+}

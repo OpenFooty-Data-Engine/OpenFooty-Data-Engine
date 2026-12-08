@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "audit_type": "datasportsapi_adjacent_squad_snapshot_change_audit",
+  "generated_at_utc": "2026-12-08T15:17:15.478190Z",
+  "snapshots": {
+    "older_generated_at_utc": "2026-12-07T14:52:48.141007Z",
+    "newer_generated_at_utc": "2026-12-08T15:17:13.644434Z",
+    "older_team_count": 0,
+    "newer_team_count": 0,
+    "matched_team_count": 0,
+    "teams_added": 0,
+    "teams_removed": 0
+  },
+  "coverage": {
+    "older_player_records": 0,
+    "newer_player_records": 0,
+    "matched_player_records": 0,
+    "player_records_added": 0,
+    "player_records_removed_within_matched_teams": 0,
+    "player_records_in_newly_sampled_teams": 0,
+    "player_records_in_removed_teams": 0,
+    "older_players_with_listed_injury": 0,
+    "newer_players_with_listed_injury": 0,
+    "older_suspension_entries": 0,
+    "newer_suspension_entries": 0
+  },
+  "changes": {
+    "matched_players_with_injury_record_change": 0,
+    "injury_presence_transition_counts": {},
+    "injury_field_change_counts": {},
+    "injury_status_transition_counts": {},
+    "matched_players_with_suspension_record_change": 0
+  },
+  "newer_snapshot_injury_timestamp_quality": {
+    "updated_at_age_buckets": {},
+    "missing_updated_at_count": 0,
+    "future_updated_at_count": 0,
+    "missing_or_invalid_expected_return_count": 0,
+    "expected_return_before_snapshot_count": 0
+  },
+  "team_changes": [],
+  "privacy_boundary": {
+    "player_ids_emitted": false,
+    "player_names_emitted": false,
+    "free_text_injury_descriptions_emitted": false,
+    "player_level_records_emitted": false
+  },
+  "interpretation": [
+    "Changes are provider observations, not verified injury/suspension truth or guarantees of availability.",
+    "A missing injury object does not establish fitness; an empty suspension list does not establish that no suspension exists outside provider coverage.",
+    "UpdatedAt age and expected-return dates are source metadata; they do not establish medical clearance or match availability.",
+    "The sample covers only teams selected from the evidence-only alias register, not complete competition squads.",
+    "No player-impact score, canonical feature, training input or prediction value is produced."
+  ],
+  "canonical_ingestion": false,
+  "prediction_use": false,
+  "training_use": false
+}
