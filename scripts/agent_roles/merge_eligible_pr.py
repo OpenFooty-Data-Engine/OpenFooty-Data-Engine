@@ -177,8 +177,8 @@ class GateTests(unittest.TestCase):
         self.assertEqual(check_state([{"name":"Proof","status":"completed","conclusion":"skipped"}]),"unknown")
         self.assertEqual(check_state([{"name":"Python","status":"completed","conclusion":"success"},{"name":"Proof","status":"completed","conclusion":"skipped"}]),"passed")
     def test_high_risk_control_plane_files_are_accepted_in_ready_evidence_packet(self):
-        body = self.BODY.replace("- a.py\\n- b.yml",
-                                "- .github/workflows/agent-evidence-review.yml\\n- scripts/cloud_agent/access_policy.py")
+        body = self.BODY.replace("- a.py" + chr(10) + "- b.yml",
+                                "- .github/workflows/agent-evidence-review.yml" + chr(10) + "- scripts/cloud_agent/access_policy.py")
         self.assertEqual(parse_packet(body, 752, self.SHA), (
             ".github/workflows/agent-evidence-review.yml",
             "scripts/cloud_agent/access_policy.py",
