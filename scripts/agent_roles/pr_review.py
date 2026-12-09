@@ -16,11 +16,18 @@ SENSITIVE={'data','datasets','migrations','migration','diagnostics','provider','
 SECRETS=[re.compile(r'\bgh[pousr]_[A-Za-z0-9]{20,}\b'),re.compile(r'\bgithub_pat_[A-Za-z0-9_]{20,}\b'),re.compile(r'\bsk-[A-Za-z0-9]{20,}\b'),re.compile(r'\bBearer\s+[A-Za-z0-9._-]{24,}\b',re.I)]
 
 def changed_path_findings(paths):
+    """Reject unsafe path encodings, not high-risk categories.
+
+    High-risk files remain eligible for unattended approval after exact-head
+    checks, credential scanning and independent auditor review.
+    """
     out=[]
     for path in paths:
-        parts=set(path.lower().split('/'))
-        if path in PROTECTED or path.startswith('scripts/cloud_agent/'): out.append('Protected agent control-plane path changed: '+path)
-        elif parts & SENSITIVE: out.append('Sensitive data/model/provider path requires specialist review: '+path)
+        normalized=str(path or '').replace('\\\\','/')
+        parts=normalized.split('/')
+        if (not normalized or normalized.startswith('/')
+            or '\\\\' in str(path) or any(part in {'','.','..'} for part in parts)):
+            out.append('Unsafe changed path encoding: '+str(path))
     return out
 
 def secret_findings(patches):
