@@ -64,7 +64,7 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
         assert 'cron: "40 22 * * *"' in _workflow(filename), filename
 
     espn = _workflow("layer4-espn-fixture-quarantine.yml")
-    assert 'cron: "30 20 * * *"' in espn
+    assert 'cron: "30 20 * * 0"' in espn
 
     football_txt = _workflow("football_txt_qualification.yml")
     assert 'cron: "40 22 * * 0"' in football_txt

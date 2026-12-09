@@ -137,6 +137,13 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
     assert result["fixture_count"] == 1
     assert result["request_count"] == 7
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
+    assert report["request_budget"] == {
+        "rolling_window_days": 7,
+        "hard_cap": 50,
+        "planned_max_per_collection": 49,
+        "requests_used": 7,
+        "policy": "durable rolling ledger; one weekly scheduled run; manual dispatch and reruns blocked",
+    }
     assert report["storage_boundary"] == "quarantine_only"
     assert report["competition_count"] == 7
     assert report["competition_slugs"] == ["eng.1", "fra.1", "por.1", "esp.2", "ita.2", "ger.1", "uefa.champions"]
@@ -421,7 +428,7 @@ def test_seven_day_window_uses_49_requests_within_hard_cap(tmp_path):
 
 def test_collect_window_enforces_total_request_budget(tmp_path):
     controls = _controls(tmp_path / "controls.json")
-    with pytest.raises(ValueError, match="maximum is 50"):
+    with pytest.raises(ValueError, match="days must be between 1 and 7"):
         collect_window(
             tmp_path,
             start_date=date(2026, 11, 28),
@@ -440,8 +447,18 @@ def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_pu
         / "workflows"
         / "layer4-espn-fixture-quarantine.yml"
     ).read_text(encoding="utf-8")
-    assert 'cron: "30 20 * * *"' in workflow
+    assert 'cron: "30 20 * * 0"' in workflow
     assert "OPENFOOTY_RUNNER_LABELS" in workflow
+    assert "workflow_dispatch" not in workflow
+    assert "github.run_attempt == 1" in workflow
+    assert "openfooty.adapters.espn_budget" in workflow
+    assert "request_budget_ledger.json" in workflow
+    assert "Reserve rolling ESPN request budget durably before provider calls" in workflow
+    assert "push origin HEAD:diagnostics-reports" in workflow
+    assert "concurrency:" in workflow
+    assert "cancel-in-progress: false" in workflow
+    assert "--days 7" in workflow
+    assert "inputs.days" not in workflow
     assert "contents: write" in workflow
     assert "retention-days: 7" in workflow
     assert "github.event_name == 'schedule'" in workflow
