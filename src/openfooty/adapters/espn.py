@@ -370,7 +370,7 @@ def collect_window(
             "hard_cap": 50,
             "planned_max_per_collection": MAX_REQUESTS_PER_RUN,
             "requests_used": len(requests),
-            "policy": "one weekly scheduled run; manual dispatch and workflow reruns blocked",
+            "policy": "durable rolling ledger; one weekly scheduled run; manual dispatch and reruns blocked",
         },
         "fixture_count": len(fixtures),
         "unique_source_event_ids": len(set(ids)),
