@@ -102,7 +102,7 @@ jobs:
               core.setFailed("Duplicate final SHA markers make the handoff ambiguous.");
               return;
             }
-            const statusLine = packetBody.split("\\n").find(line => line.startsWith("Status:")) ||
+            const statusLine = packetBody.split("\n").find(line => line.startsWith("Status:")) ||
               "Status: NOT READY";
             if (!readyStatus) {
               const withheldBody = [
@@ -112,7 +112,7 @@ jobs:
                 "Head SHA: " + sha,
                 statusLine,
                 "Resolve automated findings or incomplete checks and rerun."
-              ].join("\\n");
+              ].join("\n");
               if (finals.length === 0) {
                 await github.rest.issues.createComment({
                   owner, repo, issue_number: pr.number, body: withheldBody
@@ -131,7 +131,7 @@ jobs:
               "PR: #" + pr.number,
               "Head SHA: " + sha,
               "READY FOR AUTOMATIC MERGE — exact-head independent auditor approval and checks passed."
-            ].join("\\n");
+            ].join("\n");
             if (finals.length === 0) {
               await github.rest.issues.createComment({
                 owner, repo, issue_number: pr.number, body: readyBody
