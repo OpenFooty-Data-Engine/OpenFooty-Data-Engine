@@ -818,7 +818,7 @@
         }
       },
       "implementation": {
-        "adapter": "src/openfooty/adapters/espn.py; daily quarantine collector with cross-run snapshot comparison",
+        "adapter": "src/openfooty/adapters/espn.py; seven-competition quarantine collector, 49-request maximum, weekly schedule-only execution; manual dispatch and reruns blocked",
         "qualification": "Seven production competition slugs have bounded official schedule evidence; two additional candidate slugs (Europa League and Conference League) passed a 72-fixture, four-matchday official probe across 2026/27. Candidate slugs remain outside the production adapter allowlist pending broader round/season and lifecycle validation.",
         "canonical_ingestion": false,
         "status": "QUARANTINE_ONLY",
@@ -836,7 +836,8 @@
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
         "Natural run #45704665610 completed 49 requests and 72 unique event IDs, but its prior snapshot covered only five competitions. Preserve its reported cross-scope counts as history; do not treat them as a seven-competition baseline or same-scope change measure. The next natural run after scope-aware snapshot and artifact-name fixes must produce a valid seven-competition comparison.",
         "The 36-fixture UEFA secondary sample is one future matchday only; it does not certify other rounds, seasons, or lifecycle transitions.",
-        "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification."
+        "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification.",
+        "Budget control updated 2026-12-09: one schedule-only run every seven days at Sunday 20:30 UTC; 49-request planned maximum, 50-request rolling seven-day hard cap; manual dispatch removed; non-cancelling concurrency and first-attempt-only job guard block duplicate/retry collections. Verify the natural run's request count and no second run during the rolling window."
       ],
       "freshness": {
         "status": "Live sample matches official schedules in seven production competition slugs (57 fixtures) plus four candidate UEFA secondary matchdays (72/72 fixtures and kickoff instants).",
@@ -853,6 +854,7 @@
         "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
       },
       "next_evidence": [
+        "Verify the first natural weekly run after 2026-12-09: schedule event, attempt 1, seven-day window, 49 requests maximum, exact run/SHA/job/artifact and durable diagnostics; verify no second run in the same rolling seven-day window.",
         "Inspect the next natural scheduled seven-competition run after the scope-aware comparison and artifact-name restoration fixes; verify matching season, seven competition slugs and seven-day window, 49 requests, duplicate guards, 72-row lineage continuity, snapshot changes and append-only diagnostics publication. Do not dispatch.",
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
