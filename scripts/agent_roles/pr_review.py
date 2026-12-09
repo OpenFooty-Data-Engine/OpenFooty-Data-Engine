@@ -23,10 +23,10 @@ def changed_path_findings(paths):
     """
     out=[]
     for path in paths:
-        normalized=str(path or '').replace('\\\\','/')
+        normalized=str(path or '').replace('\\','/')
         parts=normalized.split('/')
         if (not normalized or normalized.startswith('/')
-            or '\\\\' in str(path) or any(part in {'','.','..'} for part in parts)):
+            or '\\' in str(path) or any(part in {'','.','..'} for part in parts)):
             out.append('Unsafe changed path encoding: '+str(path))
     return out
 
@@ -125,7 +125,7 @@ def snapshot(number,sha):
     if pr.get('head',{}).get('sha')!=sha: raise RuntimeError('PR head SHA changed; refusing stale review')
     files=paged('/repos/'+REPO+'/pulls/'+str(number)+'/files')
     data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100'); checks=data.get('check_runs',[])
-    if data.get('total_count',len(checks))>100: raise RuntimeError('Too many checks; refusing incomplete assessment')
+    if data.get('total_count')!=len(checks) or len(checks)>100: raise RuntimeError('Incomplete check inventory; refusing assessment')
     return pr,files,checks
 
 def file_fingerprint(files):
