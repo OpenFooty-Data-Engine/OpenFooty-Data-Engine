@@ -85,7 +85,10 @@ def require_auditor_approval(repo,number,sha):
 
 def check_state(checks):
     required=[]
-    for c in checks:
+    latest={}
+    for item in sorted(checks,key=lambda x:x.get("completed_at") or x.get("started_at") or x.get("created_at") or "",reverse=True):
+        latest.setdefault(str(item.get("name") or "unnamed check"),item)
+    for c in latest.values():
         name=str(c.get("name") or "unnamed check")
         if name.startswith("Agent Role -") or name in {"Read-only PR audit","Prepare owner decision packet"}: continue
         if name=="Proof" and c.get("status")=="completed" and c.get("conclusion")=="skipped": continue
@@ -135,7 +138,7 @@ def main():
     validate_auditor_report(audit_report,repo,number,sha,paths)
     data=api("GET",f"/repos/{repo}/commits/{sha}/check-runs?per_page=100")
     checks=data.get("check_runs") if isinstance(data,dict) else None
-    need(isinstance(checks,list) and data.get("total_count",len(checks))<=100,"Incomplete check-run evidence")
+    need(isinstance(checks,list) and data.get("total_count")==len(checks) and len(checks)<=100,"Incomplete check-run evidence")
     need(check_state(checks)=="passed","Required checks pending, failed, skipped, or missing")
     need(permits(Role.ENGINEERING,Action.MERGE_ELIGIBLE_PR),"Trusted role contract denied action")
     env=os.environ.copy(); env["GH_TOKEN"]=env["GITHUB_TOKEN"]
