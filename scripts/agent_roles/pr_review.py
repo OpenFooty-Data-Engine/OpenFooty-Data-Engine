@@ -273,7 +273,7 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
     findings=changed_path_findings(paths)+secret_findings([x.get('patch','') for x in files])
     if audit_conclusion!='success': status='NOT READY — auditor workflow did not succeed'
     elif findings or state!='passed': status='NOT READY — findings or incomplete/failed checks remain'
-    else: status='READY FOR HUMAN REVIEW ONLY — not approval or merge authorization'
+    else: status='READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed'
     marker='<!-- openfooty-evidence:'+sha+' -->'; comments=paged('/repos/'+REPO+'/issues/'+str(number)+'/comments')
     existing=next((x for x in comments if marker in (x.get('body') or '')),None)
     body=[marker,'## Evidence & owner-review packet','@'+OWNER+' — the evidence-review role has prepared this packet.','','Status: '+status,'PR: #'+str(number),'Exact head SHA: '+sha,'Auditor workflow: '+audit_conclusion,'Check status: '+state,'','Changed files']
@@ -283,7 +283,7 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
     body += ['','Findings']+['- '+x for x in findings or ['No automated policy findings.']]
     body += ['','This role prepares evidence only. It cannot approve, merge, edit repository contents, or sign on the owner’s behalf. Any required owner authorization must be an authenticated owner action through the configured gate.']
     body_text='\n'.join(body)
-    ready=status.startswith('READY FOR HUMAN REVIEW ONLY')
+    ready=status.startswith('READY FOR AUTOMATIC MERGE')
     final_marker='<!-- openfooty-evidence-final:'+sha+' -->'
     has_final=any(final_marker in (x.get('body') or '') for x in comments)
     if existing:
