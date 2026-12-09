@@ -64,7 +64,7 @@ jobs:
             cp "$ledger_worktree/$ledger_relative" data/quarantine/espn/weekly_request_budget.json
           else
             mkdir -p "$(dirname "$ledger_relative")"
-            printf '%s\\n' '{"schema_version":1,"source_id":"espn","reservations":[]}' > data/quarantine/espn/weekly_request_budget.json
+            echo '{"schema_version":1,"source_id":"espn","reservations":[]}' > data/quarantine/espn/weekly_request_budget.json
           fi
           python -m openfooty.adapters.espn_budget \
             --ledger data/quarantine/espn/weekly_request_budget.json \
