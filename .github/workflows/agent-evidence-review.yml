@@ -117,7 +117,7 @@ jobs:
                     "PR: #" + pr.number,
                     "Head SHA: " + sha,
                     statusLine,
-                    "No auto-merge gate was dispatched. Owner review or remediation is required."
+                    "No auto-merge gate was dispatched. Resolve automated findings or incomplete checks and rerun."
                   ].join("\\n")
                 });
               }
