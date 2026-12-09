@@ -142,7 +142,7 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
         "hard_cap": 50,
         "planned_max_per_collection": 49,
         "requests_used": 7,
-        "policy": "one weekly scheduled run; manual dispatch and workflow reruns blocked",
+        "policy": "durable rolling ledger; one weekly scheduled run; manual dispatch and reruns blocked",
     }
     assert report["storage_boundary"] == "quarantine_only"
     assert report["competition_count"] == 7
@@ -451,6 +451,9 @@ def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_pu
     assert "OPENFOOTY_RUNNER_LABELS" in workflow
     assert "workflow_dispatch" not in workflow
     assert "github.run_attempt == 1" in workflow
+    assert "openfooty.adapters.espn_budget" in workflow
+    assert "request_budget_ledger.json" in workflow
+    assert "Reserve rolling ESPN request budget durably before provider calls" in workflow
     assert "concurrency:" in workflow
     assert "cancel-in-progress: false" in workflow
     assert "--days 7" in workflow
