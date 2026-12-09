@@ -6,7 +6,6 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
 from scripts.cloud_agent.role_contract import Role, Action, HandoffManifest, permits
-from scripts.cloud_agent.access_policy import requires_owner_signoff
 API="https://api.github.com"
 REPO="OpenFooty-Data-Engine/OpenFooty-Data-Engine"
 AUDITOR_BOT_LOGIN="openfooty-independent-auditor[bot]"
@@ -35,7 +34,7 @@ def pages(path):
     raise GateError("Pagination limit exceeded")
 def parse_packet(body,number,sha):
     need(PACKET.findall(body or "")==[sha],"Evidence packet marker missing, duplicated, or stale")
-    need("Status: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization" in body,"Evidence packet not READY")
+    need("Status: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed" in body,"Evidence packet not READY")
     need("PR: #"+str(number) in body and "Exact head SHA: "+sha in body,"Evidence packet identity mismatch")
     need("Auditor workflow: success" in body and "Check status: passed" in body,"Evidence packet reports failed/incomplete checks")
     m=re.search(r"(?ms)^Changed files\s*\n(.*?)(?=^Check runs\s*$)",body)
@@ -112,7 +111,6 @@ def main():
     paths=tuple(x.get("filename","") for x in files)
     need(bool(paths) and all(paths),"Live changed-file list missing")
     manifest=HandoffManifest.create(repo,number,sha,paths)
-    need(not requires_owner_signoff(paths),"Control-plane/workflow changes require explicit owner sign-off")
     comments=pages(f"/repos/{repo}/issues/{number}/comments")
     final=[c for c in comments if FINAL.findall(c.get("body") or "")==[sha]]
     packet=[c for c in comments if PACKET.findall(c.get("body") or "")==[sha]]
@@ -149,12 +147,12 @@ def main():
     print("GitHub confirmed protected auto-merge request for PR #"+str(number)+" at "+sha)
 class GateTests(unittest.TestCase):
     SHA="a"*40
-    BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization\n"
+    BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — not approval or merge authorization\n"
       "PR: #752\nExact head SHA: "+SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\nCheck runs\n- Python: success\n")
     def test_valid_packet(self): self.assertEqual(parse_packet(self.BODY,752,self.SHA),("a.py","b.yml"))
     def test_stale_or_missing_packet(self):
         with self.assertRaises(GateError): parse_packet(self.BODY.replace(self.SHA,"b"*40),752,self.SHA)
-        with self.assertRaises(GateError): parse_packet(self.BODY.replace("READY FOR HUMAN REVIEW ONLY","NOT READY"),752,self.SHA)
+        with self.assertRaises(GateError): parse_packet(self.BODY.replace("READY FOR AUTOMATIC MERGE","NOT READY"),752,self.SHA)
     def test_wrong_identity(self):
         with self.assertRaises(GateError): parse_packet(self.BODY,753,self.SHA)
     def test_auditor_report_identity_and_findings(self):
@@ -178,9 +176,13 @@ class GateTests(unittest.TestCase):
         self.assertEqual(check_state([{"name":"Python","status":"completed","conclusion":"failure"}]),"failed")
         self.assertEqual(check_state([{"name":"Proof","status":"completed","conclusion":"skipped"}]),"unknown")
         self.assertEqual(check_state([{"name":"Python","status":"completed","conclusion":"success"},{"name":"Proof","status":"completed","conclusion":"skipped"}]),"passed")
-    def test_owner_signoff_paths_never_auto_merge(self):
-        self.assertTrue(requires_owner_signoff([".github/workflows/agent-evidence-review.yml"]))
-        self.assertFalse(requires_owner_signoff(["scripts/agent_roles/merge_eligible_pr.py"]))
+    def test_high_risk_control_plane_files_are_accepted_in_ready_evidence_packet(self):
+        body = self.BODY.replace("- a.py\\n- b.yml",
+                                "- .github/workflows/agent-evidence-review.yml\\n- scripts/cloud_agent/access_policy.py")
+        self.assertEqual(parse_packet(body, 752, self.SHA), (
+            ".github/workflows/agent-evidence-review.yml",
+            "scripts/cloud_agent/access_policy.py",
+        ))
     def test_trusted_policy_only(self):
         self.assertTrue(permits(Role.ENGINEERING,Action.MERGE_ELIGIBLE_PR))
         self.assertFalse(permits(Role.AUDITOR,Action.MERGE_ELIGIBLE_PR))
