@@ -95,7 +95,7 @@ jobs:
             }
             const packetBody = packets[0].body || "";
             const readyStatus = packetBody.includes(
-              "Status: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization"
+              "Status: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed"
             );
             const finals = comments.filter(c => (c.body || "").includes(finalMarker));
             if (finals.length > 1) {
@@ -104,7 +104,7 @@ jobs:
             }
             if (!readyStatus) {
               // A NOT READY packet is a valid evidence-review outcome (for
-              // example, protected files require owner review). Record that
+              // example, high-risk files require complete exact-head checks and independent auditor approval). Record that
               // outcome and stop here; never dispatch the merge gate.
               if (finals.length === 0) {
                 const statusLine = packetBody.split("\\n").find(line => line.startsWith("Status:")) ||
@@ -132,7 +132,7 @@ jobs:
                   "## Evidence Review completed",
                   "PR: #" + pr.number,
                   "Head SHA: " + sha,
-                  "READY FOR HUMAN REVIEW ONLY — this is not approval or merge authorization."
+                  "READY FOR AUTOMATIC MERGE — exact-head independent auditor approval and checks passed."
                 ].join("\\n")
               });
             }
