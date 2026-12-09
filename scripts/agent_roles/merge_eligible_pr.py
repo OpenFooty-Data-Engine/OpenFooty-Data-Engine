@@ -147,7 +147,7 @@ def main():
     print("GitHub confirmed protected auto-merge request for PR #"+str(number)+" at "+sha)
 class GateTests(unittest.TestCase):
     SHA="a"*40
-    BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — not approval or merge authorization\n"
+    BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
       "PR: #752\nExact head SHA: "+SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\nCheck runs\n- Python: success\n")
     def test_valid_packet(self): self.assertEqual(parse_packet(self.BODY,752,self.SHA),("a.py","b.yml"))
     def test_stale_or_missing_packet(self):
