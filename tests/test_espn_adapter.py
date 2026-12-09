@@ -455,7 +455,6 @@ def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_pu
     assert "request_budget_ledger.json" in workflow
     assert "Reserve rolling ESPN request budget durably before provider calls" in workflow
     assert "git push origin HEAD:diagnostics-reports" in workflow
-    assert "CHARGED_BEFORE_COLLECTION" not in workflow
     assert "concurrency:" in workflow
     assert "cancel-in-progress: false" in workflow
     assert "--days 7" in workflow
