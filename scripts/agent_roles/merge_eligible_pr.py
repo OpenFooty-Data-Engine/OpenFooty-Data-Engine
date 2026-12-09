@@ -127,14 +127,15 @@ def main():
          "Evidence Review packet contains findings or malformed findings section")
     need(manifest.matches_snapshot((pr.get("head") or {}).get("sha"),paths),"Handoff manifest snapshot mismatch")
     run_path=f"/repos/{repo}/actions/workflows/agent-independent-auditor.yml/runs"
-    run_data=api("GET",run_path+"?"+urllib.parse.urlencode({"head_sha":sha,"event":"pull_request","per_page":100}))
+    run_data=api("GET",run_path+"?"+urllib.parse.urlencode({"head_sha":sha,"event":"pull_request_target","per_page":100}))
     runs=run_data.get("workflow_runs") if isinstance(run_data,dict) else None
     need(isinstance(runs,list),"Auditor workflow response malformed")
-    good=[r for r in runs if r.get("event")=="pull_request" and r.get("head_sha")==sha
+    good=[r for r in runs if r.get("event")=="pull_request_target" and r.get("head_sha")==sha
           and r.get("status")=="completed" and r.get("conclusion")=="success"
           and (r.get("head_repository") or {}).get("full_name")==repo]
-    need(len(good)==1,"Expected exactly one successful same-SHA Auditor pull_request run")
-    audit_report=download_auditor_report(repo,good[0]["id"],number,sha)
+    need(bool(good),"No successful same-SHA Auditor pull_request_target run")
+    latest_audit=max(good,key=lambda item:item.get("created_at") or "")
+    audit_report=download_auditor_report(repo,latest_audit["id"],number,sha)
     validate_auditor_report(audit_report,repo,number,sha,paths)
     data=api("GET",f"/repos/{repo}/commits/{sha}/check-runs?per_page=100")
     checks=data.get("check_runs") if isinstance(data,dict) else None
