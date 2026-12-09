@@ -19,12 +19,12 @@ from ..source_control import require_source_operation, source_permission_snapsho
 SOURCE_ID = "espn"
 API_ROOT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 PARSER_VERSION = "2"
-MAX_REQUESTS_PER_RUN = 50
+MAX_REQUESTS_PER_RUN = 49
 TIMEOUT_SECONDS = 25
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)"
 # These seven competitions passed bounded official-schedule reconciliation.
 # The 2026-11-25 expansion adds Bundesliga and UEFA Champions League. Seven
-# days require 49 requests, remaining within the 50-request hard cap.
+# days require 49 requests. The workflow runs once every seven days and blocks manual/retry executions.
 QUALIFIED_LEAGUES = {
     "eng.1": "Premier League",
     "fra.1": "Ligue 1",
@@ -310,13 +310,13 @@ def collect_window(
     control_path: str | Path | None = None,
 ) -> dict:
     require_source_operation(SOURCE_ID, "quarantine_collection", path=control_path)
-    if days < 1 or days > 14:
-        raise ValueError("days must be between 1 and 14")
+    if days < 1 or days > 7:
+        raise ValueError("days must be between 1 and 7 for the weekly ESPN collection")
     request_budget = days * len(QUALIFIED_LEAGUES)
     if request_budget > MAX_REQUESTS_PER_RUN:
         raise ValueError(
             f"Requested window requires {request_budget} ESPN calls; "
-            f"maximum is {MAX_REQUESTS_PER_RUN} per run."
+            f"maximum is {MAX_REQUESTS_PER_RUN} per weekly collection."
         )
     retrieved_at = retrieved_at or datetime.now(timezone.utc)
     if retrieved_at.tzinfo is None or retrieved_at.utcoffset() is None:
@@ -365,6 +365,13 @@ def collect_window(
         "competition_count": len(QUALIFIED_LEAGUES),
         "competition_slugs": list(QUALIFIED_LEAGUES),
         "request_count": len(requests),
+        "request_budget": {
+            "rolling_window_days": 7,
+            "hard_cap": 50,
+            "planned_max_per_collection": MAX_REQUESTS_PER_RUN,
+            "requests_used": len(requests),
+            "policy": "one weekly scheduled run; manual dispatch and workflow reruns blocked",
+        },
         "fixture_count": len(fixtures),
         "unique_source_event_ids": len(set(ids)),
         "duplicate_source_event_id_count": len(duplicate_ids),
