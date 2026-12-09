@@ -1,9 +1,9 @@
 # Collection Operations
 
-## Current source and schedule decision — 27 November 2026
+## Current source and schedule decision — 9 December 2026
 
 - OpenLigaDB is **retired for new collection**. The source switch is OFF. Both the combined collector and the dedicated OpenLigaDB workflow must skip all new OpenLigaDB requests. Preserve the existing provider observations, hashes and correction overlays unchanged.
-- ESPN's separate daily quarantine workflow is scheduled at `30 20 * * *` UTC (23:30 EAT). Its seven-competition adapter is capped at 49 requests per seven-day window under the 50-request ceiling. Inspect only natural artifacts; do not manually dispatch or use an empty/partial run as proof of coverage.
+- ESPN's quarantine workflow is schedule-only once every seven days at `30 20 * * 0` UTC (Sunday 23:30 EAT). Seven competitions × seven calendar dates = 49 planned requests, below the 50-request rolling seven-day hard cap. Manual dispatch is removed; a non-cancelling concurrency group and job-level `schedule`/first-attempt guard block manual and GitHub rerun attempts. The adapter rejects windows longer than seven days and reports the budget policy. Verify each natural weekly run and do not manually dispatch or rerun. Inspect only natural artifacts; do not manually dispatch or use an empty/partial run as proof of coverage.
 - ESPN snapshot restore discovers the actual unexpired artifact name for the previous successful run, including the `-attempt-N` suffix. Compare only when season, ordered competition-slug list and window length match; otherwise establish a new baseline. The first seven-competition run's diff used a five-competition predecessor and is not accepted as a same-scope comparison.
 - ESPN's normalized JSON, Markdown and run metadata are retained as a 90-day Actions artifact and are being added to append-only `diagnostics-reports` publication for natural scheduled runs. Raw HTTP response bodies are not currently retained by this adapter; do not describe the normalized fixture artifact as raw payload retention.
 - The combined daily workflow still collects OpenFootball and builds the coverage/run reports. Other narrow Saudi quarantine collectors retain their individual source gates and must be assessed on freshness and status quality.
