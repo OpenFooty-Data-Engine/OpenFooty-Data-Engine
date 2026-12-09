@@ -50,6 +50,35 @@ jobs:
             echo "No previous successful ESPN run found; current run will establish a baseline."
           fi
 
+      - name: Reserve rolling ESPN request budget durably before provider calls
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git fetch origin diagnostics-reports
+          ledger_worktree="$RUNNER_TEMP/espn-budget-ledger"
+          git worktree add --detach "$ledger_worktree" origin/diagnostics-reports
+          ledger_relative="diagnostics/espn/request_budget_ledger.json"
+          mkdir -p data/quarantine/espn
+          if [ -f "$ledger_worktree/$ledger_relative" ]; then
+            cp "$ledger_worktree/$ledger_relative" data/quarantine/espn/weekly_request_budget.json
+          else
+            mkdir -p "$(dirname "$ledger_relative")"
+            printf '%s\\n' '{"schema_version":1,"source_id":"espn","reservations":[]}' > data/quarantine/espn/weekly_request_budget.json
+          fi
+          python -m openfooty.adapters.espn_budget \
+            --ledger data/quarantine/espn/weekly_request_budget.json \
+            --run-id "$RUN_ID" \
+            --requests 49
+          mkdir -p "$ledger_worktree/$(dirname "$ledger_relative")"
+          cp data/quarantine/espn/weekly_request_budget.json "$ledger_worktree/$ledger_relative"
+          git -C "$ledger_worktree" config user.name "github-actions[bot]"
+          git -C "$ledger_worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$ledger_worktree" add -- "$ledger_relative"
+          git -C "$ledger_worktree" commit -m "diagnostics: reserve ESPN request budget for run $RUN_ID [skip ci]"
+          git -C "$ledger_worktree" push origin HEAD:diagnostics-reports
+          echo "Reserved 49 ESPN requests in the durable rolling seven-day ledger before collection."
+
       - name: Collect qualified ESPN fixtures to quarantine
         id: collect
         run: |
@@ -85,6 +114,12 @@ jobs:
           report_bytes = report_path.read_bytes()
           report = json.loads(report_bytes.decode("utf-8"))
           diff = report.get("snapshot_diff") or {}
+          budget_path = Path("data/quarantine/espn/weekly_request_budget.json")
+          budget_ledger = json.loads(budget_path.read_text(encoding="utf-8"))
+          reservation = next(
+              item for item in budget_ledger["reservations"]
+              if str(item.get("run_id")) == os.environ["RUN_ID"]
+          )
           report_sha256 = hashlib.sha256(report_bytes).hexdigest()
           metadata = {
               "schema_version": 1,
@@ -111,6 +146,8 @@ jobs:
               "competition_slugs": report.get("competition_slugs", []),
               "competition_count": report.get("competition_count"),
               "request_count": report.get("request_count"),
+              "request_budget": report.get("request_budget"),
+              "request_budget_reservation": reservation,
               "fixture_count": report.get("fixture_count"),
               "unique_source_event_ids": report.get("unique_source_event_ids"),
               "duplicate_source_event_id_count": report.get("duplicate_source_event_id_count"),
@@ -144,6 +181,7 @@ jobs:
               f"`{report.get('window', {}).get('days')}` day(s)",
               f"- Competitions: {report.get('competition_count')}",
               f"- Requests: {report.get('request_count')}",
+              f"- Rolling budget reservation: {json.dumps(reservation, sort_keys=True)}",
               f"- Fixtures: {report.get('fixture_count')}",
               f"- Unique provider event IDs: {report.get('unique_source_event_ids')}",
               f"- Duplicate provider event IDs: {report.get('duplicate_source_event_id_count')}",
@@ -219,5 +257,6 @@ jobs:
             data/quarantine/espn/espn_fixtures.json
             data/quarantine/espn/espn_fixtures.md
             data/quarantine/espn/espn_workflow_run.json
+            data/quarantine/espn/weekly_request_budget.json
           if-no-files-found: warn
           retention-days: 7
