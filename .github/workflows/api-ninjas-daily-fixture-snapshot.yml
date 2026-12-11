@@ -58,8 +58,21 @@ jobs:
           EOF
             echo "API Ninjas quarantine collection is OFF; no provider request was sent."
           fi
+      - name: Enforce authoritative source registry
+        id: registry_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+          source = config.get("sources", {}).get("api-ninjas")
+          enabled = bool(config.get("global", {}).get("enabled", True) and source and source.get("enabled") is True)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("enabled=" + str(enabled).lower() + "\n")
+          print("Authoritative API Ninjas registry: " + ("enabled" if enabled else "disabled or absent"))
+          PY
       - name: Collect one-day snapshot across 20 project competition codes
-        if: steps.source_gate.outputs.enabled == 'true'
+        if: steps.source_gate.outputs.enabled == 'true' && steps.registry_gate.outputs.enabled == 'true'
         env:
           API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
           MATCH_DATE_INPUT: ${{ inputs.match_date }}

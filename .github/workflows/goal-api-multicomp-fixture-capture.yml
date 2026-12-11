@@ -25,7 +25,21 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run offline GOAL adapter tests
         run: pytest -q tests/test_goal_api_fixture_collection.py
+      - name: Enforce GOAL API source registration
+        id: registry_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+          source = config.get("sources", {}).get("goal-api")
+          enabled = bool(config.get("global", {}).get("enabled", True) and source and source.get("enabled") is True)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("enabled=" + str(enabled).lower() + "\n")
+          print("GOAL API registry: " + ("enabled" if enabled else "unregistered or disabled; collection blocked"))
+          PY
       - name: Collect GOAL API target fixtures into quarantine
+        if: steps.registry_gate.outputs.enabled == 'true'
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
         run: |
