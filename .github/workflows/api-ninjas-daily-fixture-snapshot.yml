@@ -68,7 +68,7 @@ jobs:
           source = config.get("sources", {}).get("api-ninjas")
           enabled = bool(config.get("global", {}).get("enabled", True) and source and source.get("enabled") is True)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("enabled=" + str(enabled).lower() + "\\n")
+              output.write("enabled=" + str(enabled).lower() + "\n")
           print("Authoritative API Ninjas registry: " + ("enabled" if enabled else "disabled or absent"))
           PY
       - name: Collect one-day snapshot across 20 project competition codes
