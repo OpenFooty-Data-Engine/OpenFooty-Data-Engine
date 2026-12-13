@@ -1,0 +1,363 @@
+"""Strict evidence envelope and deterministic domain validation for completion candidates.
+
+The model is only allowed to propose a value with a public, quoted source. This
+module decides ACCEPT / REJECT / ABSTAIN without calling any provider and without
+writing to canonical datasets.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable, Mapping
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from .completion_queue import (
+    FIXTURE_FIELDS,
+    HARD_ABSTENTIONS,
+    RESULT_FIELDS,
+    canonical_sha256,
+)
+
+EVIDENCE_VERSION = "completion-evidence-v1"
+
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_OFFSET = re.compile(
+    r"(?:UTC|GMT)\s*[+-]\s*\d{1,2}(?::?\d{2})?|[+-]\d{1,2}:?\d{2}\b",
+    re.IGNORECASE,
+)
+_DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ASCII_INTEGER = re.compile(r"^[0-9]+$")
+_LOCAL_TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$")
+_ALLOWED_RESULT_STATUS = frozenset({
+    "completed", "final", "postponed", "cancelled", "abandoned",
+    "scheduled", "live", "unknown",
+})
+
+# Conservative defaults; config/completion_evidence_hosts.json can extend them
+# without changing code. A public URL is not independent corroboration by itself.
+DEFAULT_ALLOWED_HOSTS = frozenset({
+    "www.premierleague.com",
+    "www.bundesliga.com",
+    "www.laliga.com",
+    "www.legaseriea.it",
+    "www.ligue1.fr",
+    "www.uefa.com",
+    "www.dfb.de",
+    "datencenter.dfb.de",
+    "www.eredivisie.nl",
+    "www.ligaportugal.pt",
+    "www.espn.com",
+    "www.openligadb.de",
+    "api.openligadb.de",
+    "www.football-data.co.uk",
+    "raw.githubusercontent.com",
+    "github.com",
+    "www.statsbomb.com",
+})
+DEFAULT_AGGREGATOR_HOSTS = frozenset({
+    "open-matchday", "strikerapi", "sportstatsapi", "sportsapipro",
+    "flashscore", "sofascore", "livescore", "sporting-events.org",
+    "fixturedownload.com",
+})
+
+_HOSTS_PATH = Path(__file__).resolve().parents[2] / "config" / "completion_evidence_hosts.json"
+
+
+class EvidenceError(ValueError):
+    """The candidate envelope is not machine-checkable evidence."""
+
+
+@dataclass(frozen=True)
+class ValidationResult:
+    outcome: str
+    reasons: tuple[str, ...] = ()
+    normalized: Mapping[str, Any] | None = None
+
+
+def _load_hosts() -> tuple[frozenset[str], frozenset[str]]:
+    if not _HOSTS_PATH.exists():
+        return DEFAULT_ALLOWED_HOSTS, DEFAULT_AGGREGATOR_HOSTS
+    try:
+        payload = json.loads(_HOSTS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return DEFAULT_ALLOWED_HOSTS, DEFAULT_AGGREGATOR_HOSTS
+    allowed = payload.get("allowed_hosts")
+    aggregators = payload.get("aggregator_hosts")
+    return (
+        frozenset(str(item).strip().lower() for item in allowed)
+        if isinstance(allowed, list) and allowed else DEFAULT_ALLOWED_HOSTS,
+        frozenset(str(item).strip().lower() for item in aggregators)
+        if isinstance(aggregators, list) and aggregators else DEFAULT_AGGREGATOR_HOSTS,
+    )
+
+
+ALLOWED_HOSTS, AGGREGATOR_HOSTS = _load_hosts()
+
+
+def evidence_sha256(quoted_evidence: str) -> str:
+    return hashlib.sha256(quoted_evidence.encode("utf-8")).hexdigest()
+
+
+def host_of(url: str) -> str:
+    return (urlparse(url).hostname or "").lower()
+
+
+def _host_matches(host: str, allowlist: Iterable[str]) -> bool:
+    labels = host.split(".")
+    return any(
+        host == allowed or host.endswith("." + allowed) or allowed in labels
+        for allowed in allowlist
+    )
+
+
+def is_allowlisted_host(url: str) -> bool:
+    host = host_of(url)
+    return bool(host) and _host_matches(host, ALLOWED_HOSTS)
+
+
+def is_aggregator_host(url: str) -> bool:
+    host = host_of(url)
+    return bool(host) and _host_matches(host, AGGREGATOR_HOSTS)
+
+
+def _utc(value: object, field: str) -> datetime:
+    raw = str(value or "").strip()
+    if not raw:
+        raise EvidenceError(f"missing {field}")
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        raise EvidenceError(f"invalid {field}") from None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise EvidenceError(f"timezone-naive {field}")
+    return parsed.astimezone(timezone.utc)
+
+
+def _require_string(envelope: Mapping[str, Any], key: str, *, limit: int = 4000) -> str:
+    value = envelope.get(key)
+    if not isinstance(value, str) or not value.strip() or len(value) > limit:
+        raise EvidenceError(f"invalid or missing {key}")
+    return value.strip()
+
+
+def _clean(value: object) -> str:
+    return str(value or "").strip()
+
+
+def validate_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
+    """Return a normalized envelope or raise EvidenceError."""
+    if not isinstance(envelope, Mapping):
+        raise EvidenceError("candidate must be an object")
+    dataset = _require_string(envelope, "dataset", limit=40)
+    if dataset not in {"fixtures", "results"}:
+        raise EvidenceError("unsupported dataset")
+    field_name = _require_string(envelope, "field_name", limit=80)
+    relevant = FIXTURE_FIELDS if dataset == "fixtures" else RESULT_FIELDS
+    if field_name not in relevant:
+        raise EvidenceError("unsupported field for dataset")
+    entity_key = _require_string(envelope, "entity_key", limit=240)
+    proposed_value = _require_string(envelope, "proposed_value", limit=500)
+    source_url = _require_string(envelope, "source_url", limit=2000)
+    parsed = urlparse(source_url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise EvidenceError("evidence URL must be HTTPS")
+    if is_aggregator_host(source_url):
+        raise EvidenceError("aggregator mirror is not independent evidence")
+    if not is_allowlisted_host(source_url):
+        raise EvidenceError("evidence host is not allowlisted")
+    retrieved = _utc(envelope.get("retrieved_at_utc"), "retrieved_at_utc")
+    quoted = _require_string(envelope, "quoted_evidence", limit=4000)
+    confidence = envelope.get("confidence")
+    if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1:
+        raise EvidenceError("confidence must be between 0 and 1")
+    model_id = _require_string(envelope, "model_id", limit=200)
+    prompt_sha = _require_string(envelope, "prompt_sha256", limit=64)
+    response_sha = _require_string(envelope, "response_sha256", limit=64)
+    if not _SHA256.fullmatch(prompt_sha) or not _SHA256.fullmatch(response_sha):
+        raise EvidenceError("prompt_sha256 and response_sha256 must be full SHA-256 digests")
+
+    return {
+        "dataset": dataset,
+        "entity_key": entity_key,
+        "field_name": field_name,
+        "proposed_value": proposed_value,
+        "source_url": source_url,
+        "retrieved_at_utc": retrieved.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "quoted_evidence": quoted,
+        "evidence_sha256": evidence_sha256(quoted),
+        "confidence": float(confidence),
+        "model_id": model_id,
+        "prompt_sha256": prompt_sha,
+        "response_sha256": response_sha,
+        "current_state": _clean(envelope.get("current_state")),
+        "current_value": _clean(envelope.get("current_value")),
+        "adjudication": envelope.get("adjudication"),
+        "abstain_reason": _clean(envelope.get("abstain_reason")),
+    }
+
+
+def _validate_timezone(value: str, quote: str) -> list[str]:
+    reasons = []
+    try:
+        ZoneInfo(value)
+    except (ZoneInfoNotFoundError, ValueError):
+        reasons.append("INVALID_IANA_TIMEZONE")
+    if not _OFFSET.search(quote):
+        reasons.append("TIMEZONE_SOURCE_HAS_NO_UTC_OFFSET")
+    return reasons
+
+
+def _validate_score(value: str) -> list[str]:
+    # isdigit() accepts non-ASCII digits that int() may reject. Keep the
+    # validator total: model input must never raise out of the batch.
+    if not _ASCII_INTEGER.fullmatch(value):
+        return ["SCORE_NOT_A_NON_NEGATIVE_INTEGER"]
+    if int(value) > 99:
+        return ["SCORE_OUT_OF_RANGE"]
+    return []
+
+
+def _validate_kickoff_utc(value: str) -> list[str]:
+    try:
+        _utc(value, "proposed_value")
+    except EvidenceError:
+        return ["INVALID_KICKOFF_UTC"]
+    return []
+
+
+def _validate_local_time(value: str) -> list[str]:
+    if _LOCAL_TIME.fullmatch(value):
+        return []
+    if _DATE_ONLY.fullmatch(value):
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
+    if parsed.tzinfo is not None:
+        return ["LOCAL_KICKOFF_TIME_MUST_NOT_HAVE_TIMEZONE"]
+    if "T" not in value and " " not in value:
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
+    return []
+
+
+def _validate_result_status(value: str) -> list[str]:
+    if value.casefold() not in _ALLOWED_RESULT_STATUS:
+        return ["UNKNOWN_RESULT_STATUS"]
+    return []
+
+
+def _validate_adjudication(envelope: Mapping[str, Any]) -> list[str]:
+    adjudication = envelope.get("adjudication")
+    if not isinstance(adjudication, Mapping):
+        return ["CONTRADICTION_REQUIRES_ADJUDICATION"]
+    sources = adjudication.get("sources")
+    reason = adjudication.get("reason")
+    if not isinstance(sources, list) or len(sources) < 2:
+        return ["ADJUDICATION_REQUIRES_TWO_SOURCES"]
+    if any(
+        not isinstance(item, str)
+        or urlparse(item).scheme != "https"
+        or not urlparse(item).netloc
+        for item in sources
+    ):
+        return ["ADJUDICATION_SOURCES_MUST_BE_HTTPS"]
+    if not any(is_allowlisted_host(item) and not is_aggregator_host(item) for item in sources):
+        return ["ADJUDICATION_REQUIRES_AN_OFFICIAL_SOURCE"]
+    if not isinstance(reason, str) or not reason.strip():
+        return ["ADJUDICATION_REQUIRES_A_REASON"]
+    return []
+
+
+def validate_candidate(
+    envelope: Mapping[str, Any],
+    *,
+    contradicts_observation: bool = False,
+) -> ValidationResult:
+    """Classify one candidate as ACCEPT, REJECT or ABSTAIN with fixed reasons."""
+    try:
+        normalized = validate_envelope(envelope)
+    except EvidenceError as exc:
+        return ValidationResult("REJECT", (str(exc),))
+
+    dataset = normalized["dataset"]
+    field_name = normalized["field_name"]
+    value = normalized["proposed_value"]
+    quote = normalized["quoted_evidence"]
+
+    if normalized["abstain_reason"]:
+        return ValidationResult("ABSTAIN", (normalized["abstain_reason"],), normalized)
+    hard = HARD_ABSTENTIONS.get((dataset, field_name))
+    if hard and field_name == "kickoff_timezone" and not _OFFSET.search(quote):
+        return ValidationResult("ABSTAIN", (hard,), normalized)
+
+    reasons: list[str] = []
+    if field_name == "kickoff_timezone":
+        reasons.extend(_validate_timezone(value, quote))
+    elif field_name in {"home_score", "away_score", "half_time_home_score", "half_time_away_score"}:
+        reasons.extend(_validate_score(value))
+        if _clean(envelope.get("result_status")).casefold() in {
+            "scheduled", "postponed", "cancelled", "abandoned",
+        }:
+            reasons.append("SCORE_CONTRADICTS_RESULT_STATUS")
+    elif field_name == "result_status":
+        reasons.extend(_validate_result_status(value))
+        if _DATE_ONLY.fullmatch(quote.strip()):
+            reasons.append("STATUS_INFERRED_FROM_DATE")
+    elif field_name == "venue":
+        if len(value) > 200:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name == "round":
+        if len(value) > 100:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name == "status":
+        if value.casefold() not in {
+            "scheduled", "live", "completed", "postponed", "cancelled", "abandoned", "unknown",
+        }:
+            reasons.append("UNKNOWN_FIXTURE_STATUS")
+        if _DATE_ONLY.fullmatch(quote.strip()):
+            reasons.append("STATUS_INFERRED_FROM_DATE")
+    elif field_name == "kickoff_utc":
+        reasons.extend(_validate_kickoff_utc(value))
+        if _DATE_ONLY.fullmatch(value):
+            reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
+    elif field_name == "kickoff_time_local":
+        reasons.extend(_validate_local_time(value))
+        if _DATE_ONLY.fullmatch(value):
+            reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
+
+    if field_name != "kickoff_timezone" and value.casefold() not in quote.casefold():
+        reasons.append("QUOTE_DOES_NOT_CONTAIN_VALUE")
+    if contradicts_observation:
+        reasons.extend(_validate_adjudication(normalized))
+
+    if reasons:
+        return ValidationResult("REJECT", tuple(dict.fromkeys(reasons)), normalized)
+    return ValidationResult("ACCEPT", (), normalized)
+
+
+def validate_candidates(
+    candidates: Iterable[Mapping[str, Any]],
+    *,
+    contradictions: Iterable[str] = (),
+) -> list[ValidationResult]:
+    """Validate a batch; contradictions name entity keys that already disagree."""
+    conflict_keys = set(contradictions)
+    results = []
+    for candidate in candidates:
+        entity_key = _clean(candidate.get("entity_key")) if isinstance(candidate, Mapping) else ""
+        results.append(validate_candidate(
+            candidate,
+            contradicts_observation=entity_key in conflict_keys,
+        ))
+    return results
+
+
+def canonical_candidate_sha256(candidate: Mapping[str, Any]) -> str:
+    return canonical_sha256(dict(candidate))
