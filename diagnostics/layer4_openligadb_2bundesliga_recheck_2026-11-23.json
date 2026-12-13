@@ -1,0 +1,50 @@
+{
+  "report_type": "layer4_openligadb_2bundesliga_fixture_recheck",
+  "review_date": "2026-11-23",
+  "source_id": "openligadb",
+  "decision": "ADD_TO_EXISTING_QUARANTINE_COLLECTOR",
+  "api_endpoints": [
+    "https://api.openligadb.de/getmatchdata/bl2/2026/12",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/13",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/14",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/15",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/16",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/17",
+    "https://api.openligadb.de/getmatchdata/bl2/2026/18"
+  ],
+  "official_reference": "https://media.dfl.de/sites/2/2026/07/DE_mgKX2qjj_2.-Bundesliga_Spielplan_2026_27.pdf",
+  "observed": {
+    "fixture_rows": 63,
+    "matchdays": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "rows_per_matchday": 9,
+    "ordered_team_pairings_matched": 63,
+    "official_matchday_date_ranges_matched": 63,
+    "date_range_mismatches": 0,
+    "exact_kickoff_times_verified": 0,
+    "exact_kickoff_note": "The official DFL schedule used for comparison publishes matchday date windows rather than exact kickoff times for these rounds.",
+    "status_field": "matchIsFinished",
+    "status_semantics": {
+      "true": "completed",
+      "false": "unknown"
+    },
+    "distinguishes_scheduled_postponed_cancelled_live": false
+  },
+  "collection_change": {
+    "file": "src/openfooty/openligadb.py",
+    "endpoint_added": "bundesliga_2",
+    "shortcut": "bl2",
+    "endpoint": "https://api.openligadb.de/getmatchdata/bl2/2026",
+    "collector": "existing daily OpenLigaDB quarantine collection workflow",
+    "source_switch": "openligadb remains enabled; allowed operation remains quarantine_collection",
+    "canonical_ingestion": false
+  },
+  "layer4_complete": false
+}

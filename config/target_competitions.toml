@@ -1,0 +1,240 @@
+# Canonical inventory of the 20 target competitions in PROJECT_GUIDELINES.md.
+# These are configuration identities, not provider IDs and not proof of source eligibility.
+target_season = "2026-27"
+target_count = 20
+assessment_basis = [
+  "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
+  "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md",
+  "docs/CURRENT_SEASON_TARGET_GAP_SCREEN_2026-11-22.md",
+  "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md",
+  "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md"
+]
+
+[[competitions]]
+competition_id = "eng-premier-league"
+name = "Premier League"
+region = "England"
+season_id = "eng-premier-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
+source_assessment = "OpenFootball current-season candidate; OpenLigaDB is retired for new network collection. Preserve its historical observations and corrections; the natural 25 November run confirmed the source switch OFF."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_QUALIFICATION.md"]
+coverage_ids = ["eng-pl", "pl"]
+
+[[competitions]]
+competition_id = "eng-championship"
+name = "Championship"
+region = "England"
+season_id = "eng-championship:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season candidate; no independent qualified source established."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["eng-championship"]
+
+[[competitions]]
+competition_id = "esp-la-liga"
+name = "La Liga"
+region = "Spain"
+season_id = "esp-la-liga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "HELD_CONTAMINATED_CANDIDATE"
+source_assessment = "OpenFootball candidate has documented date/time gaps and conflicts; OpenLigaDB's contaminated historical feed is retired for new retrieval. Preserve its 380-row identity audit and 140 out-of-roster observations unchanged."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_ROSTER_AUDIT.md"]
+coverage_ids = ["es-laliga", "la1"]
+
+[[competitions]]
+competition_id = "esp-segunda-division"
+name = "Segunda División"
+region = "Spain"
+season_id = "esp-segunda-division:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "ESPN public scoreboard slug esp.2 returned the complete 2026/27 LALIGA 2 Matchday 16: 11/11 ordered pairings and exact kickoff instants matched the official RFEF schedule. The adapter now includes esp.2 for quarantine collection only. Open-matchday also supplies quarantine fixture rows; no canonical feed approved."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = ["esp.2"]
+
+[[competitions]]
+competition_id = "de-bundesliga"
+name = "Bundesliga"
+region = "Germany"
+season_id = "de-bundesliga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
+source_assessment = "OpenFootball current-season candidate; ESPN ger.1 is included in the seven-competition quarantine adapter after PR #659 merged. Its bounded official sample is 8/8 pairings and published kickoffs, not full-season/lifecycle qualification. OpenLigaDB is retired. Nine Matchday 24 date differences remain unverified because DFL has not confirmed exact dates and times (the published 2–4 March 2027 window is not an exact schedule)."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["de-bundesliga", "bl1"]
+
+[[competitions]]
+competition_id = "de-2-bundesliga"
+name = "2. Bundesliga"
+region = "Germany"
+season_id = "de-2-bundesliga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "OpenFootball current-season candidate with incomplete official kickoff/lifecycle verification. OpenLigaDB's historical observations are preserved, but the source is retired for new retrieval."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["bl2"]
+
+[[competitions]]
+competition_id = "it-serie-a"
+name = "Serie A"
+region = "Italy"
+season_id = "it-serie-a:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season candidate; no independent OpenLigaDB shortcut was found."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["it-serie-a"]
+
+[[competitions]]
+competition_id = "it-serie-b"
+name = "Serie B"
+region = "Italy"
+season_id = "it-serie-b:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "ESPN public scoreboard slug ita.2 returned the complete 2026/27 Serie B Matchday 13: 10/10 ordered pairings and kickoff instants matched the official Lega B schedule after converting UTC values to Italy local time. The adapter now includes ita.2 for quarantine collection only. Football-Data.co.uk 2026/27 I2.csv contains completed results only (110 rows through 2026-11-08; zero future rows), not upcoming fixtures. Open-matchday also supplies quarantine fixture rows; no canonical feed approved."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = ["ita.2"]
+
+[[competitions]]
+competition_id = "fr-ligue-1"
+name = "Ligue 1"
+region = "France"
+season_id = "fr-ligue-1:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["fr-ligue-1"]
+
+[[competitions]]
+competition_id = "fr-ligue-2"
+name = "Ligue 2"
+region = "France"
+season_id = "fr-ligue-2:2026-27"
+season_label = "2026/27"
+source_assessment_status = "PARTIAL_SCHEDULE_RECONCILIATION"
+source_assessment = "ESPN public scoreboard slug fra.2 returned nine Matchday 14 fixtures and all nine ordered pairings match the official LFP round list. However, ESPN dates span 4, 5 and 7 December while the published LFP season PDF lists the round on 4 December and the official article provides only a weekend window/selected fixtures. Exact date and kickoff reconciliation remains incomplete; fra.2 is not enabled in the adapter. Open-matchday remains quarantine-only and contains 90/191 zero-time placeholders in its inspected snapshot."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
+
+[[competitions]]
+competition_id = "uefa-champions-league"
+name = "UEFA Champions League"
+region = "Europe"
+season_id = "uefa-champions-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "ESPN uefa.champions is included in the seven-competition quarantine adapter after PR #659 merged. Its bounded official sample is 9/9 pairings and published kickoffs, not full-season/lifecycle qualification. OpenLigaDB is retired for new retrieval; retain its historical observations only."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["ucl"]
+
+[[competitions]]
+competition_id = "uefa-europa-league"
+name = "UEFA Europa League"
+region = "Europe"
+season_id = "uefa-europa-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CONFLICT_RETAINED"
+source_assessment = "OpenLigaDB is retired for new retrieval. Preserve the conflicting historical raw full-time observation and its separate adjudication overlay; no new feed is active for this competition."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/PROGRESS_TRACKER.md"]
+coverage_ids = ["uel2026"]
+
+[[competitions]]
+competition_id = "uefa-conference-league"
+name = "UEFA Conference League"
+region = "Europe"
+season_id = "uefa-conference-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "OpenLigaDB is retired for new retrieval. Preserve its historical observations; no current independent feed is accepted for this competition."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["uecl2026"]
+
+[[competitions]]
+competition_id = "nl-eredivisie"
+name = "Eredivisie"
+region = "Netherlands"
+season_id = "nl-eredivisie:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["nl-eredivisie"]
+
+[[competitions]]
+competition_id = "pt-primeira-liga"
+name = "Primeira Liga"
+region = "Portugal"
+season_id = "pt-primeira-liga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["pt-primeira-liga"]
+
+[[competitions]]
+competition_id = "sco-premiership"
+name = "Premiership"
+region = "Scotland"
+season_id = "sco-premiership:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball Football.TXT candidate has 198 fixtures and 42 results; latest result date is 2026-09-20 and the feed failed freshness."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["sco-premiership"]
+
+[[competitions]]
+competition_id = "tr-super-lig"
+name = "Süper Lig"
+region = "Türkiye"
+season_id = "tr-super-lig:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball Football.TXT candidate has 306 fixtures and 36 results; latest result date is 2026-09-07 and the feed failed freshness."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["tr-super-lig"]
+
+[[competitions]]
+competition_id = "saudi-pro-league"
+name = "Saudi Pro League"
+region = "Saudi Arabia"
+season_id = "saudi-pro-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "SportsEvents24 anonymous public API and the TopMarx/spl public fixture mirror are enabled for private quarantine collection only. SportsEvents24 uses Roshn Saudi League 2026/27 tournament ID 5473; nine 26–28 November fixtures matched the official revised SPL schedule 9/9 for ordered teams, dates, UTC kickoff and venue. The public mirror has 306 fixture rows, 201 future-dated candidates, and a 9/9 official schedule match for 26–28 November. Its Fantasy fixture IDs are not official SPL match numbers; no venue or explicit lifecycle enum is provided. No player/manager data is collected. Both sources remain quarantined; no canonical ingestion, training or prediction."
+evidence = ["diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json", "docs/LAYER4_COMPLETION_CHECKLIST.md"]
+coverage_ids = ["sportsevents24:5473", "spl-fantasy-mirror:2026"]
+
+[[competitions]]
+competition_id = "fifa-world-cup"
+name = "FIFA World Cup"
+region = "International"
+season_id = "fifa-world-cup:2026"
+season_label = "2026 tournament"
+source_assessment_status = "HISTORICAL_TOURNAMENT_CANDIDATE_HELD"
+layer4_fixture_status = "COMPLETED_NO_UPCOMING_FIXTURES"
+tournament_start_date = "2026-06-11"
+tournament_end_date = "2026-07-19"
+source_assessment = "FIFA confirms the 2026 tournament concluded on 19 July 2026. No upcoming fixtures are expected for this tournament as of 23 November 2026; this is not an outstanding Layer 4 future-fixture source gap. Historical result coverage remains held: retained OpenLigaDB observations are preserved, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved. OpenLigaDB is retired for new retrieval."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams", "https://gpcustomersupportfwc2026.tickets.fifa.com/hc/en-gb/articles/28784380306717-7-When-and-where-will-the-opening-and-final-matches-of-the-FIFA-World-Cup-2026-be-held"]
+coverage_ids = ["wm26"]
+
+[[competitions]]
+competition_id = "afcon"
+name = "Africa Cup of Nations"
+region = "Africa"
+season_id = "afcon:2027"
+season_label = "2027 tournament"
+source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"
+layer4_fixture_status = "WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE"
+tournament_start_date = "2027-06-19"
+tournament_end_date = "2027-07-17"
+final_qualifier_matchdays = "2027-03-22 to 2027-03-30"
+final_draw_status = "Exact date and location not yet announced; CAF expects the draw in March 2027."
+final_schedule_status = "Not yet published; CAF says exact match schedule, venues and kick-off times will be announced later."
+source_assessment = "CAF's official 17 June 2026 tournament guide says the exact match schedule, venues and kick-off times will be announced later. The final two qualifying matchdays run 22–30 March 2027, with the full 24-team line-up expected after those matches. CAF's 19 June 2026 one-year-to-kick-off update says the final draw date and location are still being determined for March 2027. Qualifier fixtures are not finals fixtures; no finals fixture rows can be collected yet. Bulk storage, model-training and commercial model-use rights remain unresolved."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md", "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027", "https://www.cafonline.com/afcon2025/news/one-year-to-kick-off-countdown-to-totalenergies-caf-africa-cup-of-nations-ke-tz-ug-27/", "https://www.cafonline.com/afcon2025/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/"]
+coverage_ids = []

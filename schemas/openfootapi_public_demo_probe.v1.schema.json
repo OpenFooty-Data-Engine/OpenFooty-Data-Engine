@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/openfootapi_public_demo_probe.v1.schema.json",
+  "title": "OpenFooty OpenFootAPI public-demo qualification report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "repository",
+    "workflow_run_id",
+    "artifact_id",
+    "artifact_name",
+    "artifact_sha256",
+    "generated_at_utc",
+    "probe_type",
+    "credential_type",
+    "credential_value_recorded",
+    "health",
+    "requests",
+    "competition_catalogue",
+    "scheduled_fixture_sample",
+    "limitations",
+    "decision",
+    "canonical_ingestion",
+    "model_use_authorized"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_run_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifact_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "probe_type": {
+      "const": "read_only_public_demo"
+    },
+    "credential_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "credential_value_recorded": {
+      "const": false
+    },
+    "health": {
+      "type": "object",
+      "required": [
+        "status",
+        "provider",
+        "environment",
+        "latency_ms"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "requests": {
+      "type": "object",
+      "required": [
+        "attempted",
+        "successful_json_responses",
+        "required_endpoints_ok"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successful_json_responses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_endpoints_ok": {
+          "type": "boolean"
+        }
+      }
+    },
+    "competition_catalogue": {
+      "type": "object",
+      "required": [
+        "count",
+        "raw_body_sha256",
+        "global_source_names",
+        "target_count_present",
+        "target_count_total",
+        "target_competitions",
+        "competition_row_source_counts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "raw_body_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "global_source_names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_count_present": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_count_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_competitions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "present"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "country": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "present": {
+                    "const": false
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "name",
+                  "country",
+                  "source",
+                  "source_license_label"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "country": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_license_label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "competition_row_source_counts": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "scheduled_fixture_sample": {
+      "type": "object",
+      "required": [
+        "date_start",
+        "date_end",
+        "records_returned",
+        "records_by_day",
+        "daily_demo_cap"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "date_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "date_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "records_returned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "records_by_day": {
+          "type": "object",
+          "propertyNames": {
+            "format": "date"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "daily_demo_cap": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decision": {
+      "const": "TECHNICAL_PUBLIC_DEMO_PROBE_PASSED__RIGHTS_LINEAGE_AND_COVERAGE_QUALIFICATION_OPEN"
+    },
+    "canonical_ingestion": {
+      "const": false
+    },
+    "model_use_authorized": {
+      "const": false
+    }
+  }
+}

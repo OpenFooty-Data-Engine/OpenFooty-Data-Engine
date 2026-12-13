@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "eligible_roots": ["reports/dropbox-eligible", "diagnostics/dropbox-eligible"],
+  "excluded_roots": ["data/quarantine", "data/candidates", "data/cache", "data/processed"],
+  "notes": "Only project-generated reports explicitly placed under eligible_roots are backed up. Source-derived CSV datasets and provider observations remain excluded until source-specific retention and redistribution permissions are independently approved."
+}

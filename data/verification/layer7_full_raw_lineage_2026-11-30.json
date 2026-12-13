@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-30",
+  "purpose": "Full 11-fixture Layer 7 raw-lineage audit combining the 27 November aggregate baseline and 28 November per-metric expansion.",
+  "decision": "RAW_LINEAGE_LINKED_WITH_EXPLICIT_AMBIGUITY_AND_AGGREGATE_ONLY_BASELINE",
+  "network_requests_made": 0,
+  "source_artifacts": [
+    15178948035,
+    15250780488
+  ],
+  "summary": {
+    "comparison_fixtures": 11,
+    "raw_hashes_verified": 11,
+    "missing_raw_fixtures": 0,
+    "raw_hash_mismatches": 0,
+    "comparison_records_reported": 75,
+    "comparison_rows_with_metric_detail": 42,
+    "comparison_rows_without_metric_detail": 33,
+    "aggregate_only_fixtures": 6,
+    "unique_raw_item_links": 30,
+    "ambiguous_multiple_value_matches": 12,
+    "snapshot_summary_raw_count_mismatches": 8
+  },
+  "fixtures": [
+    {
+      "provider_event_id": "201329",
+      "competition": "Premier League",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_201329.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:29.550275Z",
+      "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 140,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 8,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "237089",
+      "competition": "La Liga",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_237089.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:17.340640Z",
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 128,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 6,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "236699",
+      "competition": "Serie A",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_236699.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:53.968965Z",
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 133,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 7,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "1085943",
+      "competition": "Saudi Pro League",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_1085943.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:41.750067Z",
+      "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 134,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 4,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "1059328",
+      "competition": "2. Bundesliga",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_1059328.raw",
+      "retrieved_at_utc": "2026-11-27T07:12:59.560845Z",
+      "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 135,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 3,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "1065000",
+      "competition": "LaLiga Hypermotion",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_1065000.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:48.066316Z",
+      "raw_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 118,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 5,
+      "comparison_record_detail_available": false,
+      "metrics": []
+    },
+    {
+      "provider_event_id": "237551",
+      "competition": "Ligue 1",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_237551.raw",
+      "retrieved_at_utc": "2026-11-27T07:13:23.677274Z",
+      "raw_sha256": "a0f8a6b2742534ca840571fd2e4bec2d167d48594698afb8d4f87d152d1c4bbc",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 133,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 5,
+      "comparison_record_detail_available": true,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "passes",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "offsides",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "fouls",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        }
+      ]
+    },
+    {
+      "provider_event_id": "1065024",
+      "competition": "Serie B",
+      "archive_artifact_id": 15178948035,
+      "raw_file": "raw/fixture_statistics_1065024.raw",
+      "retrieved_at_utc": "2026-11-27T07:14:00.186499Z",
+      "raw_sha256": "eea88c0846879ec32ee7713fa058a269fffa507422a29992756dcb249bb5569f",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 125,
+      "snapshot_summary": {
+        "status": "NO_STATISTIC_ENTRIES",
+        "statistic_entries": 0
+      },
+      "snapshot_summary_matches_raw": false,
+      "comparison_records_reported": 12,
+      "comparison_record_detail_available": true,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "ledger_comparison_status": "ROUNDED",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "saves",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "freeKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "yellowCards",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "offsides",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "totalShots",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "shotsOffGoal",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "shotsBlocked",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "accuratePasses",
+          "ledger_comparison_status": "CONFLICT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "passes",
+          "ledger_comparison_status": "CONFLICT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        }
+      ]
+    },
+    {
+      "provider_event_id": "235430",
+      "competition": "Premier League",
+      "archive_artifact_id": 15250780488,
+      "raw_file": "raw/fixture_statistics_235430.raw",
+      "retrieved_at_utc": "2026-11-28T05:30:02.284779Z",
+      "raw_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 133,
+      "snapshot_summary": {
+        "status": "OBSERVED",
+        "statistic_entries": 133
+      },
+      "snapshot_summary_matches_raw": true,
+      "comparison_records_reported": 13,
+      "comparison_record_detail_available": true,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "ledger_comparison_status": "ROUNDED",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "totalShots",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "shotsOffGoal",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "bigChances",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "saves",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "passes",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "clearances",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "interceptions",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "fouls",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "offsides",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "yellowCards",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        }
+      ]
+    },
+    {
+      "provider_event_id": "237667",
+      "competition": "Ligue 1",
+      "archive_artifact_id": 15250780488,
+      "raw_file": "raw/fixture_statistics_237667.raw",
+      "retrieved_at_utc": "2026-11-28T05:29:55.817422Z",
+      "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 131,
+      "snapshot_summary": {
+        "status": "OBSERVED",
+        "statistic_entries": 131
+      },
+      "snapshot_summary_matches_raw": true,
+      "comparison_records_reported": 5,
+      "comparison_record_detail_available": true,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "passes",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "offsides",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "fouls",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        }
+      ]
+    },
+    {
+      "provider_event_id": "1221666",
+      "competition": "Championship",
+      "archive_artifact_id": 15250780488,
+      "raw_file": "raw/fixture_statistics_1221666.raw",
+      "retrieved_at_utc": "2026-11-28T05:29:43.950628Z",
+      "raw_sha256": "ace198f10b53f6a0d9c07d27d7e68693dfa8f2f416225e311855fda6eadfedc4",
+      "raw_hash_status": "verified",
+      "raw_statistic_item_count": 134,
+      "snapshot_summary": {
+        "status": "OBSERVED",
+        "statistic_entries": 134
+      },
+      "snapshot_summary_matches_raw": true,
+      "comparison_records_reported": 7,
+      "comparison_record_detail_available": true,
+      "metrics": [
+        {
+          "metric_key": "shotsOnGoal",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "totalShots",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "saves",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "AMBIGUOUS_MULTIPLE_VALUE_MATCHES"
+        },
+        {
+          "metric_key": "fouls",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "yellowCards",
+          "ledger_comparison_status": "EXACT",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        },
+        {
+          "metric_key": "ballPossession",
+          "ledger_comparison_status": "ROUNDED",
+          "link_status": "UNIQUE_VALUE_MATCH"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The six 27 November baseline fixtures contain 33 aggregate comparison records but no per-metric rows in that consolidated ledger; individual metric-to-raw linking is therefore unavailable for those 33 records.",
+    "A unique value match identifies a raw observation, not official semantic equivalence.",
+    "The original comparison status is unchanged.",
+    "Multiple value-matching period/group items remain ambiguous and are not auto-selected.",
+    "No metric is approved for model use."
+  ]
+}

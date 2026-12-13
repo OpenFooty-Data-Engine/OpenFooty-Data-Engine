@@ -1,0 +1,70 @@
+name: Qualify free-tier football providers
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: free-tier-provider-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e ".[dev]"
+      - name: Run offline adapter tests
+        run: pytest -q tests/test_free_tier_provider_qualification.py
+      - name: Run bounded provider qualification
+        env:
+          DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+        run: |
+          python -m openfooty.free_tier_provider_qualification --output-dir data/qualification/free-tier-providers
+      - name: Reconcile retained provider artifact and build 20-competition activity matrix
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          output = Path("data/qualification/free-tier-providers")
+          bundle = output / "qualification_bundle.zip"
+          with ZipFile(bundle, "w", compression=ZIP_DEFLATED) as archive:
+              for path in sorted(output.iterdir()):
+                  if path.is_file() and (path.suffix == ".raw" or path.name == "qualification_report.json"):
+                      archive.write(path, arcname=path.name)
+          PY
+          python scripts/reconcile_free_tier_provider_artifact.py \
+            data/qualification/free-tier-providers/qualification_bundle.zip \
+            --targets config/target_competitions.toml \
+            --output-dir data/qualification/free-tier-providers/reconciliation
+      - name: Publish concise qualification and reconciliation summaries
+        if: always()
+        run: |
+          if [ -s data/qualification/free-tier-providers/qualification_report.md ]; then
+            cat data/qualification/free-tier-providers/qualification_report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No qualification report was produced; inspect preceding job logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -s data/qualification/free-tier-providers/reconciliation/provider_fixture_reconciliation.md ]; then
+            cat data/qualification/free-tier-providers/reconciliation/provider_fixture_reconciliation.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload raw responses, hashes and qualification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-tier-provider-qualification-${{ github.run_id }}
+          path: data/qualification/free-tier-providers/
+          if-no-files-found: warn
+          retention-days: 90

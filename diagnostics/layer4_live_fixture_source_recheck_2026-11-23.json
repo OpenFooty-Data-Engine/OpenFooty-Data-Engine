@@ -1,0 +1,178 @@
+{
+  "report_type": "layer4_live_fixture_source_recheck",
+  "review_date": "2026-11-23",
+  "retrieval_timestamp_utc": null,
+  "retrieval_note": "Fresh read-only public endpoint retrievals were performed on 2026-11-23 through an alternative browser/research connector. The connector did not expose a precise retrieval timestamp; no timestamp is fabricated.",
+  "sources": [
+    {
+      "source_id": "openligadb",
+      "decision": "KEEP_FOR_EPL_AND_BUNDESLIGA_FIXTURE_OBSERVATIONS",
+      "endpoints": [
+        "https://api.openligadb.de/getmatchdata/pl/2026/12",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/12",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/13",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/14",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/15",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/16",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/17",
+        "https://api.openligadb.de/getmatchdata/bl1/2026/18"
+      ],
+      "premier_league_matchday_12": {
+        "rows": 10,
+        "ordered_team_pairings_matched": 10,
+        "fixture_dates_matched": 10,
+        "official_kickoff_times_explicit_in_reference": 8,
+        "explicit_utc_kickoff_times_matched": 8,
+        "two_kickoff_times_not_published_in_reference": true,
+        "local_vs_utc_field_warning": "All ten rows had matchDateTime one hour ahead of matchDateTimeUTC while timeZoneID was GMT Standard Time. Use the timezone-aware matchDateTimeUTC field; do not use matchDateTime as an authoritative UK local time without reconciliation.",
+        "fixtures": [
+          {
+            "home": "Nottingham Forest",
+            "away": "Chelsea FC",
+            "date": "2026-11-27",
+            "utc": "2026-11-27T20:00:00Z",
+            "official_time": "20:00",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Leeds United",
+            "away": "Coventry City",
+            "date": "2026-11-28",
+            "utc": "2026-11-28T15:00:00Z",
+            "official_time": null,
+            "kickoff_verified": false
+          },
+          {
+            "home": "Manchester United FC",
+            "away": "Brentford F.C.",
+            "date": "2026-11-28",
+            "utc": "2026-11-28T15:00:00Z",
+            "official_time": null,
+            "kickoff_verified": false
+          },
+          {
+            "home": "Ipswich Town",
+            "away": "Aston Villa",
+            "date": "2026-11-28",
+            "utc": "2026-11-28T17:30:00Z",
+            "official_time": "17:30",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Everton FC",
+            "away": "FC Liverpool",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T12:00:00Z",
+            "official_time": "12:00",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Brighton & Hove Albion",
+            "away": "Newcastle United FC",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T14:05:00Z",
+            "official_time": "14:05",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Crystal Palace FC",
+            "away": "Hull City",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T14:05:00Z",
+            "official_time": "14:05",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Fulham FC",
+            "away": "AFC Bournemouth",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T14:05:00Z",
+            "official_time": "14:05",
+            "kickoff_verified": true
+          },
+          {
+            "home": "Sunderland",
+            "away": "Tottenham Hotspur FC",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T14:05:00Z",
+            "official_time": "14:05",
+            "kickoff_verified": true
+          },
+          {
+            "home": "FC Arsenal",
+            "away": "Manchester City",
+            "date": "2026-11-29",
+            "utc": "2026-11-29T16:30:00Z",
+            "official_time": "16:30",
+            "kickoff_verified": true
+          }
+        ],
+        "official_reference": "https://premierleague.com/en/news/4675097/all-380-fixtures-released-for-2026-27-premier-league-season"
+      },
+      "bundesliga_matchdays_12_to_18": {
+        "rows": 63,
+        "matchdays": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "rows_per_matchday": 9,
+        "ordered_team_pairings_matched": 63,
+        "local_kickoff_matches": 62,
+        "local_kickoff_differences": 1,
+        "conflict": {
+          "match_id": 83298,
+          "home": "FC Schalke 04",
+          "away": "SV Werder Bremen",
+          "openligadb_local": "2027-01-13 20:30",
+          "official_dfl_local": "2027-01-14 20:30",
+          "disposition": "FLAG_CONFLICT_DO_NOT_AUTO_CORRECT"
+        },
+        "official_reference": "https://cdn.bundesligamedia.com/mailfiles/88/88b76cf3-956b-48c7-9321-045a3a6e309a/BL_Spieltage%2012-18.pdf"
+      },
+      "status_capability": {
+        "source_field": "matchIsFinished",
+        "true_means": "completed",
+        "false_means": "unknown",
+        "distinguishes_scheduled_postponed_cancelled_live": false
+      },
+      "current_repository_path": "Existing OpenLigaDB collection and snapshot-diff paths are already wired and switch-gated. This recheck validates only the two named competition samples; it does not validate all OpenLigaDB competitions or promote every observation."
+    },
+    {
+      "source_id": "worldcup26",
+      "decision": "REJECT_FOR_FIXTURE_SCHEDULING",
+      "endpoint": "https://worldcup26.ir/get/soccer/eng.1/scoreboard?dates=20261128",
+      "rows_returned": 10,
+      "official_matchday_rows": 10,
+      "correct_matchups": 10,
+      "source_assigned_date": "2026-11-28",
+      "official_dates_span": [
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29"
+      ],
+      "date_and_time_errors": 7,
+      "status_field_example": "STATUS_SCHEDULED",
+      "reason": "The endpoint placed all ten Matchweek 12 fixtures at 2026-11-28T15:00:00Z, while the official Premier League schedule distributes them across 27, 28 and 29 November with different kickoffs. The status enum does not compensate for incorrect fixture dates/times.",
+      "official_reference": "https://premierleague.com/en/news/4675097/all-380-fixtures-released-for-2026-27-premier-league-season"
+    }
+  ],
+  "source_use_recommendation": {
+    "keep_openligadb_for": [
+      "Premier League 2026/27 fixture observations",
+      "Bundesliga 2026/27 fixture observations with kickoff conflict detection"
+    ],
+    "required_field_rule": "Prefer matchDateTimeUTC. Flag the EPL local/UTC mismatch. Preserve all source-native IDs and source URLs.",
+    "conflict_rule": "Keep Bundesliga match 83298 flagged; do not silently change its kickoff.",
+    "status_rule": "Do not interpret matchIsFinished=false as scheduled. Status lifecycle coverage remains incomplete.",
+    "reject_worldcup26_for": [
+      "Premier League fixture dates and kickoff times"
+    ]
+  },
+  "canonical_ingestion": false,
+  "layer4_complete": false
+}

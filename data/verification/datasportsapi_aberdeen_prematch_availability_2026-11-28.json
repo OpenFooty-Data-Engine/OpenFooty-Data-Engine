@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-aberdeen-prematch-availability-2026-11-28",
+  "generated_at_utc": "2026-11-28T18:00:12Z",
+  "decision": {
+    "layer8_status": "INCOMPLETE",
+    "this_fixture_positive_prematch_corroboration": true,
+    "canonical_ingestion": false,
+    "feature_activation": false,
+    "player_impact_score_enabled": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  },
+  "source_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 46109721054,
+    "artifact_id": 15248712565,
+    "archive_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790",
+    "raw_file": "raw/squad_Premiership_130241.raw",
+    "raw_sha256": "c9e3ddd4361e9b02725ec07d8f40a02567809952016b867603caa6224f4617b9",
+    "retrieved_at_utc": "2026-11-28T04:58:38.886191Z",
+    "response_status": 200
+  },
+  "fixture": {
+    "competition": "Scottish Premiership",
+    "canonical_team": "Aberdeen",
+    "provider_team_id": "130241",
+    "provider_event_id": "657939",
+    "opponent": "Dundee",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "snapshot_lead_seconds": 36081.113809
+  },
+  "official_evidence": {
+    "publisher": "Aberdeen FC",
+    "team_news_url": "https://www.afc.co.uk/en/news/mario-cant-wait-for-his-pittodrie-debut",
+    "fixture_url": "https://www.afc.co.uk/en/matches/mens/fixtures/14",
+    "publication_date": "2026-11-27",
+    "retrieved_at_utc": "2026-11-28T18:00:12Z",
+    "content_summary": "The manager reported one sickness-related absence and two defenders expected to return in approximately two to three weeks."
+  },
+  "comparison": {
+    "provider_squad_player_count": 28,
+    "provider_players_with_injury_object": 7,
+    "provider_injury_status_counts": {
+      "out": 7
+    },
+    "provider_players_without_injury_object": 21,
+    "provider_suspension_entries": 0,
+    "provider_injury_records_correlated_with_official_update": 3,
+    "official_update_illness_absence_count": 1,
+    "official_update_longer_term_defender_absence_count": 2,
+    "provider_positive_records_not_assessed_by_this_update": 4,
+    "provider_null_injury_records_unknown_not_reported": 21,
+    "raw_manifest_hash_verified": true,
+    "archive_hash_matches_retained_audit": true
+  },
+  "interpretation": {
+    "official_update_confirms_availability_status_for_three_provider_records": true,
+    "other_four_positive_provider_records_unverified_not_contradicted": true,
+    "null_injury_means_confirmed_fit": false,
+    "official_source_establishes_suspension_completeness": false,
+    "official_update_confirms_starting_xi": false,
+    "source_independence_established": false
+  },
+  "privacy_boundary": {
+    "player_names_emitted": false,
+    "player_ids_emitted": false,
+    "injury_descriptions_emitted": false
+  }
+}

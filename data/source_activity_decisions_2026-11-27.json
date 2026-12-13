@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "review_id": "source-activity-rights-review-2026-11-27",
+  "reviewed_on_utc_date": "2026-11-27",
+  "purpose": "Operational source-rights and activity-gate review for the 2026-27 OpenFooty-Data-Engine research pipeline. This is not legal advice.",
+  "policy_basis": {
+    "project_specification": "AI model for prediction app.pdf",
+    "revised_guideline": "OpenFooty_Revised_Data_Access_and_Rights_Guideline(1).docx",
+    "governing_interpretation": [
+      "Public visibility or public API accessibility does not by itself establish permission for every downstream activity.",
+      "Discovery, technical evaluation, collection and retention, redistribution, analytics, model training and prediction are separate decisions.",
+      "Existing provider observations remain quarantined; new collection, canonical ingestion and model use are not authorized by fixture/score accuracy alone.",
+      "Provider rights and upstream data lineage are separate gates. Official score agreement does not prove provider independence or upstream rights."
+    ],
+    "unresolved_text_ambiguities": [
+      "The status table's DISCOVERED and QUARANTINE_ONLY definitions are incomplete/truncated in the supplied document.",
+      "ASSESSMENT_REQUIRED and HELD appear in the approval rule but are not fully defined in the status table.",
+      "The redistribution decision cell says only 'Do it.' and does not define scope or conditions.",
+      "The prediction/model-use gate section contains an incomplete sentence and no measurable acceptance checklist.",
+      "The restricted-source instruction 'Use it to the fullest but make sure it can be switched on or off' is ambiguous.",
+      "The approval-rule sentence 'Approval must NOT cite the evidence that supports the specific activity and scope' conflicts with the document's evidence-preservation approach. It is not treated as authorization."
+    ]
+  },
+  "global_decisions": {
+    "public_discovery": "DISCOVERED",
+    "technical_evaluation": "TECHNICAL_TEST_ONLY",
+    "existing_raw_observation_artifacts": "QUARANTINE_ONLY_PENDING_RIGHTS_REVIEW",
+    "new_provider_collection": "ASSESSMENT_REQUIRED",
+    "durable_canonical_ingestion": "HELD",
+    "internal_analytics": "ASSESSMENT_REQUIRED",
+    "public_or_third_party_redistribution": "HELD_OR_ASSESSMENT_REQUIRED_BY_PROVIDER",
+    "model_training": "HELD",
+    "prediction_feature_use": "HELD",
+    "provider_contact_authorized": false,
+    "source_promotion_authorized": false,
+    "model_weight_changes_authorized": false,
+    "additional_manual_provider_api_calls_now": false,
+    "scheduled_provider_workflow": "UNCHANGED_PENDING_USER_DECISION"
+  },
+  "sources": [
+    {
+      "source_id": "datasportsapi",
+      "provider": "DataSportsAPI",
+      "overall_status": "ASSESSMENT_REQUIRED",
+      "discovery": "DISCOVERED",
+      "technical_evaluation": "TECHNICAL_TEST_ONLY",
+      "existing_observations": "QUARANTINE_ONLY_PENDING_RIGHTS_REVIEW",
+      "new_collection_and_retention": "ASSESSMENT_REQUIRED",
+      "canonical_ingestion": "HELD",
+      "internal_analytics": "ASSESSMENT_REQUIRED",
+      "redistribution": "HELD",
+      "model_training_and_prediction": "HELD",
+      "upstream_lineage": "NOT_ESTABLISHED",
+      "quota_and_access_findings": [
+        "Official public material describes a free tier and API limits, but the pricing page and changelog have conflicting daily quota descriptions in the reviewed material.",
+        "The 27 November scheduled run remained within the local 45-request allocation; no additional provider calls are authorized by this review."
+      ],
+      "rights_findings": [
+        "No explicit public licence or terms covering durable retention, redistribution, analytics, model training or prediction were located in the official documentation/pages reviewed.",
+        "Documentation describing API functionality and access quotas is not treated as a data-use licence.",
+        "Provider-level and per-record upstream lineage are not documented in the reviewed materials."
+      ],
+      "official_evidence": [
+        "https://datasportsapi.com/pricing/",
+        "https://datasportsapi.com/changelog/",
+        "https://docs.datasportsapi.com/"
+      ],
+      "required_before_promotion": [
+        "Locate or obtain the applicable terms/licence for the free plan.",
+        "Confirm permitted collection, durable retention, internal analytics, prediction/model use, public redistribution and commercial use separately.",
+        "Confirm the actual free quota and reset/rate-limit rules.",
+        "Obtain per-record or field-level upstream lineage, or retain NOT_ESTABLISHED."
+      ]
+    },
+    {
+      "source_id": "highlightly",
+      "provider": "Highlightly",
+      "overall_status": "ASSESSMENT_REQUIRED",
+      "terms_last_updated": "2026-07-24",
+      "discovery": "DISCOVERED",
+      "technical_evaluation": "TECHNICAL_TEST_ONLY",
+      "existing_observations": "QUARANTINE_ONLY_PENDING_FREE_PLAN_TERMS_REVIEW",
+      "new_collection_and_retention": "ASSESSMENT_REQUIRED",
+      "canonical_ingestion": "HELD",
+      "internal_analytics": "ASSESSMENT_REQUIRED",
+      "redistribution": "ASSESSMENT_REQUIRED",
+      "model_training_and_prediction": "ASSESSMENT_REQUIRED",
+      "upstream_lineage": "NOT_ESTABLISHED",
+      "quota_and_access_findings": [
+        "The 27 November scheduled run stopped on HTTP 429 without retrying; the run used its local allocation.",
+        "Terms state the free/Basic plan is not subject to the same terms as paid plans; the applicable free-plan terms therefore need to be confirmed."
+      ],
+      "rights_findings": [
+        "Section 2.2 says data may come from publicly available data, authorised feeds, official developer APIs and manual processing; no per-record upstream mapping is provided.",
+        "Section 6.1 allows distribution, transfer and storage of data for use in applications/products, but prohibits reselling, sublicensing or redistributing direct API access and creating an API proxy/pass-through.",
+        "Section 6.2 prohibits systematic extraction or re-use of the whole or a substantial part of Highlightly's database to create a competing service.",
+        "Section 7 prohibits using the service/data to operate or support gambling, betting, wagering, lottery or gaming operations.",
+        "The terms do not expressly resolve whether the free/Basic plan permits this project's intended long-term research archive, bulk dataset, model training or public prediction use."
+      ],
+      "official_evidence": [
+        "https://highlightly.net/terms/"
+      ],
+      "required_before_promotion": [
+        "Confirm the exact free/Basic plan terms applicable to this account.",
+        "Confirm whether the planned 20-competition archive and derived prediction model would fall within the substantial-database/competing-service restriction.",
+        "Confirm model training and prediction use separately from ordinary app display.",
+        "Obtain per-record or field-level upstream lineage, or retain NOT_ESTABLISHED."
+      ]
+    },
+    {
+      "source_id": "football_data",
+      "provider": "football-data.org",
+      "overall_status": "ASSESSMENT_REQUIRED",
+      "terms_last_updated": "2018-06-01",
+      "discovery": "DISCOVERED",
+      "technical_evaluation": "TECHNICAL_TEST_ONLY",
+      "existing_observations": "QUARANTINE_ONLY_PENDING_RIGHTS_REVIEW",
+      "new_collection_and_retention": "ASSESSMENT_REQUIRED",
+      "canonical_ingestion": "HELD",
+      "internal_analytics": "ASSESSMENT_REQUIRED",
+      "redistribution": "HELD",
+      "model_training_and_prediction": "HELD",
+      "upstream_lineage": "NOT_ESTABLISHED",
+      "quota_and_access_findings": [
+        "The public Free Tier lists 12 competitions and 10 API calls per minute.",
+        "The terms state an API key applies to a single application/domain and requires visible attribution.",
+        "The terms prohibit storing developer credentials in an open-source repository."
+      ],
+      "rights_findings": [
+        "The published terms were last updated on 1 June 2018 and may require current confirmation.",
+        "Section 4.6 states cancellation deletes the account and corresponding stored/indexed data.",
+        "Section 9.1 states that after cancellation the customer may not reference API-derived football data on their own site or service.",
+        "The reviewed terms do not clearly grant independent public dataset redistribution, durable archival after cancellation, or model-training rights.",
+        "Provider-level and per-record upstream lineage are not documented in the reviewed materials."
+      ],
+      "official_evidence": [
+        "https://www.football-data.org/client/register"
+      ],
+      "required_before_promotion": [
+        "Confirm that the registered application scope covers the intended OpenFooty deployment and integrations.",
+        "Keep the API key only in secret storage; never commit it to the public repository.",
+        "Implement the required visible attribution in the permitted application.",
+        "Clarify retention/deletion, public dataset, analytics and model-use permissions before canonical ingestion or downstream use.",
+        "Obtain per-record or field-level upstream lineage, or retain NOT_ESTABLISHED."
+      ]
+    }
+  ],
+  "decision_summary": {
+    "providers_reviewed": 3,
+    "providers_with_upstream_lineage_established": 0,
+    "providers_approved_for_new_collection": 0,
+    "providers_approved_for_canonical_ingestion": 0,
+    "providers_approved_for_public_redistribution": 0,
+    "providers_approved_for_model_training_or_prediction": 0,
+    "provider_api_calls_made_during_review": 0,
+    "source_promotions": 0
+  },
+  "next_actions": [
+    "Keep the current scheduled-run artifacts quarantined; do not initiate additional manual or ad hoc provider calls solely to improve coverage. This review does not change the already-configured daily scheduled workflow.",
+    "Do not promote DataSportsAPI, Highlightly or football-data.org to canonical ingestion or model features on the basis of score agreement.",
+    "Resolve the revised guideline's incomplete status definitions, redistribution scope, prediction/model-use gate and contradictory approval sentence.",
+    "Obtain written activity-specific rights clarification only after the user authorizes provider contact.",
+    "Continue official competition validation and offline data-quality work without treating it as rights clearance."
+  ]
+}

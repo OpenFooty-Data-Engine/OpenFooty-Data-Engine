@@ -1,0 +1,200 @@
+{
+  "report_id": "open_matchday_17_competition_public_snapshot_screen",
+  "retrieved_date": "2026-11-23",
+  "source_id": "open-matchday",
+  "repository": "https://github.com/oladeeayo/open-matchday",
+  "branch": "master",
+  "public_metadata_git_blob_sha1": {
+    "league_index": "e3f18cd3e9a5d7b38e4ce6cfd1d592251c06e79c",
+    "disclaimer": "198a9cc33cfe25534213a38346d7f10e07e6a1a9"
+  },
+  "collection_method": "GitHub repository file retrieval through connected GitHub integration; no login, paywall, CAPTCHA, anti-bot or rate-limit bypass.",
+  "snapshot_scope": "All 17 allowlisted 2026/27 target competition fixture CSVs; aggregate inspection only; raw CSV payloads were not retained in this diagnostic.",
+  "csv_schema": [
+    "gw",
+    "date",
+    "time",
+    "home",
+    "away"
+  ],
+  "aggregate": {
+    "competition_files": 17,
+    "total_fixture_rows": 3417,
+    "total_future_date_candidates_after_2026_11_23": 3410,
+    "total_zero_time_placeholders": 215,
+    "blank_time_rows": 0,
+    "duplicate_ordered_date_home_away_keys": 0,
+    "missing_date_rows": 0,
+    "missing_team_rows": 0
+  },
+  "per_competition": [
+    {
+      "competition": "eng-premier-league",
+      "rows": 271,
+      "distinct_teams": 20,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 270,
+      "git_blob_sha": "9828a994edf99f248edba7b355fc69598b5978e1"
+    },
+    {
+      "competition": "esp-la-liga",
+      "rows": 252,
+      "distinct_teams": 20,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 251,
+      "git_blob_sha": "77e6516cf96b28dfcd5238780e4edcc27170ad86"
+    },
+    {
+      "competition": "de-bundesliga",
+      "rows": 216,
+      "distinct_teams": 18,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 216,
+      "git_blob_sha": "af0f095b882a9d0ca40eb219deecac86931550d1"
+    },
+    {
+      "competition": "it-serie-a",
+      "rows": 261,
+      "distinct_teams": 20,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 260,
+      "git_blob_sha": "c713543697ca564146468736ee942d4818e87110"
+    },
+    {
+      "competition": "fr-ligue-1",
+      "rows": 207,
+      "distinct_teams": 19,
+      "zero_time_rows": 62,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 207,
+      "git_blob_sha": "0104767b10f4f47b8000c4911f1083e32c7d1fe7"
+    },
+    {
+      "competition": "uefa-champions-league",
+      "rows": 72,
+      "distinct_teams": 36,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 72,
+      "git_blob_sha": "63d5e9e35513f7e95ed6b2290a33a000fc4b3109"
+    },
+    {
+      "competition": "uefa-europa-league",
+      "rows": 72,
+      "distinct_teams": 36,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 72,
+      "git_blob_sha": "2d9f5d6b949a735f5f3483357d68966b279b92ee"
+    },
+    {
+      "competition": "uefa-conference-league",
+      "rows": 54,
+      "distinct_teams": 36,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 54,
+      "git_blob_sha": "639a17e92e1fcb0f47fa87ea5fcffa63d4f89d61"
+    },
+    {
+      "competition": "eng-championship",
+      "rows": 360,
+      "distinct_teams": 24,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 360,
+      "git_blob_sha": "c977211a54fdd21cb1d7c4002e8c464531cbe65f"
+    },
+    {
+      "competition": "sco-premiership",
+      "rows": 117,
+      "distinct_teams": 12,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 117,
+      "git_blob_sha": "59ac145f3b620acfab75f98d547a0214ed808d9f"
+    },
+    {
+      "competition": "de-2-bundesliga",
+      "rows": 198,
+      "distinct_teams": 18,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 198,
+      "git_blob_sha": "dcc7bfba11a27419274e3f27eb419af282d26acd"
+    },
+    {
+      "competition": "pt-primeira-liga",
+      "rows": 208,
+      "distinct_teams": 18,
+      "zero_time_rows": 63,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 208,
+      "git_blob_sha": "466ba94c2833f5599a2dbd70a4e85e575ae4f3b7"
+    },
+    {
+      "competition": "nl-eredivisie",
+      "rows": 189,
+      "distinct_teams": 18,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 189,
+      "git_blob_sha": "86eb530c82c2fcbc61d47dc43ae942cfab7ba529"
+    },
+    {
+      "competition": "esp-segunda-division",
+      "rows": 290,
+      "distinct_teams": 22,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 289,
+      "git_blob_sha": "3522486e8bf4469eacc8a111195bad094c1181ca"
+    },
+    {
+      "competition": "it-serie-b",
+      "rows": 260,
+      "distinct_teams": 20,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 260,
+      "git_blob_sha": "5311af27bd69a9217503bce342c0aaa2dbd7e3be"
+    },
+    {
+      "competition": "fr-ligue-2",
+      "rows": 191,
+      "distinct_teams": 18,
+      "zero_time_rows": 90,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 189,
+      "git_blob_sha": "f92082e81ccea09309a96febfc8fb45d355329c8"
+    },
+    {
+      "competition": "tr-super-lig",
+      "rows": 199,
+      "distinct_teams": 18,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0,
+      "future_date_candidates_after_2026_11_23": 198,
+      "git_blob_sha": "d08162b0b2f10f7e173f9b7440f57d3e3a08a4e8"
+    }
+  ],
+  "quality_decision": "QUARANTINE_ONLY; identity/kickoff/lifecycle/official-reconciliation gates remain open. No canonical ingestion, training or prediction.",
+  "limitations": [
+    "Git blob identifiers are SHA-1 object IDs, not SHA-256 hashes of retained raw payloads.",
+    "CSV has no provider-native fixture ID, timezone identifier or explicit fixture lifecycle status.",
+    "Publisher documents fixed CET-1 time convention; no UTC conversion performed.",
+    "215 rows use 00:00 placeholder times: Ligue 1 62, Primeira Liga 63, Ligue 2 90.",
+    "Open-matchday is an aggregator; per-competition upstream declarations are provenance hints, not independent corroboration.",
+    "Future-date candidates are not confirmed scheduled fixtures until official reconciliation."
+  ],
+  "next_steps": [
+    "Store raw payloads and SHA-256 hashes in the private 30-day quarantine artifact during the scheduled collector run.",
+    "Reconcile all 17 competition files against official fixture schedules and verify kickoff/timezone semantics.",
+    "Test reschedule, postponement, cancellation, abandonment and duplicate-change detection.",
+    "Promote no row into canonical/model datasets until the relevant quality gates pass."
+  ]
+}

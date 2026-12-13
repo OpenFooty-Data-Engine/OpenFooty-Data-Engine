@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -17,9 +18,19 @@ class OpenFootballGitSource:
     REPOSITORY_URL = "https://github.com/openfootball/football.json.git"
     SOURCE_ID = "openfootball_football_json"
 
-    def __init__(self, cache_root: str | Path = "data/cache/sources"):
+    def __init__(
+        self,
+        cache_root: str | Path = "data/cache/sources",
+        *,
+        max_attempts: int = 3,
+        sleeper=time.sleep,
+    ):
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
         self.cache_root = Path(cache_root)
         self.repository_dir = self.cache_root / "openfootball-football-json"
+        self.max_attempts = max_attempts
+        self.sleeper = sleeper
 
     @staticmethod
     def validate_relative_path(path: str) -> PurePosixPath:
@@ -33,16 +44,25 @@ class OpenFootballGitSource:
         return relative
 
     def _run_git(self, arguments: list[str]) -> None:
-        try:
-            subprocess.run(
-                ["git", *arguments],
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=180,
-            )
-        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
-            raise SourceFetchError(f"Public Git source retrieval failed: {error}") from error
+        last_error = None
+        for attempt in range(self.max_attempts):
+            try:
+                subprocess.run(
+                    ["git", *arguments],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=180,
+                )
+                return
+            except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                last_error = error
+                if attempt + 1 < self.max_attempts:
+                    delay = min(2 ** attempt, 8)
+                    self.sleeper(delay)
+        raise SourceFetchError(
+            f"Public Git source retrieval failed after {self.max_attempts} attempts: {last_error}"
+        ) from last_error
 
     def prepare_season(self, season_folder: str, ref: str = "master") -> None:
         folder = PurePosixPath(season_folder)
@@ -73,15 +93,22 @@ class OpenFootballGitSource:
             "-C", str(self.repository_dir), "sparse-checkout", "set", season_folder,
         ])
 
-    def fetch_json_file(self, path: str, ref: str = "master") -> dict[str, Any]:
+    def fetch_raw_file(self, path: str, ref: str = "master") -> bytes:
+        """Return exact checked-out source bytes for immutable evidence retention."""
         relative = self.validate_relative_path(path)
         self.prepare_season(relative.parts[0], ref=ref)
         target = self.repository_dir.joinpath(*relative.parts)
         if not target.is_file():
             raise SourceFetchError(f"Source file not found after checkout: {path}")
         try:
-            payload = json.loads(target.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as error:
+            return target.read_bytes()
+        except OSError as error:
+            raise SourceFetchError(f"Unable to read source bytes {path}: {error}") from error
+
+    def fetch_json_file(self, path: str, ref: str = "master") -> dict[str, Any]:
+        try:
+            payload = json.loads(self.fetch_raw_file(path, ref=ref).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise SourceFetchError(f"Unable to parse source JSON {path}: {error}") from error
         if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
             raise SourceFetchError(f"Unexpected OpenFootball JSON structure: {path}")

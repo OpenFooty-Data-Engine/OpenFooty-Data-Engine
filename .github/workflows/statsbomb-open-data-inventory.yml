@@ -1,0 +1,38 @@
+name: StatsBomb Open Data pinned inventory audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 30 11 *" # First audit run: 30 Nov 2026 at 07:00 UTC; remove after successful run.
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run pinned StatsBomb inventory and event audit
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/audit_statsbomb_open_data.py \
+            --output-dir artifacts/statsbomb
+
+      - name: Upload integrity and coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: statsbomb-open-data-audit-${{ github.run_id }}
+          path: artifacts/statsbomb/
+          if-no-files-found: warn
+          retention-days: 30

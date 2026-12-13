@@ -1,0 +1,42 @@
+name: API Ninjas identity queue results
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - "data/verification/api_ninjas_team_identity_queue_2026-11-27.json"
+      - "docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md"
+      - "src/openfooty/api_ninjas_identity_queue.py"
+      - ".github/workflows/api-ninjas-identity-queue-pr-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-identity-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate committed identity queue
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/verification/api_ninjas_team_identity_queue_2026-11-27.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          items = report["items"]
+          assert report["schema_version"] == 1
+          assert report["input_observation_count"] == 119
+          assert report["unique_provider_team_id_count"] == 238
+          assert len(items) == 238
+          assert report["canonical_team_ids_assigned"] == 0
+          assert report["automatic_identity_promotions"] == 0
+          assert all(item["canonical_team_id"] is None for item in items)
+          assert all(item["automatic_promotion"] is False for item in items)
+          assert sum(report["summary"].values()) == 238
+          assert Path("docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md").is_file()
+          assert Path("data/verification/api_ninjas_team_identity_queue_summary_2026-11-27.json").is_file()
+          print("Committed API Ninjas identity queue: PASS")
+          PY

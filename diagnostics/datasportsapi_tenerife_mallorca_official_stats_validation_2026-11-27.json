@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "audit_type": "single_fixture_official_statistics_comparison",
+  "audit_date": "2026-11-27",
+  "fixture": {
+    "provider": "DataSportsAPI",
+    "provider_event_id": "1065000",
+    "competition": "Segunda División / LALIGA HYPERMOTION",
+    "season": "2026/27",
+    "kickoff_utc": "2026-11-21T20:00:00Z",
+    "home_team": "CD Tenerife",
+    "away_team": "RCD Mallorca",
+    "score": "0-0"
+  },
+  "provider_evidence": {
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "raw_payload_path": "raw/fixture_statistics_1065000.raw",
+    "raw_payload_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150"
+  },
+  "official_evidence": {
+    "publisher": "RCD Mallorca (official club website)",
+    "url": "https://www.rcdmallorca.es/en/matches/season-2026-2027-laliga-hypermotion-15-cd-tenerife-vs-rcd-mallorca-3465",
+    "page_context": "LALIGA HYPERMOTION, Matchday 15, Saturday 21 November 2026; full-time 0-0; Team stats section",
+    "retrieval_date": "2026-11-27",
+    "caveat": "The published page snippet does not expose an exact statistics as-of timestamp."
+  },
+  "comparisons": [
+    {
+      "metric": "Total shots",
+      "provider_key": "totalShots",
+      "provider_home": 10,
+      "provider_away": 10,
+      "official_home": 10,
+      "official_away": 10,
+      "result": "EXACT"
+    },
+    {
+      "metric": "Shots on target",
+      "provider_key": "shotsOnGoal",
+      "provider_home": 2,
+      "provider_away": 2,
+      "official_home": 2,
+      "official_away": 2,
+      "result": "EXACT"
+    },
+    {
+      "metric": "Total passes",
+      "provider_key": "passes",
+      "provider_home": 373,
+      "provider_away": 460,
+      "official_home": 372,
+      "official_away": 460,
+      "result": "NUMERIC_CONFLICT",
+      "difference_home": 1,
+      "difference_away": 0,
+      "interpretation": "One home-pass count differs by one. Preserve both values; do not infer provider error without matching counting definitions."
+    },
+    {
+      "metric": "Fouls",
+      "provider_key": "fouls",
+      "provider_home": 16,
+      "provider_away": 10,
+      "official_home": 16,
+      "official_away": 10,
+      "result": "EXACT"
+    },
+    {
+      "metric": "Corners",
+      "provider_key": "cornerKicks",
+      "provider_home": 8,
+      "provider_away": 5,
+      "official_home": 8,
+      "official_away": 5,
+      "result": "EXACT"
+    }
+  ],
+  "summary": {
+    "fixtures": 1,
+    "competitions": 1,
+    "scalar_comparisons": 5,
+    "exact_matches": 4,
+    "numeric_conflicts": 1,
+    "missing_official_values": 0,
+    "missing_provider_values": 0
+  },
+  "excluded": {
+    "metric": "bigChances",
+    "reason": "Official page labels this metric 'Clear chances'. No equivalence mapping is asserted, so it is excluded from the comparison denominator."
+  },
+  "limitations": [
+    "One fixture only; this does not satisfy the ten-fixture/five-competition Issue #834 target.",
+    "The official source is the away club's official website, not the league's own match center.",
+    "No exact official statistics publication/as-of timestamp is exposed.",
+    "A one-count passes difference remains unresolved; no tolerance or correction is applied.",
+    "No xG comparison is made."
+  ],
+  "controls": [
+    "Raw provider response and original artifact remain unchanged.",
+    "Official and provider values are stored side by side.",
+    "No metric equivalence is inferred for differently named fields.",
+    "No canonical promotion, feature activation, training, scoring or prediction."
+  ]
+}

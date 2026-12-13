@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-01T16:05:00Z",
+  "scope": "OpenFootball 2026/27 identity registry; evidence review only",
+  "totals": {
+    "canonical_teams": 156,
+    "evidence_reviewed": 138,
+    "evidence_pending": 18,
+    "official_memberships_confirmed": 156,
+    "openfootball_source_links_approved": 138,
+    "official_profile_source_links_approved": 138,
+    "official_display_aliases_accepted": 138,
+    "provider_api_links_approved": 0,
+    "legal_entity_identities_created": 0,
+    "association_scope_values_populated": 0
+  },
+  "reviewed_by_competition": {
+    "eng-pl": 20,
+    "de-bundesliga": 18,
+    "fr-ligue-1": 18,
+    "es-laliga": 20,
+    "it-serie-a": 20,
+    "pt-primeira-liga": 1,
+    "eng-championship": 23,
+    "nl-eredivisie": 18
+  },
+  "pending_by_competition": {
+    "eng-championship": 1,
+    "nl-eredivisie": 0,
+    "pt-primeira-liga": 17
+  },
+  "serie_a_batch": {
+    "season": "2026/27",
+    "teams_reviewed": 17,
+    "teams_in_scope": 20,
+    "previously_reviewed": 3,
+    "official_league_directory_url": "https://en.legaseriea.it/serie-a",
+    "official_website_destination_fetch_failures": [
+      "ACF Fiorentina",
+      "Parma Calcio 1913",
+      "Udinese Calcio"
+    ]
+  },
+  "guardrails": {
+    "canonical_uuids_changed": false,
+    "official_membership_rows_changed": false,
+    "provider_api_links_approved": 0,
+    "fixture_records_changed": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  },
+  "championship_batch": {
+    "season": "2026/27",
+    "teams_reviewed": 23,
+    "teams_in_scope": 24,
+    "pending_for_profile_evidence": 1,
+    "official_competition_url": "https://www.efl.com/competitions/efl-championship/",
+    "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
+    "note": "Twenty-three Championship sporting-club identities are now evidence reviewed. Bristol City remains pending because its official club website and first-team route returned HTTP 403."
+  },
+  "championship_profile_reference_discovery": {
+    "season": "2026/27",
+    "new_profile_urls_discovered": 15,
+    "new_pages_extracted": 14,
+    "fetch_blocked": 1,
+    "new_candidate_teams_covered": 15,
+    "all_championship_candidates_have_a_reference_url": true,
+    "total_championship_profile_references": 24,
+    "total_championship_pages_extracted": 23,
+    "official_competition_url": "https://www.efl.com/competitions/efl-championship/",
+    "decision_status": "references_only_pending_manual_identity_and_scope_review",
+    "note": "Fourteen club pages/sections were extracted. Bristol City's official club site returned HTTP 403 and is retained as a blocked URL-only reference. No identity approvals or scope decisions were made in this discovery batch."
+  },
+  "profile_reference_coverage": {
+    "official_profile_urls_discovered": 140,
+    "official_profile_pages_extracted": 122,
+    "unique_candidate_teams_covered": 136,
+    "profile_url_matches": 139,
+    "teams_without_profile_reference": 20,
+    "unmatched_or_ambiguous": 1
+  },
+  "eredivisie_batch": {
+    "season": "2026/27",
+    "teams_reviewed": 18,
+    "teams_in_scope": 18,
+    "pending_for_profile_evidence": 0,
+    "official_competition_url": "https://eredivisie.nl/competitie/clubs/",
+    "official_profile_reference_source": "data/identity/openfootball_seed_2026-11-29/official_club_profile_reference_index.v1.json",
+    "note": "All 18 Eredivisie candidate teams have extracted official competition club-profile pages and confirmed 2026/27 membership decisions. Exact and explicit-variant display names are preserved; no fuzzy name matching was used."
+  },
+  "primeira_liga_profile_reference_discovery": {
+    "season": "2026/27",
+    "new_profile_urls_discovered": 17,
+    "previously_reviewed_profile_added_to_index": 1,
+    "new_pages_extracted": 0,
+    "search_result_snippets_extracted": 17,
+    "references_added_to_index": 18,
+    "unique_candidate_teams_covered": 18,
+    "all_18_primeira_liga_candidates_have_reference_url": true,
+    "fetch_blocked": 0,
+    "direct_page_fetch_status": "cache_miss_for_all_17_new_profile_urls",
+    "official_competition_url": "https://www.ligaportugal.pt/competicao/911/liga-portugal-betclic/20262027/calendario",
+    "decision_status": "references_only_pending_full_page_retrieval_and_manual_identity_review",
+    "note": "Official-domain search results identified all 17 missing Liga Portugal club profile URLs. Direct page opens returned cache miss, so only search-result snippets are retained; full page content retrieval remains pending. The Académico profile was already reviewed on 30 November and is added to reconcile the reference index. No new identity decisions were made."
+  }
+}

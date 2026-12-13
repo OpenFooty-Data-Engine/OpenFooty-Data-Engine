@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "audit_type": "fpl_adjacent_snapshot_change_audit",
+  "generated_at_utc": "2026-11-27T15:35:00Z",
+  "source": "official-fpl-public-api",
+  "season_label": "2026/27",
+  "snapshots": [
+    {
+      "snapshot_id": "2026-11-25T23:39:02.706670Z",
+      "retrieved_at_utc": "2026-11-25T23:39:02.706670Z",
+      "archive_path": "snapshots/2026-27/20261125T233902706670Z.json",
+      "payload_sha256": "bf6d861b8d515d71369ede9a8f62e7c778ae72d6dabaf3a7769c003126e5b9f0",
+      "snapshot_sha256": "41d8de905a0c731ebda91efb1bfd43d9edfcb404c75ca84a60ed3ad008ca4d6b"
+    },
+    {
+      "snapshot_id": "2026-11-26T23:42:40.265763Z",
+      "retrieved_at_utc": "2026-11-26T23:42:40.265763Z",
+      "archive_path": "snapshots/2026-27/20261126T234240265763Z.json",
+      "payload_sha256": "055044fab0e2845299069ee672b301e76bd16feaae5c524940a231f880735550",
+      "snapshot_sha256": "9e6d2dcca5315914489577eecedcbbf2bbdae52f703a530fd8233ab9a153db5a"
+    }
+  ],
+  "interval_seconds": 86545,
+  "coverage": {
+    "older_player_records": 674,
+    "newer_player_records": 674,
+    "matched_player_records": 674,
+    "player_records_added": 0,
+    "player_records_removed": 0,
+    "older_team_count": 20,
+    "newer_team_count": 20,
+    "older_missing_news_timestamp_count": 283,
+    "newer_missing_news_timestamp_count": 283,
+    "older_news_timestamp_count": 391,
+    "newer_news_timestamp_count": 391,
+    "older_validation_error_count": 0,
+    "newer_validation_error_count": 0,
+    "older_future_news_timestamp_count": 0,
+    "newer_future_news_timestamp_count": 0
+  },
+  "changes": {
+    "player_records_with_any_tracked_change": 6,
+    "field_change_counts": {
+      "status": 6,
+      "chance_of_playing_this_round": 0,
+      "chance_of_playing_next_round": 6,
+      "news_added_utc": 3,
+      "minutes": 0,
+      "starts": 0,
+      "team_id": 0,
+      "element_type": 0
+    },
+    "status_transition_counts": {
+      "a -> d": 3,
+      "d -> a": 2,
+      "d -> i": 1
+    },
+    "chance_of_playing_next_round_transition_counts": {
+      "100 -> 75": 3,
+      "75 -> 100": 2,
+      "75 -> 0": 1
+    }
+  },
+  "privacy_boundary": {
+    "player_names_emitted": false,
+    "player_ids_emitted": false,
+    "free_text_news_emitted": false
+  },
+  "interpretation": [
+    "Six player records changed between snapshots; all six had a status-code and next-round chance-code change.",
+    "Three of the six changed records also had a news timestamp change.",
+    "The status and chance values are raw FPL observations; this report does not convert them into confirmed match availability.",
+    "A missing news timestamp is not evidence that a player is available.",
+    "Season minutes and starts did not change in this interval; they are descriptive context, not a player-impact score.",
+    "This is a Premier League-only prospective archive comparison and cannot be backfilled into historical match dates."
+  ],
+  "limitations": [
+    "Only two consecutive snapshots are available in this audit; a third natural snapshot is needed to continue the time series.",
+    "No official club/league pre-kickoff injury-status reconciliation is included.",
+    "FPL covers only the Premier League and does not fill other target competitions.",
+    "No player names, IDs or free-text news are emitted in this aggregate report.",
+    "No team-impact score, canonical feature, training input or prediction value is produced."
+  ],
+  "model_readiness": {
+    "availability_score": false,
+    "canonical_feature": false,
+    "training": false,
+    "prediction": false
+  }
+}

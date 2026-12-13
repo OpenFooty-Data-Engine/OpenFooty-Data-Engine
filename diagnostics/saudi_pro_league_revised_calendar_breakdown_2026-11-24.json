@@ -1,0 +1,59 @@
+{
+  "report_id": "saudi_pro_league_revised_calendar_breakdown",
+  "audit_date": "2026-11-24",
+  "official_source": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
+  "official_announcement": "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+  "revised_calendar_total": 85,
+  "breakdown": [
+    {
+      "matchweek": "13-21",
+      "fixture_count": 81,
+      "classification": "revised scheduled rounds"
+    },
+    {
+      "matchweek": 9,
+      "fixture_count": 3,
+      "fixtures": [
+        {
+          "date": "2026-11-20",
+          "home": "Al Ahli",
+          "away": "Al Nassr",
+          "status": "completed",
+          "mirror_lifecycle_exception": "finished=false despite official Full Time"
+        },
+        {
+          "date": "2026-12-21",
+          "home": "Al Riyadh",
+          "away": "Al Hilal"
+        },
+        {
+          "date": "2026-12-21",
+          "home": "Al Ittihad",
+          "away": "Al Shabab"
+        }
+      ]
+    },
+    {
+      "matchweek": 10,
+      "fixture_count": 1,
+      "fixtures": [
+        {
+          "date": "2026-12-07",
+          "home": "Abha",
+          "away": "Al Kholood"
+        }
+      ]
+    }
+  ],
+  "total_reconciled": 85,
+  "note": "The 7 December Abha–Al Kholood postponement is Matchweek 10, not Matchweek 9. The three Matchweek 9 postponements are 20 November and two on 21 December.",
+  "mirror_capture": {
+    "total_rows": 306,
+    "future_dated_candidates": 201,
+    "finished_true": 104,
+    "finished_false": 202,
+    "rows_with_scores_and_finished_false": 1
+  },
+  "remaining_future_dated_candidates_without_exact_revised_calendar_reconciliation": 117,
+  "identity_or_status_policy": "Preserve source-native IDs and raw lifecycle fields; do not infer status from a stale boolean alone."
+}

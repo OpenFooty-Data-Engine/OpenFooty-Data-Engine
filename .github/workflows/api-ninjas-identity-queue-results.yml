@@ -1,0 +1,106 @@
+name: API Ninjas identity queue results
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build-identity-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out candidate branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download retained API Ninjas trial artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46052427098 \
+            --repo "${{ github.repository }}" \
+            --name api-ninjas-multidate-trial-46052427098 \
+            --dir artifacts/api-ninjas
+
+      - name: Build season-scoped identity queue
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m openfooty.api_ninjas_identity_queue \
+            --trial-artifact artifacts/api-ninjas/api_provider_trial.json \
+            --alias-register data/identity/team_aliases_2026-27.json \
+            --output data/verification/api_ninjas_team_identity_queue_2026-11-27.json
+
+      - name: Write human-readable report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/verification/api_ninjas_team_identity_queue_2026-11-27.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          summary = report["summary"]
+          lines = [
+              "# API Ninjas team identity candidate queue — 27 November 2026",
+              "",
+              f"**Result: {report['unique_provider_team_id_count']} provider team IDs assessed; no canonical IDs assigned.**",
+              "",
+              "## Inputs",
+              "",
+              f"- API Ninjas fixture observations: {report['input_observation_count']}",
+              f"- Alias register season: {report['target_season']}",
+              "- Matching: exact normalized names within mapped competition scope; no fuzzy matching",
+              "",
+              "## Summary",
+              "",
+          ]
+          lines.extend(f"- {key}: {value}" for key, value in summary.items())
+          lines += [
+              "- Canonical team IDs assigned: 0",
+              "- Automatic identity promotions: 0",
+              "",
+              "## Per-team candidate queue",
+              "",
+              "| Provider team ID | Provider name(s) | Competition(s) | Observations | Official candidate(s) | Status |",
+              "|---|---|---|---:|---|---|",
+          ]
+          for item in report["items"]:
+              cells = [
+                  item["provider_team_id"],
+                  "; ".join(item["provider_names"]) or "—",
+                  ", ".join(item["competition_codes"]) or "—",
+                  str(item["observation_count"]),
+                  "; ".join(item["candidate_official_team_names"]) or "—",
+                  item["resolution_status"],
+              ]
+              lines.append("| " + " | ".join(x.replace("|", "\\|") for x in cells) + " |")
+          lines += ["", "## Interpretation", ""]
+          lines.extend(f"- {x}" for x in report["limitations"])
+          lines += [
+              "",
+              "A single exact candidate is a manual-review lead, not a resolved identity. Provider ID/name conflicts and ambiguous candidates remain held. Absence from the bounded alias register means unverified, not mismatched.",
+              "",
+              "No canonical ingestion, source-priority change, or prediction activation is performed by this report.",
+              "",
+          ]
+          Path("docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md").write_text(
+              "\n".join(lines), encoding="utf-8"
+          )
+          PY
+
+      - name: Upload generated queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-ninjas-team-identity-queue
+          path: |
+            data/verification/api_ninjas_team_identity_queue_2026-11-27.json
+            docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md
+          retention-days: 90

@@ -1,0 +1,106 @@
+{
+  "report_id": "open_matchday_openfootball_completed_result_reconciliation",
+  "review_date": "2026-11-26",
+  "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+  "comparison_repository": "https://github.com/openfootball/football.json",
+  "comparison_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+  "comparison_commit_date_utc": "2026-09-22T09:33:49Z",
+  "summary": {
+    "competition_count": 5,
+    "open_matchday_completed_rows": 526,
+    "openfootball_completed_rows": 241,
+    "matched_completed_results": 139,
+    "ordered_pairing_date_matches": 139,
+    "score_agreements": 139,
+    "score_mismatches": 0,
+    "unmatched_openfootball_completed_rows": 102
+  },
+  "competitions": [
+    {
+      "slug": "eng.1",
+      "name": "Premier League",
+      "open_matchday_completed": 110,
+      "openfootball_completed": 45,
+      "matched": 45,
+      "score_agreements": 45,
+      "score_mismatches": 0,
+      "unmatched_openfootball_completed": 0,
+      "matched_by_source": {
+        "fixturedl": 45
+      },
+      "open_matchday_blob": "b52df12bd1aef4ad80550086bf0ac3e58cceaf89",
+      "openfootball_blob": "60e281f0fcc51cfca1a901353666a688cf62a8ba"
+    },
+    {
+      "slug": "ger.1",
+      "name": "Bundesliga",
+      "open_matchday_completed": 90,
+      "openfootball_completed": 33,
+      "matched": 29,
+      "score_agreements": 29,
+      "score_mismatches": 0,
+      "unmatched_openfootball_completed": 4,
+      "matched_by_source": {
+        "openligadb": 29
+      },
+      "open_matchday_blob": "3d96ab45593397fae3f9e134cb4ab03fdf2c9196",
+      "openfootball_blob": "c8696353819299a131f8041513f8c50ee28522a2"
+    },
+    {
+      "slug": "fra.1",
+      "name": "Ligue 1",
+      "open_matchday_completed": 99,
+      "openfootball_completed": 41,
+      "matched": 19,
+      "score_agreements": 19,
+      "score_mismatches": 0,
+      "unmatched_openfootball_completed": 22,
+      "matched_by_source": {
+        "fixturedl": 19
+      },
+      "open_matchday_blob": "bd77738b3dfad32421c9c9f6c5add121b2f784a1",
+      "openfootball_blob": "ac75f05d04f914b95d2e70d7e267fd43c32e5d4f"
+    },
+    {
+      "slug": "por.1",
+      "name": "Primeira Liga",
+      "open_matchday_completed": 98,
+      "openfootball_completed": 58,
+      "matched": 17,
+      "score_agreements": 17,
+      "score_mismatches": 0,
+      "unmatched_openfootball_completed": 41,
+      "matched_by_source": {
+        "fixturedl": 17
+      },
+      "open_matchday_blob": "c3c753627433fd9c29e375008e517d07b3c02f4f",
+      "openfootball_blob": "90cb28d92b189b9d11d725a72b961757375682c4"
+    },
+    {
+      "slug": "esp.1",
+      "name": "La Liga",
+      "open_matchday_completed": 129,
+      "openfootball_completed": 64,
+      "matched": 29,
+      "score_agreements": 29,
+      "score_mismatches": 0,
+      "unmatched_openfootball_completed": 35,
+      "matched_by_source": {
+        "fixturedl": 29
+      },
+      "open_matchday_blob": "95f642573e200efa6c36083a8af951ab489d5715",
+      "openfootball_blob": "daf0d8a5ff04578b06ca32927bfcb6609e50797c"
+    }
+  ],
+  "method": "Exact competition, date and ordered home/away pairing after explicit aliases plus Unicode diacritic and punctuation normalization and removal of generic club suffix tokens (FC/CF/SC/CD/AC/AFC/UD). No fuzzy or token-set matching. Full-time home and away scores compared independently.",
+  "source_lineage": "Open-matchday results CSV includes a per-row source column. The 139 matched rows were attributed as Premier League 45 fixturedl; Bundesliga 29 openligadb; Ligue 1 19 fixturedl; Primeira Liga 17 fixturedl; La Liga 29 fixturedl. OpenFootball's separate football.json repository says its JSON is generated from Football.TXT. This is a separate dataset pipeline but no per-record upstream lineage is available in the JSON.",
+  "freshness": "OpenFootball 2026/27 JSON files in this audit were last committed on 22 September 2026. Its README says generated JSON is refreshed daily from Football.TXT but upstream Football.TXT is not itself automatically updated daily. Treat this as a historical consistency snapshot, not a live source.",
+  "decision": "139_OF_139_MATCHED_COMPLETED_SCORES_AGREE_ACROSS_FIVE_COMPETITIONS; ZERO_SCORE_MISMATCHES_IN_MATCHED_SUBSET; 102_OPENFOOTBALL_COMPLETED_ROWS_UNMATCHED_AND_UNRESOLVED",
+  "limitations": [
+    "No conclusion is drawn about the 102 unmatched OpenFootball completed rows; they may reflect missing rows, name/date differences or source coverage gaps.",
+    "OpenFootball per-row source lineage is not declared; do not claim fully independent upstream provenance solely from separate repositories.",
+    "Open-Matchday results have a per-row source tag, but fixture CSVs do not.",
+    "This audit does not validate all 526 Open-Matchday completed rows or all competitions.",
+    "No result records are promoted into canonical model data by this audit."
+  ]
+}

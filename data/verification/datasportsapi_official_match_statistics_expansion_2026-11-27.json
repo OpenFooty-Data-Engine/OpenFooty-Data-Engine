@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-official-match-statistics-expansion-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:20:00Z",
+  "decision": "PASS_WITH_RECORDED_PROVIDER_CONFLICTS",
+  "source_artifact": {
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "artifact_sha256": "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f2ab885357d0b3b7eba"
+  },
+  "fixtures": [
+    {
+      "competition": "La Liga",
+      "provider_event_id": "237089",
+      "home": "Real Madrid",
+      "away": "Celta Vigo",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "raw_file": "raw/fixture_statistics_237089.raw",
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "retrieved_at_utc": "2026-11-27T07:13:17.340640Z",
+      "official_source": "https://www.laliga.com/en-NL/match/temporada-2026-2027-laliga-ea-sports-real-madrid-rc-celta-13",
+      "comparisons": [
+        {
+          "metric": "ballPossession",
+          "official": {
+            "home": 63.7,
+            "away": 36.3
+          },
+          "provider": {
+            "home": 64,
+            "away": 36
+          },
+          "comparison": "MATCH_AFTER_OFFICIAL_PERCENT_ROUNDED_TO_INTEGER",
+          "tolerance": "Official one-decimal percentages rounded to nearest whole percent"
+        },
+        {
+          "metric": "totalShots",
+          "official": {
+            "home": 24,
+            "away": 8
+          },
+          "provider": {
+            "home": 24,
+            "away": 8
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "fouls",
+          "official": {
+            "home": 4,
+            "away": 13
+          },
+          "provider": {
+            "home": 4,
+            "away": 13
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "yellowCards",
+          "official": {
+            "home": 1,
+            "away": 2
+          },
+          "provider": {
+            "home": 1,
+            "away": 2
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "offsides",
+          "official": {
+            "home": 2,
+            "away": 3
+          },
+          "provider": {
+            "home": 2,
+            "away": 3
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "cornerKicks",
+          "official": {
+            "home": 8,
+            "away": 3
+          },
+          "provider": {
+            "home": 8,
+            "away": 3
+          },
+          "comparison": "EXACT"
+        }
+      ],
+      "summary": {
+        "metric_families": 6,
+        "scalar_values": 12,
+        "matched_scalar_values": 12,
+        "conflicting_scalar_values": 0
+      }
+    },
+    {
+      "competition": "Serie A",
+      "provider_event_id": "236699",
+      "home": "SSC Napoli",
+      "away": "Torino",
+      "kickoff_utc": "2026-11-21T19:45:00Z",
+      "raw_file": "raw/fixture_statistics_236699.raw",
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "retrieved_at_utc": "2026-11-27T07:13:53.968965Z",
+      "official_source": "https://www.legaseriea.it/serie-a/match/dec209353af94fbf91dd6a654ce80f55/napoli-vs-torino/stats_club",
+      "comparisons": [
+        {
+          "metric": "ballPossession",
+          "official": {
+            "home": 51,
+            "away": 49
+          },
+          "provider": {
+            "home": 53,
+            "away": 47
+          },
+          "comparison": "CONFLICT",
+          "delta_provider_minus_official": {
+            "home": 2,
+            "away": -2
+          }
+        },
+        {
+          "metric": "expectedGoals",
+          "official": {
+            "home": 1.72,
+            "away": 0.63
+          },
+          "provider": {
+            "home": 1.74,
+            "away": 0.53
+          },
+          "comparison": "CONFLICT",
+          "delta_provider_minus_official": {
+            "home": 0.02,
+            "away": -0.1
+          }
+        },
+        {
+          "metric": "totalShots",
+          "official": {
+            "home": 23,
+            "away": 11
+          },
+          "provider": {
+            "home": 22,
+            "away": 12
+          },
+          "comparison": "CONFLICT",
+          "delta_provider_minus_official": {
+            "home": -1,
+            "away": 1
+          }
+        },
+        {
+          "metric": "shotsOnGoal",
+          "official": {
+            "home": 10,
+            "away": 2
+          },
+          "provider": {
+            "home": 10,
+            "away": 2
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "saves",
+          "official": {
+            "home": 2,
+            "away": 9
+          },
+          "provider": {
+            "home": 2,
+            "away": 9
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "cornerKicks",
+          "official": {
+            "home": 8,
+            "away": 5
+          },
+          "provider": {
+            "home": 8,
+            "away": 5
+          },
+          "comparison": "EXACT"
+        },
+        {
+          "metric": "fouls",
+          "official": {
+            "home": 13,
+            "away": 8
+          },
+          "provider": {
+            "home": 13,
+            "away": 8
+          },
+          "comparison": "EXACT"
+        }
+      ],
+      "summary": {
+        "metric_families": 7,
+        "scalar_values": 14,
+        "matched_scalar_values": 8,
+        "conflicting_scalar_values": 6
+      }
+    }
+  ],
+  "combined_summary": {
+    "new_fixtures": 2,
+    "new_competitions": 2,
+    "metric_families": 13,
+    "scalar_values": 26,
+    "matched_scalar_values": 20,
+    "conflicting_scalar_values": 6
+  },
+  "limitations": [
+    "The LaLiga possession figures are reported to one decimal place officially and as whole percentages by the provider; only this field uses explicit nearest-integer comparison.",
+    "The Serie A provider conflicts are preserved as observed; no provider or official values are overwritten.",
+    "Only directly comparable metric labels are compared. Distance covered, pass-completion rate and other fields with definition/denominator ambiguity are excluded.",
+    "This is a two-fixture expansion, not a broad statistical accuracy certification or proof of upstream independence."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "prediction": false
+  }
+}

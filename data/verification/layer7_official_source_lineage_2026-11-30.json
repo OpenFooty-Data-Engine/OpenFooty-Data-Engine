@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-30",
+  "generated_at_utc": "2026-11-30T19:05:00Z",
+  "purpose": "Public-source evidence map for official statistical-data publishers/providers represented in retained Layer 7 comparisons. Not proof of DataSportsAPI upstream identity or independence.",
+  "scope": {
+    "comparison_fixtures": 11,
+    "competitions": 9,
+    "provider_requests": 0,
+    "method": "Offline review of public official competition/rights-holder/provider publications and DataSportsAPI documentation."
+  },
+  "datasportsapi_upstream": {
+    "provider": "DataSportsAPI",
+    "reviewed_public_documentation": [
+      "https://datasportsapi.com/docs/",
+      "https://datasportsapi.com/docs/fixtures/statistics/",
+      "https://datasportsapi.com/docs/reference/"
+    ],
+    "upstream_collector_identity": "UNKNOWN_NOT_IDENTIFIED_IN_REVIEWED_PUBLIC_DOCUMENTATION",
+    "upstream_independence": "UNRESOLVED",
+    "note": "Reviewed docs describe the REST statistics contract and native fields but do not identify the upstream event-data collector or establish whether the feed is independently collected, licensed, relayed, normalized or derived."
+  },
+  "competitions": [
+    {
+      "competition": "Premier League",
+      "official_publisher": "Premier League",
+      "official_provider": "Opta / Stats Perform",
+      "provider_evidence_status": "CONFIRMED_OFFICIAL_COLLECTION_AND_ANALYSIS",
+      "evidence_scope": "Official PL performance data collected and analysed by Opta.",
+      "source_urls": [
+        "https://www.premierleague.com/en/stats/clarification"
+      ],
+      "source_date_or_scope": "CURRENT_OFFICIAL_STATISTICS",
+      "datasportsapi_overlap_risk": "HIGH_IF_OPTA_DSA_UPSTREAM; ACTUAL_OVERLAP_UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "Championship",
+      "official_publisher": "EFL / Football DataCo",
+      "official_provider": "Opta / Stats Perform",
+      "provider_evidence_status": "CONFIRMED_OFFICIAL_FDC_STATISTICAL_DATA_PARTNERSHIP",
+      "evidence_scope": "Opta exclusively collects and supplies official Football DataCo statistical data including EFL Championship.",
+      "source_urls": [
+        "https://www.statsperform.com/insights/expanded-partnership-with-football-dataco/"
+      ],
+      "source_date_or_scope": "2024_PARTNERSHIP_SCOPE",
+      "datasportsapi_overlap_risk": "HIGH_IF_OPTA_DSA_UPSTREAM; ACTUAL_OVERLAP_UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "Saudi Pro League",
+      "official_publisher": "Saudi Pro League",
+      "official_provider": "Opta / Stats Perform",
+      "provider_evidence_status": "CONFIRMED_OFFICIAL_CHANNEL_FEED_AND_PERFORMANCE_DATA_PARTNERSHIP",
+      "evidence_scope": "Opta feeds power official SPL stats hub/channels; Opta Vision captured for SPL fixtures.",
+      "source_urls": [
+        "https://www.spl.com.sa/en/news/spl-clubs-embrace-optaai-in-expanded-stats-perform-partnership"
+      ],
+      "source_date_or_scope": "2024_OFFICIAL_ANNOUNCEMENT",
+      "datasportsapi_overlap_risk": "HIGH_IF_OPTA_DSA_UPSTREAM; ACTUAL_OVERLAP_UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "official_publisher": "LALIGA",
+      "official_provider": "Opta / Stats Perform",
+      "provider_evidence_status": "CONFIRMED_FOR_LALIGA_FANTASY_PERFORMANCE_METRICS_ONLY",
+      "evidence_scope": "LALIGA identifies Opta as official performance metrics provider for 2025/26 Fantasy; not blanket attribution for every match-stat field.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/news/laliga-fantasy-25-26-llega-cargada-de-novedades-tras-el-exito-de-la-ultima-temporada"
+      ],
+      "source_date_or_scope": "2025_07_FANTASY_SCOPE",
+      "datasportsapi_overlap_risk": "POSSIBLE_SCOPE_LIMITED_DSA_UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "LaLiga Hypermotion",
+      "official_publisher": "LALIGA",
+      "official_provider": "NOT_IDENTIFIED",
+      "provider_evidence_status": "OFFICIAL_STATISTICS_PUBLISHED_PROVIDER_NOT_NAMED",
+      "evidence_scope": "Official 2026/27 team statistics are published; reviewed page does not identify upstream collector.",
+      "source_urls": [
+        "https://www.laliga.com/en-ES/stats/laliga-hypermotion/team"
+      ],
+      "source_date_or_scope": "CURRENT_OFFICIAL_PUBLISHER_ONLY",
+      "datasportsapi_overlap_risk": "UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "Serie A",
+      "official_publisher": "Lega Serie A",
+      "official_provider": "Kama; Hawk-Eye; Math; Sport",
+      "provider_evidence_status": "NAMED_IN_OFFICIAL_2026_27_MATCH_REPORT",
+      "evidence_scope": "Official 2026/27 Atalanta-Inter report names these official data providers.",
+      "source_urls": [
+        "https://images.legaseriea.it/image/private/fl_attachment/prd/zpzoafpvojl3fj4zkd9e.pdf"
+      ],
+      "source_date_or_scope": "2026_11_22_MATCH_REPORT",
+      "datasportsapi_overlap_risk": "UNKNOWN_UNTIL_DSA_UPSTREAM_IDENTIFIED",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "Serie B",
+      "official_publisher": "Lega B",
+      "official_provider": "NOT_IDENTIFIED",
+      "provider_evidence_status": "OFFICIAL_STATISTICS_PUBLISHED_PROVIDER_NOT_NAMED",
+      "evidence_scope": "Official season statistics page; no upstream provider named in reviewed material.",
+      "source_urls": [
+        "https://www.legab.it/seriebkt/statistiche"
+      ],
+      "source_date_or_scope": "CURRENT_OFFICIAL_PUBLISHER_ONLY",
+      "datasportsapi_overlap_risk": "UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "Ligue 1",
+      "official_publisher": "Ligue de Football Professionnel (LFP)",
+      "official_provider": "CURRENT_PROVIDER_NOT_IDENTIFIED; HISTORICAL_OPTA_DATA_DOCUMENTED",
+      "provider_evidence_status": "OFFICIAL_STATISTICS_OWNER_CONFIRMED_HISTORICAL_PROVIDER_ONLY",
+      "evidence_scope": "LFP supplies official statistics to clubs; 2023/24 annual report says 18 seasons of Opta-produced statistics were retrieved in anticipation of contract end.",
+      "source_urls": [
+        "https://www.lfp.fr/assets/25_26_Reglement_Competitions_29_07_2024_5055b664e4.pdf",
+        "https://www.lfp.fr/assets/20240725_Annexe_1_Rapport_Moral_2023_2024_7254278b94.pdf"
+      ],
+      "source_date_or_scope": "2024_REGULATIONS_AND_ANNUAL_REPORT; HISTORICAL_OPTA_ONLY",
+      "datasportsapi_overlap_risk": "HISTORICAL_OPTA_OVERLAP_POSSIBLE_CURRENT_FEED_UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    },
+    {
+      "competition": "2. Bundesliga",
+      "official_publisher": "DFL / Bundesliga",
+      "official_provider": "BASE_MATCH_STATISTICS_PROVIDER_NOT_IDENTIFIED; AWS_MATCH_FACTS_ONLY",
+      "provider_evidence_status": "RELATED_ADVANCED_ANALYTICS_PROVIDER_ONLY",
+      "evidence_scope": "DFL identifies AWS analytics for Bundesliga Match Facts; this does not identify base match-statistics collector.",
+      "source_urls": [
+        "https://www.bundesliga.com/en/bundesliga/news/bundesliga-match-facts-aws-match-momentum-34052"
+      ],
+      "source_date_or_scope": "2025_09_MATCH_FACTS_SCOPE",
+      "datasportsapi_overlap_risk": "UNKNOWN",
+      "independence_status": "UNRESOLVED_DATASPORTSAPI_UPSTREAM_UNKNOWN",
+      "notes": [
+        "This evidence identifies only the official publisher/provider scope stated by the source.",
+        "It does not establish whether DataSportsAPI shares or does not share the same upstream feed."
+      ]
+    }
+  ],
+  "aggregate": {
+    "competitions_reviewed": 9,
+    "confirmed_opta_official_provider_scopes": 3,
+    "opta_scope_limited": 1,
+    "named_non_opta_official_provider_group": 1,
+    "historical_opta_relationship_only": 1,
+    "official_provider_or_base_provider_unknown": 3,
+    "datasportsapi_upstream_identity_known": 0,
+    "independence_verified": 0,
+    "metrics_approved": 0
+  },
+  "decision": "OFFICIAL_SOURCE_LINEAGE_EVIDENCE_MAPPED_DATASPORTSAPI_INDEPENDENCE_UNRESOLVED",
+  "limitations": [
+    "A named official provider is not proof that DataSportsAPI uses a different provider.",
+    "No reviewed public DataSportsAPI document identified its upstream collector.",
+    "Attribution scope/date limits are preserved; do not generalize historical, product-specific or advanced-analytics relationships.",
+    "No source is declared independent based only on different URLs, brands, publishers or numerical agreement.",
+    "No metric semantic equivalence or model eligibility is approved."
+  ],
+  "controls": {
+    "provider_requests": 0,
+    "natural_collection": 0,
+    "raw_payloads_modified": false,
+    "comparison_values_modified": false,
+    "conflicts_overwritten": false,
+    "semantic_equivalence_approved": 0,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false,
+    "model_weights_changed": false
+  }
+}

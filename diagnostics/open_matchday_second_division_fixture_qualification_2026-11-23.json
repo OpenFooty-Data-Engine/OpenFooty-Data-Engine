@@ -1,0 +1,88 @@
+{
+  "report_id": "open_matchday_second_division_fixture_qualification",
+  "retrieved_date": "2026-11-23",
+  "source_id": "open-matchday",
+  "source_url": "https://github.com/oladeeayo/open-matchday",
+  "source_branch": "master",
+  "source_build_generated_utc": "2026-11-23T06:42:12Z",
+  "source_build_summary_github_blob_sha": "e9a767537d2936288bf9efca09f5cff774105f65",
+  "decision": "QUALIFICATION_PARTIAL",
+  "fixtures": [
+    {
+      "competition": "Spanish Segunda División",
+      "source_path": "data/ESP_2_segunda-division/fixtures_2627.csv",
+      "github_blob_sha": "3522486e8bf4469eacc8a111195bad094c1181ca",
+      "rows": 290,
+      "distinct_teams": 22,
+      "date_min": "2026-11-23",
+      "date_max": "2027-05-30",
+      "blank_time_rows": 0,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0
+    },
+    {
+      "competition": "Italian Serie B",
+      "source_path": "data/ITA_2_serie-b/fixtures_2627.csv",
+      "github_blob_sha": "5311af27bd69a9217503bce342c0aaa2dbd7e3be",
+      "rows": 260,
+      "distinct_teams": 20,
+      "date_min": "2026-11-24",
+      "date_max": "2027-05-14",
+      "blank_time_rows": 0,
+      "zero_time_rows": 0,
+      "duplicate_ordered_date_home_away_keys": 0
+    },
+    {
+      "competition": "French Ligue 2",
+      "source_path": "data/FRA_2_ligue-2/fixtures_2627.csv",
+      "github_blob_sha": "f92082e81ccea09309a96febfc8fb45d355329c8",
+      "rows": 191,
+      "distinct_teams": 18,
+      "date_min": "2026-11-23",
+      "date_max": "2027-05-21",
+      "blank_time_rows": 0,
+      "zero_time_rows": 90,
+      "duplicate_ordered_date_home_away_keys": 0
+    }
+  ],
+  "observed_schema": [
+    "gw",
+    "date",
+    "time",
+    "home",
+    "away"
+  ],
+  "publisher_terms": "Informational, non-commercial use with attribution; upstream provider terms remain applicable.",
+  "upstreams_by_competition": {
+    "Spanish Segunda División": [
+      "ESPN"
+    ],
+    "Italian Serie B": [
+      "ESPN"
+    ],
+    "French Ligue 2": [
+      "fixturedownload",
+      "ESPN"
+    ]
+  },
+  "provenance": {
+    "raw_payload_retained_in_openfooty": false,
+    "payload_sha256": null,
+    "github_blob_shas_are_sha256": false,
+    "row_level_upstream_lineage": "UNRESOLVED"
+  },
+  "blocked_uses": [
+    "collection",
+    "retention",
+    "canonical_ingestion",
+    "redistribution",
+    "training",
+    "prediction"
+  ],
+  "next_evidence": [
+    "Map row-level upstream lineage for each competition.",
+    "Assess exact provider terms for collection and retention in the project's non-commercial research scope.",
+    "Reconcile fixture identities and kickoff times against official competition schedules.",
+    "Resolve the 90 Ligue 2 00:00 placeholder times and absent timezone/status fields."
+  ]
+}

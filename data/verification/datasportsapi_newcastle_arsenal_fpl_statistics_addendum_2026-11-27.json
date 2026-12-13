@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-newcastle-arsenal-fpl-statistics-addendum-2026-11-27",
+  "generated_at_utc": "2026-11-27T11:58:00Z",
+  "decision": "PASS_TWO_ADDITIONAL_MATCH_AGGREGATE_METRICS",
+  "fixture": {
+    "competition": "Premier League",
+    "provider_event_id": "201329",
+    "home_team": "Newcastle United",
+    "away_team": "Arsenal",
+    "kickoff_utc": "2026-11-21T17:30:00Z",
+    "score": [
+      2,
+      2
+    ]
+  },
+  "provider": {
+    "name": "DataSportsAPI",
+    "raw_file": "raw/fixture_statistics_201329.raw",
+    "request_url": "https://api.datasportsapi.com/v2/fixtures/201329/statistics",
+    "retrieved_at_utc": "2026-11-27T07:13:29.550275Z",
+    "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+    "artifact_workflow_run_id": 45956895120,
+    "artifact_id": 15178948035
+  },
+  "official_source": {
+    "publisher": "Premier League / Fantasy Premier League",
+    "title": "Gameweek 11 fixture details — Newcastle 2-2 Arsenal",
+    "url": "https://fantasy.premierleague.com/en/entry/563720/event/11",
+    "matchweek": 11,
+    "retrieved_on_utc_date": "2026-11-27",
+    "official_as_of_utc": null,
+    "evidence_scope": "Official FPL match details list six yellow-carded players and three goalkeeper saves in total (Horníček 2, Raya 1)."
+  },
+  "comparisons": [
+    {
+      "metric": "yellowCards",
+      "comparison_scope": "MATCH_TOTAL_ONLY",
+      "provider_home": 3,
+      "provider_away": 3,
+      "provider_total": 6,
+      "official_player_events": 6,
+      "official_total": 6,
+      "match": "EXACT",
+      "note": "The official page lists six individual yellow-card events. Only the match total is compared; home/away allocation is not inferred from the player list."
+    },
+    {
+      "metric": "saves",
+      "comparison_scope": "MATCH_TOTAL_ONLY",
+      "provider_home": 2,
+      "provider_away": 1,
+      "provider_total": 3,
+      "official_player_events": 3,
+      "official_total": 3,
+      "match": "EXACT",
+      "note": "The official page lists two saves by Horníček and one by Raya. Only the match total is compared; home/away allocation is not inferred from the player list."
+    }
+  ],
+  "summary": {
+    "fixtures_checked": 1,
+    "competitions": 1,
+    "additional_metric_families": 2,
+    "scalar_values_compared": 2,
+    "exact_scalar_matches": 2,
+    "conflicts": 0
+  },
+  "limitations": [
+    "This is an addendum for one fixture and two match-total metrics; it does not expand competition coverage.",
+    "The official FPL page does not publish a precise as-of timestamp.",
+    "The official player-event list is compared only as a match total; no home/away team allocation is inferred.",
+    "Fantasy bonus points and defensive-contribution points are not treated as standard match statistics.",
+    "This addendum is separate from the earlier 40-scalar comparison denominator pending a consolidated audit that de-duplicates and reconciles all source rows.",
+    "The provider response remains quarantined; no canonical ingestion, feature activation, training or prediction is enabled."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "prediction": false
+  }
+}

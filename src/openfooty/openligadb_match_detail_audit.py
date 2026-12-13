@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from .source_control import require_source_operation
+
 import argparse
 import hashlib
 import json
@@ -54,6 +56,7 @@ def differing_paths(left: object, right: object, prefix: str = "") -> list[str]:
 
 
 def fetch_json(path: str, *, opener=urlopen) -> dict | list:
+    require_source_operation("openligadb", "reconciliation")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},

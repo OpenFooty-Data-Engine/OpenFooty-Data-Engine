@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, "feat/**", "ci/**"]
+    branches: [main, 'priority1/**']
   pull_request:
     branches: [main]
 
@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Set OPENFOOTY_RUNNER_LABELS to a JSON array such as ["self-hosted","linux","x64"]
+    # to use a free self-hosted runner. Fork PRs always stay on GitHub-hosted runners.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,17 +22,244 @@ jobs:
           cache: pip
       - name: Install project and test tools
         run: python -m pip install -e ".[dev]"
+      - name: Prepare CI result directory
+        run: mkdir -p ci-results
+
       - name: Run tests
-        run: pytest -q
+        id: pytest
+        continue-on-error: true
+        run: |
+          set +e
+          pytest -q --junitxml=ci-results/pytest-junit.xml > ci-results/pytest.txt 2>&1
+          result=$?
+          cat ci-results/pytest.txt
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+
       - name: Check formatting and lint
-        run: ruff check .
+        id: ruff
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          ruff check . --output-format=json > ci-results/ruff.json
+          result=$?
+          ruff check . > ci-results/ruff.txt 2>&1
+          cat ci-results/ruff.txt
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Build machine-readable CI report and GitHub summary
+        if: always()
+        env:
+          TEST_EXIT_CODE: ${{ steps.pytest.outputs.exit_code || 'not_run' }}
+          RUFF_EXIT_CODE: ${{ steps.ruff.outputs.exit_code || 'not_run' }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS: ${{ runner.os }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import platform
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          test_code = os.environ["TEST_EXIT_CODE"]
+          ruff_code = os.environ["RUFF_EXIT_CODE"]
+          passed = test_code == "0" and ruff_code == "0"
+          report = {
+              "schema_version": 1,
+              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "run_id": os.environ["RUN_ID"],
+              "run_attempt": int(os.environ["RUN_ATTEMPT"]),
+              "event": os.environ["EVENT_NAME"],
+              "ref": os.environ["REF_NAME"],
+              "runner": {
+                  "name": os.environ["RUNNER_NAME"],
+                  "os": os.environ["RUNNER_OS"],
+              },
+              "python_version": platform.python_version(),
+              "pytest": {
+                  "exit_code": test_code,
+                  "passed": test_code == "0",
+                  "junit_file": "pytest-junit.xml",
+                  "output_file": "pytest.txt",
+              },
+              "ruff": {
+                  "exit_code": ruff_code,
+                  "passed": ruff_code == "0",
+                  "json_file": "ruff.json",
+                  "output_file": "ruff.txt",
+              },
+              "overall_pass": passed,
+          }
+          Path("ci-results/ci-report.json").write_text(
+              json.dumps(report, indent=2) + chr(10), encoding="utf-8"
+          )
+          lines = [
+              "## OpenFooty CI results",
+              "",
+              f"- **Overall:** {'PASS' if passed else 'FAIL'}",
+              f"- Commit: `{report['commit_sha']}`",
+              f"- Runner: `{report['runner']['name']}` ({report['runner']['os']})",
+              f"- Python: `{report['python_version']}`",
+              f"- pytest exit code: `{test_code}`",
+              f"- Ruff exit code: `{ruff_code}`",
+              f"- Run: `{report['run_id']}` (attempt {report['run_attempt']})",
+              "",
+              "Detailed JSON, JUnit XML and text logs are attached as the "
+              "`openfooty-ci-results` workflow artifact.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(chr(10).join(lines) + chr(10))
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Export CI results to GitHub Actions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-ci-results-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Enforce test and lint result
+        if: always()
+        env:
+          TEST_EXIT_CODE: ${{ steps.pytest.outputs.exit_code || 'not_run' }}
+          RUFF_EXIT_CODE: ${{ steps.ruff.outputs.exit_code || 'not_run' }}
+        run: |
+          if [ "$TEST_EXIT_CODE" != "0" ] || [ "$RUFF_EXIT_CODE" != "0" ]; then
+            echo "CI failed: pytest=$TEST_EXIT_CODE, ruff=$RUFF_EXIT_CODE"
+            exit 1
+          fi
+
+  offline-fixture-summary:
+    if: always()
+    name: Rebuild private Layer 9 summary by stratum
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Record offline summary as not applicable
+        if: needs.test.result != 'success' || github.event_name != 'pull_request' || github.head_ref != 'ci/layer9-offline-summary-backfill-2026-11-21'
+        run: echo "Private Layer 9 summary rebuild not applicable; no private artifact was accessed."
+      - uses: actions/checkout@v4
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+      - uses: actions/setup-python@v5
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        with:
+          python-version: "3.12"
+      - name: Install offline summary tool
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        run: python -m pip install -e .
+      - name: Download frozen private 46-record evidence artifact
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        uses: actions/download-artifact@v4
+        with:
+          name: sportsapipro-stratified-fixture-sample-44846575643
+          path: private/fixture-evidence
+          run-id: 44846575643
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rebuild exact per-stratum verification summary
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        run: |
+          test -s private/fixture-evidence/fixture_sample_manifest.json
+          test -s private/fixture-evidence/verification_records.json
+          python scripts/build_fixture_verification_summary.py \
+            --manifest private/fixture-evidence/fixture_sample_manifest.json \
+            --records private/fixture-evidence/verification_records.json \
+            --output private/fixture_verification_summary.json
+      - name: Report aggregate coverage without exposing fixture payloads
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = json.loads(Path("private/fixture_verification_summary.json").read_text())
+          lines = [
+              f"Sampled fixtures: {summary['sample_count']}",
+              f"Strata: {summary['strata_count']}",
+              f"Singleton strata: {summary['singleton_strata_count']}",
+              "",
+              "Field-level decided denominators and raw mismatch rates:",
+          ]
+          for field, result in sorted(summary["field_summaries"].items()):
+              lines.append(
+                  f"- {field}: decided={result['raw_decided_count']}; "
+                  f"mismatch_rate={result['raw_mismatch_rate']}; "
+                  f"not_checked={result['not_checked_count']}"
+              )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              output.write("\n".join(lines) + "\n")
+          PY
+      - name: Upload private per-stratum summary artifact
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-verification-summary-by-stratum-${{ github.run_id }}
+          path: private/fixture_verification_summary.json
+          if-no-files-found: error
+          retention-days: 90
+
+  source-change-gate:
+    # Live source probes should run only when source code/configuration changes on main.
+    # Documentation, evidence-packet and test-only merges must not call providers.
+    name: Detect source-related changes
+    runs-on: ubuntu-latest
+    outputs:
+      sources_changed: ${{ steps.filter.outputs.sources_changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect source code or configuration changes
+        id: filter
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" != "push" ] || [ "$REF_NAME" != "refs/heads/main" ] || [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "sources_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" > changed-files.txt
+          echo "Changed files:"
+          cat changed-files.txt
+          # Only provider adapters/probe implementations and their source-scope controls
+          # may launch live source jobs. Offline identity, audit, and test changes stay offline.
+          if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release|website_extraction)\.py|src/openfooty/adapters/|config/(season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml|website_extraction_sources\.toml))' changed-files.txt; then
+            echo "sources_changed=true" >> "$GITHUB_OUTPUT"
+            echo "Live source checks enabled: source code/configuration changed."
+          else
+            echo "sources_changed=false" >> "$GITHUB_OUTPUT"
+            echo "Live source checks skipped: no source code/configuration changes."
+          fi
 
   source-smoke:
+    if: always()
     name: Live OpenFootball source smoke test
-    needs: test
+    needs: [test, source-change-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - name: Record live source smoke as not applicable
+        if: needs.test.result != 'success' || needs.source-change-gate.outputs.sources_changed != 'true'
+        run: echo "Live source smoke not applicable; no provider requests were made."
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -40,12 +269,69 @@ jobs:
       - name: Verify Git transport
         run: git --version
       - name: Collect and audit configured source files
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
         run: openfooty collect-openfootball
-      - name: Upload live-source CSV and audit report
+      - name: Exercise reusable extraction on OpenFootball 2026/27 JSON
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
+        run: |
+          openfooty-extract-public-source openfootball \
+            https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json \
+            --evidence-dir data/quarantine/raw_website_evidence
+      - name: Exercise independent StatsBomb catalogue extraction (metadata only)
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
+        run: |
+          openfooty-extract-public-source statsbomb \
+            https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json \
+            --evidence-dir data/quarantine/raw_website_evidence
+      - name: Generate current-season coverage report
+        if: needs.test.result == 'success' && needs.source-change-gate.outputs.sources_changed == 'true'
+        run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
+      - name: Upload live-source CSV, audit and coverage reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: openfooty-live-source-smoke-${{ github.run_id }}
-          path: data/processed/*
+          path: |
+            data/processed/*
+            data/quarantine/openfootball/
+            data/quarantine/raw_website_evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  football-txt-candidate-smoke:
+    name: Live Football.TXT candidate smoke test
+    if: always()
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Record Football.TXT smoke as not applicable
+        if: needs.test.result != 'success' || github.event_name != 'pull_request' || github.head_ref != 'feature/issue-111-football-txt-adapter'
+        run: echo "Football.TXT candidate smoke not applicable; no provider requests were made."
+      - uses: actions/checkout@v4
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+      - uses: actions/setup-python@v5
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+        with:
+          python-version: "3.12"
+      - name: Install collector
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+        run: python -m pip install -e .
+      - name: Verify Git transport
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+        run: git --version
+      - name: Collect Football.TXT candidates into quarantine
+        if: needs.test.result == 'success' && github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+        run: |
+          openfooty collect-openfootball-text \
+            --config config/openfootball_text_candidates.toml \
+            --cache-dir data/cache/sources \
+            --data-dir data/candidates/openfootball_text
+      - name: Upload candidate CSVs and provenance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootball-text-candidates-${{ github.run_id }}
+          path: data/candidates/openfootball_text/
           if-no-files-found: warn
           retention-days: 90
