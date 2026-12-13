@@ -190,9 +190,14 @@ def build_prediction_response_v2(
     snapshot_metadata: dict[str, Any] | None = None,
     now: datetime | None = None,
     as_of_utc: str | None = None,
+    allow_historical_season: bool = False,
 ) -> dict[str, Any]:
     """Build one correlated v2 response from retained, evidence-qualified inputs."""
-    normalized = validate_request(request)
+    normalized = (
+        validate_request(request, enforce_current_season=False)
+        if allow_historical_season
+        else validate_request(request)
+    )
     generated = now or datetime.now(timezone.utc)
     generated_at = _stamp(generated)
     if isinstance(freshness_limit_hours, bool) or not isinstance(freshness_limit_hours, (int, float)) or freshness_limit_hours <= 0:

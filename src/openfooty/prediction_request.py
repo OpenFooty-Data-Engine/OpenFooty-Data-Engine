@@ -36,7 +36,8 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 
 def validate_request(request: dict[str, Any], *, catalogue_path: Path = CATALOGUE_PATH,
-                     season_scope_path: Path = SEASON_SCOPE_PATH) -> dict[str, str]:
+                     season_scope_path: Path = SEASON_SCOPE_PATH,
+                     enforce_current_season: bool = True) -> dict[str, str]:
     if not isinstance(request, dict) or set(request) != REQUEST_FIELDS:
         raise PredictionRequestError("Request must contain exactly the six documented fields.")
     normalized = {}
@@ -55,22 +56,23 @@ def validate_request(request: dict[str, Any], *, catalogue_path: Path = CATALOGU
         date.fromisoformat(normalized["kickoff_date"])
     except ValueError as error:
         raise PredictionRequestError("kickoff_date must use YYYY-MM-DD.") from error
-    catalogue = tomllib.loads(catalogue_path.read_text(encoding="utf-8"))
-    allowed = {(x["competition_id"], x["season_id"]) for x in catalogue.get("competitions", [])}
-    if (normalized["competition_id"], normalized["season_id"]) not in allowed:
-        raise PredictionRequestError("Competition/season is not an exact catalogue entry.")
-    scope = _load_json(season_scope_path)
-    current = scope.get("current_season", {}).get("id")
-    policy = scope.get("policy", {})
-    if normalized["season_id"].rsplit(":", 1)[-1] != current:
-        raise PredictionRequestError("Only the configured current season is permitted.")
-    if (
-        policy.get("only_current_season") is not True
-        or policy.get("previous_season_for_features") is not True
-        or policy.get("maximum_active_seasons") != 2
-        or policy.get("previous_season_prediction_fixture_requests") is not False
-    ):
-        raise PredictionRequestError("Two-season feature scope/current-season fixture policy is not explicitly enforced.")
+    if enforce_current_season:
+        catalogue = tomllib.loads(catalogue_path.read_text(encoding="utf-8"))
+        allowed = {(x["competition_id"], x["season_id"]) for x in catalogue.get("competitions", [])}
+        if (normalized["competition_id"], normalized["season_id"]) not in allowed:
+            raise PredictionRequestError("Competition/season is not an exact catalogue entry.")
+        scope = _load_json(season_scope_path)
+        current = scope.get("current_season", {}).get("id")
+        policy = scope.get("policy", {})
+        if normalized["season_id"].rsplit(":", 1)[-1] != current:
+            raise PredictionRequestError("Only the configured current season is permitted.")
+        if (
+            policy.get("only_current_season") is not True
+            or policy.get("previous_season_for_features") is not True
+            or policy.get("maximum_active_seasons") != 2
+            or policy.get("previous_season_prediction_fixture_requests") is not False
+        ):
+            raise PredictionRequestError("Two-season feature scope/current-season fixture policy is not explicitly enforced.")
     return normalized
 
 
