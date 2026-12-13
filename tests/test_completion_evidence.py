@@ -150,3 +150,72 @@ def test_rejects_a_score_that_contradicts_a_scheduled_result_status():
     ))
     assert result.outcome == "REJECT"
     assert "SCORE_CONTRADICTS_RESULT_STATUS" in result.reasons
+
+
+def test_rejects_non_ascii_digits_without_raising():
+    result = validate_candidate(_candidate(
+        dataset="results",
+        field_name="home_score",
+        proposed_value="\u00b2",
+        quoted_evidence="Score: \u00b2",
+    ))
+    assert result.outcome == "REJECT"
+    assert "SCORE_NOT_A_NON_NEGATIVE_INTEGER" in result.reasons
+
+
+def test_rejects_adjudication_sources_without_a_host():
+    result = validate_candidate(
+        _candidate(adjudication={
+            "sources": ["https:///match/1", "https://www.premierleague.com/match/1"],
+            "reason": "Two sources",
+        }),
+        contradicts_observation=True,
+    )
+    assert result.outcome == "REJECT"
+    assert "ADJUDICATION_SOURCES_MUST_BE_HTTPS" in result.reasons
+
+
+def test_accepts_a_valid_kickoff_utc_candidate():
+    result = validate_candidate(_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-20T15:00:00Z",
+        quoted_evidence="Kick-off 2026-12-20T15:00:00Z",
+    ))
+    assert result.outcome == "ACCEPT"
+
+
+def test_rejects_a_naive_kickoff_utc_candidate():
+    result = validate_candidate(_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-20T15:00:00",
+        quoted_evidence="Kick-off 2026-12-20T15:00:00",
+    ))
+    assert result.outcome == "REJECT"
+    assert "INVALID_KICKOFF_UTC" in result.reasons
+
+
+def test_accepts_a_local_kickoff_time_and_rejects_a_timezone_bearing_one():
+    accepted = validate_candidate(_candidate(
+        field_name="kickoff_time_local",
+        proposed_value="15:00",
+        quoted_evidence="Kick-off 15:00 local",
+    ))
+    assert accepted.outcome == "ACCEPT"
+
+    rejected = validate_candidate(_candidate(
+        field_name="kickoff_time_local",
+        proposed_value="2026-12-20T15:00:00+00:00",
+        quoted_evidence="Kick-off 2026-12-20T15:00:00+00:00",
+    ))
+    assert rejected.outcome == "REJECT"
+    assert "LOCAL_KICKOFF_TIME_MUST_NOT_HAVE_TIMEZONE" in rejected.reasons
+
+
+def test_rejects_a_status_inferred_from_a_date_only_quote():
+    result = validate_candidate(_candidate(
+        field_name="status",
+        proposed_value="postponed",
+        quoted_evidence="2026-12-20",
+    ))
+    assert result.outcome == "REJECT"
+    assert "STATUS_INFERRED_FROM_DATE" in result.reasons

@@ -140,3 +140,94 @@ def test_queue_writer_is_content_addressed_and_idempotent(tmp_path):
 def test_queue_writer_rejects_an_incomplete_digest(tmp_path):
     with pytest.raises(ValueError):
         write_completion_queue({"queue_sha256": "abc"}, tmp_path)
+
+
+def test_result_items_inherit_competition_and_season_from_the_fixture(tmp_path):
+    items = _items(build_completion_queue(_store(tmp_path)))
+    result_status = items[("results", "f1", "result_status")]
+    assert result_status["competition_id"] == "eng-pl"
+    assert result_status["season_id"] == "eng-pl:2026-27"
+
+
+def test_kickoff_fields_are_queued_and_validated(tmp_path):
+    items = _items(build_completion_queue(_store(tmp_path)))
+    assert items[("fixtures", "f1", "kickoff_utc")]["state"] == "MISSING"
+    local = items[("fixtures", "f1", "kickoff_time_local")]
+    assert local["state"] == "UNVERIFIED"
+    assert local["current_value"] == "15:00"
+
+
+def test_explicit_season_overrides_a_stale_is_current_flag(tmp_path):
+    store = _store(tmp_path)
+    store.write("seasons", [
+        {
+            "season_id": "eng-pl:2026-27",
+            "competition_id": "eng-pl",
+            "season_name": "2026-27",
+            "is_current": "true",
+        },
+        {
+            "season_id": "eng-pl:2027-28",
+            "competition_id": "eng-pl",
+            "season_name": "2027-28",
+            "is_current": "false",
+        },
+    ])
+    store.write("fixtures", [{
+        "fixture_id": "f2",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2027-28",
+        "kickoff_date": "2027-08-15",
+        "kickoff_time_local": "",
+        "kickoff_timezone": "",
+        "status": "scheduled",
+        "venue": "",
+        "round": "1",
+    }])
+    items = _items(build_completion_queue(store, current_season="2027-28"))
+    assert ("fixtures", "f2", "kickoff_timezone") in items
+    assert ("fixtures", "f1", "kickoff_timezone") not in items
+
+
+def test_stale_known_fixture_conflicts_are_excluded(tmp_path):
+    store = _store(tmp_path)
+    store.write("seasons", [
+        {
+            "season_id": "eng-pl:2026-27",
+            "competition_id": "eng-pl",
+            "season_name": "2026-27",
+            "is_current": "true",
+        },
+        {
+            "season_id": "eng-pl:2025-26",
+            "competition_id": "eng-pl",
+            "season_name": "2025-26",
+            "is_current": "false",
+        },
+    ])
+    store.write("fixtures", [
+        {
+            "fixture_id": "f1", "competition_id": "eng-pl",
+            "season_id": "eng-pl:2026-27", "kickoff_date": "2026-12-20",
+            "kickoff_time_local": "", "kickoff_timezone": "", "status": "scheduled",
+            "venue": "", "round": "1",
+        },
+        {
+            "fixture_id": "f_old", "competition_id": "eng-pl",
+            "season_id": "eng-pl:2025-26", "kickoff_date": "2025-12-20",
+            "kickoff_time_local": "", "kickoff_timezone": "", "status": "scheduled",
+            "venue": "", "round": "1",
+        },
+    ])
+    store.write("source_observations", [
+        {
+            "observation_id": "o1", "dataset": "fixtures", "entity_key": "f_old",
+            "field_name": "status", "observed_value": "scheduled", "source_id": "srcA",
+        },
+        {
+            "observation_id": "o2", "dataset": "fixtures", "entity_key": "f_old",
+            "field_name": "status", "observed_value": "postponed", "source_id": "srcB",
+        },
+    ])
+    items = _items(build_completion_queue(store))
+    assert ("fixtures", "f_old", "status") not in items

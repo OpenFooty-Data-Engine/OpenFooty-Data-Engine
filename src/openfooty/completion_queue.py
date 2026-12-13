@@ -20,7 +20,14 @@ QUEUE_VERSION = "completion-queue-v1"
 
 CURRENT_SEASON_ALIASES = {"2026-27", "2026/27", "2026", "2627"}
 
-FIXTURE_FIELDS = ("kickoff_timezone", "venue", "round", "status")
+FIXTURE_FIELDS = (
+    "kickoff_utc",
+    "kickoff_time_local",
+    "kickoff_timezone",
+    "venue",
+    "round",
+    "status",
+)
 RESULT_FIELDS = (
     "home_score",
     "away_score",
@@ -63,10 +70,10 @@ def _clean(value: object) -> str:
 def _current_season_ids(seasons: Iterable[Mapping[str, str]], aliases: set[str]) -> set[str]:
     ids = set()
     for row in seasons:
-        if (
-            _is_current(row.get("season_name"), aliases)
-            or _is_current(row.get("season_id"), aliases)
-            or _clean(row.get("is_current")).lower() == "true"
+        # Only the explicitly requested season (and its aliases) is scanned.
+        # A stale is_current flag must not override the caller's season.
+        if _is_current(row.get("season_name"), aliases) or _is_current(
+            row.get("season_id"), aliases
         ):
             season_id = _clean(row.get("season_id"))
             if season_id:
@@ -105,7 +112,13 @@ def _item(
     }
 
 
-def _conflict_items(observations: Iterable[Mapping[str, str]]) -> list[dict[str, Any]]:
+def _conflict_items(
+    observations: Iterable[Mapping[str, str]],
+    *,
+    season_ids: set[str],
+    stale_fixture_ids: set[str],
+    fixtures_by_id: Mapping[str, Mapping[str, str]],
+) -> list[dict[str, Any]]:
     grouped: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
         lambda: {"values": set(), "sources": set(), "competitions": set(), "seasons": set()}
     )
@@ -126,17 +139,25 @@ def _conflict_items(observations: Iterable[Mapping[str, str]]) -> list[dict[str,
         entity_key = _clean(row.get("entity_key"))
         if not entity_key:
             continue
+        season = _clean(row.get("season_id"))
+        if season:
+            if season_ids and season not in season_ids:
+                continue
+        elif entity_key in stale_fixture_ids:
+            # A known fixture outside the requested season is stale evidence.
+            continue
+        fixture = fixtures_by_id.get(entity_key, {})
         group = grouped[(dataset, entity_key, field_name)]
         group["values"].add(value)
         source = _clean(row.get("source_id"))
         if source:
             group["sources"].add(source)
-        competition = _clean(row.get("competition_id"))
+        competition = _clean(row.get("competition_id") or fixture.get("competition_id"))
         if competition:
             group["competitions"].add(competition)
-        season = _clean(row.get("season_id"))
-        if season:
-            group["seasons"].add(season)
+        season_value = season or _clean(fixture.get("season_id"))
+        if season_value:
+            group["seasons"].add(season_value)
 
     items = []
     for (dataset, entity_key, field_name), group in sorted(grouped.items()):
@@ -168,22 +189,41 @@ def build_completion_queue(
     joined to canonical rows without an approved identity mapping. That keeps the
     queue honest: an observation conflict is reported under its own entity key.
     """
-    aliases = set(CURRENT_SEASON_ALIASES) | {current_season}
+    aliases = {current_season}
+    if current_season in CURRENT_SEASON_ALIASES:
+        aliases |= set(CURRENT_SEASON_ALIASES)
     seasons = store.read("seasons")
     season_ids = _current_season_ids(seasons, aliases)
 
+    all_fixtures = store.read("fixtures")
+    all_fixtures_by_id = {
+        _clean(row.get("fixture_id")): row
+        for row in all_fixtures
+        if _clean(row.get("fixture_id"))
+    }
     fixtures = [
-        row for row in store.read("fixtures")
+        row for row in all_fixtures
         if _clean(row.get("season_id")) in season_ids
         or _is_current(row.get("season_id"), aliases)
     ]
-    fixture_ids = {_clean(row.get("fixture_id")) for row in fixtures if _clean(row.get("fixture_id"))}
+    fixtures_by_id = {
+        _clean(row.get("fixture_id")): row
+        for row in fixtures
+        if _clean(row.get("fixture_id"))
+    }
+    fixture_ids = set(fixtures_by_id)
+    stale_fixture_ids = set(all_fixtures_by_id) - fixture_ids
     results = [
         row for row in store.read("results")
         if _clean(row.get("fixture_id")) in fixture_ids
     ]
 
-    conflict_items = _conflict_items(store.read("source_observations"))
+    conflict_items = _conflict_items(
+        store.read("source_observations"),
+        season_ids=season_ids,
+        stale_fixture_ids=stale_fixture_ids,
+        fixtures_by_id=fixtures_by_id,
+    )
     # A conflicting field is reported once, as CONFLICTING. It is not also
     # queued as missing or unverified under the same entity key.
     conflicting = {
@@ -203,6 +243,9 @@ def build_completion_queue(
             )
             if not entity_key:
                 continue
+            linked = fixtures_by_id.get(entity_key, {})
+            competition_id = _clean(row.get("competition_id") or linked.get("competition_id"))
+            season_id = _clean(row.get("season_id") or linked.get("season_id"))
             for field_name in fields:
                 if (dataset, entity_key, field_name) in conflicting:
                     continue
@@ -213,8 +256,8 @@ def build_completion_queue(
                         entity_key,
                         field_name,
                         "MISSING",
-                        competition_id=_clean(row.get("competition_id")),
-                        season_id=_clean(row.get("season_id")),
+                        competition_id=competition_id,
+                        season_id=season_id,
                         abstain_reason=HARD_ABSTENTIONS.get((dataset, field_name), ""),
                     ))
                 elif not _clean(row.get("source_url")):
@@ -224,8 +267,8 @@ def build_completion_queue(
                         field_name,
                         "UNVERIFIED",
                         current_value=value,
-                        competition_id=_clean(row.get("competition_id")),
-                        season_id=_clean(row.get("season_id")),
+                        competition_id=competition_id,
+                        season_id=season_id,
                         abstain_reason=UNVERIFIED_REASON,
                     ))
 

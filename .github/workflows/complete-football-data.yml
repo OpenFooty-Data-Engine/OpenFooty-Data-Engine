@@ -42,6 +42,9 @@ jobs:
         with:
           repository: OpenFooty-Data-Engine/OpenFooty-Autonomous-Agents
           path: openfooty-agents
+          # Pin the worker source. Set COMPLETION_WORKER_REF to a full commit
+          # SHA to freeze it; main is the reviewed default.
+          ref: ${{ vars.COMPLETION_WORKER_REF || 'main' }}
           # Read-only token for the worker source. This workflow never holds the
           # autonomous repository's publisher token.
           token: ${{ secrets.COMPLETION_WORKER_TOKEN || github.token }}
@@ -145,6 +148,7 @@ jobs:
             data/processed/completion_queue_*.json
             data/processed/completion_candidates.json
             data/processed/completion_candidates_*.json
+            data/processed/completion_candidates.csv
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
           if-no-files-found: warn
@@ -174,7 +178,8 @@ jobs:
           # data/ is ignored for normal development. Force-add only the
           # generated completion artifacts, never canonical provider data.
           git add -f data/processed/completion_queue_*.json \
-            data/processed/completion_candidates*.json \
+            data/processed/completion_candidates_*.json \
+            data/processed/completion_candidates.csv \
             data/processed/completion_report_*.json \
             data/processed/completion_report_*.md
           if git diff --cached --quiet; then

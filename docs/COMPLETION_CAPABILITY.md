@@ -52,23 +52,32 @@ A candidate is accepted only when all of these hold:
 - A `CONFLICTING` item includes an adjudication with at least two HTTPS sources
   and a reason.
 
-Field-specific rules add IANA timezone validation, score range checks, status
-enumeration checks, value length limits, and a rejection of kickoff times taken
-from a date-only source. A fabricated URL, a plausible but unsourced value, or a
-missing quote is `REJECT`; an unavailable model or a hard local abstention is
-`ABSTAIN`.
+Field-specific rules add IANA timezone validation, ISO-8601 UTC and local
+kickoff-time checks, score range checks (ASCII digits only), status enumeration
+checks, value length limits, and a rejection of kickoff times or statuses taken
+from a date-only source. A URL on a non-allowlisted host, an aggregator mirror, a
+value with no supporting quote, or a candidate whose identity was never queued
+is `REJECT`; an unavailable model or a hard local abstention is `ABSTAIN`.
+
+The offline validator checks the URL's scheme and host and the quote's content.
+It does not fetch the page, so a fabricated path on an allowlisted host can only
+be caught by the investigator's grounding trace or by operator review. Live
+resolvability is not claimed by the offline validator.
 
 ## Commands
 
 ```bash
 openfooty completion-queue --data-dir data/processed --output data/processed
-openfooty completion-validate candidates.json --output data/processed
+openfooty completion-validate candidates.json \
+  --queue data/processed/completion_queue_*.json --output data/processed
 openfooty completion-report --queue data/processed/completion_queue_*.json \
   --candidates data/processed/completion_candidates_*.json --output data/processed
 ```
 
-`completion-validate` re-validates every candidate against the evidence contract
-and writes `completion_candidates_<sha256-prefix>.json`.
+`completion-validate` requires `--queue` so every candidate is bound to a queued
+entity/field; a candidate for an unqueued identity is recorded as `REJECT`.
+It writes the append-only `completion_candidates.csv` overlay and a
+content-addressed `completion_candidates_<sha256-prefix>.json` audit artifact.
 `completion-report` writes both a content-addressed JSON report and a Markdown
 summary (`completion_report_<sha256-prefix>.md`). It records the completeness
 delta without changing canonical data and never labels a candidate as promoted.
@@ -87,6 +96,8 @@ delta without changing canonical data and never labels a candidate as promoted.
 
 The workflow holds a read-only worker token and never holds the autonomous
 repository's publisher token. The investigation worker performs no git operation.
+The worker checkout uses `vars.COMPLETION_WORKER_REF` when set; point it at a
+full commit SHA to freeze the worker source instead of tracking `main`.
 
 ## On-demand Gemini Live acceptance (operator only)
 

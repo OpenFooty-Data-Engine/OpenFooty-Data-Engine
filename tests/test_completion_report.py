@@ -49,6 +49,48 @@ def test_report_counts_outcomes_by_competition_field_and_provider():
     assert report["summary"]["abstained"] == 1
 
 
+def test_report_joins_candidate_rows_to_the_queue_group():
+    queue = {
+        "current_season": "2026-27",
+        "queue_sha256": "a" * 64,
+        "items": [{
+            "competition_id": "eng-pl",
+            "dataset": "fixtures",
+            "entity_key": "f1",
+            "field_name": "venue",
+            "source_id": "",
+            "state": "MISSING",
+        }],
+    }
+    candidates = [{
+        "dataset": "fixtures",
+        "entity_key": "f1",
+        "field_name": "venue",
+        "validator_outcome": "ACCEPT",
+    }]
+    report = build_completion_report(queue, candidates)
+    row = report["groups"][0]
+    assert row["competition_id"] == "eng-pl"
+    assert row["queued_incomplete"] == 1
+    assert row["accepted"] == 1
+    assert row["accepted_share_of_queued"] == 1.0
+
+
+def test_report_keeps_an_unqueued_candidate_visible():
+    queue = {"current_season": "2026-27", "queue_sha256": "a" * 64, "items": []}
+    candidates = [{
+        "dataset": "fixtures",
+        "entity_key": "f9",
+        "field_name": "venue",
+        "validator_outcome": "REJECT",
+    }]
+    report = build_completion_report(queue, candidates)
+    row = report["groups"][0]
+    assert row["competition_id"] == "unknown"
+    assert row["queued_incomplete"] == 0
+    assert row["rejected"] == 1
+
+
 def test_report_hash_is_stable_for_the_same_inputs(tmp_path):
     first = build_completion_report(_queue(), _candidates(), generated_at_utc="2026-12-13T00:00:00Z")
     second = build_completion_report(_queue(), _candidates(), generated_at_utc="2026-12-14T00:00:00Z")

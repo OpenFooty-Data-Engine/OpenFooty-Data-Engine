@@ -18,11 +18,12 @@ Schema v7 adds the append-only `completion_candidates` overlay. Every existing d
 
 ## AI data completion
 
-The engine can build an offline, field-level queue of missing, unverified, or conflicting fixtures/results, validate model-proposed completion candidates against a strict evidence contract, and write accepted/rejected/abstained candidates to the separate `completion_candidates` dataset. Missing values are never imputed: a missing timezone or status stays missing, and every accepted candidate must cite a resolvable, allowlisted HTTPS source with a verbatim quote. Promotion into canonical data is a separate, explicitly approved step. See [the completion capability](docs/COMPLETION_CAPABILITY.md) for the field contract, abstention rules, and the operator-only Live runbook.
+The engine can build an offline, field-level queue of missing, unverified, or conflicting fixtures/results, validate model-proposed completion candidates against a strict evidence contract, and write accepted/rejected/abstained candidates to the separate `completion_candidates` dataset. Missing values are never imputed: a missing timezone or status stays missing, and every accepted candidate must cite an allowlisted HTTPS source with a verbatim quote. The offline validator checks the URL's scheme and host and the quote's content; it does not fetch the page. Promotion into canonical data is a separate, explicitly approved step. See [the completion capability](docs/COMPLETION_CAPABILITY.md) for the field contract, abstention rules, and the operator-only Live runbook.
 
 ```bash
 openfooty completion-queue --data-dir data/processed --output data/processed
-openfooty completion-validate candidates.json --output data/processed
+openfooty completion-validate candidates.json \
+  --queue data/processed/completion_queue_*.json --output data/processed
 openfooty completion-report --queue data/processed/completion_queue_*.json \
   --candidates data/processed/completion_candidates_*.json --output data/processed
 ```

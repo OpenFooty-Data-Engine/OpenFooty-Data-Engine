@@ -39,17 +39,33 @@ def build_completion_report(
     generated_at_utc: str | None = None,
 ) -> dict[str, Any]:
     """Group the queue and candidate verdicts by competition, field and provider."""
+    queue_items = [
+        item for item in (queue.get("items", []) or []) if isinstance(item, Mapping)
+    ]
     before: Counter[tuple[str, str, str, str]] = Counter()
-    for item in queue.get("items", []) or []:
-        if isinstance(item, Mapping):
-            before[_group_key(item)] += 1
+    queue_index: dict[tuple[str, str, str], Mapping[str, Any]] = {}
+    for item in queue_items:
+        before[_group_key(item)] += 1
+        identity = (
+            _clean(item.get("dataset")),
+            _clean(item.get("entity_key")),
+            _clean(item.get("field_name")),
+        )
+        queue_index.setdefault(identity, item)
 
     proposed: Counter[tuple[str, str, str, str]] = Counter()
     outcomes: dict[tuple[str, str, str, str], Counter[str]] = defaultdict(Counter)
     for candidate in candidates:
         if not isinstance(candidate, Mapping):
             continue
-        key = _group_key(candidate)
+        # Candidate rows intentionally omit competition/source provenance. Join
+        # them back to the queue item that authorised the investigation.
+        identity = (
+            _clean(candidate.get("dataset")),
+            _clean(candidate.get("entity_key")),
+            _clean(candidate.get("field_name")),
+        )
+        key = _group_key(queue_index.get(identity, candidate))
         proposed[key] += 1
         outcome = _clean(candidate.get("validator_outcome")) or "UNKNOWN"
         outcomes[key][outcome] += 1

@@ -32,6 +32,8 @@ _OFFSET = re.compile(
     re.IGNORECASE,
 )
 _DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ASCII_INTEGER = re.compile(r"^[0-9]+$")
+_LOCAL_TIME = re.compile(r"^\d{2}:\d{2}(?::\d{2})?$")
 _ALLOWED_RESULT_STATUS = frozenset({
     "completed", "final", "postponed", "cancelled", "abandoned",
     "scheduled", "live", "unknown",
@@ -212,10 +214,32 @@ def _validate_timezone(value: str, quote: str) -> list[str]:
 
 
 def _validate_score(value: str) -> list[str]:
-    if not value.isdigit():
+    # isdigit() accepts non-ASCII digits that int() may reject. Keep the
+    # validator total: model input must never raise out of the batch.
+    if not _ASCII_INTEGER.fullmatch(value):
         return ["SCORE_NOT_A_NON_NEGATIVE_INTEGER"]
     if int(value) > 99:
         return ["SCORE_OUT_OF_RANGE"]
+    return []
+
+
+def _validate_kickoff_utc(value: str) -> list[str]:
+    try:
+        _utc(value, "proposed_value")
+    except EvidenceError:
+        return ["INVALID_KICKOFF_UTC"]
+    return []
+
+
+def _validate_local_time(value: str) -> list[str]:
+    if _LOCAL_TIME.fullmatch(value):
+        return []
+    try:
+        parsed = datetime.fromisoformat(value)
+    except ValueError:
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
+    if parsed.tzinfo is not None:
+        return ["LOCAL_KICKOFF_TIME_MUST_NOT_HAVE_TIMEZONE"]
     return []
 
 
@@ -233,7 +257,12 @@ def _validate_adjudication(envelope: Mapping[str, Any]) -> list[str]:
     reason = adjudication.get("reason")
     if not isinstance(sources, list) or len(sources) < 2:
         return ["ADJUDICATION_REQUIRES_TWO_SOURCES"]
-    if any(not isinstance(item, str) or urlparse(item).scheme != "https" for item in sources):
+    if any(
+        not isinstance(item, str)
+        or urlparse(item).scheme != "https"
+        or not urlparse(item).netloc
+        for item in sources
+    ):
         return ["ADJUDICATION_SOURCES_MUST_BE_HTTPS"]
     if not any(is_allowlisted_host(item) and not is_aggregator_host(item) for item in sources):
         return ["ADJUDICATION_REQUIRES_AN_OFFICIAL_SOURCE"]
@@ -275,6 +304,8 @@ def validate_candidate(
             reasons.append("SCORE_CONTRADICTS_RESULT_STATUS")
     elif field_name == "result_status":
         reasons.extend(_validate_result_status(value))
+        if _DATE_ONLY.fullmatch(quote.strip()):
+            reasons.append("STATUS_INFERRED_FROM_DATE")
     elif field_name == "venue":
         if len(value) > 200:
             reasons.append("VALUE_TOO_LONG")
@@ -286,7 +317,14 @@ def validate_candidate(
             "scheduled", "live", "completed", "postponed", "cancelled", "abandoned", "unknown",
         }:
             reasons.append("UNKNOWN_FIXTURE_STATUS")
-    elif field_name in {"kickoff_time_local", "kickoff_time_utc", "kickoff_utc"}:
+        if _DATE_ONLY.fullmatch(quote.strip()):
+            reasons.append("STATUS_INFERRED_FROM_DATE")
+    elif field_name == "kickoff_utc":
+        reasons.extend(_validate_kickoff_utc(value))
+        if _DATE_ONLY.fullmatch(value):
+            reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
+    elif field_name == "kickoff_time_local":
+        reasons.extend(_validate_local_time(value))
         if _DATE_ONLY.fullmatch(value):
             reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
 

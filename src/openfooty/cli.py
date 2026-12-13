@@ -858,9 +858,18 @@ def main() -> None:
             "summary": queue["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "completion-validate":
-        from .completion_candidates import build_candidate_record, write_candidate_artifact
-        from .completion_evidence import validate_candidate
+        from .completion_candidates import (
+            append_candidates, build_candidate_record, write_candidate_artifact,
+        )
+        from .completion_evidence import ValidationResult, validate_candidate
+        from .csv_store import CsvStore
 
+        if not args.queue:
+            print(json.dumps({
+                "status": "INVALID_INPUT",
+                "error": "--queue is required so every candidate is bound to a queued item",
+            }))
+            raise SystemExit(2)
         payload = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
         items = payload.get("candidates") if isinstance(payload, dict) else payload
         if not isinstance(items, list):
@@ -869,23 +878,46 @@ def main() -> None:
                 "error": "candidates file must be a list or contain a candidates list",
             }))
             raise SystemExit(2)
-        contradictions = set()
-        if args.queue:
-            queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
-            contradictions = {
-                str(item.get("entity_key"))
-                for item in queue.get("items", [])
-                if isinstance(item, dict) and item.get("state") == "CONFLICTING"
-            }
+        queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
+        queue_index: dict[tuple[str, str, str], dict] = {}
+        conflicts: set[tuple[str, str, str]] = set()
+        for queue_item in queue.get("items", []) or []:
+            if not isinstance(queue_item, dict):
+                continue
+            identity = (
+                str(queue_item.get("dataset") or ""),
+                str(queue_item.get("entity_key") or ""),
+                str(queue_item.get("field_name") or ""),
+            )
+            queue_index.setdefault(identity, queue_item)
+            if queue_item.get("state") == "CONFLICTING":
+                conflicts.add(identity)
+
         records = []
-        for item in items:
-            if not isinstance(item, dict):
+        for raw in items:
+            if not isinstance(raw, dict):
+                result = ValidationResult("REJECT", ("candidate is not an object",))
+                records.append(build_candidate_record({}, {}, result))
+                continue
+            identity = (
+                str(raw.get("dataset") or ""),
+                str(raw.get("entity_key") or ""),
+                str(raw.get("field_name") or ""),
+            )
+            queue_item = queue_index.get(identity)
+            if queue_item is None:
+                result = ValidationResult(
+                    "REJECT", ("candidate identity is not in the completion queue",),
+                )
+                records.append(build_candidate_record(raw, raw, result))
                 continue
             result = validate_candidate(
-                item, contradicts_observation=str(item.get("entity_key")) in contradictions,
+                raw, contradicts_observation=identity in conflicts,
             )
-            records.append(build_candidate_record(item, item, result))
+            records.append(build_candidate_record(queue_item, raw, result))
+
         path = write_candidate_artifact(records, args.output)
+        overlay_rows = append_candidates(CsvStore(args.output), records)
         outcomes: dict[str, int] = {}
         for record in records:
             outcome = record["validator_outcome"]
@@ -894,6 +926,7 @@ def main() -> None:
             "status": "CANDIDATES_VALIDATED",
             "artifact": str(path),
             "candidate_count": len(records),
+            "overlay_rows": overlay_rows,
             "outcomes": dict(sorted(outcomes.items())),
         }, indent=2, sort_keys=True))
     elif args.command == "completion-report":
