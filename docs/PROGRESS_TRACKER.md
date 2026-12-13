@@ -2345,3 +2345,14 @@ No prediction, training, ledger writes, model-weight changes, imputation, missin
 - Post-merge read-only competition audit [#46434346017](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46434346017) passed its evaluator tests and DB credential validation; its live audit step and report/artifact publication were still running at the time of this tracker update.
 - The bridge is a pinned global-evidence integration milestone, not completion of app issue #594 or production cutover #626. Exact row-level engine competition-season evidence and full prediction feature readiness remain open.
 - No CockroachDB writes, fixture promotion, provider mapping approvals, prediction-ledger writes, model-weight changes, imputation, training or prediction activation occurred.
+
+
+### Historical dataset qualification queue — 2026-11-18
+
+Opened four bounded, read-only research audits:
+- [Issue #104 — Wyscout historical event dataset](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/104): exact Figshare item/version licence audit, then measured event/match/player counts and quality checks if access and rights pass.
+- [Issue #105 — Schochastics historical results](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/105): ODC-BY and Parquet/schema/identity/duplicate/score-quality audit; historical coverage ends in 2023 per README.
+- [Issue #106 — BrazilianFootball CBF dockets](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/106): distinguish code MIT licence from underlying CBF data rights; measure incomplete season coverage and added-time timestamp limitations.
+- [Issue #107 — Afriskaut 2024 scouting events](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107): schema-only/aggregate review; exclude identifiable youth-player and lineup data pending privacy review.
+
+No dataset files were downloaded, no adapter or parser was added, and no canonical/provider/prediction data was changed. These candidates may support historical feature research and engineering tests but do not supply a verified current-season match-statistics feed. **Layer 7 remains BLOCKED; Layer 5 remains IN PROGRESS; Layer 8 remains NOT STARTED; M2 remains open.**
