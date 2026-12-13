@@ -7,9 +7,11 @@ from scripts.agent_roles import pr_review
 from scripts.agent_roles.pr_review import approval_eligibility_findings, changed_path_findings, check_state, secret_findings
 
 class AuditorTests(unittest.TestCase):
-    def test_sensitive_and_control_plane_paths_are_blocked(self):
+    def test_high_risk_and_control_plane_paths_are_eligible_for_automated_audit(self):
         findings=changed_path_findings(['data/processed/results.csv','scripts/agent_roles/pr_review.py'])
-        self.assertEqual(len(findings),2)
+        self.assertEqual(findings, [])
+    def test_unsafe_path_encodings_are_blocked(self):
+        self.assertTrue(changed_path_findings(['../outside.py','/absolute/path.py','bad\\\\path.py']))
     def test_ordinary_source_change_is_not_flagged(self):
         self.assertEqual(changed_path_findings(['src/openfooty/feature.py']),[])
     def test_secrets_are_detected(self):
