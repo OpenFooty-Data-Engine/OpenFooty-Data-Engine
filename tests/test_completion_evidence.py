@@ -211,6 +211,17 @@ def test_accepts_a_local_kickoff_time_and_rejects_a_timezone_bearing_one():
     assert "LOCAL_KICKOFF_TIME_MUST_NOT_HAVE_TIMEZONE" in rejected.reasons
 
 
+def test_rejects_impossible_or_date_only_local_kickoff_times():
+    for value in ("99:99", "24:00", "12:60", "2026-12-20", "25:00"):
+        result = validate_candidate(_candidate(
+            field_name="kickoff_time_local",
+            proposed_value=value,
+            quoted_evidence=f"Kick-off {value}",
+        ))
+        assert result.outcome == "REJECT", value
+        assert "INVALID_LOCAL_KICKOFF_TIME" in result.reasons, value
+
+
 def test_rejects_a_status_inferred_from_a_date_only_quote():
     result = validate_candidate(_candidate(
         field_name="status",

@@ -33,7 +33,7 @@ _OFFSET = re.compile(
 )
 _DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ASCII_INTEGER = re.compile(r"^[0-9]+$")
-_LOCAL_TIME = re.compile(r"^\d{2}:\d{2}(?::\d{2})?$")
+_LOCAL_TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$")
 _ALLOWED_RESULT_STATUS = frozenset({
     "completed", "final", "postponed", "cancelled", "abandoned",
     "scheduled", "live", "unknown",
@@ -234,12 +234,16 @@ def _validate_kickoff_utc(value: str) -> list[str]:
 def _validate_local_time(value: str) -> list[str]:
     if _LOCAL_TIME.fullmatch(value):
         return []
+    if _DATE_ONLY.fullmatch(value):
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
     try:
         parsed = datetime.fromisoformat(value)
     except ValueError:
         return ["INVALID_LOCAL_KICKOFF_TIME"]
     if parsed.tzinfo is not None:
         return ["LOCAL_KICKOFF_TIME_MUST_NOT_HAVE_TIMEZONE"]
+    if "T" not in value and " " not in value:
+        return ["INVALID_LOCAL_KICKOFF_TIME"]
     return []
 
 
