@@ -163,10 +163,14 @@ def _team_schedule(
         })
 
     complete_team_window = len(selected) == HISTORY_WINDOW
+    rated_opponent_count = sum(
+        1 for row in opponent_rows
+        if row["opponent_strength"]["coverage_complete"]
+    )
     complete_opponent_ratings = (
         complete_team_window
         and len(opponent_rows) == HISTORY_WINDOW
-        and all(row["opponent_strength"]["coverage_complete"] for row in opponent_rows)
+        and rated_opponent_count == HISTORY_WINDOW
     )
     weighted_strength = None
     if complete_opponent_ratings:
@@ -207,6 +211,11 @@ def _team_schedule(
         "used_match_count": len(selected),
         "team_history_complete": complete_team_window,
         "opponent_ratings_complete": complete_opponent_ratings,
+        "rated_opponent_count": rated_opponent_count,
+        "opponent_rating_coverage": {
+            "rated": rated_opponent_count,
+            "required": HISTORY_WINDOW,
+        },
         "weighted_strength_of_schedule": weighted_strength,
         "latest_five_weight": LATEST_FIVE_WEIGHT,
         "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
