@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 13 Dec 2026 21:25:31 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "rndr-id": "45e68e52-17c9-4a37",
+    "Server": "cloudflare",
+    "vary": "Cookie, Accept-Encoding, origin",
+    "x-content-type-options": "nosniff",
+    "x-fc-hint": "Free key = 200/day once its email address is confirmed (100 until then): POST /api/v1/keys/register/ {\"email\": ...} or https://www.football-charts.com/developers",
+    "x-frame-options": "DENY",
+    "x-ratelimit-limit": "25",
+    "x-ratelimit-remaining": "5",
+    "x-render-origin-server": "gunicorn",
+    "cf-cache-status": "DYNAMIC",
+    "CF-RAY": "a6980ab86c57da2f-ORD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "request_url": "https://api.football-charts.com/api/v1/leagues/germany1/results/?season=2026-2027",
+  "retrieved_at_utc": "2026-12-13T21:25:31.568728+00:00"
+}
