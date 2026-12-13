@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-serie-a-official-standings-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:45:00Z",
+  "decision": "PASS_FULL_OFFICIAL_TABLE_SNAPSHOT_WITH_LOCALE_CAVEAT",
+  "summary": {
+    "competition": "Serie A",
+    "rows_compared": 20,
+    "exact_rows": 20,
+    "conflicts": 0,
+    "field_values_compared": 180,
+    "exact_field_values": 180,
+    "fields": [
+      "position",
+      "played",
+      "wins",
+      "draws",
+      "losses",
+      "goals_for",
+      "goals_against",
+      "goal_difference",
+      "points"
+    ],
+    "official_timestamp_exposed": false
+  },
+  "source_artifact": {
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "sha256:b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
+    "raw_file": "raw/standings_Serie A_219410.raw",
+    "request_url": "https://api.datasportsapi.com/v2/leagues/195910/standings?season=219410&group=all",
+    "retrieved_at_utc": "2026-11-27T07:01:46.621194Z",
+    "http_status": 200,
+    "body_bytes": 15588,
+    "sha256": "2e3dd683f2c010704f2f1a6bd4ce28724d15ff3f81a8825e8b3678939b9cb53a"
+  },
+  "official_source": {
+    "publisher": "Lega Serie A",
+    "url": "https://www.legaseriea.it/serie-a/classifica",
+    "locale": "it-IT",
+    "capture_date": "2026-11-27",
+    "scope": "Complete 20-team 2026/27 Serie A table; all teams show 12 played."
+  },
+  "locale_discrepancy": {
+    "other_official_urls": [
+      "https://en.legaseriea.it/serie-a/standings?lang=en",
+      "https://en.legaseriea.it/serie-a/standings?app_v1=true"
+    ],
+    "observation": "The two English-language official page variants expose different/staler values for several teams and played counts than the Italian official table captured on 27 November. They are not used as the comparison baseline.",
+    "examples": [
+      {
+        "team": "Inter",
+        "italian_official": {
+          "played": 12,
+          "points": 29,
+          "goals_for": 32,
+          "goals_against": 17
+        },
+        "english_variant": {
+          "played": 11,
+          "points": 28,
+          "goals_for": 28,
+          "goals_against": 13
+        }
+      },
+      {
+        "team": "Milan",
+        "italian_official": {
+          "played": 12,
+          "points": 27,
+          "goals_for": 28,
+          "goals_against": 14
+        },
+        "english_variant": {
+          "played": 11,
+          "points": 24,
+          "goals_for": 23,
+          "goals_against": 13
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "position": 1,
+      "team": "Lazio",
+      "provider_values": [
+        12,
+        10,
+        2,
+        0,
+        28,
+        9,
+        19,
+        32
+      ],
+      "official_values": [
+        12,
+        10,
+        2,
+        0,
+        28,
+        9,
+        19,
+        32
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 2,
+      "team": "AS Roma",
+      "provider_values": [
+        12,
+        9,
+        3,
+        0,
+        36,
+        11,
+        25,
+        30
+      ],
+      "official_values": [
+        12,
+        9,
+        3,
+        0,
+        36,
+        11,
+        25,
+        30
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 3,
+      "team": "Inter",
+      "provider_values": [
+        12,
+        9,
+        2,
+        1,
+        32,
+        17,
+        15,
+        29
+      ],
+      "official_values": [
+        12,
+        9,
+        2,
+        1,
+        32,
+        17,
+        15,
+        29
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 4,
+      "team": "AC Milan",
+      "provider_values": [
+        12,
+        8,
+        3,
+        1,
+        28,
+        14,
+        14,
+        27
+      ],
+      "official_values": [
+        12,
+        8,
+        3,
+        1,
+        28,
+        14,
+        14,
+        27
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 5,
+      "team": "Como",
+      "provider_values": [
+        12,
+        8,
+        2,
+        2,
+        20,
+        10,
+        10,
+        26
+      ],
+      "official_values": [
+        12,
+        8,
+        2,
+        2,
+        20,
+        10,
+        10,
+        26
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 6,
+      "team": "Juventus",
+      "provider_values": [
+        12,
+        6,
+        3,
+        3,
+        19,
+        12,
+        7,
+        21
+      ],
+      "official_values": [
+        12,
+        6,
+        3,
+        3,
+        19,
+        12,
+        7,
+        21
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 7,
+      "team": "Frosinone",
+      "provider_values": [
+        12,
+        6,
+        2,
+        4,
+        25,
+        20,
+        5,
+        20
+      ],
+      "official_values": [
+        12,
+        6,
+        2,
+        4,
+        25,
+        20,
+        5,
+        20
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 8,
+      "team": "SSC Napoli",
+      "provider_values": [
+        12,
+        5,
+        3,
+        4,
+        19,
+        14,
+        5,
+        18
+      ],
+      "official_values": [
+        12,
+        5,
+        3,
+        4,
+        19,
+        14,
+        5,
+        18
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 9,
+      "team": "Bologna",
+      "provider_values": [
+        12,
+        5,
+        3,
+        4,
+        17,
+        15,
+        2,
+        18
+      ],
+      "official_values": [
+        12,
+        5,
+        3,
+        4,
+        17,
+        15,
+        2,
+        18
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 10,
+      "team": "Genoa",
+      "provider_values": [
+        12,
+        5,
+        1,
+        6,
+        13,
+        16,
+        -3,
+        16
+      ],
+      "official_values": [
+        12,
+        5,
+        1,
+        6,
+        13,
+        16,
+        -3,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 11,
+      "team": "Cagliari",
+      "provider_values": [
+        12,
+        5,
+        1,
+        6,
+        10,
+        17,
+        -7,
+        16
+      ],
+      "official_values": [
+        12,
+        5,
+        1,
+        6,
+        10,
+        17,
+        -7,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 12,
+      "team": "Atalanta",
+      "provider_values": [
+        12,
+        4,
+        3,
+        5,
+        21,
+        24,
+        -3,
+        15
+      ],
+      "official_values": [
+        12,
+        4,
+        3,
+        5,
+        21,
+        24,
+        -3,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 13,
+      "team": "Torino",
+      "provider_values": [
+        12,
+        4,
+        2,
+        6,
+        15,
+        18,
+        -3,
+        14
+      ],
+      "official_values": [
+        12,
+        4,
+        2,
+        6,
+        15,
+        18,
+        -3,
+        14
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 14,
+      "team": "Monza",
+      "provider_values": [
+        12,
+        3,
+        1,
+        8,
+        20,
+        25,
+        -5,
+        10
+      ],
+      "official_values": [
+        12,
+        3,
+        1,
+        8,
+        20,
+        25,
+        -5,
+        10
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 15,
+      "team": "Lecce",
+      "provider_values": [
+        12,
+        3,
+        1,
+        8,
+        12,
+        25,
+        -13,
+        10
+      ],
+      "official_values": [
+        12,
+        3,
+        1,
+        8,
+        12,
+        25,
+        -13,
+        10
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 16,
+      "team": "Fiorentina",
+      "provider_values": [
+        12,
+        2,
+        3,
+        7,
+        17,
+        28,
+        -11,
+        9
+      ],
+      "official_values": [
+        12,
+        2,
+        3,
+        7,
+        17,
+        28,
+        -11,
+        9
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 17,
+      "team": "Parma",
+      "provider_values": [
+        12,
+        2,
+        2,
+        8,
+        10,
+        22,
+        -12,
+        8
+      ],
+      "official_values": [
+        12,
+        2,
+        2,
+        8,
+        10,
+        22,
+        -12,
+        8
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 18,
+      "team": "Sassuolo",
+      "provider_values": [
+        12,
+        2,
+        2,
+        8,
+        16,
+        31,
+        -15,
+        8
+      ],
+      "official_values": [
+        12,
+        2,
+        2,
+        8,
+        16,
+        31,
+        -15,
+        8
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 19,
+      "team": "Udinese",
+      "provider_values": [
+        12,
+        1,
+        3,
+        8,
+        13,
+        26,
+        -13,
+        6
+      ],
+      "official_values": [
+        12,
+        1,
+        3,
+        8,
+        13,
+        26,
+        -13,
+        6
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 20,
+      "team": "Venezia",
+      "provider_values": [
+        12,
+        2,
+        0,
+        10,
+        8,
+        25,
+        -17,
+        6
+      ],
+      "official_values": [
+        12,
+        2,
+        0,
+        10,
+        8,
+        25,
+        -17,
+        6
+      ],
+      "comparison": "EXACT"
+    }
+  ],
+  "limitations": [
+    "The official Italian page does not expose an exact as-of timestamp; comparison is based on the page captured 27 November 2026.",
+    "Official English-language page variants show different values and played counts; this locale/cache inconsistency is preserved and not silently reconciled.",
+    "This validates one competition table only; it does not establish full 20-competition standings coverage or provider independence."
+  ]
+}

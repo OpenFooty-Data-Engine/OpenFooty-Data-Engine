@@ -1,0 +1,458 @@
+{
+  "schema_version": 2,
+  "audit_id": "official-result-audit-expansion-datasportsapi-highlightly-2026-11-27",
+  "generated_on_utc_date": "2026-11-27",
+  "target_season": "2026-27",
+  "decision": "PASS_FOR_STRATIFIED_OFFICIAL_FINAL_SCORE_SAMPLE_ONLY",
+  "summary": {
+    "officially_verified_unique_results": 6,
+    "target_competitions": 2,
+    "provider_observations": 12,
+    "provider_observations_by_provider": {
+      "datasportsapi": 6,
+      "highlightly": 6
+    },
+    "provider_observations_with_raw_response_provenance": 12,
+    "provider_observations_with_raw_record_hashes": 12,
+    "score_conflicts": 0,
+    "official_score_agreement_rate": 1
+  },
+  "source_artifact": {
+    "run_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065",
+    "artifact_id": "15172465291",
+    "artifact_sha256": "7682feaebd0404eff008c8803f7dd73643a18dfb2b6fa292bbb74729fd914bb9",
+    "commit_sha": "772e24ad358bafbebe45d0c7e57017e74ca07162"
+  },
+  "official_source_columns": [
+    "competition",
+    "publisher",
+    "url",
+    "retrieved_on_utc_date",
+    "verification_note"
+  ],
+  "official_sources": [
+    [
+      "Bundesliga",
+      "DFL / Bundesliga",
+      "https://www.bundesliga.com/en/bundesliga/news/union-berlin-rb-leipzig-match-report-highlights-matchday-10-gruda-nusa-40080",
+      "2026-11-27",
+      "Union Berlin 1-5 RB Leipzig; official match report."
+    ],
+    [
+      "Bundesliga",
+      "DFL / Bundesliga",
+      "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10/fc-schalke-04-vs-vfb-stuttgart/liveticker/",
+      "2026-11-27",
+      "Full-time result: Schalke 0-0 VfB Stuttgart."
+    ],
+    [
+      "Bundesliga",
+      "DFL / Bundesliga",
+      "https://www.bundesliga.com/de/bundesliga/news/bayer-04-leverkusen-sc-paderborn-07-spieltag-10-spielbericht-highlights-40074",
+      "2026-11-27",
+      "Official match report: Bayer 04 Leverkusen 4-0 SC Paderborn 07."
+    ],
+    [
+      "Bundesliga",
+      "DFL / Bundesliga",
+      "https://products.bundesliga.com/fixtures",
+      "2026-11-27",
+      "Official fixture export provides both CET and UTC kickoff columns for Bundesliga fixtures."
+    ],
+    [
+      "La Liga",
+      "LALIGA",
+      "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-13",
+      "2026-11-27",
+      "Official Matchday 13 results and local Spain kickoffs: Alavés 3-1 RC Deportivo (14:00), Sevilla 1-1 Betis (18:30), Real Madrid 2-1 Celta (21:00), Europe/Madrid."
+    ]
+  ],
+  "raw_response_columns": [
+    "provider",
+    "raw_file",
+    "request_url",
+    "retrieved_at_utc",
+    "sha256"
+  ],
+  "raw_response_manifest": [
+    [
+      "datasportsapi",
+      "datasports_2026-11-21_p0.raw",
+      "https://api.datasportsapi.com/v2/fixtures/summary?date=2026-11-21&sport=football",
+      "2026-11-27T04:24:53.487700Z",
+      "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-21_o300.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-21&limit=100&offset=300",
+      "2026-11-27T04:25:27.730591Z",
+      "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-21_o100.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-21&limit=100&offset=100",
+      "2026-11-27T04:25:27.211869Z",
+      "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-21_o400.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-21&limit=100&offset=400",
+      "2026-11-27T04:25:27.999631Z",
+      "6595d5e00790d335bd10737b8ebab6e3b15b1ee6480fd8f0aa23411e48add6ff"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-21_o0.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-21&limit=100&offset=0",
+      "2026-11-27T04:25:26.988664Z",
+      "61d3c947cde913c337c0f7a1104875f13f1a3bf49ffae86dfb6943e3bd472583"
+    ]
+  ],
+  "fixture_columns": [
+    "competition",
+    "date",
+    "official_time_display",
+    "kickoff_utc",
+    "official_home",
+    "official_away",
+    "official_home_score",
+    "official_away_score",
+    "official_score_source_index",
+    "official_time_source_index",
+    "provider_observations"
+  ],
+  "provider_observation_columns": [
+    "provider",
+    "event_id",
+    "competition_id",
+    "season_id",
+    "home_team_id",
+    "home_name",
+    "away_team_id",
+    "away_name",
+    "provider_home_score",
+    "provider_away_score",
+    "raw_response_manifest_index",
+    "provider_lifecycle_raw",
+    "raw_record_sha256"
+  ],
+  "raw_record_hash_method": "SHA-256 of canonical JSON for each exact provider raw record (UTF-8, sorted keys, compact separators).",
+  "fixtures": [
+    [
+      "Bundesliga",
+      "2026-11-21",
+      "15:30 CET / 14:30 UTC (DFL export)",
+      "2026-11-21T14:30:00Z",
+      "1. FC Union Berlin",
+      "RB Leipzig",
+      1,
+      5,
+      0,
+      3,
+      [
+        [
+          "datasportsapi",
+          "236394",
+          "195937",
+          null,
+          "16969",
+          "1. FC Union Berlin",
+          "130342",
+          "RB Leipzig",
+          1,
+          5,
+          0,
+          "finished",
+          "e2d19bf36eb429edd49f64b32ab8a86b85099cb45dfe2f40ae109cf5670485d4"
+        ],
+        [
+          "highlightly",
+          "1340517259",
+          "67162",
+          "2026",
+          "155666",
+          "Union Berlin",
+          "148007",
+          "RB Leipzig",
+          1,
+          5,
+          1,
+          {
+            "clock": 90,
+            "score": {
+              "current": "1 - 5",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "367e7ff6d8077c6b330cf3771f48ab00c57f50238477a5d8d15350acbf97761d"
+        ]
+      ]
+    ],
+    [
+      "Bundesliga",
+      "2026-11-21",
+      "18:30 CET / 17:30 UTC (DFL export)",
+      "2026-11-21T17:30:00Z",
+      "FC Schalke 04",
+      "VfB Stuttgart",
+      0,
+      0,
+      1,
+      3,
+      [
+        [
+          "datasportsapi",
+          "236438",
+          "195937",
+          null,
+          "177565",
+          "FC Schalke 04",
+          "200404",
+          "VfB Stuttgart",
+          0,
+          0,
+          0,
+          "finished",
+          "d0fc11ab6a4d12a6c16700e6fe5bc9c19e2e6885ab7f023e36f178c7e6667196"
+        ],
+        [
+          "highlightly",
+          "1340519812",
+          "67162",
+          "2026",
+          "148858",
+          "FC Schalke 04",
+          "147156",
+          "VfB Stuttgart",
+          0,
+          0,
+          2,
+          {
+            "clock": 90,
+            "score": {
+              "current": "0 - 0",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "c2252fe02d390e47030d33a531300e26d4644bece022ffa81992fa6c13a58133"
+        ]
+      ]
+    ],
+    [
+      "Bundesliga",
+      "2026-11-21",
+      "15:30 CET / 14:30 UTC (DFL export)",
+      "2026-11-21T14:30:00Z",
+      "Bayer 04 Leverkusen",
+      "SC Paderborn 07",
+      4,
+      0,
+      2,
+      3,
+      [
+        [
+          "datasportsapi",
+          "236195",
+          "195937",
+          null,
+          "16922",
+          "Bayer 04 Leverkusen",
+          "130328",
+          "SC Paderborn 07",
+          4,
+          0,
+          0,
+          "finished",
+          "201831ab26e7bcca95ed562af1a8a9d4a53603abf24e5c6285e62fce8b4679a0"
+        ],
+        [
+          "highlightly",
+          "1340514706",
+          "67162",
+          "2026",
+          "143752",
+          "Bayer Leverkusen",
+          "158219",
+          "SC Paderborn 07",
+          4,
+          0,
+          1,
+          {
+            "clock": 90,
+            "score": {
+              "current": "4 - 0",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "e5b0954b24bb61b4b3b47f246ed92b7acae944d7af9e9adc43dc8aed28f92594"
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-21",
+      "14:00 CET; Europe/Madrid converts to 13:00 UTC",
+      "2026-11-21T13:00:00Z",
+      "Deportivo Alavés",
+      "RC Deportivo",
+      3,
+      1,
+      4,
+      4,
+      [
+        [
+          "datasportsapi",
+          "237195",
+          "4408",
+          null,
+          "4443",
+          "Deportivo Alavés",
+          "133029",
+          "Deportivo de A Coruña",
+          3,
+          1,
+          0,
+          "finished",
+          "36fde809dd45eb1f5cd81e2d8b63d09cfb7e6b1ccb049ea8153d7ad95909f819"
+        ],
+        [
+          "highlightly",
+          "1336456287",
+          "119924",
+          "2026",
+          "462026",
+          "Alavés",
+          "463728",
+          "Deportivo La Coruña",
+          3,
+          1,
+          3,
+          {
+            "clock": 90,
+            "score": {
+              "current": "3 - 1",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "ae3ba0bc666c60be11cd3f4e5483ad41df02fffe5faa99729756322e96652d08"
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-21",
+      "18:30 CET; Europe/Madrid converts to 17:30 UTC",
+      "2026-11-21T17:30:00Z",
+      "Sevilla FC",
+      "Real Betis",
+      1,
+      1,
+      4,
+      4,
+      [
+        [
+          "datasportsapi",
+          "237126",
+          "4408",
+          null,
+          "4447",
+          "Sevilla",
+          "4444",
+          "Real Betis",
+          1,
+          1,
+          0,
+          "finished",
+          "837e499e9c59710726798fdb4f05c995aa34b0045afed1d786a4639755479135"
+        ],
+        [
+          "highlightly",
+          "1336463946",
+          "119924",
+          "2026",
+          "456920",
+          "Sevilla FC",
+          "462877",
+          "Real Betis",
+          1,
+          1,
+          2,
+          {
+            "clock": 90,
+            "score": {
+              "current": "1 - 1",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "7a8b584d02cdc811a7c41f9e196c848208cabc836db03fdf0c48c82750719067"
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-21",
+      "21:00 CET; Europe/Madrid converts to 20:00 UTC",
+      "2026-11-21T20:00:00Z",
+      "Real Madrid",
+      "Celta",
+      2,
+      1,
+      4,
+      4,
+      [
+        [
+          "datasportsapi",
+          "237089",
+          "4408",
+          null,
+          "4368",
+          "Real Madrid",
+          "4437",
+          "Celta Vigo",
+          2,
+          1,
+          0,
+          "finished",
+          "ea775b07c4dcf78ed6713cd9365217309ca6c840a1f4b1e546034c177a549f53"
+        ],
+        [
+          "highlightly",
+          "1336463095",
+          "119924",
+          "2026",
+          "461175",
+          "Real Madrid",
+          "458622",
+          "Celta de Vigo",
+          2,
+          1,
+          4,
+          {
+            "clock": 90,
+            "score": {
+              "current": "2 - 1",
+              "penalties": null
+            },
+            "description": "Finished"
+          },
+          "d6b475d47ab09cfd039506fb3f390e29257b1aaf1aba78fa1cb067f107f31f08"
+        ]
+      ]
+    ]
+  ],
+  "limitations": [
+    "This is a six-fixture stratified expansion of the 24-fixture official result sample from the same scheduled run.",
+    "The official result pages independently confirm ordered teams, match date and final score. LALIGA Matchday 13 publishes Spain-local kickoff times; Europe/Madrid conversion yields the provider UTC instants.",
+    "The DFL fixture export supplies both CET and UTC kickoff columns for the three Bundesliga fixtures.",
+    "Provider observations remain quarantined. Score agreement does not establish provider independence, source rights or suitability for redistribution, training or prediction.",
+    "No provider APIs were called beyond the scheduled qualification run; no source promotion, canonical ingestion, training, prediction or weight changes occurred."
+  ]
+}

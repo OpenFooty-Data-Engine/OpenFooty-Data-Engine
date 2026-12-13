@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootapi_target_fixture_qualification",
+  "review_date": "2026-11-23",
+  "workflow_run_id": 45201963983,
+  "artifact_id": 14830757537,
+  "retrieved_at_utc": "2026-11-23T15:10:09.218500Z",
+  "provider": "OpenFootAPI public demo",
+  "environment": "beta",
+  "access_plan": "demo",
+  "requests_attempted": 21,
+  "successful_json_responses": 21,
+  "target_competitions_total": 20,
+  "target_competitions_matched": 19,
+  "target_fixture_queries_successful": 19,
+  "targets_with_nonempty_samples": 12,
+  "sample_records_returned": 60,
+  "preview_limit_per_competition": 5,
+  "provider_reported_total_count_sum": 2353,
+  "target_results": [
+    {
+      "id": "eng-premier-league",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 271,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "eng-championship",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 360,
+      "source": "Football-Data.co.uk; FixtureDownload",
+      "license": "Free-Open-Data; Used with permission"
+    },
+    {
+      "id": "esp-la-liga",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 252,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "esp-segunda-division",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "de-bundesliga",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 216,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "de-2-bundesliga",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 198,
+      "source": "OpenLigaDB",
+      "license": "ODbL-1.0"
+    },
+    {
+      "id": "it-serie-a",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 261,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "it-serie-b",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "fr-ligue-1",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 207,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "fr-ligue-2",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "uefa-champions-league",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 72,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "uefa-europa-league",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 72,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "uefa-conference-league",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 54,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "nl-eredivisie",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 189,
+      "source": "Football-Data.co.uk; FixtureDownload",
+      "license": "Free-Open-Data; Used with permission"
+    },
+    {
+      "id": "pt-primeira-liga",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "sco-premiership",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "tr-super-lig",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "saudi-pro-league",
+      "mapping": "matched",
+      "sample": 5,
+      "total_count": 201,
+      "source": "FotMob",
+      "license": "Unlicensed-Beta (owner-approved factual data)"
+    },
+    {
+      "id": "fifa-world-cup",
+      "mapping": "matched",
+      "sample": 0,
+      "total_count": 0,
+      "source": "Football-Data.co.uk",
+      "license": "Free-Open-Data"
+    },
+    {
+      "id": "afcon",
+      "mapping": "not_in_provider_catalogue",
+      "sample": 0,
+      "total_count": 0,
+      "source": null,
+      "license": null
+    }
+  ],
+  "source_label_counts": {
+    "FotMob — Unlicensed-Beta (owner-approved factual data)": 9,
+    "Football-Data.co.uk — Free-Open-Data": 9,
+    "OpenLigaDB — ODbL-1.0": 1,
+    "not_provided": 1
+  },
+  "data_quality": {
+    "all_60_sample_rows_provider_status": "scheduled",
+    "row_level_fixture_source_or_license_fields": 0,
+    "sampled_rows_with_team_source_refs": 60,
+    "pagination_advertised_for_all_12_nonempty_samples": true,
+    "query_window": "Provider qualification note says default current UTC window (today +/- three days).",
+    "count_semantics": "Unresolved: total_count values appear season-sized and must not be interpreted as verified current-window counts or completeness."
+  },
+  "limitations": [
+    "Public demo preview capped at five records per competition query.",
+    "19 mapped target queries returned 200/valid JSON; seven had zero rows in the queried default window, which does not prove full-season absence.",
+    "AFCON was not in the provider catalogue.",
+    "Provider-level source and licence labels are assertions, not independently verified permissions.",
+    "No fixture-level source/license metadata was present in any of the 60 sample rows.",
+    "No complete schedule or production freshness guarantee was established.",
+    "The current Football-Data.co.uk 2026/27 second-division CSVs contain completed results and no future fixture rows.",
+    "FotMob-backed feeds remain upstream-rights unresolved despite the provider's owner-approved factual-data label."
+  ],
+  "decision": "TECHNICAL_TEST_ONLY; qualification-only; no canonical ingestion, recurring collection, redistribution, training or prediction approved",
+  "raw_payload_retention": "The original qualification artifact is retained by GitHub Actions for 90 days. This report stores aggregate qualification evidence only; raw payloads are not copied into the repository."
+}

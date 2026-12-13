@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "report_type": "open_matchday_offline_snapshot_reconciliation",
+  "review_date": "2026-11-23",
+  "previous_workflow_run_id": 45191209209,
+  "previous_artifact_id": 14824904619,
+  "previous_generated_at_utc": "2026-11-23T14:09:56.326733Z",
+  "current_workflow_run_id": 45192774626,
+  "current_artifact_id": 14826163565,
+  "current_generated_at_utc": "2026-11-23T14:18:36.618981Z",
+  "previous_fixture_count": 741,
+  "current_fixture_count": 741,
+  "fixture_counts_by_competition": {
+    "esp-segunda": 290,
+    "ita-serie-b": 260,
+    "fra-ligue-2": 191
+  },
+  "unique_fixture_ids_previous": 741,
+  "unique_fixture_ids_current": 741,
+  "changed_fixture_count": 0,
+  "unchanged_fixture_count": 741,
+  "new_in_latest_snapshot": 0,
+  "missing_from_latest_snapshot": 0,
+  "fixture_identity_changed": 0,
+  "kickoff_date_changed": 0,
+  "kickoff_time_changed": 0,
+  "round_changed": 0,
+  "source_row_changed": 0,
+  "payload_hash_changes": 0,
+  "source_payload_sha256": {
+    "esp-segunda": "52bab7b01861b026a3936ed293f7425b0ad9433cd5afd32f48b21ed5a80641c2",
+    "ita-serie-b": "83046fb8d5f34edf4c3a3f11749b16422a0c90ce0e6a34b8c987a3e73a612fdd",
+    "fra-ligue-2": "8b166a94925cb4245cbe5d694afafa2ea252cdfaecf5a219d0be47a6faeb5ffc"
+  },
+  "schema_note": "Both retained artifacts pre-date PR #500 and lack top-level season. The offline comparison added season=2026/27 in memory only to match the current validator; raw artifacts were not modified.",
+  "current_collector_schema": "PR #500 adds top-level season=2026/27 to fixtures.json and tests it.",
+  "comparison_result": "741 unchanged; no detected fixture or payload changes over approximately 8 minutes 40 seconds.",
+  "review_required": false,
+  "live_post_fix_scheduled_validation": "PENDING",
+  "next_eligible_scheduled_collection_utc": "2026-11-30T05:17:00Z",
+  "statuses_remain_unknown": true,
+  "source_status": "QUARANTINE_ONLY",
+  "canonical_ingestion_authorized": false,
+  "redistribution_authorized": false,
+  "training_use_authorized": false,
+  "prediction_use_authorized": false,
+  "limitations": [
+    "Short interval only; stability is not proof of change-detection sensitivity.",
+    "Both artifacts were captured before the top-level season schema fix; post-fix live workflow validation remains pending.",
+    "No status field is provided by the upstream fixture CSVs.",
+    "No independent accuracy or upstream-rights verification is implied."
+  ]
+}

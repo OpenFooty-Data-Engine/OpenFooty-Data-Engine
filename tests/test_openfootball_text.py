@@ -19,7 +19,7 @@ def _parse(text):
     )
 
 
-def test_parses_finished_and_scheduled_fixtures_without_imputing_scores():
+def test_parses_completed_and_unknown_fixtures_without_imputing_scores():
     parsed = _parse(
         "= Test League 2026/27\n"
         "▪ Matchday 1\n"
@@ -30,13 +30,19 @@ def test_parses_finished_and_scheduled_fixtures_without_imputing_scores():
     )
 
     assert len(parsed["fixtures"]) == 2
-    assert parsed["fixtures"][0]["status"] == "finished"
-    assert parsed["fixtures"][1]["status"] == "scheduled"
+    assert parsed["fixtures"][0]["status"] == "completed"
+    assert parsed["fixtures"][1]["status"] == "unknown"
     assert len(parsed["results"]) == 1
     assert parsed["results"][0]["home_score"] == "2"
     assert parsed["results"][0]["half_time_away_score"] == "0"
+    assert parsed["fixtures"][0]["source_record_id"] == ""
+    assert len(parsed["fixtures"][0]["record_hash"]) == 64
     assert parsed["fixtures"][1]["kickoff_date"] == "2026-08-22"
     assert parsed["fixtures"][1]["kickoff_time_local"] == "15:00"
+    assert parsed["fixtures"][0]["source_record_id"] == ""
+    assert len(parsed["fixtures"][0]["record_hash"]) == 64
+    assert parsed["results"][0]["source_record_id"] == ""
+    assert parsed["results"][0]["record_hash"] == parsed["fixtures"][0]["record_hash"]
 
 
 def test_parses_score_between_home_and_away_team_names():
@@ -58,6 +64,19 @@ def test_parses_score_between_home_and_away_team_names():
     assert parsed["results"][0]["half_time_home_score"] == "1"
     assert parsed["results"][0]["half_time_away_score"] == "0"
 
+
+
+def test_parses_explicit_utc_offset_without_treating_it_as_a_team_name():
+    parsed = _parse(
+        "▪ Matchday 1\n"
+        "  Sat Aug 22 2026\n"
+        "    18:00 UTC-6 Home FC v Away FC\n"
+    )
+    fixture = parsed["fixtures"][0]
+    assert fixture["kickoff_time_local"] == "18:00"
+    assert fixture["kickoff_timezone"] == "UTC-6"
+    assert parsed["teams"][0]["source_record_id"] == ""
+    assert all(len(team["record_hash"]) == 64 for team in parsed["teams"])
 
 def test_infers_year_rollover_when_source_omits_year():
     parsed = _parse(
@@ -84,6 +103,8 @@ def test_parses_score_without_half_time_score_and_keeps_provenance():
     assert result["home_score"] == "1"
     assert result["half_time_home_score"] == ""
     assert fixture["source_id"] == "openfootball_football_txt"
+    assert fixture["source_record_id"] == ""
+    assert len(fixture["record_hash"]) == 64
     assert fixture["source_url"].startswith("https://raw.githubusercontent.com/openfootball/")
 
 

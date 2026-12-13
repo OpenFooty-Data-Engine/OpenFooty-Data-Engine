@@ -1,0 +1,53 @@
+{
+  "schema_version": "openfooty-cross-source-fixture-candidate-build-report-v1",
+  "generated_at_utc": "2026-12-02T00:09:06Z",
+  "canonical_competition_id": "eng-pl",
+  "canonical_season_id": "eng-pl:2026-27",
+  "source_scopes": {
+    "source_a": {
+      "source_id": "11footy",
+      "competition_id": "1",
+      "season_id": "270"
+    },
+    "source_b": {
+      "source_id": "openfootball_football_json",
+      "competition_id": "eng-pl",
+      "season_id": "eng-pl:2026-27"
+    }
+  },
+  "fixture_count": 380,
+  "candidate_exact_kickoff_count": 329,
+  "blocked_kickoff_conflict_count": 51,
+  "timezone_assumption_unreviewed_count": 380,
+  "approved_link_count": 0,
+  "canonical_fixture_ids_minted": 0,
+  "source_team_candidates_used": 20,
+  "openfootball_approved_team_links_used": 20,
+  "engine_registry_validation": {
+    "valid": true,
+    "registry_version": "openfooty-cross-source-fixture-identity-v1",
+    "link_count": 380,
+    "status_counts": {
+      "candidate": 329,
+      "approved": 0,
+      "blocked": 51
+    },
+    "approved_canonical_fixture_count": 0,
+    "writes_performed": 0
+  },
+  "guardrails": {
+    "provider_requests": 0,
+    "database_writes": 0,
+    "source_collection": 0,
+    "crosswalk_approvals": 0,
+    "predictions": 0,
+    "training_runs": 0
+  },
+  "limitations": [
+    "All exact kickoff matches remain candidates because the 11footy source-to-canonical team links are unapproved.",
+    "OpenFootball local kickoff values were interpreted using Europe/London from the 11footy competition timezone; this assumption is explicitly unreviewed.",
+    "Kickoff conflicts remain blocked.",
+    "No canonical fixture UUID is minted; the app-to-engine competition/season crosswalk remains unapproved.",
+    "Both retained source snapshots are preserved with source record hashes and retrieval timestamps; freshness is assessed separately under ADP-01."
+  ]
+}

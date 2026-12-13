@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_efl_matchday17_wednesday_club_verification",
+  "generated_at_utc": "2026-11-24T20:29:37Z",
+  "source_artifact": {
+    "repository": "openfootball/football.json",
+    "ref": "master",
+    "path": "2026-27/en.2.json",
+    "commit_sha": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "blob_sha": "c2b14f2a80b9cd9dc63af271ff1bf941a1324581",
+    "license": "CC0-1.0"
+  },
+  "competition": {
+    "id": "eng-championship",
+    "name": "EFL Championship",
+    "season": "2026-27"
+  },
+  "matchday": "Matchday 17",
+  "official_timezone": "Europe/London",
+  "timezone_basis": "Both venues are in England. Burnley's official fixture listing explicitly labels 19:45 GMT; Bolton's official fixture page and club announcement list 19:45 local time. IANA Europe/London is GMT (UTC+00:00) on 25 November 2026.",
+  "rows": [
+    {
+      "source_row_index": 201,
+      "source_row_key": "2026-27/en.2.json#201",
+      "source_round": "Matchday 17",
+      "source_date": "2026-11-25",
+      "source_time": "19:45",
+      "source_home_team": "Bolton Wanderers FC",
+      "source_away_team": "West Bromwich Albion FC",
+      "official_date": "2026-11-25",
+      "official_time": "19:45",
+      "official_timezone": "Europe/London",
+      "official_kickoff_utc": "2026-11-25T19:45:00Z",
+      "official_evidence": "25/11/2026; Kick off - 19:45; Wednesday night's Championship clash with kick-off at 7:45pm",
+      "official_source_urls": [
+        "https://www.bwfc.co.uk/fixture/view/12454",
+        "https://www.bwfc.co.uk/news/under-lights-be-there-back-wanderers-against-west-brom"
+      ],
+      "verification_status": "OFFICIAL_CLUB_SCHEDULE_VERIFIED",
+      "previously_unverified": true,
+      "correction_required": false,
+      "raw_source_mutated": false
+    },
+    {
+      "source_row_index": 202,
+      "source_row_key": "2026-27/en.2.json#202",
+      "source_round": "Matchday 17",
+      "source_date": "2026-11-25",
+      "source_time": "19:45",
+      "source_home_team": "Burnley FC",
+      "source_away_team": "Birmingham City FC",
+      "official_date": "2026-11-25",
+      "official_time": "19:45",
+      "official_timezone": "Europe/London",
+      "official_kickoff_utc": "2026-11-25T19:45:00Z",
+      "official_evidence": "25 Nov 2026; 19:45 GMT; Championship; Turf Moor",
+      "official_source_urls": [
+        "https://www.burnleyfootballclub.com/upcoming-events",
+        "https://www.burnleyfootballclub.com/match-centre?gameId=2647451",
+        "https://www.burnleyfootballclub.com/media-article/match-preview-burnley-v-birmingham-city-2026"
+      ],
+      "verification_status": "OFFICIAL_CLUB_SCHEDULE_VERIFIED",
+      "previously_unverified": true,
+      "correction_required": false,
+      "raw_source_mutated": false
+    }
+  ],
+  "totals": {
+    "source_rows": 2,
+    "ordered_pairings_verified": 2,
+    "official_dates_verified": 2,
+    "official_times_verified": 2,
+    "previously_unverified_rows_verified": 2,
+    "correction_required": 0,
+    "raw_source_mutations": 0
+  },
+  "remaining_championship_rows": {
+    "previously_unverified": 9,
+    "matchday17_november25": 1,
+    "matchday18_november28": 8
+  },
+  "decision": "Two additional Matchday 17 Wednesday fixtures are now confirmed by first-party club fixture pages. Their official dates and kickoff times match OpenFootball; no correction overlay is required. Nine Championship rows remain unverified: Watford–Blackburn on 25 November and eight Matchday 18 fixtures on 28 November."
+}

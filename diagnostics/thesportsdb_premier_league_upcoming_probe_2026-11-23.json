@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "report_type": "thesportsdb_premier_league_upcoming_probe",
+  "review_date": "2026-11-23",
+  "source_id": "thesportsdb",
+  "operation": "qualification",
+  "endpoint": "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
+  "http_status": 200,
+  "events_returned": 1,
+  "fixture": {
+    "provider_event_id": "2494106",
+    "upstream_event_id_api_football": "1557469",
+    "competition": "English Premier League",
+    "season": "2026-2027",
+    "home_team": "Brentford",
+    "away_team": "Everton",
+    "api_timestamp": "2026-11-23T20:00:00",
+    "api_status": "NS",
+    "postponed_flag": "no",
+    "timezone_offset_or_identifier": null,
+    "local_date": null,
+    "local_time": null
+  },
+  "official_reconciliation": {
+    "source_url": "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november",
+    "match_url": "https://www.premierleague.com/en/match/2645297/brentford-vs-everton/overview",
+    "official_date": "2026-11-23",
+    "official_kickoff": "20:00 GMT",
+    "ordered_pairing_match": true,
+    "displayed_kickoff_match": true,
+    "sample_match_count": 1,
+    "sample_total": 1
+  },
+  "endpoint_limits": {
+    "documented_free_league_next_limit": 1,
+    "documented_free_requests_per_minute": 30,
+    "documented_free_season_limit": 15,
+    "documented_free_day_limit": 3
+  },
+  "decision": "TECHNICAL_TEST_ONLY",
+  "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; UPSTREAM_LINEAGE_UNRESOLVED",
+  "provenance_warning": "idAPIfootball indicates API-Football-linked upstream data; no record-level upstream rights schedule is documented.",
+  "raw_payload_retained": false,
+  "payload_sha256": null,
+  "canonical_ingestion": false,
+  "training_authorized": false,
+  "prediction_authorized": false,
+  "source_promoted": false
+}

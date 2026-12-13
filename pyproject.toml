@@ -5,24 +5,29 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "openfooty-data-engine"
 version = "0.1.0"
-description = "Independent no-API-key football data collection and CSV storage engine"
+description = "Independent public-source and free-tier football data collection engine"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["jsonschema>=4.23"]
 
 [project.optional-dependencies]
 collect = ["requests>=2.31", "beautifulsoup4>=4.12"]
-dev = ["pytest>=8.0", "ruff>=0.5"]
+database = ["psycopg[binary]>=3.2"]
+dev = ["pytest>=8.0", "ruff>=0.5", "jsonschema>=4.23"]
 
 [project.scripts]
 openfooty = "openfooty.cli:main"
+openfooty-extract-public-source = "openfooty.website_extraction:main"
+openfooty-elevenfooty-archive = "openfooty.elevenfooty_archive:main"
+openfooty-validate-fixture-review = "openfooty.fixture_review_decisions_cli:main"
+openfooty-governance = "openfooty.adapter_governance_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 
 [tool.ruff]
 line-length = 100

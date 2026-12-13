@@ -1,0 +1,232 @@
+name: Prediction Model Fixture Request
+run-name: Prediction fixture request - ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Unique request identifier used to correlate the response"
+        required: true
+        type: string
+      request_json:
+        description: "JSON fixture request matching the documented schema"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: prediction-fixture-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  stored-data-response:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine package
+        run: python -m pip install -e .
+
+      - name: Validate request and preserve normalized request
+        id: validate
+        run: |
+          python -m openfooty.prediction_request \
+            --output prediction_request_response.json \
+            --request-output prediction_fixture_request.json
+
+      - name: Locate latest successful canonical collection artifact
+        id: snapshot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "collect-football-data.yml",
+              branch: "main",
+              status: "completed",
+              per_page: 20
+            });
+            const successful = runs.data.workflow_runs
+              .filter(run => run.conclusion === "success" && run.head_branch === "main")
+              .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at));
+            const latest = successful[0];
+            if (!latest) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "No successful main-branch collection run was found.");
+              return;
+            }
+            const ageHours = (Date.now() - Date.parse(latest.updated_at)) / 3600000;
+            core.setOutput("run_id", String(latest.id));
+            core.setOutput("head_sha", latest.head_sha || "");
+            core.setOutput("created_at", latest.created_at || "");
+            core.setOutput("updated_at", latest.updated_at || "");
+            core.setOutput("age_hours", Number.isFinite(ageHours) ? ageHours.toFixed(3) : "");
+            if (!Number.isFinite(ageHours) || ageHours > 36) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "Latest successful collection artifact is older than 36 hours.");
+              core.notice("Stored snapshot rejected as stale: age_hours=" + ageHours.toFixed(2));
+              return;
+            }
+            const expectedName = "openfooty-csv-" + latest.id;
+            core.setOutput("artifact_name", expectedName);
+            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+              owner,
+              repo,
+              run_id: latest.id,
+              per_page: 100
+            });
+            const artifact = artifacts.data.artifacts.find(
+              item => item.name === expectedName && item.expired === false
+            );
+            if (!artifact) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "Latest successful collection run has no unexpired canonical CSV artifact.");
+              return;
+            }
+            core.setOutput("available", "true");
+            core.setOutput("artifact_id", String(artifact.id));
+            core.setOutput("artifact_digest", artifact.digest || "");
+            core.notice("Selected stored canonical snapshot from run " + latest.id +
+              "; age_hours=" + ageHours.toFixed(2));
+
+      - name: Download canonical CSV snapshot
+        if: steps.snapshot.outputs.available == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.snapshot.outputs.artifact_name }}
+          path: snapshot
+          run-id: ${{ steps.snapshot.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validate canonical fixture snapshot contents
+        id: canonical_validation
+        if: steps.snapshot.outputs.available == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError,
+              validate_canonical_fixture_snapshot,
+          )
+
+          try:
+              report = validate_canonical_fixture_snapshot("snapshot/processed")
+          except (CanonicalSnapshotError, OSError, ValueError) as error:
+              report = {"valid": False, "reason": str(error)}
+          Path("canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + chr(10), encoding="utf-8"
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("valid=" + str(report.get("valid", False)).lower() + chr(10))
+              validation_reason = report.get("reason")
+              if not report.get("valid") and not validation_reason:
+                  validation_reason = "Canonical snapshot validation failed."
+              output.write("reason=" + str(validation_reason or "").replace(chr(10), " ") + chr(10))
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Build read-only prediction data response
+        if: always() && steps.validate.outcome == 'success'
+        env:
+          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason || steps.canonical_validation.outputs.reason }}
+          CANONICAL_VALID: ${{ steps.canonical_validation.outputs.valid }}
+          SNAPSHOT_RUN_ID: ${{ steps.snapshot.outputs.run_id }}
+          SNAPSHOT_HEAD_SHA: ${{ steps.snapshot.outputs.head_sha }}
+          SNAPSHOT_CREATED_AT: ${{ steps.snapshot.outputs.created_at }}
+          SNAPSHOT_UPDATED_AT: ${{ steps.snapshot.outputs.updated_at }}
+          SNAPSHOT_ARTIFACT_ID: ${{ steps.snapshot.outputs.artifact_id }}
+          SNAPSHOT_ARTIFACT_NAME: ${{ steps.snapshot.outputs.artifact_name }}
+          SNAPSHOT_ARTIFACT_DIGEST: ${{ steps.snapshot.outputs.artifact_digest }}
+          SNAPSHOT_AGE_HOURS: ${{ steps.snapshot.outputs.age_hours }}
+        run: |
+          args=(
+            --request prediction_fixture_request.json
+            --data-dir snapshot/processed
+            --output prediction_data_response.json
+          )
+          if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" || "${CANONICAL_VALID,,}" != "true" ]]; then
+            args+=(--snapshot-error "${SNAPSHOT_REASON:-No eligible canonical snapshot was found.}")
+          fi
+          python -m openfooty.prediction_data_adapter "${args[@]}"
+          if [[ "${SNAPSHOT_AVAILABLE,,}" == "true" && "${CANONICAL_VALID,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="validated"
+          elif [[ "${SNAPSHOT_AVAILABLE,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="invalid"
+          else
+            export SNAPSHOT_STATUS="unavailable"
+          fi
+          python -m openfooty.snapshot_provenance --response prediction_data_response.json
+
+      - name: Build evidence-gated prediction response v2
+        id: v2_response
+        if: always() && steps.validate.outcome == 'success'
+        env:
+          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
+          CANONICAL_VALID: ${{ steps.canonical_validation.outputs.valid }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason || steps.canonical_validation.outputs.reason }}
+          SNAPSHOT_RUN_ID: ${{ steps.snapshot.outputs.run_id }}
+          SNAPSHOT_ARTIFACT_ID: ${{ steps.snapshot.outputs.artifact_id }}
+          SNAPSHOT_HEAD_SHA: ${{ steps.snapshot.outputs.head_sha }}
+        run: |
+          args=(
+            --request prediction_fixture_request.json
+            --data-dir snapshot/processed
+            --team-registry data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json
+            --fixture-registry data/identity/fixture_identity_registry.v1.snapshot.json
+            --schedule-evidence data/identity/fixture_schedule_evidence.v2.snapshot.json
+            --freshness-limit-hours 24
+            --output prediction_data_response_v2.json
+          )
+          if [[ "${SNAPSHOT_AVAILABLE,,}" != "true" || "${CANONICAL_VALID,,}" != "true" ]]; then
+            args+=(--snapshot-error "${SNAPSHOT_REASON:-No eligible canonical snapshot was found.}")
+          fi
+          python -m openfooty.prediction_response_v2 "${args[@]}"
+
+      - name: Build companion prediction feature contract bundle
+        if: always() && steps.v2_response.outcome == 'success'
+        run: |
+          PYTHONPATH=src python scripts/build_prediction_feature_bundle_v1.py \
+            --response-json prediction_data_response_v2.json \
+            --contracts-dir "data/prediction_feature_contracts" \
+            --output prediction_feature_contract_bundle_v1.json
+
+      - name: Build model component evidence v1 artifact
+        if: always() && steps.v2_response.outcome == 'success'
+        run: |
+          if python -c 'import json; from pathlib import Path; r=json.loads(Path("prediction_data_response_v2.json").read_text()); f=r.get("fixture") or {}; c=f.get("canonical_identity") or {}; s=f.get("source_identity") or {}; k=f.get("kickoff") or {}; ok=r.get("response_status") == "DATA_AVAILABLE" and all(isinstance(v, str) and v.strip() for v in (c.get("fixture_id"), c.get("home_team_id"), c.get("away_team_id"), f.get("competition_id"), f.get("season_id"), k.get("kickoff_at_utc"), s.get("source_fixture_id"), s.get("source_id"))); raise SystemExit(0 if ok else 1)'; then
+            python -m openfooty.model_component_evidence_producer_v1 \
+              --response-json prediction_data_response_v2.json \
+              --output model_component_evidence_v1.json
+          else
+            echo "No DATA_AVAILABLE fixture response; component evidence artifact is not emitted."
+          fi
+
+      - name: Publish request and data response artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-request-${{ github.run_id }}
+          path: |
+            prediction_request_response.json
+            prediction_fixture_request.json
+            prediction_data_response.json
+            prediction_data_response_v2.json
+            prediction_feature_contract_bundle_v1.json
+            model_component_evidence_v1.json
+          if-no-files-found: warn
+          retention-days: 7

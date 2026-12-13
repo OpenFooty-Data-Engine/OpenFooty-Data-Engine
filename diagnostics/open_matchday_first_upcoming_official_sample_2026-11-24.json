@@ -1,0 +1,218 @@
+{
+  "report_id": "open_matchday_first_upcoming_official_sample",
+  "audit_date": "2026-11-24",
+  "publisher_commit": "96677da89111985ef0b445ba45012b00d60d0490",
+  "sample_rule": "First fixture with source_date > 2026-11-24 from each of the 17 pinned 2026/27 fixture CSVs.",
+  "source_date_basis": "UTC date",
+  "source_time_basis": "Fixed CET-1 (UTC+1) clock value, not venue-local time.",
+  "collector_behavior": "The collector preserves kickoff_source_time and leaves kickoff_timezone_id and kickoff_utc null; no UTC timestamp is derived.",
+  "aggregate": {
+    "competitions_sampled": 17,
+    "official_pair_date_evidence_found": 17,
+    "exact_time_equivalent_confirmed": 15,
+    "official_time_basis_or_display_ambiguous": 2,
+    "official_date_mismatch": 0,
+    "official_schedule_not_specific_enough": 0
+  },
+  "rows": [
+    {
+      "competition": "Premier League",
+      "folder": "ENG_1_premier-league",
+      "source_date": "2026-11-27",
+      "source_time": "21:00",
+      "fixture": "Nottingham Forest vs Chelsea",
+      "official": "2026-11-27 20:00 GMT",
+      "result": "MATCHED_AFTER_FIXED_CET_PLUS_1_TO_UTC",
+      "official_url": "https://www.premierleague.com/en/news/4725574",
+      "note": "21:00 fixed UTC+1 = 20:00 UTC/GMT."
+    },
+    {
+      "competition": "La Liga",
+      "folder": "ESP_1_la-liga",
+      "source_date": "2026-11-27",
+      "source_time": "21:00",
+      "fixture": "Levante UD vs Racing de Santander",
+      "official": "2026-11-27 21:00 Spain local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27",
+      "note": "Source 21:00 UTC+1 equals official 21:00 CET."
+    },
+    {
+      "competition": "Bundesliga",
+      "folder": "GER_1_bundesliga",
+      "source_date": "2026-11-27",
+      "source_time": "20:30",
+      "fixture": "SV Werder Bremen vs Borussia Mönchengladbach",
+      "official": "2026-11-27 20:30 CET / 19:30 UTC",
+      "result": "MATCHED",
+      "official_url": "https://products.bundesliga.com/fixtures",
+      "note": "Official fixtures table explicitly labels CET and UTC."
+    },
+    {
+      "competition": "Serie A",
+      "folder": "ITA_1_serie-a",
+      "source_date": "2026-11-27",
+      "source_time": "20:45",
+      "fixture": "Venezia FC vs Bologna FC",
+      "official": "Official Venezia schedule page displays 2026-11-27 19:45; separate official Lega Serie A article lists Venezia-Bologna at 20:45 (timezone labels not explicit in the extracted fields)",
+      "result": "TIME_BASIS_AMBIGUOUS",
+      "official_url": "https://en.legaseriea.it/team/venezia/schedule",
+      "note": "Official Lega Serie A sources show two different clock displays: the Venezia team schedule page shows 19:45, while the official article's upcoming-match list shows 20:45. The retrieved page text does not label the timezone basis for either display. Preserve the conflict; do not infer UTC/local equivalence."
+    },
+    {
+      "competition": "Ligue 1",
+      "folder": "FRA_1_ligue-1",
+      "source_date": "2026-11-27",
+      "source_time": "20:45",
+      "fixture": "Stade Brestois 29 vs Paris FC",
+      "official": "2026-11-27 20:45 France local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://ligue1.com/fr/articles/l1_article_5843-",
+      "note": "LFP TV-programming publication explicitly lists Stade Brestois 29 vs Paris FC on Friday 27 November 2026 at 20:45. This confirms the source date and fixed UTC+1 time; the broader calendar PDF was not sufficiently specific for this matchday assignment."
+    },
+    {
+      "competition": "UEFA Champions League",
+      "folder": "UEFA_1_champions-league",
+      "source_date": "2026-11-25",
+      "source_time": "18:45",
+      "fixture": "Sabah FK vs FC Barcelona",
+      "official": "2026-11-25 18:45 CET",
+      "result": "MATCHED",
+      "official_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/",
+      "note": "Ordered pairing, date and CET kickoff agree."
+    },
+    {
+      "competition": "UEFA Europa League",
+      "folder": "UEFA_1_europa-league",
+      "source_date": "2026-11-26",
+      "source_time": "18:45",
+      "fixture": "Beşiktaş vs Hapoel Beer-Sheva",
+      "official": "2026-11-26 18:45 CET",
+      "result": "MATCHED_PAIR_DATE_TIME_VENUE_NOT_IN_SOURCE",
+      "official_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures/",
+      "note": "Pairing/date/time agree. UEFA separately announced a venue change to Batumi; Open-matchday CSV has no venue column and cannot represent that change."
+    },
+    {
+      "competition": "UEFA Conference League",
+      "folder": "UEFA_1_conference-league",
+      "source_date": "2026-11-26",
+      "source_time": "16:30",
+      "fixture": "Kairat Almaty vs Mjällby AIF",
+      "official": "2026-11-26 16:30 CET",
+      "result": "MATCHED",
+      "official_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--202627-conference-league-all-the-league-phase-fixtures/",
+      "note": "Ordered pairing, date and kickoff agree."
+    },
+    {
+      "competition": "EFL Championship",
+      "folder": "ENG_2_championship",
+      "source_date": "2026-11-25",
+      "source_time": "20:45",
+      "fixture": "Bolton Wanderers vs West Bromwich Albion",
+      "official": "2026-11-25 19:45 GMT",
+      "result": "MATCHED_AFTER_FIXED_CET_PLUS_1_TO_UTC",
+      "official_url": "https://www.efl.com/news/2026/november/18/referee-appointments--20---26-november/",
+      "note": "20:45 fixed UTC+1 = 19:45 UTC/GMT."
+    },
+    {
+      "competition": "Scottish Premiership",
+      "folder": "SCO_1_premiership",
+      "source_date": "2026-11-28",
+      "source_time": "16:00",
+      "fixture": "Aberdeen vs Dundee",
+      "official": "2026-11-28 15:00 GMT",
+      "result": "MATCHED_AFTER_FIXED_CET_PLUS_1_TO_UTC",
+      "official_url": "https://spfl.co.uk/",
+      "note": "16:00 fixed UTC+1 = 15:00 UTC/GMT."
+    },
+    {
+      "competition": "2. Bundesliga",
+      "folder": "GER_2_2-bundesliga",
+      "source_date": "2026-11-27",
+      "source_time": "18:30",
+      "fixture": "1. FC Heidenheim vs 1. FC Nürnberg",
+      "official": "2026-11-27 18:30 CET",
+      "result": "MATCHED",
+      "official_url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datacenter",
+      "note": "DFB Datencenter lists the same pairing and 18:30 local time."
+    },
+    {
+      "competition": "Primeira Liga",
+      "folder": "POR_1_primeira-liga",
+      "source_date": "2026-11-27",
+      "source_time": "21:15",
+      "fixture": "Marítimo M. vs CD Nacional",
+      "official": "2026-11-27 20:15 Portugal local (WET)",
+      "result": "MATCHED_AFTER_FIXED_CET_PLUS_1_TO_UTC",
+      "official_url": "https://www.ligaportugal.pt/match/20262027/ligaportugalbetclic/12/5",
+      "note": "21:15 fixed UTC+1 = 20:15 UTC/WET."
+    },
+    {
+      "competition": "Eredivisie",
+      "folder": "NED_1_eredivisie",
+      "source_date": "2026-11-27",
+      "source_time": "20:00",
+      "fixture": "FC Groningen vs Willem II",
+      "official": "2026-11-27 20:00 CET",
+      "result": "MATCHED",
+      "official_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "note": "Ordered pairing, date and kickoff agree."
+    },
+    {
+      "competition": "Segunda División",
+      "folder": "ESP_2_segunda-division",
+      "source_date": "2026-11-27",
+      "source_time": "20:30",
+      "fixture": "CD Leganés vs CE Sabadell",
+      "official": "2026-11-27 20:30 Spain local in LALIGA schedule announcement; match page also displayed 19:30 without a timezone label",
+      "result": "OFFICIAL_TIME_DISPLAY_AMBIGUOUS",
+      "official_url": "https://www.laliga.com/es-US/noticias/horarios-de-la-decimosexta-jornada-de-laliga-hypermotion-2026-27",
+      "note": "Schedule announcement supports 20:30; the separate match detail display shows 19:30 with no timezone label. Preserve both source observations until display timezone is established."
+    },
+    {
+      "competition": "Serie B",
+      "folder": "ITA_2_serie-b",
+      "source_date": "2026-11-25",
+      "source_time": "19:00",
+      "fixture": "US Cremonese vs Avellino",
+      "official": "2026-11-25 19:00 Italy local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/cremonese",
+      "note": "Official Lega B calendar confirms Wednesday 25 November, 19:00."
+    },
+    {
+      "competition": "Ligue 2",
+      "folder": "FRA_2_ligue-2",
+      "source_date": "2026-12-04",
+      "source_time": "20:00",
+      "fixture": "Clermont Foot 63 vs FC Metz",
+      "official": "2026-12-04 20:00 France local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://ligue1.com/fr/articles/l1_article_5918-",
+      "note": "The official LFP TV-programming publication for Matchday 14 explicitly lists Clermont Foot 63 vs FC Metz on Friday 4 December 2026 at 20:00."
+    },
+    {
+      "competition": "Süper Lig",
+      "folder": "TUR_1_super-lig",
+      "source_date": "2026-11-27",
+      "source_time": "18:00",
+      "fixture": "Alanyaspor vs Konyaspor",
+      "official": "2026-11-27 20:00 Türkiye local (TRT)",
+      "result": "MATCHED_AFTER_FIXED_CET_PLUS_1_TO_UTC",
+      "official_url": "https://www.tff.org/Default.aspx?hafta=11&hafta=12&kulupID=132&pageId=198",
+      "note": "18:00 fixed UTC+1 = 17:00 UTC = 20:00 TRT."
+    }
+  ],
+  "conclusions": [
+    "This is a one-row-per-competition sample, not a full 3,410-row reconciliation.",
+    "The Ligue 1 Brest–Paris FC candidate is confirmed by the official LFP TV-programming publication as Friday 27 November 2026 at 20:45; the earlier date-mismatch classification based on the broader calendar PDF was incorrect.",
+    "The Ligue 2 Clermont–Metz candidate is confirmed by the official LFP Matchday 14 TV-programming publication as Friday 4 December 2026 at 20:00.",
+    "Serie A's official Venezia schedule page and official news article expose different clock displays without explicit timezone labels; preserve the conflict rather than force a conversion.",
+    "Segunda División has an official schedule announcement and a separate match-detail display with different clock values and no explicit timezone label; preserve both observations.",
+    "The UEFA Europa League sample illustrates a venue-change limitation: the official venue moved to Batumi, but the CSV schema has no venue column."
+  ],
+  "next_steps": [
+    "Resolve the Serie A and Segunda official display-time bases from explicit timezone metadata or a documented official display convention.",
+    "Extend official reconciliation beyond this 17-row sample, prioritizing the 215 zero-time rows and fixtures used for upcoming predictions."
+  ]
+}

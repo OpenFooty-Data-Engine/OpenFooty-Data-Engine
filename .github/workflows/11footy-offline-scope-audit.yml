@@ -1,0 +1,87 @@
+name: 11footy Offline Two-Season Scope Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_run_id:
+        description: GitHub Actions run ID containing the retained 11footy release artifact
+        required: true
+        default: "45300023280"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  offline-scope-audit:
+    name: Re-parse retained 11footy archive offline
+    runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+
+      - name: Download retained GitHub artifact and parse within two-season scope
+        env:
+          ARCHIVE_RUN_ID: ${{ inputs.archive_run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/retained evidence/parsed
+          gh run download "$ARCHIVE_RUN_ID" --dir evidence/retained
+          archive="$(find evidence/retained -name 'england.premier-league.csv.zip' -print -quit)"
+          prior_report="$(find evidence/retained -name 'parse_report.json' -print -quit)"
+          test -n "$archive" && test -s "$archive"
+          test -n "$prior_report" && test -s "$prior_report"
+          retrieved_at="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["retrieved_at_utc"])' "$prior_report")"
+          python -m openfooty.elevenfooty_archive "$archive" \
+            --output-dir evidence/parsed --retrieved-at-utc "$retrieved_at"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("evidence/parsed/parse_report.json").read_text(encoding="utf-8"))
+          current = report["current_season_epl"]
+          scope = report["active_season_scope"]
+          lines = [
+              "# 11footy offline two-season scope audit",
+              "",
+              "- Provider network requests: **0**; only an already-retained GitHub artifact was downloaded",
+              f"- Archive SHA-256: `{report['archive']['sha256']}`",
+              f"- Archive match rows validated: **{report['archive_match_rows']}**",
+              f"- Active normalized rows: **{report['match_rows']}**",
+              f"- Older-season rows excluded from normalized output: **{report['out_of_scope_match_rows_excluded']}** (raw archive preserved)",
+              f"- Current season ID: **{scope['current_season_id']}**",
+              f"- Previous season ID: **{scope['previous_season_id']}**",
+              f"- In-scope played rows with scores: **{report['historical_training_candidate_rows']}** (feature review required)",
+              f"- Current-season scheduled future rows: **{current['future_scheduled_rows']}**",
+              f"- Current-season past-dated scheduled rows: **{current['past_dated_scheduled_rows']}** (not silently reclassified)",
+              f"- Future prediction-ready rows: **{current['prediction_ready_rows']}**",
+          ]
+          summary = "\n".join(lines) + "\n"
+          Path("evidence/parsed/scope-validation-summary.md").write_text(summary, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write(summary)
+          print(summary)
+          PY
+
+      - name: Export offline parser outputs to GitHub
+        if: always() && hashFiles('evidence/parsed/parse_report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-offline-two-season-scope-${{ github.run_id }}
+          path: |
+            evidence/parsed/parse_report.json
+            evidence/parsed/matches.json
+            evidence/parsed/scope-validation-summary.md
+          if-no-files-found: error
+          retention-days: 90

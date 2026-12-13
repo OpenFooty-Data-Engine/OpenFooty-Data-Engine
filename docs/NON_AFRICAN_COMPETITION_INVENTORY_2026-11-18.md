@@ -184,3 +184,20 @@ The current documentation advertises a free key with yesterday's completed resul
 ## Additional recent historical source: Football Charts CC BY 4.0
 
 The static dataset (DOI 10.5281/zenodo.22295583) is reported to contain 77,067 matches across 92 leagues in 42 countries from 2023-02-17 to 2026-07-05, including four women's leagues. It provides FT/HT scores and goal timing, but no xG or lineups. The publisher's site reports 76,991 rows for the Zenodo snapshot, so exact version/hash reconciliation is required. The dataset card reports 5,848 rows without goal minutes and 78 goal-minute/full-time mismatches. It is a historical dataset, not a future fixture feed. See [Issue #160](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/160).
+
+
+## Additional current-season 2026/27 European Football.TXT candidates — 23 November 2026
+
+A pinned read-only review of `openfootball/europe` at commit `63df627f3c87ce71708f016522ea236cf74332c3` found three additional 2026/27 files beyond the five-file Football.TXT candidate set already tracked by this project. The repository's `LICENSE.md` at the same commit states **CC0 1.0 Universal**.
+
+| Country | Competition | Exact file | Fixture rows | Scored rows | Unscored rows | Rows with local kickoff time | Latest scored date | Status |
+|---|---|---|---:|---:|---:|---:|---|---|
+| Czech Republic | First League | `czech-republic/2026-27_cz1.txt` | 240 | 71 | 169 | 101/240 | 2026-09-20 | Measured; stale |
+| Greece | Super League | `greece/2026-27_gr1.txt` | 182 | 35 | 147 | 103/182 | 2026-09-20 | Measured; stale |
+| Switzerland | Super League | `switzerland/2026-27_ch1.txt` | 132 | 54 | 78 | 86/132 | 2026-09-20 | Measured; stale |
+
+The row counts were obtained by applying the accepted Football.TXT line/date/score parsing rules from `src/openfooty/adapters/openfootball_text.py` to the pinned files. At the 2026-11-23 review date, each latest scored date is **64 days old**, failing the configured 14-day freshness gate. The parser does not supply a timezone; all kickoff timezone values remain blank. Local kickoff clock times are also missing on a material share of rows.
+
+These three competitions are **outside the original 20-target denominator**. They extend the broader non-African discovery inventory only; they do not change the existing 15/20 target-candidate count. They belong to the same OpenFootball source family as the existing JSON and Football.TXT repositories and are not independent corroboration. Duplicate-key, conflict, official-roster and independent fixture reconciliation audits have not yet been completed.
+
+**Decision:** current-season file candidates only; keep stale/held. No historical season was imported, no file was added to the active collection configuration, no canonical data or prediction readiness was changed, and no provider API request was made.

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:canonical-fixture-projection:v1",
+  "title": "OpenFooty canonical fixture identity projection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projection_version", "generated_at_utc", "team_identity_registry_version", "fixture_identity_registry_version", "records", "summary"],
+  "properties": {
+    "projection_version": {"const": "openfooty-canonical-fixture-projection-v1"},
+    "generated_at_utc": {"$ref": "#/$defs/utc"},
+    "team_identity_registry_version": {"const": "openfooty-team-identity-registry-v1"},
+    "fixture_identity_registry_version": {"const": "openfooty-fixture-identity-registry-v1"},
+    "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+    "summary": {"type": "object", "additionalProperties": false, "required": ["source_fixture_count", "evidence_reviewed_fixture_count", "unresolved_or_unassigned_fixture_count", "writes_performed", "provider_requests_performed", "schema_v6_mutated"], "properties": {
+      "source_fixture_count": {"type": "integer", "minimum": 0},
+      "evidence_reviewed_fixture_count": {"type": "integer", "minimum": 0},
+      "unresolved_or_unassigned_fixture_count": {"type": "integer", "minimum": 0},
+      "writes_performed": {"const": 0},
+      "provider_requests_performed": {"const": 0},
+      "schema_v6_mutated": {"const": false}
+    }}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "nullableText": {"type": ["string", "null"]},
+    "record": {"type": "object", "additionalProperties": false, "required": ["canonical_fixture_id", "source_id", "source_fixture_id", "source_record_hash", "competition_id", "season_id", "source_home_team_id", "source_away_team_id", "canonical_home_team_id", "canonical_away_team_id", "home_identity_status", "away_identity_status", "identity_status", "blockers"], "properties": {
+      "canonical_fixture_id": {"oneOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+      "source_id": {"type": "string", "minLength": 1},
+      "source_fixture_id": {"type": "string", "minLength": 1},
+      "source_record_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "competition_id": {"type": "string", "minLength": 1},
+      "season_id": {"type": "string", "minLength": 1},
+      "source_home_team_id": {"type": "string", "minLength": 1},
+      "source_away_team_id": {"type": "string", "minLength": 1},
+      "canonical_home_team_id": {"oneOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+      "canonical_away_team_id": {"oneOf": [{"$ref": "#/$defs/uuid"}, {"type": "null"}]},
+      "home_identity_status": {"enum": ["resolved", "ambiguous", "unresolved_or_unreviewed"]},
+      "away_identity_status": {"enum": ["resolved", "ambiguous", "unresolved_or_unreviewed"]},
+      "identity_status": {"enum": ["identity_unresolved", "fixture_identity_unassigned", "identity_conflict", "evidence_reviewed", "disputed", "retired"]},
+      "blockers": {"type": "array", "items": {"type": "string"}}
+    }}
+  }
+}

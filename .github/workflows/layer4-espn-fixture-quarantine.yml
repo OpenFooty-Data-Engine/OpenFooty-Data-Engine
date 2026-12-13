@@ -1,0 +1,262 @@
+name: Layer 4 ESPN fixture quarantine
+
+on:
+  # One 49-request collection every seven days; never run daily.
+  schedule:
+    - cron: "30 20 * * 0"
+
+concurrency:
+  group: espn-quarantine-weekly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  collect:
+    # Schedule-only, first attempt only. GitHub reruns and manual dispatch cannot consume another weekly budget.
+    if: github.event_name == 'schedule' && github.run_attempt == 1
+    # Reuse the verified Blacksmith runner configuration; fall back to GitHub-hosted Ubuntu if unset.
+    runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project
+        run: python -m pip install -e .
+
+      - name: Download previous successful quarantine snapshot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/quarantine/espn/previous
+          PREVIOUS_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/layer4-espn-fixture-quarantine.yml/runs?branch=main&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')"
+          if [ -n "$PREVIOUS_RUN_ID" ]; then
+            PREVIOUS_ARTIFACT_NAME="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS_RUN_ID/artifacts?per_page=100" --jq '[.artifacts[] | select(.expired == false) | select(.name | startswith("espn-layer4-fixtures-"))] | sort_by(.created_at) | reverse | .[0].name // empty')"
+            if [ -n "$PREVIOUS_ARTIFACT_NAME" ]; then
+              echo "Restoring previous successful ESPN snapshot from run $PREVIOUS_RUN_ID artifact $PREVIOUS_ARTIFACT_NAME"
+              gh run download "$PREVIOUS_RUN_ID" --name "$PREVIOUS_ARTIFACT_NAME" --dir data/quarantine/espn/previous
+            else
+              echo "No unexpired ESPN fixture artifact found in previous successful run $PREVIOUS_RUN_ID; current run will establish a baseline."
+            fi
+          else
+            echo "No previous successful ESPN run found; current run will establish a baseline."
+          fi
+
+      - name: Reserve rolling ESPN request budget durably before provider calls
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git fetch origin diagnostics-reports
+          ledger_worktree="$RUNNER_TEMP/espn-budget-ledger"
+          git worktree add --detach "$ledger_worktree" origin/diagnostics-reports
+          ledger_relative="diagnostics/espn/request_budget_ledger.json"
+          mkdir -p data/quarantine/espn
+          if [ -f "$ledger_worktree/$ledger_relative" ]; then
+            cp "$ledger_worktree/$ledger_relative" data/quarantine/espn/weekly_request_budget.json
+          else
+            mkdir -p "$(dirname "$ledger_relative")"
+            echo '{"schema_version":1,"source_id":"espn","reservations":[]}' > data/quarantine/espn/weekly_request_budget.json
+          fi
+          python -m openfooty.adapters.espn_budget \
+            --ledger data/quarantine/espn/weekly_request_budget.json \
+            --run-id "$RUN_ID" \
+            --requests 49
+          mkdir -p "$ledger_worktree/$(dirname "$ledger_relative")"
+          cp data/quarantine/espn/weekly_request_budget.json "$ledger_worktree/$ledger_relative"
+          git -C "$ledger_worktree" config user.name "github-actions[bot]"
+          git -C "$ledger_worktree" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$ledger_worktree" add -- "$ledger_relative"
+          git -C "$ledger_worktree" commit -m "diagnostics: reserve ESPN request budget for run $RUN_ID [skip ci]"
+          git -C "$ledger_worktree" push origin HEAD:diagnostics-reports
+          echo "Reserved 49 ESPN requests in the durable rolling seven-day ledger before collection."
+
+      - name: Collect qualified ESPN fixtures to quarantine
+        id: collect
+        run: |
+          START_DATE="$(date -u +%F)"
+          ARGS=(--output-dir data/quarantine/espn --start-date "$START_DATE" --days 7)
+          if [ -f data/quarantine/espn/previous/espn_fixtures.json ]; then
+            ARGS+=(--previous-file data/quarantine/espn/previous/espn_fixtures.json)
+          fi
+          python -m openfooty.adapters.espn "${ARGS[@]}"
+
+      - name: Build GitHub-readable ESPN run report
+        id: report
+        if: always() && steps.collect.outcome == 'success'
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+          RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS: ${{ runner.os }}
+          JOB_STATUS: ${{ job.status }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          report_path = Path("data/quarantine/espn/espn_fixtures.json")
+          report_bytes = report_path.read_bytes()
+          report = json.loads(report_bytes.decode("utf-8"))
+          diff = report.get("snapshot_diff") or {}
+          budget_path = Path("data/quarantine/espn/weekly_request_budget.json")
+          budget_ledger = json.loads(budget_path.read_text(encoding="utf-8"))
+          reservation = next(
+              item for item in budget_ledger["reservations"]
+              if str(item.get("run_id")) == os.environ["RUN_ID"]
+          )
+          report_sha256 = hashlib.sha256(report_bytes).hexdigest()
+          metadata = {
+              "schema_version": 1,
+              "workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "run_id": os.environ["RUN_ID"],
+              "run_attempt": int(os.environ["RUN_ATTEMPT"]),
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "event": os.environ["EVENT_NAME"],
+              "ref": os.environ["REF_NAME"],
+              "runner": {
+                  "name": os.environ["RUNNER_NAME"],
+                  "os": os.environ["RUNNER_OS"],
+              },
+              "python_version": platform.python_version(),
+              "job_status": os.environ["JOB_STATUS"],
+              "collection_outcome": os.environ["COLLECT_OUTCOME"],
+              "overall_pass": (
+                  os.environ["JOB_STATUS"] == "success"
+                  and os.environ["COLLECT_OUTCOME"] == "success"
+              ),
+              "report_file": "espn_fixtures.json",
+              "fixture_report_sha256": report_sha256,
+              "season": report.get("season"),
+              "competition_slugs": report.get("competition_slugs", []),
+              "competition_count": report.get("competition_count"),
+              "request_count": report.get("request_count"),
+              "request_budget": report.get("request_budget"),
+              "request_budget_reservation": reservation,
+              "fixture_count": report.get("fixture_count"),
+              "unique_source_event_ids": report.get("unique_source_event_ids"),
+              "duplicate_source_event_id_count": report.get("duplicate_source_event_id_count"),
+              "duplicate_natural_key_count": report.get("duplicate_natural_key_count"),
+              "status_counts": report.get("status_counts", {}),
+              "snapshot_baseline": diff.get("baseline"),
+              "snapshot_diff_counts": diff.get("counts"),
+              "snapshot_diff_reason": diff.get("reason"),
+              "raw_payloads_retained": report.get("raw_payloads_retained", False),
+              "storage_boundary": report.get("storage_boundary"),
+              "canonical_ingestion": report.get("canonical_ingestion"),
+              "training_use": report.get("training_use"),
+              "prediction_use": report.get("prediction_use"),
+              "generated_at_utc": report.get("generated_at_utc"),
+          }
+          output_dir = report_path.parent
+          (output_dir / "espn_workflow_run.json").write_text(
+              json.dumps(metadata, indent=2) + chr(10), encoding="utf-8"
+          )
+          lines = [
+              "# ESPN Layer 4 quarantine collection",
+              "",
+              f"- **Overall:** {'PASS' if metadata['overall_pass'] else 'FAIL'}",
+              f"- Run: `{metadata['run_id']}` (attempt {metadata['run_attempt']})",
+              f"- Commit: `{metadata['commit_sha']}`",
+              f"- Runner: `{metadata['runner']['name']}` ({metadata['runner']['os']})",
+              f"- Python: `{metadata['python_version']}`",
+              f"- Generated: `{report.get('generated_at_utc')}`",
+              f"- Season: `{report.get('season')}`",
+              f"- Window: `{report.get('window', {}).get('start_date')}` for "
+              f"`{report.get('window', {}).get('days')}` day(s)",
+              f"- Competitions: {report.get('competition_count')}",
+              f"- Requests: {report.get('request_count')}",
+              f"- Rolling budget reservation: {json.dumps(reservation, sort_keys=True)}",
+              f"- Fixtures: {report.get('fixture_count')}",
+              f"- Unique provider event IDs: {report.get('unique_source_event_ids')}",
+              f"- Duplicate provider event IDs: {report.get('duplicate_source_event_id_count')}",
+              f"- Duplicate natural keys: {report.get('duplicate_natural_key_count')}",
+              f"- Snapshot baseline: `{diff.get('baseline')}`",
+              f"- Snapshot note: `{diff.get('reason') or 'Same-scope snapshot comparison.'}`",
+              f"- Snapshot changes: `{json.dumps(diff.get('counts') or {}, sort_keys=True)}`",
+              f"- Raw provider response bodies retained: `{report.get('raw_payloads_retained', False)}`",
+              f"- Fixture report SHA-256: `{report_sha256}`",
+              f"- Status counts: `{json.dumps(report.get('status_counts', {}), sort_keys=True)}`",
+              "- Storage boundary: `quarantine_only`",
+              "- Canonical ingestion, training and prediction use: **false**",
+              "",
+              "The full fixture-level evidence is in `espn_fixtures.json`; "
+              "run metadata is in `espn_workflow_run.json`.",
+          ]
+          summary = chr(10).join(lines) + chr(10)
+          (output_dir / "espn_fixtures.md").write_text(summary, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write(summary)
+          print(json.dumps(metadata, indent=2))
+          PY
+
+      - name: Publish append-only ESPN diagnostics to diagnostics-reports
+        if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/main' && steps.collect.outcome == 'success' && steps.report.outcome == 'success'
+        run: |
+          set -euo pipefail
+          report_date="$(python -c 'import json, datetime; value=json.load(open("data/quarantine/espn/espn_fixtures.json", encoding="utf-8"))["generated_at_utc"]; print(datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(datetime.timezone.utc).strftime("%Y/%m/%d"))')"
+          report_dir="diagnostics/espn/runs/$report_date"
+          report_stem="run_${GITHUB_RUN_ID}_attempt_${GITHUB_RUN_ATTEMPT}"
+          temp_dir="$(mktemp -d)"
+          cp data/quarantine/espn/espn_fixtures.json "$temp_dir/$report_stem.json"
+          cp data/quarantine/espn/espn_fixtures.md "$temp_dir/$report_stem.md"
+          cp data/quarantine/espn/espn_workflow_run.json "$temp_dir/$report_stem.meta.json"
+          set +e
+          git ls-remote --exit-code --heads origin diagnostics-reports >/dev/null
+          branch_status=$?
+          set -e
+          if [ "$branch_status" -eq 0 ]; then
+            git fetch origin diagnostics-reports
+            git checkout --force -B diagnostics-reports origin/diagnostics-reports
+          elif [ "$branch_status" -eq 2 ]; then
+            git checkout --orphan diagnostics-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Unable to inspect diagnostics-reports branch (git ls-remote exit $branch_status)." >&2
+            exit "$branch_status"
+          fi
+          mkdir -p "$report_dir"
+          test ! -e "$report_dir/$report_stem.json"
+          test ! -e "$report_dir/$report_stem.md"
+          test ! -e "$report_dir/$report_stem.meta.json"
+          cp "$temp_dir/$report_stem.json" "$report_dir/"
+          cp "$temp_dir/$report_stem.md" "$report_dir/"
+          cp "$temp_dir/$report_stem.meta.json" "$report_dir/"
+          git add -- "$report_dir/$report_stem.json" "$report_dir/$report_stem.md" "$report_dir/$report_stem.meta.json"
+          if git diff --cached --quiet; then
+            echo "No new ESPN diagnostics files to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "diagnostics: publish ESPN quarantine run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT [skip ci]"
+          git push origin diagnostics-reports
+          echo "Published append-only ESPN diagnostics to $report_dir/$report_stem.*" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ESPN quarantine evidence and run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: espn-layer4-fixtures-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            data/quarantine/espn/espn_fixtures.json
+            data/quarantine/espn/espn_fixtures.md
+            data/quarantine/espn/espn_workflow_run.json
+            data/quarantine/espn/weekly_request_budget.json
+          if-no-files-found: warn
+          retention-days: 7

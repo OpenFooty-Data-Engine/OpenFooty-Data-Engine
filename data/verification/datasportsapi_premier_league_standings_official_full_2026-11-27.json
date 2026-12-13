@@ -1,0 +1,957 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-premier-league-standings-official-full-2026-11-27",
+  "generated_at_utc": "2026-11-27T11:54:00Z",
+  "decision": "PASS_FULL_TABLE_COMPARISON_UNDATED",
+  "provider": {
+    "name": "DataSportsAPI",
+    "competition": "Premier League",
+    "season": "2026/27",
+    "league_id": "195828",
+    "season_id": "200386",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "raw_file": "raw/standings_Premier League_200386.raw",
+    "raw_sha256": "6b12d663d39fd52a0c2109b65c44e885a1e743d8bb453f398ffaaee7221f8b48",
+    "retrieved_at_utc": "2026-11-27T07:01:22.763491Z",
+    "http_status": 200
+  },
+  "official_source": {
+    "publisher": "Premier League",
+    "title": "Matchweek 11 Saturday live reporting — how we stand after today's games",
+    "url": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+    "matchweek": 11,
+    "official_as_of_utc": null,
+    "scope": "The official page excerpt exposes all 20 rows and the fields position, played, goal difference and points."
+  },
+  "comparison": {
+    "rows_compared": 20,
+    "official_rows_visible_in_sample": 20,
+    "provider_rows": 20,
+    "official_full_table_verified": true,
+    "fields": [
+      "position",
+      "played",
+      "goal_difference",
+      "points"
+    ],
+    "scalar_values": 80,
+    "matched_scalar_values": 80,
+    "conflicting_scalar_values": 0,
+    "exact_ordered_position_matches": 20
+  },
+  "rows": [
+    {
+      "provider_team": "Arsenal",
+      "official_team": "Arsenal",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 1,
+        "played": 11,
+        "goal_difference": 10,
+        "points": 28
+      },
+      "official_values": {
+        "position": 1,
+        "played": 11,
+        "goal_difference": 10,
+        "points": 28
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 1,
+          "official": 1,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 10,
+          "official": 10,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 28,
+          "official": 28,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Brighton & Hove Albion",
+      "official_team": "Brighton and Hove Albion",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 2,
+        "played": 11,
+        "goal_difference": 17,
+        "points": 22
+      },
+      "official_values": {
+        "position": 2,
+        "played": 11,
+        "goal_difference": 17,
+        "points": 22
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 2,
+          "official": 2,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 17,
+          "official": 17,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 22,
+          "official": 22,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Manchester City",
+      "official_team": "Manchester City",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 3,
+        "played": 11,
+        "goal_difference": 8,
+        "points": 22
+      },
+      "official_values": {
+        "position": 3,
+        "played": 11,
+        "goal_difference": 8,
+        "points": 22
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 3,
+          "official": 3,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 8,
+          "official": 8,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 22,
+          "official": 22,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Liverpool FC",
+      "official_team": "Liverpool",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 4,
+        "played": 11,
+        "goal_difference": 8,
+        "points": 21
+      },
+      "official_values": {
+        "position": 4,
+        "played": 11,
+        "goal_difference": 8,
+        "points": 21
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 4,
+          "official": 4,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 8,
+          "official": 8,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 21,
+          "official": 21,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Bournemouth",
+      "official_team": "Bournemouth",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 5,
+        "played": 11,
+        "goal_difference": 4,
+        "points": 18
+      },
+      "official_values": {
+        "position": 5,
+        "played": 11,
+        "goal_difference": 4,
+        "points": 18
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 5,
+          "official": 5,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 4,
+          "official": 4,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 18,
+          "official": 18,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Brentford",
+      "official_team": "Brentford",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 6,
+        "played": 11,
+        "goal_difference": 9,
+        "points": 17
+      },
+      "official_values": {
+        "position": 6,
+        "played": 11,
+        "goal_difference": 9,
+        "points": 17
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 6,
+          "official": 6,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 9,
+          "official": 9,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 17,
+          "official": 17,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Leeds United",
+      "official_team": "Leeds United",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 7,
+        "played": 11,
+        "goal_difference": 5,
+        "points": 17
+      },
+      "official_values": {
+        "position": 7,
+        "played": 11,
+        "goal_difference": 5,
+        "points": 17
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 7,
+          "official": 7,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 5,
+          "official": 5,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 17,
+          "official": 17,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Chelsea",
+      "official_team": "Chelsea",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 8,
+        "played": 11,
+        "goal_difference": 0,
+        "points": 16
+      },
+      "official_values": {
+        "position": 8,
+        "played": 11,
+        "goal_difference": 0,
+        "points": 16
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 8,
+          "official": 8,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 0,
+          "official": 0,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 16,
+          "official": 16,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Everton",
+      "official_team": "Everton",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 9,
+        "played": 11,
+        "goal_difference": -2,
+        "points": 16
+      },
+      "official_values": {
+        "position": 9,
+        "played": 11,
+        "goal_difference": -2,
+        "points": 16
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 9,
+          "official": 9,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -2,
+          "official": -2,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 16,
+          "official": 16,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Tottenham Hotspur",
+      "official_team": "Tottenham Hotspur",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 10,
+        "played": 11,
+        "goal_difference": 1,
+        "points": 15
+      },
+      "official_values": {
+        "position": 10,
+        "played": 11,
+        "goal_difference": 1,
+        "points": 15
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 10,
+          "official": 10,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 1,
+          "official": 1,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 15,
+          "official": 15,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Hull City",
+      "official_team": "Hull City",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 11,
+        "played": 11,
+        "goal_difference": 2,
+        "points": 14
+      },
+      "official_values": {
+        "position": 11,
+        "played": 11,
+        "goal_difference": 2,
+        "points": 14
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": 2,
+          "official": 2,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 14,
+          "official": 14,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Aston Villa",
+      "official_team": "Aston Villa",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 12,
+        "played": 11,
+        "goal_difference": -3,
+        "points": 14
+      },
+      "official_values": {
+        "position": 12,
+        "played": 11,
+        "goal_difference": -3,
+        "points": 14
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 12,
+          "official": 12,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -3,
+          "official": -3,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 14,
+          "official": 14,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Newcastle United",
+      "official_team": "Newcastle United",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 13,
+        "played": 11,
+        "goal_difference": -3,
+        "points": 13
+      },
+      "official_values": {
+        "position": 13,
+        "played": 11,
+        "goal_difference": -3,
+        "points": 13
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 13,
+          "official": 13,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -3,
+          "official": -3,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 13,
+          "official": 13,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Coventry City",
+      "official_team": "Coventry City",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 14,
+        "played": 11,
+        "goal_difference": -8,
+        "points": 12
+      },
+      "official_values": {
+        "position": 14,
+        "played": 11,
+        "goal_difference": -8,
+        "points": 12
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 14,
+          "official": 14,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -8,
+          "official": -8,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 12,
+          "official": 12,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Fulham",
+      "official_team": "Fulham",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 15,
+        "played": 11,
+        "goal_difference": -2,
+        "points": 11
+      },
+      "official_values": {
+        "position": 15,
+        "played": 11,
+        "goal_difference": -2,
+        "points": 11
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 15,
+          "official": 15,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -2,
+          "official": -2,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Ipswich Town",
+      "official_team": "Ipswich Town",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 16,
+        "played": 11,
+        "goal_difference": -7,
+        "points": 11
+      },
+      "official_values": {
+        "position": 16,
+        "played": 11,
+        "goal_difference": -7,
+        "points": 11
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 16,
+          "official": 16,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -7,
+          "official": -7,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Nottingham Forest",
+      "official_team": "Nottingham Forest",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 17,
+        "played": 11,
+        "goal_difference": -6,
+        "points": 9
+      },
+      "official_values": {
+        "position": 17,
+        "played": 11,
+        "goal_difference": -6,
+        "points": 9
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 17,
+          "official": 17,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -6,
+          "official": -6,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 9,
+          "official": 9,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Sunderland",
+      "official_team": "Sunderland",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 18,
+        "played": 11,
+        "goal_difference": -9,
+        "points": 9
+      },
+      "official_values": {
+        "position": 18,
+        "played": 11,
+        "goal_difference": -9,
+        "points": 9
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 18,
+          "official": 18,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -9,
+          "official": -9,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 9,
+          "official": 9,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Manchester United",
+      "official_team": "Manchester United",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 19,
+        "played": 11,
+        "goal_difference": -9,
+        "points": 8
+      },
+      "official_values": {
+        "position": 19,
+        "played": 11,
+        "goal_difference": -9,
+        "points": 8
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 19,
+          "official": 19,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -9,
+          "official": -9,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 8,
+          "official": 8,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    },
+    {
+      "provider_team": "Crystal Palace",
+      "official_team": "Crystal Palace",
+      "team_identity": "MATCHED_WITHIN_OFFICIAL_PREMIER_LEAGUE_TABLE; DISPLAY_NAME_VARIANT_PRESERVED",
+      "provider_values": {
+        "position": 20,
+        "played": 11,
+        "goal_difference": -15,
+        "points": 7
+      },
+      "official_values": {
+        "position": 20,
+        "played": 11,
+        "goal_difference": -15,
+        "points": 7
+      },
+      "comparisons": [
+        {
+          "field": "position",
+          "provider": 20,
+          "official": 20,
+          "result": "EXACT"
+        },
+        {
+          "field": "played",
+          "provider": 11,
+          "official": 11,
+          "result": "EXACT"
+        },
+        {
+          "field": "goal_difference",
+          "provider": -15,
+          "official": -15,
+          "result": "EXACT"
+        },
+        {
+          "field": "points",
+          "provider": 7,
+          "official": 7,
+          "result": "EXACT"
+        }
+      ],
+      "matched_scalar_values": 4,
+      "conflicting_scalar_values": 0
+    }
+  ],
+  "limitations": [
+    "The official page does not expose a precise as-of timestamp; this is a full-table comparison but not a timestamp-locked, same-instant certification.",
+    "Only position, played, goal difference and points were exposed in the official table excerpt; wins, draws, losses, goals for and goals against were not compared.",
+    "Team display-name variants are preserved; this audit does not create provider identity links.",
+    "DataSportsAPI's provider-level upstream label is not per-record lineage proof."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "prediction": false
+  }
+}

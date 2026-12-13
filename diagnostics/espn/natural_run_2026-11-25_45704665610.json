@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "report_id": "espn_layer4_natural_run_45704665610",
+  "reviewed_at_utc": "2026-11-27T06:44:26Z",
+  "source_id": "espn",
+  "source_status": "QUARANTINE_ONLY",
+  "run": {
+    "id": 45704665610,
+    "attempt": 1,
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "commit_sha": "3d7507e8f58ffa1022436f8cba9750e5d11cdfeb",
+    "job_id": 139523442640,
+    "job_name": "collect",
+    "conclusion": "success",
+    "runner": "blacksmith-2vcpu-ubuntu-2604-tkgh2p463l4xagh2",
+    "python_version": "3.12.14",
+    "generated_at_utc": "2026-11-25T21:28:44.488777Z"
+  },
+  "artifact": {
+    "id": 15064821538,
+    "name": "espn-layer4-fixtures-45704665610-attempt-1",
+    "size_bytes": 7418,
+    "zip_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+    "retention_days": 90,
+    "expires_at": "2027-02-23T21:28:28Z",
+    "url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45704665610/artifacts/15064821538"
+  },
+  "request_scope": {
+    "season": "2026/27",
+    "start_date": "2026-11-25",
+    "window_days": 7,
+    "competition_slugs": [
+      "eng.1",
+      "fra.1",
+      "por.1",
+      "esp.2",
+      "ita.2",
+      "ger.1",
+      "uefa.champions"
+    ],
+    "competition_count": 7,
+    "requests": 49,
+    "hard_cap": 50
+  },
+  "fixtures": {
+    "count": 72,
+    "unique_provider_event_ids": 72,
+    "by_competition": {
+      "eng.1": 11,
+      "fra.1": 9,
+      "por.1": 9,
+      "esp.2": 11,
+      "ita.2": 14,
+      "ger.1": 9,
+      "uefa.champions": 9
+    }
+  },
+  "status_counts": {
+    "completed": 6,
+    "live": 2,
+    "scheduled": 59,
+    "unknown": 5
+  },
+  "snapshot_diff": {
+    "baseline_flag_in_original_artifact": false,
+    "previous_run_id": 45510064083,
+    "previous_artifact_id": 14974193290,
+    "previous_competition_count": 5,
+    "previous_fixture_count": 59,
+    "current_competition_count": 7,
+    "previous_scope_matches_current": false,
+    "accepted_as_seven_competition_baseline": false,
+    "reported_counts": {
+      "added": 19,
+      "missing_from_current_window": 6,
+      "status_changed": 4,
+      "kickoff_changed": 0,
+      "time_valid_changed": 0,
+      "identity_changed": 0
+    },
+    "missing_rows_are_cancellations": false,
+    "automatic_corrections": 0,
+    "interpretation": "Historical cross-scope comparison only. The prior five-competition snapshot is not a valid seven-competition baseline; the change counts are preserved without being accepted as same-scope change evidence."
+  },
+  "duplicate_validation": {
+    "event_id_guard": "passed",
+    "natural_key_guard": "passed",
+    "duplicate_event_ids_detected": false,
+    "duplicate_natural_keys_detected": false,
+    "explicit_numeric_counts_in_original_artifact": false,
+    "basis": "The adapter raises and fails the collection if either duplicate provider event IDs or duplicate competition/season/home/away/kickoff keys are detected; the successful run therefore passed both guards."
+  },
+  "lifecycle_limitations": {
+    "unknown_rows": 5,
+    "raw_status": "STATUS_SECOND_HALF",
+    "provider_state": "in",
+    "subsequent_parser_fix_pr": 705,
+    "natural_verification_after_fix": "pending",
+    "postponed_observed": false,
+    "cancelled_observed": false,
+    "suspended_observed": false,
+    "delayed_observed": false
+  },
+  "retention": {
+    "normalized_fixture_observations_retained": true,
+    "raw_http_response_bodies_retained": false,
+    "canonical_ingestion": false,
+    "training_use": false,
+    "prediction_use": false,
+    "durable_diagnostics_branch_publication_at_review": "not yet verified; workflow change is pending merge and a later natural scheduled run"
+  },
+  "qualification_scope": "One successful natural quarantine run. Not full-season coverage, lifecycle qualification, independent-source qualification, canonical readiness or model readiness."
+}

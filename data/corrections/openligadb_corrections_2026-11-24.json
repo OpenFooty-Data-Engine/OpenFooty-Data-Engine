@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "source_id": "openligadb",
+  "generated_at_utc": "2026-11-24T20:19:29Z",
+  "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible. This is a private-use operational policy; no third-party dataset is redistributed, and applicable law or binding source restrictions are not overridden.",
+  "correction_semantics": "Corrections populate model_feature_* fields only. Raw kickoff_utc, status, match_is_finished, match_results and score observations remain unchanged. A model_feature_kickoff_utc may differ from raw kickoff_utc only when an authoritative source explicitly changes the scheduled instant. Identity conflicts may set model_feature_status=identity_quarantined without globally remapping provider team IDs.",
+  "corrections": [
+    {
+      "correction_id": "openligadb-86558-official-result",
+      "source_event_id": "86558",
+      "league_shortcut": "pl",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brentford F.C.",
+      "home_score": 2,
+      "away_score": 2,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB raw score is 2-1; the official Premier League match centre confirms 2-2. Retain the provider observation and apply this separately sourced model-feature correction.",
+      "source_urls": [
+        "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86628-official-result",
+      "source_event_id": "86628",
+      "league_shortcut": "pl",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Nottingham Forest",
+      "home_score": 2,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86629-official-result",
+      "source_event_id": "86629",
+      "league_shortcut": "pl",
+      "home_team": "Aston Villa",
+      "away_team": "Sunderland",
+      "home_score": 0,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86630-official-result",
+      "source_event_id": "86630",
+      "league_shortcut": "pl",
+      "home_team": "Brentford F.C.",
+      "away_team": "Everton FC",
+      "home_score": 4,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86631-official-result",
+      "source_event_id": "86631",
+      "league_shortcut": "pl",
+      "home_team": "Chelsea FC",
+      "away_team": "Leeds United",
+      "home_score": 1,
+      "away_score": 4,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86632-official-result",
+      "source_event_id": "86632",
+      "league_shortcut": "pl",
+      "home_team": "Coventry City",
+      "away_team": "Crystal Palace FC",
+      "home_score": 3,
+      "away_score": 2,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86633-official-result",
+      "source_event_id": "86633",
+      "league_shortcut": "pl",
+      "home_team": "Hull City",
+      "away_team": "Brighton & Hove Albion",
+      "home_score": 2,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86634-official-result",
+      "source_event_id": "86634",
+      "league_shortcut": "pl",
+      "home_team": "FC Liverpool",
+      "away_team": "Manchester United FC",
+      "home_score": 4,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86635-official-result",
+      "source_event_id": "86635",
+      "league_shortcut": "pl",
+      "home_team": "Manchester City",
+      "away_team": "Fulham FC",
+      "home_score": 1,
+      "away_score": 1,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86636-official-result",
+      "source_event_id": "86636",
+      "league_shortcut": "pl",
+      "home_team": "Newcastle United FC",
+      "away_team": "FC Arsenal",
+      "home_score": 2,
+      "away_score": 2,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86637-official-result",
+      "source_event_id": "86637",
+      "league_shortcut": "pl",
+      "home_team": "Tottenham Hotspur FC",
+      "away_team": "Ipswich Town",
+      "home_score": 2,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87412-independent-halftime-adjudication",
+      "source_event_id": "87412",
+      "league_shortcut": "ucl",
+      "home_team": "Viking",
+      "away_team": "FC Bayern München",
+      "home_half_time_score": 2,
+      "away_half_time_score": 0,
+      "basis": "The OpenLigaDB payload has conflicting halftime rows (2-0 and 0-0); the DFB match data centre records Viking 3-3 Bayern München (2-0 at halftime). The full-time source score already agrees and is not overwritten.",
+      "source_urls": [
+        "https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/2/2429676"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:HalfTime",
+        "conflicting_duplicate_result_kind:HalfTime"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87778-official-after90-correction",
+      "source_event_id": "87778",
+      "league_shortcut": "uel2026",
+      "home_team": "AZ Alkmaar",
+      "away_team": "Hapoel Beer Scheva",
+      "home_score": 2,
+      "away_score": 1,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "The retained OpenLigaDB payload contains conflicting After90Minutes values 2-1 and 0-0. UEFA's 2026/27 Europa League fixtures/results publication and official Matchday 2 round-up both confirm 2-1. Raw duplicate values remain unchanged.",
+      "source_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica-/"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:After90Minutes",
+        "conflicting_duplicate_result_kind:After90Minutes",
+        "duplicate_result_kind:HalfTime"
+      ],
+      "home_half_time_score": 0,
+      "away_half_time_score": 0
+    },
+    {
+      "correction_id": "openligadb-88290-independent-halftime-adjudication",
+      "source_event_id": "88290",
+      "league_shortcut": "uecl2026",
+      "home_team": "Brighton & Hove Albion F.C.",
+      "away_team": "FK Kauno Žalgiris",
+      "home_half_time_score": 2,
+      "away_half_time_score": 0,
+      "basis": "The OpenLigaDB payload has conflicting halftime rows (2-0 and 0-0). UEFA confirms the 4-0 full-time result and Sky Sports match report states Brighton doubled the lead on the stroke of halftime; the halftime score is 2-0.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
+        "https://www.skysports.com/football/brighton-and-hove-albion-vs-kauno-zalgiris/7574650310034865232"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:HalfTime",
+        "conflicting_duplicate_result_kind:HalfTime"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87865-official-kickoff-change",
+      "source_event_id": "87865",
+      "league_shortcut": "uel2026",
+      "home_team": "NK Celje",
+      "away_team": "Olympiakos Piräus",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "basis": "The official UEFA change-of-kick-off notice sets this fixture to 18:45 CET on 10 December 2026 (17:45 UTC). ESPN's season scoreboard independently agrees. Preserve the provider's raw 20:00 UTC kickoff and apply the corrected instant only to model_feature_kickoff_utc.",
+      "source_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-88321-official-after90-correction",
+      "source_event_id": "88321",
+      "league_shortcut": "uecl2026",
+      "home_team": "Lincoln Red Imps",
+      "away_team": "Hajduk Split",
+      "home_score": 1,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "The OpenLigaDB After90Minutes value conflicts with the official UEFA match result. The official UEFA match page confirms 1-0; ESPN independently agrees. Raw provider observations remain unchanged.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/match/2050355--l-red-imps-vs-hajduk-split/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-88328-official-after90-correction",
+      "source_event_id": "88328",
+      "league_shortcut": "uecl2026",
+      "home_team": "FC Getafe",
+      "away_team": "Brighton & Hove Albion F.C.",
+      "home_score": 0,
+      "away_score": 1,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "The OpenLigaDB After90Minutes value conflicts with the official UEFA match result. The official UEFA match page confirms 0-1; ESPN independently agrees. Raw provider observations remain unchanged.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/match/2050352--getafe-vs-brighton/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87394-team356-identity-quarantine",
+      "source_event_id": "87394",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Feyenoord Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87409-team356-identity-quarantine",
+      "source_event_id": "87409",
+      "league_shortcut": "ucl",
+      "home_team": "Galatasaray Istanbul",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87432-team356-identity-quarantine",
+      "source_event_id": "87432",
+      "league_shortcut": "ucl",
+      "home_team": "Paris St. Germain",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87445-team356-identity-quarantine",
+      "source_event_id": "87445",
+      "league_shortcut": "ucl",
+      "home_team": "FC Barcelona",
+      "away_team": "Aston Villa",
+      "model_feature_status": "identity_quarantined",
+      "basis": "The latest live OpenLigaDB match-detail payload now labels teamId 356 as FC Barcelona (shortName FCB), and the ordered fixture independently matches Barcelona's official UEFA fixture sequence. However, teamId 356 remains assigned to Excelsior Rotterdam in the Eredivisie team catalogue and six other UCL match-detail payloads still show Excelsior. Apply only this match-specific model-feature team-name overlay; keep identity_quarantined until the provider's cross-competition ID semantics are clarified. Do not globally remap teamId 356 or modify raw observations.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171",
+        "https://api.openligadb.de/getmatchdata/87445"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87469-team356-identity-quarantine",
+      "source_event_id": "87469",
+      "league_shortcut": "ucl",
+      "home_team": "Sabah",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87480-team356-identity-quarantine",
+      "source_event_id": "87480",
+      "league_shortcut": "ucl",
+      "home_team": "FC Barcelona",
+      "away_team": "Manchester City",
+      "model_feature_status": "identity_quarantined",
+      "basis": "The latest live OpenLigaDB match-detail payload now labels teamId 356 as FC Barcelona (shortName FCB), and the ordered fixture independently matches Barcelona's official UEFA fixture sequence. However, teamId 356 remains assigned to Excelsior Rotterdam in the Eredivisie team catalogue and six other UCL match-detail payloads still show Excelsior. Apply only this match-specific model-feature team-name overlay; keep identity_quarantined until the provider's cross-competition ID semantics are clarified. Do not globally remap teamId 356 or modify raw observations.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171",
+        "https://api.openligadb.de/getmatchdata/87480"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87508-team356-identity-quarantine",
+      "source_event_id": "87508",
+      "league_shortcut": "ucl",
+      "home_team": "Sporting CP",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87517-team356-identity-quarantine",
+      "source_event_id": "87517",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Como 1907",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85470-laliga-official-kickoff",
+      "source_event_id": "85470",
+      "league_shortcut": "la1",
+      "home_team": "Levante UD",
+      "away_team": "Racing Santander",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85465-laliga-official-kickoff",
+      "source_event_id": "85465",
+      "league_shortcut": "la1",
+      "home_team": "Real Betis",
+      "away_team": "Rayo Vallecano",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85472-laliga-official-kickoff",
+      "source_event_id": "85472",
+      "league_shortcut": "la1",
+      "home_team": "Real Madrid",
+      "away_team": "Deportivo Alaves",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85466-laliga-official-kickoff",
+      "source_event_id": "85466",
+      "league_shortcut": "la1",
+      "home_team": "Celta Vigo",
+      "away_team": "FC Villareal",
+      "kickoff_utc": "2026-11-29T17:30:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85473-laliga-official-kickoff",
+      "source_event_id": "85473",
+      "league_shortcut": "la1",
+      "home_team": "Real Sociedad",
+      "away_team": "FC Sevilla",
+      "kickoff_utc": "2026-11-29T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85469-laliga-official-kickoff",
+      "source_event_id": "85469",
+      "league_shortcut": "la1",
+      "home_team": "Espanyol Barcelona",
+      "away_team": "FC Getafe",
+      "kickoff_utc": "2026-11-30T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85475-laliga-official-kickoff",
+      "source_event_id": "85475",
+      "league_shortcut": "la1",
+      "home_team": "Deportivo Alaves",
+      "away_team": "Espanyol Barcelona",
+      "kickoff_utc": "2026-12-04T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85481-laliga-official-kickoff",
+      "source_event_id": "85481",
+      "league_shortcut": "la1",
+      "home_team": "Racing Santander",
+      "away_team": "Deportivo A Coruña",
+      "kickoff_utc": "2026-12-05T13:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85482-laliga-official-kickoff",
+      "source_event_id": "85482",
+      "league_shortcut": "la1",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Levante UD",
+      "kickoff_utc": "2026-12-05T15:15:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85484-laliga-official-kickoff",
+      "source_event_id": "85484",
+      "league_shortcut": "la1",
+      "home_team": "FC Villareal",
+      "away_team": "Real Sociedad",
+      "kickoff_utc": "2026-12-05T17:30:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85486-laliga-md16-official-kickoff",
+      "source_event_id": "85486",
+      "league_shortcut": "la1",
+      "home_team": "Real Betis",
+      "away_team": "Racing Santander",
+      "kickoff_utc": "2026-12-12T20:00:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-real-betis-r-racing-club-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85488-laliga-md16-official-kickoff",
+      "source_event_id": "85488",
+      "league_shortcut": "la1",
+      "home_team": "Elche CF",
+      "away_team": "FC Sevilla",
+      "kickoff_utc": "2026-12-11T20:00:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-elche-cf-sevilla-fc-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85489-laliga-md16-official-kickoff",
+      "source_event_id": "85489",
+      "league_shortcut": "la1",
+      "home_team": "Espanyol Barcelona",
+      "away_team": "Celta Vigo",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-rcd-espanyol-de-barcelona-rc-celta-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85490-laliga-md16-official-kickoff",
+      "source_event_id": "85490",
+      "league_shortcut": "la1",
+      "home_team": "Levante UD",
+      "away_team": "Deportivo Alaves",
+      "kickoff_utc": "2026-12-12T13:00:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-levante-ud-deportivo-alaves-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85493-laliga-md16-official-kickoff",
+      "source_event_id": "85493",
+      "league_shortcut": "la1",
+      "home_team": "Real Sociedad",
+      "away_team": "FC Getafe",
+      "kickoff_utc": "2026-12-13T17:30:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-real-sociedad-getafe-cf-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85494-laliga-md16-official-kickoff",
+      "source_event_id": "85494",
+      "league_shortcut": "la1",
+      "home_team": "FC Villareal",
+      "away_team": "Rayo Vallecano",
+      "kickoff_utc": "2026-12-12T15:15:00Z",
+      "basis": "The official LALIGA Matchday 16 match-centre page publishes this scheduled kickoff time. The en-US LALIGA match-centre display is calibrated against the official en-GB results listing (which agrees with GMT/UTC times) and Spanish-local pages, which display one hour later in CET. Apply this exact scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-villarreal-cf-rayo-vallecano-16",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85563-laliga-md23-advanced-official-kickoff",
+      "source_event_id": "85563",
+      "league_shortcut": "la1",
+      "home_team": "Real Sociedad",
+      "away_team": "Real Madrid",
+      "kickoff_utc": "2026-12-02T18:00:00Z",
+      "basis": "Official LALIGA English-GB Matchday 23 results page displays Real Sociedad–Real Madrid at 18:00 and Barcelona–Atlético at 20:30 on 2 December. The official Spanish LALIGA advance notice displays 19:00 and 21:30 respectively. The prior Matchday 13 cross-locale audit calibrated the English-GB results listing to GMT/UTC and Spanish-local pages to CET (+1 hour); on 2 December GMT is UTC. Therefore event 85563's exact kickoff is 18:00 UTC. Real Madrid's official schedule independently lists 19:00, and its 24 November 21:00 Real Madrid–PSV display matches UEFA's official 21:00 CET schedule. Preserve the raw OpenLigaDB 2027-02-07T14:30:00Z timestamp; correct only model_feature_kickoff_utc.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23",
+        "https://www.laliga.com/es-US/noticias/horarios-de-los-partidos-adelantados-de-la-jornada-23-de-laliga-ea-sports",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results",
+        "https://www.realmadrid.com/en-US/schedule?filter-football=&filter-basketball=",
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.fcbarcelona.com/en/football/first-team/schedule"
+      ]
+    },
+    {
+      "correction_id": "openligadb-83298-bundesliga-official-kickoff",
+      "source_event_id": "83298",
+      "league_shortcut": "bl1",
+      "home_team": "FC Schalke 04",
+      "away_team": "SV Werder Bremen",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "basis": "The official DFB Datencenter Matchday 16 page lists FC Schalke 04–SV Werder Bremen on Thursday 14 January 2027 at 20:30 Germany local time. DFB states kickoff times correspond to the time currently valid in Germany (CET or CEST depending on season); 14 January is CET (UTC+01:00), so the exact UTC instant is 2027-01-14T19:30:00Z. The OpenLigaDB event 83298 currently reports raw matchDateTime=2027-01-13T20:30:00, timeZoneID=W. Europe Standard Time and raw matchDateTimeUTC=2027-01-13T19:30:00Z, one day early. Correct only the model-feature kickoff; preserve the raw provider observation.",
+      "source_urls": [
+        "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/16",
+        "https://datencenter.dfb.de/",
+        "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16/fc-schalke-04-vs-sv-werder-bremen/liveticker",
+        "https://api.openligadb.de/getmatchdata/83298",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52026XC01660"
+      ]
+    }
+  ]
+}

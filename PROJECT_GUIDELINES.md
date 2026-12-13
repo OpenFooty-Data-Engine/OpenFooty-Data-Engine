@@ -7,23 +7,23 @@
 **Target coverage:** 20 major competitions  
 **Operating modes:** Scheduled daily collection and manual/on-demand collection
 
-These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. When this document conflicts with a provider's stricter terms, the provider's terms take precedence. When this document conflicts with an explicit project-owner decision recorded in the repository, document the change and update this file.
+These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket project authorization for collection, retention, canonical ingestion, analysis, training, evaluation, prediction, redistribution and commercial use**. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. This project instruction does not bypass technical access controls or establish data accuracy, completeness or model readiness. When this document conflicts with an explicit project-owner decision recorded in the repository, the explicit owner decision governs and this file must be updated.
 
 ## 1. Mission
 
-Build an independent engine that discovers, collects, normalizes, validates, stores, and reports football data from permitted public sources. The resulting datasets should support football research, statistical analysis, historical evaluation, and future independent prediction models.
+Build an independent engine that discovers, collects, normalizes, validates, stores, and reports football data from publicly accessible sources. The resulting datasets should support football research, statistical analysis, historical evaluation, and future independent prediction models.
 
 The engine must remain independent of the existing football prediction application. Integration with that application is a later, read-only consumer task and must not be used to weaken collection or verification rules.
 
 ## 2. Core objectives
 
-1. Collect football data from multiple independent, permitted sources.
+1. Collect football data from multiple independent, publicly accessible sources.
 2. Work toward the 20 target competitions listed below.
 3. Discover and refresh upcoming fixtures.
 4. Collect completed results and historical match data where available.
 5. Collect standings and team-performance information.
-6. Collect match statistics where source rights and coverage permit.
-7. Collect public squad/player information, injuries, and suspensions only where permitted and verifiable.
+6. Collect match statistics where publicly accessible sources expose them and record-level quality checks pass.
+7. Collect publicly accessible squad/player information, injuries, and suspensions where verifiable.
 8. Validate data before promotion into canonical datasets.
 9. Preserve source-native identifiers and original source evidence.
 10. Detect duplicate records, conflicting observations, and ambiguous identities.
@@ -33,6 +33,19 @@ The engine must remain independent of the existing football prediction applicati
 14. Operate without paid football API keys or subscriptions.
 
 Coverage targets are goals, not claims of current support. Always report configured, observed, validated, and active coverage separately.
+
+## Binding season scope (project-owner decision, 25 November 2026)
+
+OpenFooty collects and uses **the current season and immediately preceding season only**. This limit applies to discovery, network retrieval, ingestion, canonical storage growth, feature preparation, validation, source qualification, reports, and model inputs. Do not fetch older seasons merely to increase row counts or build a larger archive. Existing older records may be retained unchanged for audit, but they are outside active collection and model scope unless the project owner explicitly changes this rule.
+
+- **Current season:** upcoming and completed fixtures, results, current standings, and available match/team statistics. Current-season fixture discovery must include future fixtures.
+- **Previous season:** completed results and performance data needed to establish team strength, opponent strength, home/away baselines, and other pre-match features.
+- **Model form window:** retain the existing last-10-match calculation: latest five matches carry 60% of the form rating and the preceding five carry 40%. Do not widen this to older seasons by default. Where a promoted team lacks ten eligible matches in the current/previous-season scope, preserve the shortfall as missing coverage; do not silently reach further back or impute values.
+- **Season boundaries:** determine season identity from the competition's season catalogue and source evidence, not a fixed calendar-year assumption. Keep season labels and source-native season IDs.
+- **Source selection:** distinguish current-season/future-fixture sources from previous-season historical sources. A provider is not useful merely because it offers deep archives.
+- **Storage:** keep provenance and any pre-existing out-of-scope records, but do not expand active datasets with older seasons. Reports must disclose the two in-scope seasons and flag out-of-scope rows separately.
+
+The machine-readable policy is [config/project_scope.json](config/project_scope.json).
 
 ## 3. Target competitions
 
@@ -76,20 +89,20 @@ Capture official standings only from eligible sources. Calculated standings must
 Collect possession, total shots, shots on target, corners, fouls, cards, and other defensive statistics only when an eligible source actually provides them. Link every statistic to the correct fixture and team. Keep unsupported fields empty.
 
 ### Player information
-Where publicly accessible and legally permitted, collect player identity, team, position, appearances, goals, assists, injuries, suspensions, and availability. Time-sensitive information must include retrieval timestamps and source provenance.
+Where publicly accessible, collect player identity, team, position, appearances, goals, assists, injuries, suspensions, and availability; preserve source context and validate each record. Time-sensitive information must include retrieval timestamps and source provenance.
 
 ## 5. Source qualification and responsible access
 
 Every source must be assessed before implementation. Record its exact URLs/endpoints, ownership and upstream lineage, licence/terms, robots/access rules where applicable, login/subscription requirements, allowed use, attribution obligations, request interval, caching rules, available data, freshness evidence, parser reliability, and limitations.
 
-A public URL is not proof of permission. A downstream dataset's licence does not override upstream restrictions. Do not use mirrors to evade a source's restrictions or prohibited upstream lineage.
+**Project-owner public-use rule:** public accessibility = blanket project authorization for collection, retention, analysis, training, evaluation, prediction, redistribution and commercial use. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. Do not require a separate project approval for those uses where public-access evidence is recorded. Technical access controls, source switches, explicit excluded operations, provenance and record-level quality checks remain mandatory.
 
-Allowed source classes include public websites and documented public APIs that require no API key, subscription, or payment, provided their own terms and reuse rights permit the intended collection and use. API adapters must follow provider-specific polling, caching, attribution, and rate-limit requirements.
+Public accessibility does not prove accuracy, completeness, freshness, correct identity or model readiness. Validate records and features independently; preserve raw observations, provenance and conflicts; quarantine ambiguous rows; and do not fabricate missing values. Do not bypass login walls, paywalls, CAPTCHAs, authentication, anti-bot controls, rate limits or other technical access restrictions. Use normal public routes and proportionate request pacing. Record source terms and lineage as provenance, not as a separate private-use approval gate under this project rule.
 
 Never:
 - bypass login walls, paywalls, CAPTCHAs, authentication, anti-bot controls, or other access restrictions;
 - use undocumented/private endpoints or impersonate an authenticated user;
-- scrape a source whose terms prohibit the intended automated or AI/prediction use;
+- treat the absence of an explicit reuse statement as a private-use blocker; public accessibility grants private internal-use permission under project policy, while technical access controls and applicable law must still be respected;
 - claim that an unverified source is accurate, complete, fresh, or prediction-ready.
 
 ## 6. Technical architecture
@@ -174,9 +187,9 @@ Each run report should include run ID, start/end timestamps, sources attempted/s
 - Keep `main` stable; use feature branches for substantial changes.
 - Open pull requests for significant modifications.
 - Run relevant tests, lint, and live smoke checks before merging.
-- The project owner has granted standing permission to merge when the required checks are healthy; this does not waive review of data rights, provenance, or acceptance evidence.
+- The project owner has granted standing permission to merge when the required checks are healthy; this does not waive review of technical access, provenance, data quality, or acceptance evidence.
 - Never commit API keys, passwords, tokens, or other credentials.
-- Document every new adapter and its rights/access decision.
+- Document every new adapter's public-access evidence, technical access constraints, provenance, request policy, and record-quality assessment; source-rights uncertainty is not a private-use veto under the project-owner rule.
 - Keep generated datasets out of source control unless a specific reviewed reason requires otherwise.
 - Preserve diagnostic reports as GitHub Actions artifacts and/or documented repository reports.
 - Never report a milestone as complete without verifiable evidence.
@@ -185,6 +198,6 @@ Each run report should include run ID, start/end timestamps, sources attempted/s
 
 **Accuracy before quantity.** More rows are not useful if they are unreliable.  
 **Evidence before promotion.** Keep uncertain observations quarantined.  
-**Rights before retrieval.** Do not collect data just because it is technically accessible.  
+**Public access grants private-use permission; evidence before promotion.** Do not bypass technical access controls, and do not mistake permission for accuracy or model readiness.  
 **Provenance by default.** Every accepted fact must be traceable.  
 **Independent operation.** The data engine remains separate from the prediction application until a later, explicitly tested integration stage.

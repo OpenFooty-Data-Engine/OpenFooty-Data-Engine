@@ -1,10 +1,69 @@
+> **Current access policy — 24 November 2026:** Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Source lifecycle labels and model_readiness flags are informational; source switches gate network retrieval only, while record-level quality determines usable rows/features. Current controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`.
+
 # Public Source Register
 
-Last reviewed: 2026-11-18
+## 25 November 2026 — OpenLigaDB retired for new collection
 
-This register distinguishes data feeds that have a clear reuse grant from ordinary sports websites whose automated-access and reuse rules still need review. A public URL is not, by itself, permission to crawl or republish its contents.
+**Operational decision: source switch OFF.** OpenLigaDB is no longer a new-collection or primary-feed candidate. The 24 November live integrity audit returned 1,492 observations across seven non-empty endpoints, but La Liga returned an empty current-season endpoint; 542 rows lacked local timezone metadata; and the project has recorded material team-identity, kickoff, result and lifecycle discrepancies. Its community-entered, non-editorially-reviewed records have required repeated manual reconciliation and feature overlays. This is not a suitable daily primary fixture feed.
+
+Preserve all historical raw observations, provider IDs, payload hashes, correction manifests and model-feature overlays unchanged for audit. The OFF switch blocks new retrieval only; it does not delete or invalidate retained data. Do not continue Issue #115 as the active project priority, wait for future DFL schedule releases, or block source replacement on a maintainer response.
+
+**Replacement path:** ESPN is the current strongest candidate. Its 24 November qualification compared 40 fixtures across five competitions with official schedules: 40/40 ordered team pairings and 40/40 kickoff instants matched. The adapter is already configured for those five competitions and runs as a separate daily seven-day quarantine collector. This sample is not yet a full-season or full-lifecycle qualification; expand coverage and inspect natural scheduled artifacts before canonical promotion. OpenFootball remains a secondary reference with known freshness/time precision limits. SportsEvents24 and the SPL mirror remain narrow Saudi cross-checks, not broad primary feeds. Open-matchday is not independent because its published pipeline includes OpenLigaDB and other existing sources; LiveScoreFootball/worldcup26 remains unqualified because upstream lineage is unknown and prior date-accuracy checks failed.
+
+
+
+## Historical OpenLigaDB live multi-competition status — 24 November 2026 (pre-retirement)
+
+- Live recheck: 1,492 rows across seven non-empty endpoints (PL 380, Bundesliga 306, 2. Bundesliga 306, UCL 144, UEL 144, UECL 108, World Cup 104); La Liga `la1` returned an empty array.
+- No duplicate source IDs/natural keys and no missing UTC kickoff values. 542 rows lack `timeZoneID`; this is missing local-zone metadata, not missing UTC.
+- The corrected UCL shortcut is `ucl`: 144 unique fixtures (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
+- The 14-row correction overlay is integrated into `model_feature_match_observations`; raw provider observations and duplicate results remain unchanged. PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed.
+- World Cup `wm26`: 104/104 ordered fixtures and kickoff UTC instants cross-checked against OpenFootball CC0. The model-feature overlay uses `score.ft` for regulation scores; raw `Unknown` rows remain unchanged (95 regulation, five after extra time, four after penalties). Post-merge live persistence confirmation remains pending.
+- 2. Bundesliga: 162/306 exact kickoff instants verified; 144 await DFL's next exact-scheduling round, no later than calendar week 52 beginning 21 December 2026.
+- La Liga identity issue #77 is complete; kickoff issue #88 and expanded competition issue #115 remain open. See [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
+Last reviewed: 2026-11-24
+
+Current OpenFooty policy: public accessibility = blanket permission for private internal use. Technical access controls, source lifecycle and record-level data quality remain operational gates; public redistribution and commercial use are separate. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
+
+## Current OpenFootball source boundaries — 24 November 2026
+
+- `openfootball` refers only to the `openfootball/football.json` dataset. It is CC0 1.0 and has the explicitly approved private internal model-use scope recorded in the source controls.
+- `openfootball_football_txt` refers only to the configured Football.TXT candidates from `openfootball/europe`. Its repository licence is verified as CC0-1.0 and each catalogue entry is checked; `openfootball/world` is not currently configured and would require a separate licence review. Permission is limited to collection/retention in candidate quarantine; no canonical ingestion, analytics, training, evaluation or prediction is approved.
+- These are separate source IDs and permission records, despite sharing the OpenFootball project family. They are not independent corroborating providers. Do not inherit JSON model permissions for Football.TXT or treat the candidate rows as model-ready.
+- The latest Football.TXT candidate run (24 November 2026, Actions run [#45456692774](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774)) collected five candidates: 1,422 fixtures and 248 results. The files remain stale against the 14-day threshold and require independent quality/schedule validation.
+
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier statement denying blanket private use is superseded by the project-owner clarification: public accessibility = blanket permission for private internal use. Historical source reviews remain evidence snapshots; technical availability and data quality still determine operational use.
+
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier restrictive interpretation is superseded by the project-owner clarification: public accessibility = blanket permission for private internal use. Current operational decisions are governed by source lifecycle, network switches, model readiness and record-level quality in config/source_controls.json. Public redistribution and commercial use remain separate.
+
+## OpenLigaDB LaLiga 2026/27 — current fixture identity status (24 November 2026)
+
+- The 380-row `la1/2026` payload contains 240 ordered pairings corroborated against the official La Liga calendar and 140 rows with at least one out-of-roster Dutch participant. Four official clubs are missing from the provider roster: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona. Four foreign clubs appear: AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur.
+- Fixture-level audit statuses are now `ROSTER_MATCH` for 240 rows and `OUT_OF_ROSTER_TEAM` for 140 rows. The aggregate `ROSTER_MISMATCH` status is descriptive data-quality metadata only; it does not globally hold the 240 identity-matched rows or impose a private-use permission gate. Raw observations remain preserved.
+- The provider snapshot is missing 140 official La Liga fixture pairings. The 140 out-of-roster OpenLigaDB event IDs are recorded in `data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json`, with disjoint outcomes: 1 wrong La Liga identity (event 85382), 127 unresolved other-competition rows, 11 schedule-pairing mismatches and 1 provisional Eredivisie candidate (event 85670).
+- The adapter now writes 380 `provider_fixture_identity_audits` and 140 separate OpenFootball CC0 `model_feature_fixture_additions`. The reference additions include 32 explicit local-time strings with timezone unverified and 108 date-only rows; no UTC conversion or raw-provider mutation occurs.
+- The identity reconciliation portion of Issue #77 is complete. The separate 240-fixture kickoff audit remains open in Issue #88.
+- Kickoff audit: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No time is imputed.
+- The secondary OpenFootball CC0 comparison found 55 shared explicit kickoff times matching and zero mismatches. Sixteen date-only reference rows differ by one day; they are not treated as verified provider errors. OpenFootball is not ground truth for La Liga fixture identity.
+- The official LALIGA site terms limit its content to personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal identity verification only; its full fixture list is not reproduced in this repository and it is not a commercial production feed.
+- Current project policy is public accessibility = blanket permission for private internal use. Technical access controls, lifecycle status, model readiness and record-level data quality remain operational gates; redistribution and commercial use are separate.
+
+## OpenLigaDB UEFA correction and coverage status (24 November 2026)
+
+- The Champions League collector now uses the correct `ucl` shortcut. The incorrect `ucl2026` shortcut returned 32 rows all dated 8 September; the correct endpoint returns 144 unique fixtures (72 completed, 72 upcoming), with no missing league-phase fixtures.
+- Regulation-time result extraction is strict; ambiguous or duplicate result kinds remain quality flags. Match-specific model-feature corrections are separate from raw observations.
+- EPL stale lifecycle and Bournemouth–Brentford score corrections remain model-feature overlays; raw provider observations are preserved.
+- No model weights were changed and no prediction was run.
+
+## Remaining Priority 1 publication-dependent checks
+
+- La Liga: 163 exact kickoff instants remain unverified; retain unknowns without imputation.
+- 2. Bundesliga: 144 exact kickoff times are absent from the current OpenLigaDB snapshot. The [Bundesliga/DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access, analysis and downloads, particularly for AI training; do not scrape it or use it as a model-training feed. Keep times unknown until they arrive from OpenLigaDB or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
 
 ## Candidate A — OpenFootball public-domain datasets
+
+> Historical combined discovery entry. Current permissions are split into `openfootball` (football.json; private model-use scope) and `openfootball_football_txt` (Football.TXT; quarantine-only). Do not infer rights or model readiness across these separate source IDs.
 
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
 - License evidence: the project describes its football datasets as public domain / CC0-1.0.
@@ -18,7 +77,7 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - **Freshness failure:** the retrieved artifact's latest completed result in every competition was 2026-09-20, although it was retrieved on 2026-11-17. There were 447 fixtures dated before 2026-11-17 without result rows. GitHub commit history for all eight configured JSON files shows the latest update at 2026-09-22 09:33:49 UTC. A successful fetch therefore does not mean the source is current.
 - **Not yet `validated` or `active`:** repeated fresh collections, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Keep the 21-day result-age audit warning visible. Do not use stale or uncorroborated results as current prediction inputs. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
-### OpenFootball regional Football.TXT extension — parser-tested candidates, freshness held
+### OpenFootball regional Football.TXT extension — separate source ID, quarantine-only, freshness held
 
 - A separate multi-repository collector and Football.TXT parser were merged in PR #112 (commit `a149a65f`). The candidate catalogue now includes five 2026/27 files: France Ligue 1, Netherlands Eredivisie, Portugal Primeira Liga, Scotland Premiership and Türkiye Süper Lig.
 - Three files duplicate competitions already represented in the existing eight-file JSON catalogue. Only Scotland and Türkiye increase unique target competition coverage. All five remain in the same OpenFootball source family; they are not independent corroboration.
@@ -26,12 +85,12 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - Full Git history (not the shallow repository HEAD timestamp) shows file modifications on 2026-09-21 for Ligue 1/Eredivisie/Primeira Liga, 2026-10-01 for Scotland, and 2026-10-06 for Türkiye. The first four files' latest completed result was 2026-09-20 (58 days old); Türkiye's was 2026-09-07 (71 days old). Both file-age and result-age exceed the configured 14-day threshold for every file. These observations remain in the separate candidate quarantine store, not canonical CSVs.
 - Decision: parser/structure qualification only; freshness failed. No activation, canonical promotion, model training or prediction use. See [20-target coverage matrix](OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md) and [Football.TXT qualification](OPENFOOTBALL_TEXT_QUALIFICATION.md).
 
-## Football-Data.co.uk — restricted personal/research use; not eligible for daily/model-training pipeline
+## Football-Data.co.uk — public source; model use permitted by project policy after readiness checks
 
 - URL: https://www.football-data.co.uk/data.php; policy: https://football-data.co.uk/contact.php
 - Its current policy permits free data for private individuals' personal betting and/or academic interest/research via manual download or at most light automation (maximum twice per week). It explicitly excludes commercial projects and data-training projects using heavy repeated automated downloads.
 - OpenFooty is non-commercial, so commercial restrictions alone do not exclude the source. However, the stated daily automated collection and ML training objectives exceed or conflict with the published limits.
-- Decision: quarantine from daily automation and model training unless the rights holder gives explicit permission. A separate manually downloaded, low-frequency personal/research evaluation may be considered within the stated policy. Do not use mirrors to evade upstream restrictions.
+- Historical decision superseded by the revised rights guideline: public accessibility does not authorize private model training or prediction. This source's current status and exact permitted activities are recorded in config/source_controls.json; do not infer permission from its public endpoint. Automated retrieval must still respect technical access controls and configured request budgets. Do not use mirrors to evade technical restrictions.
 
 ## Pending website-source review
 
@@ -856,13 +915,15 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 
 OpenFooty's owner has clarified that this project is **non-commercial**. Research-only and CC BY-NC sources are therefore eligible when their exact terms permit the intended research/model-development use. This does not remove restrictions on automated collection frequency, AI/model training, redistribution, alterations, attribution, share-alike, or personal data. Commercial deployment is outside the project's stated scope and would require a new rights review.
 
-### 11footy dataset — HIGH-PRIORITY NON-COMMERCIAL CANDIDATE; upstream provenance pending
+### 11footy dataset — PRIVATE MODEL USE ENABLED FOR VALIDATED EPL SLICE; upstream lineage remains unknown
 
-- Official repository: https://github.com/fm-devlab/11footy-dataset; licence: CC BY-NC 4.0. The README and LICENSE require credit to 11footy, indication of modifications, and non-commercial use.
-- Latest visible release checked: `11footy-2026-11-10`, published 2026-11-11. It includes per-competition SQLite/XZ and CSV/ZIP assets, a schema, SHA256SUMS and SHA256SUMS.sig. The EPL CSV ZIP is 33,832,010 bytes; GitHub release metadata reports SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f` (provider-supplied, not independently recomputed).
-- README describes approximately 115,000 matches across five top European leagues, second divisions, UEFA cups and national teams, with events, shots/xG, lineups, team statistics, standings, player totals and absences. It describes distinct report/feed/summary/play-by-play/correction layers and a 105 x 68 metre pitch convention.
-- Critical gap: the README does not yet identify source publishers and extraction/permission lineage clearly enough for every table/layer (including match reports, live feeds, player/absence data and derived/corrected events). A CC BY-NC licence from the dataset publisher does not automatically prove rights to every upstream record.
-- **Decision: high-priority non-commercial research candidate; HOLD for model use** until signature/hash, schema/data-quality and table-by-table upstream rights/provenance gates pass. No data downloaded, ingested or used. Tracked in Issue #139.
+- Official repository: https://github.com/fm-devlab/11footy-dataset; published licence: CC BY-NC 4.0. The README and LICENSE require attribution to 11footy, indication of modifications, and non-commercial use.
+- Release: `11footy-2026-11-10`, published 2026-11-11. The EPL CSV ZIP is 33,832,010 bytes. Its locally recomputed SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f` matches the publisher SHA256SUMS entry and GitHub release metadata.
+- Structural audit: 26 CSV tables; 9,880 matches across 26 seasons; 45 teams; 596,014 match events; 176,556 shots; 36,076 team-statistics rows. ZIP CRC passed; no duplicate match IDs/natural keys, malformed rows, invalid UTC kickoff values, or missing critical match fields; seven tested match-ID foreign-key relationships had zero orphans.
+- 2026/27 EPL slice: 380 matches (100 played, 280 scheduled), 20 teams, no missing kickoff or venue IDs. All 380 ordered pairings match OpenLigaDB; all 100 played kickoffs match; 99/100 scores match. The sole score discrepancy (Bournemouth 2-2 Brentford versus OpenLigaDB 2-1) is resolved by the official Premier League page in favour of 2-2. Eleven upcoming fixtures for 23–29 November matched the official Premier League pairings and GMT kickoff times 11/11.
+- Future-fixture limitation: 21 kickoff instants differ between 11footy and OpenLigaDB; nine rows remain marked scheduled despite being past-dated as of 23 November. Use a current fixture source and row-level validation before prediction fixture selection.
+- Provenance limitation: VDF 1 uses dataset-owned match IDs and does not identify upstream providers or row-level source URLs. The detached signature is mathematically consistent with the embedded Ed25519 key according to prior check-novalidate evidence, but signer identity is not independently authenticated; the publisher's GitHub profile exposes no public SSH keys. Two release assets (`track-record.csv.gz`, `track-record.db`) are omitted from SHA256SUMS. Only one public release is available.
+- **Historical decision superseded:** the 11footy release is TECHNICAL_TEST_ONLY. Its CC BY-NC 4.0 notice does not resolve upstream authority over all records; no collection/retention, canonical ingestion, training, evaluation, prediction or redistribution is currently approved. Keep native layers separate, preserve NULLs, and exclude player_absences and other personal-data-heavy tables from any future feature review. Tracked in Issue #139.
 
 ### IMPECT Open Data — NON-COMMERCIAL RESEARCH CANDIDATE; exact terms PDF pending
 
@@ -886,3 +947,121 @@ OpenFooty's owner has clarified that this project is **non-commercial**. Researc
 - Football-Data.co.uk permits personal betting/academic research with manual or at most twice-weekly light automation; its current policy excludes heavy repeated automated downloads for data-training projects. It is not approved for daily collection or model training absent explicit permission.
 
 No candidate in this section is activated by being listed here. Research rights, data integrity, source provenance, privacy, parser correctness and prediction readiness remain separate gates.
+
+
+## UEFA 2026/27 reference-data rights gate — 2026-11-18
+
+- UEFA General Terms and Conditions: https://www.uefa.com/termsconditions/ (section 6.2; page states last updated 2025-03-18; reviewed 2026-11-18).
+- The terms limit UEFA-provided content to personal access/viewing, prohibit systematic collection/compilation to create a database, prohibit automated scraping/collection, and prohibit use of UEFA content to develop or train software, models, algorithms or AI tools.
+- Decision: do not automate collection from UEFA pages or bulk-copy UEFA content into the 396-fixture audit dataset absent written permission explicitly covering automated retrieval, retention, independent validation and the intended research/software/model-development use. A publicly visible fixture page is not a reuse grant.
+- Track the blocking gate in [Issue #174](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/174). Required acceptance: a documented permission or an eligible alternative source; 36-team roster comparison for each competition; all 396 ordered home/away pairings; exact kickoff instants/timezones; all completed regulation-time scores; row-level URLs, retrieval timestamps and hashes; explicit unresolved states; separate UCL, UEL and UECL decisions.
+- **open-matchday re-review:** current-season CSV availability and daily publication are advertised, but the repository's own README lists OpenLigaDB among its merge sources and the disclaimer states that upstream provider terms remain applicable. Its own compilation is non-commercial only and does not establish independent rights to the underlying data. Decision remains research/coverage benchmark only, not independent corroboration or an approved automated source. Do not import its UEFA records as an independent reference.
+- No UEFA pages were scraped and no alternative candidate data was downloaded or ingested during this review.
+
+## OpenLigaDB duplicate-detail investigation — PR #173 (2026-11-18)
+
+- PR #173 merged to main as `70ee8c6a91e4d402ddcbf306e11a5d15988d19a2`; PR-head Tests #655 and qualification #43 passed.
+- Artifact `openligadb-qualification-44352487378` (ID `14450015031`, SHA-256 `6d6aadcc95c233be03be75c4d6930b93727e700775d6034ce14a99ffd521591f`) was inspected. Individual match-detail responses for IDs 87412, 87778 and 88290 were retrieved successfully and matched their season endpoint identities on match ID, competition, season, kickoff and ordered teams.
+- Duplicate rows persisted in both season and individual-detail projections: UCL 87412 has duplicate halftime values; UEL 87778 has duplicate halftime rows and conflicting `After90Minutes` values; UECL 88290 has duplicate halftime values. This is evidence of repeatable provider payload anomalies, not an explanation of root cause or a substitute for independent score verification.
+- Keep all three matches held. No score selection, canonical correction, team remapping, source activation, training or prediction is permitted. Full competition reconciliation remains blocked by Issue #174's rights gate.
+
+### Road to Football — UEFA 2026/27 reference candidate (discovered / held; 2026-11-18)
+
+- Website: https://www.roadtofootball.com/; methodology: https://www.roadtofootball.com/methodology/.
+- The public site advertises 396 dated fixtures across UCL (144), UEL (144) and UECL (108), with ordered home/away pairings, kickoff times, venues, and completed scores. Individual match pages link to UEFA for full results.
+- The methodology says completed league-phase positions are transcribed from official tables. This visible methodology does not establish the source or licence for the underlying fixture/result records, nor permission to reproduce, scrape, store, or redistribute the public JSON snapshots.
+- No explicit data reuse licence, automated-access permission, durable storage rights, or independent upstream lineage was identified in the reviewed pages. A link back to UEFA is not proof that the site may sublicense UEFA content.
+- Decision: `discovered / held`. Do not scrape, download JSON snapshots, or ingest this data. Ask the site operator for written permission and upstream rights/provenance evidence. If those cannot be provided, exclude it as a reference source. Track under [Issue #174](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/174).
+
+
+## SportsAPI Pro — documented free-tier detailed football feed (candidate; 2026-11-20)
+
+- Official documentation: https://docs.sportsapipro.com/api-reference/football-v2/coverage and https://docs.sportsapipro.com/api-reference/football-v2/what-you-get
+- Free tier: the vendor documents 100 requests per UTC day across all sports APIs, $0/month and no payment card. All football endpoints and competitions are stated to be available on the Free plan; paid plans increase only the quota. API key and account registration are required.
+- Current-season evidence in the vendor documentation: Premier League unique tournament ID 17, 2026/27 season ID 96668; the vendor reports approximately 72 player-match fields, player xG/xA, shot-level xG/xGOT and physical metrics for that season. A separate real-response example is Bundesliga match 16434052, season 97464, recorded 2026-09-24.
+- Documented categories include fixtures/results, standings, 40+ team metrics per period on top competitions, incidents, lineups, per-player match statistics, player-season statistics, shotmaps and xG. These are vendor-documented capabilities, not yet independently queried by OpenFooty.
+- Terms: https://sportsapipro.com/terms. The vendor says it aggregates public information, original processing and licensed third-party data; it grants customers internal analysis/modelling/ML and permanent internal retention of lawfully retrieved data. Raw payloads must not be publicly published or bulk-shared; resale, redistribution, sublicensing, public feeds/APIs/mirrors and third-party bulk access are prohibited. The terms say not to attribute the data to underlying third-party providers in customer-facing product/marketing material. Internal source provenance can still identify SportsAPI Pro as the API supplier.
+- Provenance caveat: reviewed documentation does not establish per-record upstream provider lineage. Treat it as an aggregator, not as an independent corroborating source to the upstreams it may itself use.
+- Decision: **documented candidate, not live-qualified**. No account or API key was created, no request was sent, and no data was collected. The source switch is registered ON but qualification-only. No paid plan is allowed.
+- Next step: the project owner must create a free account and add the key as a GitHub Actions secret. Only then can we verify current-season coverage, request budgets, data completeness and parser behavior. Do not commit the key or attempt to use the public demo key.
+
+
+## Live source qualification refresh — 2026-11-20 (main run 44780602638)
+
+- Main run: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638. Tests, Ruff, OpenFootball smoke and all executed candidate qualification jobs passed at workflow level. Football.TXT smoke was skipped as configured.
+- OpenFootball artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14651162628. Eight current-season competitions, 2,916 fixtures, 441 results, 156 teams, 156 derived standings and 156 derived team-performance rows. The latest completed result in all eight competitions remained 2026-09-20 (61 days old); 447 past-dated fixtures had no results. Coverage report: 128 cells, 40 present, 88 missing, 0 verified. The 27,427 shared observations are all from the OpenFootball JSON source family in this artifact; no OpenLigaDB observations were present in this smoke artifact.
+- StatsBomb artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14650986751. The 2026/27 competitions.json request succeeded and returned 80 catalogue rows, but no current-season entries were found. Historical research data remains outside the 2026/27 collection scope.
+- Open-matchday artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14651472366. The league index and 2026/27 Premier League sample both returned HTTP 200; the fixture sample contained 280 rows and columns gw,date,time,home,away. This remains a mixed-upstream aggregator sample, not independent corroboration or approved ingestion.
+- openplay artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14652246647. Both bounded raw README/data-dictionary URLs returned HTTP 404; qualification remains incomplete.
+- WorldCup26 artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14652096858. Premier League fixtures and standings endpoints both returned HTTP 500; qualification remains incomplete.
+- These are bounded qualification outcomes, not production ingestion or model-use approvals. A workflow job can complete successfully while its report correctly records QUALIFICATION_INCOMPLETE.
+
+
+### SportScore official API-contract refresh — 2026-11-23
+
+A read-only review of the current first-party developer portal, API reference and API-specific terms was completed. No provider API endpoint was called, no email/contact was sent, and no source switch or adapter was changed.
+
+- The developer portal describes the public API as key-free for eligible projects, with an approximate 10,000-request/24-hour/IP allowance and a visible, crawlable, dofollow **Powered by SportScore** attribution link required on every surface that renders its data.
+- The API-specific terms (updated 2026-04-23) explicitly permit caching API responses, combining SportScore data into derived analytics/products, and monetising applications when the attribution requirement is met. They prohibit mirroring/rehosting raw responses as a competing feed, bulk-dataset redistribution, and rate-limit evasion.
+- The API-specific terms state that SportScore normalises data from multiple upstream providers and provides no accuracy warranty. They do not identify record-level upstream lineage.
+- The current API reference documents `GET /api/v1/match/` as an alias of the widget match-detail endpoint and describes its response as a “match detail envelope”. The publicly rendered reference reviewed here does not establish a field-level contract for possession, shots, shots on target, corners, fouls, cards or other match-level team statistics. The separate tracker endpoint is documented as a position/animation proxy, not a substitute for a statistics schema.
+- The API terms permit caching and derived analytics, but do not expressly resolve the project's specific requirement for private, long-lived match-level CSV retention and model-training use after the edge-cache window. They also do not disclose upstream rights by competition/data category.
+
+**Decision: HOLD / written_scope_clarification_pending; no status upgrade.** The current terms improve the documented case for attributed derived applications, but they do not close the project's long-term retention/model-training question or prove the exact match-statistics response schema and upstream rights. Do not contact SportScore, call its API, implement an adapter, store data, or count Layer 7 coverage without the user's explicit permission for provider contact/API access and the remaining qualification gates.
+
+First-party references reviewed:
+- https://sportscore.com/developers/
+- https://sportscore.com/developers/api/
+- https://sportscore.com/developers/terms/
+
+
+## 25 November 2026 — StrikerAPI Free qualification implementation
+
+The project owner authorized use of StrikerAPI's free tier. The source is registered as enabled for manual, bounded qualification only; no paid plan, wallet, or scheduled collection is configured.
+
+- Official docs: https://strikerapi.com/docs/list-games, https://strikerapi.com/docs/atlas, https://strikerapi.com/docs/timing-and-rights
+- Free tier: 500 credits/month, no card; `list_games` costs 2 credits per request.
+- The adapter queries 12 provider league enums that overlap the current 20-target registry, covering a 30-day completed-results window and a 30-day upcoming-fixture window. Expected initial usage is 48 credits before pagination.
+- Raw response pages are retained with SHA-256 hashes, request parameters, retrieval time, provider-native game/team IDs, ordered teams, status, scores and kickoff fields. Missing/invalid timestamps remain unknown.
+- A persisted monthly credit ledger reserves credits before each call; the manual workflow is capped at 500 credits/month and 200 credits/run and serialized to prevent parallel budget races.
+- The adapter writes qualification evidence only. It does not write canonical fixtures/results, training inputs or predictions.
+- StrikerAPI does not disclose per-record upstream lineage or record revision history. Treat it as an aggregator, not independent corroboration. Match statistics/lineups/events are documented as partial and will require a separate field-by-field qualification.
+- **Live status:** no account or key has yet been created/configured and no provider request has been sent. The first live qualification run remains pending the `STRIKERAPI_API_KEY` GitHub Actions secret.
+
+
+
+## Historical research candidates — qualification queue opened 2026-11-18
+
+These datasets are being evaluated separately from production source adapters. They do not solve the missing current-season fixtures/results or broad current-season match-statistics feeds. No dataset files have been ingested into project CSVs.
+
+### Wyscout Soccer Match Event Dataset — held for file-level rights and quality audit
+
+- Original collection: https://figshare.com/collections/Soccer_match_event_dataset/4415000
+- Processed reference repository: https://github.com/koenvo/wyscout-soccer-match-event-dataset
+- The processed repository lists 1,941 matches: Ligue 1, Premier League, Serie A and La Liga (380 each), Bundesliga (306) for 2017/18, men's FIFA World Cup 2018 (64), and UEFA Euro 2016 (51). It links to original Figshare files for players, teams, matches and zipped events.
+- Secondary repositories report CC BY 4.0, but exact item-level Figshare licences/versions must be checked before downloading or retaining any data. A downstream repository README is not sufficient rights evidence.
+- Candidate value: historical event, player, team, match and tactical-feature research. It is not a current-season feed and does not supply 2026/27 fixtures or current match statistics.
+- Qualification: [Issue #104](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/104). No files downloaded; no adapter, ingestion, training or prediction use.
+
+### Schochastics football results — held for historical benchmark audit
+
+- Repository: https://github.com/schochastics/football-data
+- README states ODC-BY licensing and describes 1,237,935 matches across 207 domestic top-tier leagues and 20 international tournaments, 1888–2023, in Parquet format. Codebook includes team identifiers/country fields and F/E/P full-time markers.
+- Maintainer warns about older historical errors and unresolved team merges/splits/dissolutions. No current-season 2026/27 fixtures/results are demonstrated.
+- Qualification: [Issue #105](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/105). Verify exact licence, pinned file, schema, duplicates, identity anomalies and stratified score samples before any use.
+
+### BrazilianFootball CBF match dockets — held for underlying data-rights audit
+
+- Repository: https://github.com/BrazilianFootball/Data
+- README describes CBF electronic match-docket records for Copa do Brasil and Série A–D, 2013–2025, and documents incomplete seasons (including 2025 Série A 375/380, Série B 375/380, and Copa do Brasil 121/122). It also documents added-time event timestamps being assigned to the last minute of the relevant half.
+- GitHub's MIT label applies to the repository code unless the data rights are separately established; it does not by itself grant rights to CBF-derived records or automated extraction.
+- Qualification: [Issue #106](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/106). No data downloaded or ingested.
+
+### Afriskaut Dynasty Scouting League 2024 — held for schema-only review
+
+- Repository: https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data
+- Repository states Apache-2.0 and describes JSONL match events, match metadata, lineups and a custom 497 x 328 coordinate system with accompanying event definitions.
+- Afriskaut describes the competition as a pre-professional youth league for players aged 16–19. Identifiable player/lineup data is excluded from project collection and retention pending a separate privacy/use review. Any initial assessment is aggregate-only and schema-focused.
+- Qualification: [Issue #107](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107).
+
+**Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.

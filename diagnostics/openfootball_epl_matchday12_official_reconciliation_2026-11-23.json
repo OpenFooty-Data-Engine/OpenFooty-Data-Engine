@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_epl_matchday12_official_reconciliation",
+  "review_date": "2026-11-23",
+  "source_id": "openfootball_football_json",
+  "competition_id": "eng-pl",
+  "season": "2026-27",
+  "matchday": "Matchday 12",
+  "source_artifact": {
+    "workflow_run_id": 45116552452,
+    "artifact_id": 14792225839,
+    "artifact_name": "openfooty-csv-45116552452",
+    "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+    "zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+    "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d",
+    "teams_csv_sha256": "309b1d6b44946236d18a34dd2c34bb26e42007cd6d0547b0b7a86acaf42be4e5"
+  },
+  "official_sources": [
+    {
+      "publisher": "Premier League",
+      "title": "Fixture amendments for Premier League matches in November",
+      "url": "https://www.premierleague.com/en/news/4725574",
+      "published_date": "2026-09-21"
+    },
+    {
+      "publisher": "Premier League",
+      "title": "All 380 fixtures for 2026/27 Premier League season",
+      "url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-2026-27",
+      "published_date": "2026-10-19"
+    }
+  ],
+  "summary": {
+    "sample_rows": 10,
+    "ordered_team_pairings_matched": 10,
+    "date_and_clock_exact_matches": 2,
+    "date_and_time_conflicts": 7,
+    "time_only_conflicts": 1,
+    "timezone_identifiers_present": 0,
+    "provider_status": "result_not_reported for all 10; not an official scheduled status"
+  },
+  "comparisons": [
+    {
+      "fixture_id": "openfootball:fixture:ab7b459c844d8226c1f2",
+      "home": "Leeds United FC",
+      "away": "Coventry City FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-28",
+      "official_time_gmt": "15:00",
+      "classification": "date_clock_match_timezone_unverified",
+      "record_hash": "117935c8a11edec958fea285144acd84e00248b9f21a1a7f208e7f03281ad377"
+    },
+    {
+      "fixture_id": "openfootball:fixture:dcf243872b804a3a5dcc",
+      "home": "Ipswich Town FC",
+      "away": "Aston Villa FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-28",
+      "official_time_gmt": "17:30",
+      "classification": "time_only_conflict",
+      "record_hash": "027b3f6d696183d0eafc055ef1a87e7f40942fbba854c26b7ba0f8d1fd65a581"
+    },
+    {
+      "fixture_id": "openfootball:fixture:474984890a112b17b6b8",
+      "home": "Arsenal FC",
+      "away": "Manchester City FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "16:30",
+      "classification": "date_and_time_conflict",
+      "record_hash": "c0c2e4c69194fbe1772708dcfc90b0df90458748d2f99ecbb4821fbf9ae9b068"
+    },
+    {
+      "fixture_id": "openfootball:fixture:a1641d16dabfef06f4ce",
+      "home": "Manchester United FC",
+      "away": "Brentford FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-28",
+      "official_time_gmt": "15:00",
+      "classification": "date_clock_match_timezone_unverified",
+      "record_hash": "554ef9e48f9792272e81e4f27703d5e05aab6fb36872e78f0910f309fa905c80"
+    },
+    {
+      "fixture_id": "openfootball:fixture:7c1014c3d3122a0d4de5",
+      "home": "Everton FC",
+      "away": "Liverpool FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "12:00",
+      "classification": "date_and_time_conflict",
+      "record_hash": "3666c4b8d1548ebd3d27af3546aca854d30af7384be1c9a34b0037b393c3ef2d"
+    },
+    {
+      "fixture_id": "openfootball:fixture:78244c97dee0194d031d",
+      "home": "Fulham FC",
+      "away": "AFC Bournemouth",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "14:05",
+      "classification": "date_and_time_conflict",
+      "record_hash": "f9e3bd6f13dd7509f81674c151d523123fcebe2c1828ad26118cc772db98b50b"
+    },
+    {
+      "fixture_id": "openfootball:fixture:250f6abb7ae29646465b",
+      "home": "Nottingham Forest FC",
+      "away": "Chelsea FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-27",
+      "official_time_gmt": "20:00",
+      "classification": "date_and_time_conflict",
+      "record_hash": "fa99b555a6e6646eadb27c16747e09ec2c203d8e83e5d5cbe7f7a777c98535f2"
+    },
+    {
+      "fixture_id": "openfootball:fixture:e0f4980852ab3014ef81",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Newcastle United FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "14:05",
+      "classification": "date_and_time_conflict",
+      "record_hash": "ad091ec0b1a14948c5297a875fe9fe6b74d464929b45cfdc127fb0854ded991b"
+    },
+    {
+      "fixture_id": "openfootball:fixture:df64bcee05743b2fe78e",
+      "home": "Sunderland AFC",
+      "away": "Tottenham Hotspur FC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "14:05",
+      "classification": "date_and_time_conflict",
+      "record_hash": "645db8c5071fa2f95bf66ec93b202dd538c485d00a74e87adbd9abe659a670d4"
+    },
+    {
+      "fixture_id": "openfootball:fixture:65eb8431b4429f0687f8",
+      "home": "Crystal Palace FC",
+      "away": "Hull City AFC",
+      "source_date": "2026-11-28",
+      "source_time": "15:00",
+      "source_timezone": null,
+      "official_date": "2026-11-29",
+      "official_time_gmt": "14:05",
+      "classification": "date_and_time_conflict",
+      "record_hash": "4164cf100e9f371a8832f0ecb51d9527fa7eac3c38179f3cf099bb888ab151e"
+    }
+  ],
+  "decision": "Do not auto-correct source records. Preserve the 8 kickoff conflicts and missing timezone; this is a manual sample reconciliation, not a full 380-fixture validation."
+}

@@ -3,6 +3,7 @@ from openfooty.roster_validation import (
     BUNDESLIGA_2026_REFERENCE_ID,
     BUNDESLIGA_2026_REFERENCE_URL,
     BUNDESLIGA_2026_TEAMS,
+    LALIGA_2026_ALIASES,
     LALIGA_2026_TEAMS,
     PREMIER_LEAGUE_2026_ALIASES,
     PREMIER_LEAGUE_2026_REFERENCE_ID,
@@ -55,8 +56,8 @@ def test_racing_santander_alias_is_not_foreign():
     assert summary["unexpected_teams"] == []
     assert "R. Racing Club" not in summary["missing_expected_teams"]
     assert [row["roster_status"] for row in audits] == [
-        "HELD_COMPETITION_ROSTER_MISMATCH",
-        "HELD_COMPETITION_ROSTER_MISMATCH",
+        "ROSTER_MATCH",
+        "ROSTER_MATCH",
     ]
 
 
@@ -91,17 +92,18 @@ def test_laliga_contamination_flags_exactly_140_of_380_fixtures():
     assert len(rows) == 380
     summary, audits = audit_competition_roster(rows)
 
-    assert summary["status"] == "HELD"
+    assert summary["status"] == "ROSTER_MISMATCH"
     assert summary["expected_team_count"] == 20
     assert summary["observed_team_count"] == 20
     assert set(summary["unexpected_teams"]) == set(FOREIGN)
     assert set(summary["missing_expected_teams"]) == MISSING_OFFICIAL
     assert summary["out_of_roster_fixture_count"] == 140
-    assert summary["held_fixture_count"] == 380
+    assert summary["roster_match_fixture_count"] == 240
+    assert summary["fixture_count_with_identity_issues"] == 140
     assert len(audits) == 380
-    assert sum(row["roster_status"] == "HELD_OUT_OF_ROSTER_TEAM" for row in audits) == 140
-    assert sum(row["roster_status"] == "HELD_COMPETITION_ROSTER_MISMATCH" for row in audits) == 240
-    assert all(row["roster_status"].startswith("HELD_") for row in audits)
+    assert sum(row["roster_status"] == "OUT_OF_ROSTER_TEAM" for row in audits) == 140
+    assert sum(row["roster_status"] == "ROSTER_MATCH" for row in audits) == 240
+    assert all(row["roster_status"] in {"ROSTER_MATCH", "OUT_OF_ROSTER_TEAM"} for row in audits)
 
 
 
@@ -149,3 +151,81 @@ def test_bundesliga_2026_roster_matches_official_register_with_aliases():
     assert summary["unexpected_teams"] == []
     assert len(audits) == 18
     assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+
+
+def test_premier_league_provider_native_names_match_2026_official_roster():
+    provider_names = (
+        "AFC Bournemouth", "Aston Villa", "Brentford F.C.",
+        "Brighton & Hove Albion", "Chelsea FC", "Coventry City",
+        "Crystal Palace FC", "Everton FC", "FC Arsenal", "FC Liverpool",
+        "Fulham FC", "Hull City", "Ipswich Town", "Leeds United",
+        "Manchester City", "Manchester United FC", "Newcastle United FC",
+        "Nottingham Forest", "Sunderland", "Tottenham Hotspur FC",
+    )
+    rows = [
+        _row(index + 1, team, provider_names[(index + 1) % len(provider_names)])
+        for index, team in enumerate(provider_names)
+    ]
+
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=PREMIER_LEAGUE_2026_TEAMS,
+        aliases=PREMIER_LEAGUE_2026_ALIASES,
+        reference_id=PREMIER_LEAGUE_2026_REFERENCE_ID,
+        reference_url=PREMIER_LEAGUE_2026_REFERENCE_URL,
+    )
+
+    assert summary["status"] == "PASS"
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+
+def test_bundesliga_provider_native_elversberg_name_matches_2026_roster():
+    provider_names = tuple(
+        "SV 07 Elversberg" if team == "SV Elversberg" else team
+        for team in BUNDESLIGA_2026_TEAMS
+    )
+    rows = [
+        _row(index + 1, team, provider_names[(index + 1) % len(provider_names)])
+        for index, team in enumerate(provider_names)
+    ]
+
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=BUNDESLIGA_2026_TEAMS,
+        aliases=BUNDESLIGA_2026_ALIASES,
+        reference_id=BUNDESLIGA_2026_REFERENCE_ID,
+        reference_url=BUNDESLIGA_2026_REFERENCE_URL,
+    )
+
+    assert summary["status"] == "PASS"
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+def test_all_season_roster_aliases_target_known_teams_without_collisions():
+    roster_configs = (
+        (LALIGA_2026_TEAMS, LALIGA_2026_ALIASES),
+        (PREMIER_LEAGUE_2026_TEAMS, PREMIER_LEAGUE_2026_ALIASES),
+        (BUNDESLIGA_2026_TEAMS, BUNDESLIGA_2026_ALIASES),
+    )
+
+    for expected_teams, aliases in roster_configs:
+        expected_names = {normalize_team_name(team) for team in expected_teams}
+        normalized_alias_targets = {}
+
+        for alias, canonical in aliases.items():
+            normalized_alias = normalize_team_name(alias)
+            normalized_canonical = normalize_team_name(canonical)
+
+            assert normalized_canonical in expected_names, (
+                f"{alias!r} targets a team outside the season roster: {canonical!r}"
+            )
+            previous_target = normalized_alias_targets.setdefault(
+                normalized_alias, normalized_canonical
+            )
+            assert previous_target == normalized_canonical, (
+                f"Normalized alias {alias!r} maps to conflicting teams"
+            )

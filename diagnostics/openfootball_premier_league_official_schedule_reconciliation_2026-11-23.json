@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_epl_official_schedule_reconciliation",
+  "retrieval_date": "2026-11-23",
+  "source_id": "openfootball",
+  "upstream_file": "https://github.com/openfootball/england/blob/master/2026-27/1-premierleague.txt",
+  "upstream_repository_commit": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+  "upstream_file_blob_sha": "16951647b091ccb607e652453482f28865284e0b",
+  "official_schedule_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+  "openfootball_fixture_rows": 380,
+  "official_schedule_parsed_rows": 381,
+  "official_schedule_distinct_ordered_pairings": 380,
+  "ordered_pairings_matched": 380,
+  "official_duplicate_ordered_pairing": {
+    "count": 1,
+    "pairing": "Liverpool vs Brighton",
+    "dates": [
+      "2026-10-24",
+      "2026-10-25"
+    ],
+    "status": "FLAGGED_OFFICIAL_PAGE_DUPLICATE"
+  },
+  "unambiguous_date_comparisons": 379,
+  "date_matches": 333,
+  "date_differences": 46,
+  "explicit_same_date_kickoff_comparisons": 67,
+  "explicit_same_date_kickoff_matches": 67,
+  "explicit_same_date_kickoff_differences": 0,
+  "raw_official_payload_retained": false,
+  "row_level_mismatch_list_retained": false,
+  "date_conflicts_auto_corrected": false,
+  "canonical_ingestion": false,
+  "prediction_use_authorized": false,
+  "decision": "ORDERED_PAIRINGS_VERIFIED; DATE_RECONCILIATION_REQUIRED; OFFICIAL_DUPLICATE_FLAGGED",
+  "limitations": [
+    "The official article does not publish a kickoff time for every fixture; untimed rows were not assigned a default time.",
+    "Date differences remain unadjudicated and are not automatically treated as reschedules.",
+    "No postponed, cancelled or live status validation was performed."
+  ]
+}

@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-ratio-integrity-2026-11-28",
+  "source_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 46112318603,
+    "artifact_id": 15250780488,
+    "artifact_name": "datasportsapi-fixture-statistics-46112318603.zip",
+    "archive_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf",
+    "generated_at_utc": "2026-11-28T05:29:30.550509Z",
+    "statistics_contract_url": "https://datasportsapi.com/docs/fixtures/statistics/",
+    "data_model_reference_url": "https://datasportsapi.com/docs/reference/",
+    "documentation_checked_on_utc": "2026-11-28"
+  },
+  "summary": {
+    "raw_payload_count": 12,
+    "raw_hashes_verified": 12,
+    "raw_hash_failures": 0,
+    "fixture_count_with_ratio_observations": 12,
+    "ratio_observation_count": 228,
+    "ratio_metric_key_count": 7,
+    "home_away_side_value_count": 456,
+    "ratio_value_total_invariant_failures": 0,
+    "percentage_display_count": 456,
+    "percentage_rounding_max_absolute_difference_points": 0.5,
+    "percentage_rounding_mean_absolute_difference_points": 0.222846,
+    "zero_denominator_sides": 1,
+    "period_additivity_checks": 144,
+    "period_additivity_failures": 0
+  },
+  "metric_inventory": [
+    {
+      "metric_key": "accurateCrosses",
+      "provider_metric_name": "Crosses",
+      "group_keys": [
+        "passes"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 1,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "accurateLongBalls",
+      "provider_metric_name": "Long balls",
+      "group_keys": [
+        "passes"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "aerialDuelsWon",
+      "provider_metric_name": "Aerial duels",
+      "group_keys": [
+        "duels"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "finalThirdPhaseStatistic",
+      "provider_metric_name": "Final third phase",
+      "group_keys": [
+        "passes"
+      ],
+      "periods_observed": [
+        "all"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 12,
+      "home_total_present_observations": 12,
+      "away_total_present_observations": 12,
+      "display_classes": {
+        "PERCENT": 24
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "groundDuelsWon",
+      "provider_metric_name": "Ground duels",
+      "group_keys": [
+        "duels"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "successfulDribbles",
+      "provider_metric_name": "Dribbles",
+      "group_keys": [
+        "duels"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    },
+    {
+      "metric_key": "tacklesWon",
+      "provider_metric_name": "Tackles won",
+      "group_keys": [
+        "defending"
+      ],
+      "periods_observed": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "fixture_count": 12,
+      "ratio_observation_count": 36,
+      "home_total_present_observations": 36,
+      "away_total_present_observations": 36,
+      "display_classes": {
+        "PERCENT": 72
+      },
+      "zero_denominator_sides": 0,
+      "metric_specific_denominator_semantics": "UNVERIFIED",
+      "official_metric_equivalence": "NOT_ESTABLISHED"
+    }
+  ],
+  "period_additivity": [
+    {
+      "metric_key": "accurateCrosses",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    },
+    {
+      "metric_key": "accurateLongBalls",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    },
+    {
+      "metric_key": "aerialDuelsWon",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    },
+    {
+      "metric_key": "finalThirdPhaseStatistic",
+      "fixtures_with_all_and_both_halves": 0,
+      "side_level_numerator_and_denominator_checks": 0,
+      "side_level_checks_expected": 0,
+      "non_additive_or_invalid_examples": [],
+      "status": "NOT_TESTABLE_IN_RETAINED_PERIODS"
+    },
+    {
+      "metric_key": "groundDuelsWon",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    },
+    {
+      "metric_key": "successfulDribbles",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    },
+    {
+      "metric_key": "tacklesWon",
+      "fixtures_with_all_and_both_halves": 12,
+      "side_level_numerator_and_denominator_checks": 24,
+      "side_level_checks_expected": 24,
+      "non_additive_or_invalid_examples": [],
+      "status": "EXACT_ADDITIVITY_OBSERVED"
+    }
+  ],
+  "fixtures": [
+    {
+      "provider_event_id": "1085951",
+      "competition": "Saudi Pro League",
+      "home_team": "Al-Ittihad",
+      "away_team": "Neom SC",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "1133376",
+      "competition": "Serie B",
+      "home_team": "Mantova",
+      "away_team": "Arezzo",
+      "kickoff_utc": "2026-11-25T19:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "1221666",
+      "competition": "Championship",
+      "home_team": "Southampton",
+      "away_team": "Middlesbrough",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "1221774",
+      "competition": "2. Bundesliga",
+      "home_team": "1. FC Heidenheim",
+      "away_team": "1. FC Nürnberg",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "235430",
+      "competition": "Premier League",
+      "home_team": "Nottingham Forest",
+      "away_team": "Chelsea",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "236287",
+      "competition": "Bundesliga",
+      "home_team": "SV Werder Bremen",
+      "away_team": "Borussia M'gladbach",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "236975",
+      "competition": "Serie A",
+      "home_team": "Venezia",
+      "away_team": "Bologna",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "237411",
+      "competition": "La Liga",
+      "home_team": "Levante UD",
+      "away_team": "Real Racing Club",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "237667",
+      "competition": "Ligue 1",
+      "home_team": "Stade Brestois",
+      "away_team": "Paris FC",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "247020",
+      "competition": "UEFA Europa League",
+      "home_team": "Sunderland",
+      "away_team": "Jagiellonia Białystok",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "247068",
+      "competition": "UEFA Conference League",
+      "home_team": "SC Freiburg",
+      "away_team": "FC Twente",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "ratio_observations": 19
+    },
+    {
+      "provider_event_id": "932728",
+      "competition": "Segunda División",
+      "home_team": "Leganés",
+      "away_team": "CE Sabadell",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "ratio_observations": 19
+    }
+  ],
+  "raw_hash_checks": [
+    {
+      "raw_file": "raw/fixture_statistics_1085951.raw",
+      "expected_sha256": "a21b17b9164a6713205618f02574f34d5d946a3720b23bc1d96790e1da358c95",
+      "actual_sha256": "a21b17b9164a6713205618f02574f34d5d946a3720b23bc1d96790e1da358c95",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_1133376.raw",
+      "expected_sha256": "a5e50f5d0dd0264525cd071f6625444ec1f8029b4cf5b4660527b19a91d6adb7",
+      "actual_sha256": "a5e50f5d0dd0264525cd071f6625444ec1f8029b4cf5b4660527b19a91d6adb7",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_1221666.raw",
+      "expected_sha256": "ace198f10b53f6a0d9c07d27e7d68693dfa8f2f416225e311855fda6eadfedc4",
+      "actual_sha256": "ace198f10b53f6a0d9c07d27e7d68693dfa8f2f416225e311855fda6eadfedc4",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_1221774.raw",
+      "expected_sha256": "e15e7532f1d0ad6228755ee01b1addd23e80209b5b412443c7a41c0817ca01c5",
+      "actual_sha256": "e15e7532f1d0ad6228755ee01b1addd23e80209b5b412443c7a41c0817ca01c5",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_235430.raw",
+      "expected_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "actual_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_236287.raw",
+      "expected_sha256": "709522b6717b3eec9d6ecfbac5a9c8039636689c36315c5671851797443f71b5",
+      "actual_sha256": "709522b6717b3eec9d6ecfbac5a9c8039636689c36315c5671851797443f71b5",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_236975.raw",
+      "expected_sha256": "eab1d7e568fb27aa2a04cf6b8e947c0e36448babeff04cee9c000c7a8f17c781",
+      "actual_sha256": "eab1d7e568fb27aa2a04cf6b8e947c0e36448babeff04cee9c000c7a8f17c781",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_237411.raw",
+      "expected_sha256": "50072e6d7f6bb86675c8ae0745ff2e583f3b7d4915e923b56988384d440792bd",
+      "actual_sha256": "50072e6d7f6bb86675c8ae0745ff2e583f3b7d4915e923b56988384d440792bd",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_237667.raw",
+      "expected_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "actual_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_247020.raw",
+      "expected_sha256": "db5d48623e274fc166485e07da3bb222f2ceaddb6a3231ae07b55c1a5e2d752e",
+      "actual_sha256": "db5d48623e274fc166485e07da3bb222f2ceaddb6a3231ae07b55c1a5e2d752e",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_247068.raw",
+      "expected_sha256": "3348f6b450b5b391bb0a3a8044ac057458a50b69244deb8d6e77c381b866e528",
+      "actual_sha256": "3348f6b450b5b391bb0a3a8044ac057458a50b69244deb8d6e77c381b866e528",
+      "verified": true
+    },
+    {
+      "raw_file": "raw/fixture_statistics_932728.raw",
+      "expected_sha256": "8583f7a137abf6d1aaada85932e76239010dfd8e374498d82d73aae38062e510",
+      "actual_sha256": "8583f7a137abf6d1aaada85932e76239010dfd8e374498d82d73aae38062e510",
+      "verified": true
+    }
+  ],
+  "invariant_failures": [],
+  "limitations": [
+    "This audit tests retained response arithmetic and internal period consistency only.",
+    "The provider contract documents ratio value as successes and total as attempts, but does not define the metric-specific attempt population for every key.",
+    "The finalThirdPhaseStatistic key appears only in the all period in this retained sample; half-level additivity is not testable for it.",
+    "Display percentages are checked against value/total arithmetic, not an independent event feed.",
+    "A passing arithmetic or period-additivity check does not establish official metric equivalence, completeness, upstream independence or prediction readiness.",
+    "No provider requests, canonical writes, source promotion, feature activation, training, prediction or model-weight changes occurred."
+  ],
+  "decision": {
+    "ratio_arithmetic_integrity": "PASS",
+    "period_additivity": "PASS",
+    "metric_semantics_qualification": "INCOMPLETE",
+    "canonical_ingestion": false,
+    "feature_activation": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  }
+}

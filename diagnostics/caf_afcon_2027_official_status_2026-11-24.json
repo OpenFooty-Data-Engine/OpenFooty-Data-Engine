@@ -1,0 +1,64 @@
+{
+  "report_id": "caf_afcon_2027_official_status",
+  "audit_date": "2026-11-24",
+  "source": "Confédération Africaine de Football (CAF)",
+  "official_publications": [
+    {
+      "date": "2026-05-02",
+      "url": "https://www.cafonline.com/afcon2025/news/road-to-east-africa-caf-announces-kick-off-final-and-qualifiers-dates-for-the-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
+      "facts": [
+        "Opening match 2027-06-19",
+        "Final 2027-07-17",
+        "Qualifying Matchdays 5 and 6 scheduled 2027-03-22 through 2027-03-30"
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "url": "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
+      "facts": [
+        "Six teams qualified after Matchday 4",
+        "Nine of 24 finalists now confirmed",
+        "Remaining places decided after Matchdays 5 and 6 in March 2027"
+      ]
+    }
+  ],
+  "finals": {
+    "team_count": 24,
+    "start_date": "2027-06-19",
+    "end_date": "2027-07-17",
+    "confirmed_finalists": [
+      "Kenya",
+      "Tanzania",
+      "Uganda",
+      "Benin",
+      "Burkina Faso",
+      "Cameroon",
+      "Mali",
+      "Morocco",
+      "Senegal"
+    ],
+    "confirmed_count": 9,
+    "match_by_match_schedule_published_in_reviewed_sources": false,
+    "final_draw_date": null,
+    "kickoff_times_published": false,
+    "venue_allocation_published": false
+  },
+  "qualifiers": {
+    "matchdays_1_2": "2026-09-21 to 2026-10-06",
+    "matchdays_3_4": "2026-11-09 to 2026-11-17",
+    "matchdays_5_6": "2027-03-22 to 2027-03-30"
+  },
+  "decision": "FINALS_DATES_CONFIRMED_FINAL_FIXTURE_LIST_NOT_YET_FOUND_IN_REVIEWED_CAF_PUBLICATIONS",
+  "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+  "canonical_ingestion_authorized": true,
+  "training_use_authorized": true,
+  "prediction_use_authorized": true,
+  "redistribution_authorized": false,
+  "record_level_quality_gate_required": true,
+  "next_steps": [
+    "Keep AFCON qualifiers separate from the 2027 final tournament fixtures.",
+    "Continue checking CAF's official AFCON news and schedule/results pages for the final draw and full fixture list.",
+    "When published, capture source-native match identifiers, ordered teams, date, kickoff, venue and status; preserve missing fields.",
+    "Do not generate the 24-team final tournament fixture list from the qualifier groups or tournament dates."
+  ]
+}

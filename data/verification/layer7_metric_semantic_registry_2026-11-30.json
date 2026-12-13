@@ -1,0 +1,1942 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-30",
+  "purpose": "Conservative, source-backed semantic inventory for the retained Layer 7 DataSportsAPI fixture-statistics comparisons. This registry is not a model-feature approval.",
+  "source_contract": {
+    "endpoint": "GET /v2/fixtures/{id}/statistics",
+    "documentation_url": "https://datasportsapi.com/docs/fixtures/statistics/",
+    "reference_url": "https://datasportsapi.com/docs/reference/",
+    "response_structure": "periods[] -> period -> groups[] -> group key/name -> items[] -> key/name/kind/higherIs/home/away",
+    "documented_value_shape": "home/away each expose display, value and total; ratio statistics may carry numerator value and denominator total",
+    "period_scope": "The endpoint returns separate period records (for example all and period1); the retained comparison ledger does not preserve period.",
+    "coverage": "Statistics availability varies by fixture and competition. A 200 response with periods=[] means no statistics are available in that response, not zero values.",
+    "refresh": "DataSportsAPI documents live-match refresh every few seconds.",
+    "raw_payload_fields_preserved": true,
+    "raw_payload_preservation_location": "Immutable DataSportsAPI raw response artifacts and the snapshots.json statistic_observations output; src/openfooty/datasportsapi_fixture_statistics_snapshots.py::_extract_stat_observations preserves period, group_key, group_name, metric_key, metric_name, kind, higher_is, home and away.",
+    "comparison_ledger_does_not_carry": [
+      "period",
+      "group_key",
+      "group_name",
+      "kind",
+      "higherIs",
+      "raw display",
+      "home.total",
+      "away.total",
+      "retrieved_at_utc per metric"
+    ]
+  },
+  "official_sources": {
+    "premier_league_stats_clarification": {
+      "url": "https://www.premierleague.com/en/stats/clarification",
+      "scope": "Premier League player and club statistics",
+      "notes": "Premier League states its performance data is collected and analysed by Opta/Stats Perform and is post-match checked. The page lists the statistics it publishes and the seasons from which they are available."
+    },
+    "opta_event_definitions": {
+      "url": "https://www.statsperform.com/opta-event-definitions/",
+      "scope": "Opta event definitions",
+      "notes": "Opta definitions are source-specific. They are useful for testing equivalence against Opta-backed official pages, but do not automatically define DataSportsAPI metrics or other competitions' providers."
+    }
+  },
+  "policy": {
+    "model_eligible_default": false,
+    "official_equivalence_default": "not_established",
+    "infer_from_label": false,
+    "infer_period_or_unit": false,
+    "infer_ratio_denominator": false,
+    "treat_missing_as_zero": false,
+    "xg_excluded_until_methodology_equivalence": true,
+    "raw_observations_mutable": false
+  },
+  "metrics": [
+    {
+      "key": "ballPossession",
+      "label": "Possession",
+      "provider_definition": "DataSportsAPI example labels this Ball possession and shows a percent display with numeric value; the endpoint does not define the underlying possession calculation.",
+      "unit": "percent_display; numeric 0-100 in example",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes possession as a club statistic; its page identifies Opta as the collection provider but does not define the calculation on this page.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm exact possession clock/event treatment for each official source.",
+        "Retain raw display and period."
+      ],
+      "added_fixture_comparison_records": 5,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 2,
+        "ROUNDED": 3
+      },
+      "raw_payload_observation": {
+        "key": "ballPossession",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "%"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 5,
+        "status_counts": {
+          "EXACT": 2,
+          "ROUNDED": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "ballPossession",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "passes",
+      "label": "Passes",
+      "provider_definition": "DataSportsAPI reference describes passes as passes attempted.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a pass as an attempted delivery to a teammate; its event definition includes open-play passes, goal kicks, corners and free kicks played as a pass, and excludes crosses, keeper throws and throw-ins.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether DataSportsAPI uses the same inclusion/exclusion rules.",
+        "The retained Empoli-Pisa comparison has a two-pass-per-side discrepancy against official successful/total passes."
+      ],
+      "added_fixture_comparison_records": 4,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 3,
+        "CONFLICT": 1
+      },
+      "raw_payload_observation": {
+        "key": "passes",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 5,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 3,
+          "CONFLICT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "passes",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "cornerKicks",
+      "label": "Corners",
+      "provider_definition": "DataSportsAPI reference supplies the Corner kicks label; no full event definition was located in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes corners as a club statistic; detailed event attribution rules are not defined on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether awarded, taken, retaken and conceded corners are counted consistently."
+      ],
+      "added_fixture_comparison_records": 5,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 5
+      },
+      "raw_payload_observation": {
+        "key": "cornerKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 5,
+        "status_counts": {
+          "EXACT": 5
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "cornerKicks",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "offsides",
+      "label": "Offsides",
+      "provider_definition": "DataSportsAPI reference supplies the Offsides label; detailed event definition not specified in the retrieved text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes offsides as a club statistic; detailed event definition is not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm event attribution and cancelled/overturned offside decisions."
+      ],
+      "added_fixture_comparison_records": 4,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 4
+      },
+      "raw_payload_observation": {
+        "key": "offsides",
+        "groups": [
+          "attack"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 2,
+        "ambiguous_value_matches": 3,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 4
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "offsides",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "attack"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "fouls",
+      "label": "Fouls",
+      "provider_definition": "DataSportsAPI reference supplies the Fouls label; detailed event definition not specified in the retrieved text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes fouls as a club statistic; detailed event definition is not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether fouls won, fouls committed and advantage-play events are distinguished."
+      ],
+      "added_fixture_comparison_records": 4,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 4
+      },
+      "raw_payload_observation": {
+        "key": "fouls",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 8,
+        "unique_value_matches": 8,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 4,
+        "status_counts": {
+          "EXACT": 4
+        },
+        "excluded_observation_count": 1,
+        "excluded_reasons": [
+          "Official page reports free kicks won; this is not treated as the provider's fouls field."
+        ],
+        "official_statistics_urls": [
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+          "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "fouls",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "saves",
+      "label": "Saves",
+      "provider_definition": "DataSportsAPI describes saves as goalkeeper saves / saves made by goalkeepers.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes goalkeeper saves; Opta event definitions require source-specific event mapping.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm treatment of saved shots, catches, parries, blocks and last-line defensive blocks."
+      ],
+      "added_fixture_comparison_records": 3,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 3
+      },
+      "raw_payload_observation": {
+        "key": "saves",
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 5,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 5,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "saves",
+        "raw_item_count": 66,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 33
+      }
+    },
+    {
+      "key": "freeKicks",
+      "label": "Free kicks won",
+      "provider_definition": "The retained comparison labels this Free kicks won; the retrieved DataSportsAPI reference did not provide a complete definition for this fixture key.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "No directly equivalent Premier League club statistic definition was established from the retrieved page.",
+      "equivalence": "not_established",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether this means fouls won, awarded free kicks, or free kicks taken."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 1
+      },
+      "raw_payload_observation": {
+        "key": "freeKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED",
+      "raw_payload_scope": {
+        "key": "freeKicks",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "yellowCards",
+      "label": "Yellow cards",
+      "provider_definition": "DataSportsAPI reference describes yellowCards as bookings (yellow cards) handed out across matches.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes yellow cards; detailed disciplinary event rules are not defined on the clarification page.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm second-yellow handling, rescinded cards and staff cards."
+      ],
+      "added_fixture_comparison_records": 3,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 3
+      },
+      "raw_payload_observation": {
+        "key": "yellowCards",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 7,
+        "unique_value_matches": 4,
+        "ambiguous_value_matches": 3,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "yellowCards",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "totalShots",
+      "label": "Total shots",
+      "provider_definition": "DataSportsAPI reference labels totalShots as Total shots / shots taken; it does not specify whether blocked shots are included in this total.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines shot-on-target, shot-off-target and blocked-shot categories, but the retrieved definition page does not provide a universal totalShots formula.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Determine whether totalShots includes blocked attempts and how own goals are handled."
+      ],
+      "added_fixture_comparison_records": 3,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 3
+      },
+      "raw_payload_observation": {
+        "key": "totalShots",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 9,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 9,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 2,
+        "excluded_reasons": [
+          "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields.",
+          "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields."
+        ],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "totalShots",
+        "raw_item_count": 66,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 33
+      }
+    },
+    {
+      "key": "shotsOnGoal",
+      "label": "Shots on target",
+      "provider_definition": "DataSportsAPI labels shotsOnGoal as Shots on target; detailed inclusion rules were not established in the retrieved provider reference.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta counts goals and shots saved by the goalkeeper as shots on target; it also counts a last-line defender block that prevents a goal as on target.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm DataSportsAPI treatment of last-line blocks and goals."
+      ],
+      "added_fixture_comparison_records": 3,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 3
+      },
+      "raw_payload_observation": {
+        "key": "shotsOnGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 9,
+        "unique_value_matches": 9,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 3,
+        "status_counts": {
+          "EXACT": 3
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD",
+          "all",
+          "period1",
+          "period2"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsOnGoal",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "shotsOffGoal",
+      "label": "Shots off target",
+      "provider_definition": "DataSportsAPI labels shotsOffGoal as Shots off target; detailed inclusion rules were not established in the retrieved provider reference.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a shot off target as a deliberate attempt that misses without a player diverting an on-target attempt; a shot hitting the frame is off target unless it enters the goal; blocked shots are not off-target shots.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm DataSportsAPI treatment of woodwork and deflected attempts."
+      ],
+      "added_fixture_comparison_records": 2,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 2
+      },
+      "raw_payload_observation": {
+        "key": "shotsOffGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 2,
+        "unique_value_matches": 2,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 2,
+        "status_counts": {
+          "EXACT": 2
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsOffGoal",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "shotsBlocked",
+      "label": "Blocked shots",
+      "provider_definition": "DataSportsAPI reference explicitly distinguishes blocks (attempts this side blocked) from shotsBlocked (this side's own shots that were blocked).",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta includes attempts blocked by an outfield player and teammate blocks, but excludes last-line blocks that prevent a goal (those are shots on target).",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm provider/official definition alignment and whether own-team blocks are excluded."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 1
+      },
+      "raw_payload_observation": {
+        "key": "shotsBlocked",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "shotsBlocked",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "worse",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "accuratePasses",
+      "label": "Successful/accurate passes",
+      "provider_definition": "DataSportsAPI reference describes accuratePasses as passes that reached a teammate.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a completed pass as reaching a teammate directly without a touch from an opponent; pass completion is successful passes divided by attempted passes in the selected combination, usually excluding crosses.",
+      "equivalence": "candidate_only_conflict_observed",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm the exact provider event definition and pass-family scope.",
+        "One retained fixture has an official-provider count discrepancy of two passes per side."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "CONFLICT": 1
+      },
+      "raw_payload_observation": {
+        "key": "accuratePasses",
+        "groups": [
+          "passes"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "CONFLICT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CONFLICTS_PRESERVED",
+      "raw_payload_scope": {
+        "key": "accuratePasses",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "passes"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "bigChances",
+      "label": "Big chances",
+      "provider_definition": "DataSportsAPI fixture comparison labels this Big chances; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta defines a big chance as a situation where a player should reasonably be expected to score, typically one-on-one or close range with low/moderate pressure; penalties always count.",
+      "equivalence": "candidate_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether DataSportsAPI uses Opta's big-chance definition or its own."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 1
+      },
+      "raw_payload_observation": {
+        "key": "bigChances",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 1,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_CANDIDATE_NOT_APPROVED",
+      "raw_payload_scope": {
+        "key": "bigChances",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "clearances",
+      "label": "Clearances",
+      "provider_definition": "DataSportsAPI fixture comparison labels this Clearances; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes clearances and headed clearances; detailed event rules are not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm whether headed clearances and goal-line clearances are included."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 1
+      },
+      "raw_payload_observation": {
+        "key": "clearances",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "clearances",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "interceptions",
+      "label": "Interceptions",
+      "provider_definition": "DataSportsAPI fixture comparison labels this Interceptions; no provider definition was established in the retrieved reference text.",
+      "unit": "count",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Premier League publishes interceptions; detailed event rules are not specified on the clarification page.",
+      "equivalence": "label_match_only",
+      "model_eligible": false,
+      "open_questions": [
+        "Confirm interception event criteria and possession attribution."
+      ],
+      "added_fixture_comparison_records": 1,
+      "added_fixture_comparison_status_counts": {
+        "EXACT": 1
+      },
+      "raw_payload_observation": {
+        "key": "interceptions",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 1,
+        "ambiguous_value_matches": 0,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 1,
+        "status_counts": {
+          "EXACT": 1
+        },
+        "excluded_observation_count": 0,
+        "excluded_reasons": [],
+        "official_statistics_urls": [
+          "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats"
+        ]
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNRESOLVED_LABEL_ONLY",
+      "raw_payload_scope": {
+        "key": "interceptions",
+        "raw_item_count": 33,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 0
+      }
+    },
+    {
+      "key": "expectedGoals",
+      "label": "Expected goals (xG)",
+      "provider_definition": "DataSportsAPI metric is observed in retained payloads, but a DataSportsAPI xG model definition or training methodology was not found in the retrieved documentation.",
+      "unit": "sum of shot probabilities not independently confirmed for DataSportsAPI",
+      "provider_kind": null,
+      "period": null,
+      "official_definition": "Opta describes its xG as a shot-quality probability model based on nearly one million historical shots and an XGBoost model.",
+      "equivalence": "excluded_methodology_not_equivalent_or_unproven",
+      "model_eligible": false,
+      "open_questions": [
+        "Do not compare numerical equality as equivalence.",
+        "Require DataSportsAPI model documentation, training data and feature methodology before reconsideration."
+      ],
+      "added_fixture_comparison_records": null,
+      "added_fixture_comparison_status_counts": {},
+      "raw_payload_observation": {
+        "key": "expectedGoals",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "numeric"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; xG remains methodologically excluded."
+      },
+      "raw_lineage_link_summary": {
+        "link_rows": 1,
+        "unique_value_matches": 0,
+        "ambiguous_value_matches": 1,
+        "periods_observed": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ]
+      },
+      "comparison_evidence_summary": {
+        "records": 0,
+        "status_counts": {},
+        "excluded_observation_count": 4,
+        "excluded_reasons": [
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established.",
+          "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        ],
+        "official_statistics_urls": []
+      },
+      "period_scope": {
+        "raw_periods": [
+          "UNSPECIFIED_NULL_PERIOD"
+        ],
+        "comparison_period_field_present": false,
+        "status": "RAW_PERIODS_MIXED_OR_UNSPECIFIED; COMPARISON_PERIOD_NOT_RETAINED"
+      },
+      "upstream_lineage_status": "UNRESOLVED",
+      "official_source_independence_status": "UNRESOLVED",
+      "semantic_classification": "UNSUPPORTED_METHOD_EQUIVALENCE_NOT_ESTABLISHED",
+      "raw_payload_scope": {
+        "key": "expectedGoals",
+        "raw_item_count": 62,
+        "fixture_count": 11,
+        "periods": [
+          "all",
+          "period1",
+          "period2"
+        ],
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": "better",
+        "home_total_non_null": 0,
+        "away_total_non_null": 0,
+        "duplicate_fixture_period_scopes": 31
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "key": "tacklesWon",
+      "reason": "Ratio denominator and event scope were not established; excluded from official-equivalence claims."
+    },
+    {
+      "key": "shotSubcategories",
+      "reason": "Official and provider categories were not mapped unambiguously in the retained evidence."
+    }
+  ],
+  "scope_clarification": {
+    "raw_archived_fixtures": 11,
+    "raw_distinct_provider_keys": 18,
+    "comparison_metric_keys": 16,
+    "excluded_from_official_comparison": [
+      "expectedGoals",
+      "tacklesWon"
+    ],
+    "added_five_fixture_metric_counts_only": true,
+    "note": "Per-key comparison counts stored on metric rows describe the five newly added fixture comparisons in the 28 November consolidation, not all 11 fixtures. The six-fixture baseline is separately summarized in the prior report."
+  },
+  "raw_archives": [
+    {
+      "artifact_id": 15178948035,
+      "run_id": 45956895120,
+      "generated_at_utc": "2026-11-27T07:12:58.669566Z",
+      "status": "COMPLETED_WITH_GAPS",
+      "raw_responses": 11,
+      "manifest_hashes_verified": 11,
+      "zip_name": "datasportsapi-raw-2026-11-21.zip"
+    },
+    {
+      "artifact_id": 15250780488,
+      "run_id": 46112318603,
+      "generated_at_utc": "2026-11-28T05:29:30.550509Z",
+      "status": "COMPLETED",
+      "raw_responses": 12,
+      "manifest_hashes_verified": 12,
+      "zip_name": "datasportsapi-raw-2026-11-27.zip"
+    }
+  ],
+  "raw_payload_observation_summary": {
+    "fixture_count": 11,
+    "fixtures_with_each_listed_key": 11,
+    "periods": [
+      "all",
+      "period1",
+      "period2"
+    ],
+    "note": "The raw payloads contain all three periods. The official comparison ledger does not currently store the period chosen for each comparison; do not infer that the entire raw snapshot was compared.",
+    "metrics": [
+      {
+        "key": "ballPossession",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "%"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "passes",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "cornerKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "offsides",
+        "groups": [
+          "attack"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "fouls",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "saves",
+        "groups": [
+          "goalkeeping",
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      {
+        "key": "freeKicks",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "yellowCards",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "totalShots",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; preserve group identity."
+      },
+      {
+        "key": "shotsOnGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "shotsOffGoal",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "shotsBlocked",
+        "groups": [
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "worse"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "accuratePasses",
+        "groups": [
+          "passes"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "bigChances",
+        "groups": [
+          "matchOverview"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "clearances",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "interceptions",
+        "groups": [
+          "defending"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "count"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0
+      },
+      {
+        "key": "expectedGoals",
+        "groups": [
+          "matchOverview",
+          "shots"
+        ],
+        "kind": "value",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "numeric"
+        ],
+        "home_total_present": 0,
+        "away_total_present": 0,
+        "duplicate_group_note": "Same provider key appears in two groups; xG remains methodologically excluded."
+      },
+      {
+        "key": "tacklesWon",
+        "groups": [
+          "defending"
+        ],
+        "kind": "ratio",
+        "higher_is": [
+          "better"
+        ],
+        "display_unit": [
+          "%"
+        ],
+        "home_total_present": 33,
+        "away_total_present": 33,
+        "ratio_note": "Numerator/denominator totals are preserved in raw payload; do not use percentage alone."
+      }
+    ]
+  },
+  "raw_fixture_manifest": [
+    {
+      "provider_event_id": "1059328",
+      "retrieved_at_utc": "2026-11-27T07:12:59.560845Z",
+      "http_status": 200,
+      "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "1065000",
+      "retrieved_at_utc": "2026-11-27T07:13:48.066316Z",
+      "http_status": 200,
+      "raw_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "1065024",
+      "retrieved_at_utc": "2026-11-27T07:14:00.186499Z",
+      "http_status": 200,
+      "raw_sha256": "eea88c0846879ec32ee7713fa058a269fffa507422a29992756dcb249bb5569f",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "1085943",
+      "retrieved_at_utc": "2026-11-27T07:13:41.750067Z",
+      "http_status": 200,
+      "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "1221666",
+      "retrieved_at_utc": "2026-11-28T05:29:43.950628Z",
+      "http_status": 200,
+      "raw_sha256": "ace198f10b53f6a0d9c07d27d7e68693dfa8f2f416225e311855fda6eadfedc4",
+      "archive_artifact_id": 15250780488
+    },
+    {
+      "provider_event_id": "201329",
+      "retrieved_at_utc": "2026-11-27T07:13:29.550275Z",
+      "http_status": 200,
+      "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "235430",
+      "retrieved_at_utc": "2026-11-28T05:30:02.284779Z",
+      "http_status": 200,
+      "raw_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "archive_artifact_id": 15250780488
+    },
+    {
+      "provider_event_id": "236699",
+      "retrieved_at_utc": "2026-11-27T07:13:53.968965Z",
+      "http_status": 200,
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "237089",
+      "retrieved_at_utc": "2026-11-27T07:13:17.340640Z",
+      "http_status": 200,
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "237551",
+      "retrieved_at_utc": "2026-11-27T07:13:23.677274Z",
+      "http_status": 200,
+      "raw_sha256": "a0f8a6b2742534ca840571fd2e4bec2d167d48594698afb8d4f87d152d1c4bbc",
+      "archive_artifact_id": 15178948035
+    },
+    {
+      "provider_event_id": "237667",
+      "retrieved_at_utc": "2026-11-28T05:29:55.817422Z",
+      "http_status": 200,
+      "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "archive_artifact_id": 15250780488
+    }
+  ],
+  "raw_lineage_summary": {
+    "comparison_fixtures": 11,
+    "raw_hashes_verified": 11,
+    "raw_hash_mismatches": 0,
+    "missing_raw_fixtures": 0,
+    "comparison_records": 75,
+    "metric_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "snapshot_summary_raw_count_mismatches": 8,
+    "comparison_records_without_metric_detail": 0,
+    "upstream_provider_lineage_status": "UNRESOLVED",
+    "upstream_official_source_independence_status": "UNRESOLVED"
+  },
+  "comparison_conflict_summary": {
+    "comparison_records": 75,
+    "exact_records": 63,
+    "rounded_records": 4,
+    "conflicting_records": 8,
+    "scalar_values": 145,
+    "exact_scalar_values": 124,
+    "rounded_scalar_values": 8,
+    "conflicting_scalar_values": 13,
+    "conflicts_overwritten": false
+  },
+  "registry_status": {
+    "metric_family_count": 17,
+    "semantic_equivalence_approved": 0,
+    "model_eligible_metric_families": 0,
+    "status": "IN_PROGRESS",
+    "note": "Numerical agreement and raw correspondence are not semantic equivalence."
+  },
+  "reviewed_at_utc": "2026-11-30T16:50:00Z",
+  "raw_item_scope_summary": {
+    "source": "data/verification/layer7_raw_item_scope_summary_2026-11-30.json",
+    "raw_item_count": 1444,
+    "distinct_provider_metric_keys": 50,
+    "comparison_registry_metric_families": 17,
+    "comparison_registry_raw_item_count": 656,
+    "duplicate_fixture_period_metric_key_scopes": 97,
+    "duplicate_key_period_scopes": [
+      "saves",
+      "totalShots",
+      "expectedGoals"
+    ],
+    "comparison_metric_link_rows": 73,
+    "unique_raw_item_links": 51,
+    "ambiguous_raw_item_links": 22,
+    "semantic_equivalence_approved": 0,
+    "feature_eligible_metric_families": 0,
+    "source_git_blob_sha1": "14c62b491f3c416887fc4ad00b973ee3c01032b8",
+    "ratio_kind_metric_keys_with_total_fields": 7
+  },
+  "official_source_lineage": {
+    "source": "data/verification/layer7_official_source_lineage_2026-11-30.json",
+    "report": "docs/verification/LAYER7_OFFICIAL_SOURCE_LINEAGE_2026-11-30.md",
+    "competitions_reviewed": 9,
+    "datasportsapi_upstream_identity": "UNKNOWN",
+    "official_provider_attributions": "SCOPED_AND_DATE_QUALIFIED",
+    "independence_verified": 0,
+    "metric_eligibility_effect": "NONE; ALL_17_METRIC_FAMILIES_REMAIN_INELIGIBLE"
+  }
+}
