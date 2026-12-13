@@ -1,0 +1,65 @@
+{
+  "report_id": "layer4_openligadb_uefa_endpoint_recheck_2026-11-23",
+  "reviewed_at": "2026-11-23",
+  "retrieval_method": "Direct read-only requests to the public no-key OpenLigaDB REST API through an alternate content-fetch path; no Firecrawl credits, paid APIs, credentials, or browser automation required.",
+  "catalogue_url": "https://api.openligadb.de/getavailableleagues/2026",
+  "official_api_docs": "https://api.openligadb.de/index.html",
+  "season": 2026,
+  "findings": [
+    {
+      "competition": "UEFA Champions League",
+      "configured_shortcut_before": "ucl",
+      "catalogue_shortcut": "ucl2026",
+      "old_endpoint": "https://api.openligadb.de/getmatchdata/ucl/2026",
+      "old_endpoint_record_count": 0,
+      "corrected_endpoint": "https://api.openligadb.de/getmatchdata/ucl2026/2026",
+      "corrected_endpoint_record_count": 32,
+      "distinct_matchday_group_order_ids": [
+        1
+      ],
+      "future_fixture_candidates_after_2026_11_23_utc": 0,
+      "observed_last_update_date": "2026-08-27",
+      "official_2026_27_matchday_5_fixture_dates": [
+        "2026-11-24",
+        "2026-11-25"
+      ],
+      "disposition": "INCOMPLETE_NOT_QUALIFIED_FOR_UPCOMING_FIXTURES",
+      "note": "The catalogue correction makes the endpoint non-empty, but the observed 32 records cover only one group and none is future-dated. The endpoint does not contain the currently published UEFA matchday 5 schedule."
+    },
+    {
+      "competition": "UEFA Europa League",
+      "catalogue_shortcut": "uel2026",
+      "endpoint": "https://api.openligadb.de/getmatchdata/uel2026/2026",
+      "total_season_records": 144,
+      "future_fixture_candidates_after_2026_11_23_utc": 72,
+      "matchday_5_sample_count": 18,
+      "official_uefa_pairings_match": 18,
+      "official_uefa_utc_kickoffs_match": 18,
+      "matchday_5_last_update_date": "2026-09-14",
+      "disposition": "QUARANTINE_ONLY_SAMPLE_RECONCILED_FRESHNESS_RISK",
+      "official_reference": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "catalogue_shortcut": "uecl2026",
+      "endpoint": "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+      "total_season_records": 108,
+      "future_fixture_candidates_after_2026_11_23_utc": 54,
+      "matchday_4_sample_count": 18,
+      "official_uefa_pairings_match": 18,
+      "official_uefa_utc_kickoffs_match": 18,
+      "matchday_4_last_update_date": "2026-10-12",
+      "disposition": "QUARANTINE_ONLY_SAMPLE_RECONCILED_FRESHNESS_RISK",
+      "official_reference": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--202627-conference-league-all-the-league-phase-fixtures/"
+    }
+  ],
+  "controls": {
+    "collector_shortcut_corrected": true,
+    "six_competition_collector_retained": true,
+    "source_switch_changed": false,
+    "canonical_ingestion": false,
+    "prediction_use_authorized": false,
+    "training_use_authorized": false,
+    "layer4_complete": false
+  }
+}

@@ -5,8 +5,11 @@ current season and single-match API representations without modifying data.
 """
 from __future__ import annotations
 
+from .source_control import require_source_operation
+
 import hashlib
 import json
+import os
 import time
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
@@ -33,6 +36,7 @@ USER_AGENT = "OpenFootyDataEngine/0.3 (read-only stale-status audit; https://git
 
 
 def fetch_json(path: str, *, opener=urlopen):
+    require_source_operation("openligadb", "reconciliation")
     request = Request(f"{API_ROOT}{path}", headers={
         "Accept": "application/json", "User-Agent": USER_AGENT,
     })
@@ -188,8 +192,20 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
     }
 
 
+def configured_delay_seconds() -> float:
+    """Read a bounded per-request delay for repeatable live sampling."""
+    raw = os.environ.get("OPENLIGADB_PROBE_DELAY_SECONDS", "1.1")
+    try:
+        delay = float(raw)
+    except ValueError as error:
+        raise ValueError("OPENLIGADB_PROBE_DELAY_SECONDS must be numeric") from error
+    if not 0 <= delay <= 10:
+        raise ValueError("OPENLIGADB_PROBE_DELAY_SECONDS must be between 0 and 10")
+    return delay
+
+
 def main() -> int:
-    report = run_probe()
+    report = run_probe(delay_seconds=configured_delay_seconds())
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
     return 0 if report["retrieval_error_count"] == 0 else 1
 

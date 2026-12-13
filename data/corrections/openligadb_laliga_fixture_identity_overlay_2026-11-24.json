@@ -1,0 +1,1114 @@
+{
+  "schema_version": 1,
+  "overlay_type": "laliga_fixture_identity_quality_overlay",
+  "generated_at_utc": "2026-11-24T10:50:00Z",
+  "competition": "La Liga EA SPORTS",
+  "season": "2026/27",
+  "provider": {
+    "source_id": "openligadb",
+    "league_shortcut": "la1",
+    "season_key": "2026",
+    "provider_rows": 380
+  },
+  "reference": {
+    "source": "LALIGA official club register and 2026/27 calendar",
+    "club_register_url": "https://www.laliga.com/en-US/laliga-easports/clubs",
+    "calendar_url": "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+    "reviewed_at": "2026-11-17",
+    "fixture_count": 380,
+    "terms_note": "The official LALIGA website terms limit content to personal/noncommercial use and restrict copying/public redistribution. This overlay contains only OpenLigaDB event IDs and aggregate identity findings; it does not reproduce the official fixture calendar.",
+    "terms_url": "https://www.laliga.com/en-GB/legal/legal-web"
+  },
+  "summary": {
+    "observed_provider_teams": 20,
+    "expected_official_teams": 20,
+    "roster_match_fixture_count": 240,
+    "out_of_roster_fixture_count": 140,
+    "official_pairings_matching_provider": 240,
+    "official_pairings_missing_from_provider": 140,
+    "missing_official_teams": [
+      "Athletic Club",
+      "Atlético de Madrid",
+      "CA Osasuna",
+      "FC Barcelona"
+    ],
+    "unexpected_provider_teams": [
+      "AFC Ajax",
+      "AZ Alkmaar",
+      "Excelsior Rotterdam",
+      "SC Cambuur"
+    ],
+    "all_140_out_of_roster_ids_unique": true
+  },
+  "fixture_statuses": {
+    "roster_match": "ROSTER_MATCH",
+    "out_of_roster": "OUT_OF_ROSTER_TEAM",
+    "incomplete_identity": "IDENTITY_INCOMPLETE",
+    "semantics": "Fixture-level data-quality labels only; not permission, access, training, or prediction authorization flags."
+  },
+  "out_of_roster_provider_event_ids": [
+    "85339",
+    "85341",
+    "85344",
+    "85347",
+    "85350",
+    "85352",
+    "85353",
+    "85359",
+    "85362",
+    "85363",
+    "85364",
+    "85365",
+    "85366",
+    "85373",
+    "85375",
+    "85378",
+    "85379",
+    "85382",
+    "85386",
+    "85390",
+    "85391",
+    "85395",
+    "85396",
+    "85401",
+    "85402",
+    "85405",
+    "85406",
+    "85408",
+    "85415",
+    "85418",
+    "85421",
+    "85423",
+    "85426",
+    "85427",
+    "85429",
+    "85433",
+    "85435",
+    "85437",
+    "85439",
+    "85441",
+    "85445",
+    "85450",
+    "85456",
+    "85457",
+    "85458",
+    "85460",
+    "85467",
+    "85468",
+    "85471",
+    "85474",
+    "85476",
+    "85477",
+    "85478",
+    "85480",
+    "85485",
+    "85487",
+    "85491",
+    "85492",
+    "85496",
+    "85497",
+    "85499",
+    "85501",
+    "85507",
+    "85510",
+    "85511",
+    "85513",
+    "85516",
+    "85517",
+    "85521",
+    "85525",
+    "85528",
+    "85529",
+    "85532",
+    "85535",
+    "85536",
+    "85537",
+    "85540",
+    "85545",
+    "85548",
+    "85551",
+    "85553",
+    "85556",
+    "85561",
+    "85568",
+    "85570",
+    "85574",
+    "85576",
+    "85577",
+    "85579",
+    "85580",
+    "85585",
+    "85590",
+    "85591",
+    "85595",
+    "85596",
+    "85600",
+    "85601",
+    "85606",
+    "85609",
+    "85612",
+    "85613",
+    "85615",
+    "85617",
+    "85618",
+    "85620",
+    "85625",
+    "85629",
+    "85632",
+    "85633",
+    "85636",
+    "85639",
+    "85640",
+    "85644",
+    "85646",
+    "85647",
+    "85649",
+    "85650",
+    "85655",
+    "85656",
+    "85659",
+    "85664",
+    "85665",
+    "85670",
+    "85674",
+    "85676",
+    "85679",
+    "85682",
+    "85683",
+    "85685",
+    "85687",
+    "85691",
+    "85693",
+    "85696",
+    "85699",
+    "85704",
+    "85705",
+    "85706",
+    "85709",
+    "85712",
+    "88583"
+  ],
+  "model_feature_handling": {
+    "roster_match_rows": "Keep available for private analysis and model features subject to field-level kickoff/result verification.",
+    "out_of_roster_rows": "Apply the disjoint fixture_identity_outcomes classifications: 1 wrong La Liga identity, 127 unresolved other competition, 11 schedule-pairing mismatches, 1 provisional Eredivisie candidate. Preserve raw observations.",
+    "missing_official_fixtures": "140 official La Liga fixture pairings are absent from the provider snapshot. Do not infer exact kickoff times where they are unpublished.",
+    "raw_observations_preserved": true,
+    "no_time_imputation": true,
+    "reference_only_additions": "Add the 140 CC0 reference rows as separate candidate fixture features with full provenance. Do not merge them into raw OpenLigaDB observations; do not infer timezone or kickoff_utc."
+  },
+  "kickoff_quality": {
+    "actual_kickoff_instants_verified": 77,
+    "schedule_only": 6,
+    "no_kickoff_evidence": 157,
+    "actual_kickoff_instants_not_verified": 163
+  },
+  "secondary_reference": {
+    "source": "OpenFootball España 2026/27",
+    "license": "CC0-1.0",
+    "reference_rows": 380,
+    "shared_ordered_pairings": 240,
+    "provider_only_pairings": 140,
+    "reference_only_pairings": 140,
+    "explicit_shared_kickoff_matches": 55,
+    "explicit_shared_kickoff_mismatches": 0,
+    "date_only_reference_differences": 16,
+    "interpretation": "OpenFootball is secondary, not ground truth for fixture identity. All 16 date differences are date-only reference rows with no explicit kickoff time; they are not treated as verified provider errors."
+  },
+  "permission_policy": "OpenFooty project policy permits private collection, analysis, training, evaluation and prediction for publicly accessible data. No per-source operation allowlist or permission approval is required. External publisher terms and public redistribution remain separate.",
+  "identity_outcome_counts": {
+    "WRONG_LALIGA_FIXTURE_IDENTITY": 1,
+    "UNRESOLVED_OTHER_COMPETITION": 127,
+    "SCHEDULE_PAIRING_MISMATCH": 11,
+    "PROVISIONAL_EREDIVISIE_CANDIDATE": 1
+  },
+  "fixture_identity_outcomes": [
+    {
+      "source_event_id": 85382,
+      "classification": "WRONG_LALIGA_FIXTURE_IDENTITY",
+      "reason": "The provider opponent conflicts with the official LALIGA match-centre identity; preserve the raw observation and do not promote it as a La Liga fixture.",
+      "evidence_issue": 77,
+      "evidence_url": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-real-sociedad-atletico-de-madrid-5"
+    },
+    {
+      "source_event_id": 85339,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85341,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85347,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85350,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85352,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85353,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85359,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85362,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85363,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85364,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85365,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85373,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85375,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85378,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85379,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85390,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85391,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85395,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85396,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85401,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85402,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85405,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85406,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85408,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85415,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85418,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85421,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85423,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85426,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85427,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85429,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85433,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85435,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85437,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85439,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85441,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85456,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85457,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85458,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85460,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85467,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85468,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85471,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85474,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85476,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85477,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85478,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85480,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85485,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85487,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85491,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85492,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85496,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85497,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85499,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85501,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85507,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85510,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85511,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85513,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85516,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85517,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85525,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85528,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85529,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85532,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85535,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85536,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85537,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85540,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85545,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85548,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85551,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85553,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85570,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85574,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85576,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85577,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85579,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85580,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85590,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85591,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85595,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85596,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85600,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85601,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85606,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85609,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85612,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85613,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85615,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85617,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85618,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85620,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85625,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85629,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85632,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85633,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85636,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85639,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85640,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85644,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85646,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85647,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85649,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85650,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85655,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85656,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85659,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85664,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85665,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85674,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85676,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85679,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85682,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85683,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85685,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85687,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85691,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85693,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85699,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85704,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85705,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85706,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85709,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85712,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 88583,
+      "classification": "UNRESOLVED_OTHER_COMPETITION",
+      "reason": "Ordered home/away pairing is absent from the KNVB 2026/27 Eredivisie programme; the true competition assignment is not established.",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85344,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2026-08-27",
+      "official_round": "22",
+      "official_window": "12–14 February 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85366,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2026-09-05",
+      "official_round": "11",
+      "official_window": "31 October 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85386,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2026-09-16",
+      "official_round": "30",
+      "official_window": "23–25 April 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85450,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2026-11-07",
+      "official_round": "34",
+      "official_window": "23 May 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85445,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2026-11-08",
+      "official_round": "17",
+      "official_window": "18–20 December 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85521,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-01-10",
+      "official_round": "31",
+      "official_window": "30 April–2 May 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85556,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-02-07",
+      "official_round": "16",
+      "official_window": "11–13 December 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85561,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-02-07",
+      "official_round": "2",
+      "official_window": "15 August 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85568,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-02-14",
+      "official_round": "9",
+      "official_window": "18 October 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85585,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-02-28",
+      "official_round": "7",
+      "official_window": "19 September 2026",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85696,
+      "classification": "SCHEDULE_PAIRING_MISMATCH",
+      "reason": "Ordered pairing occurs in the KNVB programme, but the provider date is outside the official round date/window; not confirmed Eredivisie.",
+      "provider_date": "2027-05-23",
+      "official_round": "32",
+      "official_window": "8–9 May 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    },
+    {
+      "source_event_id": 85670,
+      "classification": "PROVISIONAL_EREDIVISIE_CANDIDATE",
+      "reason": "Provider date falls within the KNVB round window, but the exact kickoff is unpublished; candidate only, not a confirmed Eredivisie assignment.",
+      "provider_date": "2027-05-02",
+      "official_round": "31",
+      "official_window": "30 April–2 May 2027",
+      "evidence_url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627"
+    }
+  ],
+  "reference_only_additions": {
+    "source": "OpenFootball España 2026/27",
+    "license": "CC0-1.0",
+    "path": "diagnostics/openligadb_laliga_missing_140_reference_fixtures_2026-11-24.json",
+    "count": 140,
+    "explicit_local_kickoff_times": 32,
+    "date_only_rows": 108,
+    "status": "REFERENCE_ONLY_CANDIDATE",
+    "timezone_policy": "The 32 explicit times remain local-time strings with timezone unverified; no UTC conversion. The 108 date-only rows remain untimed.",
+    "use_note": "Separate CC0 schedule candidates, not official LALIGA match-centre verification."
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-laliga-standings-official-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:50:00Z",
+  "decision": "PASS_FULL_OFFICIAL_TABLE_SNAPSHOT_WITH_LOCALE_CAVEAT",
+  "summary": {
+    "competition": "La Liga",
+    "rows_compared": 20,
+    "exact_rows": 20,
+    "conflicts": 0,
+    "field_values_compared": 180,
+    "exact_field_values": 180,
+    "fields": [
+      "position",
+      "played",
+      "wins",
+      "draws",
+      "losses",
+      "goals_for",
+      "goals_against",
+      "goal_difference",
+      "points"
+    ],
+    "official_timestamp_exposed": false
+  },
+  "source_artifact": {
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "sha256:b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
+    "raw_file": "raw/standings_La Liga_172814.raw",
+    "request_url": "https://api.datasportsapi.com/v2/leagues/4408/standings?season=172814&group=all",
+    "retrieved_at_utc": "2026-11-27T07:01:09.668144Z",
+    "http_status": 200,
+    "body_bytes": 15774,
+    "sha256": "6634cffe8ebe24dd4e0c2dbb2a501149452567efe653d17d9599ff50c3bdfb67"
+  },
+  "official_source": {
+    "publisher": "LALIGA",
+    "url": "https://www.laliga.com/laliga-easports/clasificacion",
+    "locale": "es-ES",
+    "capture_date": "2026-11-27",
+    "scope": "Complete 20-team LALIGA EA SPORTS 2026/27 total table; all played/WDL/goals/points fields."
+  },
+  "locale_discrepancy": {
+    "other_official_urls": [
+      "https://www.laliga.com/en-ES/laliga-easports/standing",
+      "https://www.laliga.com/es-DE/laliga-easports/clasificacion"
+    ],
+    "observation": "Some English/German-locale or parameterized official page variants expose different played counts and/or statistics for Atlético, Levante, Getafe and Elche. The current Spanish main table is used as the comparison baseline and the locale/cache differences are not silently reconciled.",
+    "examples": [
+      {
+        "team": "Atlético Madrid",
+        "spanish_official": {
+          "played": 13,
+          "points": 31,
+          "goals_for": 26,
+          "goals_against": 10
+        },
+        "other_variant": {
+          "played": 12,
+          "points": 28,
+          "goals_for": 23,
+          "goals_against": 10
+        }
+      },
+      {
+        "team": "Levante UD",
+        "spanish_official": {
+          "played": 13,
+          "points": 12,
+          "goals_for": 17,
+          "goals_against": 22
+        },
+        "other_variant": {
+          "played": 12,
+          "points": 11,
+          "goals_for": 16,
+          "goals_against": 21
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "position": 1,
+      "team": "FC Barcelona",
+      "provider_values": [
+        13,
+        12,
+        0,
+        1,
+        51,
+        15,
+        36,
+        36
+      ],
+      "official_values": [
+        13,
+        12,
+        0,
+        1,
+        51,
+        15,
+        36,
+        36
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 2,
+      "team": "Real Madrid",
+      "provider_values": [
+        13,
+        11,
+        0,
+        2,
+        33,
+        11,
+        22,
+        33
+      ],
+      "official_values": [
+        13,
+        11,
+        0,
+        2,
+        33,
+        11,
+        22,
+        33
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 3,
+      "team": "Atlético Madrid",
+      "provider_values": [
+        13,
+        10,
+        1,
+        2,
+        26,
+        10,
+        16,
+        31
+      ],
+      "official_values": [
+        13,
+        10,
+        1,
+        2,
+        26,
+        10,
+        16,
+        31
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 4,
+      "team": "Real Betis",
+      "provider_values": [
+        13,
+        8,
+        3,
+        2,
+        21,
+        16,
+        5,
+        27
+      ],
+      "official_values": [
+        13,
+        8,
+        3,
+        2,
+        21,
+        16,
+        5,
+        27
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 5,
+      "team": "Real Sociedad",
+      "provider_values": [
+        13,
+        7,
+        1,
+        5,
+        23,
+        23,
+        0,
+        22
+      ],
+      "official_values": [
+        13,
+        7,
+        1,
+        5,
+        23,
+        23,
+        0,
+        22
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 6,
+      "team": "Sevilla",
+      "provider_values": [
+        13,
+        5,
+        4,
+        4,
+        18,
+        20,
+        -2,
+        19
+      ],
+      "official_values": [
+        13,
+        5,
+        4,
+        4,
+        18,
+        20,
+        -2,
+        19
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 7,
+      "team": "Real Racing Club",
+      "provider_values": [
+        13,
+        5,
+        2,
+        6,
+        20,
+        32,
+        -12,
+        17
+      ],
+      "official_values": [
+        13,
+        5,
+        2,
+        6,
+        20,
+        32,
+        -12,
+        17
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 8,
+      "team": "Athletic Club",
+      "provider_values": [
+        12,
+        4,
+        4,
+        4,
+        15,
+        12,
+        3,
+        16
+      ],
+      "official_values": [
+        12,
+        4,
+        4,
+        4,
+        15,
+        12,
+        3,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 9,
+      "team": "Deportivo Alavés",
+      "provider_values": [
+        13,
+        4,
+        4,
+        5,
+        18,
+        18,
+        0,
+        16
+      ],
+      "official_values": [
+        13,
+        4,
+        4,
+        5,
+        18,
+        18,
+        0,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 10,
+      "team": "Villarreal",
+      "provider_values": [
+        13,
+        4,
+        3,
+        6,
+        19,
+        18,
+        1,
+        15
+      ],
+      "official_values": [
+        13,
+        4,
+        3,
+        6,
+        19,
+        18,
+        1,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 11,
+      "team": "Espanyol",
+      "provider_values": [
+        13,
+        4,
+        3,
+        6,
+        14,
+        14,
+        0,
+        15
+      ],
+      "official_values": [
+        13,
+        4,
+        3,
+        6,
+        14,
+        14,
+        0,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 12,
+      "team": "Deportivo de A Coruña",
+      "provider_values": [
+        13,
+        3,
+        6,
+        4,
+        16,
+        17,
+        -1,
+        15
+      ],
+      "official_values": [
+        13,
+        3,
+        6,
+        4,
+        16,
+        17,
+        -1,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 13,
+      "team": "Osasuna",
+      "provider_values": [
+        13,
+        4,
+        3,
+        6,
+        13,
+        23,
+        -10,
+        15
+      ],
+      "official_values": [
+        13,
+        4,
+        3,
+        6,
+        13,
+        23,
+        -10,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 14,
+      "team": "Celta Vigo",
+      "provider_values": [
+        13,
+        2,
+        7,
+        4,
+        11,
+        12,
+        -1,
+        13
+      ],
+      "official_values": [
+        13,
+        2,
+        7,
+        4,
+        11,
+        12,
+        -1,
+        13
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 15,
+      "team": "Levante UD",
+      "provider_values": [
+        13,
+        2,
+        6,
+        5,
+        17,
+        22,
+        -5,
+        12
+      ],
+      "official_values": [
+        13,
+        2,
+        6,
+        5,
+        17,
+        22,
+        -5,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 16,
+      "team": "Rayo Vallecano",
+      "provider_values": [
+        12,
+        3,
+        3,
+        6,
+        15,
+        22,
+        -7,
+        12
+      ],
+      "official_values": [
+        12,
+        3,
+        3,
+        6,
+        15,
+        22,
+        -7,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 17,
+      "team": "Valencia",
+      "provider_values": [
+        13,
+        3,
+        3,
+        7,
+        9,
+        20,
+        -11,
+        12
+      ],
+      "official_values": [
+        13,
+        3,
+        3,
+        7,
+        9,
+        20,
+        -11,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 18,
+      "team": "Getafe",
+      "provider_values": [
+        13,
+        3,
+        3,
+        7,
+        8,
+        21,
+        -13,
+        12
+      ],
+      "official_values": [
+        13,
+        3,
+        3,
+        7,
+        8,
+        21,
+        -13,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 19,
+      "team": "Elche",
+      "provider_values": [
+        13,
+        2,
+        5,
+        6,
+        15,
+        21,
+        -6,
+        11
+      ],
+      "official_values": [
+        13,
+        2,
+        5,
+        6,
+        15,
+        21,
+        -6,
+        11
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 20,
+      "team": "Málaga CF",
+      "provider_values": [
+        13,
+        0,
+        5,
+        8,
+        9,
+        24,
+        -15,
+        5
+      ],
+      "official_values": [
+        13,
+        0,
+        5,
+        8,
+        9,
+        24,
+        -15,
+        5
+      ],
+      "comparison": "EXACT"
+    }
+  ],
+  "limitations": [
+    "The official page describes the table as live/current but does not expose an exact retrieval timestamp.",
+    "Official locale/parameter variants differ; the Spanish main table is the explicit comparison baseline.",
+    "This validates one competition table only; it does not establish 20-competition coverage or provider independence."
+  ]
+}

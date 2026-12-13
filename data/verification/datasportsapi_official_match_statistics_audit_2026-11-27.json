@@ -1,0 +1,27 @@
+{
+"schema_version":1,
+"audit_id":"datasportsapi-official-match-statistics-2026-11-27",
+"generated_at_utc":"2026-11-27T10:00:00Z",
+"decision":"PASS_SINGLE_MATCH_TWO_METRIC_FAMILIES_ONLY",
+"summary":{"fixtures_checked":1,"competitions":1,"metric_families_checked":2,"periods_checked":3,"metric_period_rows":6,"scalar_values_compared":12,"exact_scalar_matches":12,"conflicts":0},
+"source_artifact":{"workflow_run_id":45956895120,"artifact_id":15178948035,"artifact_sha256":"sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba"},
+"official_source_columns":["publisher","url","retrieved_on_utc_date","evidence_scope"],
+"official_sources":[["Premier League","https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting","2026-11-27","Official Matchweek 11 live reporting for Newcastle United 2-2 Arsenal; it publishes first-half and second-half shot totals and shots on target. Full-match totals below are derived by summing the two official half totals."]],
+"raw_response_manifest_columns":["provider","raw_response_file","request_url","retrieved_at_utc","body_bytes","sha256"],
+"raw_response_manifest":[["datasportsapi","raw/fixture_statistics_201329.raw","https://api.datasportsapi.com/v2/fixtures/201329/statistics","2026-11-27T07:13:29.550275Z",25969,"01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9"]],
+"fixture":{"competition":"Premier League","provider_event_id":"201329","kickoff_utc":"2026-11-21T17:30:00Z","home_team":"Newcastle United","home_team_id":"133311","away_team":"Arsenal","away_team_id":"3758","final_score":[2,2],"official_source_index":0,"raw_response_manifest_index":0},
+"field_mapping":[
+{"provider_key":"totalShots","provider_name":"Total shots","official_label":"shots","definition":"All shot attempts reported by the official match live feed; home/away values compared separately."},
+{"provider_key":"shotsOnGoal","provider_name":"Shots on target","official_label":"shots on target","definition":"Shot attempts counted as on target by the official match live feed; home/away values compared separately."}
+],
+"comparisons":[
+{"period":"period1","metric_key":"totalShots","official_home":3,"official_away":11,"provider_home":3,"provider_away":11,"match":"EXACT"},
+{"period":"period1","metric_key":"shotsOnGoal","official_home":0,"official_away":3,"provider_home":0,"provider_away":3,"match":"EXACT"},
+{"period":"period2","metric_key":"totalShots","official_home":9,"official_away":2,"provider_home":9,"provider_away":2,"match":"EXACT"},
+{"period":"period2","metric_key":"shotsOnGoal","official_home":3,"official_away":1,"provider_home":3,"provider_away":1,"match":"EXACT"},
+{"period":"all","metric_key":"totalShots","official_home":12,"official_away":13,"official_home_derivation":"3+9","official_away_derivation":"11+2","provider_home":12,"provider_away":13,"match":"EXACT"},
+{"period":"all","metric_key":"shotsOnGoal","official_home":3,"official_away":4,"official_home_derivation":"0+3","official_away_derivation":"3+1","provider_home":3,"provider_away":4,"match":"EXACT"}
+],
+"official_evidence":{"first_half":"The official report states Newcastle had 3 shots (0 on target) and Arsenal had 11 shots (3 on target) in the first half.","second_half":"The official report states Newcastle had 9 shots (3 on target) and Arsenal had 2 shots (1 on target) in the second half.","full_match":"Full-match official comparison values are arithmetic sums of the published first-half and second-half counts; they are not presented as a separately published aggregate in the source."},
+"limitations":["One match and two metric families only; this does not validate all 1,433 captured statistic items or the other 48 provider metric keys.","The sample is not a cross-provider comparability test and does not establish metric definitions beyond this match/source context.","The raw provider response remains quarantined; no canonical ingestion, feature activation, model scoring, training or prediction is authorized."]
+}

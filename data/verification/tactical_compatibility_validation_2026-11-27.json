@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "audit_id": "tactical-compatibility-formula-validation-2026-11-27",
+  "generated_at_utc": "2026-11-27T06:40:00Z",
+  "decision": "NOT_VALIDATED_FOR_PRODUCTION_NO_SCORE_GENERATED",
+  "source": {
+    "source_id": "11footy",
+    "release_tag": "11footy-2026-11-10",
+    "archive_asset": "england.premier-league.csv.zip",
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "artifact_run_id": 44360660655,
+    "artifact_id": 14453619765,
+    "artifact_sha256": "sha256:acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d",
+    "artifact_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/44360660655",
+    "archive_retrieved_at_utc": "2026-11-24T00:47:47Z",
+    "archive_reused_from_retained_artifact": true,
+    "new_network_download_performed": false,
+    "upstream_lineage": "UNRESOLVED"
+  },
+  "dataset_scope": {
+    "season_ids": [
+      269,
+      270
+    ],
+    "season_labels": [
+      "2025-26",
+      "2026-27"
+    ],
+    "played_matches": 480,
+    "matches_2025_26": 380,
+    "matches_2026_27": 100,
+    "feed_team_match_statistics_rows": 960,
+    "tracked_shot_rows": 11885,
+    "latest_played_kickoff_utc": "2026-11-08T16:30:00Z",
+    "report_layer_used": false,
+    "commentary_shot_rows_used": false,
+    "personal_player_absences_used": false
+  },
+  "candidate_formula_v1": {
+    "status": "INCONCLUSIVE_NOT_APPROVED",
+    "profile_window": "Exactly ten completed matches strictly before target kickoff; latest five mean × 0.60 plus preceding five mean × 0.40.",
+    "terms": [
+      "shot_accuracy × (1 − opponent_block_rate)",
+      "crosses_per_pass × (1 − opponent_effective_clearance_rate)",
+      "possession × (1 − opponent_effective_tackle_rate)",
+      "pass_accuracy × (1 − opponent_interceptions_per_opposing_pass)"
+    ],
+    "index": "For each term, home directional interaction minus away directional interaction; standardize each difference using 2025/26 training mean and standard deviation; equal-weight mean of four standardized differences.",
+    "training_matches": 280,
+    "holdout_matches": 72,
+    "excluded_training_for_incomplete_history": 100,
+    "excluded_holdout_for_incomplete_history": 28,
+    "interaction_only_model": {
+      "mae": 1.3559498008264304,
+      "rmse": 1.6750804174169143,
+      "pearson_r": 0.2267934252258818,
+      "sign_accuracy": 0.3888888888888889
+    },
+    "form_only_baseline": {
+      "mae": 1.3531213995861329,
+      "rmse": 1.6699092293992777,
+      "pearson_r": 0.23722265199223672,
+      "sign_accuracy": 0.4027777777777778
+    },
+    "form_plus_interaction_model": {
+      "mae": 1.3240333384432672,
+      "rmse": 1.654832608398252,
+      "pearson_r": 0.27040621782054797,
+      "sign_accuracy": 0.4166666666666667
+    },
+    "paired_bootstrap_mae_delta_combined_minus_form": {
+      "mean": -0.02908806114286549,
+      "ci95": [
+        -0.08631066044371372,
+        0.03009311103244441
+      ]
+    },
+    "standardized_index_association": {
+      "pearson_r": 0.2204086288465857,
+      "pearson_p": 0.06282213963126207,
+      "spearman_r": 0.19496165554878112,
+      "spearman_p": 0.10076802963102233
+    },
+    "coefficients_form_plus_interaction": {
+      "shot_block_diff": 0.08498617461287344,
+      "cross_clearance_diff": 0,
+      "possession_tackle_diff": 0.0692525163169067,
+      "pass_interception_diff": 0.18035714430789498,
+      "form_diff": 0.2852533785801919
+    }
+  },
+  "rejected_candidate_v0": {
+    "status": "REJECTED_EXPLORATORY_VARIANT",
+    "formula": "xG per tracked shot, penalty-area shot share, open-play share and set-piece share interacted with opponent save/block/tackle/clearance weakness.",
+    "training_matches": 189,
+    "holdout_matches": 37,
+    "interaction_model": {
+      "mae": 1.319641201276866,
+      "rmse": 1.6618254066437133,
+      "sign_accuracy": 0.1891891891891892
+    },
+    "form_only_baseline": {
+      "mae": 1.2716471055517695,
+      "rmse": 1.5662545354836093,
+      "sign_accuracy": 0.2702702702702703
+    },
+    "reason": "Underperformed the form-only baseline and strict complete-case coverage was only 37 holdout matches."
+  },
+  "methodology": {
+    "training_season_id": 269,
+    "holdout_season_id": 270,
+    "scaling_fit_on_training_only": true,
+    "regression": "Ridge alpha=10 for offline diagnostic comparison only",
+    "missingness": "Complete-case only; no imputation, zero-filling, history extension or missing-feature weight renormalization.",
+    "feed_layer_only": true,
+    "tracked_shots_only_for_rejected_v0": true
+  },
+  "production_decision": {
+    "compatibility_score_generated": false,
+    "tactical_compatibility_10_percent_component_activated": false,
+    "model_weights_changed": false,
+    "missing_component_weight_renormalization": false,
+    "prediction_training_or_scoring_enabled": false,
+    "decision": "Keep tactical compatibility null/not-ready until larger multi-competition, multi-source chronological validation demonstrates stable incremental value."
+  },
+  "limitations": [
+    "One competition and one source only; no independent multi-competition replication.",
+    "11footy upstream per-record lineage remains unresolved.",
+    "Current-season archive is stale after 8 November 2026.",
+    "Only 72 of 100 current-season matches had complete ten-match profiles for both sides; no window extension was used.",
+    "The observed improvement over form-only is small and the paired 95% bootstrap interval includes zero.",
+    "No claim of production calibration, predictive accuracy or generalisation is made."
+  ]
+}

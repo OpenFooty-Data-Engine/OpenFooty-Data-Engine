@@ -1,0 +1,210 @@
+{
+  "report_id": "api-provider-trial-2026-11-27",
+  "generated_at_utc": "2026-11-27T18:09:06.548429+00:00",
+  "scope": "bounded, non-persistent technical qualification; no canonical ingestion or provider promotion",
+  "api_ninjas": {
+    "status": "completed",
+    "target_date_provider_local_calendar": "2026-11-28",
+    "competition_codes_queried": 21,
+    "successful_http_responses": 21,
+    "competitions_with_fixtures": 15,
+    "fixture_rows_returned": 67,
+    "rows_with_provider_ids": 67,
+    "scheduled_rows": 67,
+    "empty_for_test_date": [
+      "afcon",
+      "ligue2",
+      "ucl",
+      "uecl",
+      "uel",
+      "worldcup"
+    ],
+    "competition_counts": {
+      "afcon": 0,
+      "bundesliga": 5,
+      "bundesliga2": 4,
+      "championship": 10,
+      "epl": 3,
+      "eredivisie": 3,
+      "laliga": 4,
+      "laliga2": 5,
+      "ligue1": 5,
+      "ligue2": 0,
+      "mls": 6,
+      "primeiraliga": 4,
+      "saudiproleague": 3,
+      "scottishpremiership": 5,
+      "seriea": 3,
+      "serieb": 5,
+      "superlig": 2,
+      "ucl": 0,
+      "uecl": 0,
+      "uel": 0,
+      "worldcup": 0
+    },
+    "requests_attempted": 21,
+    "evidence": {
+      "first_request_utc": "2026-11-27T18:07:01.910116+00:00",
+      "first_response_sha256": "44ed0859ace68793aebb2fa311d9f9970916f9fcb12d2a97e4c777c94c897098",
+      "last_request_utc": "2026-11-27T18:07:05.633331+00:00",
+      "last_response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "pending": [
+      "multi-date future fixture coverage",
+      "provider-native kickoff timezone verification",
+      "identity reconciliation and independent corroboration",
+      "standings, clubs, and player/squad endpoint qualification"
+    ]
+  },
+  "api_football": {
+    "status": "historical_catalogue_qualified_current_season_denied",
+    "current_2026_season_access": "denied_by_account",
+    "current_2026_error": "Free plans do not have access to this season, try from 2022 to 2024.",
+    "league_season_records": {
+      "2022": 902,
+      "2023": 940,
+      "2024": 1021
+    },
+    "requests_attempted_for_historical_catalogues": 4,
+    "target_competitions": [
+      {
+        "id": 39,
+        "name": "Premier League"
+      },
+      {
+        "id": 40,
+        "name": "Championship"
+      },
+      {
+        "id": 78,
+        "name": "Bundesliga"
+      },
+      {
+        "id": 79,
+        "name": "2. Bundesliga"
+      },
+      {
+        "id": 140,
+        "name": "La Liga"
+      },
+      {
+        "id": 141,
+        "name": "Segunda División"
+      },
+      {
+        "id": 135,
+        "name": "Serie A"
+      },
+      {
+        "id": 136,
+        "name": "Serie B"
+      },
+      {
+        "id": 61,
+        "name": "Ligue 1"
+      },
+      {
+        "id": 62,
+        "name": "Ligue 2"
+      },
+      {
+        "id": 2,
+        "name": "UEFA Champions League"
+      },
+      {
+        "id": 3,
+        "name": "UEFA Europa League"
+      },
+      {
+        "id": 848,
+        "name": "UEFA Europa Conference League"
+      },
+      {
+        "id": 253,
+        "name": "Major League Soccer"
+      },
+      {
+        "id": 88,
+        "name": "Eredivisie"
+      },
+      {
+        "id": 94,
+        "name": "Primeira Liga"
+      },
+      {
+        "id": 179,
+        "name": "Scotland Premiership"
+      },
+      {
+        "id": 180,
+        "name": "Scotland Championship"
+      },
+      {
+        "id": 203,
+        "name": "Süper Lig"
+      },
+      {
+        "id": 307,
+        "name": "Saudi Pro League"
+      }
+    ],
+    "coverage_by_season": {
+      "2022": {
+        "target_competitions_present": 20,
+        "fixture_events": 20,
+        "lineups": 20,
+        "fixture_statistics": 19,
+        "player_statistics": 19,
+        "standings": 20,
+        "player_data": 20,
+        "injury_data": 11
+      },
+      "2023": {
+        "target_competitions_present": 20,
+        "fixture_events": 20,
+        "lineups": 20,
+        "fixture_statistics": 19,
+        "player_statistics": 19,
+        "standings": 20,
+        "player_data": 20,
+        "injury_data": 12
+      },
+      "2024": {
+        "target_competitions_present": 20,
+        "fixture_events": 20,
+        "lineups": 20,
+        "fixture_statistics": 19,
+        "player_statistics": 19,
+        "standings": 20,
+        "player_data": 20,
+        "injury_data": 11
+      }
+    },
+    "historical_fixture_sample": {
+      "league_id": 882,
+      "season": 2024,
+      "fixture_records": 61,
+      "finished": 46,
+      "cancelled": 15,
+      "note": "Initial sample used first catalogue entry; not one of the 20 OpenFooty target competitions."
+    },
+    "status_endpoint_follow_up": {
+      "status": "rate_limited",
+      "provider_reported_limit": "10 requests per minute",
+      "plan_and_daily_quota_confirmed": false,
+      "retries_after_rate_limit": 0
+    },
+    "pending": [
+      "current 2026 future fixture access is unavailable on this account",
+      "a target-league historical fixture and statistics sample is still required",
+      "account status and remaining daily quota could not be confirmed due rate limiting"
+    ]
+  },
+  "decision": {
+    "api_ninjas": "retain as future-fixture candidate pending multi-date and identity/lifecycle qualification",
+    "api_football": "retain as historical-data candidate for 2022-2024; do not use for 2026 upcoming-fixture discovery on this account",
+    "canonical_ingestion": false,
+    "production_provider_priority_changed": false,
+    "prediction_use_enabled": false
+  }
+}

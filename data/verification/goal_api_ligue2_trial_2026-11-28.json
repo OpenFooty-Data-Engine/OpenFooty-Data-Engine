@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "provider": "GOAL API",
+  "competition": {
+    "name": "Ligue 2",
+    "country": "France",
+    "season": "2026/2027",
+    "provider_league_id": "cmr77dvqg007drx06q6y56j5u"
+  },
+  "trial": {
+    "workflow_run_id": 46128369947,
+    "artifact_id": 15256249078,
+    "generated_at_utc": "2026-11-28T09:00:14.708586Z",
+    "window_start_utc_date": "2026-11-28",
+    "window_end_utc_date_exclusive": "2026-12-08",
+    "requests_attempted": 11,
+    "request_cap": 20,
+    "http_status_counts": {
+      "200": 11
+    },
+    "league_resolution_status": "EXACT_NAME_AND_COUNTRY"
+  },
+  "summary": {
+    "fixture_observations": 9,
+    "unique_provider_fixture_ids": 9,
+    "duplicate_provider_fixture_id_observations": 0,
+    "missing_required_field_observations": 0,
+    "invalid_or_non_utc_kickoff_observations": 0,
+    "query_date_mismatch_observations": 0,
+    "status_counts": {
+      "SCHEDULED": 9
+    },
+    "pagination_truncated_dates": 0
+  },
+  "official_lfp_matchday14": {
+    "official_ordered_pairings": 9,
+    "goal_pairings_matched": 9,
+    "coverage": "9/9",
+    "official_exact_kickoff_verified_for_rodez_reims": false,
+    "source": "https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027",
+    "pdf": "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf"
+  },
+  "highlightly_comparison": {
+    "shared_pairings": 8,
+    "ordered_pairings_matched": 8,
+    "exact_utc_kickoffs_matched": 8,
+    "rodez_reims_present_in_highlightly": false,
+    "rodez_reims_present_in_goal": true
+  },
+  "observations": [
+    {
+      "provider_fixture_id": "cmu74jhwkp2drqu072fwb670r",
+      "home_team": "Annecy",
+      "away_team": "Laval",
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwmp2dtqu072jfudwb7",
+      "home_team": "Boulogne",
+      "away_team": "Pau",
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwop2dvqu074nova9yz",
+      "home_team": "Clermont",
+      "away_team": "Metz",
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwqp2dxqu07zbtxca61",
+      "home_team": "Dijon",
+      "away_team": "Sochaux",
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwup2e1qu073znp8vez",
+      "home_team": "Grenoble",
+      "away_team": "Guingamp",
+      "kickoff_utc": "2026-12-04T19:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhx0p2e7qu07of70ibpl",
+      "home_team": "Saint-Étienne",
+      "away_team": "Nancy",
+      "kickoff_utc": "2026-12-05T19:45:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwsp2dzqu07pmdww3tr",
+      "home_team": "Dunkerque",
+      "away_team": "Red Star",
+      "kickoff_utc": "2026-12-05T13:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwwp2e3qu07t0o482t6",
+      "home_team": "Montpellier",
+      "away_team": "Nantes",
+      "kickoff_utc": "2026-12-05T13:00:00Z",
+      "status": "SCHEDULED"
+    },
+    {
+      "provider_fixture_id": "cmu74jhwyp2e5qu07j9jc5mdl",
+      "home_team": "Rodez",
+      "away_team": "Reims",
+      "kickoff_utc": "2026-12-07T19:45:00Z",
+      "status": "SCHEDULED"
+    }
+  ],
+  "request_manifest": [
+    {
+      "request_number": 1,
+      "raw_file": "raw/001_6599ef864e9f.json",
+      "response_sha256": "6599ef864e9f6e57fef41dd153d590582a47aeb6e4d8a1fc6939a18b1bc7c57d",
+      "http_status": 200
+    },
+    {
+      "request_number": 2,
+      "raw_file": "raw/002_bef2e0a0a9d5.json",
+      "response_sha256": "bef2e0a0a9d5d9d57443ca7d9a59056e2749c23b3c3f5f7c81a493c7bff30c47",
+      "http_status": 200
+    },
+    {
+      "request_number": 3,
+      "raw_file": "raw/003_faa90afffdad.json",
+      "response_sha256": "faa90afffdadb590e7d162b3a6a5b5d94a76d355bd42feff30573459b6300385",
+      "http_status": 200
+    },
+    {
+      "request_number": 4,
+      "raw_file": "raw/004_a1de686a1d06.json",
+      "response_sha256": "a1de686a1d06524f771e3d237714ba9fea4004a28bd054f0257c854d356d04df",
+      "http_status": 200
+    },
+    {
+      "request_number": 5,
+      "raw_file": "raw/005_bdd5a5c68908.json",
+      "response_sha256": "bdd5a5c68908b6842276a28fd7bddcfa21a52392432f6456e2648e5733cb0acf",
+      "http_status": 200
+    },
+    {
+      "request_number": 6,
+      "raw_file": "raw/006_69dcde016ff6.json",
+      "response_sha256": "69dcde016ff68922dbc21a89fbdac571cf99e6ccdc3e9acdab06da98fe87c5db",
+      "http_status": 200
+    },
+    {
+      "request_number": 7,
+      "raw_file": "raw/007_57e97e4d637a.json",
+      "response_sha256": "57e97e4d637a11587d62d547cb6b09de388d298e362460314b8a5f58d1846c99",
+      "http_status": 200
+    },
+    {
+      "request_number": 8,
+      "raw_file": "raw/008_fd265348a425.json",
+      "response_sha256": "fd265348a425bd12fb1192777be8977bdf77b5722e17711dc544b9a6d6680fbd",
+      "http_status": 200
+    },
+    {
+      "request_number": 9,
+      "raw_file": "raw/009_e632e38dc0df.json",
+      "response_sha256": "e632e38dc0dfeac44b9ac6e386c3406c6960b32f7b3ab21a9e6b57b4101fb6c2",
+      "http_status": 200
+    },
+    {
+      "request_number": 10,
+      "raw_file": "raw/010_3b72ca77d54c.json",
+      "response_sha256": "3b72ca77d54c2aace134b503e6fb73ee4f7758126e95cd68f1cb8136de4b66bf",
+      "http_status": 200
+    },
+    {
+      "request_number": 11,
+      "raw_file": "raw/011_9cea220dfee9.json",
+      "response_sha256": "9cea220dfee9920c0155d2f8a97e7853066099bbca3e3e3f8e315d005d88f061",
+      "http_status": 200
+    }
+  ],
+  "artifact": {
+    "zip_sha256": "9d8c51c56cd7dbb1c73bc974a6d3eb8ab3a59a3e075dd8fc1c7f937efc8c478b"
+  },
+  "rights_and_lineage": {
+    "underlying_sports_data_license_not_granted_by_api_terms": true,
+    "upstream_lineage_established": false,
+    "independent_of_highlightly_established": false,
+    "public_app_authorization_established": false,
+    "terms_url": "https://goal-api.com/terms"
+  },
+  "decision": {
+    "status": "QUARANTINED_TECHNICAL_CANDIDATE",
+    "canonical_ingestion": false,
+    "provider_priority_change": false,
+    "independent_corroboration_credit": false,
+    "training": false,
+    "prediction_use": false
+  }
+}

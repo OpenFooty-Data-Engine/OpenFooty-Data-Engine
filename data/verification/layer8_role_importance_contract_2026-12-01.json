@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "contract_id": "layer8-role-importance-evidence-contract-2026-12-01",
+  "generated_at_utc": "2026-12-01T13:13:01Z",
+  "decision": "EVIDENCE_REQUIREMENTS_DEFINED_NOT_IMPACT_VALIDATED",
+  "scope": "Offline technical contract for role, importance and replacement evidence. It does not calculate player impact or activate the model feature.",
+  "identity_requirements": {
+    "player_id_is_provider_scoped": true,
+    "required_source_fields": [
+      "provider",
+      "provider_player_id",
+      "provider_team_id",
+      "competition_id",
+      "season_id"
+    ],
+    "exact_canonical_team_mapping_required": true,
+    "exact_canonical_season_mapping_required": true,
+    "identity_mapping_must_be_approved": true,
+    "name_only_identity_join_allowed": false
+  },
+  "role_evidence": {
+    "roster_position_and_match_tactical_role_are_distinct": true,
+    "preserve_source_role_code_and_label": true,
+    "normalized_role_requires_explicit_review": true,
+    "approved_mapping_requires_reviewer_and_timestamp": true,
+    "source_reference_and_raw_sha256_required": true,
+    "published_and_retrieved_timestamps_must_precede_kickoff": true,
+    "roster_position_alone_establishes_match_tactical_role": false,
+    "confirmed_starting_xi_is_distinct_from_predicted_lineup": true,
+    "role_families": [
+      "goalkeeper",
+      "centre_back",
+      "full_back",
+      "wing_back",
+      "defensive_midfield",
+      "central_midfield",
+      "attacking_midfield",
+      "wide_forward",
+      "centre_forward"
+    ]
+  },
+  "importance_evidence": {
+    "historical_minutes_and_starts_are_participation_context_only": true,
+    "historical_minutes_and_starts_alone_establish_importance": false,
+    "expected_minutes_requires_pre_kickoff_source_evidence": true,
+    "performance_metrics_require_approved_semantic_definition": true,
+    "performance_metric_unit_and_denominator_required": true,
+    "replacement_comparison_must_match_team_season_and_role": true,
+    "replacement_quality_inferred_from_squad_rank_or_name_similarity": false,
+    "minimum_player_match_sample_size": null,
+    "sample_size_policy": "UNSET_PENDING_PROSPECTIVE_VALIDATION; do not invent a threshold"
+  },
+  "prospective_validation": {
+    "multi_round_evaluation_required": true,
+    "minimum_rounds_for_multi_round_label": 2,
+    "must_control_for": [
+      "opponent_strength",
+      "venue",
+      "team_strength",
+      "role",
+      "replacement",
+      "match_context"
+    ],
+    "chronological_cutoff_required": true,
+    "post_kickoff_evidence_may_be_used_as_prematch_input": false
+  },
+  "availability_semantics": {
+    "provider_status_code_preserved": true,
+    "source_specific_status_mapping_required": true,
+    "null_injury_object_means_available": false,
+    "absence_from_matchday_callup_proves_injury": false,
+    "callup_confirms_starting_xi": false,
+    "provider_expected_return_is_confirmed_return_date": false,
+    "unknown_and_stale_remain_unknown": true
+  },
+  "model_guardrails": {
+    "impact_score_generated": false,
+    "feature_eligible": false,
+    "feature_weight_percent": 5,
+    "model_weights_changed": false,
+    "missing_values_imputed": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "player_names_or_free_text_exported_in_aggregate_reports": false
+  },
+  "known_blockers": [
+    "No approved player-to-canonical-team and season mapping is available in the retained Layer 8 evidence.",
+    "No approved source-position-to-role taxonomy mapping is available.",
+    "No official match-specific tactical-role evidence is joined to the retained name-free timeline.",
+    "No validated expected-minutes method is available.",
+    "Layer 7 performance metric semantics remain unapproved for player-importance calculations.",
+    "No replacement-adjusted player impact method has passed prospective multi-round evaluation.",
+    "Suspension completeness and provider upstream independence remain unresolved."
+  ]
+}

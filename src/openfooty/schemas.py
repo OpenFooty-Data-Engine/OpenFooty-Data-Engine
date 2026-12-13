@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "4"
+SCHEMA_VERSION = "6"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -41,7 +41,7 @@ SCHEMAS = {
     "match_statistics": ("fixture_id", "team_id", "statistic", "value", "unit", *COMMON_PROVENANCE),
     "source_observations": ("observation_id", "dataset", "entity_key", "field_name", "observed_value", "observed_at_utc", *COMMON_PROVENANCE),
     "collection_runs": ("run_id", "mode", "source_id", "competition_id", "dataset", "started_at_utc", "finished_at_utc", "status", "records_seen", "records_written", "error_summary"),
-    # Provider-native records remain separate until independently reconciled to canonical IDs.
+    # Provider-native compatibility export; collected fields are also flattened into shared source_observations.
     "provider_match_observations": (
         "source_id", "league_id", "league_name", "league_shortcut", "league_season",
         "match_id", "kickoff_utc", "match_finished_flag",
@@ -56,5 +56,35 @@ SCHEMAS = {
         "team1_id", "team1_name", "team2_id", "team2_name",
         "roster_status", "roster_issues_json", "reference_id", "reference_url",
         "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
+    ),
+    # Fixture-specific identity outcomes are separate from broad roster membership
+    # and immutable provider-native observations.
+    "provider_fixture_identity_audits": (
+        "source_id", "league_shortcut", "league_season", "match_id",
+        "provider_team1_name", "provider_team2_name", "roster_status",
+        "fixture_identity_status", "fixture_identity_reason",
+        "fixture_identity_reference", "source_url", "retrieved_at_utc",
+        "parser_version", "source_record_id", "record_hash",
+    ),
+    # CC0 reference-only fixture candidates are kept separate from provider rows.
+    "model_feature_fixture_additions": (
+        "source_id", "competition_id", "season_id", "source_record_id",
+        "source_line", "home_team", "away_team", "kickoff_date",
+        "kickoff_time_local", "kickoff_timezone", "kickoff_utc",
+        "kickoff_precision", "fixture_identity_status", "source_license",
+        "source_url", "source_blob_sha", "retrieved_at_utc",
+        "parser_version", "record_hash",
+    ),
+    # Corrected features are stored separately; raw observations remain immutable.
+    "model_feature_match_observations": (
+        "source_id", "league_shortcut", "league_season", "match_id",
+        "home_team", "away_team", "kickoff_utc", "model_feature_kickoff_utc", "raw_status",
+        "raw_match_is_finished", "raw_full_time_score_json",
+        "raw_half_time_score_json", "raw_result_quality_flags_json",
+        "fixture_identity_status", "model_feature_status",
+        "model_feature_score_json", "model_feature_half_time_score_json",
+        "model_feature_correction_json", "model_feature_quality_flags_json",
+        "source_url", "retrieved_at_utc", "parser_version",
+        "source_record_id", "record_hash",
     ),
 }

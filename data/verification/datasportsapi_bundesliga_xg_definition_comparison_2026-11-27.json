@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-bundesliga-xg-definition-comparison-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:25:00Z",
+  "decision": "NOT_COMPARABLE_WITHOUT_MODEL_DEFINITION",
+  "fixture": {
+    "competition": "Bundesliga",
+    "provider_event_id": "236438",
+    "home": "FC Schalke 04",
+    "away": "VfB Stuttgart",
+    "kickoff_utc": "2026-11-21T17:30:00Z",
+    "score": "0-0",
+    "raw_file": "raw/fixture_statistics_236438.raw",
+    "raw_sha256": "ae352710e1886908424daf65cbaf22c4eb67d906c93c5cd436381e31dbfdf191",
+    "retrieved_at_utc": "2026-11-27T07:13:05.620113Z"
+  },
+  "source_artifact": {
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "artifact_sha256": "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f2ab885357d0b3b7eba"
+  },
+  "official_source": {
+    "publisher": "Bundesliga",
+    "url": "https://www.bundesliga.com/en/bundesliga/news/schalke-vfb-stuttgart-match-report-highlights-matchday-10-40089",
+    "published_at": "2026-11-21",
+    "metric_label": "xGoals",
+    "values": {
+      "home": 1.45,
+      "away": 1.42
+    }
+  },
+  "provider_source": {
+    "publisher": "DataSportsAPI",
+    "metric_key": "expectedGoals",
+    "values": {
+      "home": 1.83,
+      "away": 2.46
+    }
+  },
+  "differences": {
+    "provider_minus_official": {
+      "home": 0.38,
+      "away": 1.04
+    }
+  },
+  "interpretation": "The numerical values differ, but the provider's expectedGoals model definition and its equivalence to Bundesliga's xGoals model are not established. Treat this as a model-method difference, not an adjudicated provider data error. Do not combine these xG values as if they were a standardized metric.",
+  "limitations": [
+    "No shot-level model inputs, calibration method, provider upstream or xG methodology were available for a like-for-like comparison.",
+    "The official source publishes final match xGoals but does not establish that its model is identical to DataSportsAPI expectedGoals.",
+    "No correction or overwrite is made to either source."
+  ],
+  "model_readiness": {
+    "expected_goals_cross_provider_comparable": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false
+  }
+}

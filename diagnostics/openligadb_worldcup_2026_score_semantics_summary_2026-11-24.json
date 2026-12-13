@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "report_type": "openligadb_worldcup_2026_score_semantics_reconciliation",
+  "generated_at_utc": "2026-11-24T11:07:20.786Z",
+  "provider_snapshot": {
+    "source_id": "openligadb",
+    "endpoint": "https://api.openligadb.de/getmatchdata/wm26/2026",
+    "captured_at_utc": "2026-11-22T18:04:06.580359Z",
+    "artifact_run_id": 45289548764,
+    "license": "ODbL-1.0",
+    "live_recheck_at_utc": "2026-11-24T10:56:43.581Z",
+    "live_recheck_rows": 104
+  },
+  "reference": {
+    "source_id": "openfootball",
+    "url": "https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json",
+    "license": "CC0-1.0",
+    "source_blob_sha": "a99c2098b1cfaa5d3be08bf1ac60d68612925655",
+    "retrieved_at_utc": "2026-11-24T11:07:20.786Z",
+    "score_semantics": {
+      "ft": "regulation-time score after 90 minutes",
+      "ht": "half-time score",
+      "et": "cumulative score after extra time",
+      "p": "penalty shootout tally"
+    },
+    "kickoff_semantics": "The time field includes an explicit UTC offset; convert that offset directly to UTC. Do not infer a venue timezone."
+  },
+  "summary": {
+    "provider_rows": 104,
+    "reference_rows": 104,
+    "ordered_pairings_matched": 104,
+    "kickoff_utc_exact_matches": 104,
+    "regulation_scores_reconciled": 104,
+    "unknown_result_semantics_counts": {
+      "REGULATION_TIME": 95,
+      "AFTER_EXTRA_TIME": 5,
+      "AFTER_PENALTIES": 4
+    },
+    "explicit_after90_rows": 9,
+    "explicit_after_extra_time_rows": 9,
+    "explicit_after_penalties_rows": 4,
+    "timezone_id_missing": 99,
+    "kickoff_utc_missing": 0
+  },
+  "result_semantics": {
+    "After90Minutes": "Matches OpenFootball score.ft, the score after 90 minutes.",
+    "AfterExtraTime": "Matches OpenFootball score.et, the cumulative score after extra time.",
+    "AfterPenalties": "Matches score.et plus score.p (the cumulative extra-time score plus penalty shootout tally); this is not a regulation-time score.",
+    "Unknown": "104 rows classified by exact comparison: 95 match score.ft, five match score.et, four match score.et plus score.p. Unknown is never promoted directly as the model regulation score."
+  },
+  "model_feature_handling": {
+    "regulation_score": "OpenFootball score.ft",
+    "half_time_score": "OpenFootball score.ht",
+    "extra_time_and_penalty": "Preserved in model_feature_correction_json as separate score.et and score.p values.",
+    "raw_provider_mutated": false,
+    "implementation": "src/openfooty/openligadb_model_features.py",
+    "reference_file": "data/reference/openfootball_worldcup_2026_cc0.json",
+    "row_level_map": "diagnostics/openligadb_worldcup_2026_match_reference_map_2026-11-24.csv"
+  },
+  "methodology": [
+    "Strict ordered home/away pairing after a fixed German-to-English alias map; no fuzzy matching.",
+    "Convert OpenFootball local kickoff to UTC using its explicit UTC offset and compare with OpenLigaDB kickoff_utc.",
+    "Validate explicit After90Minutes, AfterExtraTime and AfterPenalties values against the corresponding OpenFootball score fields.",
+    "Classify Unknown result rows by exact score equality; use score.ft as the model feature regulation score for every matched fixture."
+  ],
+  "limitations": [
+    "OpenFootball is a CC0 community-curated reference, not an official FIFA adjudication.",
+    "Cross-source agreement supports explicit score/time semantics but does not establish official FIFA source authority.",
+    "The OpenLigaDB raw Unknown, AfterExtraTime and AfterPenalties observations remain unchanged.",
+    "The 99 missing OpenLigaDB timeZoneID values remain missing; the OpenFootball explicit UTC offset independently reproduces the UTC kickoff for all 104 fixtures."
+  ]
+}

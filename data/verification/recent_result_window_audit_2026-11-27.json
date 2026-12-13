@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "audit_id": "recent-result-window-coverage-2026-11-27",
+  "generated_at_utc": "2026-11-27T04:25:44.293195Z",
+  "decision": "QUARANTINE_ONLY_RECENT_WINDOW_DIAGNOSTICS",
+  "source_artifact": {
+    "workflow_run_id": 45939359065,
+    "artifact_id": 15172465291,
+    "artifact_sha256": "sha256:7682feaebd0404eff008c8803f7dd73643a18dfb2b6fa292bbb74729fd914bb9"
+  },
+  "window": {
+    "past_days": 7,
+    "future_days": 7,
+    "query_order": "upcoming_first"
+  },
+  "request_allocation": {
+    "datasportsapi": {
+      "upcoming": 30,
+      "recent": 15,
+      "attempted": 45,
+      "cap": 45,
+      "pages_by_date": {
+        "2026-11-27": 8,
+        "2026-11-28": 22,
+        "2026-11-20": 10,
+        "2026-11-21": 5
+      }
+    },
+    "highlightly": {
+      "upcoming": 30,
+      "recent": 15,
+      "attempted": 40,
+      "upcoming_pages_actual": 25,
+      "recent_pages_actual": 15,
+      "cap": 45,
+      "pages_by_date": {
+        "2026-11-27": 3,
+        "2026-11-28": 7,
+        "2026-11-29": 5,
+        "2026-11-30": 2,
+        "2026-12-01": 2,
+        "2026-12-02": 2,
+        "2026-12-03": 1,
+        "2026-12-04": 3,
+        "2026-11-20": 3,
+        "2026-11-21": 8,
+        "2026-11-22": 4
+      }
+    },
+    "football_data": {
+      "catalogue": 1,
+      "upcoming": 1,
+      "recent": 1,
+      "attempted": 3,
+      "cap": 3
+    }
+  },
+  "recent_target_observations": {
+    "datasportsapi": {
+      "records": 75,
+      "score_pairs": 66,
+      "explicit_final_with_score": 66,
+      "postponed_without_score": 9,
+      "other_nonfinal_score_pairs": 0,
+      "target_competitions": 11,
+      "records_by_competition": {
+        "Championship": 11,
+        "Saudi Pro League": 10,
+        "Serie B": 8,
+        "Bundesliga": 7,
+        "Premier League": 7,
+        "Ligue 1": 6,
+        "2. Bundesliga": 6,
+        "Premiership": 6,
+        "La Liga": 5,
+        "Segunda División": 5,
+        "Serie A": 4
+      },
+      "dates_observed": [
+        "2026-11-20",
+        "2026-11-21"
+      ]
+    },
+    "highlightly": {
+      "records": 105,
+      "score_pairs": 105,
+      "explicit_final_with_score": 105,
+      "nonfinal_score_pairs": 0,
+      "target_competitions": 12,
+      "records_by_competition": {
+        "Championship": 11,
+        "Serie B": 10,
+        "Segunda División": 10,
+        "La Liga": 9,
+        "Ligue 1": 9,
+        "Bundesliga": 9,
+        "Premier League": 9,
+        "2. Bundesliga": 9,
+        "Eredivisie": 8,
+        "Serie A": 8,
+        "Ligue 2": 7,
+        "Premiership": 6
+      },
+      "dates_observed": [
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22"
+      ]
+    },
+    "football_data": {
+      "records": 99,
+      "score_pairs": 99,
+      "explicit_final_with_score": 99,
+      "nonfinal_score_pairs": 0,
+      "target_competitions": 8,
+      "records_by_competition": {
+        "Championship": 24,
+        "UEFA Champions League": 18,
+        "La Liga": 10,
+        "Premier League": 10,
+        "Serie A": 10,
+        "Bundesliga": 9,
+        "Ligue 1": 9,
+        "Eredivisie": 9
+      },
+      "dates_observed": [
+        "2026-11-20",
+        "2026-11-21",
+        "2026-11-22",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25"
+      ]
+    }
+  },
+  "global_lifecycle_warning": {
+    "datasportsapi": {
+      "recent_records_all_competitions": 2109,
+      "score_pairs_all_competitions": 1976,
+      "explicit_finished_statuses": 1980,
+      "score_pairs_with_nonfinal_lifecycle": 11,
+      "finished_status_without_score_pair": 15,
+      "lifecycle_counts": {
+        "finished": 1980,
+        "notstarted": 63,
+        "postponed": 53,
+        "canceled": 12,
+        "interrupted": 1
+      },
+      "nonfinal_score_pair_statuses": {
+        "notstarted": 3,
+        "postponed": 5,
+        "canceled": 2,
+        "interrupted": 1
+      }
+    },
+    "highlightly": {
+      "recent_records_all_competitions": 1416,
+      "score_pairs_all_competitions": 1399,
+      "lifecycle_counts": {
+        "Finished": 1387,
+        "Finished after penalties": 8,
+        "Finished after extra time": 3,
+        "Abandoned": 1,
+        "Postponed": 14,
+        "Not started": 3
+      },
+      "warning": "A score pair can exist for an abandoned match; extra-time and penalty score fields must remain separate."
+    },
+    "football_data": {
+      "recent_records_all_competitions": 99,
+      "score_pairs_all_competitions": 99,
+      "lifecycle_counts": {
+        "FINISHED": 99
+      },
+      "pagination_truncated": {
+        "upcoming": false,
+        "recent": false
+      }
+    }
+  },
+  "cross_provider_candidate_reconciliation": {
+    "provider_observations": 270,
+    "normalized_event_groups": 198,
+    "groups_with_two_or_more_providers": 62,
+    "groups_with_two_providers": 52,
+    "groups_with_three_providers": 10,
+    "source_only_groups": 136,
+    "score_agreement_groups": 62,
+    "score_disagreement_groups": 0,
+    "provider_pair_counts": {
+      "datasportsapi_highlightly": 27,
+      "datasportsapi_football_data": 16,
+      "highlightly_football_data": 9
+    },
+    "key": "target competition alias + exact UTC kickoff + ordered home/away names after diacritic and generic club-token normalization",
+    "examples": [
+      {
+        "competition": "Premier League",
+        "kickoff_utc": "2026-11-21T12:30:00Z",
+        "home": "Manchester City",
+        "away": "Fulham",
+        "score": "1-1",
+        "provider_ids": {
+          "datasportsapi": "211675",
+          "highlightly": "1325411158",
+          "football_data": "560643"
+        }
+      },
+      {
+        "competition": "Premier League",
+        "kickoff_utc": "2026-11-21T15:00:00Z",
+        "home": "Bournemouth",
+        "away": "Nottingham Forest",
+        "score": "2-0",
+        "provider_ids": {
+          "datasportsapi": "235536",
+          "highlightly": "1325406052",
+          "football_data": "560647"
+        }
+      },
+      {
+        "competition": "Premier League",
+        "kickoff_utc": "2026-11-21T15:00:00Z",
+        "home": "Aston Villa",
+        "away": "Sunderland",
+        "score": "0-0",
+        "provider_ids": {
+          "datasportsapi": "235547",
+          "highlightly": "1325405201",
+          "football_data": "560644"
+        }
+      },
+      {
+        "competition": "Premier League",
+        "kickoff_utc": "2026-11-21T17:30:00Z",
+        "home": "Newcastle United",
+        "away": "Arsenal",
+        "score": "2-2",
+        "provider_ids": {
+          "datasportsapi": "201329",
+          "highlightly": "1325412009",
+          "football_data": "560651"
+        }
+      },
+      {
+        "competition": "Serie A",
+        "kickoff_utc": "2026-11-21T19:45:00Z",
+        "home": "SSC Napoli",
+        "away": "Torino",
+        "score": "1-0",
+        "provider_ids": {
+          "datasportsapi": "236699",
+          "highlightly": "1319224388",
+          "football_data": "558527"
+        }
+      },
+      {
+        "competition": "La Liga",
+        "kickoff_utc": "2026-11-21T20:00:00Z",
+        "home": "Real Madrid",
+        "away": "Celta Vigo",
+        "score": "2-1",
+        "provider_ids": {
+          "datasportsapi": "237089",
+          "highlightly": "1336463095",
+          "football_data": "564754"
+        }
+      },
+      {
+        "competition": "Bundesliga",
+        "kickoff_utc": "2026-11-21T14:30:00Z",
+        "home": "1. FC Union Berlin",
+        "away": "RB Leipzig",
+        "score": "1-5",
+        "provider_ids": {
+          "datasportsapi": "236394",
+          "highlightly": "1340517259",
+          "football_data": "565858"
+        }
+      },
+      {
+        "competition": "Bundesliga",
+        "kickoff_utc": "2026-11-21T17:30:00Z",
+        "home": "FC Schalke 04",
+        "away": "VfB Stuttgart",
+        "score": "0-0",
+        "provider_ids": {
+          "datasportsapi": "236438",
+          "highlightly": "1340519812",
+          "football_data": "565861"
+        }
+      },
+      {
+        "competition": "Championship",
+        "kickoff_utc": "2026-11-21T15:00:00Z",
+        "home": "Middlesbrough",
+        "away": "Bristol City",
+        "score": "2-0",
+        "provider_ids": {
+          "datasportsapi": "1064961",
+          "highlightly": "1330340150",
+          "football_data": "561943"
+        }
+      },
+      {
+        "competition": "Championship",
+        "kickoff_utc": "2026-11-21T15:00:00Z",
+        "home": "Sheffield United",
+        "away": "Watford",
+        "score": "4-0",
+        "provider_ids": {
+          "datasportsapi": "1064964",
+          "highlightly": "1330342703",
+          "football_data": "561941"
+        }
+      }
+    ],
+    "limitations": [
+      "These are offline cross-provider candidate groups, not official identity adjudications or canonical links.",
+      "The normalization is intentionally conservative but still requires manual/official context before canonical identity mapping.",
+      "Provider independence is not established by agreement; upstream lineage remains a separate gate."
+    ]
+  },
+  "coverage_gaps": {
+    "datasportsapi_recent_unqueried_dates": [
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26"
+    ],
+    "datasportsapi_upcoming_unqueried_dates": [
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+    ],
+    "highlightly_recent_unqueried_dates": [
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26"
+    ],
+    "football_data_recent_window_queried": true,
+    "note": "The report's pagination_incomplete_dates records a page that was truncated, but does not enumerate every date that received no request. These unqueried dates are reconstructed from the raw request URLs and observed coverage; absence of a row is not proof that no fixture existed."
+  },
+  "official_validation": {
+    "football_data_prior_official_result_sample": "30/30 score matches across five competitions in PR #768",
+    "datasportsapi_official_score_sample": "not yet completed",
+    "highlightly_official_score_sample": "not yet completed"
+  },
+  "decision_boundaries": {
+    "canonical_ingestion": false,
+    "source_promotion": false,
+    "training": false,
+    "prediction": false,
+    "model_changes": false
+  }
+}

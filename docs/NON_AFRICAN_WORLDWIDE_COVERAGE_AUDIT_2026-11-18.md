@@ -1,3 +1,5 @@
+> **Project-owner policy update — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, canonical ingestion, training, evaluation and prediction. Source lifecycle labels such as `HELD` and `REJECTED`, and earlier source-specific private-use holds, are historical metadata only; they do not block use. The sources previously listed as held have been re-enabled where their source switch was OFF. Keep data-quality validation, source-native uncertainty, model-readiness flags, global/source switches and technical access boundaries. Public redistribution remains separate.
+
 # Non-African worldwide coverage audit — 2026-11-18
 
 ## Scope and safety
@@ -382,3 +384,18 @@ Fields include league/country/season, date, kickoff time/UTC, teams, half-time/f
 The Football Charts API has separate plan restrictions: its free API is for personal use, and an app/site/bot used by other people requires a commercial plan. This does not alter the CC BY 4.0 static dataset licence; do not conflate the two.
 
 **Decision:** high-priority recent historical candidate for results and goal timing, but not a current fixture source. Pin the exact DOI/Hugging Face snapshot, reconcile the row-count discrepancy, audit score/timezone/goal-minute semantics, quarantine the 78 known timing mismatches, and independently reconcile samples before use.
+
+
+## 7. Additional 2026/27 European regional files — read-only inventory refresh (2026-11-23)
+
+The pinned `openfootball/europe` repository commit `63df627f3c87ce71708f016522ea236cf74332c3` contains current-season Football.TXT files for Czech Republic First League, Greece Super League and Switzerland Super League. The repository `LICENSE.md` at that commit states CC0 1.0 Universal.
+
+| Competition | Fixtures | Scored | Unscored | Local kickoff time present | Latest scored |
+|---|---:|---:|---:|---:|---|
+| Czech Republic First League 2026/27 | 240 | 71 | 169 | 101/240 | 2026-09-20 |
+| Greece Super League 2026/27 | 182 | 35 | 147 | 103/182 | 2026-09-20 |
+| Switzerland Super League 2026/27 | 132 | 54 | 78 | 86/132 | 2026-09-20 |
+
+All three files fail the 14-day freshness threshold by 64 days as of this review. The parser does not provide kickoff timezone values; local times are incomplete. These competitions are outside the original 20-target denominator and therefore do not increase the 15/20 target-candidate count. They are in the same OpenFootball source family as the existing JSON/Football.TXT data and cannot independently corroborate it.
+
+No duplicate/conflict audit or independent official fixture reconciliation has yet been completed. This is a catalogue update only: no historical season, collection adapter, source switch, canonical record, training input or prediction input was added or changed. No provider API request was made.

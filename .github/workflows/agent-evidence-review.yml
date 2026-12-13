@@ -1,0 +1,163 @@
+name: Agent Role - Evidence Review
+on:
+  workflow_run:
+    workflows: ['Agent Role - Independent Auditor', 'Tests']
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: agent-evidence-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+jobs:
+  prepare-packet:
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
+    name: Prepare owner decision packet
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: read
+      issues: write
+      actions: write
+    steps:
+      - name: Check out trusted review code from the PR base
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check out exact PR target for reconnaissance
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.workflow_run.head_sha }}
+          path: target-repository
+          persist-credentials: false
+      - name: Mandatory repository reconnaissance before evidence review
+        uses: OpenFooty-Data-Engine/OpenFooty-Agent-Actions/.github/actions/repository-recon@6e465a7095e58300669e2b94b6c0a4c8d8a8aafc
+        with:
+          repository-path: target-repository
+          artifact-name: evidence-recon-${{ github.event.workflow_run.head_sha }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Wait for project checks and publish SHA-bound evidence
+        id: review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ROLE_MODE: evidence
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number || '' }}
+          TRIGGER_WORKFLOW: ${{ github.event.workflow_run.name }}
+          AUDIT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: python scripts/agent_roles/pr_review.py
+      - name: Publish final SHA marker and dispatch auto-merge gate
+        if: success()
+        uses: actions/github-script@v7
+        env:
+          TARGET_HEAD_SHA: ${{ steps.review.outputs.head_sha }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const sha = process.env.TARGET_HEAD_SHA;
+            if (!/^[0-9a-f]{40}$/.test(sha || "")) {
+              core.setFailed("Evidence Review did not supply a full head SHA.");
+              return;
+            }
+            const { owner, repo } = context.repo;
+            // Resolve against the open PR list rather than the commit-to-PR
+            // association endpoint, which can omit valid head commits.
+            const openPulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", per_page: 100
+            });
+            const matches = openPulls.filter(pr =>
+              pr.head?.sha === sha &&
+              pr.base?.repo?.full_name === owner + "/" + repo &&
+              pr.head?.repo?.full_name === owner + "/" + repo
+            );
+            if (matches.length !== 1) {
+              core.setFailed("Expected exactly one open same-repository PR for this SHA.");
+              return;
+            }
+            const pr = matches[0];
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: pr.number, per_page: 100
+            });
+            const packetMarker = "<!-- openfooty-evidence:" + sha + " -->";
+            const finalMarker = "<!-- openfooty-evidence-final:" + sha + " -->";
+            const packets = comments.filter(c => (c.body || "").includes(packetMarker));
+            if (packets.length !== 1 ||
+                !(packets[0].body || "").includes("PR: #" + pr.number) ||
+                !(packets[0].body || "").includes("Exact head SHA: " + sha)) {
+              core.setFailed("The unique SHA-bound evidence packet is missing or invalid.");
+              return;
+            }
+            const packetBody = packets[0].body || "";
+            const readyStatus = packetBody.includes(
+              "Status: READY FOR HUMAN REVIEW ONLY — not approval or merge authorization"
+            );
+            const finals = comments.filter(c => (c.body || "").includes(finalMarker));
+            if (finals.length > 1) {
+              core.setFailed("Duplicate final SHA markers make the handoff ambiguous.");
+              return;
+            }
+            if (!readyStatus) {
+              // A NOT READY packet is a valid evidence-review outcome (for
+              // example, protected files require owner review). Record that
+              // outcome and stop here; never dispatch the merge gate.
+              if (finals.length === 0) {
+                const statusLine = packetBody.split("\\n").find(line => line.startsWith("Status:")) ||
+                  "Status: NOT READY";
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: pr.number,
+                  body: [
+                    finalMarker,
+                    "## Evidence Review completed — merge handoff withheld",
+                    "PR: #" + pr.number,
+                    "Head SHA: " + sha,
+                    statusLine,
+                    "No auto-merge gate was dispatched. Owner review or remediation is required."
+                  ].join("\\n")
+                });
+              }
+              core.notice("Evidence packet is valid but NOT READY; merge gate was not dispatched.");
+              return;
+            }
+            if (finals.length === 0) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: pr.number,
+                body: [
+                  finalMarker,
+                  "## Evidence Review completed",
+                  "PR: #" + pr.number,
+                  "Head SHA: " + sha,
+                  "READY FOR HUMAN REVIEW ONLY — this is not approval or merge authorization."
+                ].join("\\n")
+              });
+            }
+            const auditorLogin = "openfooty-independent-auditor[bot]";
+            let auditorApproved = false;
+            for (let attempt = 0; attempt < 36; attempt++) {
+              const reviews = await github.paginate(github.rest.pulls.listReviews, {
+                owner, repo, pull_number: pr.number, per_page: 100
+              });
+              auditorApproved = reviews.some(review =>
+                review.user?.login === auditorLogin &&
+                review.state === "APPROVED" &&
+                review.commit_id === sha
+              );
+              if (auditorApproved) break;
+              await new Promise(resolve => setTimeout(resolve, 10000));
+            }
+            if (!auditorApproved) {
+              core.setFailed("Independent Auditor has not approved this exact SHA; merge gate was not dispatched.");
+              return;
+            }
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo,
+              workflow_id: "agent-eligible-auto-merge.yml",
+              ref: "main",
+              inputs: { head_sha: sha }
+            });
+

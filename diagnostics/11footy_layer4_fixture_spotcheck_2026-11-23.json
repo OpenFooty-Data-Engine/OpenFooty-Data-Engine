@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "report_type": "11footy_layer4_fixture_spotcheck",
+  "review_date": "2026-11-23",
+  "release_tag": "11footy-2026-11-10",
+  "artifact_run_id": 44360660655,
+  "artifact_id": 14453619765,
+  "artifact_retrieved_at_utc": "2026-11-21T08:08:59.777398Z",
+  "archive": {
+    "name": "england.premier-league.csv.zip",
+    "size_bytes": 33832010,
+    "sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "manifest_match": true,
+    "zip_crc": "PASS"
+  },
+  "signature": {
+    "status": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+    "algorithm": "Ed25519",
+    "fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+    "independent_authentication": false
+  },
+  "manifest_gaps": [
+    "track-record.csv.gz",
+    "track-record.db"
+  ],
+  "release_cadence": {
+    "public_release_count": 1,
+    "second_release_available": false
+  },
+  "current_season": {
+    "season_id": 270,
+    "season_label": "2026-27",
+    "competition_id": 1,
+    "teams": 20,
+    "fixtures": 380,
+    "played": 100,
+    "scheduled": 280,
+    "future_kickoff_rows_after_2026_11_23": 271,
+    "past_dated_scheduled_rows_as_of_2026_11_23": 9,
+    "latest_played_kickoff_utc": "2026-11-08T16:30:00Z",
+    "first_future_fixture_kickoff_utc": "2026-11-23T20:00:00Z",
+    "last_fixture_kickoff_utc": "2027-05-30T15:00:00Z",
+    "kickoff_precision_minute_rows": 380,
+    "missing_kickoff_rows": 0,
+    "missing_venue_id_rows": 0,
+    "duplicate_match_ids": 0,
+    "duplicate_season_home_away_local_date_keys": 0,
+    "status_values": [
+      "played",
+      "scheduled"
+    ],
+    "source_native_ids": "match_id is dataset-owned; no upstream provider IDs in VDF 1"
+  },
+  "official_schedule_spotcheck": {
+    "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+    "sample_window": "2026-11-23 to 2026-11-29",
+    "sample_rows": 11,
+    "matchups_matching": 11,
+    "kickoff_times_matching": 11
+  },
+  "decision": "TECHNICAL_TEST_ONLY; archive hash/ZIP and fixture sample pass, but release stale, signature identity unauthenticated, upstream rights/lineage unresolved, manifest has two omitted assets and no second release."
+}

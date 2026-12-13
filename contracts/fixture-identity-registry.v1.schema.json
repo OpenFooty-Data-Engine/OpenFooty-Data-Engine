@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:fixture-identity-registry:v1",
+  "title": "OpenFooty canonical fixture identity registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "generated_at_utc", "canonical_fixtures"],
+  "properties": {
+    "registry_version": {"const": "openfooty-fixture-identity-registry-v1"},
+    "generated_at_utc": {"$ref": "#/$defs/utc"},
+    "canonical_fixtures": {"type": "array", "items": {"$ref": "#/$defs/fixture"}}
+  },
+  "$defs": {
+    "uuid": {"type": "string", "format": "uuid", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_fixture_id", "source_id", "source_fixture_id", "source_record_hash", "competition_id", "season_id", "home_canonical_team_id", "away_canonical_team_id", "identity_status", "evidence_refs", "created_at_utc", "created_by", "reviewer_id", "reviewed_at_utc"],
+      "properties": {
+        "canonical_fixture_id": {"$ref": "#/$defs/uuid"},
+        "source_id": {"type": "string", "minLength": 1},
+        "source_fixture_id": {"type": "string", "minLength": 1},
+        "source_record_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "competition_id": {"type": "string", "minLength": 1},
+        "season_id": {"type": "string", "minLength": 1},
+        "home_canonical_team_id": {"$ref": "#/$defs/uuid"},
+        "away_canonical_team_id": {"$ref": "#/$defs/uuid"},
+        "identity_status": {"enum": ["evidence_reviewed", "disputed", "retired"]},
+        "evidence_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "created_at_utc": {"$ref": "#/$defs/utc"},
+        "created_by": {"type": "string", "minLength": 1},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "reviewed_at_utc": {"$ref": "#/$defs/utc"}
+      }
+    }
+  }
+}

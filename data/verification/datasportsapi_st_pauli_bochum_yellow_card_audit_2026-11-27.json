@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-st-pauli-bochum-official-yellow-card-audit-2026-11-27",
+  "generated_at_utc": "2026-11-27T12:00:00Z",
+  "decision": "PASS_TOTAL_WITH_TEAM_SPLIT_CONFLICT",
+  "fixture": {
+    "competition": "2. Bundesliga",
+    "provider_event_id": "1059328",
+    "home_team": "FC St. Pauli",
+    "away_team": "VfL Bochum 1848",
+    "kickoff_utc": "2026-11-21T19:30:00Z",
+    "score": [
+      2,
+      0
+    ]
+  },
+  "provider": {
+    "name": "DataSportsAPI",
+    "raw_file": "raw/fixture_statistics_1059328.raw",
+    "request_url": "https://api.datasportsapi.com/v2/fixtures/1059328/statistics",
+    "retrieved_at_utc": "2026-11-27T07:12:59.560845Z",
+    "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+    "artifact_workflow_run_id": 45956895120,
+    "artifact_id": 15178948035
+  },
+  "official_sources": [
+    {
+      "publisher": "Bundesliga / DFL",
+      "title": "FC St. Pauli vs VfL Bochum 1848 — Matchday 12 live ticker",
+      "url": "https://www.bundesliga.com/en/2bundesliga/matchday/2026-2027/12/fc-st-pauli-vs-vfl-bochum-1848/liveticker/",
+      "evidence_scope": "Five yellow-card events are listed in the official match timeline."
+    },
+    {
+      "publisher": "Bundesliga / DFL",
+      "title": "FC St. Pauli official squad listing",
+      "url": "https://www.bundesliga.com/en/2bundesliga/clubs/fc-st-pauli/stats",
+      "evidence_scope": "Confirms Eric Smith, Abdoulie Ceesay, Sam Klein and Mansour Ouro-Tagba as FC St. Pauli players."
+    },
+    {
+      "publisher": "Bundesliga / DFL",
+      "title": "VfL Bochum 1848 official squad listing",
+      "url": "https://www.bundesliga.com/en/2bundesliga/clubs/vfl-bochum-1848/stats",
+      "evidence_scope": "Confirms Tom Meyer as a VfL Bochum player."
+    }
+  ],
+  "official_card_events": [
+    {
+      "minute": "7",
+      "player": "Tom Meyer",
+      "team": "VfL Bochum 1848",
+      "venue_side": "away"
+    },
+    {
+      "minute": "14",
+      "player": "Eric Smith",
+      "team": "FC St. Pauli",
+      "venue_side": "home"
+    },
+    {
+      "minute": "45+1",
+      "player": "Abdoulie Ceesay",
+      "team": "FC St. Pauli",
+      "venue_side": "home"
+    },
+    {
+      "minute": "90+2",
+      "player": "Sam Klein",
+      "team": "FC St. Pauli",
+      "venue_side": "home"
+    },
+    {
+      "minute": "90+5",
+      "player": "Mansour Ouro-Tagba",
+      "team": "FC St. Pauli",
+      "venue_side": "home"
+    }
+  ],
+  "comparisons": [
+    {
+      "metric": "yellowCards",
+      "scope": "home_team",
+      "provider": 3,
+      "official": 4,
+      "result": "CONFLICT",
+      "delta_provider_minus_official": -1
+    },
+    {
+      "metric": "yellowCards",
+      "scope": "away_team",
+      "provider": 2,
+      "official": 1,
+      "result": "CONFLICT",
+      "delta_provider_minus_official": 1
+    },
+    {
+      "metric": "yellowCards",
+      "scope": "match_total",
+      "provider": 5,
+      "official": 5,
+      "result": "EXACT",
+      "delta_provider_minus_official": 0
+    }
+  ],
+  "summary": {
+    "fixtures_checked": 1,
+    "competitions": 1,
+    "metric_families_checked": 1,
+    "scalar_values_compared": 3,
+    "exact_scalar_matches": 1,
+    "conflicting_scalar_values": 2,
+    "official_card_events": 5
+  },
+  "limitations": [
+    "The match-total yellow-card count matches, but the provider home/away allocation conflicts with the official event list and club squad evidence.",
+    "Do not silently correct the provider split; retain the raw observation and record a separate adjudication overlay if later evidence establishes the provider's counting convention.",
+    "The official match page reports Bundesliga xGoals of 3.33–1.24; DataSportsAPI expectedGoals are 2.67–1.35. The provider's xG methodology is undocumented, so these are not treated as comparable values.",
+    "One fixture and one metric family do not establish broad statistics accuracy.",
+    "No canonical ingestion, feature activation, training or prediction is enabled."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "prediction": false
+  }
+}

@@ -4,6 +4,8 @@
 
 from __future__ import annotations
 
+from .source_control import require_source_operation
+
 import argparse
 import csv
 import hashlib
@@ -17,10 +19,11 @@ from urllib.request import Request, urlopen
 API_ROOT = "https://api.openligadb.de"
 USER_AGENT = (
     "OpenFootyDataEngine/0.2 (read-only provenance audit; "
-    "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
+    "https://github.com/CyGhJa002/OpenFooty-Data-Engine)"
 )
 SEASON = 2026
 SHORTCUT = "la1"
+BASELINE_CSV_SHA256 = "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6"
 FOREIGN_TEAMS = {
     "AFC Ajax",
     "AZ Alkmaar",
@@ -48,6 +51,20 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def verify_baseline_checksum(
+    baseline_path: str | Path,
+    expected_sha256: str = BASELINE_CSV_SHA256,
+) -> str:
+    """Verify the retained CSV before any provider request is made."""
+    actual_sha256 = hashlib.sha256(Path(baseline_path).read_bytes()).hexdigest()
+    if actual_sha256 != expected_sha256:
+        raise ValueError(
+            "Baseline CSV SHA-256 mismatch: "
+            f"expected {expected_sha256}, got {actual_sha256}"
+        )
+    return actual_sha256
+
+
 def payload_hash(value: object) -> str:
     encoded = json.dumps(
         value, sort_keys=True, ensure_ascii=False, separators=(",", ":")
@@ -57,6 +74,7 @@ def payload_hash(value: object) -> str:
 
 def fetch_json(path: str, *, opener=urlopen, sleeper=time.sleep, delay=1.1):
     """Fetch a public endpoint politely, with bounded retry for transient errors."""
+    require_source_operation("openligadb", "reconciliation")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
@@ -163,8 +181,15 @@ def run_probe(
     fetcher=fetch_json,
     sleeper=time.sleep,
     delay_seconds: float = 1.1,
+    expected_baseline_sha256: str | None = None,
 ) -> dict:
     """Compare every contaminated baseline row across both live API endpoints."""
+    expected_sha256 = (
+        BASELINE_CSV_SHA256
+        if expected_baseline_sha256 is None
+        else expected_baseline_sha256
+    )
+    baseline_csv_sha256 = verify_baseline_checksum(baseline_path, expected_sha256)
     with Path(baseline_path).open(encoding="utf-8", newline="") as handle:
         baseline_rows = list(csv.DictReader(handle))
 
@@ -319,6 +344,8 @@ def run_probe(
                 "594111b12c840ed49a31a3a12b00321de94243a8d5f0334047431da8ce901b78"
             ),
             "csv": "provider_match_observations.csv",
+            "csv_sha256_expected": expected_sha256,
+            "csv_sha256_verified": baseline_csv_sha256,
         },
         "season_identity": {
             "league_id": str(league.get("leagueId") or ""),

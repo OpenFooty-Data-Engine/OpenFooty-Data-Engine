@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-serie-b-official-standings-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:40:00Z",
+  "decision": "PASS_FULL_OFFICIAL_TABLE_SNAPSHOT_ONLY",
+  "summary": {
+    "competition": "Serie B",
+    "rows_compared": 20,
+    "exact_rows": 20,
+    "conflicts": 0,
+    "field_values_compared": 180,
+    "exact_field_values": 180,
+    "fields": [
+      "position",
+      "played",
+      "wins",
+      "draws",
+      "losses",
+      "goals_for",
+      "goals_against",
+      "goal_difference",
+      "points"
+    ],
+    "official_timestamp_exposed": false
+  },
+  "source_artifact": {
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "sha256:b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
+    "raw_file": "raw/standings_Serie B_200388.raw",
+    "request_url": "https://api.datasportsapi.com/v2/leagues/195923/standings?season=200388&group=all",
+    "retrieved_at_utc": "2026-11-27T07:01:52.269128Z",
+    "http_status": 200,
+    "body_bytes": 15806,
+    "sha256": "1758a4f5debf99ee5065d309c21c8e186908cd3c515fcedf4058f7eece350fd9"
+  },
+  "official_source": {
+    "publisher": "Lega B",
+    "url": "https://www.legab.it/seriebkt/classifica",
+    "capture_date": "2026-11-27",
+    "scope": "Complete 20-team Serie BKT 2026/27 overall table; 13 played matches for each team; includes Juve Stabia four-point deduction note."
+  },
+  "rows": [
+    {
+      "position": 1,
+      "team": "Palermo",
+      "provider_values": [
+        13,
+        9,
+        3,
+        1,
+        30,
+        17,
+        13,
+        30
+      ],
+      "official_values": [
+        13,
+        9,
+        3,
+        1,
+        30,
+        17,
+        13,
+        30
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 2,
+      "team": "Modena",
+      "provider_values": [
+        13,
+        8,
+        3,
+        2,
+        23,
+        11,
+        12,
+        27
+      ],
+      "official_values": [
+        13,
+        8,
+        3,
+        2,
+        23,
+        11,
+        12,
+        27
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 3,
+      "team": "US Avellino 1912",
+      "provider_values": [
+        13,
+        6,
+        4,
+        3,
+        21,
+        12,
+        9,
+        22
+      ],
+      "official_values": [
+        13,
+        6,
+        4,
+        3,
+        21,
+        12,
+        9,
+        22
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 4,
+      "team": "Mantova",
+      "provider_values": [
+        13,
+        6,
+        4,
+        3,
+        19,
+        15,
+        4,
+        22
+      ],
+      "official_values": [
+        13,
+        6,
+        4,
+        3,
+        19,
+        15,
+        4,
+        22
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 5,
+      "team": "Ascoli",
+      "provider_values": [
+        13,
+        5,
+        6,
+        2,
+        20,
+        14,
+        6,
+        21
+      ],
+      "official_values": [
+        13,
+        5,
+        6,
+        2,
+        20,
+        14,
+        6,
+        21
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 6,
+      "team": "Cesena",
+      "provider_values": [
+        13,
+        5,
+        6,
+        2,
+        19,
+        15,
+        4,
+        21
+      ],
+      "official_values": [
+        13,
+        5,
+        6,
+        2,
+        19,
+        15,
+        4,
+        21
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 7,
+      "team": "Pisa",
+      "provider_values": [
+        13,
+        5,
+        5,
+        3,
+        22,
+        18,
+        4,
+        20
+      ],
+      "official_values": [
+        13,
+        5,
+        5,
+        3,
+        22,
+        18,
+        4,
+        20
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 8,
+      "team": "Benevento",
+      "provider_values": [
+        13,
+        5,
+        4,
+        4,
+        21,
+        14,
+        7,
+        19
+      ],
+      "official_values": [
+        13,
+        5,
+        4,
+        4,
+        21,
+        14,
+        7,
+        19
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 9,
+      "team": "Südtirol",
+      "provider_values": [
+        13,
+        4,
+        6,
+        3,
+        15,
+        16,
+        -1,
+        18
+      ],
+      "official_values": [
+        13,
+        4,
+        6,
+        3,
+        15,
+        16,
+        -1,
+        18
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 10,
+      "team": "Sampdoria",
+      "provider_values": [
+        13,
+        5,
+        2,
+        6,
+        16,
+        20,
+        -4,
+        17
+      ],
+      "official_values": [
+        13,
+        5,
+        2,
+        6,
+        16,
+        20,
+        -4,
+        17
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 11,
+      "team": "Hellas Verona",
+      "provider_values": [
+        13,
+        4,
+        4,
+        5,
+        20,
+        17,
+        3,
+        16
+      ],
+      "official_values": [
+        13,
+        4,
+        4,
+        5,
+        20,
+        17,
+        3,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 12,
+      "team": "Padova",
+      "provider_values": [
+        13,
+        4,
+        4,
+        5,
+        14,
+        16,
+        -2,
+        16
+      ],
+      "official_values": [
+        13,
+        4,
+        4,
+        5,
+        14,
+        16,
+        -2,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 13,
+      "team": "Carrarese",
+      "provider_values": [
+        13,
+        5,
+        1,
+        7,
+        11,
+        14,
+        -3,
+        16
+      ],
+      "official_values": [
+        13,
+        5,
+        1,
+        7,
+        11,
+        14,
+        -3,
+        16
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 14,
+      "team": "Cremonese",
+      "provider_values": [
+        13,
+        4,
+        3,
+        6,
+        14,
+        14,
+        0,
+        15
+      ],
+      "official_values": [
+        13,
+        4,
+        3,
+        6,
+        14,
+        14,
+        0,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 15,
+      "team": "Virtus Entella",
+      "provider_values": [
+        13,
+        3,
+        4,
+        6,
+        13,
+        16,
+        -3,
+        13
+      ],
+      "official_values": [
+        13,
+        3,
+        4,
+        6,
+        13,
+        16,
+        -3,
+        13
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 16,
+      "team": "Juve Stabia",
+      "provider_values": [
+        13,
+        4,
+        4,
+        5,
+        13,
+        16,
+        -3,
+        12
+      ],
+      "official_values": [
+        13,
+        4,
+        4,
+        5,
+        13,
+        16,
+        -3,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 17,
+      "team": "Catanzaro",
+      "provider_values": [
+        13,
+        3,
+        3,
+        7,
+        17,
+        25,
+        -8,
+        12
+      ],
+      "official_values": [
+        13,
+        3,
+        3,
+        7,
+        17,
+        25,
+        -8,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 18,
+      "team": "Arezzo",
+      "provider_values": [
+        13,
+        3,
+        3,
+        7,
+        10,
+        24,
+        -14,
+        12
+      ],
+      "official_values": [
+        13,
+        3,
+        3,
+        7,
+        10,
+        24,
+        -14,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 19,
+      "team": "L.R. Vicenza",
+      "provider_values": [
+        13,
+        2,
+        4,
+        7,
+        16,
+        27,
+        -11,
+        10
+      ],
+      "official_values": [
+        13,
+        2,
+        4,
+        7,
+        16,
+        27,
+        -11,
+        10
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "position": 20,
+      "team": "Empoli",
+      "provider_values": [
+        13,
+        2,
+        3,
+        8,
+        12,
+        25,
+        -13,
+        9
+      ],
+      "official_values": [
+        13,
+        2,
+        3,
+        8,
+        12,
+        25,
+        -13,
+        9
+      ],
+      "comparison": "EXACT"
+    }
+  ],
+  "limitations": [
+    "The official table page does not expose a precise as-of timestamp; comparison is based on the page captured 27 November 2026.",
+    "The audit validates this one competition table only; it does not establish full 20-competition standings coverage or provider independence.",
+    "Juve Stabia carries an official four-point deduction; the provider and official table both show 12 points. Preserve the deduction note."
+  ]
+}

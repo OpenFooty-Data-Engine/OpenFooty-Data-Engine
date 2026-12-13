@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "report_type": "cross_source_future_fixture_reconciliation",
+  "review_date": "2026-11-25",
+  "competition": "English Premier League",
+  "season": "2026/27",
+  "window": {
+    "start_date": "2026-11-24",
+    "end_exclusive_date": "2026-12-01",
+    "days": 7
+  },
+  "sources": {
+    "elevenfooty": {
+      "source_id": "11footy",
+      "release_tag": "11footy-2026-11-10",
+      "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+      "parser_artifact_run_id": "45607419494",
+      "parser_artifact_id": "15018976240",
+      "retrieved_at_utc": "2026-11-24T00:47:47Z",
+      "active_season_id": "270",
+      "current_season_scheduled_rows": 280,
+      "future_scheduled_rows_at_retrieval": 270,
+      "past_dated_scheduled_rows_at_retrieval": 10,
+      "prediction_ready_rows": 0,
+      "latest_current_season_played_kickoff_utc": "2026-11-08T16:30:00Z"
+    },
+    "espn": {
+      "source_id": "espn",
+      "workflow_run_id": "45510064083",
+      "artifact_id": "14974193290",
+      "retrieved_at_utc": "2026-11-24T23:27:13.081055Z",
+      "window_start_date": "2026-11-24",
+      "window_days": 7,
+      "total_fixture_rows": 59,
+      "competition_count": 5,
+      "premier_league_rows": 10,
+      "storage_boundary": "quarantine_only",
+      "canonical_ingestion": false,
+      "prediction_use": false,
+      "training_use": false
+    }
+  },
+  "method": {
+    "identity_key": "ordered home team name + away team name",
+    "team_name_normalization": "Unicode/diacritic and punctuation normalization only; no fuzzy matching or token removal",
+    "kickoff_comparison": "Exact UTC timestamp string equality",
+    "status_scope": "scheduled fixtures only",
+    "correction_policy": "No automatic correction; raw source observations remain unchanged"
+  },
+  "summary": {
+    "elevenfooty_scheduled_rows_in_window": 10,
+    "espn_scheduled_rows_in_window": 10,
+    "ordered_pairings_matched": 10,
+    "exact_kickoff_utc_matches": 10,
+    "elevenfooty_only": 0,
+    "espn_only": 0,
+    "kickoff_differences": 0,
+    "pairing_agreement_pct": 100,
+    "exact_kickoff_agreement_pct": 100,
+    "decision": "BOUNDED_SAMPLE_MATCH_10_OF_10; NOT_SOURCE_QUALIFICATION; NOT_PREDICTION_READY"
+  },
+  "fixtures": [
+    {
+      "espn_event_id": "401879225",
+      "elevenfooty_match_id": "109373",
+      "home_team": "Nottingham Forest",
+      "away_team": "Chelsea",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879227",
+      "elevenfooty_match_id": "109390",
+      "home_team": "Leeds United",
+      "away_team": "Coventry City",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879226",
+      "elevenfooty_match_id": "109389",
+      "home_team": "Manchester United",
+      "away_team": "Brentford",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401878752",
+      "elevenfooty_match_id": "109402",
+      "home_team": "Ipswich Town",
+      "away_team": "Aston Villa",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879229",
+      "elevenfooty_match_id": "109412",
+      "home_team": "Everton",
+      "away_team": "Liverpool",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879231",
+      "elevenfooty_match_id": "109424",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Newcastle United",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879230",
+      "elevenfooty_match_id": "109423",
+      "home_team": "Crystal Palace",
+      "away_team": "Hull City",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879228",
+      "elevenfooty_match_id": "109422",
+      "home_team": "Fulham",
+      "away_team": "AFC Bournemouth",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401879224",
+      "elevenfooty_match_id": "109421",
+      "home_team": "Sunderland",
+      "away_team": "Tottenham Hotspur",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    },
+    {
+      "espn_event_id": "401878753",
+      "elevenfooty_match_id": "109428",
+      "home_team": "Arsenal",
+      "away_team": "Manchester City",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "elevenfooty_status": "scheduled",
+      "espn_status": "scheduled",
+      "ordered_pairing_match": true,
+      "exact_kickoff_match": true
+    }
+  ],
+  "limitations": [
+    "Only 10 Premier League fixtures from one seven-day window were compared; this does not meet the broader 30-fixture/five-competition source qualification gate.",
+    "11footy upstream per-record lineage is not independently established; this comparison is corroboration, not proof of independent upstream origins.",
+    "The 11footy current-season played slice ends 8 November 2026 and is stale for later pre-match form/tactical history.",
+    "All 11footy rows remain future_prediction_candidate=false and prediction_ready_rows=0 pending broader fixture identity, kickoff, lifecycle and feature-quality acceptance.",
+    "ESPN remains quarantine-only; this comparison does not authorize canonical ingestion or model use."
+  ],
+  "decision": {
+    "use": "Retain as a positive bounded fixture reconciliation sample for the Premier League week.",
+    "promotion": false,
+    "prediction_ready": false,
+    "training": false,
+    "raw_source_mutation": false
+  },
+  "evidence_refs": [
+    "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45510064083",
+    "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45607419494",
+    "diagnostics/football_fixture_cross_source_reconciliation_2026-11-23.json"
+  ]
+}

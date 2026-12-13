@@ -1,0 +1,1054 @@
+{
+  "schema_version": 1,
+  "audit_id": "official-fixture-audit-expansion-4-2026-11-27",
+  "generated_on_utc_date": "2026-11-27",
+  "target_season": "2026-27",
+  "decision": "PASS_OFFICIAL_FIXTURE_CONTEXT_ONLY",
+  "selection_method": "The 25 candidate pairs not yet represented together in the 27 November run reconciliation were checked against official competition schedules. Confirmation requires exact ordered teams and exact UTC kickoff after timezone conversion.",
+  "summary": {
+    "officially_verified_unique_fixtures": 25,
+    "target_competitions": 7,
+    "fixtures_per_competition": {
+      "2. Bundesliga": 3,
+      "Bundesliga": 2,
+      "Eredivisie": 2,
+      "La Liga": 5,
+      "Premier League": 10,
+      "Segunda División": 1,
+      "Serie A": 2
+    },
+    "provider_observations": 50,
+    "provider_observations_by_provider": {
+      "datasportsapi": 4,
+      "highlightly": 25,
+      "football_data": 21
+    },
+    "provider_observations_with_raw_response_provenance": 50,
+    "kickoff_conflicts": 0,
+    "unmatched_selected_fixtures": 0,
+    "automatic_fuzzy_links_created": 0,
+    "canonical_team_ids_assigned": 0
+  },
+  "source_artifact": {
+    "run_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065",
+    "artifact_id": "15172465291",
+    "artifact_sha256": "7682feaebd0404eff008c8803f7dd73643a18dfb2b6fa292bbb74729fd914bb9",
+    "commit_sha": "772e24ad358bafbebe45d0c7e57017e74ca07162"
+  },
+  "official_source_columns": [
+    "competition",
+    "publisher",
+    "url",
+    "timezone",
+    "retrieved_on_utc_date",
+    "verification_note"
+  ],
+  "official_sources": [
+    [
+      "2. Bundesliga",
+      "DFL / Bundesliga",
+      "https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-13-highlights-heidenheim-nuremberg-hertha-berlin-40129",
+      "Europe/Berlin",
+      "2026-11-27",
+      "Official Matchday 13 schedule lists all three 28 November fixtures at 13:00 CET."
+    ],
+    [
+      "Bundesliga",
+      "DFL / Bundesliga",
+      "https://products.bundesliga.com/fixtures",
+      "Europe/Berlin",
+      "2026-11-27",
+      "Official fixture export publishes both local CET and UTC kickoff columns."
+    ],
+    [
+      "Eredivisie",
+      "KNVB",
+      "https://www.knvb.nl/competities/eredivisie/programma",
+      "Europe/Amsterdam",
+      "2026-11-27",
+      "Official KNVB programme lists 29 November fixtures and local kickoff times."
+    ],
+    [
+      "La Liga",
+      "LALIGA",
+      "https://www.laliga.com/laliga-easports/resultados",
+      "UTC",
+      "2026-11-27",
+      "Official LALIGA results page publishes the scheduled kickoff times in UTC; listed values match the provider UTC instant."
+    ],
+    [
+      "La Liga",
+      "LALIGA",
+      "https://iaas-public-front-pro.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-atletico-de-madrid-23",
+      "UTC",
+      "2026-11-27",
+      "Official LALIGA match page publishes Barcelona v Atlético at 20:30 UTC on 2 December 2026."
+    ],
+    [
+      "Premier League",
+      "Premier League",
+      "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+      "Europe/London",
+      "2026-11-27",
+      "Official 2026/27 fixture list gives the 29 November schedule in GMT."
+    ],
+    [
+      "Premier League",
+      "Premier League",
+      "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "Europe/London",
+      "2026-11-27",
+      "Official December fixture amendments list 2 December kickoffs in GMT."
+    ],
+    [
+      "Segunda División",
+      "LALIGA",
+      "https://www.laliga.com/laliga-hypermotion/resultados",
+      "UTC",
+      "2026-11-27",
+      "Official LALIGA HYPERMOTION results page publishes the Las Palmas v FC Andorra kickoff at 13:00 UTC."
+    ],
+    [
+      "Serie A",
+      "Lega Serie A",
+      "https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-13a",
+      "Europe/Rome",
+      "2026-11-27",
+      "Official Matchday 13 referee appointments list Roma v Monza and Cagliari v Milan local kickoff times."
+    ]
+  ],
+  "raw_response_columns": [
+    "provider",
+    "raw_file",
+    "request_url",
+    "retrieved_at_utc",
+    "sha256"
+  ],
+  "raw_response_manifest": [
+    [
+      "datasportsapi",
+      "datasports_2026-11-28_p0.raw",
+      "https://api.datasportsapi.com/v2/fixtures/summary?date=2026-11-28&sport=football",
+      "2026-11-27T04:21:37.928741Z",
+      "4ef3b9fb8835d4ca88e771e2c6c0fddab9ce2c91a054d3c3a061a94e70441ce4"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-28_o500.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-28&limit=100&offset=500",
+      "2026-11-27T04:25:21.717530Z",
+      "d3b46960aa8f00f257eceafa0cc59dcc4beb06f41971c843e832eccb3758bd7b"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-29_o0.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-29&limit=100&offset=0",
+      "2026-11-27T04:25:22.168148Z",
+      "2cfaf8f90edfcc4e4b3f9ae55095983329c9ae665c9ab3f808bcf2cde960e29b"
+    ],
+    [
+      "football_data",
+      "football_data_matches_upcoming.raw",
+      "https://api.football-data.org/v4/matches?competitions=BL1%2CCL%2CDED%2CELC%2CFL1%2CPD%2CPL%2CPPL%2CSA&dateFrom=2026-11-27&dateTo=2026-12-04&limit=500",
+      "2026-11-27T04:25:37.796719Z",
+      "61c58a4933715ad8b279914589e8627ce2a2a282064fb216385fe967a9106722"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-29_o300.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-29&limit=100&offset=300",
+      "2026-11-27T04:25:23.014913Z",
+      "38da463d4183a4e1aadafd572bf08df8e58fc0a08c6c8a0de8197469ddce0733"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-29_o200.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-29&limit=100&offset=200",
+      "2026-11-27T04:25:22.738744Z",
+      "707b5f2f462049a03b095181e71c45519be110750bf137507b31851f017cb3eb"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-29_o100.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-29&limit=100&offset=100",
+      "2026-11-27T04:25:22.403768Z",
+      "2e1b45e538abf1aa04032e2a43f997dde027bb7630e5d86c6c59fe8e246db795"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-12-02_o0.raw",
+      "https://soccer.highlightly.net/matches?date=2026-12-02&limit=100&offset=0",
+      "2026-11-27T04:25:24.623165Z",
+      "7541d9f1e040f054a85970df2ad5404c07ba1fe28d44f18601d3b0f1c1a036a3"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-28_o400.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-28&limit=100&offset=400",
+      "2026-11-27T04:25:21.482645Z",
+      "24edd2c0c9fb39153e43d06488ba03ba838f3582b1ad5fb87704ccd71f2d0909"
+    ],
+    [
+      "highlightly",
+      "highlightly_2026-11-30_o0.raw",
+      "https://soccer.highlightly.net/matches?date=2026-11-30&limit=100&offset=0",
+      "2026-11-27T04:25:23.533942Z",
+      "f90370257656b831cb358e20c9cb3f0528fff53aad3d4702a73dd83470e61ead"
+    ]
+  ],
+  "fixture_columns": [
+    "competition",
+    "date",
+    "kickoff_local",
+    "kickoff_utc",
+    "official_home",
+    "official_away",
+    "official_source_index",
+    "provider_observations"
+  ],
+  "provider_observation_columns": [
+    "provider",
+    "event_id",
+    "competition_id",
+    "season_id",
+    "home_team_id",
+    "home_name",
+    "away_team_id",
+    "away_name",
+    "raw_response_manifest_index"
+  ],
+  "fixtures": [
+    [
+      "2. Bundesliga",
+      "2026-11-28",
+      "13:00 CET",
+      "2026-11-28T12:00:00Z",
+      "SG Dynamo Dresden",
+      "FC St. Pauli",
+      0,
+      [
+        [
+          "datasportsapi",
+          "1221776",
+          "132906",
+          null,
+          "16978",
+          "SG Dynamo Dresden",
+          "211692",
+          "FC St. Pauli",
+          0
+        ],
+        [
+          "highlightly",
+          "1341388683",
+          "68013",
+          "2026",
+          "156517",
+          "Dynamo Dresden",
+          "159070",
+          "FC St. Pauli",
+          1
+        ]
+      ]
+    ],
+    [
+      "2. Bundesliga",
+      "2026-11-28",
+      "13:00 CET",
+      "2026-11-28T12:00:00Z",
+      "Hertha BSC",
+      "Karlsruher SC",
+      0,
+      [
+        [
+          "datasportsapi",
+          "1221777",
+          "132906",
+          null,
+          "32970",
+          "Hertha BSC",
+          "172698",
+          "Karlsruher SC",
+          0
+        ],
+        [
+          "highlightly",
+          "1341386130",
+          "68013",
+          "2026",
+          "136093",
+          "Hertha Berlin",
+          "668819",
+          "Karlsruher SC",
+          1
+        ]
+      ]
+    ],
+    [
+      "2. Bundesliga",
+      "2026-11-28",
+      "13:00 CET",
+      "2026-11-28T12:00:00Z",
+      "Holstein Kiel",
+      "1. FC Kaiserslautern",
+      0,
+      [
+        [
+          "datasportsapi",
+          "1221778",
+          "132906",
+          null,
+          "247616",
+          "Holstein Kiel",
+          "10547",
+          "1. FC Kaiserslautern",
+          0
+        ],
+        [
+          "highlightly",
+          "1341386981",
+          "68013",
+          "2026",
+          "163325",
+          "Holstein Kiel",
+          "634779",
+          "FC Kaiserslautern",
+          1
+        ]
+      ]
+    ],
+    [
+      "Bundesliga",
+      "2026-11-29",
+      "17:30 CET",
+      "2026-11-29T16:30:00Z",
+      "TSG Hoffenheim",
+      "FC Augsburg",
+      1,
+      [
+        [
+          "highlightly",
+          "1340523216",
+          "67162",
+          "2026",
+          "142901",
+          "1899 Hoffenheim",
+          "145454",
+          "FC Augsburg",
+          2
+        ],
+        [
+          "football_data",
+          "565871",
+          "2002",
+          "2522",
+          "2",
+          "TSG 1899 Hoffenheim",
+          "16",
+          "FC Augsburg",
+          3
+        ]
+      ]
+    ],
+    [
+      "Bundesliga",
+      "2026-11-29",
+      "19:30 CET",
+      "2026-11-29T18:30:00Z",
+      "Borussia Dortmund",
+      "Bayer 04 Leverkusen",
+      1,
+      [
+        [
+          "highlightly",
+          "1340521514",
+          "67162",
+          "2026",
+          "141199",
+          "Borussia Dortmund",
+          "143752",
+          "Bayer Leverkusen",
+          2
+        ],
+        [
+          "football_data",
+          "565872",
+          "2002",
+          "2522",
+          "4",
+          "Borussia Dortmund",
+          "3",
+          "Bayer 04 Leverkusen",
+          3
+        ]
+      ]
+    ],
+    [
+      "Eredivisie",
+      "2026-11-29",
+      "12:15 CET",
+      "2026-11-29T11:15:00Z",
+      "ADO Den Haag",
+      "FC Utrecht",
+      2,
+      [
+        [
+          "highlightly",
+          "1320952769",
+          "75672",
+          "2026",
+          "169282",
+          "ADO Den Haag",
+          "176941",
+          "Utrecht",
+          4
+        ],
+        [
+          "football_data",
+          "558827",
+          "2003",
+          "2493",
+          "680",
+          "ADO Den Haag",
+          "676",
+          "FC Utrecht",
+          3
+        ]
+      ]
+    ],
+    [
+      "Eredivisie",
+      "2026-11-29",
+      "14:30 CET",
+      "2026-11-29T13:30:00Z",
+      "Fortuna Sittard",
+      "sc Heerenveen",
+      2,
+      [
+        [
+          "highlightly",
+          "1320957875",
+          "75672",
+          "2026",
+          "175239",
+          "Fortuna Sittard",
+          "179494",
+          "Heerenveen",
+          5
+        ],
+        [
+          "football_data",
+          "558821",
+          "2003",
+          "2493",
+          "1920",
+          "Fortuna Sittard",
+          "673",
+          "SC Heerenveen",
+          3
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-29",
+      "13:00 UTC",
+      "2026-11-29T13:00:00Z",
+      "Valencia CF",
+      "CA Osasuna",
+      3,
+      [
+        [
+          "highlightly",
+          "1336472456",
+          "119924",
+          "2026",
+          "453516",
+          "Valencia",
+          "619461",
+          "Osasuna",
+          4
+        ],
+        [
+          "football_data",
+          "564761",
+          "2014",
+          "2518",
+          "95",
+          "Valencia CF",
+          "79",
+          "CA Osasuna",
+          3
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-29",
+      "15:15 UTC",
+      "2026-11-29T15:15:00Z",
+      "RC Deportivo",
+      "FC Barcelona",
+      3,
+      [
+        [
+          "highlightly",
+          "1336466499",
+          "119924",
+          "2026",
+          "463728",
+          "Deportivo La Coruña",
+          "450963",
+          "Barcelona",
+          6
+        ],
+        [
+          "football_data",
+          "564766",
+          "2014",
+          "2518",
+          "560",
+          "RC Deportivo La Coruña",
+          "81",
+          "FC Barcelona",
+          3
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-29",
+      "17:30 UTC",
+      "2026-11-29T17:30:00Z",
+      "Celta",
+      "Villarreal CF",
+      3,
+      [
+        [
+          "highlightly",
+          "1336465648",
+          "119924",
+          "2026",
+          "458622",
+          "Celta de Vigo",
+          "454367",
+          "Villarreal",
+          2
+        ],
+        [
+          "football_data",
+          "564758",
+          "2014",
+          "2518",
+          "558",
+          "RC Celta de Vigo",
+          "94",
+          "Villarreal CF",
+          3
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-11-29",
+      "20:00 UTC",
+      "2026-11-29T20:00:00Z",
+      "Real Sociedad",
+      "Sevilla FC",
+      3,
+      [
+        [
+          "highlightly",
+          "1336471605",
+          "119924",
+          "2026",
+          "467132",
+          "Real Sociedad",
+          "456920",
+          "Sevilla FC",
+          2
+        ],
+        [
+          "football_data",
+          "564764",
+          "2014",
+          "2518",
+          "92",
+          "Real Sociedad de Fútbol",
+          "559",
+          "Sevilla FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "La Liga",
+      "2026-12-02",
+      "20:30 UTC",
+      "2026-12-02T20:30:00Z",
+      "FC Barcelona",
+      "Atlético de Madrid",
+      4,
+      [
+        [
+          "highlightly",
+          "1336543089",
+          "119924",
+          "2026",
+          "450963",
+          "Barcelona",
+          "451814",
+          "Atlético Madrid",
+          7
+        ],
+        [
+          "football_data",
+          "564857",
+          "2014",
+          "2518",
+          "81",
+          "FC Barcelona",
+          "78",
+          "Club Atlético de Madrid",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-11-29",
+      "12:00 GMT",
+      "2026-11-29T12:00:00Z",
+      "Everton",
+      "Liverpool",
+      5,
+      [
+        [
+          "highlightly",
+          "1325416264",
+          "33973",
+          "2026",
+          "39079",
+          "Everton",
+          "34824",
+          "Liverpool",
+          4
+        ],
+        [
+          "football_data",
+          "560656",
+          "2021",
+          "2502",
+          "62",
+          "Everton FC",
+          "64",
+          "Liverpool FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-11-29",
+      "14:05 GMT",
+      "2026-11-29T14:05:00Z",
+      "Fulham",
+      "AFC Bournemouth",
+      5,
+      [
+        [
+          "highlightly",
+          "1325417115",
+          "33973",
+          "2026",
+          "31420",
+          "Fulham",
+          "30569",
+          "Bournemouth",
+          5
+        ],
+        [
+          "football_data",
+          "560657",
+          "2021",
+          "2502",
+          "63",
+          "Fulham FC",
+          "1044",
+          "AFC Bournemouth",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-11-29",
+      "14:05 GMT",
+      "2026-11-29T14:05:00Z",
+      "Crystal Palace",
+      "Hull City",
+      5,
+      [
+        [
+          "highlightly",
+          "1325415413",
+          "33973",
+          "2026",
+          "45036",
+          "Crystal Palace",
+          "55248",
+          "Hull City",
+          5
+        ],
+        [
+          "football_data",
+          "560661",
+          "2021",
+          "2502",
+          "354",
+          "Crystal Palace FC",
+          "322",
+          "Hull City AFC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-11-29",
+      "16:30 GMT",
+      "2026-11-29T16:30:00Z",
+      "Arsenal",
+      "Manchester City",
+      5,
+      [
+        [
+          "highlightly",
+          "1325413711",
+          "33973",
+          "2026",
+          "36526",
+          "Arsenal",
+          "43334",
+          "Manchester City",
+          2
+        ],
+        [
+          "football_data",
+          "560654",
+          "2021",
+          "2502",
+          "57",
+          "Arsenal FC",
+          "65",
+          "Manchester City FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "19:30 GMT",
+      "2026-12-02T19:30:00Z",
+      "Liverpool",
+      "Sunderland",
+      6,
+      [
+        [
+          "highlightly",
+          "1325427327",
+          "33973",
+          "2026",
+          "34824",
+          "Liverpool",
+          "635630",
+          "Sunderland",
+          7
+        ],
+        [
+          "football_data",
+          "560663",
+          "2021",
+          "2502",
+          "64",
+          "Liverpool FC",
+          "71",
+          "Sunderland AFC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "19:30 GMT",
+      "2026-12-02T19:30:00Z",
+      "Hull City",
+      "Nottingham Forest",
+      6,
+      [
+        [
+          "highlightly",
+          "1325426476",
+          "33973",
+          "2026",
+          "55248",
+          "Hull City",
+          "56099",
+          "Nottingham Forest",
+          7
+        ],
+        [
+          "football_data",
+          "560664",
+          "2021",
+          "2502",
+          "322",
+          "Hull City AFC",
+          "351",
+          "Nottingham Forest FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "19:30 GMT",
+      "2026-12-02T19:30:00Z",
+      "Chelsea",
+      "Crystal Palace",
+      6,
+      [
+        [
+          "highlightly",
+          "1325424774",
+          "33973",
+          "2026",
+          "42483",
+          "Chelsea",
+          "45036",
+          "Crystal Palace",
+          7
+        ],
+        [
+          "football_data",
+          "560665",
+          "2021",
+          "2502",
+          "61",
+          "Chelsea FC",
+          "354",
+          "Crystal Palace FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "20:15 GMT",
+      "2026-12-02T20:15:00Z",
+      "Newcastle United",
+      "Manchester United",
+      6,
+      [
+        [
+          "highlightly",
+          "1325429029",
+          "33973",
+          "2026",
+          "29718",
+          "Newcastle United",
+          "28867",
+          "Manchester United",
+          7
+        ],
+        [
+          "football_data",
+          "560670",
+          "2021",
+          "2502",
+          "67",
+          "Newcastle United FC",
+          "66",
+          "Manchester United FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "20:15 GMT",
+      "2026-12-02T20:15:00Z",
+      "Brentford",
+      "Arsenal",
+      6,
+      [
+        [
+          "highlightly",
+          "1325423923",
+          "33973",
+          "2026",
+          "47589",
+          "Brentford",
+          "36526",
+          "Arsenal",
+          7
+        ],
+        [
+          "football_data",
+          "560667",
+          "2021",
+          "2502",
+          "402",
+          "Brentford FC",
+          "57",
+          "Arsenal FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Premier League",
+      "2026-12-02",
+      "20:15 GMT",
+      "2026-12-02T20:15:00Z",
+      "Aston Villa",
+      "Everton",
+      6,
+      [
+        [
+          "highlightly",
+          "1325422221",
+          "33973",
+          "2026",
+          "56950",
+          "Aston Villa",
+          "39079",
+          "Everton",
+          7
+        ],
+        [
+          "football_data",
+          "560666",
+          "2021",
+          "2502",
+          "58",
+          "Aston Villa FC",
+          "62",
+          "Everton FC",
+          3
+        ]
+      ]
+    ],
+    [
+      "Segunda División",
+      "2026-11-28",
+      "13:00 UTC",
+      "2026-11-28T13:00:00Z",
+      "UD Las Palmas",
+      "FC Andorra",
+      7,
+      [
+        [
+          "datasportsapi",
+          "1221732",
+          "172802",
+          null,
+          "73338",
+          "UD Las Palmas",
+          "14697",
+          "FC Andorra",
+          0
+        ],
+        [
+          "highlightly",
+          "1336106526",
+          "120775",
+          "2026",
+          "455218",
+          "Las Palmas",
+          "6942391",
+          "FC Andorra",
+          8
+        ]
+      ]
+    ],
+    [
+      "Serie A",
+      "2026-11-29",
+      "18:00 CET",
+      "2026-11-29T17:00:00Z",
+      "AS Roma",
+      "AC Monza",
+      8,
+      [
+        [
+          "highlightly",
+          "1319226941",
+          "115669",
+          "2026",
+          "423731",
+          "AS Roma",
+          "1344513",
+          "Monza",
+          2
+        ],
+        [
+          "football_data",
+          "558512",
+          "2019",
+          "2494",
+          "100",
+          "AS Roma",
+          "5911",
+          "AC Monza",
+          3
+        ]
+      ]
+    ],
+    [
+      "Serie A",
+      "2026-11-30",
+      "20:45 CET",
+      "2026-11-30T19:45:00Z",
+      "Cagliari Calcio",
+      "AC Milan",
+      8,
+      [
+        [
+          "highlightly",
+          "1319227792",
+          "115669",
+          "2026",
+          "417774",
+          "Cagliari",
+          "416923",
+          "AC Milan",
+          9
+        ],
+        [
+          "football_data",
+          "558510",
+          "2019",
+          "2494",
+          "104",
+          "Cagliari Calcio",
+          "98",
+          "AC Milan",
+          3
+        ]
+      ]
+    ]
+  ],
+  "limitations": [
+    "This audit verifies the official fixture identity and kickoff context for 25 candidate pairs only; it does not validate completed scores or provider-wide accuracy.",
+    "The 81 candidate-pair rows from the run comprise 56 already corroborated pair rows plus these 25 additional pairs; all 81 now have official context across 64 unique event contexts.",
+    "Provider observations remain quarantined. Official fixture-context confirmation does not establish upstream independence or rights for collection, retention, redistribution, training or prediction.",
+    "Provider-native IDs, team IDs, raw response URLs, retrieval timestamps and response hashes are preserved. Raw row hashes remain in the source artifact.",
+    "No raw provider observations were changed. No automatic links, canonical IDs, source promotion, training or prediction were created."
+  ]
+}

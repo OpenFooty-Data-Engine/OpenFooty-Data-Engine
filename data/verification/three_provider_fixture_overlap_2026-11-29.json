@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "report_type": "three_provider_fixture_candidate_overlap_audit",
+  "source_window": {
+    "api_ninjas_query_dates": ["2026-11-28", "2026-11-29", "2026-11-30"],
+    "football_charts_window": ["2026-11-28", "2026-12-07"],
+    "football_data_window": ["2026-11-29", "2026-12-06"]
+  },
+  "artifacts": {
+    "api_ninjas": {
+      "workflow_run_id": 46052427098,
+      "artifact_id": 15224309620,
+      "sha256": "0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6",
+      "observations": 119,
+      "unique_fixture_ids": 119,
+      "requests_attempted": 63,
+      "status": "completed",
+      "duplicate_ids": 0,
+      "request_errors": 0,
+      "missing_team_ids": 0,
+      "missing_or_non_utc_kickoffs": 0,
+      "provider_date_mismatches": 0
+    },
+    "football_charts": {
+      "workflow_run_id": 46120703887,
+      "artifact_id": 15253072821,
+      "sha256": "96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d",
+      "observations": 248,
+      "unique_fixture_keys": 248,
+      "league_endpoints_succeeded": 15,
+      "duplicate_rows": 0,
+      "native_kickoff_utc_fields": 0,
+      "contract_derived_kickoffs": 248,
+      "lifecycle_status_reported": "scheduled"
+    },
+    "football_data": {
+      "workflow_run_id": 46229697621,
+      "artifact_id": 15297102774,
+      "sha256": "232aabc704a550a0df7cce7765763eb667a80343f459541151b1af72ed8e4125",
+      "observations": 94,
+      "unique_event_ids": 94,
+      "identity_valid_records": 94,
+      "explicit_utc_kickoffs": 94,
+      "requests_attempted": 2,
+      "http_statuses": [200, 200]
+    }
+  },
+  "matching": {
+    "strict_normalized": {
+      "normalization": "Unicode accent folding and punctuation/whitespace normalization only",
+      "api_ninjas_vs_football_data": {
+        "candidate_pairs": 2,
+        "exact_kickoff_matches": 2,
+        "kickoff_mismatches": 0
+      },
+      "football_charts_vs_football_data": {
+        "candidate_pairs": 0,
+        "exact_kickoff_matches": 0,
+        "kickoff_mismatches": 0
+      },
+      "api_ninjas_vs_football_charts": {
+        "candidate_pairs": 34,
+        "exact_kickoff_matches": 34,
+        "kickoff_mismatches": 0
+      }
+    },
+    "heuristic_candidate_only": {
+      "normalization": "Strict normalization plus removal of fc, cf, afc, sc, ac, sv, fk, cd, ud, rcd, real and club tokens",
+      "api_ninjas_vs_football_data": {
+        "candidate_pairs": 11,
+        "exact_kickoff_matches": 11,
+        "kickoff_mismatches": 0
+      },
+      "football_charts_vs_football_data": {
+        "candidate_pairs": 15,
+        "exact_kickoff_matches": 15,
+        "kickoff_mismatches": 0
+      },
+      "api_ninjas_vs_football_charts": {
+        "candidate_pairs": 40,
+        "exact_kickoff_matches": 40,
+        "kickoff_mismatches": 0
+      }
+    }
+  },
+  "interpretation": {
+    "candidate_pairs_are_canonical_identity": false,
+    "football_charts_kickoff_comparison_is_contract_based": true,
+    "upstream_provider_independence_established": false,
+    "lifecycle_equivalence_established": false,
+    "canonical_ingestion": false,
+    "prediction_use_enabled": false,
+    "provider_model_predictions_used": false,
+    "notes": [
+      "The heuristic name-token pass is a review queue only and can collapse distinct team names; season-scoped team crosswalks are required before canonical identity assignment.",
+      "API Ninjas and football-data.org carry explicit UTC timestamps. Football Charts date/time was interpreted as UTC under its documented contract; the response itself carries no native offset field.",
+      "All compared kickoff times agreed in the bounded candidate samples, but this does not establish full-source correctness or lifecycle equivalence.",
+      "Numerical agreement does not establish independent upstream data origins."
+    ]
+  }
+}

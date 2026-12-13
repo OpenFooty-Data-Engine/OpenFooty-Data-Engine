@@ -56,10 +56,14 @@ This verifies ordered fixture-pair identity for 240 provider observations agains
 
 The official calendar is the reference for fixture pairings, not permission to rewrite provider observations. Preserve the raw provider rows, source-native IDs, retrieval metadata and hashes.
 
-## Decision
+## Current handling — 24 November 2026
 
-- Keep all 380 OpenLigaDB La Liga observations in the provider evidence/quarantine layer.
-- Keep the 140 contaminated observations held; do not filter them into canonical fixtures.
-- The 240 pairing matches may be described as independently fixture-pair corroborated, but they are not automatically promoted or prediction-ready.
-- Do not create canonical team/fixture mappings, canonical results, standings, training inputs or prediction inputs from this audit.
-- Next La Liga qualification work: verify the 240 matching rows' official kickoff instants and completed scores using official match centres, then separately resolve the 140 contaminated rows and confirm whether the provider's full season feed can be safely partitioned without losing provenance.
+- Preserve all 380 raw OpenLigaDB observations and their provider-native IDs.
+- Classify the 240 rows whose two participants and ordered pairing match the official calendar as `ROSTER_MATCH`.
+- Classify only the 140 rows containing at least one out-of-roster Dutch participant as `OUT_OF_ROSTER_TEAM`; do not classify them as La Liga fixtures or silently reassign them to another competition.
+- The 240 fixture identities remain available for private analysis and model features subject to field-level kickoff/result validation. The aggregate roster mismatch is descriptive data-quality metadata, not a permission or prediction-use gate.
+- The official calendar contains 140 La Liga fixture pairings absent from this provider snapshot. This report retains the 140 OpenLigaDB event IDs only; it does not reproduce the official 380-row fixture calendar.
+- Kickoff audit status: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No kickoff time is imputed.
+- OpenFooty project policy permits private use of publicly accessible data without per-source operation allowlists. The official LALIGA website terms separately limit content to personal/noncommercial use and restrict public redistribution; this report does not turn the LALIGA site into a commercial/public data feed.
+
+Next work is to verify the remaining 163 kickoff instants as official times are published, and to source the 140 missing La Liga fixtures from a provider whose terms permit the intended production use.

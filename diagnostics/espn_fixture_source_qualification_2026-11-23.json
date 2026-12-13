@@ -1,0 +1,75 @@
+{
+  "report_id": "espn_fixture_source_qualification_2026_11_23",
+  "generated_at_utc": "2026-11-23",
+  "source_id": "espn",
+  "method": "Public JSON scoreboard samples compared against official league schedules by ordered home/away pairing and UTC kickoff.",
+  "qualification_window": "2026-11-27 through 2026-11-29",
+  "results": [
+    {
+      "competition": "Premier League",
+      "slug": "eng.1",
+      "fixtures": 10,
+      "ordered_pairings_matched": 10,
+      "kickoff_date_time_matched": 10,
+      "decision": "PASS"
+    },
+    {
+      "competition": "Ligue 1",
+      "slug": "fra.1",
+      "fixtures": 5,
+      "ordered_pairings_matched": 5,
+      "kickoff_date_time_matched": 5,
+      "decision": "PASS"
+    },
+    {
+      "competition": "Primeira Liga",
+      "slug": "por.1",
+      "fixtures": 4,
+      "ordered_pairings_matched": 4,
+      "kickoff_date_time_matched": 4,
+      "decision": "PASS"
+    }
+  ],
+  "aggregate": {
+    "fixtures": 19,
+    "ordered_pairings_matched": 19,
+    "kickoff_date_time_matched": 19,
+    "fixture_accuracy": 1,
+    "kickoff_accuracy": 1
+  },
+  "status_sample": {
+    "upcoming_events": 19,
+    "scheduled": 19,
+    "completed_events": 7,
+    "full_time": 7,
+    "postponed_observed": false,
+    "cancelled_observed": false
+  },
+  "competition_dispositions": {
+    "LaLiga": "not enabled; official page timezone basis unresolved",
+    "Serie A": "not enabled; one of three checked kickoff times conflicted",
+    "Bundesliga": "not enabled; matchday-specific reconciliation incomplete",
+    "Eredivisie": "not enabled; no independent official comparison completed",
+    "Scottish Premiership": "not enabled; only two of five sample fixtures independently confirmed",
+    "Saudi Pro League": "not enabled; official comparison incomplete"
+  },
+  "adapter": "src/openfooty/adapters/espn.py",
+  "source_switch": {
+    "enabled": true,
+    "status": "QUARANTINE_ONLY",
+    "allowed_operations": [
+      "qualification",
+      "quarantine_collection"
+    ]
+  },
+  "output_boundary": "separate quarantine report only",
+  "canonical_ingestion": false,
+  "prediction_use": false,
+  "training_use": false,
+  "official_references": [
+    "https://www.premierleague.com/en/news/4725574",
+    "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+    "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+  ],
+  "layer4_status": "IN_PROGRESS"
+}
