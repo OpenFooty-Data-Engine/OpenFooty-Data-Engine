@@ -4,13 +4,14 @@ from pathlib import Path
 WORKFLOW = Path(".github/workflows/agent-evidence-review.yml")
 
 
-def test_evidence_handoff_resolves_pr_from_open_pr_list():
+def test_evidence_handoff_uses_exact_pr_number_and_skips_stale_prs():
     workflow = WORKFLOW.read_text(encoding="utf-8")
-    assert "github.rest.pulls.list" in workflow
-    assert '"GET /repos/{owner}/{repo}/commits/{ref}/pulls"' not in workflow
-    assert "pr.head?.sha === sha" in workflow
-    assert "pr.base?.repo?.full_name" in workflow
-    assert "pr.head?.repo?.full_name" in workflow
+    assert "TARGET_PR_NUMBER: ${{ steps.review.outputs.pr_number }}" in workflow
+    assert "github.rest.pulls.get" in workflow
+    assert "pr.state !== \"open\"" in workflow
+    assert "pr.head?.sha !== sha" in workflow
+    assert "PR closed or advanced during auditor wait" in workflow
+    assert "Expected exactly one open same-repository PR for this SHA" not in workflow
 
 
 def test_not_ready_evidence_is_valid_and_never_dispatches_merge_gate():
