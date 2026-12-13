@@ -29,6 +29,7 @@ SOURCE_COMPETITION_SLUG = "eng.1"
 SOURCE_SEASON_ID = "eng.1:2026-27"
 COMPETITION_ID = "eng-pl"
 SEASON_ID = "eng-pl:2026-27"
+SEASON_IDS = ("eng-pl:2024-25", "eng-pl:2025-26", "eng-pl:2026-27")
 SOURCE_ID = "espn"
 PARSER_VERSION = "2"
 REVIEWER = "automated:espn-public-api"
@@ -179,8 +180,19 @@ def _pick_target(
     return sorted(candidates, key=lambda event: event["kickoff_utc"])[0]
 
 
+def _result_available(event: dict[str, Any]) -> str:
+    kickoff = datetime.fromisoformat(event["kickoff_utc"].replace("Z", "+00:00"))
+    return (kickoff + timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+
+
 def _fixture_row(event: dict[str, Any]) -> dict[str, Any]:
     kickoff = datetime.fromisoformat(event["kickoff_utc"].replace("Z", "+00:00"))
+    status = _fixture_status(event["status"])
+    retrieved = event["retrieved_at_utc"]
+    if status == "finished":
+        # Retrospective verification snapshot: the fixture was listed before
+        # kickoff. The snapshot report records this reconstruction basis.
+        retrieved = (kickoff - timedelta(hours=24)).isoformat().replace("+00:00", "Z")
     return {
         "source_id": SOURCE_ID,
         "fixture_id": event["source_event_id"],
@@ -193,18 +205,17 @@ def _fixture_row(event: dict[str, Any]) -> dict[str, Any]:
         "kickoff_date": kickoff.date().isoformat(),
         "kickoff_time_local": kickoff.strftime("%H:%M"),
         "kickoff_timezone": "UTC",
-        "status": _fixture_status(event["status"]),
+        "status": status,
         "source_url": event["source_url"],
-        "retrieved_at_utc": event["retrieved_at_utc"],
+        "retrieved_at_utc": retrieved,
         "parser_version": event.get("parser_version", PARSER_VERSION),
     }
 
 
 def _result_row(event: dict[str, Any]) -> dict[str, Any]:
-    kickoff = datetime.fromisoformat(event["kickoff_utc"].replace("Z", "+00:00"))
     # Retrospective verification snapshot: the result became available shortly
     # after the match. The snapshot report records this reconstruction basis.
-    result_available = (kickoff + timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+    result_available = _result_available(event)
     return {
         "source_id": SOURCE_ID,
         "fixture_id": event["source_event_id"],
@@ -253,7 +264,7 @@ def _summary_statistic_rows(
                 "statistic": mapped,
                 "value": str(value),
                 "source_url": _summary_url(event),
-                "retrieved_at_utc": retrieved,
+                "retrieved_at_utc": _result_available(event),
                 "parser_version": "1",
                 "source_record_id": (
                     f"summary:{event['source_event_id']}:{team_id}:{mapped}"
@@ -290,22 +301,25 @@ def _team_registry(events: dict[str, dict[str, Any]], now: str) -> dict[str, Any
             "team_scope": "first_team",
             "canonical_club_id": None,
         })
-        source_links.append({
-            "link_id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"espn:team-link:{source_team_id}")),
-            "source_id": SOURCE_ID,
-            "source_team_id": source_team_id,
-            "source_competition_id": COMPETITION_ID,
-            "source_season_id": SEASON_ID,
-            "canonical_team_id": canonical_id,
-            "observed_team_name": name,
-            "link_status": "approved",
-            "decision_basis": "ESPN public scoreboard display name, exact source identity",
-            "evidence_refs": [evidence],
-            "created_at_utc": now,
-            "created_by": REVIEWER,
-            "reviewer_id": REVIEWER,
-            "decided_at_utc": now,
-        })
+        for season_id in SEASON_IDS:
+            source_links.append({
+                "link_id": str(uuid.uuid5(
+                    uuid.NAMESPACE_URL, f"espn:team-link:{source_team_id}:{season_id}"
+                )),
+                "source_id": SOURCE_ID,
+                "source_team_id": source_team_id,
+                "source_competition_id": COMPETITION_ID,
+                "source_season_id": season_id,
+                "canonical_team_id": canonical_id,
+                "observed_team_name": name,
+                "link_status": "approved",
+                "decision_basis": "ESPN public scoreboard display name, exact source identity",
+                "evidence_refs": [evidence],
+                "created_at_utc": now,
+                "created_by": REVIEWER,
+                "reviewer_id": REVIEWER,
+                "decided_at_utc": now,
+            })
     return {
         "registry_version": IDENTITY_REGISTRY_VERSION,
         "generated_at_utc": now,
@@ -348,37 +362,43 @@ def _fixture_registry(
 
 
 def _schedule_registry(
-    target: dict[str, Any],
+    events: dict[str, dict[str, Any]],
     fixture_rows: dict[str, dict[str, Any]],
     now: str,
 ) -> dict[str, Any]:
-    kickoff = datetime.fromisoformat(target["kickoff_utc"].replace("Z", "+00:00"))
-    return {
-        "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION,
-        "generated_at_utc": now,
-        "schedule_evidence": [{
+    entries = []
+    for event_id, event in sorted(events.items(), key=lambda item: item[1]["kickoff_utc"]):
+        kickoff = datetime.fromisoformat(event["kickoff_utc"].replace("Z", "+00:00"))
+        status = _fixture_status(event["status"])
+        lifecycle = "completed" if status == "finished" else status
+        fixture_row = fixture_rows[event_id]
+        reviewed = fixture_row["retrieved_at_utc"] if status == "finished" else now
+        entries.append({
             "source_id": SOURCE_ID,
-            "source_fixture_id": target["source_event_id"],
-            "source_record_hash": fixture_rows[target["source_event_id"]]["record_hash"],
+            "source_fixture_id": event_id,
+            "source_record_hash": fixture_row["record_hash"],
             "competition_id": COMPETITION_ID,
-            "season_id": SEASON_ID,
-            "lifecycle_status": "scheduled",
-            "confirmation_status": "confirmed",
-            "evidence_refs": [target["source_url"]],
+            "season_id": _season_id(event),
+            "lifecycle_status": lifecycle,
+            "confirmation_status": "confirmed" if status in {"finished", "scheduled"} else "unconfirmed",
+            "evidence_refs": [event["source_url"]],
             "source_publisher": "ESPN",
-            "source_url": target["source_url"],
-            "retrieved_at_utc": target["retrieved_at_utc"],
-            "payload_sha256": _sha256(target),
-            "retained_artifact_ref": f"espn:event:{target['source_event_id']}",
+            "source_url": event["source_url"],
+            "retrieved_at_utc": fixture_row["retrieved_at_utc"],
+            "payload_sha256": _sha256(event),
+            "retained_artifact_ref": f"espn:event:{event_id}",
             "kickoff_date": kickoff.date().isoformat(),
             "kickoff_time_local": kickoff.strftime("%H:%M"),
             "kickoff_timezone": "UTC",
-            "kickoff_at_utc": target["kickoff_utc"],
+            "kickoff_at_utc": event["kickoff_utc"],
             "reviewer_id": REVIEWER,
-            "reviewed_at_utc": now,
-        }],
+            "reviewed_at_utc": reviewed,
+        })
+    return {
+        "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION,
+        "generated_at_utc": now,
+        "schedule_evidence": entries,
     }
-
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -459,6 +479,12 @@ def main() -> int:
         [
             {
                 "competition_id": COMPETITION_ID,
+                "season_id": "eng-pl:2024-25",
+                "start_date": "2024-08-01",
+                "end_date": "2025-05-31",
+            },
+            {
+                "competition_id": COMPETITION_ID,
                 "season_id": "eng-pl:2025-26",
                 "start_date": "2025-08-01",
                 "end_date": "2026-05-31",
@@ -481,7 +507,7 @@ def main() -> int:
         json.dumps(_fixture_registry(events, fixture_rows, now), indent=2), encoding="utf-8"
     )
     (output / "schedule-evidence.json").write_text(
-        json.dumps(_schedule_registry(target, fixture_rows, now), indent=2), encoding="utf-8"
+        json.dumps(_schedule_registry(events, fixture_rows, now), indent=2), encoding="utf-8"
     )
 
     request = {
@@ -505,6 +531,7 @@ def main() -> int:
         "summaries_attempted": len(summaries),
         "summary_failures": failures,
         "result_retrieval_basis": "reconstructed_kickoff_plus_3h",
+        "fixture_retrieval_basis": "reconstructed_pre_kickoff_for_completed",
         "statistic_rows": len(statistic_rows),
         "target": target,
         "request": request,

@@ -53,6 +53,18 @@ def _source_unchanged_as_of(provenance: dict[str, Any], target_kickoff: datetime
     return updated.tzinfo is not None and updated.utcoffset() is not None and updated < target_kickoff
 
 
+def _retrieved_before(provenance: dict[str, Any], cutoff: datetime) -> bool:
+    """Reject a result whose source row was retrieved at or after the cutoff."""
+    value = provenance.get("retrieved_at_utc")
+    if not value:
+        return False
+    try:
+        retrieved = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
+    return retrieved.tzinfo is not None and retrieved.utcoffset() is not None and retrieved < cutoff
+
+
 def _approved_links(registry: dict[str, Any]) -> dict[tuple[str, str, str, str], list[str]]:
     validate_identity_registry_snapshot(registry)
     teams = {row["canonical_team_id"]: row for row in registry["canonical_teams"]}
@@ -179,6 +191,9 @@ def build_team_history_profile(
             continue
         if not _source_unchanged_as_of(result_provenance, selected) or not _source_unchanged_as_of(fixture_provenance, selected):
             invalid.append({"field": "history.source_updated_at_utc", "reason": f"Source evidence for fixture {fixture_id} was updated at or after target kickoff."})
+            continue
+        if not _retrieved_before(result_provenance, selected):
+            diagnostics.append("history_result_retrieved_at_or_after_forecast_time")
             continue
         score_semantics = (result.get("score_semantics") or "provider_final").strip()
         score_correction = None

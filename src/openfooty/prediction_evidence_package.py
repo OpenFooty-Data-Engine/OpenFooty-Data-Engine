@@ -236,6 +236,7 @@ def build_strength_of_schedule_evidence(
     data_dir: str | Path,
     team_registry_path: str | Path,
     now: datetime | None = None,
+    as_of_utc: str | None = None,
 ) -> tuple[dict[str, Any] | None, list[str], list[str], dict[str, int]]:
     """Build the SOS feature for the response fixture from retained CSVs."""
     generated = now or datetime.now(timezone.utc)
@@ -269,6 +270,7 @@ def build_strength_of_schedule_evidence(
         return None, ["strength_of_schedule.target_identity"], [
             "strength_of_schedule_target_identity_incomplete"
         ], {}
+    as_of = as_of_utc or str(kickoff)
     previous_season_id = _previous_season_id(seasons, competition_id, season_id)
     if not previous_season_id:
         return None, ["strength_of_schedule.previous_season"], [
@@ -281,7 +283,7 @@ def build_strength_of_schedule_evidence(
     )
     history_rows, missing_results, history_diagnostics = _history_rows(
         fixtures, results, [season_id, previous_season_id], competition_id,
-        source_to_canonical, as_of_kickoff_utc=str(kickoff),
+        source_to_canonical, as_of_kickoff_utc=as_of,
     )
     if history_diagnostics:
         missing.extend(f"strength_of_schedule.history.{item}" for item in history_diagnostics)
@@ -295,6 +297,7 @@ def build_strength_of_schedule_evidence(
             [target],
             current_season_id=season_id,
             previous_season_id=previous_season_id,
+            as_of_kickoff_utc=as_of,
         )
     except ValueError as error:
         return None, ["strength_of_schedule.feature_validation"], [str(error)], missing_results
@@ -499,6 +502,7 @@ def build_prediction_evidence_package(
     freshness_limit_hours: float,
     policy: Mapping[str, Any] | None = None,
     now: datetime | None = None,
+    as_of_utc: str | None = None,
 ) -> dict[str, Any]:
     """Build and schema-validate one read-only evidence package."""
     generated = now or datetime.now(timezone.utc)
@@ -514,6 +518,7 @@ def build_prediction_evidence_package(
         schedule_evidence_path=schedule_evidence_path,
         freshness_limit_hours=freshness_limit_hours,
         now=generated,
+        as_of_utc=as_of_utc,
     )
     fixture = response.get("fixture")
     missing: list[str] = []
@@ -579,7 +584,8 @@ def build_prediction_evidence_package(
     }
 
     sos, sos_missing, sos_blockers, missing_results = build_strength_of_schedule_evidence(
-        response, data_dir=root, team_registry_path=team_registry_path, now=generated
+        response, data_dir=root, team_registry_path=team_registry_path,
+        now=generated, as_of_utc=as_of_utc,
     )
     missing.extend(sos_missing)
     blockers.extend(sos_blockers)
@@ -646,6 +652,7 @@ def main() -> int:
     parser.add_argument("--fixture-registry", required=True)
     parser.add_argument("--schedule-evidence", required=True)
     parser.add_argument("--freshness-limit-hours", type=float, default=24.0)
+    parser.add_argument("--as-of-utc", default=None)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
@@ -656,6 +663,7 @@ def main() -> int:
         fixture_registry_path=args.fixture_registry,
         schedule_evidence_path=args.schedule_evidence,
         freshness_limit_hours=args.freshness_limit_hours,
+        as_of_utc=args.as_of_utc,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
