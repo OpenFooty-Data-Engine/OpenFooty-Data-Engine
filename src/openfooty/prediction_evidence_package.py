@@ -309,7 +309,10 @@ def build_strength_of_schedule_evidence(
 
 
 def _availability_evidence(
-    root: Path, team_ids: Mapping[str, str], kickoff_at_utc: str
+    root: Path,
+    team_ids: Mapping[str, str],
+    kickoff_at_utc: str,
+    fixture_id: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Read optional availability.csv; absence is unknown, never available."""
     output = {
@@ -332,6 +335,9 @@ def _availability_evidence(
         provenance = []
         statuses = set()
         for row in rows:
+            row_fixture_id = (row.get("fixture_id") or "").strip()
+            if fixture_id is not None and row_fixture_id != fixture_id:
+                continue
             if (row.get("team_id") or "").strip() != team_id:
                 continue
             retrieved = _utc(row.get("retrieved_at_utc"), "retrieved_at_utc")
@@ -503,6 +509,7 @@ def build_prediction_evidence_package(
     policy: Mapping[str, Any] | None = None,
     now: datetime | None = None,
     as_of_utc: str | None = None,
+    allow_historical_season: bool = False,
 ) -> dict[str, Any]:
     """Build and schema-validate one read-only evidence package."""
     generated = now or datetime.now(timezone.utc)
@@ -519,6 +526,7 @@ def build_prediction_evidence_package(
         freshness_limit_hours=freshness_limit_hours,
         now=generated,
         as_of_utc=as_of_utc,
+        allow_historical_season=allow_historical_season,
     )
     fixture = response.get("fixture")
     missing: list[str] = []
@@ -594,7 +602,9 @@ def build_prediction_evidence_package(
         "home": str(identity.get("home_team_id") or ""),
         "away": str(identity.get("away_team_id") or ""),
     }
-    availability = _availability_evidence(root, team_ids, str(kickoff))
+    availability = _availability_evidence(
+        root, team_ids, str(kickoff), fixture_id=str(identity.get("fixture_id") or "") or None
+    )
     profiles = response.get("team_profiles") or {}
     if sos is None:
         sos_teams = {"home": None, "away": None}
@@ -653,6 +663,7 @@ def main() -> int:
     parser.add_argument("--schedule-evidence", required=True)
     parser.add_argument("--freshness-limit-hours", type=float, default=24.0)
     parser.add_argument("--as-of-utc", default=None)
+    parser.add_argument("--allow-historical-season", action="store_true")
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
@@ -664,6 +675,7 @@ def main() -> int:
         schedule_evidence_path=args.schedule_evidence,
         freshness_limit_hours=args.freshness_limit_hours,
         as_of_utc=args.as_of_utc,
+        allow_historical_season=args.allow_historical_season,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
