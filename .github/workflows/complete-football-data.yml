@@ -1,0 +1,188 @@
+name: Complete Football Data (Evidence-Gated Candidates)
+
+on:
+  schedule:
+    # Daily investigation after the nightly collection has settled.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      max_items:
+        description: Maximum queue items to investigate in this run
+        required: false
+        default: "20"
+      season:
+        description: Season used to build the completion queue
+        required: false
+        default: "2026-27"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfooty-completion-investigation
+  cancel-in-progress: false
+
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_ZERO_COST_CONFIRMED: "true"
+  GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS }}
+  COMPLETION_MAX_REQUESTS: "20"
+  COMPLETION_MAX_TOKENS: "20000"
+
+jobs:
+  investigate:
+    runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 45
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Check out autonomous completion worker (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: OpenFooty-Data-Engine/OpenFooty-Autonomous-Agents
+          path: openfooty-agents
+          # Read-only token for the worker source. This workflow never holds the
+          # autonomous repository's publisher token.
+          token: ${{ secrets.COMPLETION_WORKER_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install engine
+        run: python -m pip install -e .
+
+      - name: Build the field-level completion queue
+        id: queue
+        env:
+          COMPLETION_SEASON: ${{ github.event.inputs.season || '2026-27' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from openfooty.completion_queue import build_completion_queue, write_completion_queue
+          from openfooty.csv_store import CsvStore
+
+          queue = build_completion_queue(
+              CsvStore("data/processed"),
+              current_season=os.environ["COMPLETION_SEASON"],
+          )
+          path = write_completion_queue(queue, "data/processed")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"path={path}\n")
+              output.write(f"sha256={queue['queue_sha256']}\n")
+          print(json.dumps({
+              "queue": str(path),
+              "queue_sha256": queue["queue_sha256"],
+              "summary": queue["summary"],
+          }, indent=2, sort_keys=True))
+          PY
+
+      - name: Investigate queued fields with grounded Gemini
+        env:
+          PYTHONPATH: ${{ github.workspace }}/openfooty-agents
+          QUEUE_PATH: ${{ steps.queue.outputs.path }}
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '20' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from openfooty_agents.execution.completion_worker import (
+              DEFAULT_AGGREGATOR_HOSTS, DEFAULT_ALLOWED_HOSTS,
+              run_completion_worker, write_worker_artifacts,
+          )
+          from openfooty_agents.providers.completion_route import build_grounded_investigator
+          from openfooty_agents.providers.gemini_model_router import QuotaLedger
+          from openfooty_agents.providers.investigation_budget import InvestigationBudget
+
+          queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
+          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "20"))
+          items = list(queue.get("items", []))[:limit]
+          config_path = Path("config/completion_evidence_hosts.json")
+          config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+          budget = InvestigationBudget(
+              max_requests=int(os.environ.get("COMPLETION_MAX_REQUESTS", "20")),
+              max_tokens=int(os.environ.get("COMPLETION_MAX_TOKENS", "20000")),
+          )
+          # A local cooldown ledger keeps the engine workflow independent of the
+          # autonomous repository's durable ledger credentials.
+          ledger = QuotaLedger("data/cache/gemini_quota_ledger.json")
+          result = run_completion_worker(
+              items,
+              build_grounded_investigator(ledger=ledger),
+              budget=budget,
+              model_id=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+              allowed_hosts=config.get("allowed_hosts") or DEFAULT_ALLOWED_HOSTS,
+              aggregator_hosts=config.get("aggregator_hosts") or DEFAULT_AGGREGATOR_HOSTS,
+          )
+          result["queue_sha256"] = queue.get("queue_sha256")
+          write_worker_artifacts(result, "data/processed")
+          print(json.dumps(result["summary"], indent=2, sort_keys=True))
+          PY
+
+      - name: Validate candidates against the evidence contract
+        run: |
+          openfooty completion-validate data/processed/completion_candidates.json \
+            --queue "${{ steps.queue.outputs.path }}" --output data/processed
+
+      - name: Report the completeness delta
+        run: |
+          openfooty completion-report \
+            --queue "${{ steps.queue.outputs.path }}" \
+            --candidates "$(ls -t data/processed/completion_candidates_*.json | head -1)" \
+            --output data/processed
+
+      - name: Upload completion artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: completion-candidates-${{ github.run_id }}
+          path: |
+            data/processed/completion_queue_*.json
+            data/processed/completion_candidates.json
+            data/processed/completion_candidates_*.json
+            data/processed/completion_report_*.json
+            data/processed/completion_report_*.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Check whether candidate publishing is enabled
+        id: candidates_token
+        env:
+          TOKEN: ${{ secrets.COMPLETION_CANDIDATES_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish candidates on a dedicated branch and PR
+        if: steps.candidates_token.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.COMPLETION_CANDIDATES_TOKEN }}
+        run: |
+          set -euo pipefail
+          branch="completion-candidates/${GITHUB_RUN_ID}"
+          git config user.name "openfooty-completion-bot"
+          git config user.email "openfooty-completion-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          # data/ is ignored for normal development. Force-add only the
+          # generated completion artifacts, never canonical provider data.
+          git add -f data/processed/completion_queue_*.json \
+            data/processed/completion_candidates*.json \
+            data/processed/completion_report_*.json \
+            data/processed/completion_report_*.md
+          if git diff --cached --quiet; then
+            echo "No new candidate artifacts"
+            exit 0
+          fi
+          git commit -m "Add evidence-gated completion candidates for run ${GITHUB_RUN_ID}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${branch}"
+          gh pr create --base main --head "$branch" \
+            --title "Evidence-gated completion candidates (run ${GITHUB_RUN_ID})" \
+            --body "This PR was created by an automated completion-investigation workflow. It adds validated completion candidates only. It does not modify raw observations or canonical datasets, and every candidate remains subject to independent evidence review before any promotion."

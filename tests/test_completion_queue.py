@@ -1,0 +1,142 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from openfooty.completion_queue import build_completion_queue, write_completion_queue
+from openfooty.csv_store import CsvStore
+
+
+def _store(tmp_path) -> CsvStore:
+    store = CsvStore(tmp_path)
+    store.write("seasons", [{
+        "season_id": "eng-pl:2026-27",
+        "competition_id": "eng-pl",
+        "season_name": "2026-27",
+        "is_current": "true",
+    }])
+    store.write("fixtures", [{
+        "fixture_id": "f1",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "kickoff_date": "2026-12-20",
+        "kickoff_time_local": "15:00",
+        "kickoff_timezone": "",
+        "status": "scheduled",
+        "venue": "",
+        "round": "1",
+    }])
+    store.write("results", [{
+        "fixture_id": "f1",
+        "home_score": "",
+        "away_score": "",
+        "half_time_home_score": "",
+        "half_time_away_score": "",
+        "result_status": "",
+    }])
+    store.write("source_observations", [
+        {
+            "observation_id": "o1", "dataset": "results", "entity_key": "m1",
+            "field_name": "home_score", "observed_value": "2", "source_id": "srcA",
+        },
+        {
+            "observation_id": "o2", "dataset": "results", "entity_key": "m1",
+            "field_name": "home_score", "observed_value": "3", "source_id": "srcB",
+        },
+    ])
+    return store
+
+
+def _items(queue):
+    return {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+
+
+def test_queue_classifies_missing_conflicting_and_hard_abstentions(tmp_path):
+    queue = build_completion_queue(_store(tmp_path), generated_at_utc="2026-12-13T00:00:00Z")
+    items = _items(queue)
+
+    timezone = items[("fixtures", "f1", "kickoff_timezone")]
+    assert timezone["state"] == "MISSING"
+    assert timezone["abstain_reason"] == "TIMEZONE_NOT_INFERABLE_FROM_LOCAL_TIME"
+
+    result_status = items[("results", "f1", "result_status")]
+    assert result_status["state"] == "MISSING"
+    assert result_status["abstain_reason"] == "RESULT_STATUS_NOT_INFERABLE_FROM_DATE"
+
+    conflict = items[("results", "m1", "home_score")]
+    assert conflict["state"] == "CONFLICTING"
+    assert conflict["observed_values"] == ["2", "3"]
+    assert conflict["source_id"] == "srcA,srcB"
+
+
+def test_conflicting_field_is_not_also_queued_as_unverified(tmp_path):
+    store = _store(tmp_path)
+    store.write("source_observations", [
+        {
+            "observation_id": "o1", "dataset": "fixtures", "entity_key": "f1",
+            "field_name": "status", "observed_value": "scheduled", "source_id": "srcA",
+        },
+        {
+            "observation_id": "o2", "dataset": "fixtures", "entity_key": "f1",
+            "field_name": "status", "observed_value": "postponed", "source_id": "srcB",
+        },
+    ])
+    queue = build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z")
+    status_items = [
+        item for item in queue["items"]
+        if (item["dataset"], item["entity_key"], item["field_name"]) == ("fixtures", "f1", "status")
+    ]
+    assert len(status_items) == 1
+    assert status_items[0]["state"] == "CONFLICTING"
+
+
+def test_queue_marks_present_values_without_provenance_as_unverified(tmp_path):
+    queue = build_completion_queue(_store(tmp_path), generated_at_utc="2026-12-13T00:00:00Z")
+    items = _items(queue)
+    status = items[("fixtures", "f1", "status")]
+    assert status["state"] == "UNVERIFIED"
+    assert status["current_value"] == "scheduled"
+    assert status["abstain_reason"] == "PRESENT_WITHOUT_SOURCE_URL"
+    assert items[("fixtures", "f1", "venue")]["state"] == "MISSING"
+
+
+def test_queue_skips_present_values_with_provenance(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["source_url"] = "https://www.premierleague.com/match/1"
+    store.write("fixtures", fixtures)
+
+    items = _items(build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z"))
+    assert ("fixtures", "f1", "status") not in items
+    assert ("fixtures", "f1", "round") not in items
+
+
+def test_queue_hash_is_stable_across_runs(tmp_path):
+    store = _store(tmp_path)
+    first = build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z")
+    second = build_completion_queue(store, generated_at_utc="2026-12-14T00:00:00Z")
+    assert first["queue_sha256"] == second["queue_sha256"]
+    assert first["items"] == second["items"]
+    assert first["generated_at_utc"] != second["generated_at_utc"]
+
+
+def test_queue_writer_is_content_addressed_and_idempotent(tmp_path):
+    queue = build_completion_queue(_store(tmp_path), generated_at_utc="2026-12-13T00:00:00Z")
+    first = write_completion_queue(queue, tmp_path / "out")
+    second = write_completion_queue(queue, tmp_path / "out")
+    assert first == second
+    assert first.name == f"completion_queue_{queue['queue_sha256'][:16]}.json"
+    assert json.loads(first.read_text(encoding="utf-8"))["queue_sha256"] == queue["queue_sha256"]
+
+    altered = dict(queue, queue_sha256="0" * 64)
+    other = write_completion_queue(altered, tmp_path / "out")
+    assert other != first
+
+
+def test_queue_writer_rejects_an_incomplete_digest(tmp_path):
+    with pytest.raises(ValueError):
+        write_completion_queue({"queue_sha256": "abc"}, tmp_path)

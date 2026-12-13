@@ -1,0 +1,113 @@
+# AI data completion pipeline
+
+The engine can find incomplete provider records, investigate public evidence, and
+write **separate completion candidates**. It never mutates raw observations and
+never writes canonical `fixtures` or `results`.
+
+## Invariants
+
+- Missing values are never imputed. A missing timezone, status, venue, or score
+  stays missing unless a cited source supports the value.
+- Raw provider observations and canonical datasets are read-only inputs.
+- Every candidate is appended to the additive `completion_candidates` dataset
+  (schema v7). Existing datasets keep their exact v6 columns and order.
+- Promotion into canonical data is a separate, explicitly approved step. The
+  pipeline does not promote anything.
+- Candidates are content-addressed and append-only. A different payload for an
+  existing candidate ID is refused rather than rewritten.
+
+## Queue
+
+`openfooty completion-queue` builds a deterministic, field-level queue from the
+current canonical snapshot:
+
+| State | Meaning |
+| --- | --- |
+| `MISSING` | The canonical field is empty in this snapshot. |
+| `UNVERIFIED` | A value is present but the row has no `source_url`; the candidate must either confirm or correct it with cited evidence. |
+| `CONFLICTING` | Provider observations disagree; an accepted candidate needs an adjudication with at least two sources. |
+
+Each item also carries `abstain_reason` when a field cannot be safely inferred
+from the available local evidence. Those items are recorded as `ABSTAIN`, not
+filled with a guess. The queue is written as
+`completion_queue_<sha256-prefix>.json`.
+
+Fields are limited to the completion allowlist: `kickoff_utc`,
+`kickoff_time_local`, `kickoff_timezone`, `venue`, `status`, `result_status`,
+`home_score`, `away_score`, `half_time_home_score`, `half_time_away_score`, and
+`round`. The queue never asks for a value it cannot validate.
+
+## Evidence contract
+
+A candidate is accepted only when all of these hold:
+
+- `source_url` is HTTPS and its host is on the allowlist in
+  `config/completion_evidence_hosts.json`.
+- Aggregator mirrors (Flashscore, SofaScore, LiveScore, and similar) are not
+  independent evidence.
+- `quoted_evidence` is non-empty and contains the proposed value (for a
+  timezone, the quote must contain a UTC offset instead).
+- `retrieved_at_utc` is an ISO-8601 timestamp with a timezone.
+- `confidence` is a number between 0 and 1.
+- A `CONFLICTING` item includes an adjudication with at least two HTTPS sources
+  and a reason.
+
+Field-specific rules add IANA timezone validation, score range checks, status
+enumeration checks, value length limits, and a rejection of kickoff times taken
+from a date-only source. A fabricated URL, a plausible but unsourced value, or a
+missing quote is `REJECT`; an unavailable model or a hard local abstention is
+`ABSTAIN`.
+
+## Commands
+
+```bash
+openfooty completion-queue --data-dir data/processed --output data/processed
+openfooty completion-validate candidates.json --output data/processed
+openfooty completion-report --queue data/processed/completion_queue_*.json \
+  --candidates data/processed/completion_candidates_*.json --output data/processed
+```
+
+`completion-validate` re-validates every candidate against the evidence contract
+and writes `completion_candidates_<sha256-prefix>.json`.
+`completion-report` writes both a content-addressed JSON report and a Markdown
+summary (`completion_report_<sha256-prefix>.md`). It records the completeness
+delta without changing canonical data and never labels a candidate as promoted.
+
+## Scheduled investigation
+
+`.github/workflows/complete-football-data.yml` runs daily:
+
+1. Build the field-level queue from the committed canonical snapshot.
+2. Send each item to the Gemini `completion_investigation` route with Google
+   Search grounding and a strict JSON response schema.
+3. Re-validate locally, then re-validate with the engine contract.
+4. Upload the queue, candidates, and completeness report as artifacts.
+5. Publish candidates on a dedicated branch and PR only when the narrowly scoped
+   `COMPLETION_CANDIDATES_TOKEN` secret is enabled.
+
+The workflow holds a read-only worker token and never holds the autonomous
+repository's publisher token. The investigation worker performs no git operation.
+
+## On-demand Gemini Live acceptance (operator only)
+
+The Live route is optional and is never scheduled. Use it to compare one item's
+grounded Live response with the scheduled generateContent route:
+
+```bash
+python -m openfooty_agents.execution.completion_live_cli item.json --output result.json
+```
+
+`item.json` is one queue item, not a whole queue. The adapter requires
+`GEMINI_ZERO_COST_CONFIRMED=true`, an approved Live model in
+`GEMINI_FREE_MODELS`, and `GEMINI_API_KEY`. It enables Google Search grounding,
+requests text output, and allows exactly one corrective retry for malformed
+JSON. Refusal, timeout, 429, and empty responses fail closed with the matching
+cooldown.
+
+Inspect the result for: one valid JSON object, an allowlisted HTTPS source, a
+verbatim quote that contains the value, a timezone on `retrieved_at_utc`, and a
+grounding/tool trace. Record the acceptance result manually. Do not commit the
+Live candidate automatically.
+
+If Live validation is not performed, record that explicitly in the handoff. A
+successful scheduled generateContent run does not imply Live acceptance.

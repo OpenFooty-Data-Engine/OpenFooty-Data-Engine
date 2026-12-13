@@ -12,6 +12,23 @@ An independent football data collection system. It gathers publicly accessible f
 
 OpenFooty actively collects and uses only the current season and immediately preceding season. The current season supplies future/completed fixtures, results, standings and available statistics; the previous season supplies completed results and performance baselines. The model's last-10 form window remains latest five weighted 60% and preceding five weighted 40%. Older retained records are preserved for audit but are not expanded or included in active scope. See [the binding project scope](config/project_scope.json) and [Project Guidelines](PROJECT_GUIDELINES.md).
 
+## Schema v7 compatibility
+
+Schema v7 adds the append-only `completion_candidates` overlay. Every existing dataset keeps its exact v6 columns and order; the new overlay is never read by a fixture/result writer and no candidate is promoted automatically. Raw provider observations and canonical `fixtures`/`results` remain immutable. See [AI data completion](#ai-data-completion) below.
+
+## AI data completion
+
+The engine can build an offline, field-level queue of missing, unverified, or conflicting fixtures/results, validate model-proposed completion candidates against a strict evidence contract, and write accepted/rejected/abstained candidates to the separate `completion_candidates` dataset. Missing values are never imputed: a missing timezone or status stays missing, and every accepted candidate must cite a resolvable, allowlisted HTTPS source with a verbatim quote. Promotion into canonical data is a separate, explicitly approved step. See [the completion capability](docs/COMPLETION_CAPABILITY.md) for the field contract, abstention rules, and the operator-only Live runbook.
+
+```bash
+openfooty completion-queue --data-dir data/processed --output data/processed
+openfooty completion-validate candidates.json --output data/processed
+openfooty completion-report --queue data/processed/completion_queue_*.json \
+  --candidates data/processed/completion_candidates_*.json --output data/processed
+```
+
+All three commands are offline; they make no provider requests and do not write canonical datasets. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
+
 ## Operating principles
 
 - No paid sports APIs or paid upgrades. Use public websites and free-tier APIs; credentialed free tiers must use GitHub Actions secrets and explicit source-level request/credit budgets.

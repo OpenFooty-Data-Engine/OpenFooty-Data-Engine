@@ -163,6 +163,30 @@ def main() -> None:
     schedule_diff_parser.add_argument("--current-captured-at-utc")
     schedule_diff_parser.add_argument("--output")
 
+    completion_queue_parser = subparsers.add_parser(
+        "completion-queue",
+        help="Build an offline field-level queue of incomplete or conflicting records",
+    )
+    completion_queue_parser.add_argument("--data-dir", default="data/processed")
+    completion_queue_parser.add_argument("--output", default="data/processed")
+    completion_queue_parser.add_argument("--season", default="2026-27")
+
+    completion_validate_parser = subparsers.add_parser(
+        "completion-validate",
+        help="Validate completion candidates against the strict evidence contract (offline)",
+    )
+    completion_validate_parser.add_argument("candidates")
+    completion_validate_parser.add_argument("--output", default="data/processed")
+    completion_validate_parser.add_argument("--queue")
+
+    completion_report_parser = subparsers.add_parser(
+        "completion-report",
+        help="Write a before/after completeness report from a queue and candidate artifact",
+    )
+    completion_report_parser.add_argument("--queue")
+    completion_report_parser.add_argument("--candidates")
+    completion_report_parser.add_argument("--output", default="data/processed")
+
     args = parser.parse_args()
 
     if args.command == "source-status":
@@ -820,6 +844,85 @@ def main() -> None:
                 encoding="utf-8",
             )
         print(json.dumps(report, indent=2, sort_keys=True))
+    elif args.command == "completion-queue":
+        from .completion_queue import build_completion_queue, write_completion_queue
+        from .csv_store import CsvStore
+
+        store = CsvStore(args.data_dir)
+        queue = build_completion_queue(store, current_season=args.season)
+        path = write_completion_queue(queue, args.output)
+        print(json.dumps({
+            "status": "QUEUE_WRITTEN",
+            "queue": str(path),
+            "queue_sha256": queue["queue_sha256"],
+            "summary": queue["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "completion-validate":
+        from .completion_candidates import build_candidate_record, write_candidate_artifact
+        from .completion_evidence import validate_candidate
+
+        payload = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+        items = payload.get("candidates") if isinstance(payload, dict) else payload
+        if not isinstance(items, list):
+            print(json.dumps({
+                "status": "INVALID_INPUT",
+                "error": "candidates file must be a list or contain a candidates list",
+            }))
+            raise SystemExit(2)
+        contradictions = set()
+        if args.queue:
+            queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
+            contradictions = {
+                str(item.get("entity_key"))
+                for item in queue.get("items", [])
+                if isinstance(item, dict) and item.get("state") == "CONFLICTING"
+            }
+        records = []
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            result = validate_candidate(
+                item, contradicts_observation=str(item.get("entity_key")) in contradictions,
+            )
+            records.append(build_candidate_record(item, item, result))
+        path = write_candidate_artifact(records, args.output)
+        outcomes: dict[str, int] = {}
+        for record in records:
+            outcome = record["validator_outcome"]
+            outcomes[outcome] = outcomes.get(outcome, 0) + 1
+        print(json.dumps({
+            "status": "CANDIDATES_VALIDATED",
+            "artifact": str(path),
+            "candidate_count": len(records),
+            "outcomes": dict(sorted(outcomes.items())),
+        }, indent=2, sort_keys=True))
+    elif args.command == "completion-report":
+        from .completion_report import (
+            build_completion_report, write_completion_report,
+            write_completion_report_markdown,
+        )
+
+        if not args.queue or not args.candidates:
+            print(json.dumps({
+                "status": "INVALID_INPUT",
+                "error": "--queue and --candidates are required",
+            }))
+            raise SystemExit(2)
+        queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
+        candidate_payload = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+        candidates = (
+            candidate_payload.get("candidates", [])
+            if isinstance(candidate_payload, dict) else candidate_payload
+        )
+        report = build_completion_report(queue, candidates)
+        path = write_completion_report(report, args.output)
+        markdown_path = write_completion_report_markdown(report, args.output)
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "markdown": str(markdown_path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
     elif args.command == "status":
         from . import __version__
         print(

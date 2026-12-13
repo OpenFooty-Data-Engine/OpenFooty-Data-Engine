@@ -2,10 +2,21 @@ from openfooty.schemas import SCHEMA_VERSION, SCHEMAS
 
 
 def test_all_datasets_have_unique_columns():
-    assert SCHEMA_VERSION == "6"
+    assert SCHEMA_VERSION == "7"
     assert SCHEMAS
     for columns in SCHEMAS.values():
         assert len(columns) == len(set(columns))
+
+
+def test_completion_candidates_are_an_append_only_overlay():
+    columns = SCHEMAS["completion_candidates"]
+    assert "validator_outcome" in columns
+    assert "proposed_value" in columns
+    assert "quoted_evidence" in columns
+    assert "completion_candidates" not in ("fixtures", "results")
+    # The overlay must not become a canonical fixture/result writer input.
+    assert "fixture_id" not in columns
+    assert "home_score" not in columns
 
 
 def test_provider_observations_are_separate_from_canonical_results():

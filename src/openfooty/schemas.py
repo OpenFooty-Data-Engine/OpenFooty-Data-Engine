@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "6"
+SCHEMA_VERSION = "7"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -86,5 +86,16 @@ SCHEMAS = {
         "model_feature_correction_json", "model_feature_quality_flags_json",
         "source_url", "retrieved_at_utc", "parser_version",
         "source_record_id", "record_hash",
+    ),
+    # AI-proposed completion candidates are an append-only audit overlay. Raw
+    # provider observations and canonical fixtures/results are never rewritten;
+    # a separate, owner-approved promotion step is required to use a candidate.
+    "completion_candidates": (
+        "candidate_id", "dataset", "entity_key", "field_name",
+        "current_state", "current_value", "proposed_value",
+        "source_url", "retrieved_at_utc", "quoted_evidence", "evidence_sha256",
+        "model_id", "prompt_sha256", "response_sha256", "confidence",
+        "validator_outcome", "validator_reason", "reviewer_status",
+        "created_at_utc", "record_hash",
     ),
 }
