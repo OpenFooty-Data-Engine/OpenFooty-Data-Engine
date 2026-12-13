@@ -189,6 +189,7 @@ def build_prediction_response_v2(
     freshness_limit_hours: float,
     snapshot_metadata: dict[str, Any] | None = None,
     now: datetime | None = None,
+    as_of_utc: str | None = None,
 ) -> dict[str, Any]:
     """Build one correlated v2 response from retained, evidence-qualified inputs."""
     normalized = validate_request(request)
@@ -298,6 +299,17 @@ def build_prediction_response_v2(
         blockers.append("reviewed_schedule_evidence_registry_missing")
 
     kickoff = readiness["kickoff_at_utc"]
+    history_as_of = kickoff
+    if as_of_utc is not None:
+        try:
+            as_of_dt = datetime.fromisoformat(str(as_of_utc).replace("Z", "+00:00"))
+        except ValueError:
+            raise PredictionResponseV2Error("as_of_utc must be a UTC ISO timestamp") from None
+        if as_of_dt.tzinfo is None or as_of_dt.utcoffset() is None:
+            raise PredictionResponseV2Error("as_of_utc must be a UTC ISO timestamp")
+        if kickoff and as_of_dt > datetime.fromisoformat(kickoff.replace("Z", "+00:00")):
+            raise PredictionResponseV2Error("as_of_utc must not be after kickoff")
+        history_as_of = as_of_utc
     lifecycle = readiness["lifecycle_status"]
     source_status = readiness["source_reported_status"]
     provenance_retrieved = readiness["retrieved_at_utc"]
@@ -412,7 +424,7 @@ def build_prediction_response_v2(
             "season_id": source_fixture["season_id"],
             "history_season_ids": history_season_ids,
             "model_feature_observations": model_feature_observations,
-            "selected_kickoff_utc": kickoff,
+            "selected_kickoff_utc": history_as_of,
             "fixtures": fixtures,
             "results": results,
             "statistics": statistics,

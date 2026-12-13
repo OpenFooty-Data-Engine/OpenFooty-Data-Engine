@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from collections.abc import Mapping
+from datetime import datetime
 from typing import Any
 
 from openfooty.temporal_features import (
@@ -112,9 +113,12 @@ def _team_schedule(
     all_matches: list[dict[str, Any]],
     active_season_ids: set[str],
     same_competition_only: bool,
+    as_of_kickoff_utc: str | None = None,
 ) -> dict[str, Any]:
     excluded = Counter()
     eligible = []
+    cutoff_text = as_of_kickoff_utc or target["kickoff_utc_text"]
+    cutoff = datetime.fromisoformat(cutoff_text.replace("Z", "+00:00"))
     for match in all_matches:
         if match["out_of_scope"]:
             if team_id in (match["home_team_id"], match["away_team_id"]):
@@ -125,10 +129,10 @@ def _team_schedule(
         if same_competition_only and match["competition_id"] != target["competition_id"]:
             excluded["other_competition"] += 1
             continue
-        if match["kickoff_utc"] >= target["kickoff_utc"]:
+        if match["kickoff_utc"] >= cutoff:
             excluded["not_prior"] += 1
             continue
-        if match["retrieved_at"] >= target["kickoff_utc"]:
+        if match["retrieved_at"] >= cutoff:
             excluded["retrieved_after_target"] += 1
             continue
         if match["status"] not in COMPLETED_STATUSES:
@@ -235,6 +239,7 @@ def build_strength_of_schedule_features(
     current_season_id: str,
     previous_season_id: str,
     same_competition_only: bool = True,
+    as_of_kickoff_utc: str | None = None,
 ) -> list[dict[str, Any]]:
     """Rate each historical opponent using only that opponent's prior-ten form.
 
@@ -270,6 +275,10 @@ def build_strength_of_schedule_features(
     seen_targets: set[str] = set()
     for raw_target in target_fixtures:
         target = _normalise_target(raw_target, current_season_id)
+        as_of = as_of_kickoff_utc or target["kickoff_utc_text"]
+        as_of_dt = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+        if as_of_dt > target["kickoff_utc"]:
+            raise ValueError("as_of_kickoff_utc must not be after the target kickoff")
         if target["fixture_id"] in seen_targets:
             raise ValueError(f"Duplicate target fixture ID: {target['fixture_id']}")
         seen_targets.add(target["fixture_id"])
@@ -305,14 +314,14 @@ def build_strength_of_schedule_features(
                 "older_season_fallback": False,
                 "missing_data_policy": "preserve incomplete coverage; no imputation",
             },
-            "as_of_kickoff_utc": target["kickoff_utc_text"],
+            "as_of_kickoff_utc": as_of,
             "home_team": _team_schedule(
                 target["home_team_id"], "home", target, matches,
-                active_season_ids, same_competition_only,
+                active_season_ids, same_competition_only, as_of,
             ),
             "away_team": _team_schedule(
                 target["away_team_id"], "away", target, matches,
-                active_season_ids, same_competition_only,
+                active_season_ids, same_competition_only, as_of,
             ),
         })
     return results

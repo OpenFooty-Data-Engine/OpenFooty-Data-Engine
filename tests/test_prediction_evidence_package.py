@@ -410,3 +410,25 @@ def test_unknown_kickoff_timezone_blocks_the_package(tmp_path):
 
     assert package["fixture"]["kickoff_at_utc"] is None
     assert package["readiness"]["status"] == "BLOCKED"
+
+
+def test_as_of_excludes_results_retrieved_after_the_forecast(tmp_path):
+    data, paths = _snapshot(tmp_path)
+    fixtures_path = data / "fixtures.csv"
+    rows = list(csv.DictReader(fixtures_path.open(encoding="utf-8")))
+    for row in rows:
+        if row["fixture_id"].startswith("past-"):
+            row["retrieved_at_utc"] = "2026-11-01T00:00:00Z"
+    _write_csv(fixtures_path, rows, list(rows[0].keys()))
+
+    results_path = data / "results.csv"
+    rows = list(csv.DictReader(results_path.open(encoding="utf-8")))
+    for row in rows:
+        row["retrieved_at_utc"] = "2026-12-02T00:00:00Z"
+    _write_csv(results_path, rows, list(rows[0].keys()))
+
+    package = _build(data, paths, as_of_utc="2026-12-01T00:00:00Z")
+
+    assert package["strength_of_schedule"]["as_of_kickoff_utc"] == "2026-12-01T00:00:00Z"
+    assert package["coverage"]["home"]["recent_matches"] == 0
+    assert package["readiness"]["status"] == "BLOCKED"
