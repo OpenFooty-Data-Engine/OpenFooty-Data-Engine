@@ -10,6 +10,9 @@ from typing import Any
 
 FEATURE_VERSION = "pre-match-team-features-v1"
 HISTORY_WINDOW = 10
+LIMITED_HISTORY_MIN = 6
+VENUE_FULL_WINDOW = 5
+VENUE_MINIMUM_WINDOW = 1
 LATEST_FIVE_WEIGHT = 0.60
 PRECEDING_FIVE_WEIGHT = 0.40
 COMPLETED_STATUSES = frozenset({
@@ -210,12 +213,9 @@ def _component(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
     }
 
 
-def _weighted_features(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
-    if len(rows) != HISTORY_WINDOW:
-        return None
-    latest = _component(rows[:5])
-    previous = _component(rows[5:10])
-    assert latest is not None and previous is not None
+def _weighted_core(
+    latest: dict[str, Any], previous: dict[str, Any]
+) -> dict[str, Any]:
     return {
         "latest_five_weight": LATEST_FIVE_WEIGHT,
         "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
@@ -242,6 +242,49 @@ def _weighted_features(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
     }
 
 
+def _weighted_features(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    if len(rows) != HISTORY_WINDOW:
+        return None
+    latest = _component(rows[:5])
+    previous = _component(rows[5:10])
+    assert latest is not None and previous is not None
+    return _weighted_core(latest, previous)
+
+
+def _weighted_features_limited(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Weighted features for a 6-9 match window.
+
+    The 60/40 split still applies to the latest-five and preceding group
+    because both sides of the split are per-match rates. The shorter preceding
+    group is never padded, and the caller must treat the result as limited.
+    """
+    if not LIMITED_HISTORY_MIN <= len(rows) < HISTORY_WINDOW:
+        return None
+    latest = _component(rows[:5])
+    previous = _component(rows[5:10])
+    if latest is None or previous is None:
+        return None
+    result = _weighted_core(latest, previous)
+    result.update(
+        {
+            "matches_used": len(rows),
+            "latest_five_count": len(rows[:5]),
+            "previous_count": len(rows[5:10]),
+            "coverage_status": "limited",
+            "padded_missing_matches": False,
+        }
+    )
+    return result
+
+
+def _coverage_status(count: int, *, minimum: int, full: int) -> str:
+    if count >= full:
+        return "full"
+    if count >= minimum:
+        return "limited"
+    return "insufficient"
+
+
 def _build_team_block(
     team_id: str,
     target_role: str,
@@ -260,6 +303,12 @@ def _build_team_block(
     latest_venue_ten = venue_rows[:HISTORY_WINDOW]
     full_window = len(latest_ten) == HISTORY_WINDOW
     full_venue_window = len(latest_venue_ten) == HISTORY_WINDOW
+    coverage_status = _coverage_status(
+        len(team_rows), minimum=LIMITED_HISTORY_MIN, full=HISTORY_WINDOW
+    )
+    venue_coverage_status = _coverage_status(
+        len(venue_rows), minimum=VENUE_MINIMUM_WINDOW, full=VENUE_FULL_WINDOW
+    )
     latest_five = _component(latest_ten[:5])
     preceding_five = _component(latest_ten[5:10]) if full_window else None
     venue_latest_five = _component(latest_venue_ten[:5])
@@ -304,15 +353,18 @@ def _build_team_block(
         "target_role": target_role,
         "history": {
             "required_matches": HISTORY_WINDOW,
+            "minimum_matches": LIMITED_HISTORY_MIN,
             "available_completed_matches": len(team_rows),
             "used_match_count": len(latest_ten),
             "coverage_complete": full_window,
+            "coverage_status": coverage_status,
             "form_last_10": preceding_five["form"] + latest_five["form"]
             if full_window and latest_five and preceding_five
             else "".join(row["outcome"] for row in reversed(latest_ten)),
             "latest_five": latest_five,
             "preceding_five": preceding_five,
             "weighted_features": _weighted_features(latest_ten),
+            "limited_weighted_features": _weighted_features_limited(latest_ten),
             "latest_history_kickoff_utc": latest_ten[0]["kickoff_utc"] if latest_ten else None,
             "history_match_ids": [row["match_id"] for row in latest_ten],
             "history_season_ids": sorted({row["season_id"] for row in latest_ten}),
@@ -321,9 +373,12 @@ def _build_team_block(
         "venue_history": {
             "venue": target_role,
             "required_matches": HISTORY_WINDOW,
+            "minimum_matches": VENUE_MINIMUM_WINDOW,
+            "full_matches": VENUE_FULL_WINDOW,
             "available_completed_matches": len(venue_rows),
             "used_match_count": len(latest_venue_ten),
             "coverage_complete": full_venue_window,
+            "coverage_status": venue_coverage_status,
             "latest_five": venue_latest_five,
             "preceding_five": venue_preceding_five,
             "weighted_features": _weighted_features(latest_venue_ten),
