@@ -372,12 +372,11 @@ def test_postponed_fixture_is_blocked(tmp_path):
 
 def test_history_retrieved_after_the_target_is_never_used(tmp_path):
     data, paths = _snapshot(tmp_path)
-    fixtures_path = data / "fixtures.csv"
-    rows = list(csv.DictReader(fixtures_path.open(encoding="utf-8")))
+    results_path = data / "results.csv"
+    rows = list(csv.DictReader(results_path.open(encoding="utf-8")))
     for row in rows:
-        if row["fixture_id"].startswith("past-"):
-            row["retrieved_at_utc"] = "2026-12-07T20:00:00Z"
-    _write_csv(fixtures_path, rows, list(rows[0].keys()))
+        row["retrieved_at_utc"] = "2026-12-07T20:00:00Z"
+    _write_csv(results_path, rows, list(rows[0].keys()))
 
     package = _build(data, paths)
 

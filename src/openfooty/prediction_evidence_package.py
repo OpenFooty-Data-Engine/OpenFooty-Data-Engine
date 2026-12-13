@@ -108,6 +108,8 @@ def _history_rows(
     season_ids: list[str],
     competition_id: str,
     source_to_canonical: Mapping[str, str],
+    *,
+    as_of_kickoff_utc: str,
 ) -> tuple[list[dict[str, Any]], dict[str, int], list[str]]:
     """Build the shared feature-row schema from canonical fixture/result rows."""
     results_by_fixture: dict[str, list[dict[str, str]]] = {}
@@ -160,8 +162,14 @@ def _history_rows(
         source_id = _source_value(fixture, "source_id")
         source_record_id = _source_value(fixture, "source_record_id") or fixture_id
         record_hash = _source_value(fixture, "record_hash").lower()
-        source_url = _source_value(fixture, "source_url")
-        retrieved = _utc(fixture.get("retrieved_at_utc"), "retrieved_at_utc")
+        source_url = _source_value(result, "source_url") or _source_value(fixture, "source_url")
+        # A history row is available when its result was retrieved, not when
+        # the fixture was first listed. Fall back to the fixture timestamp for
+        # older snapshots that do not carry a result retrieval time.
+        retrieved = _utc(
+            result.get("retrieved_at_utc") or fixture.get("retrieved_at_utc"),
+            "retrieved_at_utc",
+        )
         if (
             not source_id
             or not source_url
@@ -170,8 +178,8 @@ def _history_rows(
         ):
             diagnostics.append("history_fixture_provenance_incomplete")
             continue
-        if retrieved >= kickoff:
-            diagnostics.append("history_fixture_retrieved_after_kickoff")
+        if retrieved >= as_of_kickoff_utc:
+            diagnostics.append("history_fixture_retrieved_after_forecast_time")
             continue
         rows.append({
             "match_id": fixture_id,
@@ -273,7 +281,7 @@ def build_strength_of_schedule_evidence(
     )
     history_rows, missing_results, history_diagnostics = _history_rows(
         fixtures, results, [season_id, previous_season_id], competition_id,
-        source_to_canonical,
+        source_to_canonical, as_of_kickoff_utc=str(kickoff),
     )
     if history_diagnostics:
         missing.extend(f"strength_of_schedule.history.{item}" for item in history_diagnostics)
@@ -392,14 +400,16 @@ def _team_coverage(
     recent_count = len(matches)
     venue_count = sum(match.get("venue") == venue for match in matches)
     opponents = sos_team.get("opponents", []) if isinstance(sos_team, Mapping) else []
-    # Only a full 10-match opponent rating is produced today. A 6-9 match
-    # rating needs an approved limited-window calculation, so it is not counted
-    # as rated evidence here.
     full_rated = sum(
         bool((row.get("opponent_strength") or {}).get("coverage_complete"))
         for row in opponents
     )
+    # Individually rated opponents are counted even when the full 10-match
+    # window is incomplete. The weighted SOS value remains null in that case;
+    # no partial weighting is invented.
     rated = full_rated
+    if isinstance(sos_team, Mapping):
+        rated = int(sos_team.get("rated_opponent_count", full_rated))
     tactical_matches, tactical_status = _tactical_coverage(profile)
     return {
         "venue": venue,
