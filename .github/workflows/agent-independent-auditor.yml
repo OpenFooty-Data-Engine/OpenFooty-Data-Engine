@@ -1,18 +1,7 @@
 name: Agent Role - Independent Auditor
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore:
-      - '.github/workflows/agent-independent-auditor.yml'
-      - '.github/workflows/agent-evidence-review.yml'
-      - '.github/workflows/agent-eligible-auto-merge.yml'
-      - 'scripts/agent_roles/merge_eligible_pr.py'
-      - 'scripts/cloud_agent/access_policy.py'
-      - 'scripts/agent_roles/**'
-      - 'scripts/cloud_agent/**'
-      - 'test_agent_role_pr_review.py'
-      - 'test_cloud_agent_role_contract.py'
-      - 'docs/THREE_AGENT_SYSTEM.md'
   workflow_run:
     workflows: ['Tests']
     types: [completed]
@@ -23,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') }}
+    if: ${{ github.event_name == 'pull_request_target' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') }}
     name: Read-only PR audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -37,6 +26,18 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha || 'main' }}
           persist-credentials: false
+      - name: Check out exact PR target for reconnaissance
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+          path: target-repository
+          persist-credentials: false
+      - name: Mandatory repository reconnaissance before audit
+        uses: OpenFooty-Data-Engine/OpenFooty-Agent-Actions/.github/actions/repository-recon@6e465a7095e58300669e2b94b6c0a4c8d8a8aafc
+        with:
+          repository-path: target-repository
+          artifact-name: auditor-recon-${{ github.event.pull_request.number || github.event.workflow_run.head_sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

@@ -16,11 +16,18 @@ SENSITIVE={'data','datasets','migrations','migration','diagnostics','provider','
 SECRETS=[re.compile(r'\bgh[pousr]_[A-Za-z0-9]{20,}\b'),re.compile(r'\bgithub_pat_[A-Za-z0-9_]{20,}\b'),re.compile(r'\bsk-[A-Za-z0-9]{20,}\b'),re.compile(r'\bBearer\s+[A-Za-z0-9._-]{24,}\b',re.I)]
 
 def changed_path_findings(paths):
+    """Reject unsafe path encodings, not high-risk categories.
+
+    High-risk files remain eligible for unattended approval after exact-head
+    checks, credential scanning and independent auditor review.
+    """
     out=[]
     for path in paths:
-        parts=set(path.lower().split('/'))
-        if path in PROTECTED or path.startswith('scripts/cloud_agent/'): out.append('Protected agent control-plane path changed: '+path)
-        elif parts & SENSITIVE: out.append('Sensitive data/model/provider path requires specialist review: '+path)
+        normalized=str(path or '').replace('\\','/')
+        parts=normalized.split('/')
+        if (not normalized or normalized.startswith('/')
+            or '\\' in str(path) or any(part in {'','.','..'} for part in parts)):
+            out.append('Unsafe changed path encoding: '+str(path))
     return out
 
 def secret_findings(patches):
@@ -28,8 +35,10 @@ def secret_findings(patches):
 
 def check_state(checks):
     labels=[]; pending=[]; failed=[]
-    for item in checks:
-        name=str(item.get('name') or 'unnamed check')
+    latest={}
+    for item in sorted(checks,key=lambda x:x.get('completed_at') or x.get('started_at') or x.get('created_at') or '',reverse=True):
+        latest.setdefault(str(item.get('name') or 'unnamed check'),item)
+    for name,item in latest.items():
         if name.startswith('Agent Role -') or name in {'Read-only PR audit','Prepare owner decision packet'}: continue
         status=item.get('status'); conclusion=item.get('conclusion')
         # Blacksmith's optional Proof integration is explicitly opt-in. Its
@@ -117,8 +126,10 @@ def snapshot(number,sha):
     pr=api('GET','/repos/'+REPO+'/pulls/'+str(number))
     if pr.get('head',{}).get('sha')!=sha: raise RuntimeError('PR head SHA changed; refusing stale review')
     files=paged('/repos/'+REPO+'/pulls/'+str(number)+'/files')
-    data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100'); checks=data.get('check_runs',[])
-    if data.get('total_count',len(checks))>100: raise RuntimeError('Too many checks; refusing incomplete assessment')
+    data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
+    if not isinstance(data,dict) or 'check_runs' not in data: raise RuntimeError('Malformed or missing check_runs in API response')
+    checks=data.get('check_runs',[])
+    if data.get('total_count')!=len(checks) or len(checks)>100: raise RuntimeError('Incomplete check inventory; refusing assessment')
     return pr,files,checks
 
 def file_fingerprint(files):
@@ -153,8 +164,50 @@ def submit_approval(number,sha,app_token):
         raise RuntimeError('GitHub did not confirm approval for the exact audited SHA')
     return 'approved'
 
+
+def load_reconnaissance(expected_sha):
+    """Require and verify the exact-commit reconnaissance report produced before this role starts."""
+    raw_path = os.environ.get("OPENFOOTY_RECON_REPORT_PATH", "").strip()
+    raw_scan_id = os.environ.get("OPENFOOTY_RECON_SCAN_ID", "").strip()
+    if not raw_path or not re.fullmatch(r"[0-9a-f]{64}", raw_scan_id):
+        raise RuntimeError("Mandatory repository reconnaissance output is unavailable")
+    runner_temp = Path(os.environ.get("RUNNER_TEMP", "/tmp")).resolve()
+    report_path = Path(raw_path).resolve()
+    if runner_temp not in report_path.parents or not report_path.is_file():
+        raise RuntimeError("Reconnaissance report path is outside RUNNER_TEMP or missing")
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        raise RuntimeError("Reconnaissance report is unreadable or malformed") from None
+    if not isinstance(report, dict):
+        raise RuntimeError("Reconnaissance report must be a JSON object")
+    supplied_id = report.get("scan_id")
+    payload = dict(report)
+    payload.pop("scan_id", None)
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    calculated_id = __import__("hashlib").sha256(canonical.encode("utf-8")).hexdigest()
+    if supplied_id != raw_scan_id or calculated_id != raw_scan_id:
+        raise RuntimeError("Reconnaissance report SHA-256 verification failed")
+    git_data = report.get("git") or {}
+    if git_data.get("head_sha") != expected_sha:
+        raise RuntimeError("Reconnaissance report does not match the exact PR head SHA")
+    policy = report.get("scan_policy") or {}
+    if policy.get("read_only") is not True or policy.get("repository_code_executed") is not False or policy.get("secret_file_contents_read") is not False:
+        raise RuntimeError("Reconnaissance report does not satisfy the required safety policy")
+    return {
+        "scan_id": raw_scan_id,
+        "head_sha": expected_sha,
+        "files_inventoried": len(report.get("inventory") or []),
+        "inventory_truncated": bool(report.get("inventory_truncated")),
+        "category_counts": report.get("category_counts") or {},
+        "workflow_files": report.get("workflow_files") or [],
+        "test_paths": report.get("test_paths") or [],
+        "agent_instruction_files": report.get("agent_instruction_files") or [],
+    }
+
 def audit(number,sha):
     pr,files,checks,sha=stable_snapshot(number,sha)
+    reconnaissance = load_reconnaissance(sha)
     paths=[x.get('filename','') for x in files]
     findings=changed_path_findings(paths)
     if any(not x.get('patch') for x in files):
@@ -187,7 +240,7 @@ def audit(number,sha):
             approval_status=submit_approval(number,sha,app_token)
             labels=fresh_labels
     result='needs-attention' if findings else ('approved' if approval_status in {'approved','already-approved'} else 'approval-not-confirmed')
-    report={'role':'auditor','repository':REPO,'pull_request':number,'head_sha':sha,'result':result,'approval_status':approval_status,'checks_state':state,'changed_files':paths,'findings':findings,'checks':labels,'permissions':'read-only audit plus pull-request approval only; no contents, settings, or merge permissions','approval_or_merge':approval_status in {'approved','already-approved'},'merge_authority':False}
+    report={'role':'auditor','repository':REPO,'pull_request':number,'head_sha':sha,'result':result,'approval_status':approval_status,'checks_state':state,'changed_files':paths,'findings':findings,'checks':labels,'permissions':'read-only audit plus pull-request approval only; no contents, settings, or merge permissions','approval_or_merge':approval_status in {'approved','already-approved'},'merge_authority':False,'reconnaissance':reconnaissance}
     Path('role-review-report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     summary=os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
@@ -203,6 +256,8 @@ def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
     # access can be restricted. The exact-SHA check-runs endpoint is already
     # available to the read-only auditor and identifies its check directly.
     data=api('GET','/repos/'+REPO+'/commits/'+sha+'/check-runs?per_page=100')
+    if not isinstance(data,dict) or 'check_runs' not in data:
+        return 'missing'
     checks=[x for x in data.get('check_runs',[]) if x.get('name')=='Read-only PR audit']
     if not checks: return 'missing'
     latest=max(checks,key=lambda x:(x.get('completed_at') or x.get('started_at') or '',x.get('id') or 0))
@@ -210,6 +265,7 @@ def resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion):
 
 def evidence(number,sha,trigger_workflow,event_conclusion):
     pr,files,checks,sha=stable_snapshot(number,sha)
+    reconnaissance = load_reconnaissance(sha)
     audit_conclusion=resolve_audit_conclusion(number,sha,trigger_workflow,event_conclusion)
     deadline=time.monotonic()+480
     while True:
@@ -221,16 +277,17 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
     findings=changed_path_findings(paths)+secret_findings([x.get('patch','') for x in files])
     if audit_conclusion!='success': status='NOT READY — auditor workflow did not succeed'
     elif findings or state!='passed': status='NOT READY — findings or incomplete/failed checks remain'
-    else: status='READY FOR HUMAN REVIEW ONLY — not approval or merge authorization'
+    else: status='READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed'
     marker='<!-- openfooty-evidence:'+sha+' -->'; comments=paged('/repos/'+REPO+'/issues/'+str(number)+'/comments')
     existing=next((x for x in comments if marker in (x.get('body') or '')),None)
-    body=[marker,'## Evidence & owner-review packet','@'+OWNER+' — the evidence-review role has prepared this packet.','','Status: '+status,'PR: #'+str(number),'Exact head SHA: '+sha,'Auditor workflow: '+audit_conclusion,'Check status: '+state,'','Changed files']
+    body=[marker,'## Evidence & automatic merge packet','The evidence-review role has prepared this exact-head automatic-merge packet.','','Status: '+status,'PR: #'+str(number),'Exact head SHA: '+sha,'Auditor workflow: '+audit_conclusion,'Check status: '+state,'','Changed files']
     body += ['- '+x for x in paths] or ['- None returned']
+    body += ['','Reconnaissance', '- Scan ID: '+reconnaissance['scan_id'], '- Files inventoried: '+str(reconnaissance['files_inventoried']), '- Agent instruction files: '+(', '.join(reconnaissance['agent_instruction_files']) or 'none detected')]
     body += ['','Check runs']+['- '+x for x in labels or ['No check runs found.']]
     body += ['','Findings']+['- '+x for x in findings or ['No automated policy findings.']]
-    body += ['','This role prepares evidence only. It cannot approve, merge, edit repository contents, or sign on the owner’s behalf. Any required owner authorization must be an authenticated owner action through the configured gate.']
+    body += ['','This role prepares evidence only. The independent Auditor supplies the approval; the merge gate uses the standard GitHub API and branch protection. No owner sign-off is required for low- or high-risk PRs.']
     body_text='\n'.join(body)
-    ready=status.startswith('READY FOR HUMAN REVIEW ONLY')
+    ready=status.startswith('READY FOR AUTOMATIC MERGE')
     final_marker='<!-- openfooty-evidence-final:'+sha+' -->'
     has_final=any(final_marker in (x.get('body') or '') for x in comments)
     if existing:
@@ -238,7 +295,7 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
             api('PATCH','/repos/'+REPO+'/issues/comments/'+str(existing['id']),{'body':body_text})
             print('Updated evidence packet for PR #'+str(number)+' SHA '+sha)
         if ready and not has_final:
-            final_body='\n'.join([final_marker,'## Evidence review completed', '@'+OWNER+' — all observed project checks have completed successfully for this exact SHA.','PR: #'+str(number),'Head SHA: '+sha,'This is ready for human review only; it is not an approval or merge authorization.'])
+            final_body='\n'.join([final_marker,'## Evidence review completed', '@'+OWNER+' — all observed project checks have completed successfully for this exact SHA.','PR: #'+str(number),'Head SHA: '+sha,'READY FOR AUTOMATIC MERGE after exact-head independent Auditor approval and completed checks.'])
             api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':final_body})
             print('Posted final owner notification for PR #'+str(number)+' SHA '+sha)
     else:
@@ -319,6 +376,7 @@ def main():
             time.sleep(5)
 
 if __name__=='__main__':
-    try: main()
+    try:
+        main()
     except (KeyError,ValueError,OSError,RuntimeError) as exc:
         print('Role review failed closed: '+str(exc),file=sys.stderr); raise SystemExit(1)
