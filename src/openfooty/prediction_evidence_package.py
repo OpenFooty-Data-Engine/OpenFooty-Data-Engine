@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .prediction_data_adapter import _kickoff_utc, _read_csv, _utc
-from .prediction_policy import load_policy, threshold
+from .prediction_policy import load_policy
 from .prediction_response_v2 import (
     _previous_season_id,
     build_prediction_response_v2,
