@@ -1,18 +1,7 @@
 name: Agent Role - Independent Auditor
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths-ignore:
-      - '.github/workflows/agent-independent-auditor.yml'
-      - '.github/workflows/agent-evidence-review.yml'
-      - '.github/workflows/agent-eligible-auto-merge.yml'
-      - 'scripts/agent_roles/merge_eligible_pr.py'
-      - 'scripts/cloud_agent/access_policy.py'
-      - 'scripts/agent_roles/**'
-      - 'scripts/cloud_agent/**'
-      - 'test_agent_role_pr_review.py'
-      - 'test_cloud_agent_role_contract.py'
-      - 'docs/THREE_AGENT_SYSTEM.md'
   workflow_run:
     workflows: ['Tests']
     types: [completed]
@@ -23,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') }}
+    if: ${{ github.event_name == 'pull_request_target' || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') }}
     name: Read-only PR audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
