@@ -555,3 +555,13 @@ def test_goal_api_disabled_registry_writes_zero_request_skip_artifact():
     assert 'report_dir / "report.json"' in text
     assert 'report_dir / "report.md"' in text
     assert "if-no-files-found: warn" in text
+
+
+def test_api_ninjas_disabled_registry_skip_is_included_in_uploaded_diagnostics():
+    text = _workflow("api-ninjas-daily-fixture-snapshot.yml")
+    assert "Enforce explicit API Ninjas quarantine switch" in text
+    assert "Enforce authoritative source registry" in text
+    assert "if: steps.source_gate.outputs.enabled == 'true' && steps.registry_gate.outputs.enabled == 'true'" in text
+    assert '"provider_requests_attempted": 0' in text
+    upload = text.split("name: Upload daily fixture snapshot and diagnostics", 1)[1]
+    assert "path: diagnostics/" in upload
