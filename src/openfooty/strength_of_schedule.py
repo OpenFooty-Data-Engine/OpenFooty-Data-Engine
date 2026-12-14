@@ -293,9 +293,9 @@ def build_strength_of_schedule_features(
     if (
         isinstance(minimum_matches, bool)
         or not isinstance(minimum_matches, int)
-        or not 1 <= minimum_matches <= HISTORY_WINDOW
+        or not 6 <= minimum_matches <= HISTORY_WINDOW
     ):
-        raise ValueError("minimum_matches must be an integer between 1 and 10")
+        raise ValueError("minimum_matches must be an integer between 6 and 10")
     current_season_id = str(current_season_id).strip()
     previous_season_id = str(previous_season_id).strip()
     if not current_season_id or not previous_season_id:

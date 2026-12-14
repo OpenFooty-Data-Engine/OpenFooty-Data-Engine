@@ -89,7 +89,9 @@ rated the field is `null` and a non-null reason is always present.
 `minimum_matches` parameter (default `10`). With the default, a 6–9 match
 opponent is still unrated, so v2 semantics and every existing SoS output are
 unchanged. The v3 builder passes the policy's `rated_opponents.minimum` (6), so
-a 6–9 match opponent receives an explicitly `limited` rating.
+a 6–9 match opponent receives an explicitly `limited` rating. The parameter
+accepts only 6–10; below six there is no leakage-safe weighting, so a smaller
+value is rejected instead of producing an unvalidatable rating.
 
 v3 removes only the `team_profiles_{side}_history_incomplete` blocker when the
 `recent_matches` coverage is `full` or `limited`, and records the
