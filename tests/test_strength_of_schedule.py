@@ -379,9 +379,10 @@ def test_minimum_matches_seven_and_default_invariance():
 
 
 def test_minimum_matches_rejects_out_of_range_values():
-    with pytest.raises(ValueError, match="minimum_matches"):
-        build_strength_of_schedule_features(
-            _history(), [_target()],
-            current_season_id="2026-27", previous_season_id="2025-26",
-            minimum_matches=0,
-        )
+    for value in (0, 5, 11):
+        with pytest.raises(ValueError, match="minimum_matches"):
+            build_strength_of_schedule_features(
+                _history(), [_target()],
+                current_season_id="2026-27", previous_season_id="2025-26",
+                minimum_matches=value,
+            )

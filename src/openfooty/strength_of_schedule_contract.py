@@ -89,8 +89,8 @@ def validate_strength_of_schedule_feature(payload: Mapping[str, Any]) -> dict[st
     ]:
         raise StrengthOfScheduleContractError("active season IDs must match the declared two-season scope")
     minimum_matches = policy["minimum_matches"]
-    if not (1 <= minimum_matches <= 10):
-        raise StrengthOfScheduleContractError("history policy minimum_matches must be between 1 and 10")
+    if not (6 <= minimum_matches <= 10):
+        raise StrengthOfScheduleContractError("history policy minimum_matches must be between 6 and 10")
     target_kickoff = _instant(target["kickoff_utc"], "target kickoff")
     if detached["as_of_kickoff_utc"] != target["kickoff_utc"]:
         raise StrengthOfScheduleContractError("feature as-of kickoff does not match target fixture")

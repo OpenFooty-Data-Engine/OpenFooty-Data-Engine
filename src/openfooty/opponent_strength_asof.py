@@ -10,10 +10,9 @@ single malformed row can never fail the whole response.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 from typing import Any
-from zoneinfo import ZoneInfo
 
+from openfooty.prediction_data_adapter import _kickoff_utc
 from openfooty.strength_of_schedule import (
     build_strength_of_schedule_features,
 )
@@ -25,21 +24,8 @@ DEFAULT_MINIMUM_MATCHES = 6
 
 
 def _fixture_kickoff_utc(fixture: dict[str, Any]) -> str | None:
-    date = (fixture.get("kickoff_date") or "").strip()
-    local = (fixture.get("kickoff_time_local") or "").strip()
-    zone = (fixture.get("kickoff_timezone") or "").strip()
-    if not date or not local or not zone:
-        return None
-    try:
-        local_dt = datetime.fromisoformat(f"{date}T{local}")
-        return (
-            local_dt.replace(tzinfo=ZoneInfo(zone))
-            .astimezone(timezone.utc)
-            .isoformat(timespec="seconds")
-            .replace("+00:00", "Z")
-        )
-    except (ValueError, KeyError):
-        return None
+    """Reuse the canonical conversion, which rejects offsets and bad DST clock times."""
+    return _kickoff_utc(fixture)[0]
 
 
 def _history_rows(

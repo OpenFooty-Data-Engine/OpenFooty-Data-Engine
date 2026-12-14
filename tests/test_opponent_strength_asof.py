@@ -129,6 +129,30 @@ def test_malformed_rows_are_dropped_without_failing_the_response():
     assert output["dropped_rows"] >= 1
 
 
+def test_offset_bearing_and_nonexistent_local_times_are_dropped():
+    fixtures, results = _history()
+    offset = _fixture("offset", date(2026, 10, 20), "A", "Y")
+    offset["kickoff_time_local"] = "12:00:00+01:00"
+    fixtures.append(offset)
+    results.append(_result("offset", 1, 0))
+    nonexistent = _fixture("dst", date(2026, 3, 29), "A", "Z")
+    nonexistent["kickoff_time_local"] = "01:30"
+    nonexistent["kickoff_timezone"] = "Europe/London"
+    nonexistent["retrieved_at_utc"] = "2026-03-01T00:00:00Z"
+    fixtures.append(nonexistent)
+    results.append(_result("dst", 1, 0))
+    output = build_opponent_strength_asof(
+        fixtures=fixtures,
+        results=results,
+        target=_target(),
+        current_season_id="eng-pl:2026-27",
+        previous_season_id="eng-pl:2025-26",
+        minimum_matches=6,
+    )
+    assert output["status"] == "available"
+    assert output["dropped_rows"] >= 2
+
+
 def test_missing_previous_season_is_unavailable_with_reason():
     fixtures, results = _history()
     output = build_opponent_strength_asof(
