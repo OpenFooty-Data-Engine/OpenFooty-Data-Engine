@@ -85,7 +85,7 @@ def _history():
     return rows
 
 
-def test_opponent_strength_is_as_of_each_historical_match_and_uses_weighted_last_ten():
+def test_opponent_strength_is_as_of_each_historical_match_and_uses_points_per_game_over_38():
     result = build_strength_of_schedule_features(
         _history(), [_target()],
         current_season_id="2026-27",
@@ -95,12 +95,17 @@ def test_opponent_strength_is_as_of_each_historical_match_and_uses_weighted_last
     home = result["home_team"]
     assert home["team_history_complete"] is True
     assert home["opponent_ratings_complete"] is True
-    assert home["weighted_strength_of_schedule"] == 0.6
+    assert home["weighted_strength_of_schedule"] == 0.5
     assert len(home["opponents"]) == 10
     assert home["opponents"][0]["opponent_team_id"] == "O9"
     rating = home["opponents"][0]["opponent_strength"]
     assert rating["coverage_complete"] is True
-    assert rating["weighted_points_rate"] == 0.6
+    assert rating["coverage_status"] == "limited"
+    assert rating["weighted_points_rate"] == 0.5
+    assert rating["points_per_game"] == 1.5
+    assert rating["ppg_x100"] == 50.0
+    assert rating["rating_basis"] == "ppg38_x100"
+    assert rating["rating_window"] == 38
     assert len(rating["history_match_ids"]) == 10
     assert all(p["retrieved_at_utc"] for p in rating["provenance"])
     assert result["history_policy"]["opponent_strength_as_of_historical_match_kickoff"] is True
@@ -281,7 +286,7 @@ def test_strength_of_schedule_v1_schema_and_semantics_accept_builder_output():
     )[0]
     validated = validate_strength_of_schedule_feature(feature)
     assert validated == feature
-    assert validated["home_team"]["weighted_strength_of_schedule"] == 0.6
+    assert validated["home_team"]["weighted_strength_of_schedule"] == 0.5
     assert validated["away_team"]["weighted_strength_of_schedule"] is None
 
 
@@ -327,7 +332,7 @@ def _opponent(feature, side, opponent_id):
     )
 
 
-def test_minimum_matches_six_rates_a_limited_opponent_instead_of_null():
+def test_opponent_rating_requires_ten_prior_matches_regardless_of_team_minimum():
     rows = [
         row for row in _history()
         if row["match_id"] not in {f"O0-prior-{index}" for index in range(4)}
@@ -341,20 +346,22 @@ def test_minimum_matches_six_rates_a_limited_opponent_instead_of_null():
     assert o0["coverage_status"] == "insufficient"
     assert o0["coverage_complete"] is False
     assert o0["weighted_points_rate"] is None
+    assert o0["points_per_game"] is None
+    assert o0["required_matches"] == 10
 
-    limited = build_strength_of_schedule_features(
+    six = build_strength_of_schedule_features(
         rows, [_target()],
         current_season_id="2026-27", previous_season_id="2025-26",
         minimum_matches=6,
     )[0]
-    o0 = _opponent(limited, "home", "O0")
-    assert o0["coverage_status"] == "limited"
+    o0 = _opponent(six, "home", "O0")
+    assert o0["coverage_status"] == "insufficient"
     assert o0["coverage_complete"] is False
-    assert o0["weighted_points_rate"] is not None
-    assert o0["required_matches"] == 6
+    assert o0["weighted_points_rate"] is None
+    assert o0["required_matches"] == 10
 
 
-def test_minimum_matches_seven_and_default_invariance():
+def test_team_minimum_matches_does_not_change_the_opponent_rating_threshold():
     rows = [
         row for row in _history()
         if row["match_id"] not in {f"O0-prior-{index}" for index in range(3)}
@@ -369,13 +376,15 @@ def test_minimum_matches_seven_and_default_invariance():
         minimum_matches=10,
     )[0]
     assert default == explicit_ten
-    assert _opponent(default, "home", "O0")["coverage_status"] == "insufficient"
+    o0 = _opponent(default, "home", "O0")
+    assert o0["coverage_status"] == "insufficient"
+    assert o0["coverage_complete"] is False
     seven = build_strength_of_schedule_features(
         rows, [_target()],
         current_season_id="2026-27", previous_season_id="2025-26",
         minimum_matches=7,
     )[0]
-    assert _opponent(seven, "home", "O0")["coverage_status"] == "limited"
+    assert _opponent(seven, "home", "O0")["coverage_status"] == "insufficient"
 
 
 def test_minimum_matches_rejects_out_of_range_values():

@@ -111,7 +111,7 @@ def _validate_profile(side: str, profile: dict[str, Any]) -> None:
             raise PredictionContractV3Error(
                 f"{side} null opponent strength requires an unavailable reason"
             )
-        if status == "rated" and item.get("opponent_strength_basis") != "points_rate_x100":
+        if status == "rated" and item.get("opponent_strength_basis") not in {"points_rate_x100", "ppg38_x100"}:
             raise PredictionContractV3Error(f"{side} rated opponent strength basis is invalid")
         if status == "unrated" and item.get("opponent_strength_basis") != "unavailable":
             raise PredictionContractV3Error(f"{side} unrated opponent strength basis is invalid")

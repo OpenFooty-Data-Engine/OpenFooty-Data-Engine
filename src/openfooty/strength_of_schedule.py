@@ -15,12 +15,12 @@ from openfooty.temporal_features import (
     _normalise_history_row,
     _normalise_target,
     _team_match_view,
-    _weighted_features,
-    _weighted_features_limited,
 )
 
 
-FEATURE_VERSION = "opponent-strength-asof-v1"
+FEATURE_VERSION = "opponent-strength-asof-v2"
+OPPONENT_RATING_WINDOW = 38
+OPPONENT_RATING_MINIMUM = 10
 
 
 def _natural_key(match: Mapping[str, Any]) -> tuple[str, ...]:
@@ -63,7 +63,6 @@ def _opponent_rating(
     all_matches: list[dict[str, Any]],
     active_season_ids: set[str],
     same_competition_only: bool,
-    minimum_matches: int = HISTORY_WINDOW,
 ) -> dict[str, Any]:
     excluded = Counter()
     eligible = []
@@ -94,34 +93,38 @@ def _opponent_rating(
     eligible.sort(
         key=lambda row: (row["kickoff_utc"], row["match_id"]), reverse=True
     )
-    selected = eligible[:HISTORY_WINDOW]
+    selected = eligible[:OPPONENT_RATING_WINDOW]
     views = [_team_match_view(match, opponent_id) for match in selected]
-    full = len(selected) >= HISTORY_WINDOW
-    limited = (not full) and len(selected) >= minimum_matches
-    if full:
-        weighted = _weighted_features(views)
-    elif limited:
-        weighted = _weighted_features_limited(views)
+    count = len(views)
+    rated = count >= OPPONENT_RATING_MINIMUM
+    if rated:
+        points_per_game = sum(view["points"] for view in views) / count
+        weighted_points_rate = round(points_per_game / 3, 6)
+        ppg_x100 = round(100 * points_per_game / 3, 6)
     else:
-        weighted = None
-    status = "full" if full else ("limited" if limited else "insufficient")
-    if full:
+        points_per_game = weighted_points_rate = ppg_x100 = None
+    status = _coverage_status(
+        count, minimum=OPPONENT_RATING_MINIMUM, full=OPPONENT_RATING_WINDOW
+    )
+    if status == "full":
         quality_flags: list[str] = []
-    elif limited:
-        quality_flags = ["LIMITED_OPPONENT_HISTORY_WINDOW"]
+    elif status == "limited":
+        quality_flags = ["LIMITED_OPPONENT_RATING_WINDOW"]
     else:
-        quality_flags = ["INCOMPLETE_OPPONENT_LAST_10_HISTORY"]
+        quality_flags = ["INCOMPLETE_OPPONENT_RATING_HISTORY"]
     return {
         "opponent_team_id": opponent_id,
         "as_of_kickoff_utc": rated_match["kickoff_utc_text"],
-        "required_matches": minimum_matches,
+        "required_matches": OPPONENT_RATING_MINIMUM,
         "available_completed_matches": len(eligible),
-        "used_match_count": len(selected),
-        "coverage_complete": full,
+        "used_match_count": count,
+        "coverage_complete": rated,
         "coverage_status": status,
-        "weighted_points_rate": weighted["weighted_points_rate"] if weighted else None,
-        "latest_five_weight": LATEST_FIVE_WEIGHT,
-        "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
+        "weighted_points_rate": weighted_points_rate,
+        "points_per_game": points_per_game,
+        "ppg_x100": ppg_x100,
+        "rating_basis": "ppg38_x100",
+        "rating_window": OPPONENT_RATING_WINDOW,
         "history_match_ids": [row["match_id"] for row in selected],
         "history_season_ids": sorted({row["season_id"] for row in selected}),
         "provenance": _provenance(selected),
@@ -188,7 +191,6 @@ def _team_schedule(
                 all_matches,
                 active_season_ids,
                 same_competition_only,
-                minimum_matches,
             ),
         })
 
@@ -359,6 +361,9 @@ def build_strength_of_schedule_features(
                 "same_competition_only": same_competition_only,
                 "history_window": HISTORY_WINDOW,
                 "minimum_matches": minimum_matches,
+                "opponent_rating_window": OPPONENT_RATING_WINDOW,
+                "opponent_rating_minimum_matches": OPPONENT_RATING_MINIMUM,
+                "opponent_rating_basis": "ppg38_x100",
                 "latest_five_weight": LATEST_FIVE_WEIGHT,
                 "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
                 "older_season_fallback": False,
