@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Mapping
@@ -19,6 +20,19 @@ RELEASE_GATES = (
     "scheduled_live_completion",
     "production_cutover",
 )
+REQUIRED_THRESHOLD_KEYS = (
+    "min_observations",
+    "min_competitions",
+    "min_verified_fields",
+    "min_missing_field_recovery_rate",
+    "min_evidence_verification_rate",
+    "max_incorrect_completion_rate",
+    "max_canonical_identity_conflict_rate",
+    "max_requests_per_completed_fixture",
+    "max_completion_latency_seconds",
+    "min_provider_disagreement_resolution_rate",
+)
+COUNT_THRESHOLD_KEYS = frozenset({"min_observations", "min_competitions", "min_verified_fields"})
 _DEFAULT_PATH = Path(__file__).resolve().parents[2] / "config" / "release_decisions.v1.json"
 _DEFAULT_PIN = Path(__file__).resolve().parents[2] / "config" / "release_decisions.v1.pin.json"
 
@@ -87,6 +101,40 @@ def _approved_by(decision: Any) -> bool:
     return isinstance(decision, Mapping) and bool(str(decision.get("approved_by") or "").strip())
 
 
+def _report_hash_valid(report: Mapping[str, Any]) -> bool:
+    digest = report.get("report_sha256")
+    if not isinstance(digest, str) or len(digest) != 64:
+        return False
+    body = {key: value for key, value in report.items() if key != "report_sha256"}
+    return canonical_sha256(body) == digest
+
+
+def _threshold_record_valid(record: Any) -> bool:
+    if not isinstance(record, Mapping):
+        return False
+    if str(record.get("status") or "").upper() != "APPROVED":
+        return False
+    if not _approved_by(record) or not approved_at(record.get("approved_at_utc")):
+        return False
+    thresholds = record.get("thresholds")
+    if not isinstance(thresholds, Mapping):
+        return False
+    if str(thresholds.get("status") or "").upper() != "APPROVED":
+        return False
+    for key in REQUIRED_THRESHOLD_KEYS:
+        value = thresholds.get(key)
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            return False
+        try:
+            if not math.isfinite(value) or value < 0:
+                return False
+            if key in COUNT_THRESHOLD_KEYS and not float(value).is_integer():
+                return False
+        except (TypeError, ValueError, OverflowError):
+            return False
+    return True
+
+
 def gate_state(policy: Mapping[str, Any], gate: str) -> dict[str, Any]:
     """Return an explicit open/closed state for one release gate."""
     if gate not in RELEASE_GATES:
@@ -114,10 +162,26 @@ def gate_state(policy: Mapping[str, Any], gate: str) -> dict[str, Any]:
             return {"gate": gate, "open": False, "reason": "g1c_not_approved"}
         if live.get("scheduled_live_enabled") is not True:
             return {"gate": gate, "open": False, "reason": "scheduled_live_disabled"}
-        if not isinstance(activation, Mapping) or not activation.get("approved_threshold_record"):
-            return {"gate": gate, "open": False, "reason": "approved_threshold_record_missing"}
-        if not isinstance(activation.get("kpi_report"), Mapping):
+        if not isinstance(activation, Mapping):
+            return {"gate": gate, "open": False, "reason": "activation_record_missing"}
+        if not _threshold_record_valid(activation.get("approved_threshold_record")):
+            return {
+                "gate": gate,
+                "open": False,
+                "reason": "approved_threshold_record_missing_or_invalid",
+            }
+        report = activation.get("kpi_report")
+        if not isinstance(report, Mapping):
             return {"gate": gate, "open": False, "reason": "kpi_report_missing"}
+        if not _report_hash_valid(report):
+            return {"gate": gate, "open": False, "reason": "kpi_report_mismatch"}
+        period = activation.get("evaluation_period")
+        if (
+            not isinstance(period, Mapping)
+            or not str(period.get("start") or "").strip()
+            or not str(period.get("end") or "").strip()
+        ):
+            return {"gate": gate, "open": False, "reason": "evaluation_period_missing"}
         return {"gate": gate, "open": True, "reason": "approved"}
 
     if _status(policy, decision_key) != "APPROVED" or not _approved_by(decision):
