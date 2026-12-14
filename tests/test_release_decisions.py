@@ -29,6 +29,40 @@ def _pinned_copy(policy, tmp_path):
     return load_release_decisions(path, pin_path=pin)
 
 
+def _report():
+    report = {
+        "report_version": "completion-kpi-v1",
+        "observations": 60,
+        "competitions": ["competition-0", "competition-1"],
+        "counts": {"verified_fields": 360},
+        "kpis": {"missing_field_recovery_rate": 0.6},
+    }
+    report["report_sha256"] = canonical_sha256(report)
+    return report
+
+
+def _threshold_record():
+    return {
+        "status": "APPROVED",
+        "approved_by": "owner",
+        "approved_at_utc": "2026-12-14T00:00:00Z",
+        "evaluation_period": {"start": "2026-11-01", "end": "2026-12-01"},
+        "thresholds": {
+            "status": "APPROVED",
+            "min_observations": 50,
+            "min_competitions": 2,
+            "min_verified_fields": 100,
+            "min_missing_field_recovery_rate": 0.5,
+            "min_evidence_verification_rate": 0.9,
+            "max_incorrect_completion_rate": 0.02,
+            "max_canonical_identity_conflict_rate": 0.05,
+            "max_requests_per_completed_fixture": 5.0,
+            "max_completion_latency_seconds": 120.0,
+            "min_provider_disagreement_resolution_rate": 0.8,
+        },
+    }
+
+
 def test_default_register_loads_and_every_gate_is_closed():
     policy = load_release_decisions()
     assert policy["policy_version"] == "openfooty-release-decisions-v1"
@@ -70,15 +104,54 @@ def test_scheduled_live_needs_g1c_and_an_approved_threshold_record(tmp_path):
     policy = json.loads((ROOT / "config" / "release_decisions.v1.json").read_text(encoding="utf-8"))
     policy["gemini_live"]["g1c_status"] = "APPROVED"
     policy["gemini_live"]["scheduled_live_enabled"] = True
-    policy["gemini_live"]["activation"]["approved_threshold_record"] = None
     policy["release_gates"]["scheduled_live_completion"]["enabled"] = True
-    loaded = _pinned_copy(policy, tmp_path)
-    assert gate_state(loaded, "scheduled_live_completion")["reason"] == "approved_threshold_record_missing"
+    activation = policy["gemini_live"]["activation"]
 
-    policy["gemini_live"]["activation"]["approved_threshold_record"] = "thresholds-v1"
-    policy["gemini_live"]["activation"]["kpi_report"] = {"report": "kpi-v1"}
+    activation["approved_threshold_record"] = None
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "approved_threshold_record_missing_or_invalid"
+    )
+
+    activation["approved_threshold_record"] = "thresholds-v1"
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "approved_threshold_record_missing_or_invalid"
+    )
+
+    activation["approved_threshold_record"] = _threshold_record()
+    activation["evaluation_period"] = {"start": "2026-11-01", "end": "2026-12-01"}
+    activation["kpi_report"] = _report()
     loaded = _pinned_copy(policy, tmp_path)
     assert gate_state(loaded, "scheduled_live_completion")["open"] is True
+
+    activation["kpi_report"]["counts"]["verified_fields"] = 1
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == "kpi_report_mismatch"
+
+    activation["kpi_report"] = _report()
+    activation["evaluation_period"] = None
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "evaluation_period_missing_or_invalid"
+    )
+
+    activation["evaluation_period"] = {"start": "2026-12-01", "end": "2026-11-01"}
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "evaluation_period_missing_or_invalid"
+    )
+
+    activation["evaluation_period"] = {"start": "2026-10-01", "end": "2026-11-01"}
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == "evaluation_period_mismatch"
+
+    activation["evaluation_period"] = {"start": "2026-11-01", "end": "2026-12-01"}
+    activation["approved_threshold_record"]["thresholds"]["min_observations"] = float("nan")
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "approved_threshold_record_missing_or_invalid"
+    )
 
 
 def test_unknown_gate_is_rejected():
