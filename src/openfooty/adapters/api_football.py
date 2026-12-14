@@ -313,6 +313,22 @@ class APIFootballClient:
     def injuries(self, team_id: int, season: int) -> list[dict[str, Any]]:
         return self._request("injuries", {"team": team_id, "season": season})
 
+    def fixtures_for_league(
+        self, league_id: int, season: int, from_date: str, to_date: str
+    ) -> list[dict[str, Any]]:
+        try:
+            start = date.fromisoformat(str(from_date)).isoformat()
+            end = date.fromisoformat(str(to_date)).isoformat()
+        except ValueError as exc:
+            raise ValueError("from_date and to_date must be YYYY-MM-DD.") from exc
+        return self._request(
+            "fixtures",
+            {"league": league_id, "season": season, "from": start, "to": end},
+        )
+
+    def injuries_for_league(self, league_id: int, season: int) -> list[dict[str, Any]]:
+        return self._request("injuries", {"league": league_id, "season": season})
+
     def fixture_lineups(self, fixture_id: int) -> list[dict[str, Any]]:
         return self._request("fixtures/lineups", {"fixture": fixture_id})
 
