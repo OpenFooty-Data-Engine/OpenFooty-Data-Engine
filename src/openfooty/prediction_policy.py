@@ -8,6 +8,7 @@ Nothing here calculates a prediction or invents missing evidence.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -78,6 +79,14 @@ def _load(path: str) -> dict[str, Any]:
 def load_policy(path: str | Path | None = None) -> dict[str, Any]:
     """Load and validate the policy. Results are cached per path."""
     return _load(str(Path(path) if path is not None else POLICY_PATH))
+
+
+def policy_sha256(path: str | Path | None = None) -> str:
+    """Return the SHA-256 of the exact policy bytes that were reviewed."""
+    target = Path(path) if path is not None else POLICY_PATH
+    if not target.is_file():
+        raise PredictionPolicyError(f"Prediction policy file is missing: {target}")
+    return hashlib.sha256(target.read_bytes()).hexdigest()
 
 
 def threshold(name: str, policy: Mapping[str, Any] | None = None) -> dict[str, int]:

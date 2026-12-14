@@ -38,7 +38,7 @@ def _trim_history(data_dir: Path, keep: int) -> None:
             writer.writerows(rows)
 
 
-def _build(tmp_path, monkeypatch, *, keep: int = 10) -> dict:
+def _build(tmp_path, monkeypatch, *, keep: int = 10, tactical_assessment: dict | None = None) -> dict:
     data_dir, paths = setup_inputs(tmp_path, monkeypatch, include_history=True)
     _trim_history(data_dir, keep)
     return build_prediction_response_v3(
@@ -50,6 +50,7 @@ def _build(tmp_path, monkeypatch, *, keep: int = 10) -> dict:
         freshness_limit_hours=24,
         now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
         snapshot_metadata={"run_id": "v3-run", "artifact_id": "v3-artifact", "head_sha": "a" * 40},
+        tactical_assessment=tactical_assessment,
     )
 
 
@@ -105,6 +106,33 @@ def test_availability_is_unknown_and_tactics_are_unavailable(tmp_path, monkeypat
         assert all(tactics[name] is None for name in (
             "playing_style", "defensive_structure", "attacking_approach", "tactical_compatibility",
         ))
+
+
+def test_rule_scored_tactics_are_emitted_when_supplied(tmp_path, monkeypatch):
+    sub_scores = {
+        "playing_style": 65.0,
+        "defensive_structure": 70.0,
+        "attacking_approach": 75.0,
+        "tactical_compatibility": 68.4,
+    }
+    assessment = {
+        "available": True,
+        "matches_reviewed": 10,
+        "rules_version": "tactical-rank-rules-v1",
+        "cross_division": False,
+        "home": {"sub_scores": sub_scores},
+        "away": {"sub_scores": sub_scores},
+    }
+    response = _build(tmp_path, monkeypatch, keep=10, tactical_assessment=assessment)
+    Draft202012Validator(_schema(), format_checker=FormatChecker()).validate(response)
+    assert validate_prediction_response_v3(response)["valid"] is True
+    for side in ("home", "away"):
+        tactics = response["team_profiles"][side]["tactics"]
+        assert tactics["assessment_basis"] == "rule_scored"
+        assert tactics["matches_reviewed"] == 10
+        assert tactics["rules_version"] == "tactical-rank-rules-v1"
+        assert tactics["cross_division"] is False
+        assert tactics["tactical_compatibility"] == 68.4
 
 
 def test_opponent_strength_is_null_with_reason_never_invented(tmp_path, monkeypatch):
