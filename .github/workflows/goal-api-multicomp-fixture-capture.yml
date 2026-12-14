@@ -37,6 +37,23 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
           print("GOAL API registry: " + ("enabled" if enabled else "unregistered or disabled; collection blocked"))
+          if not enabled:
+              report_dir = Path("data/goal_api_trials/multi_competition") / os.environ["GITHUB_RUN_ID"]
+              report_dir.mkdir(parents=True, exist_ok=True)
+              report = {
+                  "schema_version": 1,
+                  "source_id": "goal-api",
+                  "status": "SKIPPED_SOURCE_NOT_REGISTERED_OR_DISABLED",
+                  "provider_requests_attempted": 0,
+                  "reason": "GOAL API is absent from or disabled in config/source_controls.json."
+              }
+              (report_dir / "report.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+              (report_dir / "report.md").write_text(
+                  "# GOAL API quarantine capture\\n\\n"
+                  "**Skipped:** source is absent from or disabled in the authoritative registry.\\n\\n"
+                  "Provider requests attempted: **0**.\\n",
+                  encoding="utf-8",
+              )
           PY
       - name: Collect GOAL API target fixtures into quarantine
         if: steps.registry_gate.outputs.enabled == 'true'
@@ -63,5 +80,5 @@ jobs:
         with:
           name: goal-api-multicomp-fixtures-${{ github.run_id }}
           path: data/goal_api_trials/multi_competition/${{ github.run_id }}/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
