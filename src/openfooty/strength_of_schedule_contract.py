@@ -29,21 +29,34 @@ def _instant(value: object, field: str) -> datetime:
     return parsed
 
 
+def _coverage_status(count: int, minimum: int) -> str:
+    if count >= 10:
+        return "full"
+    if count >= minimum:
+        return "limited"
+    return "insufficient"
+
+
 def _validate_rating(rating: Mapping[str, Any], expected_opponent: str, rated_kickoff: str) -> None:
     if rating["opponent_team_id"] != expected_opponent:
         raise StrengthOfScheduleContractError("opponent rating team identity mismatch")
     if rating["as_of_kickoff_utc"] != rated_kickoff:
         raise StrengthOfScheduleContractError("opponent rating as-of kickoff mismatch")
     count = rating["used_match_count"]
-    complete = count == 10
-    if rating["coverage_complete"] is not complete:
+    required = rating["required_matches"]
+    status = _coverage_status(count, required)
+    if rating["coverage_status"] != status:
+        raise StrengthOfScheduleContractError("opponent rating coverage status contradicts its match count")
+    if rating["coverage_complete"] is not (status == "full"):
         raise StrengthOfScheduleContractError("opponent rating completeness contradicts its match count")
     if len(rating["history_match_ids"]) != count or len(rating["provenance"]) != count:
         raise StrengthOfScheduleContractError("opponent rating history/provenance count mismatch")
     if len(set(rating["history_match_ids"])) != count:
         raise StrengthOfScheduleContractError("opponent rating contains duplicate history match IDs")
-    if complete != (rating["weighted_points_rate"] is not None):
-        raise StrengthOfScheduleContractError("opponent rating value must be present only for complete history")
+    if (status != "insufficient") != (rating["weighted_points_rate"] is not None):
+        raise StrengthOfScheduleContractError(
+            "opponent rating value must be present only for full or limited history"
+        )
     as_of = _instant(rated_kickoff, "opponent as-of kickoff")
     for row in rating["provenance"]:
         if _instant(row["kickoff_utc"], "opponent history kickoff") >= as_of:
@@ -75,6 +88,9 @@ def validate_strength_of_schedule_feature(payload: Mapping[str, Any]) -> dict[st
         policy["current_season_id"], policy["previous_season_id"]
     ]:
         raise StrengthOfScheduleContractError("active season IDs must match the declared two-season scope")
+    minimum_matches = policy["minimum_matches"]
+    if not (1 <= minimum_matches <= 10):
+        raise StrengthOfScheduleContractError("history policy minimum_matches must be between 1 and 10")
     target_kickoff = _instant(target["kickoff_utc"], "target kickoff")
     if detached["as_of_kickoff_utc"] != target["kickoff_utc"]:
         raise StrengthOfScheduleContractError("feature as-of kickoff does not match target fixture")
@@ -86,7 +102,12 @@ def validate_strength_of_schedule_feature(payload: Mapping[str, Any]) -> dict[st
         if team["target_role"] != role:
             raise StrengthOfScheduleContractError(f"{side} target role mismatch")
         count = team["used_match_count"]
-        complete_team = count == 10
+        if team["required_matches"] != minimum_matches:
+            raise StrengthOfScheduleContractError(f"{side} required_matches disagrees with the history policy")
+        team_status = _coverage_status(count, minimum_matches)
+        if team["coverage_status"] != team_status:
+            raise StrengthOfScheduleContractError(f"{side} team coverage status contradicts its match count")
+        complete_team = count >= 10
         if team["team_history_complete"] is not complete_team:
             raise StrengthOfScheduleContractError(f"{side} team history completeness contradicts its match count")
         if len(team["history_match_ids"]) != count or len(team["provenance"]) != count:
@@ -95,6 +116,24 @@ def validate_strength_of_schedule_feature(payload: Mapping[str, Any]) -> dict[st
             raise StrengthOfScheduleContractError(f"{side} team history contains duplicate match IDs")
         if len(team["opponents"]) != count:
             raise StrengthOfScheduleContractError(f"{side} opponent count does not match selected team history")
+        rated = sum(
+            1 for item in team["opponents"]
+            if item["opponent_strength"]["coverage_status"] in {"full", "limited"}
+        )
+        fully_rated = sum(
+            1 for item in team["opponents"]
+            if item["opponent_strength"]["coverage_complete"]
+        )
+        if team["rated_opponent_count"] != rated:
+            raise StrengthOfScheduleContractError(f"{side} rated opponent count is inconsistent")
+        if team["fully_rated_opponent_count"] != fully_rated:
+            raise StrengthOfScheduleContractError(f"{side} fully rated opponent count is inconsistent")
+        if team["opponent_coverage_status"] != _coverage_status(rated, minimum_matches):
+            raise StrengthOfScheduleContractError(f"{side} opponent coverage status contradicts its rating count")
+        if team["opponent_rating_coverage"] != {
+            "rated": rated, "required": minimum_matches, "full": 10,
+        }:
+            raise StrengthOfScheduleContractError(f"{side} opponent rating coverage is inconsistent")
         if complete_team != team["opponent_ratings_complete"] and team["opponent_ratings_complete"]:
             raise StrengthOfScheduleContractError(f"{side} opponent ratings cannot be complete with incomplete team history")
         all_ratings_complete = complete_team and all(

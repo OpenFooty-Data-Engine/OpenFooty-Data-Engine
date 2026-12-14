@@ -13,11 +13,8 @@ class PredictionContractV2Error(ValueError):
     """A v2 response violates a cross-field contract invariant."""
 
 
-def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
-    if not isinstance(response, dict):
-        raise PredictionContractV2Error("response must be an object")
-    if response.get("contract_version") != "openfooty-prediction-data-v2":
-        raise PredictionContractV2Error("unsupported prediction response contract version")
+def _validate_shared_invariants(response: dict[str, Any]) -> None:
+    """Version-agnostic invariants shared by every prediction response version."""
     fixture = response.get("fixture")
     selection = response.get("fixture_readiness")
     model = response.get("model_readiness")
@@ -147,4 +144,12 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
     ) != "DATA_AVAILABLE":
         if fixture is not None or selection_ready or action_ready:
             raise PredictionContractV2Error("non-available response cannot expose a ready fixture")
+
+
+def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
+    if not isinstance(response, dict):
+        raise PredictionContractV2Error("response must be an object")
+    if response.get("contract_version") != "openfooty-prediction-data-v2":
+        raise PredictionContractV2Error("unsupported prediction response contract version")
+    _validate_shared_invariants(response)
     return {"valid": True, "contract_version": "openfooty-prediction-data-v2"}
