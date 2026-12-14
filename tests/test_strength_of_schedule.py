@@ -317,3 +317,71 @@ def test_strength_of_schedule_contract_rejects_opponent_history_temporal_leakage
     rating["provenance"][0]["kickoff_utc"] = rating["as_of_kickoff_utc"]
     with pytest.raises(StrengthOfScheduleContractError, match="same-time or future"):
         validate_strength_of_schedule_feature(feature)
+
+
+def _opponent(feature, side, opponent_id):
+    return next(
+        item["opponent_strength"]
+        for item in feature[f"{side}_team"]["opponents"]
+        if item["opponent_team_id"] == opponent_id
+    )
+
+
+def test_minimum_matches_six_rates_a_limited_opponent_instead_of_null():
+    rows = [
+        row for row in _history()
+        if row["match_id"] not in {f"O0-prior-{index}" for index in range(4)}
+    ]
+    default = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27", previous_season_id="2025-26",
+    )[0]
+    o0 = _opponent(default, "home", "O0")
+    assert o0["used_match_count"] == 6
+    assert o0["coverage_status"] == "insufficient"
+    assert o0["coverage_complete"] is False
+    assert o0["weighted_points_rate"] is None
+
+    limited = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27", previous_season_id="2025-26",
+        minimum_matches=6,
+    )[0]
+    o0 = _opponent(limited, "home", "O0")
+    assert o0["coverage_status"] == "limited"
+    assert o0["coverage_complete"] is False
+    assert o0["weighted_points_rate"] is not None
+    assert o0["required_matches"] == 6
+
+
+def test_minimum_matches_seven_and_default_invariance():
+    rows = [
+        row for row in _history()
+        if row["match_id"] not in {f"O0-prior-{index}" for index in range(3)}
+    ]
+    default = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27", previous_season_id="2025-26",
+    )[0]
+    explicit_ten = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27", previous_season_id="2025-26",
+        minimum_matches=10,
+    )[0]
+    assert default == explicit_ten
+    assert _opponent(default, "home", "O0")["coverage_status"] == "insufficient"
+    seven = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27", previous_season_id="2025-26",
+        minimum_matches=7,
+    )[0]
+    assert _opponent(seven, "home", "O0")["coverage_status"] == "limited"
+
+
+def test_minimum_matches_rejects_out_of_range_values():
+    with pytest.raises(ValueError, match="minimum_matches"):
+        build_strength_of_schedule_features(
+            _history(), [_target()],
+            current_season_id="2026-27", previous_season_id="2025-26",
+            minimum_matches=0,
+        )

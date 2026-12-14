@@ -16,6 +16,7 @@ from openfooty.temporal_features import (
     _normalise_target,
     _team_match_view,
     _weighted_features,
+    _weighted_features_limited,
 )
 
 
@@ -30,6 +31,14 @@ def _natural_key(match: Mapping[str, Any]) -> tuple[str, ...]:
         str(match["home_team_id"]),
         str(match["away_team_id"]),
     )
+
+
+def _coverage_status(count: int, *, minimum: int, full: int) -> str:
+    if count >= full:
+        return "full"
+    if count >= minimum:
+        return "limited"
+    return "insufficient"
 
 
 def _provenance(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
@@ -54,6 +63,7 @@ def _opponent_rating(
     all_matches: list[dict[str, Any]],
     active_season_ids: set[str],
     same_competition_only: bool,
+    minimum_matches: int = HISTORY_WINDOW,
 ) -> dict[str, Any]:
     excluded = Counter()
     eligible = []
@@ -86,15 +96,29 @@ def _opponent_rating(
     )
     selected = eligible[:HISTORY_WINDOW]
     views = [_team_match_view(match, opponent_id) for match in selected]
-    complete = len(selected) == HISTORY_WINDOW
-    weighted = _weighted_features(views) if complete else None
+    full = len(selected) >= HISTORY_WINDOW
+    limited = (not full) and len(selected) >= minimum_matches
+    if full:
+        weighted = _weighted_features(views)
+    elif limited:
+        weighted = _weighted_features_limited(views)
+    else:
+        weighted = None
+    status = "full" if full else ("limited" if limited else "insufficient")
+    if full:
+        quality_flags: list[str] = []
+    elif limited:
+        quality_flags = ["LIMITED_OPPONENT_HISTORY_WINDOW"]
+    else:
+        quality_flags = ["INCOMPLETE_OPPONENT_LAST_10_HISTORY"]
     return {
         "opponent_team_id": opponent_id,
         "as_of_kickoff_utc": rated_match["kickoff_utc_text"],
-        "required_matches": HISTORY_WINDOW,
+        "required_matches": minimum_matches,
         "available_completed_matches": len(eligible),
         "used_match_count": len(selected),
-        "coverage_complete": complete,
+        "coverage_complete": full,
+        "coverage_status": status,
         "weighted_points_rate": weighted["weighted_points_rate"] if weighted else None,
         "latest_five_weight": LATEST_FIVE_WEIGHT,
         "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
@@ -102,7 +126,7 @@ def _opponent_rating(
         "history_season_ids": sorted({row["season_id"] for row in selected}),
         "provenance": _provenance(selected),
         "excluded_history_counts": dict(sorted(excluded.items())),
-        "quality_flags": [] if complete else ["INCOMPLETE_OPPONENT_LAST_10_HISTORY"],
+        "quality_flags": quality_flags,
     }
 
 
@@ -114,6 +138,7 @@ def _team_schedule(
     active_season_ids: set[str],
     same_competition_only: bool,
     as_of_kickoff_utc: str | None = None,
+    minimum_matches: int = HISTORY_WINDOW,
 ) -> dict[str, Any]:
     excluded = Counter()
     eligible = []
@@ -163,18 +188,23 @@ def _team_schedule(
                 all_matches,
                 active_season_ids,
                 same_competition_only,
+                minimum_matches,
             ),
         })
 
-    complete_team_window = len(selected) == HISTORY_WINDOW
+    complete_team_window = len(selected) >= HISTORY_WINDOW
     rated_opponent_count = sum(
+        1 for row in opponent_rows
+        if row["opponent_strength"]["coverage_status"] in {"full", "limited"}
+    )
+    fully_rated_opponent_count = sum(
         1 for row in opponent_rows
         if row["opponent_strength"]["coverage_complete"]
     )
     complete_opponent_ratings = (
         complete_team_window
-        and len(opponent_rows) == HISTORY_WINDOW
-        and rated_opponent_count == HISTORY_WINDOW
+        and len(opponent_rows) >= HISTORY_WINDOW
+        and fully_rated_opponent_count >= HISTORY_WINDOW
     )
     weighted_strength = None
     if complete_opponent_ratings:
@@ -210,15 +240,23 @@ def _team_schedule(
     return {
         "team_id": team_id,
         "target_role": target_role,
-        "required_matches": HISTORY_WINDOW,
+        "required_matches": minimum_matches,
         "available_completed_matches": len(eligible),
         "used_match_count": len(selected),
+        "coverage_status": _coverage_status(
+            len(selected), minimum=minimum_matches, full=HISTORY_WINDOW
+        ),
         "team_history_complete": complete_team_window,
         "opponent_ratings_complete": complete_opponent_ratings,
+        "opponent_coverage_status": _coverage_status(
+            rated_opponent_count, minimum=minimum_matches, full=HISTORY_WINDOW
+        ),
         "rated_opponent_count": rated_opponent_count,
+        "fully_rated_opponent_count": fully_rated_opponent_count,
         "opponent_rating_coverage": {
             "rated": rated_opponent_count,
-            "required": HISTORY_WINDOW,
+            "required": minimum_matches,
+            "full": HISTORY_WINDOW,
         },
         "weighted_strength_of_schedule": weighted_strength,
         "latest_five_weight": LATEST_FIVE_WEIGHT,
@@ -240,13 +278,24 @@ def build_strength_of_schedule_features(
     previous_season_id: str,
     same_competition_only: bool = True,
     as_of_kickoff_utc: str | None = None,
+    minimum_matches: int = HISTORY_WINDOW,
 ) -> list[dict[str, Any]]:
     """Rate each historical opponent using only that opponent's prior-ten form.
 
     Opponent form is calculated as of the kickoff of the historical fixture
     being rated. This prevents the opponent's later results from leaking
     backwards into the historical schedule-strength assessment.
+
+    ``minimum_matches`` is the effective minimum for an opponent rating. The
+    default of ten preserves the original full-window behaviour; a lower value
+    (six to nine) produces an explicitly ``limited`` rating instead of a null.
     """
+    if (
+        isinstance(minimum_matches, bool)
+        or not isinstance(minimum_matches, int)
+        or not 1 <= minimum_matches <= HISTORY_WINDOW
+    ):
+        raise ValueError("minimum_matches must be an integer between 1 and 10")
     current_season_id = str(current_season_id).strip()
     previous_season_id = str(previous_season_id).strip()
     if not current_season_id or not previous_season_id:
@@ -309,6 +358,7 @@ def build_strength_of_schedule_features(
                 "strict_kickoff_and_retrieval_time_boundaries": True,
                 "same_competition_only": same_competition_only,
                 "history_window": HISTORY_WINDOW,
+                "minimum_matches": minimum_matches,
                 "latest_five_weight": LATEST_FIVE_WEIGHT,
                 "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
                 "older_season_fallback": False,
@@ -317,11 +367,11 @@ def build_strength_of_schedule_features(
             "as_of_kickoff_utc": as_of,
             "home_team": _team_schedule(
                 target["home_team_id"], "home", target, matches,
-                active_season_ids, same_competition_only, as_of,
+                active_season_ids, same_competition_only, as_of, minimum_matches,
             ),
             "away_team": _team_schedule(
                 target["away_team_id"], "away", target, matches,
-                active_season_ids, same_competition_only, as_of,
+                active_season_ids, same_competition_only, as_of, minimum_matches,
             ),
         })
     return results
