@@ -78,7 +78,7 @@ def test_missing_pin_fails_closed():
 
 def test_tampered_record_does_not_match_the_pin(tmp_path):
     policy = json.loads((ROOT / "config" / "release_decisions.v1.json").read_text(encoding="utf-8"))
-    policy["target_competition"]["status"] = "APPROVED"
+    policy["target_competition"]["status"] = "PENDING"
     path = tmp_path / "decisions.json"
     path.write_text(json.dumps(policy), encoding="utf-8")
     with pytest.raises(ReleaseDecisionError, match="does not match its pin"):

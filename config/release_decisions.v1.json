@@ -1,12 +1,12 @@
 {
   "policy_version": "openfooty-release-decisions-v1",
-  "recorded_at_utc": "2026-12-14T00:00:00Z",
+  "recorded_at_utc": "2026-12-14T21:17:24Z",
   "target_competition": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "recommended_value": "English Premier League",
-    "canonical_competition_id": null,
-    "approved_by": null,
-    "approved_at_utc": null
+    "canonical_competition_id": "eng-premier-league",
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "target_fixture": {
     "status": "PENDING",
@@ -49,30 +49,37 @@
     }
   },
   "tactical_route": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "recommended_route": "rule_scored",
     "hand_scored_label": "V1-H",
-    "approved_by": null,
-    "approved_at_utc": null
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "availability_constants": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "p_miss_version": "unfitted_default",
     "importance_method": "minutes_share",
     "freshness_hours": 72,
     "imputation": "league_average",
     "unknown_both": "UNKNOWN_BOTH",
-    "approved_by": null,
-    "approved_at_utc": null
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "mapping_pass_marks": {
-    "status": "PENDING",
-    "marks": null,
-    "approved_by": null,
-    "approved_at_utc": null
+    "status": "APPROVED",
+    "marks": {
+      "leakage_test_must_pass": true,
+      "beta_must_be_positive": true,
+      "brier_95_interval_wholly_below_zero": true,
+      "log_loss_lower_than_base_rates": true,
+      "no_calibration_band_pattern": true,
+      "no_league_markedly_worse": true
+    },
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "completion_promotion_policy": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "automated_categories": [
       "schedule",
       "standings",
@@ -84,24 +91,24 @@
       "identity",
       "kickoff_conflict"
     ],
-    "approved_by": null,
-    "approved_at_utc": null
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "ledger_authority": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "authoritative": "stage_store",
     "legacy": "read_only_history",
-    "approved_by": null,
-    "approved_at_utc": null
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "v2_promotion_rule": {
-    "status": "PENDING",
+    "status": "APPROVED",
     "minimum_paired_matches": 100,
     "brier_interval_must_be_below_zero": true,
     "log_loss_must_not_be_worse": true,
     "no_competition_materially_worse": true,
-    "approved_by": null,
-    "approved_at_utc": null
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z"
   },
   "release_gates": {
     "production_crosswalk_activation": {
@@ -132,7 +139,27 @@
       "enabled": false,
       "decision_key": "ledger_authority",
       "owner": "owner",
-      "reason": "The stage store is not yet approved as the sole authoritative production ledger."
+      "reason": "Ledger authority is approved; production cutover remains disabled until parity with the legacy path is complete."
     }
+  },
+  "owner_approval": {
+    "approved_by": "owner",
+    "approved_at_utc": "2026-12-14T21:17:24Z",
+    "basis": "Owner approved all documented recommendations on 2026-12-14.",
+    "scope": [
+      "target_competition",
+      "tactical_route",
+      "availability_constants",
+      "mapping_pass_marks",
+      "completion_promotion_policy",
+      "ledger_authority",
+      "v2_promotion_rule"
+    ],
+    "not_approved_pending_evidence": [
+      "target_fixture",
+      "identity_approvals",
+      "app_engine_crosswalk",
+      "gemini_live.g1c_status"
+    ]
   }
 }
