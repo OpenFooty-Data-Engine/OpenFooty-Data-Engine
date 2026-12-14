@@ -132,7 +132,19 @@ def test_scheduled_live_needs_g1c_and_an_approved_threshold_record(tmp_path):
     activation["kpi_report"] = _report()
     activation["evaluation_period"] = None
     loaded = _pinned_copy(policy, tmp_path)
-    assert gate_state(loaded, "scheduled_live_completion")["reason"] == "evaluation_period_missing"
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "evaluation_period_missing_or_invalid"
+    )
+
+    activation["evaluation_period"] = {"start": "2026-12-01", "end": "2026-11-01"}
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == (
+        "evaluation_period_missing_or_invalid"
+    )
+
+    activation["evaluation_period"] = {"start": "2026-10-01", "end": "2026-11-01"}
+    loaded = _pinned_copy(policy, tmp_path)
+    assert gate_state(loaded, "scheduled_live_completion")["reason"] == "evaluation_period_mismatch"
 
     activation["evaluation_period"] = {"start": "2026-11-01", "end": "2026-12-01"}
     activation["approved_threshold_record"]["thresholds"]["min_observations"] = float("nan")

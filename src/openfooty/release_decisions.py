@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -109,12 +109,25 @@ def _report_hash_valid(report: Mapping[str, Any]) -> bool:
     return canonical_sha256(body) == digest
 
 
+def _period_valid(period: Any) -> bool:
+    if not isinstance(period, Mapping):
+        return False
+    try:
+        start = date.fromisoformat(str(period.get("start") or ""))
+        end = date.fromisoformat(str(period.get("end") or ""))
+    except ValueError:
+        return False
+    return start <= end
+
+
 def _threshold_record_valid(record: Any) -> bool:
     if not isinstance(record, Mapping):
         return False
     if str(record.get("status") or "").upper() != "APPROVED":
         return False
     if not _approved_by(record) or not approved_at(record.get("approved_at_utc")):
+        return False
+    if not _period_valid(record.get("evaluation_period")):
         return False
     thresholds = record.get("thresholds")
     if not isinstance(thresholds, Mapping):
@@ -176,12 +189,15 @@ def gate_state(policy: Mapping[str, Any], gate: str) -> dict[str, Any]:
         if not _report_hash_valid(report):
             return {"gate": gate, "open": False, "reason": "kpi_report_mismatch"}
         period = activation.get("evaluation_period")
-        if (
-            not isinstance(period, Mapping)
-            or not str(period.get("start") or "").strip()
-            or not str(period.get("end") or "").strip()
-        ):
-            return {"gate": gate, "open": False, "reason": "evaluation_period_missing"}
+        if not _period_valid(period):
+            return {
+                "gate": gate,
+                "open": False,
+                "reason": "evaluation_period_missing_or_invalid",
+            }
+        record_period = activation["approved_threshold_record"]["evaluation_period"]
+        if dict(period) != dict(record_period):
+            return {"gate": gate, "open": False, "reason": "evaluation_period_mismatch"}
         return {"gate": gate, "open": True, "reason": "approved"}
 
     if _status(policy, decision_key) != "APPROVED" or not _approved_by(decision):
