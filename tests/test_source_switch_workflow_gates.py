@@ -541,3 +541,17 @@ def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     assert "no provider requests were made" in text
     assert "needs.source-change-gate.outputs.sources_changed == 'true'" in text
     assert "github.head_ref == 'feature/issue-111-football-txt-adapter'" in text
+
+
+def test_goal_api_disabled_registry_writes_zero_request_skip_artifact():
+    text = _workflow("goal-api-multicomp-fixture-capture.yml")
+    gate = text.index("Enforce GOAL API source registration")
+    collect = text.index("Collect GOAL API target fixtures into quarantine")
+    assert gate < collect
+    assert 'config.get("sources", {}).get("goal-api")' in text
+    assert 'source.get("enabled") is True' in text
+    assert "SKIPPED_SOURCE_NOT_REGISTERED_OR_DISABLED" in text
+    assert '"provider_requests_attempted": 0' in text
+    assert 'report_dir / "report.json"' in text
+    assert 'report_dir / "report.md"' in text
+    assert "if-no-files-found: warn" in text
