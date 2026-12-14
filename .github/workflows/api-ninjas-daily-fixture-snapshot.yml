@@ -163,8 +163,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: api-ninjas-daily-fixture-snapshot-${{ github.run_id }}
-          path: |
-            diagnostics/api_ninjas_daily_snapshot.*
-            diagnostics/api_ninjas_daily_snapshot_skip.*
+          path: diagnostics/
           if-no-files-found: warn
           retention-days: 90
