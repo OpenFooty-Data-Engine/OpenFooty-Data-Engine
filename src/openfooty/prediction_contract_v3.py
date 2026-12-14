@@ -20,7 +20,7 @@ AVAILABILITY_STATUSES = {
     "doubtful",
     "unknown",
 }
-TACTICS_BASES = {"measured", "provisional", "unavailable"}
+TACTICS_BASES = {"measured", "provisional", "rule_scored", "unavailable"}
 
 
 class PredictionContractV3Error(ValueError):
@@ -96,6 +96,21 @@ def _validate_profile(side: str, profile: dict[str, Any]) -> None:
     )
     if basis == "unavailable" and any(tactics.get(name) is not None for name in sub_scores):
         raise PredictionContractV3Error(f"{side} unavailable tactics cannot carry sub-scores")
+    if basis == "rule_scored":
+        if tactics.get("matches_reviewed", 0) < 3:
+            raise PredictionContractV3Error(
+                f"{side} rule-scored tactics require at least three reviewed matches"
+            )
+        if not tactics.get("rules_version"):
+            raise PredictionContractV3Error(
+                f"{side} rule-scored tactics require a rules version"
+            )
+        for name in sub_scores:
+            value = tactics.get(name)
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise PredictionContractV3Error(
+                    f"{side} rule-scored tactics require numeric {name}"
+                )
 
     for item in matches:
         status = item.get("opponent_strength_status")

@@ -24,6 +24,7 @@ from openfooty.prediction_response_v2 import (
     _stamp,
     build_prediction_response_v2,
 )
+from openfooty.tactical_rule_score import v3_tactics_block
 
 CONTRACT_VERSION = "openfooty-prediction-data-v3"
 AVAILABILITY_STATUSES = {
@@ -175,6 +176,7 @@ def build_prediction_response_v3(
     now: datetime | None = None,
     as_of_utc: str | None = None,
     allow_historical_season: bool = False,
+    tactical_assessment: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     response = build_prediction_response_v2(
         request,
@@ -234,7 +236,11 @@ def build_prediction_response_v3(
             "rated_opponents": _coverage_block(rated_count, thresholds["rated_opponents"]),
         }
         profile["availability"] = _typed_availability(profile.get("availability"))
-        profile["tactics"] = _tactics_block()
+        profile["tactics"] = (
+            v3_tactics_block(tactical_assessment, side)
+            if tactical_assessment is not None
+            else _tactics_block()
+        )
         if profile["evidence_coverage"]["recent_matches"]["status"] in {"full", "limited"}:
             _remove_history_blocker(response, side)
             response["diagnostics"]["warnings"].append(

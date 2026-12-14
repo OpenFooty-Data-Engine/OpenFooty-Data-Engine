@@ -1,0 +1,138 @@
+{
+  "policy_version": "openfooty-release-decisions-v1",
+  "recorded_at_utc": "2026-12-14T00:00:00Z",
+  "target_competition": {
+    "status": "PENDING",
+    "recommended_value": "English Premier League",
+    "canonical_competition_id": null,
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "target_fixture": {
+    "status": "PENDING",
+    "fixture_id": null,
+    "competition": "English Premier League",
+    "season_id": null,
+    "kickoff_utc": null,
+    "selection_rule": "Earliest upcoming EPL fixture at least eight days away where both clubs have approved identities and ten completed competitive matches.",
+    "selected_by": null,
+    "selected_at_utc": null
+  },
+  "identity_approvals": {
+    "status": "PENDING",
+    "approved_links": [],
+    "rule": "Evidence-backed, explicit owner approval per link; name similarity alone is never approval."
+  },
+  "app_engine_crosswalk": {
+    "status": "PENDING",
+    "approved_mappings": [],
+    "rule": "Approve each competition, season, team and fixture mapping after explicit reconciliation; never fall back to the app's provider identities."
+  },
+  "gemini_live": {
+    "g1a_status": "APPROVED",
+    "g1b_status": "APPROVED",
+    "g1c_status": "BLOCKED",
+    "scheduled_live_enabled": false,
+    "activation": {
+      "approved_threshold_record": null,
+      "evaluation_period": null,
+      "kpi_report": null,
+      "criteria": [
+        "demonstrated_missing_data_completion_improvement",
+        "verified_evidence_for_completed_fields",
+        "no_unacceptable_incorrect_data_increase",
+        "controlled_api_and_execution_budgets",
+        "reliable_retry_timeout_and_failure_handling",
+        "auditable_investigation_and_completion_records",
+        "successful_evaluation_across_representative_competitions"
+      ]
+    }
+  },
+  "tactical_route": {
+    "status": "PENDING",
+    "recommended_route": "rule_scored",
+    "hand_scored_label": "V1-H",
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "availability_constants": {
+    "status": "PENDING",
+    "p_miss_version": "unfitted_default",
+    "importance_method": "minutes_share",
+    "freshness_hours": 72,
+    "imputation": "league_average",
+    "unknown_both": "UNKNOWN_BOTH",
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "mapping_pass_marks": {
+    "status": "PENDING",
+    "marks": null,
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "completion_promotion_policy": {
+    "status": "PENDING",
+    "automated_categories": [
+      "schedule",
+      "standings",
+      "statistics",
+      "availability",
+      "tactical"
+    ],
+    "approval_required_categories": [
+      "identity",
+      "kickoff_conflict"
+    ],
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "ledger_authority": {
+    "status": "PENDING",
+    "authoritative": "stage_store",
+    "legacy": "read_only_history",
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "v2_promotion_rule": {
+    "status": "PENDING",
+    "minimum_paired_matches": 100,
+    "brier_interval_must_be_below_zero": true,
+    "log_loss_must_not_be_worse": true,
+    "no_competition_materially_worse": true,
+    "approved_by": null,
+    "approved_at_utc": null
+  },
+  "release_gates": {
+    "production_crosswalk_activation": {
+      "enabled": false,
+      "decision_key": "app_engine_crosswalk",
+      "owner": "owner",
+      "reason": "App-to-Engine mappings are not individually approved."
+    },
+    "canonical_identity_promotion": {
+      "enabled": false,
+      "decision_key": "identity_approvals",
+      "owner": "owner",
+      "reason": "No canonical identity link has explicit owner approval."
+    },
+    "prediction_on_unresolved_identity": {
+      "enabled": false,
+      "decision_key": "identity_approvals",
+      "owner": "owner",
+      "reason": "Predictions must remain blocked while a fixture identity is unresolved."
+    },
+    "scheduled_live_completion": {
+      "enabled": false,
+      "decision_key": "gemini_live",
+      "owner": "owner",
+      "reason": "G1-C is deferred until approved KPI thresholds and representative evaluation exist."
+    },
+    "production_cutover": {
+      "enabled": false,
+      "decision_key": "ledger_authority",
+      "owner": "owner",
+      "reason": "The stage store is not yet approved as the sole authoritative production ledger."
+    }
+  }
+}
