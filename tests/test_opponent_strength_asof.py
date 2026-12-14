@@ -74,7 +74,7 @@ def _history(opponent_prior: int = 10):
     return fixtures, results
 
 
-def test_rated_opponents_are_converted_to_points_rate_x100():
+def test_rated_opponents_are_converted_to_ppg38_x100():
     fixtures, results = _history()
     output = build_opponent_strength_asof(
         fixtures=fixtures,
@@ -85,12 +85,12 @@ def test_rated_opponents_are_converted_to_points_rate_x100():
         minimum_matches=6,
     )
     assert output["status"] == "available"
-    assert output["scale"] == "points_rate_x100"
+    assert output["scale"] == "ppg38_x100"
     home_matches = output["home"]["matches"]
     assert len(home_matches) == 6
     for entry in home_matches:
         assert entry["opponent_strength_status"] == "rated"
-        assert entry["opponent_strength_basis"] == "points_rate_x100"
+        assert entry["opponent_strength_basis"] == "ppg38_x100"
         assert 0 <= entry["opponent_strength"] <= 100
         assert entry["opponent_strength_unavailable_reason"] is None
 

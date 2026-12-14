@@ -19,6 +19,10 @@ class StrengthOfScheduleContractError(ValueError):
     """A strength-of-schedule feature violates its versioned contract."""
 
 
+OPPONENT_RATING_WINDOW = 38
+OPPONENT_RATING_MINIMUM = 10
+
+
 def _instant(value: object, field: str) -> datetime:
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
@@ -37,26 +41,48 @@ def _coverage_status(count: int, minimum: int) -> str:
     return "insufficient"
 
 
+def _rating_coverage_status(count: int) -> str:
+    if count >= OPPONENT_RATING_WINDOW:
+        return "full"
+    if count >= OPPONENT_RATING_MINIMUM:
+        return "limited"
+    return "insufficient"
+
+
 def _validate_rating(rating: Mapping[str, Any], expected_opponent: str, rated_kickoff: str) -> None:
     if rating["opponent_team_id"] != expected_opponent:
         raise StrengthOfScheduleContractError("opponent rating team identity mismatch")
     if rating["as_of_kickoff_utc"] != rated_kickoff:
         raise StrengthOfScheduleContractError("opponent rating as-of kickoff mismatch")
     count = rating["used_match_count"]
-    required = rating["required_matches"]
-    status = _coverage_status(count, required)
+    if rating["required_matches"] != OPPONENT_RATING_MINIMUM:
+        raise StrengthOfScheduleContractError("opponent rating required_matches must equal the PPG38 minimum")
+    status = _rating_coverage_status(count)
     if rating["coverage_status"] != status:
         raise StrengthOfScheduleContractError("opponent rating coverage status contradicts its match count")
-    if rating["coverage_complete"] is not (status == "full"):
+    rated = count >= OPPONENT_RATING_MINIMUM
+    if rating["coverage_complete"] is not rated:
         raise StrengthOfScheduleContractError("opponent rating completeness contradicts its match count")
     if len(rating["history_match_ids"]) != count or len(rating["provenance"]) != count:
         raise StrengthOfScheduleContractError("opponent rating history/provenance count mismatch")
     if len(set(rating["history_match_ids"])) != count:
         raise StrengthOfScheduleContractError("opponent rating contains duplicate history match IDs")
-    if (status != "insufficient") != (rating["weighted_points_rate"] is not None):
+    if rated != (rating["weighted_points_rate"] is not None):
         raise StrengthOfScheduleContractError(
-            "opponent rating value must be present only for full or limited history"
+            "opponent rating value must be present only for rated history"
         )
+    if rating["rating_basis"] != "ppg38_x100" or rating["rating_window"] != OPPONENT_RATING_WINDOW:
+        raise StrengthOfScheduleContractError("opponent rating basis/window must be ppg38_x100 over 38 matches")
+    if rated:
+        ppg = rating["points_per_game"]
+        if ppg is None or rating["ppg_x100"] is None:
+            raise StrengthOfScheduleContractError("rated opponent must carry a points-per-game value")
+        if abs(rating["ppg_x100"] - round(100 * ppg / 3, 6)) > 1e-9:
+            raise StrengthOfScheduleContractError("opponent ppg_x100 does not match its points per game")
+        if abs(rating["weighted_points_rate"] - round(ppg / 3, 6)) > 1e-9:
+            raise StrengthOfScheduleContractError("opponent points rate does not match its points per game")
+    elif rating["points_per_game"] is not None or rating["ppg_x100"] is not None:
+        raise StrengthOfScheduleContractError("unrated opponent must not carry a points-per-game value")
     as_of = _instant(rated_kickoff, "opponent as-of kickoff")
     for row in rating["provenance"]:
         if _instant(row["kickoff_utc"], "opponent history kickoff") >= as_of:

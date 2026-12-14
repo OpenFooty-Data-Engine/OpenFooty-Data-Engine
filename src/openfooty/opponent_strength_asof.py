@@ -18,8 +18,8 @@ from openfooty.strength_of_schedule import (
 )
 from openfooty.team_history_profiles import _history_provenance
 
-ADAPTER_VERSION = "opponent-strength-asof-adapter-v1"
-STRENGTH_SCALE = "points_rate_x100"
+ADAPTER_VERSION = "opponent-strength-asof-adapter-v2"
+STRENGTH_SCALE = "ppg38_x100"
 DEFAULT_MINIMUM_MATCHES = 6
 
 
@@ -169,7 +169,7 @@ def build_opponent_strength_asof(
         "minimum_matches": minimum_matches,
         "dropped_rows": dropped,
         "policy": {
-            "history_window": 10,
+            "history_window": 38,
             "minimum_matches": minimum_matches,
             "same_competition_only": same_competition_only,
             "current_season_id": current_season_id,
