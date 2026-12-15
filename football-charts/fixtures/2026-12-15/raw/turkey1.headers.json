@@ -1,0 +1,25 @@
+{
+  "http_status": 200,
+  "headers": {
+    "Date": "Tue, 15 Dec 2026 01:27:52 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "cross-origin-opener-policy": "same-origin",
+    "referrer-policy": "same-origin",
+    "rndr-id": "7b02062e-5a38-451f",
+    "Server": "cloudflare",
+    "vary": "Accept-Encoding, origin",
+    "x-content-type-options": "nosniff",
+    "x-fc-hint": "Free key = 200/day once its email address is confirmed (100 until then): POST /api/v1/keys/register/ {\"email\": ...} or https://www.football-charts.com/developers",
+    "x-frame-options": "DENY",
+    "x-ratelimit-limit": "25",
+    "x-ratelimit-remaining": "11",
+    "x-render-origin-server": "gunicorn",
+    "cf-cache-status": "DYNAMIC",
+    "CF-RAY": "a6a1ab1a0a8b1b39-IAD",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "request_url": "https://api.football-charts.com/api/v1/leagues/turkey1/fixtures/",
+  "retrieved_at_utc": "2026-12-15T01:27:52.621223+00:00"
+}
