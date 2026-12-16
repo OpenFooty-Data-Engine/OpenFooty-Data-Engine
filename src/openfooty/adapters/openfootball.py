@@ -39,6 +39,8 @@ class OpenFootballAdapter:
         country: str,
         source_url: str,
         retrieved_at_utc: str,
+        timezone_name: str = "",
+        as_of_date: date | None = None,
     ) -> dict[str, list[dict[str, str]]]:
         """Normalize one season JSON object into competition, season, team, fixture, result rows."""
         matches = payload.get("matches")
@@ -46,6 +48,7 @@ class OpenFootballAdapter:
             raise TypeError("OpenFootball payload must contain a matches array")
 
         competition_name = str(payload.get("name") or competition_id).strip()
+        today = as_of_date or date.today()
         valid_dates: list[date] = []
         teams: dict[str, dict[str, str]] = {}
         fixtures: list[dict[str, str]] = []
@@ -111,8 +114,12 @@ class OpenFootballAdapter:
                 "away_team_id": away_id,
                 "kickoff_date": match_date,
                 "kickoff_time_local": local_time,
-                "kickoff_timezone": "",
-                "status": "completed" if full_time else "unknown",
+                "kickoff_timezone": timezone_name,
+                "status": (
+                    "completed" if full_time
+                    else "scheduled" if parsed_date > today
+                    else "unknown"
+                ),
                 "venue": "",
                 "round": round_name,
                 **provenance(),

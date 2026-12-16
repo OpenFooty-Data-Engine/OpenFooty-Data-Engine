@@ -112,3 +112,29 @@ def test_openfootball_rows_flatten_into_shared_observations():
     assert all(item["observed_at_utc"] == "2026-11-20T10:00:00Z" for item in observations)
     assert len({item["observation_id"] for item in observations}) == len(observations)
     assert flatten_shared_observations(rows) == observations
+
+
+def test_future_fixture_is_scheduled_and_competition_timezone_is_applied():
+    from datetime import date
+
+    adapter = OpenFootballAdapter()
+    rows = adapter.parse_season(
+        {
+            "name": "Test League",
+            "matches": [{
+                "date": "2026-11-28",
+                "time": "15:00",
+                "team1": "Home FC",
+                "team2": "Away FC",
+            }],
+        },
+        competition_id="test-league",
+        season_id="test-league:2026-27",
+        country="Testland",
+        source_url="https://example.invalid/test.json",
+        retrieved_at_utc="2026-11-17T07:00:00Z",
+        timezone_name="Europe/London",
+        as_of_date=date(2026, 11, 17),
+    )
+    assert rows["fixtures"][0]["status"] == "scheduled"
+    assert rows["fixtures"][0]["kickoff_timezone"] == "Europe/London"

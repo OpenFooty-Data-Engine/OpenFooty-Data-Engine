@@ -110,6 +110,13 @@ def main() -> None:
     )
     derive_parser.add_argument("--data-dir", default="data/processed")
 
+    reconcile_status_parser = subparsers.add_parser(
+        "reconcile-fixture-status",
+        help="Mark fixtures completed when a final canonical result exists",
+    )
+    reconcile_status_parser.add_argument("--data-dir", default="data/processed")
+    reconcile_status_parser.add_argument("--output", default="data/processed")
+
     api_parser = subparsers.add_parser(
         "collect-openligadb",
         help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
@@ -449,6 +456,7 @@ def main() -> None:
                 rows = adapter.parse_season(
                     payload, competition_id=item["competition_id"], season_id=item["season_id"],
                     country=item["country"], source_url=source_url, retrieved_at_utc=retrieved_at,
+                    timezone_name=item.get("timezone", ""),
                 )
                 envelope = staging.retain(
                     provider_source_id=source.SOURCE_ID,
@@ -708,6 +716,21 @@ def main() -> None:
             "report": str(report_path),
             "qualification_status": report["qualification_status"],
         }, sort_keys=True))
+    elif args.command == "reconcile-fixture-status":
+        from .csv_store import CsvStore
+        from .fixture_status_reconciliation import reconcile_fixture_statuses
+
+        store = CsvStore(args.data_dir)
+        report = reconcile_fixture_statuses(store.read("fixtures"), store.read("results"))
+        if report["changes"]:
+            store.write_many_atomic({"fixtures": report["fixtures"]})
+        output = Path(args.output)
+        output.mkdir(parents=True, exist_ok=True)
+        report_path = output / "fixture_status_reconciliation.json"
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "derive-performance":
         from .csv_store import CsvStore
         catalogue = _load_catalogue()

@@ -28,6 +28,15 @@ def load_competitions(path: str | Path) -> dict[str, Any]:
         relative_path = PurePosixPath(entry["path"])
         if relative_path.is_absolute() or ".." in relative_path.parts:
             raise ValueError(f"Unsafe source path: {entry['path']}")
+        if entry.get("timezone"):
+            from zoneinfo import ZoneInfo
+
+            try:
+                ZoneInfo(str(entry["timezone"]))
+            except (KeyError, ValueError) as error:
+                raise ValueError(
+                    f"Invalid IANA timezone for {entry['competition_id']}: {entry['timezone']}"
+                ) from error
         if entry["competition_id"] in seen_ids:
             raise ValueError(f"Duplicate competition_id: {entry['competition_id']}")
         if entry["path"] in seen_paths:

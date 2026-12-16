@@ -116,6 +116,14 @@ jobs:
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+      - name: Reconcile fixture lifecycle status with final canonical results
+        id: reconcile_fixture_status
+        if: always()
+        run: openfooty reconcile-fixture-status --data-dir data/processed --output data/processed
+      - name: Rebuild derived standings and team performance
+        id: derive_performance
+        if: always() && steps.reconcile_fixture_status.outcome == 'success'
+        run: openfooty derive-performance --data-dir data/processed
       - name: Build current-season provider coverage report
         id: coverage_report
         if: always()
