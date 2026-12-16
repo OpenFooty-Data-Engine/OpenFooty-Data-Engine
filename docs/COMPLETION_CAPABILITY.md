@@ -142,6 +142,20 @@ items is always traceable to a registry decision.
 
 The overlay does not review identities and does not change canonical team rows.
 
+## Prediction-critical queue fields
+
+The prediction queue reads canonical column names, not speculative aliases:
+
+- `teams`: `name`, `country`
+- `fixtures`: `status`, `kickoff_time_local`, `kickoff_timezone`
+
+Only fixtures whose `kickoff_date` is on or after the queue generation date are
+included. A canonical `status` of `unknown` is treated as missing. Fixture items
+are blocked when either team identity is not approved. Long-format
+`match_statistics` rows are excluded from this queue because the completion
+worker cannot investigate a single metric column; typed statistics are validated
+separately by `completion_typed_evidence`.
+
 ## Prediction readiness v2
 
 `openfooty prediction-readiness` now reports three separate capability levels
