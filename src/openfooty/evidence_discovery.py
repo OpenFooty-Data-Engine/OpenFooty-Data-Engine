@@ -137,13 +137,7 @@ def _date_close(left: str, right: str) -> bool:
     return abs((a - b).days) <= 1
 
 
-def _json_object_slice(raw: str, match_id: object) -> str:
-    """Return the exact JSON object text for one feed match, preserving byte fidelity."""
-    marker = re.search(rf'"matchID"\s*:\s*{re.escape(str(match_id))}\b', raw)
-    if marker is None:
-        return ""
-    index = marker.start()
-    start = raw.rfind("{", 0, index)
+def _json_object_from_start(raw: str, start: int) -> str:
     if start < 0:
         return ""
     depth = 0
@@ -170,10 +164,64 @@ def _json_object_slice(raw: str, match_id: object) -> str:
     return ""
 
 
+def _json_object_slice(raw: str, match_id: object) -> str:
+    """Return the exact JSON object text for one feed match, preserving byte fidelity."""
+    marker = re.search(rf'"matchID"\s*:\s*{re.escape(str(match_id))}\b', raw)
+    if marker is None:
+        return ""
+    return _json_object_from_start(raw, raw.rfind("{", 0, marker.start()))
+
+
+def _feed_team_name(value: object) -> str:
+    if isinstance(value, Mapping):
+        return _clean(value.get("teamName") or value.get("name"))
+    return _clean(value)
+
+
+def _feed_kickoff(match: Mapping[str, Any]) -> str:
+    kickoff = _clean(match.get("matchDateTimeUTC") or match.get("matchDateTime"))
+    if kickoff:
+        return kickoff
+    match_date = _clean(match.get("date"))
+    match_time = _clean(match.get("time"))
+    if match_date and match_time:
+        return f"{match_date}T{match_time}"
+    return match_date
+
+
+def _json_object_for_match(raw: str, match: Mapping[str, Any]) -> str:
+    home = _feed_team_name(match.get("team1"))
+    away = _feed_team_name(match.get("team2"))
+    match_date = _clean(match.get("date"))
+    marker = 0
+    while True:
+        index = raw.find('"team1"', marker)
+        if index < 0:
+            return ""
+        start = raw.rfind("{", 0, index)
+        candidate = _json_object_from_start(raw, start)
+        if candidate:
+            try:
+                parsed = json.loads(candidate)
+            except (json.JSONDecodeError, TypeError):
+                parsed = None
+            if (
+                isinstance(parsed, Mapping)
+                and _feed_team_name(parsed.get("team1")) == home
+                and _feed_team_name(parsed.get("team2")) == away
+                and (not match_date or _clean(parsed.get("date")) == match_date)
+            ):
+                return candidate
+        marker = index + 1
+
+
 def _feed_quote(raw: str, match: Mapping[str, Any]) -> str:
     # A synthetic summary would not appear verbatim in the archived feed, so
     # independent quote verification would fail. Quote the provider's exact object.
-    return _json_object_slice(raw, match.get("matchID"))
+    match_id = match.get("matchID")
+    if match_id not in (None, ""):
+        return _json_object_slice(raw, match_id)
+    return _json_object_for_match(raw, match)
 
 
 class EvidenceDiscovery:
@@ -406,29 +454,35 @@ class EvidenceDiscovery:
         home = _entity_value(item, "home_team")
         away = _entity_value(item, "away_team")
         date = _entity_value(item, "kickoff_date")
-        for feed_url in source.feed_urls:
+        competition = _clean(item.get("competition_id"))
+        feed_urls = source.feed_urls
+        if source.feed_competition_urls:
+            feed_urls = source.feed_competition_urls.get(competition, ())
+        for feed_url in feed_urls:
             result = self._extract(source, feed_url)
             if result is None:
                 continue
+            raw_text = self._raw_document(result)
             try:
-                payload = json.loads(self._raw_document(result))
+                payload = json.loads(raw_text)
             except (json.JSONDecodeError, TypeError):
                 self._failures.append({
                     "source_id": source.source_id, "url": feed_url,
                     "reason": "FEED_IS_NOT_JSON",
                 })
                 continue
-            if not isinstance(payload, list):
+            matches = payload.get("matches") if isinstance(payload, Mapping) else payload
+            if not isinstance(matches, list):
                 continue
-            raw_text = self._raw_document(result)
-            for match in payload:
+            for match in matches:
                 if not isinstance(match, Mapping):
                     continue
-                team1 = match.get("team1") if isinstance(match.get("team1"), Mapping) else {}
-                team2 = match.get("team2") if isinstance(match.get("team2"), Mapping) else {}
-                if not (_same_team(home, team1.get("teamName")) and _same_team(away, team2.get("teamName"))):
+                if not (
+                    _same_team(home, _feed_team_name(match.get("team1")))
+                    and _same_team(away, _feed_team_name(match.get("team2")))
+                ):
                     continue
-                kickoff = _clean(match.get("matchDateTimeUTC") or match.get("matchDateTime"))
+                kickoff = _feed_kickoff(match)
                 if date and not _date_close(kickoff, date):
                     continue
                 quote = _feed_quote(raw_text, match)

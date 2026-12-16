@@ -294,3 +294,56 @@ def test_discovery_investigates_future_fixtures_before_past_ones(tmp_path):
     )
     result = discovery.discover_queue(queue, max_items=1)
     assert result["items"][0]["entity_key"] == "future"
+
+
+def test_discovery_reads_openfootball_feed_by_competition(tmp_path):
+    feed = "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json"
+    payload = json.dumps({
+        "name": "Spain Primera División 2026/27",
+        "matches": [
+            {
+                "round": "Matchday 35",
+                "date": "2027-05-09",
+                "time": "21:00",
+                "team1": "Valencia CF",
+                "team2": "Club Atlético de Madrid",
+            }
+        ],
+    }, indent=1)
+
+    def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
+        assert request.full_url == feed
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    source = EvidenceSource(
+        source_id="openfootball",
+        name="OpenFootball",
+        category="public_dataset",
+        hosts=("raw.githubusercontent.com",),
+        base_url="https://raw.githubusercontent.com",
+        trusted_fields=("fixtures", "kickoff", "round", "status"),
+        authority=0.85,
+        independence_group="openfootball",
+        feed_competition_urls={"es-laliga": (feed,)},
+        robots_url="https://raw.githubusercontent.com/robots.txt",
+    )
+    item = {
+        "dataset": "fixtures", "entity_key": "f1", "field_name": "kickoff_time_local",
+        "state": "MISSING", "competition_id": "es-laliga",
+        "entity": {
+            "home_team": "Valencia CF", "away_team": "Club Atlético de Madrid",
+            "kickoff_date": "2027-05-09",
+        },
+        "observations": [],
+    }
+    discovery = EvidenceDiscovery(
+        [source], tmp_path / "evidence", opener=opener,
+        robots_checker=lambda _url, _agent: True,
+    )
+    enriched = discovery.discover_item(item)
+    assert enriched["evidence_status"] == "FOUND"
+    assert enriched["evidence"][0]["source_id"] == "openfootball"
+    assert "21:00" in enriched["evidence"][0]["quote"]
+    assert enriched["evidence"][0]["quote"] in payload
