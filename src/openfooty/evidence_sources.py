@@ -47,6 +47,8 @@ class EvidenceSource:
     independence_group: str
     sitemap_urls: tuple[str, ...] = ()
     rss_urls: tuple[str, ...] = ()
+    feed_urls: tuple[str, ...] = ()
+    feed_competitions: tuple[str, ...] = ()
     url_templates: tuple[str, ...] = ()
     robots_url: str = ""
     historical_only: bool = False
@@ -135,10 +137,15 @@ def load_evidence_sources(path: str | Path | None = None) -> tuple[EvidenceSourc
             _https_url(url, "url_templates")
             for url in _string_tuple(raw.get("url_templates"), "url_templates")
         )
+        feeds = tuple(
+            _https_url(url, "feed_urls")
+            for url in _string_tuple(raw.get("feed_urls"), "feed_urls")
+        )
+        feed_competitions = _string_tuple(raw.get("feed_competitions"), "feed_competitions")
         robots_url = str(raw.get("robots_url") or "").strip()
         if robots_url:
             robots_url = _https_url(robots_url, "robots_url")
-        for url in (*sitemaps, *rss, *templates):
+        for url in (*sitemaps, *rss, *feeds, *templates):
             if urlparse(url).hostname not in hosts:
                 raise EvidenceSourceError(f"URL host is not registered for {source_id}: {url}")
         budget = raw.get("request_budget", 6)
@@ -159,6 +166,8 @@ def load_evidence_sources(path: str | Path | None = None) -> tuple[EvidenceSourc
             independence_group=str(raw.get("independence_group") or source_id).strip(),
             sitemap_urls=sitemaps,
             rss_urls=rss,
+            feed_urls=feeds,
+            feed_competitions=feed_competitions,
             url_templates=templates,
             robots_url=robots_url,
             historical_only=bool(raw.get("historical_only", False)),

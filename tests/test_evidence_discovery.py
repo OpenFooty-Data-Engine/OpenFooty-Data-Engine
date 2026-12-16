@@ -189,3 +189,77 @@ def test_discovered_evidence_can_back_an_engine_candidate(tmp_path):
     }
     result = validate_candidate(candidate)
     assert result.outcome == "ACCEPT", result.reasons
+
+
+def test_discovery_reads_nested_fixture_context(tmp_path):
+    match_url = "https://www.premierleague.com/match/arsenal-chelsea-2026-12-20"
+    pages = {
+        "https://www.premierleague.com/sitemap.xml": (
+            f"<urlset><url><loc>{match_url}</loc></url></urlset>"
+        ),
+        match_url: (
+            "<html><body><p>Arsenal host Chelsea on 2026-12-20. "
+            "Kick-off is 15:00 local time.</p></body></html>"
+        ),
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener(pages), robots_checker=lambda _url, _agent: True,
+    )
+    item = _item()
+    item["entity"] = {
+        "home_team": "Arsenal", "away_team": "Chelsea",
+        "kickoff_date": "2026-12-20",
+    }
+    enriched = discovery.discover_item(item)
+    assert enriched["evidence"]
+    assert any("Arsenal" in row["quote"] for row in enriched["evidence"])
+
+
+def test_discovery_reads_registered_json_feed(tmp_path):
+    feed = "https://api.openligadb.de/getmatchdata/bl1/2026/"
+    payload = json.dumps([{
+        "matchID": 1,
+        "matchDateTime": "2027-03-20T15:30:00",
+        "matchDateTimeUTC": "2027-03-20T14:30:00Z",
+        "team1": {"teamName": "SC Freiburg"},
+        "team2": {"teamName": "SV 07 Elversberg"},
+        "group": {"groupName": "27. Spieltag"},
+        "matchIsFinished": False,
+        "matchResults": [],
+    }])
+
+    def opener(request, timeout=20):
+        assert request.full_url == feed
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    source = EvidenceSource(
+        source_id="openligadb",
+        name="OpenLigaDB",
+        category="public_dataset",
+        hosts=("api.openligadb.de",),
+        base_url="https://api.openligadb.de",
+        trusted_fields=("fixtures", "kickoff", "results", "round", "status"),
+        authority=0.8,
+        independence_group="openligadb",
+        feed_urls=(feed,),
+        feed_competitions=("de-bundesliga",),
+        robots_url="https://api.openligadb.de/robots.txt",
+    )
+    item = {
+        "dataset": "fixtures", "entity_key": "f1", "field_name": "kickoff_time_local",
+        "state": "MISSING", "competition_id": "de-bundesliga",
+        "entity": {
+            "home_team": "SC Freiburg", "away_team": "SV 07 Elversberg",
+            "kickoff_date": "2027-03-20",
+        },
+        "observations": [],
+    }
+    discovery = EvidenceDiscovery(
+        [source], tmp_path / "evidence", opener=opener,
+        robots_checker=lambda _url, _agent: True,
+    )
+    enriched = discovery.discover_item(item)
+    assert enriched["evidence_status"] == "FOUND"
+    assert enriched["evidence"][0]["source_id"] == "openligadb"
+    assert "15:30" in enriched["evidence"][0]["quote"]

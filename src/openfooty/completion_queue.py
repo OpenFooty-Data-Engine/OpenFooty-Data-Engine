@@ -87,6 +87,26 @@ def _current_season_ids(seasons: Iterable[Mapping[str, str]], aliases: set[str])
     return ids
 
 
+def _fixture_context(
+    fixture: Mapping[str, str],
+    teams: Mapping[str, str],
+) -> dict[str, str]:
+    home_id = _clean(fixture.get("home_team_id"))
+    away_id = _clean(fixture.get("away_team_id"))
+    return {
+        "fixture_id": _clean(fixture.get("fixture_id")),
+        "home_team_id": home_id,
+        "away_team_id": away_id,
+        "home_team": teams.get(home_id, ""),
+        "away_team": teams.get(away_id, ""),
+        "kickoff_date": _clean(fixture.get("kickoff_date"))[:10],
+        "kickoff_utc": _clean(fixture.get("kickoff_utc")),
+        "venue": _clean(fixture.get("venue")),
+        "competition_id": _clean(fixture.get("competition_id")),
+        "season_id": _clean(fixture.get("season_id")),
+    }
+
+
 def _item(
     dataset: str,
     entity_key: str,
@@ -101,6 +121,7 @@ def _item(
     observations: tuple[dict[str, str], ...] = (),
     abstain_reason: str = "",
     inference_warning: str = "",
+    entity: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     identity = {
         "dataset": dataset,
@@ -119,6 +140,7 @@ def _item(
         "observations": list(observations),
         "abstain_reason": abstain_reason,
         "inference_warning": inference_warning,
+        "entity": dict(entity or {}),
     }
 
 
@@ -128,6 +150,7 @@ def _conflict_items(
     season_ids: set[str],
     stale_fixture_ids: set[str],
     fixtures_by_id: Mapping[str, Mapping[str, str]],
+    teams: Mapping[str, str],
 ) -> list[dict[str, Any]]:
     grouped: dict[tuple[str, str, str], dict[str, Any]] = defaultdict(
         lambda: {
@@ -192,6 +215,7 @@ def _conflict_items(
             source_id=",".join(sorted(group["sources"])),
             observed_values=tuple(sorted(group["values"])),
             observations=tuple(group["observations"]),
+            entity=_fixture_context(fixture, teams),
         ))
     return items
 
@@ -359,6 +383,11 @@ def build_completion_queue(
         for row in fixtures
         if _clean(row.get("fixture_id"))
     }
+    teams = {
+        _clean(row.get("team_id")): _clean(row.get("name"))
+        for row in store.read("teams")
+        if _clean(row.get("team_id"))
+    }
     fixture_ids = set(fixtures_by_id)
     stale_fixture_ids = set(all_fixtures_by_id) - fixture_ids
     results = [
@@ -409,6 +438,7 @@ def build_completion_queue(
         season_ids=season_ids,
         stale_fixture_ids=stale_fixture_ids,
         fixtures_by_id=fixtures_by_id,
+        teams=teams,
     )
     # A conflicting field is reported once, as CONFLICTING. It is not also
     # queued as missing or unverified under the same entity key.
@@ -466,6 +496,7 @@ def build_completion_queue(
                         inference_warning=LOCAL_INFERENCE_PROHIBITED.get(
                             (dataset, field_name), ""
                         ),
+                        entity=_fixture_context(linked, teams),
                     ))
                 elif not _clean(row.get("source_url")):
                     row_source = _clean(row.get("source_id"))
@@ -486,6 +517,7 @@ def build_completion_queue(
                             (entity_key, dataset, field_name), []
                         )),
                         inference_warning=UNVERIFIED_REASON,
+                        entity=_fixture_context(linked, teams),
                     ))
 
     items.extend(conflict_items)

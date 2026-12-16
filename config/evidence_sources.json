@@ -12,7 +12,7 @@
       "base_url": "https://www.premierleague.com",
       "robots_url": "https://www.premierleague.com/robots.txt",
       "sitemap_urls": [
-        "https://www.premierleague.com/sitemap.xml"
+        "https://www.premierleague.com/sitemap_index.xml"
       ],
       "trusted_fields": [
         "fixtures",
@@ -59,12 +59,14 @@
       "name": "LaLiga",
       "category": "competition",
       "hosts": [
-        "www.laliga.com"
+        "www.laliga.com",
+        "assets.laliga.com"
       ],
       "base_url": "https://www.laliga.com",
       "robots_url": "https://www.laliga.com/robots.txt",
       "sitemap_urls": [
-        "https://www.laliga.com/sitemap.xml"
+        "https://www.laliga.com/sitemap.xml",
+        "https://assets.laliga.com/sitemap/sitemap-matches.xml"
       ],
       "trusted_fields": [
         "fixtures",
@@ -111,7 +113,8 @@
       "name": "Ligue 1",
       "category": "competition",
       "hosts": [
-        "www.ligue1.fr"
+        "www.ligue1.fr",
+        "ligue1.com"
       ],
       "base_url": "https://www.ligue1.fr",
       "robots_url": "https://www.ligue1.fr/robots.txt",
@@ -189,7 +192,8 @@
       "name": "Eredivisie",
       "category": "competition",
       "hosts": [
-        "www.eredivisie.nl"
+        "www.eredivisie.nl",
+        "eredivisie.nl"
       ],
       "base_url": "https://www.eredivisie.nl",
       "robots_url": "https://www.eredivisie.nl/robots.txt",
@@ -594,7 +598,15 @@
       "authority": 0.8,
       "independence_group": "openligadb",
       "request_budget": 4,
-      "max_pages_per_item": 1
+      "max_pages_per_item": 1,
+      "feed_urls": [
+        "https://api.openligadb.de/getmatchdata/bl1/2026/",
+        "https://api.openligadb.de/getmatchdata/bl2/2026/"
+      ],
+      "feed_competitions": [
+        "de-bundesliga",
+        "de-2-bundesliga"
+      ]
     },
     {
       "source_id": "wikidata",
@@ -637,6 +649,32 @@
       "historical_only": true,
       "request_budget": 2,
       "max_pages_per_item": 1
+    },
+    {
+      "source_id": "efl",
+      "name": "English Football League",
+      "category": "competition",
+      "hosts": [
+        "www.efl.com"
+      ],
+      "base_url": "https://www.efl.com",
+      "robots_url": "https://www.efl.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.efl.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "efl",
+      "request_budget": 8,
+      "max_pages_per_item": 2
     }
   ]
 }

@@ -13,7 +13,7 @@ import html
 import json
 import re
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date as date_type, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlparse
@@ -90,21 +90,69 @@ def _sentences(text: str) -> list[str]:
     return rows
 
 
+def _entity_value(item: Mapping[str, Any], key: str) -> str:
+    entity = item.get("entity") if isinstance(item.get("entity"), Mapping) else {}
+    return _clean(entity.get(key) or item.get(key))
+
+
 def _render_template(template: str, item: Mapping[str, Any]) -> str:
     values = {
-        "home_slug": _slug(item.get("home_team")),
-        "away_slug": _slug(item.get("away_team")),
-        "home": _slug(item.get("home_team")),
-        "away": _slug(item.get("away_team")),
-        "date": _clean(item.get("kickoff_date")),
-        "competition": _slug(item.get("competition_id")),
-        "season": _slug(item.get("season_id")),
+        "home_slug": _slug(_entity_value(item, "home_team")),
+        "away_slug": _slug(_entity_value(item, "away_team")),
+        "home": _slug(_entity_value(item, "home_team")),
+        "away": _slug(_entity_value(item, "away_team")),
+        "date": _entity_value(item, "kickoff_date"),
+        "competition": _slug(_entity_value(item, "competition_id")),
+        "season": _slug(_entity_value(item, "season_id")),
         "fixture_id": _slug(item.get("entity_key")),
     }
     try:
         return template.format(**values)
     except KeyError:
         return ""
+
+
+def _team_key(value: object) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", _clean(value).casefold()).split())
+
+
+def _same_team(left: object, right: object) -> bool:
+    a, b = _team_key(left), _team_key(right)
+    if not a or not b:
+        return False
+    return a == b or (min(len(a), len(b)) >= 6 and (a in b or b in a))
+
+
+def _date_close(left: str, right: str) -> bool:
+    try:
+        a = date_type.fromisoformat(left[:10])
+        b = date_type.fromisoformat(right[:10])
+    except ValueError:
+        return left[:10] == right[:10]
+    return abs((a - b).days) <= 1
+
+
+def _feed_quote(match: Mapping[str, Any]) -> str:
+    team1 = (match.get("team1") or {}).get("teamName") if isinstance(match.get("team1"), Mapping) else ""
+    team2 = (match.get("team2") or {}).get("teamName") if isinstance(match.get("team2"), Mapping) else ""
+    results = match.get("matchResults") if isinstance(match.get("matchResults"), list) else []
+    final = next(
+        (row for row in results if isinstance(row, Mapping) and row.get("resultTypeKind") == "After90Minutes"),
+        results[-1] if results and isinstance(results[-1], Mapping) else {},
+    )
+    score = ""
+    if isinstance(final, Mapping) and final.get("pointsTeam1") is not None:
+        score = f"result {final.get('pointsTeam1')}-{final.get('pointsTeam2')}"
+    group = (match.get("group") or {}).get("groupName") if isinstance(match.get("group"), Mapping) else ""
+    parts = [
+        f"OpenLigaDB match {match.get('matchID')}: {team1} vs {team2}",
+        f"kickoff_utc {match.get('matchDateTimeUTC') or match.get('matchDateTime')}",
+        f"kickoff_local {match.get('matchDateTime')}",
+        f"round {group}",
+        f"status {'completed' if match.get('matchIsFinished') else 'scheduled'}",
+        score,
+    ]
+    return "; ".join(part for part in parts if part and not part.endswith("None")) + "."
 
 
 class EvidenceDiscovery:
@@ -199,9 +247,9 @@ class EvidenceDiscovery:
         return _visible_text(raw, result.content_type or "")
 
     def _sitemap_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
-        home = _slug(item.get("home_team"))
-        away = _slug(item.get("away_team"))
-        date = _clean(item.get("kickoff_date"))
+        home = _slug(_entity_value(item, "home_team"))
+        away = _slug(_entity_value(item, "away_team"))
+        date = _entity_value(item, "kickoff_date")
         date_compact = date.replace("-", "")
         candidates: list[str] = []
         for sitemap_url in source.sitemap_urls:
@@ -231,8 +279,8 @@ class EvidenceDiscovery:
         return candidates
 
     def _rss_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
-        home = _slug(item.get("home_team"))
-        away = _slug(item.get("away_team"))
+        home = _slug(_entity_value(item, "home_team"))
+        away = _slug(_entity_value(item, "away_team"))
         candidates: list[str] = []
         for rss_url in source.rss_urls:
             result = self._extract(source, rss_url)
@@ -270,10 +318,10 @@ class EvidenceDiscovery:
         field_name = _clean(item.get("field_name"))
         keywords = _field_keywords(field_name)
         teams = {
-            _clean(item.get("home_team")).casefold(),
-            _clean(item.get("away_team")).casefold(),
+            _entity_value(item, "home_team").casefold(),
+            _entity_value(item, "away_team").casefold(),
         } - {""}
-        date = _clean(item.get("kickoff_date"))
+        date = _entity_value(item, "kickoff_date")
         scored: list[tuple[int, str]] = []
         for sentence in _sentences(text):
             lowered = sentence.casefold()
@@ -315,6 +363,60 @@ class EvidenceDiscovery:
             })
         return rows
 
+    def _feed_evidence(
+        self,
+        source: EvidenceSource,
+        item: Mapping[str, Any],
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        home = _entity_value(item, "home_team")
+        away = _entity_value(item, "away_team")
+        date = _entity_value(item, "kickoff_date")
+        for feed_url in source.feed_urls:
+            result = self._extract(source, feed_url)
+            if result is None:
+                continue
+            try:
+                payload = json.loads(self._raw_document(result))
+            except (json.JSONDecodeError, TypeError):
+                self._failures.append({
+                    "source_id": source.source_id, "url": feed_url,
+                    "reason": "FEED_IS_NOT_JSON",
+                })
+                continue
+            if not isinstance(payload, list):
+                continue
+            for match in payload:
+                if not isinstance(match, Mapping):
+                    continue
+                team1 = match.get("team1") if isinstance(match.get("team1"), Mapping) else {}
+                team2 = match.get("team2") if isinstance(match.get("team2"), Mapping) else {}
+                if not (_same_team(home, team1.get("teamName")) and _same_team(away, team2.get("teamName"))):
+                    continue
+                kickoff = _clean(match.get("matchDateTimeUTC") or match.get("matchDateTime"))
+                if date and not _date_close(kickoff, date):
+                    continue
+                quote = _feed_quote(match)
+                rows.append({
+                    "evidence_id": _evidence_id(
+                        source.source_id, feed_url, quote, result.payload_sha256
+                    ),
+                    "source_id": source.source_id,
+                    "source_name": source.name,
+                    "source_category": source.category,
+                    "authority": source.authority,
+                    "independence_group": source.independence_group,
+                    "historical": source.historical_only,
+                    "url": feed_url,
+                    "retrieved_at_utc": result.retrieved_at_utc,
+                    "content_sha256": result.payload_sha256,
+                    "quote": quote,
+                    "field_name": _clean(item.get("field_name")),
+                    "raw_evidence_path": result.raw_evidence_path,
+                    "metadata_path": result.metadata_path,
+                })
+        return rows
+
     def discover_item(self, item: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(item, Mapping):
             raise EvidenceDiscoveryError("queue item must be an object")
@@ -327,6 +429,9 @@ class EvidenceDiscovery:
         for source in sources:
             if source.historical_only:
                 continue
+            for row in self._feed_evidence(source, item):
+                if row["evidence_id"] not in {existing["evidence_id"] for existing in evidence}:
+                    evidence.append(row)
             for url in (
                 *self._template_candidates(source, item),
                 *self._sitemap_candidates(source, item),
@@ -358,7 +463,35 @@ class EvidenceDiscovery:
     ) -> dict[str, Any]:
         if not isinstance(queue, Mapping) or not isinstance(queue.get("items"), list):
             raise EvidenceDiscoveryError("completion queue must contain an items list")
-        items = queue["items"][:max_items] if max_items is not None else queue["items"]
+        feed_competitions = {
+            competition
+            for source in self.sources
+            for competition in source.feed_competitions
+        }
+        feed_fields = {
+            "kickoff_utc", "kickoff_time_local", "home_score", "away_score",
+            "half_time_home_score", "half_time_away_score", "round", "status",
+            "result_status",
+        }
+        field_order = {
+            "kickoff_time_local": 0, "kickoff_utc": 1, "venue": 2,
+            "round": 3, "status": 4, "result_status": 5,
+            "home_score": 6, "away_score": 7,
+        }
+        ordered = sorted(
+            queue["items"],
+            key=lambda item: (
+                0 if (
+                    isinstance(item, Mapping)
+                    and str(item.get("competition_id") or "") in feed_competitions
+                    and str(item.get("field_name") or "") in feed_fields
+                ) else 1,
+                field_order.get(str(item.get("field_name") or ""), 9)
+                if isinstance(item, Mapping) else 9,
+                str(item.get("entity_key") or "") if isinstance(item, Mapping) else "",
+            ),
+        )
+        items = ordered[:max_items] if max_items is not None else ordered
         discovered = [self.discover_item(item) for item in items]
         result = dict(queue)
         result["items"] = discovered
