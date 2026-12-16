@@ -85,18 +85,21 @@ jobs:
             const cutoff = Date.now() - 72 * 60 * 60 * 1000;
             const branch = context.ref.replace("refs/heads/", "");
             const candidates = [];
+            const branches = [...new Set([branch, "main"])];
             for (const workflow_id of [
               "collect-football-data.yml",
               "complete-football-data.yml",
             ]) {
-              const runs = await github.rest.actions.listWorkflowRuns({
-                owner, repo, workflow_id, branch, per_page: 30
-              });
-              candidates.push(...runs.data.workflow_runs.filter(item =>
-                item.status === "completed" &&
-                item.conclusion === "success" &&
-                Date.parse(item.created_at) >= cutoff
-              ));
+              for (const workflow_branch of branches) {
+                const runs = await github.rest.actions.listWorkflowRuns({
+                  owner, repo, workflow_id, branch: workflow_branch, per_page: 30
+                });
+                candidates.push(...runs.data.workflow_runs.filter(item =>
+                  item.status === "completed" &&
+                  item.conclusion === "success" &&
+                  Date.parse(item.created_at) >= cutoff
+                ));
+              }
             }
             candidates.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
             let selected = null;
