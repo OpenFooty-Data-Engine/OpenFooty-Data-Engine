@@ -274,3 +274,23 @@ def test_discovery_reads_registered_json_feed(tmp_path):
         opener=opener,
     )
     assert verification.status == "VERIFIED"
+
+
+def test_discovery_investigates_future_fixtures_before_past_ones(tmp_path):
+    from datetime import datetime, timezone
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            {**_item(), "entity_key": "past", "kickoff_date": "2026-11-01"},
+            {**_item(), "entity_key": "future", "kickoff_date": "2027-01-01"},
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener({}), robots_checker=lambda _url, _agent: True,
+        now=datetime(2026, 12, 16, tzinfo=timezone.utc),
+    )
+    result = discovery.discover_queue(queue, max_items=1)
+    assert result["items"][0]["entity_key"] == "future"
