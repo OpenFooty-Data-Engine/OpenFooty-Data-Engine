@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .csv_store import CsvStore
 from .prediction_data_adapter import _kickoff_utc
 
-REPORT_VERSION = "prediction-readiness-v1"
+REPORT_VERSION = "prediction-readiness-v2"
 CURRENT_SEASON_ALIASES = {"2026-27", "2026/27", "2026", "2627"}
 DEFAULT_FRESHNESS_HOURS = 168
 DEFAULT_MIN_HISTORICAL_MATCHES = 1
@@ -153,6 +153,8 @@ def assess_fixture_readiness(
     kickoff_date = _clean(fixture.get("kickoff_date"))
     if kickoff_date and not DATE.fullmatch(kickoff_date):
         blockers.append("KICKOFF_DATE_NOT_ISO_DATE")
+    elif kickoff_date and kickoff_date < now.date().isoformat():
+        blockers.append("KICKOFF_DATE_IN_PAST")
     local_time = _clean(fixture.get("kickoff_time_local"))
     if local_time and not _valid_local_time(local_time):
         blockers.append("KICKOFF_LOCAL_TIME_NOT_HH_MM")
@@ -212,15 +214,86 @@ def assess_fixture_readiness(
             blockers.append(f"{side}_TEAM_HISTORY_BELOW_MINIMUM")
 
     deduped = list(dict.fromkeys(blockers))
+    capability_blockers = _capability_blockers(deduped)
+    schedule_confirmed = not (
+        capability_blockers["identity_schedule"]
+        or capability_blockers["provenance"]
+    )
+    outcome_ready = (
+        schedule_confirmed
+        and not capability_blockers["history"]
+        and not capability_blockers["outcome_chronology"]
+    )
+    exact_time_ready = outcome_ready and not capability_blockers["exact_time"]
+    if exact_time_ready:
+        readiness_level = "EXACT_TIME_READY"
+    elif outcome_ready:
+        readiness_level = "OUTCOME_PREDICTION_READY"
+    elif schedule_confirmed:
+        readiness_level = "SCHEDULE_CONFIRMED"
+    else:
+        readiness_level = "BLOCKED"
     return {
         "fixture_id": fixture_id,
         "competition_id": _clean(fixture.get("competition_id")),
         "season_id": _clean(fixture.get("season_id")),
-        "status": "READY" if not deduped else "BLOCKED",
-        "prediction_ready": not deduped,
+        "status": "READY" if exact_time_ready else "BLOCKED",
+        "readiness_level": readiness_level,
+        "prediction_ready": exact_time_ready,
+        "schedule_confirmed": schedule_confirmed,
+        "outcome_prediction_ready": outcome_ready,
+        "exact_time_ready": exact_time_ready,
         "blockers": deduped,
+        "capability_blockers": capability_blockers,
         "evidence": evidence,
     }
+
+
+def _capability_blockers(blockers: list[str]) -> dict[str, list[str]]:
+    exact_only = {
+        "KICKOFF_UNRESOLVED:kickoff_time_local_missing",
+        "KICKOFF_UNRESOLVED:kickoff_timezone_missing",
+        "KICKOFF_LOCAL_TIME_NOT_HH_MM",
+        "KICKOFF_TIMEZONE_NOT_IANA",
+    }
+    chronology = {
+        "KICKOFF_DATE_IN_PAST",
+        "KICKOFF_NOT_IN_FUTURE",
+        "ROW_RETRIEVED_AFTER_KICKOFF",
+    }
+    result: dict[str, list[str]] = {
+        "identity_schedule": [],
+        "provenance": [],
+        "history": [],
+        "outcome_chronology": [],
+        "exact_time": [],
+    }
+    for blocker in blockers:
+        if blocker in exact_only:
+            result["exact_time"].append(blocker)
+        elif blocker in chronology:
+            result["outcome_chronology"].append(blocker)
+        elif blocker.startswith("PROVENANCE_FIELD_MISSING:"):
+            result["provenance"].append(blocker)
+        elif blocker in {
+            "SOURCE_URL_NOT_HTTPS",
+            "RECORD_HASH_NOT_SHA256",
+            "RETRIEVED_AT_NOT_TIMEZONE_AWARE",
+            "RETRIEVED_AT_IN_FUTURE",
+            "CANONICAL_ROW_STALE",
+        }:
+            result["provenance"].append(blocker)
+        elif blocker.endswith("_TEAM_HISTORY_BELOW_MINIMUM"):
+            result["history"].append(blocker)
+        elif blocker.startswith("IDENTITY_OR_SCHEDULE_FIELD_MISSING:"):
+            field_name = blocker.rsplit(":", 1)[-1]
+            if field_name in {"kickoff_time_local", "kickoff_timezone"}:
+                result["exact_time"].append(blocker)
+            else:
+                result["identity_schedule"].append(blocker)
+        else:
+            result["identity_schedule"].append(blocker)
+    return result
 
 
 def build_prediction_readiness_report(
@@ -279,13 +352,20 @@ def build_prediction_readiness_report(
         blocker for assessment in assessments for blocker in assessment["blockers"]
     )
     by_competition: dict[str, dict[str, Any]] = defaultdict(
-        lambda: {"fixtures": 0, "ready": 0, "blocked": 0, "blockers": Counter()}
+        lambda: {
+            "fixtures": 0, "ready": 0, "blocked": 0,
+            "schedule_confirmed": 0, "outcome_prediction_ready": 0,
+            "exact_time_ready": 0, "blockers": Counter(),
+        }
     )
     for assessment in assessments:
         group = by_competition[assessment["competition_id"] or "unknown"]
         group["fixtures"] += 1
         group["ready"] += int(assessment["prediction_ready"])
         group["blocked"] += int(not assessment["prediction_ready"])
+        group["schedule_confirmed"] += int(assessment["schedule_confirmed"])
+        group["outcome_prediction_ready"] += int(assessment["outcome_prediction_ready"])
+        group["exact_time_ready"] += int(assessment["exact_time_ready"])
         group["blockers"].update(assessment["blockers"])
     competition_rows = [
         {
@@ -293,11 +373,17 @@ def build_prediction_readiness_report(
             "fixtures": values["fixtures"],
             "ready": values["ready"],
             "blocked": values["blocked"],
+            "schedule_confirmed": values["schedule_confirmed"],
+            "outcome_prediction_ready": values["outcome_prediction_ready"],
+            "exact_time_ready": values["exact_time_ready"],
             "blockers": dict(sorted(values["blockers"].items())),
         }
         for competition_id, values in sorted(by_competition.items())
     ]
     ready = sum(assessment["prediction_ready"] for assessment in assessments)
+    schedule_confirmed = sum(assessment["schedule_confirmed"] for assessment in assessments)
+    outcome_ready = sum(assessment["outcome_prediction_ready"] for assessment in assessments)
+    exact_time_ready = sum(assessment["exact_time_ready"] for assessment in assessments)
     generated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     payload = {
         "report_version": REPORT_VERSION,
@@ -307,6 +393,9 @@ def build_prediction_readiness_report(
         "min_historical_matches": min_historical_matches,
         "summary": {
             "fixtures_assessed": len(assessments),
+            "schedule_confirmed": schedule_confirmed,
+            "outcome_prediction_ready": outcome_ready,
+            "exact_time_ready": exact_time_ready,
             "prediction_ready": ready,
             "blocked": len(assessments) - ready,
             "blocker_counts": dict(sorted(blocker_counts.items())),
@@ -360,15 +449,19 @@ def render_readiness_markdown(report: Mapping[str, Any]) -> str:
         "",
         f"- Season: `{report['current_season']}`",
         f"- Fixtures assessed: {summary['fixtures_assessed']}",
-        f"- Prediction ready: {summary['prediction_ready']}",
+        f"- Schedule confirmed: {summary['schedule_confirmed']}",
+        f"- Outcome-prediction ready: {summary['outcome_prediction_ready']}",
+        f"- Exact-time ready: {summary['exact_time_ready']}",
+        f"- Prediction ready (exact time): {summary['prediction_ready']}",
         f"- Blocked: {summary['blocked']}",
         "",
-        "| Competition | Fixtures | Ready | Blocked |",
-        "|---|---:|---:|---:|",
+        "| Competition | Fixtures | Schedule | Outcome | Exact time | Blocked |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
     for row in report["competitions"]:
         lines.append(
-            f"| {row['competition_id']} | {row['fixtures']} | {row['ready']} | {row['blocked']} |"
+            f"| {row['competition_id']} | {row['fixtures']} | {row['schedule_confirmed']} | "
+            f"{row['outcome_prediction_ready']} | {row['exact_time_ready']} | {row['blocked']} |"
         )
     lines.extend(["", "## Most common blockers", "", "| Blocker | Count |", "|---|---:|"])
     for blocker, count in sorted(

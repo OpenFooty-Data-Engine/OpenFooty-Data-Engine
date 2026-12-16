@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from .identity_overlay import load_identity_overlay
+
 PREDICTION_QUEUE_VERSION = "completion-prediction-queue-v1"
 PRIORITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 DATASET_SPECS: dict[str, dict[str, Any]] = {
@@ -104,6 +106,10 @@ def _entity_key(dataset: str, row: Mapping[str, Any]) -> str:
     return ""
 
 
+def _identity_approved(status: object) -> bool:
+    return _clean(status) in {"APPROVED", "evidence_reviewed"}
+
+
 def _identity_state(
     dataset: str,
     row: Mapping[str, Any],
@@ -112,15 +118,15 @@ def _identity_state(
     identity_resolution: Mapping[str, str],
 ) -> tuple[str, str]:
     if dataset == "teams":
-        status = _clean(row.get("identity_status") or identity_resolution.get(_clean(row.get("team_id"))))
-        return ("READY", "") if status == "APPROVED" else ("BLOCKED_BY_DEPENDENCY", "TEAM_IDENTITY_NOT_APPROVED")
+        status = row.get("identity_status") or identity_resolution.get(_clean(row.get("team_id")))
+        return ("READY", "") if _identity_approved(status) else ("BLOCKED_BY_DEPENDENCY", "TEAM_IDENTITY_NOT_APPROVED")
     if dataset in {"team_aliases", "standings", "match_statistics", "team_performance",
                    "player_availability", "tactical_observations", "tactical_assessments"}:
         team_id = _clean(row.get("team_id"))
         if not team_id:
             return "BLOCKED_BY_DEPENDENCY", "TEAM_ID_MISSING"
-        status = _clean(identity_resolution.get(team_id) or row.get("identity_status"))
-        if status != "APPROVED":
+        status = identity_resolution.get(team_id) or row.get("identity_status")
+        if not _identity_approved(status):
             return "BLOCKED_BY_DEPENDENCY", "TEAM_IDENTITY_NOT_APPROVED"
     for dependency in DATASET_SPECS[dataset]["depends_on"]:
         if dependency not in dataset_ids or not dataset_ids[dependency]:
@@ -133,6 +139,7 @@ def build_prediction_completion_queue(
     *,
     generated_at_utc: str | None = None,
     identity_resolution: Mapping[str, str] | None = None,
+    identity_overlay: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic queue for the prediction-critical datasets."""
     if not isinstance(datasets, Mapping):
@@ -199,6 +206,8 @@ def build_prediction_completion_queue(
         "generated_at_utc": generated,
         "items": items,
     }
+    if identity_overlay is not None:
+        queue_body["identity_overlay"] = dict(identity_overlay)
     return {
         **queue_body,
         "summary": {
@@ -235,6 +244,7 @@ def build_prediction_completion_queue_from_store(
     *,
     generated_at_utc: str | None = None,
     identity_resolution: Mapping[str, str] | None = None,
+    identity_registry_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Read every prediction-critical dataset that exists in a CsvStore.
 
@@ -250,8 +260,17 @@ def build_prediction_completion_queue_from_store(
             continue
         if path.exists():
             datasets[name] = store.read(name)
+    overlay = (
+        load_identity_overlay(identity_registry_path)
+        if identity_registry_path is not None
+        else None
+    )
+    resolution = dict(identity_resolution or {})
+    if overlay is not None:
+        resolution.update(overlay["team_resolution"])
     return build_prediction_completion_queue(
         datasets,
         generated_at_utc=generated_at_utc,
-        identity_resolution=identity_resolution,
+        identity_resolution=resolution,
+        identity_overlay=overlay,
     )
