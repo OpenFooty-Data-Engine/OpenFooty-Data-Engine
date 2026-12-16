@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-16T15:11:42.030485Z",
+  "provider": "datasportsapi",
+  "target_season": "2026/2027",
+  "status": "SKIPPED_PROVIDER_POLICY_BLOCKED",
+  "request_budget": {
+    "max_requests": 54,
+    "rate_gap_seconds": 6.1,
+    "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
+    "existing_fixture_qualification_local_cap": 45,
+    "feature_snapshot_local_cap": 54,
+    "squad_teams_per_competition": 2,
+    "combined_qualification_and_feature_budget": 99,
+    "statistics_snapshot_additional_request_budget": 12,
+    "combined_with_statistics_snapshot_budget": 111,
+    "conservative_prior_daily_quota_reference": 100,
+    "current_documented_free_daily_quota": 1000
+  },
+  "source_permission": {},
+  "requests_attempted": 0,
+  "requests_by_endpoint": {
+    "seasons": 0,
+    "standings": 0,
+    "squad": 0
+  },
+  "stop_reason": "ENTITLEMENT_BLOCKED: free_trial_ended_http_402",
+  "season_results": [],
+  "standings_snapshots": [],
+  "squad_snapshots": [],
+  "raw_response_manifest": [],
+  "limitations": [
+    "The squad sample is two teams per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
+    "A null injury field means no injury is listed by this source; it is not proof that a player is fit.",
+    "An empty suspension list is not proof that no suspension exists outside provider coverage.",
+    "Standings and squads are provider observations, not official validation or canonical ingestion.",
+    "No player-to-team impact score, model feature activation, training or prediction is performed."
+  ],
+  "provider_policy": {
+    "schema_version": "provider-decision-v1",
+    "provider": "datasportsapi",
+    "source_id": "datasportsapi",
+    "source_registered": true,
+    "source_enabled": true,
+    "source_status": "QUARANTINE_ONLY",
+    "state": "ENTITLEMENT_BLOCKED",
+    "collection_state": "ENTITLEMENT_BLOCKED",
+    "collection_allowed": false,
+    "quarantine_allowed": false,
+    "canonical_use_allowed": false,
+    "training_allowed": false,
+    "prediction_allowed": false,
+    "reason": "free_trial_ended_http_402",
+    "next_action": "",
+    "static_policy": {
+      "collection_enabled": false,
+      "state": "ENTITLEMENT_BLOCKED",
+      "reason": "free_trial_ended_http_402",
+      "historical_data_retained": true,
+      "replacement_status": "FIELD_LEVEL_REPLACEMENT_REQUIRED"
+    }
+  }
+}
