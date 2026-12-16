@@ -83,34 +83,47 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const cutoff = Date.now() - 72 * 60 * 60 * 1000;
-            const runs = await github.rest.actions.listWorkflowRuns({
-              owner, repo, workflow_id: "collect-football-data.yml",
-              branch: "main", per_page: 30
-            });
-            const run = runs.data.workflow_runs.find(item =>
-              item.status === "completed" &&
-              item.conclusion === "success" &&
-              Date.parse(item.created_at) >= cutoff
-            );
-            if (!run) {
-              core.setOutput("found", "false");
-              core.warning("No successful canonical collection run within 72 hours.");
-              return;
+            const branch = context.ref.replace("refs/heads/", "");
+            const candidates = [];
+            const branches = [...new Set([branch, "main"])];
+            for (const workflow_id of [
+              "collect-football-data.yml",
+              "complete-football-data.yml",
+            ]) {
+              for (const workflow_branch of branches) {
+                const runs = await github.rest.actions.listWorkflowRuns({
+                  owner, repo, workflow_id, branch: workflow_branch, per_page: 30
+                });
+                candidates.push(...runs.data.workflow_runs.filter(item =>
+                  item.status === "completed" &&
+                  item.conclusion === "success" &&
+                  Date.parse(item.created_at) >= cutoff
+                ));
+              }
             }
-            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-              owner, repo, run_id: run.id, per_page: 100
-            });
-            const artifact = artifacts.data.artifacts.find(item =>
-              item.name.startsWith("openfooty-csv-") && !item.expired
-            );
-            if (!artifact) {
+            candidates.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+            let selected = null;
+            for (const candidate of candidates) {
+              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                owner, repo, run_id: candidate.id, per_page: 100
+              });
+              const artifact = artifacts.data.artifacts.find(item =>
+                item.name.startsWith("openfooty-csv-") && !item.expired
+              );
+              if (artifact) {
+                selected = {run: candidate, artifact};
+                break;
+              }
+              core.info(`Skipping run ${candidate.id}: no unexpired openfooty-csv artifact.`);
+            }
+            if (!selected) {
               core.setOutput("found", "false");
-              core.warning(`Run ${run.id} has no openfooty-csv artifact.`);
+              core.warning("No successful run within 72 hours has an openfooty-csv artifact.");
               return;
             }
             core.setOutput("found", "true");
-            core.setOutput("run_id", String(run.id));
-            core.setOutput("artifact_name", artifact.name);
+            core.setOutput("run_id", String(selected.run.id));
+            core.setOutput("artifact_name", selected.artifact.name);
       - name: Download canonical collection snapshot
         if: steps.canonical.outputs.found == 'true'
         uses: actions/download-artifact@v4
@@ -421,6 +434,40 @@ jobs:
           fi
           openfooty evidence-verify "$CANDIDATES" --output data/processed/evidence
 
+      - name: Evaluate policy-authorised promotions
+        if: steps.evidence.outputs.path != '' && steps.canonical_data.outputs.data_dir != ''
+        env:
+          COMPLETION_PROMOTION_ENABLED: ${{ vars.COMPLETION_PROMOTION_ENABLED }}
+        run: |
+          CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
+          if [ -z "$CANDIDATES" ]; then
+            CANDIDATES="data/processed/completion_candidates.json"
+          fi
+          VERIFICATION="$(ls -t data/processed/evidence/evidence_verification_*.json 2>/dev/null | head -1 || true)"
+          if [ ! -s "$CANDIDATES" ]; then
+            echo "No candidates to evaluate; promotion is skipped."
+            exit 0
+          fi
+          MODE=""
+          if [ "${COMPLETION_PROMOTION_ENABLED,,}" = "true" ]; then
+            MODE="--apply"
+          fi
+          openfooty promotion-run "$CANDIDATES" \
+            ${VERIFICATION:+--evidence-verification "$VERIFICATION"} \
+            --queue "${{ steps.evidence.outputs.path }}" \
+            --cutoff-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --data-dir "${{ steps.canonical_data.outputs.data_dir }}" \
+            --promotion-dir data/promotions \
+            --output data/processed \
+            $MODE
+      - name: Publish promotion summary
+        if: always()
+        run: |
+          REPORT="$(ls -t data/processed/completion_promotion_run_*.md 2>/dev/null | head -1 || true)"
+          if [ -s "$REPORT" ]; then
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Report the completeness delta
         if: steps.evidence.outputs.path != ''
         run: |
@@ -455,6 +502,38 @@ jobs:
             --season "$COMPLETION_SEASON" \
             --output data/processed
 
+      - name: Validate promoted canonical snapshot
+        if: steps.canonical_data.outputs.data_dir != ''
+        run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          python - "$DATA_DIR" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError, validate_canonical_fixture_snapshot,
+          )
+          try:
+              report = validate_canonical_fixture_snapshot(sys.argv[1])
+          except (CanonicalSnapshotError, OSError, ValueError) as exc:
+              report = {"valid": False, "status": "INVALID", "reason": str(exc)}
+          report["stage"] = "after_evidence_gated_promotion"
+          Path("data/processed/canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          if not report.get("valid"):
+              raise SystemExit(1)
+          PY
+
+      - name: Upload promoted canonical snapshot
+        if: steps.canonical_data.outputs.data_dir != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-csv-${{ github.run_id }}
+          path: ${{ steps.canonical_data.outputs.data_dir }}/*
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Upload completion artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -478,6 +557,10 @@ jobs:
             data/processed/field_completeness_*.md
             data/processed/prediction_readiness_*.json
             data/processed/prediction_readiness_*.md
+            data/processed/completion_promotion_*.json
+            data/processed/completion_promotion_run_*.json
+            data/processed/completion_promotion_run_*.md
+            data/promotions/
           if-no-files-found: warn
           retention-days: 30
 
@@ -514,7 +597,9 @@ jobs:
             data/processed/field_completeness_*.json \
             data/processed/field_completeness_*.md \
             data/processed/prediction_readiness_*.json \
-            data/processed/prediction_readiness_*.md; do
+            data/processed/prediction_readiness_*.md \
+            data/processed/completion_promotion_run_*.json \
+            data/processed/completion_promotion_run_*.md; do
             if compgen -G "$pattern" > /dev/null; then
               files+=("$pattern")
             fi

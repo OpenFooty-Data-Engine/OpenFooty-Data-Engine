@@ -60,6 +60,7 @@ def build_candidate_record(
             normalized.get("evidence_sha256")
             or envelope.get("evidence_sha256")
         ),
+        "timezone_source": _clean(envelope.get("timezone_source")),
         "model_id": _clean(envelope.get("model_id")),
         "prompt_sha256": _clean(envelope.get("prompt_sha256")),
         "response_sha256": _clean(envelope.get("response_sha256")),

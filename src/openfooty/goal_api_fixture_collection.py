@@ -271,7 +271,14 @@ def collect(api_key: str | None, output_dir: str | Path, *, start_date: date | N
         "scheduled_status_observations": sum(bool(x.get("active_scheduled_candidate")) for x in rows),
         "status_counts": dict(sorted(Counter(str(x.get("status_raw")) for x in rows).items())),
         "incomplete_date_queries": sum(y["status"] != "COMPLETE" for x in report["competitions"] for y in x.get("date_coverage", []))}
-    if client.stopped:
+    credential_status = {
+        "HTTP_401": "BLOCKED_INVALID_CREDENTIAL",
+        "HTTP_403": "BLOCKED_ACCESS_DENIED",
+        "HTTP_429": "BLOCKED_QUOTA_EXHAUSTED",
+    }.get(str(client.stop_reason or ""))
+    if credential_status:
+        report["status"] = credential_status
+    elif client.stopped:
         report["status"] = "STOPPED"
     elif report["summary"]["unresolved_competitions"] or report["summary"]["incomplete_date_queries"]:
         report["status"] = "PARTIAL"

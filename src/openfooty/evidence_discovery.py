@@ -22,6 +22,11 @@ from urllib.request import urlopen
 from .completion_queue import canonical_sha256
 from .evidence_retrieval import _visible_text
 from .evidence_sources import EvidenceSource, load_evidence_sources, sources_for_field
+from .sitemap_discovery import (
+    DEFAULT_MAX_BYTES as SITEMAP_MAX_BYTES,
+    discover_sitemap_urls,
+    read_robots_sitemaps,
+)
 from .website_extraction import (
     USER_AGENT,
     ExtractionError,
@@ -132,27 +137,43 @@ def _date_close(left: str, right: str) -> bool:
     return abs((a - b).days) <= 1
 
 
-def _feed_quote(match: Mapping[str, Any]) -> str:
-    team1 = (match.get("team1") or {}).get("teamName") if isinstance(match.get("team1"), Mapping) else ""
-    team2 = (match.get("team2") or {}).get("teamName") if isinstance(match.get("team2"), Mapping) else ""
-    results = match.get("matchResults") if isinstance(match.get("matchResults"), list) else []
-    final = next(
-        (row for row in results if isinstance(row, Mapping) and row.get("resultTypeKind") == "After90Minutes"),
-        results[-1] if results and isinstance(results[-1], Mapping) else {},
-    )
-    score = ""
-    if isinstance(final, Mapping) and final.get("pointsTeam1") is not None:
-        score = f"result {final.get('pointsTeam1')}-{final.get('pointsTeam2')}"
-    group = (match.get("group") or {}).get("groupName") if isinstance(match.get("group"), Mapping) else ""
-    parts = [
-        f"OpenLigaDB match {match.get('matchID')}: {team1} vs {team2}",
-        f"kickoff_utc {match.get('matchDateTimeUTC') or match.get('matchDateTime')}",
-        f"kickoff_local {match.get('matchDateTime')}",
-        f"round {group}",
-        f"status {'completed' if match.get('matchIsFinished') else 'scheduled'}",
-        score,
-    ]
-    return "; ".join(part for part in parts if part and not part.endswith("None")) + "."
+def _json_object_slice(raw: str, match_id: object) -> str:
+    """Return the exact JSON object text for one feed match, preserving byte fidelity."""
+    marker = re.search(rf'"matchID"\s*:\s*{re.escape(str(match_id))}\b', raw)
+    if marker is None:
+        return ""
+    index = marker.start()
+    start = raw.rfind("{", 0, index)
+    if start < 0:
+        return ""
+    depth = 0
+    in_string = False
+    escaped = False
+    for offset in range(start, len(raw)):
+        char = raw[offset]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return raw[start:offset + 1]
+    return ""
+
+
+def _feed_quote(raw: str, match: Mapping[str, Any]) -> str:
+    # A synthetic summary would not appear verbatim in the archived feed, so
+    # independent quote verification would fail. Quote the provider's exact object.
+    return _json_object_slice(raw, match.get("matchID"))
 
 
 class EvidenceDiscovery:
@@ -189,6 +210,7 @@ class EvidenceDiscovery:
             for source in self.sources
         }
         self._pages: dict[str, Any] = {}
+        self._sitemap_cache: dict[str, dict[str, Any]] = {}
         self._failures: list[dict[str, str]] = []
         self._requests: Counter[str] = Counter()
         self._pages_fetched = 0
@@ -247,35 +269,46 @@ class EvidenceDiscovery:
         return _visible_text(raw, result.content_type or "")
 
     def _sitemap_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
+        cached = self._sitemap_cache.get(source.source_id)
+        if cached is None:
+            entries = list(source.sitemap_urls)
+            entries.extend(read_robots_sitemaps(
+                source.robots_url,
+                allowed_hosts=source.hosts,
+                opener=self.opener,
+            ))
+            remaining = max(0, source.request_budget - self._requests[source.source_id])
+            cached = discover_sitemap_urls(
+                entries,
+                source_id=source.source_id,
+                allowed_hosts=source.hosts,
+                output_dir=self.output_dir,
+                opener=self.opener,
+                robots_checker=lambda url: self._robots_allowed(url, USER_AGENT),
+                max_bytes=SITEMAP_MAX_BYTES,
+                max_sitemaps=remaining,
+                now=self.now,
+            )
+            self._sitemap_cache[source.source_id] = cached
+            self._requests[source.source_id] += int(cached["summary"]["sitemaps_fetched"])
+            for failure in cached["failures"]:
+                self._failures.append({
+                    "source_id": failure["source_id"],
+                    "url": failure["url"],
+                    "reason": f"{failure['status']}: {failure['reason']}",
+                })
         home = _slug(_entity_value(item, "home_team"))
         away = _slug(_entity_value(item, "away_team"))
         date = _entity_value(item, "kickoff_date")
         date_compact = date.replace("-", "")
         candidates: list[str] = []
-        for sitemap_url in source.sitemap_urls:
-            result = self._extract(source, sitemap_url)
-            if result is None:
-                continue
-            text = self._raw_document(result)
-            locations = [html.unescape(match).strip() for match in _LOC.findall(text)]
-            nested = [
-                url for url in locations
-                if url.endswith(".xml") and "sitemap" in url.casefold()
-            ][:2]
-            for url in nested:
-                nested_result = self._extract(source, url)
-                if nested_result is not None:
-                    locations.extend(
-                        html.unescape(match).strip()
-                        for match in _LOC.findall(self._raw_document(nested_result))
-                    )
-            for url in locations:
-                lowered = url.casefold()
-                has_home = bool(home) and home in lowered
-                has_away = bool(away) and away in lowered
-                has_date = bool(date) and (date in lowered or date_compact in lowered)
-                if (has_home and has_away) or ((has_home or has_away) and has_date):
-                    candidates.append(url)
+        for url in cached["urls"]:
+            lowered = url.casefold()
+            has_home = bool(home) and home in lowered
+            has_away = bool(away) and away in lowered
+            has_date = bool(date) and (date in lowered or date_compact in lowered)
+            if (has_home and has_away) or ((has_home or has_away) and has_date):
+                candidates.append(url)
         return candidates
 
     def _rss_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
@@ -386,6 +419,7 @@ class EvidenceDiscovery:
                 continue
             if not isinstance(payload, list):
                 continue
+            raw_text = self._raw_document(result)
             for match in payload:
                 if not isinstance(match, Mapping):
                     continue
@@ -396,7 +430,13 @@ class EvidenceDiscovery:
                 kickoff = _clean(match.get("matchDateTimeUTC") or match.get("matchDateTime"))
                 if date and not _date_close(kickoff, date):
                     continue
-                quote = _feed_quote(match)
+                quote = _feed_quote(raw_text, match)
+                if not quote:
+                    self._failures.append({
+                        "source_id": source.source_id, "url": feed_url,
+                        "reason": "FEED_MATCH_NOT_FOUND_IN_RAW_CONTENT",
+                    })
+                    continue
                 rows.append({
                     "evidence_id": _evidence_id(
                         source.source_id, feed_url, quote, result.payload_sha256

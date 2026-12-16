@@ -1,11 +1,25 @@
 import json
 from io import BytesIO
+
+import pytest
 from urllib.error import HTTPError
 
 from openfooty.datasportsapi_fixture_statistics_snapshots import (
     collect_fixture_statistics,
     load_recent_target_fixtures,
 )
+
+
+@pytest.fixture(autouse=True)
+def _enable_datasportsapi_for_collector_tests(monkeypatch, tmp_path):
+    policy = tmp_path / "provider_policy.json"
+    policy.write_text(json.dumps({
+        "schema_version": "provider-policy-v1",
+        "providers": {
+            "datasportsapi": {"collection_enabled": True, "state": "READY"},
+        },
+    }), encoding="utf-8")
+    monkeypatch.setattr("openfooty.provider_policy.DEFAULT_PATH", policy)
 
 
 class FakeResponse:

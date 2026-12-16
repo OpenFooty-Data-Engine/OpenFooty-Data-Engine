@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from io import BytesIO
 
 import pytest
 
@@ -12,11 +13,11 @@ class _Response:
     def __init__(self, url: str, body: bytes, content_type: str = "text/html"):
         self.status = 200
         self._url = url
-        self._body = body
+        self._body = BytesIO(body)
         self.headers = {"Content-Type": content_type}
 
     def read(self, size: int = -1) -> bytes:
-        return self._body if size < 0 else self._body[:size]
+        return self._body.read(size)
 
     def geturl(self) -> str:
         return self._url
@@ -230,6 +231,8 @@ def test_discovery_reads_registered_json_feed(tmp_path):
     }])
 
     def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
         assert request.full_url == feed
         return _Response(feed, payload.encode("utf-8"), "application/json")
 
@@ -263,3 +266,11 @@ def test_discovery_reads_registered_json_feed(tmp_path):
     assert enriched["evidence_status"] == "FOUND"
     assert enriched["evidence"][0]["source_id"] == "openligadb"
     assert "15:30" in enriched["evidence"][0]["quote"]
+    assert enriched["evidence"][0]["quote"] in payload
+    from openfooty.evidence_retrieval import retrieve_evidence
+
+    verification = retrieve_evidence(
+        feed, enriched["evidence"][0]["quote"], tmp_path / "verification",
+        opener=opener,
+    )
+    assert verification.status == "VERIFIED"

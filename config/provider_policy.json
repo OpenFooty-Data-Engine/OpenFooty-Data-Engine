@@ -1,0 +1,20 @@
+{
+  "schema_version": "provider-policy-v1",
+  "description": "Static provider retirement and collection policy. A provider may be retained for historical audit while its scheduled collection is disabled.",
+  "providers": {
+    "datasportsapi": {
+      "collection_enabled": false,
+      "state": "ENTITLEMENT_BLOCKED",
+      "reason": "free_trial_ended_http_402",
+      "historical_data_retained": true,
+      "replacement_status": "FIELD_LEVEL_REPLACEMENT_REQUIRED"
+    },
+    "api_ninjas": {
+      "collection_enabled": false,
+      "state": "DISABLED_BY_POLICY",
+      "reason": "written_provider_permission_required",
+      "historical_data_retained": true,
+      "replacement_status": "FIELD_LEVEL_REPLACEMENT_REQUIRED"
+    }
+  }
+}

@@ -130,3 +130,19 @@ def test_batch_verification_records_invalid_citations_without_aborting(tmp_path)
         opener=lambda *a, **k: FakeResponse(b"<p>Venue</p>"),
     )
     assert [row["status"] for row in results] == ["INVALID_CITATION", "VERIFIED"]
+
+
+def test_repeated_retrieval_reuses_content_addressed_artifacts(tmp_path):
+    body = b"<p>Venue: Stadium</p>"
+    first = retrieve_evidence(
+        "https://www.premierleague.com/news/1", "Venue: Stadium", tmp_path,
+        opener=lambda *a, **k: FakeResponse(body),
+    )
+    second = retrieve_evidence(
+        "https://www.premierleague.com/news/1", "Venue: Stadium", tmp_path,
+        opener=lambda *a, **k: FakeResponse(body),
+    )
+    assert first.status == second.status == "VERIFIED"
+    assert first.artifact_path == second.artifact_path
+    assert len(list(tmp_path.glob("evidence_*.raw"))) == 1
+    assert len(list(tmp_path.glob("evidence_*.json"))) == 1

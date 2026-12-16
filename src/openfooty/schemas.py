@@ -94,6 +94,7 @@ SCHEMAS = {
         "candidate_id", "dataset", "entity_key", "field_name",
         "current_state", "current_value", "proposed_value",
         "source_url", "retrieved_at_utc", "quoted_evidence", "evidence_sha256",
+        "timezone_source",
         "model_id", "prompt_sha256", "response_sha256", "confidence",
         "validator_outcome", "validator_reason", "reviewer_status",
         "created_at_utc", "record_hash",
