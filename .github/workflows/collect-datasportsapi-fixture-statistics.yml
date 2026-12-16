@@ -99,6 +99,8 @@ jobs:
           print("- Status: " + str(report.get("status")))
           print("- Stop reason: " + str(report.get("stop_reason")))
           print("- Requests attempted: " + str(report.get("requests_attempted")))
+          if report.get("status") in {"BLOCKED_NO_ELIGIBLE_TARGETS", "PROVIDER_ACCESS_BLOCKED", "PROVIDER_ACCESS_FAILED", "PROVIDER_DISCOVERY_FAILED"}:
+              print("::warning::DataSportsAPI statistics produced no coverage: " + str(report.get("status")))
           PY
           fi
           if [ -s data/feature_snapshots/datasportsapi_statistics/report.md ]; then
