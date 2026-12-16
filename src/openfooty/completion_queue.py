@@ -428,7 +428,9 @@ def _map_external_observations(
     return mapped, values, stats
 
 
-def _investigation_order(item: Mapping[str, Any]) -> tuple[int, str, str, str, str]:
+def _investigation_order(
+    item: Mapping[str, Any], today: str
+) -> tuple[int, int, str, str, str, str, str]:
     if item.get("state") == "CONFLICTING":
         priority = 0
     elif item.get("observations"):
@@ -437,9 +439,15 @@ def _investigation_order(item: Mapping[str, Any]) -> tuple[int, str, str, str, s
         priority = 2
     else:
         priority = 3
+    kickoff_date = _clean((item.get("entity") or {}).get("kickoff_date"))[:10]
+    # Future fixtures are the only ones whose completion can still be used for
+    # a pre-kickoff prediction; past fixtures follow for historical backfill.
+    future_rank = 0 if kickoff_date and kickoff_date >= today else 1
     return (
+        future_rank,
         priority,
         _clean(item.get("dataset")),
+        kickoff_date or "9999-12-31",
         _clean(item.get("entity_key")),
         _clean(item.get("field_name")),
         _clean(item.get("state")),
@@ -647,7 +655,9 @@ def build_completion_queue(
     for item in items:
         key = (item["dataset"], item["entity_key"], item["field_name"], item["state"])
         unique.setdefault(key, item)
-    ordered = sorted(unique.values(), key=_investigation_order)
+    generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
+    today = generated[:10]
+    ordered = sorted(unique.values(), key=lambda item: _investigation_order(item, today))
 
     state_counts = Counter(item["state"] for item in ordered)
     dataset_counts = Counter(item["dataset"] for item in ordered)
@@ -655,7 +665,6 @@ def build_completion_queue(
     inference_warnings = Counter(
         item["inference_warning"] for item in ordered if item.get("inference_warning")
     )
-    generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
     queue_sha256 = canonical_sha256({
         "queue_version": QUEUE_VERSION,
         "current_season": current_season,
