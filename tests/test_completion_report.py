@@ -21,8 +21,8 @@ def _queue():
 def _candidates():
     return [
         {"competition_id": "eng-pl", "dataset": "fixtures", "field_name": "venue", "source_id": "", "validator_outcome": "ACCEPT"},
-        {"competition_id": "eng-pl", "dataset": "fixtures", "field_name": "venue", "source_id": "", "validator_outcome": "REJECT"},
-        {"competition_id": "esp-laliga", "dataset": "results", "field_name": "home_score", "source_id": "srcA", "validator_outcome": "ABSTAIN"},
+        {"competition_id": "eng-pl", "dataset": "fixtures", "field_name": "venue", "source_id": "", "validator_outcome": "REJECT", "validator_reason": "QUOTE_DOES_NOT_CONTAIN_VALUE"},
+        {"competition_id": "esp-laliga", "dataset": "results", "field_name": "home_score", "source_id": "srcA", "validator_outcome": "ABSTAIN", "validator_reason": "NO_PUBLISHED_KICKOFF_TIME"},
     ]
 
 
@@ -47,6 +47,9 @@ def test_report_counts_outcomes_by_competition_field_and_provider():
     assert report["summary"]["accepted"] == 1
     assert report["summary"]["rejected"] == 1
     assert report["summary"]["abstained"] == 1
+    assert report["summary"]["abstain_reasons"] == {"NO_PUBLISHED_KICKOFF_TIME": 1}
+    assert report["summary"]["reject_reasons"] == {"QUOTE_DOES_NOT_CONTAIN_VALUE": 1}
+    assert spanish["abstain_reasons"] == {"NO_PUBLISHED_KICKOFF_TIME": 1}
 
 
 def test_report_joins_candidate_rows_to_the_queue_group():
@@ -111,5 +114,7 @@ def test_report_markdown_summary_is_written_and_never_claims_promotion(tmp_path)
     text = path.read_text(encoding="utf-8")
     assert "# AI data completion report" in text
     assert "| eng-pl | fixtures | venue | canonical | 2 | 2 | 1 | 1 | 0 |" in text
+    assert "Abstain reasons: `NO_PUBLISHED_KICKOFF_TIME` 1" in text
+    assert "Reject reasons: `QUOTE_DOES_NOT_CONTAIN_VALUE` 1" in text
     assert "No candidate is promoted" in text
     assert path.name == f"completion_report_{report['report_sha256'][:16]}.md"

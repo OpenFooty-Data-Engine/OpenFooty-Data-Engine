@@ -55,6 +55,8 @@ def build_completion_report(
 
     proposed: Counter[tuple[str, str, str, str]] = Counter()
     outcomes: dict[tuple[str, str, str, str], Counter[str]] = defaultdict(Counter)
+    abstain_reasons: dict[tuple[str, str, str, str], Counter[str]] = defaultdict(Counter)
+    reject_reasons: dict[tuple[str, str, str, str], Counter[str]] = defaultdict(Counter)
     for candidate in candidates:
         if not isinstance(candidate, Mapping):
             continue
@@ -69,6 +71,11 @@ def build_completion_report(
         proposed[key] += 1
         outcome = _clean(candidate.get("validator_outcome")) or "UNKNOWN"
         outcomes[key][outcome] += 1
+        reason = _clean(candidate.get("validator_reason"))
+        if outcome == "ABSTAIN" and reason:
+            abstain_reasons[key][reason] += 1
+        elif outcome == "REJECT" and reason:
+            reject_reasons[key][reason] += 1
 
     rows = []
     for key in sorted(set(before) | set(proposed)):
@@ -86,6 +93,8 @@ def build_completion_report(
             "accepted": accepted,
             "rejected": counts.get("REJECT", 0),
             "abstained": counts.get("ABSTAIN", 0),
+            "abstain_reasons": dict(sorted(abstain_reasons.get(key, Counter()).items())),
+            "reject_reasons": dict(sorted(reject_reasons.get(key, Counter()).items())),
             "accepted_share_of_queued": (
                 round(accepted / queued, 4) if queued else 0.0
             ),
@@ -99,6 +108,13 @@ def build_completion_report(
         "rejected": sum(row["rejected"] for row in rows),
         "abstained": sum(row["abstained"] for row in rows),
     }
+    total_abstain_reasons: Counter[str] = Counter()
+    total_reject_reasons: Counter[str] = Counter()
+    for row in rows:
+        total_abstain_reasons.update(row["abstain_reasons"])
+        total_reject_reasons.update(row["reject_reasons"])
+    totals["abstain_reasons"] = dict(sorted(total_abstain_reasons.items()))
+    totals["reject_reasons"] = dict(sorted(total_reject_reasons.items()))
     generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
     payload = {
         "report_version": REPORT_VERSION,
@@ -138,9 +154,18 @@ def render_completion_report_markdown(report: Mapping[str, Any]) -> str:
         f"- Rejected: {summary.get('rejected', 0)}",
         f"- Abstained: {summary.get('abstained', 0)}",
         "",
+    ]
+    for label, key in (("Abstain", "abstain_reasons"), ("Reject", "reject_reasons")):
+        reasons = summary.get(key) or {}
+        if reasons:
+            lines.append(f"{label} reasons: " + ", ".join(
+                f"`{reason}` {count}" for reason, count in reasons.items()
+            ))
+    lines.extend([
+        "",
         "| Competition | Dataset | Field | Provider | Queued | Proposed | Accepted | Rejected | Abstained |",
         "|---|---|---|---|---:|---:|---:|---:|---:|",
-    ]
+    ])
     for row in report.get("groups", []):
         lines.append(
             "| {competition_id} | {dataset} | {field_name} | {provider} | "
