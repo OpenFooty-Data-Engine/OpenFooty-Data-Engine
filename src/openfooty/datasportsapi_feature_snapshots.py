@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import source_control
 from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
+from .provider_policy import collection_block
 from .provider_state import ProviderStateStore
 
 MAX_REQUESTS = 54
@@ -119,6 +120,19 @@ def collect_feature_snapshots(
             "No player-to-team impact score, model feature activation, training or prediction is performed.",
         ],
     }
+    blocked = collection_block("datasportsapi")
+    if blocked is not None:
+        report["provider_policy"] = blocked
+        report["status"] = "SKIPPED_PROVIDER_POLICY_BLOCKED"
+        report["stop_reason"] = f"{blocked.get('state')}: {blocked.get('reason')}"
+        _json_write(output / "report.json", report)
+        (output / "report.md").write_text(
+            "# DataSportsAPI feature snapshots\n\n"
+            f"Skipped by provider policy: `{report['stop_reason']}`. "
+            "No provider request was sent; historical data remains retained.\n",
+            encoding="utf-8",
+        )
+        return report
     if not api_key:
         report["status"] = "SKIPPED_SECRET_MISSING"
         _json_write(output / "report.json", report)
@@ -301,6 +315,11 @@ def collect_feature_snapshots(
             if "402" in str(client.stop_reason)
             else "PARTIAL_STOPPED"
         )
+        if "402" in str(client.stop_reason) and state_store is not None:
+            state_store.set_state(
+                "datasportsapi", "ENTITLEMENT_BLOCKED",
+                reason="payment_required",
+            )
     elif (report["summary"]["current_seasons_found"] < len(league_ids)
           or report["summary"]["standings_snapshots_observed"] < len(selected_seasons)
           or report["summary"]["squad_teams_observed"] < len(team_targets)):

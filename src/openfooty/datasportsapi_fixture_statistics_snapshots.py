@@ -13,6 +13,7 @@ from urllib.request import urlopen
 from . import source_control
 from .free_tier_provider_qualification import Client
 from .observation_contract import normalize_status
+from .provider_policy import collection_block
 from .provider_state import ProviderStateStore
 
 API_ROOT = "https://api.datasportsapi.com/v2"
@@ -333,6 +334,19 @@ def collect_fixture_statistics(
     report["qualification_provenance"]["generated_at_utc"] = qualification.get("generated_at_utc")
     report["selected_fixtures"] = fixtures
     report["target_selection"] = explain_target_selection(qualification)
+    blocked = collection_block("datasportsapi")
+    if blocked is not None:
+        report["provider_policy"] = blocked
+        report["status"] = "SKIPPED_PROVIDER_POLICY_BLOCKED"
+        report["stop_reason"] = f"{blocked.get('state')}: {blocked.get('reason')}"
+        _json_write(output / "report.json", report)
+        (output / "report.md").write_text(
+            "# DataSportsAPI fixture statistics\n\n"
+            f"Skipped by provider policy: `{report['stop_reason']}`. "
+            "No provider request was sent; historical data remains retained.\n",
+            encoding="utf-8",
+        )
+        return report
     if not api_key:
         report["status"] = "SKIPPED_SECRET_MISSING"
         _json_write(output / "report.json", report)

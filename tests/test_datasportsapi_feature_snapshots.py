@@ -1,9 +1,23 @@
 import json
 from io import BytesIO
+
+import pytest
 from urllib.error import HTTPError
 
 from openfooty.datasportsapi_feature_snapshots import collect_feature_snapshots, load_team_targets
 from openfooty.free_tier_provider_qualification import DATASPORTS_COMPETITION_IDS
+
+
+@pytest.fixture(autouse=True)
+def _enable_datasportsapi_for_collector_tests(monkeypatch, tmp_path):
+    policy = tmp_path / "provider_policy.json"
+    policy.write_text(json.dumps({
+        "schema_version": "provider-policy-v1",
+        "providers": {
+            "datasportsapi": {"collection_enabled": True, "state": "READY"},
+        },
+    }), encoding="utf-8")
+    monkeypatch.setattr("openfooty.provider_policy.DEFAULT_PATH", policy)
 
 
 class FakeResponse:
@@ -228,8 +242,27 @@ def test_http_402_is_reported_as_provider_access_blocked(tmp_path):
         team_targets=[_team("Premier League", 1)],
         opener=opener,
         gap_seconds=0,
+        state_path=tmp_path / "state.jsonl",
     )
 
     assert result["status"] == "PROVIDER_ACCESS_BLOCKED"
     assert result["requests_attempted"] == 1
     assert "402" in str(result["stop_reason"])
+    assert '"state":"ENTITLEMENT_BLOCKED"' in (tmp_path / "state.jsonl").read_text()
+
+
+def test_committed_provider_policy_blocks_datasportsapi(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.setattr(
+        "openfooty.provider_policy.DEFAULT_PATH",
+        Path(__file__).resolve().parents[1] / "config" / "provider_policy.json",
+    )
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", league_ids={"Premier League": "195828"},
+        team_targets=[_team("Premier League", 1)],
+        opener=lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("network used")),
+    )
+    assert result["status"] == "SKIPPED_PROVIDER_POLICY_BLOCKED"
+    assert result["requests_attempted"] == 0
+    assert result["provider_policy"]["state"] == "ENTITLEMENT_BLOCKED"

@@ -421,6 +421,33 @@ jobs:
           fi
           openfooty evidence-verify "$CANDIDATES" --output data/processed/evidence
 
+      - name: Evaluate policy-authorised promotions
+        if: steps.evidence.outputs.path != '' && steps.canonical_data.outputs.data_dir != ''
+        env:
+          COMPLETION_PROMOTION_ENABLED: ${{ vars.COMPLETION_PROMOTION_ENABLED }}
+        run: |
+          CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
+          if [ -z "$CANDIDATES" ]; then
+            CANDIDATES="data/processed/completion_candidates.json"
+          fi
+          VERIFICATION="$(ls -t data/processed/evidence/evidence_verification_*.json 2>/dev/null | head -1 || true)"
+          if [ ! -s "$CANDIDATES" ]; then
+            echo "No candidates to evaluate; promotion is skipped."
+            exit 0
+          fi
+          MODE=""
+          if [ "${COMPLETION_PROMOTION_ENABLED,,}" = "true" ]; then
+            MODE="--apply"
+          fi
+          openfooty promotion-run "$CANDIDATES"             ${VERIFICATION:+--evidence-verification "$VERIFICATION"}             --cutoff-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)"             --data-dir "${{ steps.canonical_data.outputs.data_dir }}"             --promotion-dir data/promotions             --output data/processed             $MODE
+      - name: Publish promotion summary
+        if: always()
+        run: |
+          REPORT="$(ls -t data/processed/completion_promotion_run_*.md 2>/dev/null | head -1 || true)"
+          if [ -s "$REPORT" ]; then
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Report the completeness delta
         if: steps.evidence.outputs.path != ''
         run: |
@@ -478,6 +505,10 @@ jobs:
             data/processed/field_completeness_*.md
             data/processed/prediction_readiness_*.json
             data/processed/prediction_readiness_*.md
+            data/processed/completion_promotion_*.json
+            data/processed/completion_promotion_run_*.json
+            data/processed/completion_promotion_run_*.md
+            data/promotions/
           if-no-files-found: warn
           retention-days: 30
 
@@ -514,7 +545,9 @@ jobs:
             data/processed/field_completeness_*.json \
             data/processed/field_completeness_*.md \
             data/processed/prediction_readiness_*.json \
-            data/processed/prediction_readiness_*.md; do
+            data/processed/prediction_readiness_*.md \
+            data/processed/completion_promotion_run_*.json \
+            data/processed/completion_promotion_run_*.md; do
             if compgen -G "$pattern" > /dev/null; then
               files+=("$pattern")
             fi

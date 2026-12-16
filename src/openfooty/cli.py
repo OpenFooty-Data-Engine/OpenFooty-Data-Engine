@@ -248,6 +248,19 @@ def main() -> None:
     promotion_apply_parser.add_argument("--promotion-dir", default="data/promotions")
     promotion_apply_parser.add_argument("--expected-previous", default="")
 
+    promotion_run_parser = subparsers.add_parser(
+        "promotion-run",
+        help="Evaluate a candidate batch and optionally apply every policy-approved promotion",
+    )
+    promotion_run_parser.add_argument("candidates")
+    promotion_run_parser.add_argument("--evidence-verification")
+    promotion_run_parser.add_argument("--cutoff-utc", required=True)
+    promotion_run_parser.add_argument("--data-dir", default="data/processed")
+    promotion_run_parser.add_argument("--promotion-dir", default="data/promotions")
+    promotion_run_parser.add_argument("--output", default="data/processed")
+    promotion_run_parser.add_argument("--max-promotions", type=int)
+    promotion_run_parser.add_argument("--apply", action="store_true")
+
     promotion_rollback_parser = subparsers.add_parser(
         "promotion-rollback",
         help="Restore the previous canonical value recorded in a promotion audit",
@@ -1168,6 +1181,28 @@ def main() -> None:
             expected_previous=args.expected_previous,
         )
         print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "promotion-run":
+        from .completion_promotion_controller import run_completion_promotions
+        from .csv_store import CsvStore
+
+        payload = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+        candidates = payload.get("candidates", payload) if isinstance(payload, dict) else payload
+        verification = (
+            json.loads(Path(args.evidence_verification).read_text(encoding="utf-8"))
+            if args.evidence_verification else None
+        )
+        report = run_completion_promotions(
+            list(candidates or []),
+            verification,
+            CsvStore(args.data_dir),
+            cutoff_utc=args.cutoff_utc,
+            promotion_dir=args.promotion_dir,
+            decision_dir=args.output,
+            output_dir=args.output,
+            apply=args.apply,
+            max_promotions=args.max_promotions,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
     elif args.command == "promotion-rollback":
         from .completion_promotion_controller import rollback_completion_promotion
         from .csv_store import CsvStore

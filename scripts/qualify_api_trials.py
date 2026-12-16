@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from openfooty.provider_policy import ProviderPolicyBlocked, require_collection_allowed
 from openfooty.provider_api_trials import (
     APIFootballClient,
     APINinjasClient,
@@ -36,6 +37,14 @@ def _api_ninjas_probe(
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
+    try:
+        require_collection_allowed("api_ninjas")
+    except ProviderPolicyBlocked as exc:
+        return {
+            "status": "skipped_provider_policy_blocked",
+            "requests_attempted": 0,
+            "provider_policy": exc.record,
+        }
     leagues = (
         tuple(APINinjasClient.TARGET_COMPETITIONS)
         if competition_codes is None else tuple(competition_codes)

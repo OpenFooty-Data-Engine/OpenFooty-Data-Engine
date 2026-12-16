@@ -117,8 +117,9 @@ def _write_artifact(output: Path, digest: str, raw: bytes, result: EvidenceResul
         raw_path.write_bytes(raw)
     json_path = output / f"evidence_{digest}.json"
     payload = json.dumps(result.as_dict(), indent=2, sort_keys=True) + "\n"
-    if json_path.exists() and json_path.read_text(encoding="utf-8") != payload:
-        raise EvidenceRetrievalError(f"Refusing to overwrite different evidence metadata: {json_path}")
+    # The raw bytes are immutable and content-addressed. A later fetch of the
+    # same bytes legitimately has a different timestamp; keep the first metadata
+    # record and return the shared artifact instead of failing the candidate.
     if not json_path.exists():
         json_path.write_text(payload, encoding="utf-8")
     return str(raw_path)

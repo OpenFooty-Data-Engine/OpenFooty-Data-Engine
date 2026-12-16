@@ -81,7 +81,7 @@ def test_http_429_stops_without_retry(tmp_path):
         return RateLimited({"error":"rate limited"})
     result=collect("key",tmp_path/"out",start_date=date(2026,12,1),days=1,
         targets_path=target_file(tmp_path/"targets.toml"),opener=opener,sleep=lambda _:None)
-    assert result["status"]=="STOPPED" and result["stop_reason"]=="HTTP_429"
+    assert result["status"]=="BLOCKED_QUOTA_EXHAUSTED" and result["stop_reason"]=="HTTP_429"
     assert result["requests_attempted"]==1 and len(calls)==1
 
 def test_request_cap_is_enforced(tmp_path):

@@ -142,3 +142,69 @@ def test_unverified_evidence_is_blocked(tmp_path):
     )
     assert decision["status"] == "BLOCKED"
     assert "EVIDENCE_NOT_INDEPENDENTLY_VERIFIED" in decision["blockers"]
+
+
+def test_batch_runner_dry_run_does_not_write_and_apply_is_atomic(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate()
+    verification = {
+        "verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "entity_key": candidate["entity_key"],
+            "field_name": candidate["field_name"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }],
+    }
+    dry = run_completion_promotions(
+        [candidate], verification, store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert dry["mode"] == "DRY_RUN"
+    assert dry["counts"]["PROMOTABLE"] == 1
+    assert dry["promoted"] == 0
+    assert store.read("fixtures")[0]["kickoff_timezone"] == ""
+
+    applied = run_completion_promotions(
+        [candidate], verification, store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:05:00Z",
+        apply=True,
+    )
+    assert applied["promoted"] == 1
+    assert store.read("fixtures")[0]["kickoff_timezone"] == "Europe/London"
+    assert (tmp_path / "out" / f"completion_promotion_run_{applied['report_sha256'][:16]}.md").exists()
+
+
+def test_batch_runner_blocks_unverified_candidate(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate()
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "QUOTE_NOT_FOUND"},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+        apply=True,
+    )
+    assert report["counts"]["BLOCKED"] == 1
+    assert report["promoted"] == 0
+    assert "EVIDENCE_NOT_INDEPENDENTLY_VERIFIED" in report["results"][0]["blockers"]

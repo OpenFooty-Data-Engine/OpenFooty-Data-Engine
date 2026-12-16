@@ -393,3 +393,130 @@ def rollback_completion_promotion(
         "rollback_audit_path": str(rollback_path),
         "restored_value": rollback["restored_value"],
     }
+
+
+def run_completion_promotions(
+    candidates: list[Mapping[str, Any]],
+    evidence_verification: Mapping[str, Any] | None,
+    store: CsvStore,
+    *,
+    cutoff_utc: str,
+    promotion_dir: str | Path,
+    decision_dir: str | Path,
+    output_dir: str | Path,
+    now_utc: str | None = None,
+    apply: bool = False,
+    max_promotions: int | None = None,
+) -> dict[str, Any]:
+    """Evaluate a candidate batch and optionally apply every PROMOTION_READY result."""
+    from .completion_promotion import record_promotion_decision
+
+    verification_rows = (
+        evidence_verification.get("verifications")
+        if isinstance(evidence_verification, Mapping)
+        else None
+    )
+    verifications: dict[str, Mapping[str, Any]] = {}
+    for row in verification_rows or []:
+        if isinstance(row, Mapping) and row.get("candidate_id"):
+            verifications[str(row["candidate_id"])] = row.get("verification") or {}
+    results: list[dict[str, Any]] = []
+    promoted = 0
+    for candidate in candidates:
+        if not isinstance(candidate, Mapping):
+            continue
+        candidate_id = str(candidate.get("candidate_id") or "")
+        verification = verifications.get(candidate_id)
+        try:
+            decision = evaluate_completion_promotion(
+                candidate,
+                cutoff_utc=cutoff_utc,
+                evidence_verification=verification,
+                corroboration_count=int(candidate.get("corroboration_count") or 0),
+                now_utc=now_utc,
+            )
+        except (PromotionControllerError, ValueError) as exc:
+            results.append({
+                "candidate_id": candidate_id,
+                "status": "BLOCKED",
+                "stage": REJECTED,
+                "reason": str(exc),
+            })
+            continue
+        decision_path = record_promotion_decision(decision, decision_dir)
+        row = {
+            "candidate_id": candidate_id,
+            "entity_key": str(candidate.get("entity_key") or ""),
+            "field_name": str(candidate.get("field_name") or ""),
+            "status": decision["status"],
+            "stage": decision["stage"],
+            "blockers": list(decision.get("blockers") or []),
+            "decision_path": str(decision_path),
+            "applied": False,
+        }
+        if (
+            apply
+            and decision["status"] == "PROMOTABLE"
+            and (max_promotions is None or promoted < max_promotions)
+        ):
+            applied = apply_completion_promotion(
+                decision,
+                candidate,
+                store,
+                promotion_dir=promotion_dir,
+                expected_previous=str(candidate.get("current_value") or ""),
+                now_utc=now_utc,
+            )
+            row["applied"] = applied.get("status") == PROMOTED
+            row["apply_status"] = applied.get("status")
+            row["promotion_id"] = applied.get("promotion_id")
+            row["audit_path"] = applied.get("audit_path")
+            row["reason"] = applied.get("reason", "")
+            if row["applied"]:
+                promoted += 1
+        elif decision["status"] == "PROMOTABLE":
+            row["reason"] = "DRY_RUN" if not apply else "PROMOTION_LIMIT_REACHED"
+        results.append(row)
+
+    counts = {
+        status: sum(1 for row in results if row.get("status") == status)
+        for status in ("PROMOTABLE", "NEEDS_APPROVAL", "BLOCKED")
+    }
+    report = {
+        "schema_version": PROMOTION_CONTROLLER_VERSION,
+        "generated_at_utc": _iso(_utc(now_utc)),
+        "cutoff_utc": cutoff_utc,
+        "mode": "APPLY" if apply else "DRY_RUN",
+        "candidate_count": len(results),
+        "counts": counts,
+        "promoted": promoted,
+        "results": results,
+    }
+    body = json.dumps(report, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    report["report_sha256"] = digest
+    directory = Path(output_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"completion_promotion_run_{digest[:16]}.json"
+    path.write_text(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = [
+        "# Policy-authorised completion promotion", "",
+        f"- Mode: **{report['mode']}**",
+        f"- Candidates: {report['candidate_count']}",
+        f"- Promotion-ready: {counts['PROMOTABLE']}",
+        f"- Held for review: {counts['NEEDS_APPROVAL']}",
+        f"- Blocked: {counts['BLOCKED']}",
+        f"- Applied: {promoted}", "",
+        "| Candidate | Field | Status | Blockers | Applied |",
+        "|---|---|---|---|---|",
+    ]
+    for row in results:
+        lines.append(
+            f"| {row['candidate_id'][:12]} | {row['field_name']} | {row['status']} | "
+            f"{', '.join(row['blockers']) or '-'} | {row['applied']} |"
+        )
+    (directory / f"completion_promotion_run_{digest[:16]}.md").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8"
+    )
+    report["report_path"] = str(path)
+    return report
