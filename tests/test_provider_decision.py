@@ -50,11 +50,14 @@ def test_goal_api_is_quarantine_only_not_canonical():
     assert decision["prediction_allowed"] is False
 
 
-def test_require_provider_operation_fails_closed_before_network():
+def test_require_provider_operation_blocks_api_ninjas_collection_but_allows_quarantine():
     with pytest.raises(ProviderPolicyBlocked) as error:
         require_provider_operation("api_ninjas", "collection")
 
-    assert error.value.status == "DISABLED_BY_POLICY"
+    assert error.value.status == "SOURCE_POLICY_BLOCKED"
+
+    decision = require_provider_operation("api_ninjas", "quarantine_collection")
+    assert decision["quarantine_allowed"] is True
 
 
 def test_require_provider_operation_allows_goal_api_quarantine_only():

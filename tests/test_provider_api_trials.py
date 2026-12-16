@@ -46,13 +46,11 @@ def _allow_api_ninjas_for_adapter_tests(monkeypatch, tmp_path):
     monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", controls_path)
 
 
-def test_api_ninjas_is_blocked_by_the_committed_policy():
-    with pytest.raises(ProviderPolicyBlocked) as error:
-        require_collection_allowed(
-            "api-ninjas",
-            path=Path(__file__).resolve().parents[1] / "config" / "provider_policy.json",
-        )
-    assert error.value.status == "DISABLED_BY_POLICY"
+def test_api_ninjas_is_enabled_by_the_committed_policy():
+    require_collection_allowed(
+        "api-ninjas",
+        path=Path(__file__).resolve().parents[1] / "config" / "provider_policy.json",
+    )
 
 
 class FakeResponse:
