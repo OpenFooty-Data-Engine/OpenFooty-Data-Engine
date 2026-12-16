@@ -13,7 +13,7 @@ from urllib.request import urlopen
 from . import source_control
 from .free_tier_provider_qualification import Client
 from .observation_contract import normalize_status
-from .provider_policy import collection_block
+from .provider_policy import provider_decision
 from .provider_state import ProviderStateStore
 
 API_ROOT = "https://api.datasportsapi.com/v2"
@@ -334,11 +334,11 @@ def collect_fixture_statistics(
     report["qualification_provenance"]["generated_at_utc"] = qualification.get("generated_at_utc")
     report["selected_fixtures"] = fixtures
     report["target_selection"] = explain_target_selection(qualification)
-    blocked = collection_block("datasportsapi")
-    if blocked is not None:
-        report["provider_policy"] = blocked
+    decision = provider_decision("datasportsapi")
+    if not decision["quarantine_allowed"]:
+        report["provider_policy"] = decision
         report["status"] = "SKIPPED_PROVIDER_POLICY_BLOCKED"
-        report["stop_reason"] = f"{blocked.get('state')}: {blocked.get('reason')}"
+        report["stop_reason"] = f"{decision['state']}: {decision['reason']}"
         _json_write(output / "report.json", report)
         (output / "report.md").write_text(
             "# DataSportsAPI fixture statistics\n\n"
@@ -353,7 +353,7 @@ def collect_fixture_statistics(
         (output / "report.md").write_text("# DataSportsAPI fixture statistics\n\nSkipped: API secret missing; no provider calls sent.\n", encoding="utf-8")
         return report
     try:
-        source_control.require_source_enabled("datasportsapi")
+        source_control.require_source_operation("datasportsapi", "quarantine_collection")
         report["source_permission"] = source_control.source_permission_snapshot("datasportsapi")
     except source_control.SourceControlError as exc:
         report["status"] = "SKIPPED_SOURCE_SWITCH_OFF"

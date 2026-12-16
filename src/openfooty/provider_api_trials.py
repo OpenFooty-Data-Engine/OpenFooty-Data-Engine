@@ -19,7 +19,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from .provider_policy import require_collection_allowed
+from .provider_policy import require_provider_operation
 
 
 class ProviderAPIError(RuntimeError):
@@ -206,7 +206,7 @@ class APINinjasClient(_JSONClient):
     PROJECT_TARGET_COMPETITIONS = tuple(PROJECT_COMPETITION_CODES.values())
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
-        require_collection_allowed(self.provider)
+        require_provider_operation(self.provider, "collection")
         key = api_key or os.getenv("API_NINJAS_API_KEY")
         super().__init__(
             api_key=key or "",
