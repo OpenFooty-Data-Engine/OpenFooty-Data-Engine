@@ -115,6 +115,14 @@ def main() -> None:
         help="Mark fixtures completed when a final canonical result exists",
     )
     reconcile_status_parser.add_argument("--data-dir", default="data/processed")
+
+    backfill_kickoff_parser = subparsers.add_parser(
+        "backfill-kickoff-time",
+        help="Fill missing local kickoff clocks from unique provider UTC observations",
+    )
+    backfill_kickoff_parser.add_argument("--data-dir", default="data/processed")
+    backfill_kickoff_parser.add_argument("--output", default="data/processed")
+    backfill_kickoff_parser.add_argument("--dry-run", action="store_true")
     reconcile_status_parser.add_argument("--output", default="data/processed")
 
     api_parser = subparsers.add_parser(
@@ -733,6 +741,14 @@ def main() -> None:
         report_path.write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
+        print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
+    elif args.command == "backfill-kickoff-time":
+        from .csv_store import CsvStore
+        from .kickoff_time_backfill import backfill_kickoff_times, write_backfill_report
+
+        store = CsvStore(args.data_dir)
+        report = backfill_kickoff_times(store, dry_run=args.dry_run)
+        report_path = write_backfill_report(report, args.output)
         print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "derive-performance":
         from .csv_store import CsvStore

@@ -1,0 +1,141 @@
+import json
+from pathlib import Path
+
+from openfooty.csv_store import CsvStore
+from openfooty.kickoff_time_backfill import backfill_kickoff_times
+
+
+def _store(tmp_path: Path, *, local: str = "") -> CsvStore:
+    store = CsvStore(tmp_path)
+    store.write_many_atomic(
+        {
+            "teams": [
+                {"team_id": "t1", "name": "FC Barcelona", "country": "Spain"},
+                {"team_id": "t2", "name": "Real Sociedad", "country": "Spain"},
+            ],
+            "fixtures": [
+                {
+                    "fixture_id": "f1",
+                    "competition_id": "es-laliga",
+                    "season_id": "es-laliga:2026-27",
+                    "home_team_id": "t1",
+                    "away_team_id": "t2",
+                    "kickoff_date": "2026-12-20",
+                    "kickoff_time_local": local,
+                    "kickoff_timezone": "Europe/Madrid",
+                    "status": "scheduled",
+                }
+            ],
+        }
+    )
+    return store
+
+
+def _observation(
+    store: CsvStore,
+    *,
+    source_id: str = "goal-api",
+    kickoff_utc: str = "2026-12-20T19:00:00Z",
+    kickoff_date: str = "2026-12-20",
+) -> None:
+    base = {
+        "dataset": "fixtures",
+        "entity_key": f"esp-la-liga|{kickoff_date}|barcelona|real sociedad",
+        "source_id": source_id,
+        "source_url": "https://goal-api.com/documentation",
+        "retrieved_at_utc": "2026-12-16T00:00:00Z",
+    }
+    rows = [
+        {**base, "field_name": "competition_id", "observed_value": "esp-la-liga"},
+        {**base, "field_name": "home_team", "observed_value": "Barcelona"},
+        {**base, "field_name": "away_team", "observed_value": "Real Sociedad"},
+        {**base, "field_name": "kickoff_date", "observed_value": kickoff_date},
+        {**base, "field_name": "kickoff_utc", "observed_value": kickoff_utc},
+    ]
+    existing = store.read("source_observations")
+    store.write("source_observations", [*existing, *rows])
+
+
+def _aliases(tmp_path: Path) -> Path:
+    path = tmp_path / "aliases.json"
+    path.write_text(
+        json.dumps(
+            {
+                "aliases": [
+                    {"provider_name": "Barcelona", "canonical_display_name": "FC Barcelona"},
+                    {"provider_name": "Real Sociedad", "canonical_display_name": "Real Sociedad"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    return path
+
+
+def test_backfill_fills_local_from_unique_utc(tmp_path):
+    store = _store(tmp_path)
+    _observation(store)
+
+    report = backfill_kickoff_times(
+        store, aliases_path=_aliases(tmp_path), generated_at_utc="2026-12-16T00:00:00Z"
+    )
+
+    assert report["summary"]["filled"] == 1
+    fixture = store.read("fixtures")[0]
+    assert fixture["kickoff_time_local"] == "20:00"
+    assert report["filled"][0]["sources"] == ["goal-api"]
+
+
+def test_backfill_skips_conflicting_utc(tmp_path):
+    store = _store(tmp_path)
+    _observation(store, source_id="goal-api", kickoff_utc="2026-12-20T19:00:00Z")
+    _observation(store, source_id="other-provider", kickoff_utc="2026-12-20T20:00:00Z")
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 0
+    assert report["summary"]["skipped_conflicting_utc"] == 1
+    assert store.read("fixtures")[0]["kickoff_time_local"] == ""
+
+
+def test_backfill_skips_ambiguous_dst_clock(tmp_path):
+    store = _store(tmp_path)
+    fixture = store.read("fixtures")[0]
+    fixture["kickoff_date"] = "2026-10-25"
+    store.write("fixtures", [fixture])
+    _observation(store, kickoff_utc="2026-10-25T00:30:00Z", kickoff_date="2026-10-25")
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 0
+    assert report["summary"]["skipped_ambiguous_local_time"] == 1
+
+
+def test_backfill_skips_utc_that_moves_to_another_local_date(tmp_path):
+    store = _store(tmp_path)
+    _observation(store, kickoff_utc="2026-12-19T20:00:00Z")
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 0
+    assert report["summary"]["skipped_date_mismatch"] == 1
+
+
+def test_backfill_does_not_overwrite_existing_local_clock(tmp_path):
+    store = _store(tmp_path, local="21:00")
+    _observation(store)
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 0
+    assert store.read("fixtures")[0]["kickoff_time_local"] == "21:00"
+
+
+def test_canonical_collector_ingests_goal_before_backfilling():
+    workflow = Path(".github/workflows/collect-football-data.yml").read_text(encoding="utf-8")
+
+    assert "actions: read" in workflow
+    assert workflow.index("Ingest GOAL API quarantine observations") < workflow.index(
+        "Backfill local kickoff clocks from provider UTC"
+    )
+    assert "openfooty backfill-kickoff-time --data-dir data/processed" in workflow
