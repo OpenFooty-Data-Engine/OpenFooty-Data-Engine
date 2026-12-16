@@ -234,3 +234,32 @@ def test_stale_known_fixture_conflicts_are_excluded(tmp_path):
     ])
     items = _items(build_completion_queue(store))
     assert ("fixtures", "f_old", "status") not in items
+
+
+def test_future_fixtures_are_ordered_before_past_fixtures(tmp_path):
+    store = _store(tmp_path)
+    store.write("fixtures", [
+        {
+            "fixture_id": "past",
+            "competition_id": "eng-pl",
+            "season_id": "eng-pl:2026-27",
+            "kickoff_date": "2026-01-01",
+            "kickoff_time_local": "15:00",
+            "status": "scheduled",
+        },
+        {
+            "fixture_id": "future",
+            "competition_id": "eng-pl",
+            "season_id": "eng-pl:2026-27",
+            "kickoff_date": "2026-12-20",
+            "kickoff_time_local": "15:00",
+            "status": "scheduled",
+        },
+    ])
+    queue = build_completion_queue(
+        store, generated_at_utc="2026-12-13T00:00:00Z"
+    )
+    fixture_order = [
+        item["entity_key"] for item in queue["items"] if item["dataset"] == "fixtures"
+    ]
+    assert fixture_order.index("future") < fixture_order.index("past")
