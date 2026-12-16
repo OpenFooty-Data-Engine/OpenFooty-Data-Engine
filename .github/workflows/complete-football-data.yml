@@ -9,7 +9,7 @@ on:
       max_items:
         description: Maximum queue items to investigate in this run
         required: false
-        default: "20"
+        default: "5"
       season:
         description: Season used to build the completion queue
         required: false
@@ -29,6 +29,7 @@ env:
   # The owner variable wins. The committed fallback prevents a silent empty
   # allowlist from turning the scheduled investigation into a no-op.
   GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.8-flash' }}
+  GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
   COMPLETION_MAX_REQUESTS: "20"
   COMPLETION_MAX_TOKENS: "20000"
 
@@ -255,10 +256,11 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.queue.outputs.path }}
-          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '20' }}
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}
         run: |
           python - <<'PY'
           import json, os
+          from collections import Counter
           from pathlib import Path
           from openfooty_agents.execution.completion_worker import (
               DEFAULT_AGGREGATOR_HOSTS, DEFAULT_ALLOWED_HOSTS,
@@ -269,7 +271,7 @@ jobs:
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
 
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
-          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "20"))
+          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "5"))
           items = list(queue.get("items", []))[:limit]
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
@@ -299,7 +301,26 @@ jobs:
           )
           result["queue_sha256"] = queue.get("queue_sha256")
           write_worker_artifacts(result, "data/processed")
-          print(json.dumps(result["summary"], indent=2, sort_keys=True))
+          errors = list(result.get("errors") or [])
+          error_counts = dict(sorted(Counter(str(row.get("error") or "unknown") for row in errors).items()))
+          diagnostics = {
+              "summary": result["summary"],
+              "error_counts": error_counts,
+              "errors": errors,
+          }
+          Path("data/processed/completion_worker_errors.json").write_text(
+              json.dumps(diagnostics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(diagnostics, indent=2, sort_keys=True))
+          if (
+              errors
+              and result["summary"]["processed"] == len(errors)
+              and result["summary"]["accepted"] == 0
+          ):
+              raise SystemExit(
+                  "Provider-wide investigation failure: every processed item raised "
+                  + ", ".join(error_counts)
+              )
           PY
 
       - name: Validate candidates against the evidence contract
@@ -352,6 +373,7 @@ jobs:
             data/processed/completion_candidates.json
             data/processed/completion_candidates_*.json
             data/processed/completion_candidates.csv
+            data/processed/completion_worker_errors.json
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
             data/processed/completion_configuration.json
