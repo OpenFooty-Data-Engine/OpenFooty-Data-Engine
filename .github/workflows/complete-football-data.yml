@@ -251,8 +251,68 @@ jobs:
               raise SystemExit(1)
           PY
 
-      - name: Investigate queued fields with grounded Gemini
+      - name: Probe Gemini grounding entitlement
+        id: grounding_probe
         if: steps.gemini_preflight.outputs.status == 'READY'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/openfooty-agents
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from openfooty_agents.providers.gemini_model_router import (
+              QuotaLedger, generate_gemini_with_model_fallback,
+          )
+          from openfooty_agents.providers.http_adapters import ProviderError
+
+          models = [item.strip() for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",") if item.strip()]
+          model_id = os.environ.get("GEMINI_MODEL", "").strip() or (models[0] if models else "gemini-3.5-flash-lite")
+          ledger = QuotaLedger("data/cache/gemini_quota_ledger.json")
+          try:
+              response = generate_gemini_with_model_fallback(
+                  "completion_investigation",
+                  'Return exactly one JSON object: {"status":"ok"}',
+                  ledger=ledger,
+                  timeout_seconds=30,
+                  max_tokens=16,
+                  response_mime_type="application/json",
+                  grounding=True,
+                  preferred_model=model_id,
+              )
+              payload = {
+                  "status": "READY",
+                  "model": getattr(response, "model", model_id),
+                  "grounding_requested": True,
+              }
+              status = "READY"
+          except ProviderError as exc:
+              kind = exc.kind.value
+              status = (
+                  "BLOCKED_GROUNDING_QUOTA"
+                  if kind in ("quota_exhausted", "cooldown")
+                  else f"BLOCKED_PROVIDER_{kind.upper()}"
+              )
+              payload = {
+                  "status": status,
+                  "reason": f"provider_{kind}",
+                  "status_code": exc.status_code,
+                  "retry_after_seconds": exc.retry_after_seconds,
+                  "model": model_id,
+                  "grounding_requested": True,
+              }
+          Path("data/processed").mkdir(parents=True, exist_ok=True)
+          Path("data/processed/completion_grounding_probe.json").write_text(
+              json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(payload, indent=2, sort_keys=True))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"status={status}\n")
+          if status != "READY":
+              raise SystemExit(1)
+          PY
+
+      - name: Investigate queued fields with grounded Gemini
+        if: steps.gemini_preflight.outputs.status == 'READY' && steps.grounding_probe.outputs.status == 'READY'
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.queue.outputs.path }}
@@ -374,6 +434,7 @@ jobs:
             data/processed/completion_candidates_*.json
             data/processed/completion_candidates.csv
             data/processed/completion_worker_errors.json
+            data/processed/completion_grounding_probe.json
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
             data/processed/completion_configuration.json
