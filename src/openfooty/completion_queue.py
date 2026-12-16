@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -71,6 +71,13 @@ def _is_current(value: object, aliases: set[str]) -> bool:
 
 def _clean(value: object) -> str:
     return str(value or "").strip()
+
+
+def _canonical_field_value(row: Mapping[str, Any], field_name: str) -> str:
+    value = _clean(row.get(field_name))
+    if field_name in {"status", "result_status"} and name_key(value) == "unknown":
+        return ""
+    return value
 
 
 def _current_season_ids(seasons: Iterable[Mapping[str, str]], aliases: set[str]) -> set[str]:
@@ -155,7 +162,7 @@ def _conflict_items(
     grouped: dict[tuple[str, str, str], dict[str, Any]] = defaultdict(
         lambda: {
             "values": set(), "sources": set(), "competitions": set(),
-            "seasons": set(), "observations": [],
+            "seasons": set(), "observations": [], "fixture": {},
         }
     )
     for row in observations:
@@ -172,6 +179,8 @@ def _conflict_items(
         value = _clean(row.get("observed_value"))
         if not value:
             continue
+        if field_name in {"status", "result_status"} and name_key(value) == "unknown":
+            continue
         entity_key = _clean(row.get("entity_key"))
         if not entity_key:
             continue
@@ -184,6 +193,7 @@ def _conflict_items(
             continue
         fixture = fixtures_by_id.get(entity_key, {})
         group = grouped[(dataset, entity_key, field_name)]
+        group["fixture"] = fixture
         group["values"].add(value)
         source = _clean(row.get("source_id"))
         if source:
@@ -215,7 +225,7 @@ def _conflict_items(
             source_id=",".join(sorted(group["sources"])),
             observed_values=tuple(sorted(group["values"])),
             observations=tuple(group["observations"]),
-            entity=_fixture_context(fixture, teams),
+            entity=_fixture_context(group["fixture"], teams),
         ))
     return items
 
@@ -244,7 +254,11 @@ def _fixture_match_index(
     store: CsvStore,
     fixtures: Iterable[Mapping[str, str]],
     aliases: Mapping[str, str],
-) -> tuple[dict[tuple[str, str, str, str], str], dict[tuple[str, str, str], str | None]]:
+) -> tuple[
+    dict[tuple[str, str, str, str], str],
+    dict[tuple[str, str, str], str | None],
+    dict[tuple[str, str], list[tuple[str, str]]],
+]:
     teams = {
         _clean(row.get("team_id")): name_key(row.get("name"))
         for row in store.read("teams")
@@ -252,12 +266,15 @@ def _fixture_match_index(
     }
     with_competition: dict[tuple[str, str, str, str], str] = {}
     without_competition: dict[tuple[str, str, str], str | None] = {}
+    by_teams: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
     for fixture in fixtures:
         fixture_id = _clean(fixture.get("fixture_id"))
         if not fixture_id:
             continue
         home = teams.get(_clean(fixture.get("home_team_id")), "")
         away = teams.get(_clean(fixture.get("away_team_id")), "")
+        home = aliases.get(home, home)
+        away = aliases.get(away, away)
         date_value = _clean(fixture.get("kickoff_date"))[:10]
         if not (home and away and date_value):
             continue
@@ -268,7 +285,30 @@ def _fixture_match_index(
             without_competition[key] = None
         else:
             without_competition[key] = fixture_id
-    return with_competition, without_competition
+        by_teams[(home, away)].append((date_value, fixture_id))
+    return with_competition, without_competition, by_teams
+
+
+def _adjacent_fixture_match(
+    by_teams: Mapping[tuple[str, str], list[tuple[str, str]]],
+    date_value: str,
+    home: str,
+    away: str,
+) -> str | None:
+    """Return a unique fixture one day either side of the provider date."""
+    try:
+        provider_date = date.fromisoformat(date_value)
+    except ValueError:
+        return None
+    candidates = []
+    for fixture_date, fixture_id in by_teams.get((home, away), []):
+        try:
+            delta = abs((date.fromisoformat(fixture_date) - provider_date).days)
+        except ValueError:
+            continue
+        if delta == 1:
+            candidates.append(fixture_id)
+    return candidates[0] if len(candidates) == 1 else None
 
 
 def _map_external_observations(
@@ -284,7 +324,9 @@ def _map_external_observations(
     kickoff date and normalized team names. It is a reconciliation aid, not an
     approved canonical identity and never a promotion decision.
     """
-    with_competition, without_competition = _fixture_match_index(store, fixtures, aliases)
+    with_competition, without_competition, by_teams = _fixture_match_index(
+        store, fixtures, aliases
+    )
     fixtures_by_id = {_clean(row.get("fixture_id")): row for row in fixtures}
     mapped: list[dict[str, str]] = []
     values: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
@@ -297,6 +339,7 @@ def _map_external_observations(
         "missing_identity": 0,
         "missing_source_url": 0,
         "missing_retrieved_at_utc": 0,
+        "date_shifted": 0,
     }
     for observation in observations:
         stats["external_observations"] += 1
@@ -316,6 +359,10 @@ def _map_external_observations(
         fixture_id = with_competition.get((competition, date_value, home, away))
         if fixture_id is None:
             fixture_id = without_competition.get((date_value, home, away))
+        if fixture_id is None:
+            fixture_id = _adjacent_fixture_match(by_teams, date_value, home, away)
+            if fixture_id is not None:
+                stats["date_shifted"] += 1
         if fixture_id is None:
             stats["unmatched"] += 1
             continue
@@ -342,6 +389,24 @@ def _map_external_observations(
                 "competition_id": _clean(fixture.get("competition_id")),
             })
     return mapped, values, stats
+
+
+def _investigation_order(item: Mapping[str, Any]) -> tuple[int, str, str, str, str]:
+    if item.get("state") == "CONFLICTING":
+        priority = 0
+    elif item.get("observations"):
+        priority = 1
+    elif item.get("state") == "UNVERIFIED":
+        priority = 2
+    else:
+        priority = 3
+    return (
+        priority,
+        _clean(item.get("dataset")),
+        _clean(item.get("entity_key")),
+        _clean(item.get("field_name")),
+        _clean(item.get("state")),
+    )
 
 
 def build_completion_queue(
@@ -416,7 +481,7 @@ def build_completion_queue(
                 continue
             linked = fixtures_by_id.get(entity_key, {})
             for field_name in fields:
-                value = _clean(row.get(field_name))
+                value = _canonical_field_value(row, field_name)
                 if not value:
                     continue
                 canonical_observations.append({
@@ -476,7 +541,7 @@ def build_completion_queue(
             for field_name in fields:
                 if (dataset, entity_key, field_name) in conflicting:
                     continue
-                value = _clean(row.get(field_name))
+                value = _canonical_field_value(row, field_name)
                 external = external_values.get((entity_key, dataset, field_name), {})
                 observed_values = tuple(sorted(external.get("values", set())))
                 observed_sources = ",".join(sorted(external.get("sources", set())))
@@ -522,12 +587,13 @@ def build_completion_queue(
 
     items.extend(conflict_items)
 
-    # Deduplicate exact repeats while keeping deterministic ordering.
+    # Deduplicate exact repeats while keeping deterministic ordering. Items
+    # with provider evidence are investigated before plain missing values.
     unique: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     for item in items:
         key = (item["dataset"], item["entity_key"], item["field_name"], item["state"])
         unique.setdefault(key, item)
-    ordered = [unique[key] for key in sorted(unique)]
+    ordered = sorted(unique.values(), key=_investigation_order)
 
     state_counts = Counter(item["state"] for item in ordered)
     dataset_counts = Counter(item["dataset"] for item in ordered)

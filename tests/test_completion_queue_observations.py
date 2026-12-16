@@ -107,6 +107,93 @@ def test_provider_conflict_with_canonical_value_is_reported(tmp_path):
     assert status_items[0]["source_id"] == "canonical,datasportsapi"
 
 
+def test_reviewed_aliases_apply_to_canonical_team_names_too(tmp_path):
+    store = _store(tmp_path)
+    teams = store.read("teams")
+    teams[0]["name"] = "Nottingham Forest FC"
+    store.write("teams", teams)
+    aliases = tmp_path / "aliases.json"
+    aliases.write_text(json.dumps({"aliases": [{
+        "provider_name": "Nottingham Forest FC",
+        "canonical_display_name": "Nottingham Forest",
+    }]}), encoding="utf-8")
+
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation(home_team="Nottingham Forest")],
+        team_alias_path=aliases,
+    )
+    assert queue["summary"]["external_observation_match"]["matched"] == 1
+
+
+def test_unique_adjacent_date_match_is_reported_as_a_date_shift(tmp_path):
+    queue = build_completion_queue(
+        _store(tmp_path),
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation(kickoff_utc="2026-11-28T20:00:00Z")],
+    )
+    assert queue["summary"]["external_observation_match"]["matched"] == 1
+    assert queue["summary"]["external_observation_match"]["date_shifted"] == 1
+
+
+def test_unknown_canonical_status_is_missing_not_conflicting(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["status"] = "unknown"
+    store.write("fixtures", fixtures)
+
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation()],
+    )
+    status_items = [
+        item for item in queue["items"]
+        if (item["dataset"], item["entity_key"], item["field_name"])
+        == ("fixtures", "f1", "status")
+    ]
+    assert len(status_items) == 1
+    assert status_items[0]["state"] == "MISSING"
+    assert status_items[0]["observed_values"] == ["completed"]
+
+
+def test_conflict_item_context_uses_its_own_fixture(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures.append({
+        **fixtures[0],
+        "fixture_id": "f2",
+        "home_team_id": "t-away",
+        "away_team_id": "t-home",
+        "kickoff_date": "2026-11-28",
+    })
+    fixtures[0]["status"] = "scheduled"
+    fixtures[1]["status"] = "scheduled"
+    store.write("fixtures", fixtures)
+    observations = [
+        _observation(),
+        _observation(
+            provider_event_id="235431",
+            home_team="Chelsea",
+            away_team="Nottingham Forest",
+            kickoff_utc="2026-11-28T20:00:00Z",
+            home_score=1,
+            away_score=2,
+        ),
+    ]
+
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=observations,
+    )
+    conflicts = [item for item in queue["items"] if item["state"] == "CONFLICTING"]
+    assert conflicts
+    for item in conflicts:
+        assert item["entity"]["fixture_id"] == item["entity_key"]
+
+
 def test_unmatched_observations_are_counted_not_silently_dropped(tmp_path):
     queue = build_completion_queue(
         _store(tmp_path),
