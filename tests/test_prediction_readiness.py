@@ -114,3 +114,20 @@ def test_report_counts_ready_and_blocked_fixtures(tmp_path):
     assert report["summary"]["fixtures_assessed"] == 1
     assert report["summary"]["prediction_ready"] == 1
     assert report["summary"]["blocked"] == 0
+
+
+def test_bad_timezone_local_time_and_date_consistency_block_readiness():
+    assessment = assess_fixture_readiness(
+        _fixture(
+            kickoff_timezone="Mars/Olympus",
+            kickoff_time_local="25:99",
+            kickoff_date="2026-12-21",
+        ),
+        results_by_fixture={},
+        team_ids={"home", "away"},
+        performance_by_team=_performance(),
+        now_utc="2026-12-01T00:00:00Z",
+    )
+    assert assessment["prediction_ready"] is False
+    assert "KICKOFF_TIMEZONE_NOT_IANA" in assessment["blockers"]
+    assert "KICKOFF_LOCAL_TIME_NOT_HH_MM" in assessment["blockers"]

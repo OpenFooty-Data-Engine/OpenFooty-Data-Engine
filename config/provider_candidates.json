@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-16T00:00:00Z",
+  "policy": "A candidate is not a source. Probe approval is separate from canonical ingestion, training and prediction approval.",
+  "candidates": [
+    {
+      "provider_id": "pitchapi",
+      "name": "PitchAPI",
+      "intended_use": ["fixtures", "results", "lineups"],
+      "status": "SCREEN_REQUIRED",
+      "access": "api_key",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Check free-tier scope, written data-use terms, coverage and quota headers in one bounded probe."
+    },
+    {
+      "provider_id": "strikerapi",
+      "name": "StrikerAPI",
+      "intended_use": ["fixtures", "results", "statistics"],
+      "status": "ADAPTER_PRESENT_PROBE_PENDING",
+      "access": "api_key",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Run the existing adapter against one date and record HTTP status, quota headers, identity and score fields."
+    },
+    {
+      "provider_id": "kickoffapi",
+      "name": "KickoffAPI",
+      "intended_use": ["fixtures", "results"],
+      "status": "SCREEN_REQUIRED",
+      "access": "api_key",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Qualify terms, free-tier limits and current-season coverage before adapter work."
+    },
+    {
+      "provider_id": "thesportsdb",
+      "name": "TheSportsDB",
+      "intended_use": ["metadata", "badges", "identity"],
+      "status": "LICENCE_REVIEW_REQUIRED",
+      "access": "public_or_key",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Confirm non-commercial licence scope and attribution before any retention or model use."
+    },
+    {
+      "provider_id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "intended_use": ["historical_event_data"],
+      "status": "STATIC_ARCHIVE_ONLY",
+      "access": "public_repository",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Use for historical event research only; it is not a current-fixture source."
+    },
+    {
+      "provider_id": "american-soccer-analysis",
+      "name": "American Soccer Analysis",
+      "intended_use": ["historical_mls_events"],
+      "status": "STATIC_ARCHIVE_ONLY",
+      "access": "public_repository",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Use for historical MLS research only; it is not a current-fixture source."
+    },
+    {
+      "provider_id": "clubelo",
+      "name": "ClubElo",
+      "intended_use": ["historical_team_strength"],
+      "status": "RATE_LIMIT_REVIEW_REQUIRED",
+      "access": "public_api",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Check attribution, rate limits and whether the historical series covers target competitions."
+    }
+  ]
+}

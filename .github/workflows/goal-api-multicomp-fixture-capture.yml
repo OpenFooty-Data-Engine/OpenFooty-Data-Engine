@@ -58,6 +58,30 @@ jobs:
 
           No GOAL API request was sent. The authoritative source registry must allow quarantine technical evaluation.
           EOF
+      - name: Require GOAL API credential before collection
+        if: steps.registry_gate.outputs.enabled == 'true'
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: |
+          OUT="data/goal_api_trials/multi_competition/$GITHUB_RUN_ID"
+          mkdir -p "$OUT"
+          if [ -z "${GOAL_API_KEY:-}" ]; then
+            cat > "$OUT/report.json" <<'JSON'
+          {
+            "status": "BLOCKED_SECRET_MISSING",
+            "provider": "GOAL API",
+            "requests_attempted": 0,
+            "stop_reason": "GOAL_API_KEY is not configured"
+          }
+          JSON
+            cat > "$OUT/report.md" <<'EOF'
+          # GOAL API multi-competition fixture capture
+
+          **Blocked:** `GOAL_API_KEY` is not configured. No GOAL API request was sent.
+          EOF
+            echo "::error::GOAL_API_KEY is not configured; refusing to report an empty successful collection."
+            exit 1
+          fi
       - name: Collect GOAL API target fixtures into quarantine
         if: steps.registry_gate.outputs.enabled == 'true'
         env:

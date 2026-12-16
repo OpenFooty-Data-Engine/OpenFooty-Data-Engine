@@ -389,6 +389,15 @@ jobs:
           openfooty completion-validate data/processed/completion_candidates.json \
             --queue "${{ steps.queue.outputs.path }}" --output data/processed
 
+      - name: Verify cited evidence independently
+        if: steps.gemini_preflight.outputs.status == 'READY'
+        run: |
+          CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
+          if [ -z "$CANDIDATES" ]; then
+            CANDIDATES="data/processed/completion_candidates.json"
+          fi
+          openfooty evidence-verify "$CANDIDATES" --output data/processed/evidence
+
       - name: Report the completeness delta
         if: steps.gemini_preflight.outputs.status == 'READY'
         run: |
@@ -438,6 +447,7 @@ jobs:
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
             data/processed/completion_configuration.json
+            data/processed/evidence/
             data/processed/canonical_snapshot_validation.json
             data/processed/observation_ingestion_*.json
             data/processed/observation_ingestion_*.md

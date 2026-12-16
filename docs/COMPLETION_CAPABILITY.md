@@ -60,9 +60,14 @@ value with no supporting quote, or a candidate whose identity was never queued
 is `REJECT`; an unavailable model or a hard local abstention is `ABSTAIN`.
 
 The offline validator checks the URL's scheme and host and the quote's content.
-It does not fetch the page, so a fabricated path on an allowlisted host can only
-be caught by the investigator's grounding trace or by operator review. Live
-resolvability is not claimed by the offline validator.
+It does not fetch the page. `openfooty evidence-verify` performs the live check:
+it fetches the cited page, stores the raw bytes by SHA-256 and confirms that the
+quoted passage appears in the visible text. A candidate whose evidence is not
+`VERIFIED` is not promotable.
+
+Promotion is a separate, field-specific controller. See
+[`DATA_PIPELINE_RECOVERY.md`](DATA_PIPELINE_RECOVERY.md) for the provider-state
+ledger, evidence retrieval, promotion stages, atomic write and rollback.
 
 ## Commands
 
@@ -70,6 +75,8 @@ resolvability is not claimed by the offline validator.
 openfooty completion-queue --data-dir data/processed --output data/processed
 openfooty completion-validate candidates.json \
   --queue data/processed/completion_queue_*.json --output data/processed
+openfooty evidence-verify data/processed/completion_candidates_*.json \
+  --output data/processed/evidence
 openfooty completion-report --queue data/processed/completion_queue_*.json \
   --candidates data/processed/completion_candidates_*.json --output data/processed
 ```

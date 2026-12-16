@@ -2185,20 +2185,20 @@
       "notes": "GOAL API was previously absent from the authoritative registry, so the scheduled capture could not run and produced no artifact. Registered for quarantine-only technical capture on 16 December 2026. The provider terms place underlying sports-data rights clearance on the user; no canonical or public use is approved."
     },
     "api-ninjas": {
-      "enabled": true,
-      "status": "QUARANTINE_ONLY",
-      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": false,
+      "status": "RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION",
+      "rights_status": "PROVIDER_TERMS_RESTRICT_COMPETING_SERVICE_USE",
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced. This source is currently disabled pending written provider permission for database, storage, analytics and prediction use.",
       "activity_permissions": {
-        "discovery": true,
-        "technical_evaluation": true,
-        "quarantine_retention": true,
-        "collection_retention": true,
-        "canonical_ingestion": true,
-        "analytics": true,
-        "training": true,
-        "evaluation": true,
-        "prediction": true,
+        "discovery": false,
+        "technical_evaluation": false,
+        "quarantine_retention": false,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
         "redistribution": false,
         "commercial_use": false
       },
@@ -2208,9 +2208,24 @@
       },
       "owner_authorized_use": true,
       "excluded_operations": [
+        "collection",
+        "discovery",
+        "technical_evaluation",
+        "quarantine_retention",
         "canonical_ingestion",
+        "analytics",
         "training",
-        "prediction"
+        "evaluation",
+        "prediction",
+        "redistribution",
+        "commercial_use",
+        "live_probe",
+        "refresh",
+        "download",
+        "future_fixture_discovery",
+        "public_release",
+        "resale",
+        "sublicensing"
       ],
       "source_register": {
         "public_access_evidence": [],
@@ -2244,7 +2259,7 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial.",
+      "notes": "Disabled by provider-policy review. API Ninjas terms restrict use in a competing service and require written permission for database, storage, analytics and prediction uses. No provider request may be sent until that written permission is recorded and this entry is reviewed again.",
       "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false

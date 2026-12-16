@@ -20,6 +20,8 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 CONTRACT_VERSION = "provider-observation-v1"
 
@@ -66,6 +68,11 @@ STATUS_MAP = {
     "played": "completed",
     "ft": "completed",
     "full time": "completed",
+    "full-time": "completed",
+    "match finished": "completed",
+    "match ended": "completed",
+    "ended": "completed",
+    "final": "completed",
     "postponed": "postponed",
     "cancelled": "cancelled",
     "canceled": "cancelled",
@@ -105,6 +112,13 @@ SOURCE_ID_ALIASES = {
 }
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_SOURCE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_INTEGER = re.compile(r"^-?\d+$")
+VALID_STATUSES = frozenset({
+    "", "scheduled", "live", "completed", "postponed", "cancelled",
+    "abandoned", "unknown",
+})
 
 
 class ObservationContractError(ValueError):
@@ -403,26 +417,107 @@ def natural_fixture_key(observation: Mapping[str, Any]) -> str:
     )
 
 
+def _valid_timestamp(value: Any) -> bool:
+    text = _text(value)
+    if not text:
+        return False
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _valid_timezone(value: Any) -> bool:
+    text = _text(value)
+    if not text:
+        return True
+    try:
+        ZoneInfo(text)
+    except (ZoneInfoNotFoundError, ValueError):
+        return False
+    return True
+
+
+def _valid_score(value: Any) -> bool:
+    text = _text(value)
+    return bool(text) and bool(_INTEGER.fullmatch(text)) and int(text) >= 0
+
+
 def validate_observation(observation: Mapping[str, Any]) -> list[str]:
-    """Return contract violations; an empty list means the envelope is usable."""
+    """Return contract violations; an empty list means the envelope is usable.
+
+    This is deliberately fail-closed: malformed provenance, impossible scores,
+    invalid timestamps and unknown lifecycle values are rejected rather than
+    silently written into the observation ledger.
+    """
     reasons: list[str] = []
     if observation.get("contract_version") != CONTRACT_VERSION:
         reasons.append("unsupported contract_version")
-    if not _text(observation.get("source_id")):
+    source_id = _text(observation.get("source_id"))
+    if not source_id:
         reasons.append("source_id is required")
+    elif not _SOURCE_ID.fullmatch(source_id):
+        reasons.append("source_id is not a valid provider slug")
     if not _text(observation.get("source_record_id")):
         reasons.append("source_record_id is required")
-    if not _text(observation.get("retrieved_at_utc")):
-        reasons.append("retrieved_at_utc is required")
-    if not _text(observation.get("source_url")):
-        reasons.append("source_url is missing")
+    if not _valid_timestamp(observation.get("retrieved_at_utc")):
+        reasons.append("retrieved_at_utc must be an ISO-8601 timestamp with an offset")
+    parsed_url = urlparse(_text(observation.get("source_url")))
+    if parsed_url.scheme != "https" or not parsed_url.netloc:
+        reasons.append("source_url must be an HTTPS URL")
+    record_hash = _text(observation.get("source_record_hash")).lower()
+    if record_hash and not _SHA256.fullmatch(record_hash):
+        reasons.append("source_record_hash must be a SHA-256 hex digest")
     if not any(_text(observation.get(field)) for field in OBSERVATION_FIELDS):
         reasons.append("no contract fields were supplied")
+
+    for field in ("home_score", "away_score", "half_time_home_score", "half_time_away_score"):
+        value = _text(observation.get(field))
+        if value and not _valid_score(value):
+            reasons.append(f"{field} must be a non-negative integer")
+    home, away = _text(observation.get("home_score")), _text(observation.get("away_score"))
+    if bool(home) != bool(away):
+        reasons.append("full-time scores must be supplied together")
+    half_home = _text(observation.get("half_time_home_score"))
+    half_away = _text(observation.get("half_time_away_score"))
+    if bool(half_home) != bool(half_away):
+        reasons.append("half-time scores must be supplied together")
+    if home and half_home and _valid_score(home) and _valid_score(half_home):
+        if int(half_home) > int(home) or int(half_away) > int(away):
+            reasons.append("half-time score cannot exceed the full-time score")
+
+    for field in ("status", "result_status"):
+        value = _text(observation.get(field))
+        if value not in VALID_STATUSES:
+            reasons.append(f"{field} has an unknown lifecycle value")
+
+    kickoff_utc = _text(observation.get("kickoff_utc"))
+    kickoff_date = _text(observation.get("kickoff_date"))
+    if kickoff_utc:
+        if not _valid_timestamp(kickoff_utc):
+            reasons.append("kickoff_utc must be an ISO-8601 timestamp with an offset")
+        elif kickoff_date and kickoff_date != kickoff_utc[:10]:
+            reasons.append("kickoff_date does not match kickoff_utc")
+    if kickoff_date and not _DATE.fullmatch(kickoff_date):
+        reasons.append("kickoff_date must be YYYY-MM-DD")
+    if not _valid_timezone(observation.get("kickoff_timezone")):
+        reasons.append("kickoff_timezone is not an IANA timezone")
+
+    if (home or away) and not (
+        _text(observation.get("home_team")) and _text(observation.get("away_team"))
+    ):
+        reasons.append("scored observation must include both team names")
+    if _text(observation.get("home_team")) and _text(observation.get("home_team")) == _text(observation.get("away_team")):
+        reasons.append("home_team and away_team must differ")
     return reasons
 
 
 def observation_rows(observation: Mapping[str, Any]) -> list[dict[str, str]]:
     """Flatten one observation envelope into shared source-observation rows."""
+    reasons = validate_observation(observation)
+    if reasons:
+        raise ObservationContractError("invalid observation: " + "; ".join(reasons))
     source_id = _text(observation.get("source_id"))
     source_record_id = _text(observation.get("source_record_id"))
     retrieved = _text(observation.get("retrieved_at_utc"))

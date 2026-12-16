@@ -12,6 +12,8 @@ from urllib.request import urlopen
 
 from . import source_control
 from .free_tier_provider_qualification import Client
+from .observation_contract import normalize_status
+from .provider_state import ProviderStateStore
 
 API_ROOT = "https://api.datasportsapi.com/v2"
 MAX_FIXTURES = 12
@@ -29,6 +31,26 @@ def _json_write(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _scores(row: dict) -> tuple[object, object]:
+    home = row.get("home_score", row.get("homeScore"))
+    away = row.get("away_score", row.get("awayScore"))
+    return home, away
+
+
+def _missing_score(value: object) -> bool:
+    return value is None or str(value).strip() == ""
+
+
+def _competition(row: dict) -> str:
+    return str(
+        row.get("target_competition")
+        or row.get("target_competition_name")
+        or row.get("competition_name")
+        or row.get("target_competition_id")
+        or ""
+    ).strip()
+
+
 def select_recent_target_fixtures(report: dict, *, max_fixtures: int = MAX_FIXTURES) -> list[dict]:
     """Select the latest finished, scored fixture per target competition within the report's seven-day window."""
     generated = _parse_utc(report["generated_at_utc"])
@@ -38,11 +60,12 @@ def select_recent_target_fixtures(report: dict, *, max_fixtures: int = MAX_FIXTU
     for row in provider.get("records", []):
         if not isinstance(row, dict):
             continue
-        if str(row.get("lifecycle_raw") or "").casefold() != "finished":
+        if normalize_status(row.get("lifecycle_raw")) != "completed":
             continue
-        if row.get("home_score") is None or row.get("away_score") is None:
+        home_score, away_score = _scores(row)
+        if _missing_score(home_score) or _missing_score(away_score):
             continue
-        competition = str(row.get("target_competition") or "").strip()
+        competition = _competition(row)
         event_id = str(row.get("provider_event_id") or "").strip()
         kickoff_raw = row.get("kickoff_utc")
         if not competition or not event_id or not kickoff_raw:
@@ -64,8 +87,8 @@ def select_recent_target_fixtures(report: dict, *, max_fixtures: int = MAX_FIXTU
             "away_team": row.get("away_team"),
             "kickoff_utc": str(kickoff_raw),
             "lifecycle_raw": row.get("lifecycle_raw"),
-            "home_score": row.get("home_score"),
-            "away_score": row.get("away_score"),
+            "home_score": home_score,
+            "away_score": away_score,
         }
         previous = by_competition.get(competition)
         if previous is None or _parse_utc(candidate["kickoff_utc"]) > _parse_utc(previous["kickoff_utc"]):
@@ -75,6 +98,59 @@ def select_recent_target_fixtures(report: dict, *, max_fixtures: int = MAX_FIXTU
         selected = sorted(selected, key=lambda row: row["kickoff_utc"], reverse=True)[:max_fixtures]
         selected.sort(key=lambda row: row["competition"])
     return selected
+
+
+def explain_target_selection(report: dict, *, max_fixtures: int = MAX_FIXTURES) -> dict:
+    """Explain why records were or were not eligible, instead of reporting a silent zero."""
+    generated = _parse_utc(report["generated_at_utc"])
+    cutoff = generated - timedelta(days=7)
+    provider = report.get("providers", {}).get("datasportsapi", {})
+    records = provider.get("records", []) if isinstance(provider, dict) else []
+    counts = {
+        "provider_records": len(records) if isinstance(records, list) else 0,
+        "missing_competition_or_event": 0,
+        "lifecycle_not_finished": 0,
+        "missing_scores": 0,
+        "missing_kickoff": 0,
+        "invalid_kickoff": 0,
+        "outside_seven_day_window": 0,
+        "eligible": 0,
+        "selected": 0,
+        "eligible_by_competition": {},
+    }
+    for row in records if isinstance(records, list) else []:
+        if not isinstance(row, dict):
+            continue
+        if normalize_status(row.get("lifecycle_raw")) != "completed":
+            counts["lifecycle_not_finished"] += 1
+            continue
+        home_score, away_score = _scores(row)
+        if _missing_score(home_score) or _missing_score(away_score):
+            counts["missing_scores"] += 1
+            continue
+        competition = _competition(row)
+        event_id = str(row.get("provider_event_id") or "").strip()
+        if not competition or not event_id:
+            counts["missing_competition_or_event"] += 1
+            continue
+        kickoff_raw = row.get("kickoff_utc")
+        if not kickoff_raw:
+            counts["missing_kickoff"] += 1
+            continue
+        try:
+            kickoff = _parse_utc(str(kickoff_raw))
+        except (TypeError, ValueError):
+            counts["invalid_kickoff"] += 1
+            continue
+        if not cutoff <= kickoff <= generated:
+            counts["outside_seven_day_window"] += 1
+            continue
+        counts["eligible"] += 1
+        counts["eligible_by_competition"][competition] = (
+            counts["eligible_by_competition"].get(competition, 0) + 1
+        )
+    counts["selected"] = len(select_recent_target_fixtures(report, max_fixtures=max_fixtures))
+    return counts
 
 
 def load_recent_target_fixtures(report_path: str | Path, *, max_fixtures: int = MAX_FIXTURES) -> tuple[dict, list[dict]]:
@@ -197,6 +273,7 @@ def collect_fixture_statistics(
     opener=None,
     max_requests: int = MAX_REQUESTS,
     gap_seconds: float = RATE_GAP_SECONDS,
+    state_path: str | Path | None = None,
 ) -> dict:
     output = Path(output_dir)
     raw_dir = output / "raw"
@@ -255,6 +332,7 @@ def collect_fixture_statistics(
         return report
     report["qualification_provenance"]["generated_at_utc"] = qualification.get("generated_at_utc")
     report["selected_fixtures"] = fixtures
+    report["target_selection"] = explain_target_selection(qualification)
     if not api_key:
         report["status"] = "SKIPPED_SECRET_MISSING"
         _json_write(output / "report.json", report)
@@ -268,6 +346,21 @@ def collect_fixture_statistics(
         report["stop_reason"] = str(exc)
         _json_write(output / "report.json", report)
         return report
+    state_store = ProviderStateStore(state_path) if state_path else None
+    if state_store is not None:
+        available, state_record = state_store.is_available("datasportsapi")
+        if not available:
+            report["provider_state"] = state_record
+            report["status"] = "SKIPPED_PROVIDER_STATE_BLOCKED"
+            report["stop_reason"] = str((state_record or {}).get("reason") or "PROVIDER_STATE_BLOCKED")
+            _json_write(output / "report.json", report)
+            (output / "report.md").write_text(
+                "# DataSportsAPI fixture statistics\n\n"
+                f"Skipped by durable provider state: `{report['stop_reason']}`. "
+                "No statistics request was sent.\n",
+                encoding="utf-8",
+            )
+            return report
     if not fixtures:
         discovery_dir = raw_dir / "discovery"
         discovery_dir.mkdir(parents=True, exist_ok=True)
@@ -295,6 +388,7 @@ def collect_fixture_statistics(
             )
             return report
         _json_write(discovery_dir / "discovery_report.json", discovery)
+        qualification = discovery
         report["discovery_fallback"] = {
             "status": discovery.get("status"),
             "stop_reason": discovery.get("stop_reason"),
@@ -308,6 +402,11 @@ def collect_fixture_statistics(
             if "402" in stop_reason:
                 report["status"] = "PROVIDER_ACCESS_BLOCKED"
                 report["stop_reason"] = "HTTP_402_PAYMENT_REQUIRED"
+                if state_store is not None:
+                    state_store.set_state(
+                        "datasportsapi", "ENTITLEMENT_BLOCKED",
+                        reason="payment_required",
+                    )
             elif discovery.get("status") == "FAILED":
                 report["status"] = "PROVIDER_ACCESS_FAILED"
                 report["stop_reason"] = stop_reason or "DISCOVERY_FAILED"
@@ -338,7 +437,7 @@ def collect_fixture_statistics(
         )
         return report
 
-    client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi"}
+    client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi", "state_store": state_store}
     if opener is not None:
         client_kwargs["opener"] = opener
     client = Client("datasportsapi", raw_dir, remaining_requests, **client_kwargs)
@@ -380,6 +479,9 @@ def collect_fixture_statistics(
 
     report["requests_attempted"] = client.calls
     report["stop_reason"] = client.stop_reason
+    report["provider_error"] = client.last_error
+    if state_store is not None:
+        report["provider_state"] = state_store.summary()
     report["raw_response_manifest"] = [
         {**row, "raw_file": f"raw/{row['raw_file']}" if row.get("raw_file") else None}
         for row in client.responses
@@ -418,7 +520,8 @@ def collect_fixture_statistics(
         f"- Fixtures with statistic entries: {report['summary']['fixtures_with_statistic_entries']}",
         f"- Statistic entries: {report['summary']['statistic_entries']}",
         f"- Unique source statistic fields: {len(report['summary']['unique_statistic_fields'])}",
-        f"- Stop reason: {report['stop_reason'] or 'none'}", "",
+        f"- Stop reason: {report['stop_reason'] or 'none'}",
+        f"- Target selection: {json.dumps(report.get('target_selection', {}), sort_keys=True)}", "",
         "These are provider observations only. No official validation, canonical ingestion or model use is implied.",
     ]
     for row in report["fixture_statistics"]:
@@ -435,8 +538,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qualification-report", default="provider-artifact/qualification_report.json")
     parser.add_argument("--output-dir", default="data/feature_snapshots/datasportsapi_statistics")
+    parser.add_argument("--state-path")
     args = parser.parse_args(argv)
-    report = collect_fixture_statistics(args.qualification_report, args.output_dir)
+    report = collect_fixture_statistics(
+        args.qualification_report, args.output_dir, state_path=args.state_path,
+    )
     print(json.dumps({key: report.get(key) for key in ("status", "requests_attempted", "stop_reason", "summary")}, indent=2))
     return 0
 

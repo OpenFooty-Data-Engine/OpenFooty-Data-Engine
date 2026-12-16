@@ -5581,12 +5581,12 @@
         "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
       },
       "implementation": {
-        "status": "APP_SIDE_ADAPTER_ONLY; QUARANTINE_TRIAL_COMPLETE",
+        "status": "DISABLED_BY_POLICY_PENDING_WRITTEN_PROVIDER_PERMISSION",
         "canonical_ingestion": false,
         "model_inputs": false
       },
       "freshness": {
-        "status": "LAST_TRIAL_QUOTA_EXHAUSTED",
+        "status": "NOT_COLLECTED_POLICY_RESTRICTED",
         "notes": []
       },
       "provenance": {
@@ -5594,11 +5594,11 @@
         "notes": []
       },
       "access_restrictions": [
-        "API key required; previous trial exhausted daily allowance; do not call again until quota reset and request budget is confirmed."
+        "Source disabled pending written provider clearance; no provider request is permitted."
       ],
       "source_declared_terms": [],
       "next_evidence": [
-        "Port the app adapter into the engine; run a budgeted post-reset probe; preserve original_date/date-token fields; reconcile all fixtures with official schedules before promotion."
+        "Obtain written provider clearance covering database, storage, analytics and prediction use; record it in the source register before any request."
       ],
       "evidence_refs": [
         "https://api-ninjas.com/api/football",
@@ -5606,42 +5606,49 @@
       ],
       "model_use": {
         "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "evaluation": "NOT_READY_SCOPE_EXCLUDED",
         "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+        "reason": "Provider policy restriction overrides the historical owner-authorization flag."
       },
       "control": {
-        "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "enabled": false,
+        "status": "RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION",
+        "rights_status": "PROVIDER_TERMS_RESTRICT_COMPETING_SERVICE_USE",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced. This source is currently disabled pending written provider permission for database, storage, analytics and prediction use.",
         "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
+          "discovery": false,
+          "technical_evaluation": false,
+          "quarantine_retention": false,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
           "redistribution": false,
           "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
         },
         "owner_authorized_use": true,
         "excluded_operations": [
+          "collection",
+          "discovery",
+          "technical_evaluation",
+          "quarantine_retention",
           "canonical_ingestion",
+          "analytics",
           "training",
-          "prediction"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
+          "evaluation",
+          "prediction",
+          "redistribution",
+          "commercial_use",
+          "live_probe",
+          "refresh",
+          "download",
+          "future_fixture_discovery",
+          "public_release",
+          "resale",
+          "sublicensing"
+        ]
       }
     },
     {

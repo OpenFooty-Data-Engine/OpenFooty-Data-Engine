@@ -17,6 +17,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from . import source_control
+from .provider_state import ProviderStateStore, classify_http_response
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 PAST_DAYS, FUTURE_DAYS = 7, 7
@@ -197,10 +198,13 @@ def safe_headers(headers):
 
 
 class Client:
-    def __init__(self, provider, out, cap, opener=urlopen, gap=0, source_id=None):
+    def __init__(self, provider, out, cap, opener=urlopen, gap=0, source_id=None, state_store=None):
         self.provider, self.out, self.cap, self.opener, self.gap = provider, out, cap, opener, gap
         self.source_id = source_id or ("football-data-org" if provider == "football_data" else provider)
         self.calls, self.last, self.responses, self.stop_reason = 0, None, [], None
+        self.state_store = state_store
+        self.last_error = None
+        self.error_classification = None
 
     def get(self, name, url, headers):
         try:
@@ -239,6 +243,16 @@ class Client:
             "body_bytes": len(body), "sha256": digest, "raw_file": raw_file,
             "response_headers": response_headers, "transport_error": error,
         }
+        classification = classify_http_response(status, body, response_headers)
+        if classification["state"] != "READY" or status != 200:
+            entry["provider_error"] = {
+                key: classification[key] for key in (
+                    "state", "reason", "permanent", "http_status", "error_code",
+                    "error_message", "retry_after_seconds", "cooldown_until_utc",
+                )
+            }
+            self.last_error = entry["provider_error"]
+            self.error_classification = classification["state"]
         payload = None
         if status == 200 and body:
             try:
@@ -246,8 +260,32 @@ class Client:
             except (UnicodeDecodeError, json.JSONDecodeError) as exc:
                 entry["validation_error"] = type(exc).__name__
         self.responses.append(entry)
-        if status in {401, 403, 429}:
-            self.stop_reason = f"STOPPED_HTTP_{status}_NO_RETRY"
+        if self.state_store is not None:
+            self.state_store.record_request(
+                self.source_id,
+                operation="qualification",
+                endpoint=url,
+                http_status=status,
+                body=body,
+                headers=response_headers,
+                request_number=self.calls,
+                budget_before=self.cap,
+                budget_after=max(0, self.cap - self.calls),
+                result_count=(
+                    len(payload.get("data")) if isinstance(payload, dict) and isinstance(payload.get("data"), list) else None
+                ),
+                evidence_path=raw_file,
+            )
+        if status == 401:
+            self.stop_reason = "STOPPED_HTTP_401_NO_RETRY"
+        elif status == 402:
+            self.stop_reason = "HTTP_402_PAYMENT_REQUIRED"
+        elif status == 403:
+            self.stop_reason = "STOPPED_HTTP_403_NO_RETRY"
+        elif status == 429:
+            self.stop_reason = "STOPPED_HTTP_429_NO_RETRY"
+        elif status is not None and 500 <= status <= 599:
+            self.stop_reason = f"HTTP_{status}_PROVIDER_UNAVAILABLE"
         elif status != 200 or payload is None:
             self.stop_reason = error or f"HTTP_{status}_OR_INVALID_JSON"
         return payload
@@ -307,11 +345,16 @@ def qualify_datasportsapi(
     *,
     request_cap=DATASPORTS_CAP,
     windows=None,
+    state_path=None,
 ):
     key = os.environ.get("DATASPORTSAPI_API_KEY", "").strip()
     if not key:
         return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c, records = Client("datasportsapi", out, request_cap, opener, DATASPORTS_GAP), []
+    state_store = ProviderStateStore(state_path) if state_path else None
+    c, records = Client(
+        "datasportsapi", out, request_cap, opener, DATASPORTS_GAP,
+        state_store=state_store,
+    ), []
     requests_by_window = {"upcoming": 0, "recent": 0}
     date_coverage = {}
     incomplete, unqueried = [], []
@@ -406,11 +449,12 @@ def qualify_datasportsapi(
     )
 
 
-def qualify_highlightly(out, targets, opener=urlopen):
+def qualify_highlightly(out, targets, opener=urlopen, *, state_path=None):
     key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
     if not key:
         return {"provider": "highlightly", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c = Client("highlightly", out, HIGHLIGHTLY_CAP, opener)
+    state_store = ProviderStateStore(state_path) if state_path else None
+    c = Client("highlightly", out, HIGHLIGHTLY_CAP, opener, state_store=state_store)
     records, tiers, messages = [], set(), set()
     requests_by_window = {"upcoming": 0, "recent": 0}
     date_coverage = {}
@@ -509,11 +553,15 @@ def qualify_highlightly(out, targets, opener=urlopen):
     )
 
 
-def qualify_football_data(out, targets, opener=urlopen):
+def qualify_football_data(out, targets, opener=urlopen, *, state_path=None):
     token = os.environ.get("FOOTBALL_DATA_API_TOKEN", "").strip()
     if not token:
         return {"provider": "football_data", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c = Client("football_data", out, FOOTBALL_DATA_CAP, opener, FOOTBALL_DATA_GAP)
+    state_store = ProviderStateStore(state_path) if state_path else None
+    c = Client(
+        "football_data", out, FOOTBALL_DATA_CAP, opener, FOOTBALL_DATA_GAP,
+        state_store=state_store,
+    )
     headers = {"X-Auth-Token": token}
     catalogue_payload = c.get("football_data_competitions",
                               "https://api.football-data.org/v4/competitions", headers)
@@ -567,13 +615,15 @@ def qualify_football_data(out, targets, opener=urlopen):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/qualification/free-tier-providers")
-    out = Path(parser.parse_args().output_dir)
+    parser.add_argument("--state-path", default=None)
+    args = parser.parse_args()
+    out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     targets = load_target_definitions()
     providers = {
-        "datasportsapi": qualify_datasportsapi(out, targets),
-        "highlightly": qualify_highlightly(out, targets),
-        "football_data": qualify_football_data(out, targets),
+        "datasportsapi": qualify_datasportsapi(out, targets, state_path=args.state_path),
+        "highlightly": qualify_highlightly(out, targets, state_path=args.state_path),
+        "football_data": qualify_football_data(out, targets, state_path=args.state_path),
     }
     records = [r for p in providers.values() for r in p.get("records", [])]
     today = datetime.now(timezone.utc).date()

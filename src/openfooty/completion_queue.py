@@ -254,9 +254,20 @@ def _map_external_observations(
     values: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
         lambda: {"values": set(), "sources": set()}
     )
-    stats = {"external_observations": 0, "matched": 0, "unmatched": 0, "missing_identity": 0}
+    stats = {
+        "external_observations": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "missing_identity": 0,
+        "missing_source_url": 0,
+        "missing_retrieved_at_utc": 0,
+    }
     for observation in observations:
         stats["external_observations"] += 1
+        if not _clean(observation.get("source_url")):
+            stats["missing_source_url"] += 1
+        if not _clean(observation.get("retrieved_at_utc")):
+            stats["missing_retrieved_at_utc"] += 1
         home = aliases.get(name_key(observation.get("home_team")), name_key(observation.get("home_team")))
         away = aliases.get(name_key(observation.get("away_team")), name_key(observation.get("away_team")))
         date_value = _clean(observation.get("kickoff_date"))[:10]
@@ -344,8 +355,9 @@ def build_completion_queue(
     ]
 
     external_observations = list(observations)
+    observation_load_failures: list[dict[str, str]] = []
     if observation_paths:
-        loaded, _ = load_observation_records(observation_paths)
+        loaded, observation_load_failures = load_observation_records(observation_paths)
         external_observations.extend(loaded)
     alias_map = _load_team_aliases(team_alias_path)
     mapped_external, external_values, external_stats = _map_external_observations(
@@ -482,6 +494,11 @@ def build_completion_queue(
             "current_season_results": len(results),
             "external_observation_inputs": len(external_observations),
             "external_observation_match": dict(sorted(external_stats.items())),
+            "external_observation_load_failures": len(observation_load_failures),
+            "external_observation_load_failure_reasons": dict(sorted(Counter(
+                _clean(row.get("reason")) or "unknown"
+                for row in observation_load_failures
+            ).items())),
             "note": (
                 "MISSING means the canonical field is empty in this snapshot. "
                 "UNVERIFIED means a value is present without a row-level source_url. "

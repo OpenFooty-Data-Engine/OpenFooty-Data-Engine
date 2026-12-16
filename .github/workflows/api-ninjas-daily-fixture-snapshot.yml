@@ -48,18 +48,52 @@ jobs:
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
           source = config.get("sources", {}).get("api-ninjas")
-          enabled = bool(config.get("global", {}).get("enabled", True) and source and source.get("enabled") is True)
+          policy_blocked = bool(
+              source
+              and source.get("status") == "RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION"
+          )
+          enabled = bool(
+              config.get("global", {}).get("enabled", True)
+              and source
+              and source.get("enabled") is True
+              and not policy_blocked
+          )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
-          print("Authoritative API Ninjas registry: " + ("enabled" if enabled else "disabled or absent"))
+              output.write("policy_blocked=" + str(policy_blocked).lower() + "\n")
+          print("Authoritative API Ninjas registry: " + ("enabled" if enabled else "disabled or policy-restricted"))
           PY
       - name: Resolve the single API Ninjas collection gate
         id: collection_gate
         env:
           SWITCH_ENABLED: ${{ steps.source_gate.outputs.enabled }}
           REGISTRY_ENABLED: ${{ steps.registry_gate.outputs.enabled }}
+          POLICY_BLOCKED: ${{ steps.registry_gate.outputs.policy_blocked }}
         run: |
           mkdir -p diagnostics
+          if [[ "$POLICY_BLOCKED" == "true" ]]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            reason="Provider policy status is RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION; written permission is not on file."
+            python - "$reason" <<'PY'
+          import json, sys
+          from pathlib import Path
+          reason = sys.argv[1]
+          Path("diagnostics/api_ninjas_daily_snapshot_skip.json").write_text(json.dumps({
+              "status": "SKIPPED_PROVIDER_POLICY_RESTRICTED",
+              "source": "api_ninjas",
+              "provider_requests_attempted": 0,
+              "reason": reason,
+          }, indent=2) + "\n", encoding="utf-8")
+          Path("diagnostics/api_ninjas_daily_snapshot_skip.md").write_text(
+              "# API Ninjas daily fixture snapshot\n\n"
+              f"**Skipped:** {reason}\n\n"
+              "No API Ninjas request was sent. The source is disabled pending written provider permission.\n",
+              encoding="utf-8",
+          )
+          PY
+            echo "API Ninjas is policy-restricted; no provider request was sent."
+            exit 0
+          fi
           if [[ "$SWITCH_ENABLED" == "true" && "$REGISTRY_ENABLED" == "true" ]]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "API Ninjas quarantine collection is enabled by both switches."

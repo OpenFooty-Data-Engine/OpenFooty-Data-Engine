@@ -14,6 +14,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .csv_store import CsvStore
 from .prediction_data_adapter import _kickoff_utc
@@ -23,6 +24,8 @@ CURRENT_SEASON_ALIASES = {"2026-27", "2026/27", "2026", "2627"}
 DEFAULT_FRESHNESS_HOURS = 168
 DEFAULT_MIN_HISTORICAL_MATCHES = 1
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LOCAL_TIME = re.compile(r"^\d{2}:\d{2}(:\d{2})?$")
 TERMINAL_STATUSES = {"postponed", "cancelled", "abandoned"}
 
 REQUIRED_FIXTURE_FIELDS = (
@@ -69,6 +72,14 @@ def _parse_utc(value: object) -> datetime | None:
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         return None
     return parsed.astimezone(timezone.utc)
+
+
+def _valid_local_time(value: object) -> bool:
+    text = _clean(value)
+    if not LOCAL_TIME.fullmatch(text):
+        return False
+    parts = [int(part) for part in text.split(":")]
+    return 0 <= parts[0] <= 23 and 0 <= parts[1] <= 59 and (len(parts) == 2 or 0 <= parts[2] <= 59)
 
 
 def _normalize_status(value: object) -> str:
@@ -139,6 +150,18 @@ def assess_fixture_readiness(
         blockers.append("SOURCE_URL_NOT_HTTPS")
     if not SHA256.fullmatch(_clean(fixture.get("record_hash")).lower()):
         blockers.append("RECORD_HASH_NOT_SHA256")
+    kickoff_date = _clean(fixture.get("kickoff_date"))
+    if kickoff_date and not DATE.fullmatch(kickoff_date):
+        blockers.append("KICKOFF_DATE_NOT_ISO_DATE")
+    local_time = _clean(fixture.get("kickoff_time_local"))
+    if local_time and not _valid_local_time(local_time):
+        blockers.append("KICKOFF_LOCAL_TIME_NOT_HH_MM")
+    timezone_name = _clean(fixture.get("kickoff_timezone"))
+    if timezone_name:
+        try:
+            ZoneInfo(timezone_name)
+        except (ZoneInfoNotFoundError, ValueError):
+            blockers.append("KICKOFF_TIMEZONE_NOT_IANA")
     retrieved = _parse_utc(fixture.get("retrieved_at_utc"))
     if retrieved is None:
         blockers.append("RETRIEVED_AT_NOT_TIMEZONE_AWARE")

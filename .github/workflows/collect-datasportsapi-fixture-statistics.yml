@@ -70,6 +70,13 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
           path: provider-artifact
+      - name: Restore durable DataSportsAPI provider state
+        uses: actions/cache@v4
+        with:
+          path: data/provider_state
+          key: provider-state-datasportsapi-${{ github.run_id }}
+          restore-keys: |
+            provider-state-datasportsapi-
       - name: Collect bounded recent fixture statistics
         env:
           DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
@@ -78,7 +85,8 @@ jobs:
         run: |
           python -m openfooty.datasportsapi_fixture_statistics_snapshots \
             --qualification-report provider-artifact/qualification_report.json \
-            --output-dir data/feature_snapshots/datasportsapi_statistics
+            --output-dir data/feature_snapshots/datasportsapi_statistics \
+            --state-path data/provider_state/datasportsapi.jsonl
       - name: Publish statistics summary
         if: always()
         run: |

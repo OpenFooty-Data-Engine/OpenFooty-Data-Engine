@@ -228,3 +228,14 @@ def test_nested_period_group_statistics_preserve_metric_semantics_and_home_away_
     assert ratio["home"] == {"display": "7/28 (25%)", "value": 7, "total": 28}
     assert ratio["away"] == {"display": "25/38 (66%)", "value": 25, "total": 38}
     assert result["summary"]["unique_statistic_fields"] == ["accurateLongBalls", "totalShots"]
+
+
+def test_lifecycle_synonyms_and_string_scores_are_eligible(tmp_path):
+    path = tmp_path / "qualification_report.json"
+    _qualification(path, [
+        _record("Premier League", "ft", "2026-11-26T12:00:00Z", lifecycle="FT", home_score="2", away_score="1"),
+        _record("La Liga", "full", "2026-11-25T12:00:00Z", lifecycle="Full Time"),
+        _record("Serie A", "match-finished", "2026-11-24T12:00:00Z", lifecycle="Match Finished"),
+    ])
+    _, selected = load_recent_target_fixtures(path)
+    assert {row["provider_event_id"] for row in selected} == {"ft", "full", "match-finished"}

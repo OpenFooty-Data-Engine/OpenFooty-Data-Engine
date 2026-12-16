@@ -4,10 +4,12 @@ import json
 
 from openfooty.csv_store import CsvStore
 from openfooty.observation_contract import (
+    ObservationContractError,
     load_observation_records,
     natural_fixture_key,
     normalize_observation,
     observation_rows,
+    validate_observation,
 )
 from openfooty.observation_ingestion import ingest_observation_paths
 
@@ -127,3 +129,44 @@ def test_loader_accepts_a_top_level_provider_list_without_generated_at(tmp_path)
     assert observations[0]["source_id"] == "api-ninjas"
     assert observations[0]["retrieved_at_utc"]
     assert observations[0]["source_url"] == "https://api-ninjas.com/api/football"
+
+
+def _valid_observation():
+    return normalize_observation(
+        _record(),
+        retrieved_at_utc="2026-11-28T00:00:00Z",
+        source_url="https://datasportsapi.com/docs/fixtures/list/",
+    )
+
+
+def test_fail_closed_validation_rejects_bad_provenance_and_scores():
+    base = _valid_observation()
+    assert validate_observation(base) == []
+
+    cases = [
+        ("source_url", "http://datasportsapi.com/docs/fixtures/list/", "source_url must be an HTTPS URL"),
+        ("retrieved_at_utc", "2026-11-28", "retrieved_at_utc"),
+        ("source_record_hash", "not-a-hash", "source_record_hash"),
+        ("home_score", "-1", "home_score"),
+        ("away_score", "", "full-time scores must be supplied together"),
+        ("half_time_home_score", "3", "half-time scores must be supplied together"),
+        ("status", "maybe", "unknown lifecycle value"),
+        ("kickoff_utc", "2026-11-27 20:00:00", "kickoff_utc"),
+        ("kickoff_timezone", "Mars/Olympus", "kickoff_timezone"),
+    ]
+    for field, value, expected in cases:
+        broken = dict(base)
+        broken[field] = value
+        reasons = validate_observation(broken)
+        assert any(expected in reason for reason in reasons), (field, reasons)
+
+
+def test_observation_rows_refuses_an_invalid_envelope():
+    broken = dict(_valid_observation())
+    broken["source_url"] = "ftp://example.com/report"
+    try:
+        observation_rows(broken)
+    except ObservationContractError as exc:
+        assert "source_url" in str(exc)
+    else:
+        raise AssertionError("invalid observation was flattened")
