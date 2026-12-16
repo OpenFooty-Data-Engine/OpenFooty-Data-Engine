@@ -281,6 +281,7 @@ def discover_sitemap_urls(
     max_child_sitemaps: int = DEFAULT_MAX_CHILD_SITEMAPS,
     max_depth: int = DEFAULT_MAX_DEPTH,
     max_sitemaps: int = 20,
+    fallback_paths: bool = True,
     timeout: float = 20.0,
     now: datetime | None = None,
 ) -> dict[str, Any]:
@@ -306,7 +307,7 @@ def discover_sitemap_urls(
             )
         except SitemapError as exc:
             failures.append({"source_id": source_id, "url": url, "status": exc.status, "reason": exc.reason})
-            if exc.status == SITEMAP_NOT_FOUND:
+            if exc.status == SITEMAP_NOT_FOUND and fallback_paths:
                 origin = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
                 for path in FALLBACK_PATHS:
                     candidate = origin + path

@@ -287,6 +287,7 @@ class EvidenceDiscovery:
                 robots_checker=lambda url: self._robots_allowed(url, USER_AGENT),
                 max_bytes=SITEMAP_MAX_BYTES,
                 max_sitemaps=remaining,
+                fallback_paths=not source.sitemap_urls,
                 now=self.now,
             )
             self._sitemap_cache[source.source_id] = cached
