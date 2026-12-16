@@ -190,6 +190,7 @@ coverage_ids = ["sco-premiership"]
 competition_id = "tr-super-lig"
 name = "Süper Lig"
 region = "Türkiye"
+region_aliases = ["Turkey"]
 season_id = "tr-super-lig:2026-27"
 season_label = "2026/27"
 source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
@@ -200,6 +201,7 @@ coverage_ids = ["tr-super-lig"]
 [[competitions]]
 competition_id = "saudi-pro-league"
 name = "Saudi Pro League"
+aliases = ["Saudi League"]
 region = "Saudi Arabia"
 season_id = "saudi-pro-league:2026-27"
 season_label = "2026/27"
@@ -211,7 +213,9 @@ coverage_ids = ["sportsevents24:5473", "spl-fantasy-mirror:2026"]
 [[competitions]]
 competition_id = "fifa-world-cup"
 name = "FIFA World Cup"
+aliases = ["World Cup"]
 region = "International"
+region_aliases = ["World", "Worldcup", "intl"]
 season_id = "fifa-world-cup:2026"
 season_label = "2026 tournament"
 source_assessment_status = "HISTORICAL_TOURNAMENT_CANDIDATE_HELD"
@@ -225,7 +229,9 @@ coverage_ids = ["wm26"]
 [[competitions]]
 competition_id = "afcon"
 name = "Africa Cup of Nations"
+aliases = ["CAF Africa Cup of Nations"]
 region = "Africa"
+region_aliases = ["intl"]
 season_id = "afcon:2027"
 season_label = "2027 tournament"
 source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"

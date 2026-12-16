@@ -39,7 +39,9 @@ def load_target_definitions(path: str | Path | None = None) -> list[dict[str, st
     with target_path.open("rb") as handle:
         rows = tomllib.load(handle).get("competitions", [])
     return [{"competition_id": str(r["competition_id"]), "name": str(r["name"]),
-             "region": str(r["region"]), "season_id": str(r["season_id"])} for r in rows]
+             "region": str(r["region"]), "season_id": str(r["season_id"]),
+             "aliases": [str(a) for a in r.get("aliases", [])],
+             "region_aliases": [str(a) for a in r.get("region_aliases", [])]} for r in rows]
 
 def _country(row: dict[str, Any]) -> str:
     country = row.get("country")
@@ -51,11 +53,12 @@ def resolve_league(payload: dict[str, Any], target: dict[str, str]) -> tuple[str
     rows = payload.get("data")
     if not isinstance(rows, list):
         return None, "INVALID_LEAGUE_RESPONSE_SHAPE"
-    exact = [r for r in rows if isinstance(r, dict) and name_key(r.get("name")) == name_key(target["name"])]
+    names = {name_key(target["name"]), *(name_key(a) for a in target.get("aliases", []))}
+    exact = [r for r in rows if isinstance(r, dict) and name_key(r.get("name")) in names]
     if not exact:
         return None, "NO_EXACT_COMPETITION_NAME"
-    region = name_key(target["region"])
-    matching = [r for r in exact if name_key(_country(r)) == region]
+    regions = {name_key(target["region"]), *(name_key(a) for a in target.get("region_aliases", []))}
+    matching = [r for r in exact if name_key(_country(r)) in regions]
     if len(matching) == 1:
         league_id = str(matching[0].get("id") or "").strip()
         return (league_id, "EXACT_NAME_AND_REGION") if league_id else (None, "MISSING_PROVIDER_LEAGUE_ID")
