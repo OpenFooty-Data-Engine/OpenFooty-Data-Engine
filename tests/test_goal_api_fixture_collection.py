@@ -1,7 +1,7 @@
 import json
 from datetime import date
 import pytest
-from openfooty.goal_api_fixture_collection import collect, normalize_fixture, resolve_league
+from openfooty.goal_api_fixture_collection import collect, normalize_fixture, resolve_league, search_text
 
 class FakeResponse:
     status = 200
@@ -9,8 +9,9 @@ class FakeResponse:
     def __init__(self, payload): self.body = json.dumps(payload).encode()
     def read(self): return self.body
 
-def target(name="Ligue 2", region="France"):
-    return {"competition_id":"fr-ligue-2","name":name,"region":region,"season_id":"fr-ligue-2:2026-27"}
+def target(name="Ligue 2", region="France", **extra):
+    return {"competition_id":"fr-ligue-2","name":name,"region":region,
+            "season_id":"fr-ligue-2:2026-27", **extra}
 
 def target_file(path):
     path.write_text('[[competitions]]\ncompetition_id="fr-ligue-2"\nname="Ligue 2"\nregion="France"\nseason_id="fr-ligue-2:2026-27"\n')
@@ -22,11 +23,20 @@ def test_exact_name_and_region_resolution():
         {"id":"tn","name":"Ligue 2","country":{"name":"Tunisia"}}]}
     assert resolve_league(payload,target())==("fr","EXACT_NAME_AND_REGION")
 
+def test_accented_competition_names_use_ascii_search_text():
+    assert search_text("Segunda División") == "Segunda Division"
+
 def test_ambiguous_or_region_mismatch_is_not_guessed():
     payload={"data":[{"id":"a","name":"Premier League","countryName":"Kenya"},
         {"id":"b","name":"Premier League","countryName":"Libya"}]}
     assert resolve_league(payload,target("Premier League","England"))==(None,"AMBIGUOUS_EXACT_COMPETITION_NAME")
     assert resolve_league({"data":[{"id":"a","name":"Ligue 2","countryName":"Algeria"}]},target())==(None,"REGION_NOT_CONFIRMED")
+
+def test_provider_name_and_region_aliases_are_explicit():
+    payload={"data":[{"id":"tr","name":"Süper Lig","countryName":"Turkey"}]}
+    assert resolve_league(payload,target("Süper Lig","Türkiye",region_aliases=["Turkey"]))==("tr","EXACT_NAME_AND_REGION")
+    payload={"data":[{"id":"sa","name":"Saudi League","countryName":"Saudi Arabia"}]}
+    assert resolve_league(payload,target("Saudi Pro League","Saudi Arabia",aliases=["Saudi League"]))==("sa","EXACT_NAME_AND_REGION")
 
 def test_fixture_preserves_native_ids_and_requires_utc():
     row={"id":"f1","homeTeam":{"id":"h","name":"Rodez"},"awayTeam":{"id":"a","name":"Reims"},
