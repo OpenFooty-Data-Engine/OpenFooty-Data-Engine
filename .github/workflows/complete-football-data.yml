@@ -83,13 +83,14 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const cutoff = Date.now() - 72 * 60 * 60 * 1000;
+            const branch = context.ref.replace("refs/heads/", "");
             const candidates = [];
             for (const workflow_id of [
               "collect-football-data.yml",
               "complete-football-data.yml",
             ]) {
               const runs = await github.rest.actions.listWorkflowRuns({
-                owner, repo, workflow_id, branch: "main", per_page: 30
+                owner, repo, workflow_id, branch, per_page: 30
               });
               candidates.push(...runs.data.workflow_runs.filter(item =>
                 item.status === "completed" &&
@@ -98,26 +99,28 @@ jobs:
               ));
             }
             candidates.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
-            const run = candidates[0];
-            if (!run) {
-              core.setOutput("found", "false");
-              core.warning("No successful canonical collection run within 72 hours.");
-              return;
+            let selected = null;
+            for (const candidate of candidates) {
+              const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+                owner, repo, run_id: candidate.id, per_page: 100
+              });
+              const artifact = artifacts.data.artifacts.find(item =>
+                item.name.startsWith("openfooty-csv-") && !item.expired
+              );
+              if (artifact) {
+                selected = {run: candidate, artifact};
+                break;
+              }
+              core.info(`Skipping run ${candidate.id}: no unexpired openfooty-csv artifact.`);
             }
-            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
-              owner, repo, run_id: run.id, per_page: 100
-            });
-            const artifact = artifacts.data.artifacts.find(item =>
-              item.name.startsWith("openfooty-csv-") && !item.expired
-            );
-            if (!artifact) {
+            if (!selected) {
               core.setOutput("found", "false");
-              core.warning(`Run ${run.id} has no openfooty-csv artifact.`);
+              core.warning("No successful run within 72 hours has an openfooty-csv artifact.");
               return;
             }
             core.setOutput("found", "true");
-            core.setOutput("run_id", String(run.id));
-            core.setOutput("artifact_name", artifact.name);
+            core.setOutput("run_id", String(selected.run.id));
+            core.setOutput("artifact_name", selected.artifact.name);
       - name: Download canonical collection snapshot
         if: steps.canonical.outputs.found == 'true'
         uses: actions/download-artifact@v4
