@@ -203,3 +203,40 @@ def test_ingestion_failure_keeps_source_path_and_url(tmp_path):
     assert failure["path"] == str(report)
     assert failure["source_url"] == "http://insecure.example/report"
     assert failure["source_record_id"] == "235430"
+
+def test_football_charts_bare_time_is_utc_not_local():
+    observation = normalize_observation(
+        {
+            "provider": "football-charts-free-api",
+            "id": "fc-1",
+            "league": "Premier League",
+            "home_team": "Brentford",
+            "away_team": "Newcastle",
+            "match_date": "2026-12-19",
+            "time": "12:30",
+            "status": "scheduled",
+        },
+        retrieved_at_utc="2026-12-16T00:00:00Z",
+        source_url="https://www.football-charts.com/",
+    )
+    assert observation["kickoff_utc"] == "2026-12-19T12:30:00Z"
+    assert observation["kickoff_time_local"] == ""
+
+
+def test_explicit_local_time_survives_utc_source_semantics():
+    observation = normalize_observation(
+        {
+            "provider": "football-charts-free-api",
+            "id": "fc-2",
+            "league": "Premier League",
+            "home_team": "Brentford",
+            "away_team": "Newcastle",
+            "kickoff_date": "2026-12-19",
+            "kickoff_time_local": "12:30",
+            "time": "12:30",
+        },
+        retrieved_at_utc="2026-12-16T00:00:00Z",
+        source_url="https://www.football-charts.com/",
+    )
+    assert observation["kickoff_utc"] == "2026-12-19T12:30:00Z"
+    assert observation["kickoff_time_local"] == "12:30"

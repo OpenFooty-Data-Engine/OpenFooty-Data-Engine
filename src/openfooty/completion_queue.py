@@ -46,6 +46,13 @@ LOCAL_INFERENCE_PROHIBITED = {
     ("results", "result_status"): "RESULT_STATUS_NOT_INFERABLE_FROM_DATE",
 }
 
+# A provider can never supply these fields even if an older ledger row used the
+# field name. Football Charts documents its bare clock as UTC, so a historical
+# kickoff_time_local row from that source is a mislabelled UTC clock.
+UNSUPPORTED_OBSERVATION_FIELDS = {
+    ("football-charts-free-api", "fixtures", "kickoff_time_local"),
+}
+
 UNVERIFIED_REASON = "PRESENT_WITHOUT_SOURCE_URL"
 
 DEFAULT_TEAM_ALIAS_PATH = (
@@ -374,6 +381,8 @@ def _map_external_observations(
             if not value:
                 continue
             dataset = "results" if field_name in RESULT_FIELDS else "fixtures"
+            if (source_id, dataset, field_name) in UNSUPPORTED_OBSERVATION_FIELDS:
+                continue
             values[(fixture_id, dataset, field_name)]["values"].add(value)
             if source_id:
                 values[(fixture_id, dataset, field_name)]["sources"].add(source_id)
@@ -409,12 +418,20 @@ def _investigation_order(item: Mapping[str, Any]) -> tuple[int, str, str, str, s
     )
 
 
+def _observation_source_and_path(
+    entry: str | Path | tuple[str, str | Path] | list[str | Path],
+) -> tuple[str, str | Path]:
+    if isinstance(entry, (tuple, list)) and len(entry) == 2:
+        return _clean(entry[0]), entry[1]
+    return "", entry
+
+
 def build_completion_queue(
     store: CsvStore,
     *,
     current_season: str = "2026-27",
     generated_at_utc: str | None = None,
-    observation_paths: Iterable[str | Path] = (),
+    observation_paths: Iterable[str | Path | tuple[str, str | Path]] = (),
     observations: Iterable[Mapping[str, Any]] = (),
     team_alias_path: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -463,8 +480,13 @@ def build_completion_queue(
     external_observations = list(observations)
     observation_load_failures: list[dict[str, str]] = []
     if observation_paths:
-        loaded, observation_load_failures = load_observation_records(observation_paths)
-        external_observations.extend(loaded)
+        for entry in observation_paths:
+            source_hint, path = _observation_source_and_path(entry)
+            loaded, failures = load_observation_records(
+                [path], source_hint=source_hint
+            )
+            observation_load_failures.extend(failures)
+            external_observations.extend(loaded)
     alias_map = _load_team_aliases(team_alias_path)
     mapped_external, external_values, external_stats = _map_external_observations(
         store, fixtures, external_observations, aliases=alias_map
