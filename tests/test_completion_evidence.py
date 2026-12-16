@@ -230,3 +230,42 @@ def test_rejects_a_status_inferred_from_a_date_only_quote():
     ))
     assert result.outcome == "REJECT"
     assert "STATUS_INFERRED_FROM_DATE" in result.reasons
+
+
+_OPENLIGADB_QUOTE = (
+    '{"matchDateTime":"2026-12-13T19:30:00",'
+    '"matchDateTimeUTC":"2026-12-13T18:30:00Z",'
+    '"timeZoneID":"W. Europe Standard Time"}'
+)
+
+
+def test_accepts_the_source_local_clock_for_local_kickoff_time():
+    result = validate_candidate(_candidate(
+        field_name="kickoff_time_local",
+        proposed_value="19:30:00",
+        quoted_evidence=_OPENLIGADB_QUOTE,
+        source_url="https://api.openligadb.de/getmatchdata/bl1/2026/",
+    ))
+    assert result.outcome == "ACCEPT"
+
+
+def test_rejects_the_utc_clock_for_local_kickoff_time():
+    result = validate_candidate(_candidate(
+        field_name="kickoff_time_local",
+        proposed_value="18:30:00",
+        quoted_evidence=_OPENLIGADB_QUOTE,
+        source_url="https://api.openligadb.de/getmatchdata/bl1/2026/",
+    ))
+    assert result.outcome == "REJECT"
+    assert "LOCAL_TIME_MATCHES_UTC_NOT_SOURCE_LOCAL_TIME" in result.reasons
+
+
+def test_rejects_the_local_clock_for_utc_kickoff_time():
+    result = validate_candidate(_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-13T19:30:00Z",
+        quoted_evidence=_OPENLIGADB_QUOTE,
+        source_url="https://api.openligadb.de/getmatchdata/bl1/2026/",
+    ))
+    assert result.outcome == "REJECT"
+    assert "UTC_TIME_MATCHES_SOURCE_LOCAL_TIME" in result.reasons

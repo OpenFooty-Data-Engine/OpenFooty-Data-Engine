@@ -264,6 +264,53 @@ def _validate_local_time(value: str) -> list[str]:
     return []
 
 
+def _clock(value: str) -> str:
+    match = re.match(r"^(\d{2}:\d{2})", value.strip())
+    if match:
+        return match.group(1)
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    return parsed.strftime("%H:%M")
+
+
+def _quoted_local_and_utc_clocks(quote: str) -> tuple[str, str] | None:
+    try:
+        payload = json.loads(quote)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    local = _clock(str(payload.get("matchDateTime") or ""))
+    utc = _clock(str(payload.get("matchDateTimeUTC") or ""))
+    if not local or not utc:
+        return None
+    return local, utc
+
+
+def _validate_quoted_local_time(value: str, quote: str) -> list[str]:
+    clocks = _quoted_local_and_utc_clocks(quote)
+    if clocks is None:
+        return []
+    local, utc = clocks
+    proposed = _clock(value)
+    if proposed and local != utc and proposed == utc and proposed != local:
+        return ["LOCAL_TIME_MATCHES_UTC_NOT_SOURCE_LOCAL_TIME"]
+    return []
+
+
+def _validate_quoted_utc(value: str, quote: str) -> list[str]:
+    clocks = _quoted_local_and_utc_clocks(quote)
+    if clocks is None:
+        return []
+    local, utc = clocks
+    proposed = _clock(value)
+    if proposed and local != utc and proposed == local and proposed != utc:
+        return ["UTC_TIME_MATCHES_SOURCE_LOCAL_TIME"]
+    return []
+
+
 def _validate_result_status(value: str) -> list[str]:
     if value.casefold() not in _ALLOWED_RESULT_STATUS:
         return ["UNKNOWN_RESULT_STATUS"]
@@ -342,10 +389,12 @@ def validate_candidate(
             reasons.append("STATUS_INFERRED_FROM_DATE")
     elif field_name == "kickoff_utc":
         reasons.extend(_validate_kickoff_utc(value))
+        reasons.extend(_validate_quoted_utc(value, quote))
         if _DATE_ONLY.fullmatch(value):
             reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
     elif field_name == "kickoff_time_local":
         reasons.extend(_validate_local_time(value))
+        reasons.extend(_validate_quoted_local_time(value, quote))
         if _DATE_ONLY.fullmatch(value):
             reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
 
