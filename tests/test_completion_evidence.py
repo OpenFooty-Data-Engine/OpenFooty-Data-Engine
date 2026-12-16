@@ -125,6 +125,17 @@ def test_abstains_when_the_queue_marks_a_hard_abstention():
     assert result.reasons == ("STATUS_NOT_INFERABLE_FROM_DATE",)
 
 
+def test_abstains_on_a_worker_abstention_without_evidence_fields():
+    result = validate_candidate({
+        "dataset": "fixtures",
+        "entity_key": "f1",
+        "field_name": "kickoff_time_local",
+        "abstain_reason": "NO_PUBLISHED_KICKOFF_TIME",
+    })
+    assert result.outcome == "ABSTAIN"
+    assert result.reasons == ("NO_PUBLISHED_KICKOFF_TIME",)
+
+
 def test_envelope_requires_full_sha256_digests():
     try:
         validate_envelope(_candidate(prompt_sha256="not-a-digest"))
