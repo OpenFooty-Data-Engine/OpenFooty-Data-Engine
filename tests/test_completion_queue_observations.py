@@ -230,3 +230,70 @@ def test_queue_accepts_quarantine_files(tmp_path):
     )
     assert queue["summary"]["external_observation_inputs"] == 1
     assert queue["summary"]["external_observation_match"]["matched"] == 1
+
+
+def test_observation_source_hint_preserves_provider_identity(tmp_path):
+    raw = tmp_path / "quarantine" / "football-charts" / "raw"
+    raw.mkdir(parents=True)
+    (raw / "premier.json").write_text(json.dumps({
+        "matches": [{
+            "id": "fc-1",
+            "league": "Premier League",
+            "home_team": "Nottingham Forest",
+            "away_team": "Chelsea",
+            "match_date": "2026-11-27",
+            "time": "20:00",
+            "status": "scheduled",
+        }]
+    }), encoding="utf-8")
+
+    queue = build_completion_queue(
+        _store(tmp_path),
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observation_paths=[("football-charts-free-api", raw.parent.parent)],
+    )
+    items = {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+    assert items[("fixtures", "f1", "kickoff_utc")]["observed_values"] == [
+        "2026-11-27T20:00:00Z"
+    ]
+    assert items[("fixtures", "f1", "kickoff_utc")]["source_id"] == (
+        "football-charts-free-api"
+    )
+    assert ("fixtures", "f1", "kickoff_time_local") not in items or (
+        items[("fixtures", "f1", "kickoff_time_local")]["observed_values"] == []
+    )
+
+
+def test_historical_football_charts_local_rows_are_ignored(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["kickoff_time_local"] = ""
+    store.write("fixtures", fixtures)
+    observation = normalize_observation(
+        {
+            "provider": "football-charts-free-api",
+            "id": "fc-legacy",
+            "league": "Premier League",
+            "home_team": "Nottingham Forest",
+            "away_team": "Chelsea",
+            "match_date": "2026-11-27",
+            "kickoff_time_local": "20:00",
+        },
+        retrieved_at_utc="2026-11-28T00:00:00Z",
+        source_url="https://www.football-charts.com/",
+    )
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[observation],
+    )
+    local_items = [
+        item for item in queue["items"]
+        if (item["dataset"], item["entity_key"], item["field_name"])
+        == ("fixtures", "f1", "kickoff_time_local")
+    ]
+    assert local_items
+    assert local_items[0]["observed_values"] == []

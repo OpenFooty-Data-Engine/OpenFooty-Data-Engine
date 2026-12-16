@@ -179,7 +179,10 @@ def main() -> None:
     completion_queue_parser.add_argument("--season", default="2026-27")
     completion_queue_parser.add_argument(
         "--observation-dir", action="append", default=[],
-        help="Quarantine file or directory of provider observations to include",
+        help=(
+            "Quarantine file or directory of provider observations to include. "
+            "Prefix with SOURCE_ID= to preserve provider identity."
+        ),
     )
     completion_queue_parser.add_argument(
         "--team-alias-path",
@@ -984,10 +987,17 @@ def main() -> None:
         from .csv_store import CsvStore
 
         store = CsvStore(args.data_dir)
+        observation_paths = []
+        for entry in args.observation_dir:
+            if "=" in entry:
+                source_id, path = entry.split("=", 1)
+                observation_paths.append((source_id, path))
+            else:
+                observation_paths.append(entry)
         queue = build_completion_queue(
             store,
             current_season=args.season,
-            observation_paths=args.observation_dir,
+            observation_paths=observation_paths,
             team_alias_path=args.team_alias_path,
         )
         path = write_completion_queue(queue, args.output)

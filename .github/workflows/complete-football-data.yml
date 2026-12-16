@@ -235,7 +235,10 @@ jobs:
           DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
           openfooty completion-queue \
             --data-dir "$DATA_DIR" \
-            --observation-dir quarantine-inputs \
+            --observation-dir football-charts-free-api=quarantine-inputs/football-charts \
+            --observation-dir goal-api=quarantine-inputs/goal-api \
+            --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
+            --observation-dir datasportsapi=quarantine-inputs/datasportsapi \
             --season "$COMPLETION_SEASON" \
             --output data/processed
           QUEUE_PATH="$(ls -t data/processed/completion_queue_*.json | head -1)"

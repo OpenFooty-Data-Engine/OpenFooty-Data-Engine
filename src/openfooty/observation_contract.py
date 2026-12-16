@@ -111,6 +111,18 @@ SOURCE_ID_ALIASES = {
     "openfootball": "openfootball",
 }
 
+# These providers document their bare ``time`` field as UTC. Treating that
+# clock as local time creates false conflicts and can promote a UTC clock as a
+# local kickoff. Sources without this marker keep the historical local-time
+# interpretation of a bare ``time`` field.
+UTC_CLOCK_SOURCES = frozenset({
+    "football-charts-free-api",
+    "datasportsapi",
+    "highlightly",
+    "goal-api",
+    "api-ninjas",
+})
+
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _SOURCE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,79}$")
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -236,7 +248,17 @@ def _utc_text(value: Any) -> str:
     return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def _kickoff_parts(record: Mapping[str, Any]) -> dict[str, str]:
+def _utc_from_date_and_time(date_value: str, time_value: str) -> str:
+    clock = _text(time_value)
+    if not clock or not date_value:
+        return ""
+    candidate = f"{date_value[:10]}T{clock}"
+    if not candidate.endswith("Z") and "+" not in candidate[10:]:
+        candidate += "Z"
+    return _utc_text(candidate)
+
+
+def _kickoff_parts(record: Mapping[str, Any], source_id: str = "") -> dict[str, str]:
     exact = _utc_text(
         _first(
             record,
@@ -249,10 +271,17 @@ def _kickoff_parts(record: Mapping[str, Any]) -> dict[str, str]:
         )
     )
     date_value = _text(_first(record, "kickoff_date", "match_date", "date", "utcDate"))
-    local_time = _text(_first(record, "kickoff_time_local", "time", "kickoffTime"))
+    explicit_local = _text(_first(record, "kickoff_time_local"))
+    generic_time = _text(_first(record, "time", "kickoffTime"))
     timezone_value = _text(
         _first(record, "kickoff_timezone", "timezone", "time_zone", "timeZone")
     )
+    if source_id in UTC_CLOCK_SOURCES and generic_time:
+        if not exact:
+            exact = _utc_from_date_and_time(date_value, generic_time)
+        local_time = explicit_local
+    else:
+        local_time = explicit_local or generic_time
     if exact and not date_value:
         date_value = exact[:10]
     return {
@@ -324,7 +353,7 @@ def normalize_observation(
     )
     home_score, away_score = _score_pair(record)
     half_home, half_away = _half_time_scores(record)
-    kickoff = _kickoff_parts(record)
+    kickoff = _kickoff_parts(record, source_id)
     raw_status = _first(
         record, "status", "status_raw", "lifecycle_raw", "matchStatus", "match_status"
     )
