@@ -83,15 +83,22 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             const cutoff = Date.now() - 72 * 60 * 60 * 1000;
-            const runs = await github.rest.actions.listWorkflowRuns({
-              owner, repo, workflow_id: "collect-football-data.yml",
-              branch: "main", per_page: 30
-            });
-            const run = runs.data.workflow_runs.find(item =>
-              item.status === "completed" &&
-              item.conclusion === "success" &&
-              Date.parse(item.created_at) >= cutoff
-            );
+            const candidates = [];
+            for (const workflow_id of [
+              "collect-football-data.yml",
+              "complete-football-data.yml",
+            ]) {
+              const runs = await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id, branch: "main", per_page: 30
+              });
+              candidates.push(...runs.data.workflow_runs.filter(item =>
+                item.status === "completed" &&
+                item.conclusion === "success" &&
+                Date.parse(item.created_at) >= cutoff
+              ));
+            }
+            candidates.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+            const run = candidates[0];
             if (!run) {
               core.setOutput("found", "false");
               core.warning("No successful canonical collection run within 72 hours.");
@@ -488,6 +495,38 @@ jobs:
             --data-dir "$DATA_DIR" \
             --season "$COMPLETION_SEASON" \
             --output data/processed
+
+      - name: Validate promoted canonical snapshot
+        if: steps.canonical_data.outputs.data_dir != ''
+        run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          python - "$DATA_DIR" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError, validate_canonical_fixture_snapshot,
+          )
+          try:
+              report = validate_canonical_fixture_snapshot(sys.argv[1])
+          except (CanonicalSnapshotError, OSError, ValueError) as exc:
+              report = {"valid": False, "status": "INVALID", "reason": str(exc)}
+          report["stage"] = "after_evidence_gated_promotion"
+          Path("data/processed/canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          if not report.get("valid"):
+              raise SystemExit(1)
+          PY
+
+      - name: Upload promoted canonical snapshot
+        if: steps.canonical_data.outputs.data_dir != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-csv-${{ github.run_id }}
+          path: ${{ steps.canonical_data.outputs.data_dir }}/*
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Upload completion artifacts
         if: always()
