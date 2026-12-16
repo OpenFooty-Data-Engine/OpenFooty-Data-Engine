@@ -35,6 +35,7 @@ def build_ingestion_report(
     *,
     written_rows: int,
     generated_at_utc: str | None = None,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     rows = list(observations)
     failure_rows = list(failures)
@@ -68,15 +69,9 @@ def build_ingestion_report(
         "by_dataset": dict(sorted(by_dataset.items())),
         "by_field": dict(sorted(by_field.items())),
         "failures": failure_rows[:200],
+        "dry_run": dry_run,
     }
-    payload["report_sha256"] = canonical_sha256({
-        "report_version": REPORT_VERSION,
-        "contract_version": CONTRACT_VERSION,
-        "summary": payload["summary"],
-        "by_source": payload["by_source"],
-        "by_dataset": payload["by_dataset"],
-        "by_field": payload["by_field"],
-    })
+    payload["report_sha256"] = canonical_sha256(payload)
     return payload
 
 
@@ -136,9 +131,10 @@ def ingest_observation_paths(
         reasons = validate_observation(observation)
         if reasons:
             failures.append({
-                "path": "",
+                "path": _clean(observation.get("_source_path")),
                 "reason": ";".join(reasons),
                 "source_record_id": _clean(observation.get("source_record_id")),
+                "source_url": _clean(observation.get("source_url")),
             })
             continue
         valid.append(observation)
@@ -154,14 +150,13 @@ def ingest_observation_paths(
     elif rows:
         written = len(rows)
 
-    report = build_ingestion_report(
+    return build_ingestion_report(
         valid,
         failures,
         written_rows=written,
         generated_at_utc=generated_at_utc,
+        dry_run=dry_run,
     )
-    report["dry_run"] = dry_run
-    return report
 
 
 def main() -> int:

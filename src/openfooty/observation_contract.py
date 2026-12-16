@@ -281,6 +281,7 @@ def normalize_observation(
     source_hint: str = "",
     retrieved_at_utc: str = "",
     source_url: str = "",
+    source_path: str = "",
 ) -> dict[str, Any]:
     """Map one provider record onto the shared observation envelope.
 
@@ -391,6 +392,8 @@ def normalize_observation(
         "retrieved_at_utc": retrieved,
         **kickoff,
     }
+    if source_path:
+        envelope["_source_path"] = str(source_path)
     envelope["fixture_identity_key"] = natural_fixture_key(envelope)
     return envelope
 
@@ -583,11 +586,20 @@ def _records_from_payload(
         for provider_name, provider in providers.items():
             if not isinstance(provider, Mapping):
                 continue
-            rows = provider.get("records")
-            if isinstance(rows, list):
-                for row in rows:
-                    if isinstance(row, Mapping):
-                        records.append((row, str(provider_name), retrieved, source_url))
+            for key in (
+                "records",
+                "fixture_observations",
+                "fixture_statistics",
+                "observations",
+                "matches",
+                "results",
+                "data",
+            ):
+                rows = provider.get(key)
+                if isinstance(rows, list):
+                    for row in rows:
+                        if isinstance(row, Mapping):
+                            records.append((row, str(provider_name), retrieved, source_url))
         if records:
             return records
 
@@ -659,6 +671,7 @@ def load_observation_records(
                         source_hint=record_hint or hint,
                         retrieved_at_utc=record_retrieved or retrieved_at_utc,
                         source_url=record_url,
+                        source_path=str(candidate),
                     )
                 except ObservationContractError as error:
                     failures.append({

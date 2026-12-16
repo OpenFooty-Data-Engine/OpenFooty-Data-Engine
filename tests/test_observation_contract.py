@@ -170,3 +170,36 @@ def test_observation_rows_refuses_an_invalid_envelope():
         assert "source_url" in str(exc)
     else:
         raise AssertionError("invalid observation was flattened")
+
+
+def test_loader_reads_non_records_lists_under_a_provider_mapping(tmp_path):
+    report = tmp_path / "goal.json"
+    report.write_text(json.dumps({
+        "generated_at_utc": "2026-11-28T00:00:00Z",
+        "providers": {"goal-api": {"fixture_observations": [{
+            "provider": "goal-api",
+            "provider_fixture_id": "goal-1",
+            "home_team": "Nottingham Forest",
+            "away_team": "Chelsea",
+            "kickoff_utc": "2026-11-27T20:00:00Z",
+            "status": "finished",
+        }]}},
+    }), encoding="utf-8")
+    observations, failures = load_observation_records([report])
+    assert not failures
+    assert [row["source_record_id"] for row in observations] == ["goal-1"]
+
+
+def test_ingestion_failure_keeps_source_path_and_url(tmp_path):
+    report = tmp_path / "bad.json"
+    report.write_text(json.dumps({
+        "generated_at_utc": "2026-11-28T00:00:00Z",
+        "source_url": "http://insecure.example/report",
+        "providers": {"datasportsapi": {"records": [_record(status="maybe")]}},
+    }), encoding="utf-8")
+    store = CsvStore(tmp_path / "data")
+    result = ingest_observation_paths(store, [report])
+    failure = result["failures"][0]
+    assert failure["path"] == str(report)
+    assert failure["source_url"] == "http://insecure.example/report"
+    assert failure["source_record_id"] == "235430"

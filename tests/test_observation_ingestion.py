@@ -107,3 +107,18 @@ def test_real_provider_report_shapes_are_ingested_and_matched(tmp_path):
     assert score["observed_values"] == ["2"]
     assert queue["summary"]["external_observation_match"]["matched"] >= 3
     assert queue["summary"]["external_observation_match"]["unmatched"] == 0
+
+
+def test_report_digest_covers_generated_time_failures_and_dry_run():
+    from openfooty.observation_ingestion import build_ingestion_report
+
+    first = build_ingestion_report([], [], written_rows=0, generated_at_utc="2026-12-01T00:00:00Z")
+    second = build_ingestion_report([], [], written_rows=0, generated_at_utc="2026-12-02T00:00:00Z")
+    dry = build_ingestion_report(
+        [], [], written_rows=0, generated_at_utc="2026-12-01T00:00:00Z", dry_run=True
+    )
+    failed = build_ingestion_report(
+        [], [{"path": "x", "reason": "bad"}], written_rows=0,
+        generated_at_utc="2026-12-01T00:00:00Z",
+    )
+    assert len({first["report_sha256"], second["report_sha256"], dry["report_sha256"], failed["report_sha256"]}) == 4
