@@ -1,7 +1,7 @@
 import json
 from datetime import date
 import pytest
-from openfooty.goal_api_fixture_collection import collect, normalize_fixture, resolve_league
+from openfooty.goal_api_fixture_collection import collect, normalize_fixture, resolve_league, search_text
 
 class FakeResponse:
     status = 200
@@ -21,6 +21,9 @@ def test_exact_name_and_region_resolution():
         {"id":"fr","name":"Ligue 2","countryName":"France"},
         {"id":"tn","name":"Ligue 2","country":{"name":"Tunisia"}}]}
     assert resolve_league(payload,target())==("fr","EXACT_NAME_AND_REGION")
+
+def test_accented_competition_names_use_ascii_search_text():
+    assert search_text("Segunda División") == "Segunda Division"
 
 def test_ambiguous_or_region_mismatch_is_not_guessed():
     payload={"data":[{"id":"a","name":"Premier League","countryName":"Kenya"},

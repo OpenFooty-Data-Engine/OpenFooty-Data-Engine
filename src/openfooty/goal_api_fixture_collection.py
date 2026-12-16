@@ -30,6 +30,10 @@ def name_key(value: Any) -> str:
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.casefold()).split())
 
+def search_text(value: Any) -> str:
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    return "".join(ch for ch in text if not unicodedata.combining(ch))
+
 def load_target_definitions(path: str | Path | None = None) -> list[dict[str, str]]:
     target_path = Path(path) if path else Path(__file__).resolve().parents[2] / "config" / "target_competitions.toml"
     with target_path.open("rb") as handle:
@@ -196,7 +200,7 @@ def collect(api_key: str | None, output_dir: str | Path, *, start_date: date | N
     for target in targets:
         if client.stopped:
             break
-        payload = client.get_json("/leagues", {"search": target["name"]})
+        payload = client.get_json("/leagues", {"search": search_text(target["name"])})
         if payload is None:
             break
         league_id, resolution = resolve_league(payload, target)
