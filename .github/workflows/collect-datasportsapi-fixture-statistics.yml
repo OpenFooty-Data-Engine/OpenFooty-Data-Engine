@@ -90,6 +90,17 @@ jobs:
       - name: Publish statistics summary
         if: always()
         run: |
+          if [ -s data/feature_snapshots/datasportsapi_statistics/report.json ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/feature_snapshots/datasportsapi_statistics/report.json").read_text())
+          print("### DataSportsAPI fixture statistics provider status")
+          print("- Status: " + str(report.get("status")))
+          print("- Stop reason: " + str(report.get("stop_reason")))
+          print("- Requests attempted: " + str(report.get("requests_attempted")))
+          PY
+          fi
           if [ -s data/feature_snapshots/datasportsapi_statistics/report.md ]; then
             cat data/feature_snapshots/datasportsapi_statistics/report.md >> "$GITHUB_STEP_SUMMARY"
           else
