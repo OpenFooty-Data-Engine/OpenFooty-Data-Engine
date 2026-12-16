@@ -152,9 +152,9 @@ def test_result_items_inherit_competition_and_season_from_the_fixture(tmp_path):
     assert result_status["season_id"] == "eng-pl:2026-27"
 
 
-def test_kickoff_fields_are_queued_and_validated(tmp_path):
+def test_local_kickoff_is_queued_and_utc_is_not_a_queue_field(tmp_path):
     items = _items(build_completion_queue(_store(tmp_path)))
-    assert items[("fixtures", "f1", "kickoff_utc")]["state"] == "MISSING"
+    assert ("fixtures", "f1", "kickoff_utc") not in items
     local = items[("fixtures", "f1", "kickoff_time_local")]
     assert local["state"] == "UNVERIFIED"
     assert local["current_value"] == "15:00"

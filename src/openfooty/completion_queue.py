@@ -10,9 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time as dt_time, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .csv_store import CsvStore
 from .observation_contract import load_observation_records, name_key
@@ -80,8 +81,35 @@ def _clean(value: object) -> str:
     return str(value or "").strip()
 
 
+def _derived_kickoff_utc(row: Mapping[str, Any]) -> str:
+    """Return UTC only from an unambiguous local clock and IANA timezone."""
+    source_date = _clean(row.get("kickoff_date"))[:10]
+    source_time = _clean(row.get("kickoff_time_local"))
+    timezone_name = _clean(row.get("kickoff_timezone"))
+    if not (source_date and source_time and timezone_name):
+        return ""
+    try:
+        local_date = date.fromisoformat(source_date)
+        local_time = dt_time.fromisoformat(source_time)
+        zone = ZoneInfo(timezone_name)
+        if local_time.tzinfo is not None:
+            return ""
+    except (ValueError, ZoneInfoNotFoundError):
+        return ""
+    naive = datetime.combine(local_date, local_time)
+    first = naive.replace(tzinfo=zone, fold=0)
+    second = naive.replace(tzinfo=zone, fold=1)
+    if first.utcoffset() != second.utcoffset():
+        return ""
+    if first.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None) != naive:
+        return ""
+    return first.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def _canonical_field_value(row: Mapping[str, Any], field_name: str) -> str:
     value = _clean(row.get(field_name))
+    if not value and field_name == "kickoff_utc":
+        value = _derived_kickoff_utc(row)
     if field_name in {"status", "result_status"} and name_key(value) == "unknown":
         return ""
     return value
@@ -114,7 +142,7 @@ def _fixture_context(
         "home_team": teams.get(home_id, ""),
         "away_team": teams.get(away_id, ""),
         "kickoff_date": _clean(fixture.get("kickoff_date"))[:10],
-        "kickoff_utc": _clean(fixture.get("kickoff_utc")),
+        "kickoff_utc": _clean(fixture.get("kickoff_utc")) or _derived_kickoff_utc(fixture),
         "venue": _clean(fixture.get("venue")),
         "competition_id": _clean(fixture.get("competition_id")),
         "season_id": _clean(fixture.get("season_id")),
@@ -561,6 +589,10 @@ def build_completion_queue(
             competition_id = _clean(row.get("competition_id") or linked.get("competition_id"))
             season_id = _clean(row.get("season_id") or linked.get("season_id"))
             for field_name in fields:
+                if field_name == "kickoff_utc":
+                    # Canonical fixtures store local clock plus timezone; UTC is
+                    # derived at prediction time and has no promotion column.
+                    continue
                 if (dataset, entity_key, field_name) in conflicting:
                     continue
                 value = _canonical_field_value(row, field_name)
