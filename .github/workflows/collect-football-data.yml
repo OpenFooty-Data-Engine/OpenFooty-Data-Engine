@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: openfooty-data-collection
@@ -82,6 +83,43 @@ jobs:
         run: |
           set -o pipefail
           openfooty promote-staged-openfootball | tee data/processed/openfootball_promotion_report.json
+      - name: Download latest GOAL API quarantine artifact
+        id: goal_artifact
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/goal-api
+          run_id="$(gh run list --workflow goal-api-multicomp-fixture-capture.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful GOAL API run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("goal-api-multicomp-fixtures-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No GOAL API artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/goal-api
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+          echo "Downloaded $artifact from run $run_id"
+      - name: Ingest GOAL API quarantine observations
+        if: steps.goal_artifact.outputs.downloaded == 'true'
+        run: |
+          openfooty ingest-observations             --input quarantine-inputs/goal-api             --source-id goal-api             --data-dir data/processed             --output data/processed
+      - name: Backfill local kickoff clocks from provider UTC
+        if: always()
+        run: |
+          openfooty backfill-kickoff-time --data-dir data/processed --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/processed/kickoff_time_backfill_report.json").read_text())
+          print("### Local kickoff backfill")
+          for key in ("missing_local", "filled", "skipped_no_utc", "skipped_conflicting_utc", "skipped_date_mismatch", "skipped_ambiguous_local_time"):
+              print(f"- {key}: {report['summary'][key]}")
+          PY
       - name: Compare retained OpenFootball fixture snapshot
         id: openfootball_diff
         if: steps.openfootball_gate.outputs.enabled == 'true' && steps.collect_openfootball.outcome == 'success'
