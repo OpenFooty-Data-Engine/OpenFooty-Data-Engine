@@ -24,7 +24,7 @@ def test_committed_datasportsapi_policy_blocks_all_collection():
     assert decision["source_enabled"] is True
 
 
-def test_api_ninjas_remains_blocked_even_when_static_policy_is_reenabled(tmp_path):
+def test_api_ninjas_quarantine_is_blocked_for_collection_when_static_policy_is_reenabled(tmp_path):
     policy = tmp_path / "provider_policy.json"
     policy.write_text(json.dumps({
         "schema_version": "provider-policy-v1",
@@ -36,7 +36,8 @@ def test_api_ninjas_remains_blocked_even_when_static_policy_is_reenabled(tmp_pat
     decision = provider_decision("api_ninjas", path=policy)
 
     assert decision["collection_allowed"] is False
-    assert decision["state"] == "SOURCE_SWITCH_OFF"
+    assert decision["quarantine_allowed"] is True
+    assert decision["state"] == "SOURCE_POLICY_BLOCKED"
     assert decision["source_registered"] is True
 
 
