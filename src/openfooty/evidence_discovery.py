@@ -588,6 +588,8 @@ class EvidenceDiscovery:
                     and str(item.get("field_name") or "") in feed_fields
                 ) else 1,
                 0 if isinstance(item, Mapping) and _is_future(item) else 1,
+                _entity_value(item, "kickoff_date") or "9999-12-31"
+                if isinstance(item, Mapping) else "9999-12-31",
                 field_order.get(str(item.get("field_name") or ""), 9)
                 if isinstance(item, Mapping) else 9,
                 str(item.get("entity_key") or "") if isinstance(item, Mapping) else "",

@@ -347,3 +347,23 @@ def test_discovery_reads_openfootball_feed_by_competition(tmp_path):
     assert enriched["evidence"][0]["source_id"] == "openfootball"
     assert "21:00" in enriched["evidence"][0]["quote"]
     assert enriched["evidence"][0]["quote"] in payload
+
+
+def test_discovery_investigates_the_nearest_future_fixture_first(tmp_path):
+    from datetime import datetime, timezone
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            {**_item(), "entity_key": "far", "kickoff_date": "2027-05-09"},
+            {**_item(), "entity_key": "near", "kickoff_date": "2026-12-19"},
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener({}), robots_checker=lambda _url, _agent: True,
+        now=datetime(2026, 12, 16, tzinfo=timezone.utc),
+    )
+    result = discovery.discover_queue(queue, max_items=1)
+    assert result["items"][0]["entity_key"] == "near"
