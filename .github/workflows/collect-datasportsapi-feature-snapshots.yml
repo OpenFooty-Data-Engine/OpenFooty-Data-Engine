@@ -47,6 +47,10 @@ jobs:
           SOURCE_DIR: data/feature_snapshots/datasportsapi
         run: |
           set -euo pipefail
+          if [ ! -s "$SOURCE_DIR/snapshots.json" ]; then
+            echo "No current squad snapshot was produced; the provider was skipped or blocked. Comparison skipped."
+            exit 0
+          fi
           archive_path="$RUNNER_TEMP/datasportsapi-squad-prior-archive"
           if ! git ls-remote --exit-code --heads origin "$ARCHIVE_BRANCH" >/dev/null 2>&1; then
             echo "No prior squad archive exists; adjacent comparison is skipped."
@@ -84,6 +88,17 @@ jobs:
       - name: Publish snapshot summary
         if: always()
         run: |
+          if [ -s data/feature_snapshots/datasportsapi/report.json ]; then
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/feature_snapshots/datasportsapi/report.json").read_text())
+          print("### DataSportsAPI feature snapshot provider status")
+          print("- Status: " + str(report.get("status")))
+          print("- Stop reason: " + str(report.get("stop_reason")))
+          print("- Requests attempted: " + str(report.get("requests_attempted")))
+          PY
+          fi
           if [ -s data/feature_snapshots/datasportsapi/report.md ]; then
             cat data/feature_snapshots/datasportsapi/report.md >> "$GITHUB_STEP_SUMMARY"
           else
