@@ -26,10 +26,22 @@ concurrency:
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_ZERO_COST_CONFIRMED: "true"
-  # The owner variable wins. The committed fallback prevents a silent empty
-  # allowlist from turning the scheduled investigation into a no-op.
-  GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.8-flash' }}
+  # Ordinary generateContent models. Google Search grounding is not requested.
+  GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash' }}
   GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+  # Explicit free fallbacks. Unconfigured providers are skipped, never replaced
+  # by a paid route.
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_MODEL: ${{ vars.CLOUDFLARE_MODEL }}
+  CLOUDFLARE_ZERO_COST_CONFIRMED: ${{ vars.CLOUDFLARE_ZERO_COST_CONFIRMED || 'false' }}
+  KILO_FREE_MODEL: ${{ vars.KILO_FREE_MODEL || 'recursive/flint-v1.1:free' }}
+  KILO_FREE_ZERO_COST_CONFIRMED: ${{ vars.KILO_FREE_ZERO_COST_CONFIRMED || 'false' }}
+  KILO_FREE_DATA_POLICY_CONFIRMED: ${{ vars.KILO_FREE_DATA_POLICY_CONFIRMED || 'false' }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+  OPENROUTER_FREE_MODELS: ${{ vars.OPENROUTER_FREE_MODELS }}
+  OPENROUTER_ZERO_COST_CONFIRMED: ${{ vars.OPENROUTER_ZERO_COST_CONFIRMED || 'false' }}
   COMPLETION_MAX_REQUESTS: "20"
   COMPLETION_MAX_TOKENS: "20000"
 
@@ -216,11 +228,28 @@ jobs:
           QUEUE_PATH="$(ls -t data/processed/completion_queue_*.json | head -1)"
           echo "path=$QUEUE_PATH" >> "$GITHUB_OUTPUT"
           echo "queue=$QUEUE_PATH"
+
+      - name: Discover independent evidence for queued fields
+        id: evidence
+        env:
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}
+        run: |
+          QUEUE_PATH="${{ steps.queue.outputs.path }}"
+          openfooty discover-evidence \
+            --queue "$QUEUE_PATH" \
+            --sources config/evidence_sources.json \
+            --max-items "$COMPLETION_MAX_ITEMS" \
+            --output data/processed \
+            --evidence-dir data/processed/evidence
+          EVIDENCE_QUEUE="$(ls -t data/processed/completion_queue_evidence_*.json | head -1)"
+          echo "path=$EVIDENCE_QUEUE" >> "$GITHUB_OUTPUT"
+          echo "Evidence queue: $EVIDENCE_QUEUE"
+
       - name: Preflight Gemini completion configuration
         id: gemini_preflight
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.8-flash' }}
+          GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash' }}
         run: |
           python - <<'PY'
           import json, os
@@ -247,13 +276,13 @@ jobs:
           print(json.dumps(payload, indent=2))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"status={status}\n")
-          if status != "READY":
-              raise SystemExit(1)
+          # A missing Gemini key is recorded but does not block evidence
+          # discovery or the explicit free fallbacks.
           PY
 
-      - name: Probe Gemini grounding entitlement
-        id: grounding_probe
-        if: steps.gemini_preflight.outputs.status == 'READY'
+      - name: Probe ungrounded Gemini access
+        id: ungrounded_probe
+        continue-on-error: true
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
         run: |
@@ -276,46 +305,39 @@ jobs:
                   timeout_seconds=30,
                   max_tokens=16,
                   response_mime_type="application/json",
-                  grounding=True,
+                  grounding=False,
                   preferred_model=model_id,
               )
-              payload = {
-                  "status": "READY",
-                  "model": getattr(response, "model", model_id),
-                  "grounding_requested": True,
-              }
               status = "READY"
-          except ProviderError as exc:
-              kind = exc.kind.value
-              status = (
-                  "BLOCKED_GROUNDING_QUOTA"
-                  if kind in ("quota_exhausted", "cooldown")
-                  else f"BLOCKED_PROVIDER_{kind.upper()}"
-              )
               payload = {
                   "status": status,
-                  "reason": f"provider_{kind}",
+                  "model": getattr(response, "model", model_id),
+                  "grounding_requested": False,
+              }
+          except ProviderError as exc:
+              status = f"UNAVAILABLE_{exc.kind.value.upper()}"
+              payload = {
+                  "status": status,
+                  "reason": f"provider_{exc.kind.value}",
                   "status_code": exc.status_code,
                   "retry_after_seconds": exc.retry_after_seconds,
                   "model": model_id,
-                  "grounding_requested": True,
+                  "grounding_requested": False,
               }
           Path("data/processed").mkdir(parents=True, exist_ok=True)
-          Path("data/processed/completion_grounding_probe.json").write_text(
+          Path("data/processed/completion_ungrounded_probe.json").write_text(
               json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
           )
           print(json.dumps(payload, indent=2, sort_keys=True))
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               output.write(f"status={status}\n")
-          if status != "READY":
-              raise SystemExit(1)
           PY
 
-      - name: Investigate queued fields with grounded Gemini
-        if: steps.gemini_preflight.outputs.status == 'READY' && steps.grounding_probe.outputs.status == 'READY'
+      - name: Investigate queued fields from supplied evidence
+        if: steps.evidence.outputs.path != ''
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
-          QUEUE_PATH: ${{ steps.queue.outputs.path }}
+          QUEUE_PATH: ${{ steps.evidence.outputs.path }}
           COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}
         run: |
           python - <<'PY'
@@ -326,7 +348,7 @@ jobs:
               DEFAULT_AGGREGATOR_HOSTS, DEFAULT_ALLOWED_HOSTS,
               run_completion_worker, write_worker_artifacts,
           )
-          from openfooty_agents.providers.completion_route import build_grounded_investigator
+          from openfooty_agents.providers.completion_route import build_evidence_investigator
           from openfooty_agents.providers.gemini_model_router import QuotaLedger
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
 
@@ -353,11 +375,12 @@ jobs:
           )
           result = run_completion_worker(
               items,
-              build_grounded_investigator(ledger=ledger),
+              build_evidence_investigator(ledger=ledger),
               budget=budget,
               model_id=model_id,
               allowed_hosts=config.get("allowed_hosts") or DEFAULT_ALLOWED_HOSTS,
               aggregator_hosts=config.get("aggregator_hosts") or DEFAULT_AGGREGATOR_HOSTS,
+              require_supplied_evidence=True,
           )
           result["queue_sha256"] = queue.get("queue_sha256")
           write_worker_artifacts(result, "data/processed")
@@ -384,13 +407,13 @@ jobs:
           PY
 
       - name: Validate candidates against the evidence contract
-        if: steps.gemini_preflight.outputs.status == 'READY'
+        if: steps.evidence.outputs.path != ''
         run: |
           openfooty completion-validate data/processed/completion_candidates.json \
-            --queue "${{ steps.queue.outputs.path }}" --output data/processed
+            --queue "${{ steps.evidence.outputs.path }}" --output data/processed
 
       - name: Verify cited evidence independently
-        if: steps.gemini_preflight.outputs.status == 'READY'
+        if: steps.evidence.outputs.path != ''
         run: |
           CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
           if [ -z "$CANDIDATES" ]; then
@@ -399,14 +422,14 @@ jobs:
           openfooty evidence-verify "$CANDIDATES" --output data/processed/evidence
 
       - name: Report the completeness delta
-        if: steps.gemini_preflight.outputs.status == 'READY'
+        if: steps.evidence.outputs.path != ''
         run: |
           CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
           if [ -z "$CANDIDATES" ]; then
             CANDIDATES="data/processed/completion_candidates.json"
           fi
           openfooty completion-report \
-            --queue "${{ steps.queue.outputs.path }}" \
+            --queue "${{ steps.evidence.outputs.path }}" \
             --candidates "$CANDIDATES" \
             --output data/processed
 
@@ -443,7 +466,7 @@ jobs:
             data/processed/completion_candidates_*.json
             data/processed/completion_candidates.csv
             data/processed/completion_worker_errors.json
-            data/processed/completion_grounding_probe.json
+            data/processed/completion_ungrounded_probe.json
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
             data/processed/completion_configuration.json

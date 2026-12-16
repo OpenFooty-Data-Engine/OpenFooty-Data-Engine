@@ -19,12 +19,15 @@ def test_completion_workflow_records_and_fails_on_provider_wide_errors():
     assert 'result["summary"]["accepted"] == 0' in text
 
 
-def test_completion_workflow_probes_grounding_before_investigation():
+def test_completion_workflow_discovers_evidence_then_uses_ungrounded_models():
     text = WORKFLOW.read_text(encoding="utf-8")
-    probe = text.index("Probe Gemini grounding entitlement")
-    worker = text.index("Investigate queued fields with grounded Gemini")
-    assert probe < worker
-    assert "completion_grounding_probe.json" in text
-    assert "BLOCKED_GROUNDING_QUOTA" in text
-    assert "grounding=True" in text
-    assert "steps.grounding_probe.outputs.status == 'READY'" in text
+    discovery = text.index("Discover independent evidence for queued fields")
+    probe = text.index("Probe ungrounded Gemini access")
+    worker = text.index("Investigate queued fields from supplied evidence")
+    assert discovery < probe < worker
+    assert "completion_ungrounded_probe.json" in text
+    assert "grounding=False" in text
+    assert "grounding=True" not in text
+    assert "build_grounded_investigator" not in text
+    assert "require_supplied_evidence=True" in text
+    assert "steps.evidence.outputs.path" in text

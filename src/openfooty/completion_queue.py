@@ -98,6 +98,7 @@ def _item(
     season_id: str = "",
     source_id: str = "",
     observed_values: tuple[str, ...] = (),
+    observations: tuple[dict[str, str], ...] = (),
     abstain_reason: str = "",
     inference_warning: str = "",
 ) -> dict[str, Any]:
@@ -115,6 +116,7 @@ def _item(
         "season_id": season_id,
         "source_id": source_id,
         "observed_values": list(observed_values),
+        "observations": list(observations),
         "abstain_reason": abstain_reason,
         "inference_warning": inference_warning,
     }
@@ -127,8 +129,11 @@ def _conflict_items(
     stale_fixture_ids: set[str],
     fixtures_by_id: Mapping[str, Mapping[str, str]],
 ) -> list[dict[str, Any]]:
-    grouped: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
-        lambda: {"values": set(), "sources": set(), "competitions": set(), "seasons": set()}
+    grouped: dict[tuple[str, str, str], dict[str, Any]] = defaultdict(
+        lambda: {
+            "values": set(), "sources": set(), "competitions": set(),
+            "seasons": set(), "observations": [],
+        }
     )
     for row in observations:
         dataset = _clean(row.get("dataset"))
@@ -160,6 +165,12 @@ def _conflict_items(
         source = _clean(row.get("source_id"))
         if source:
             group["sources"].add(source)
+        group["observations"].append({
+            "source_id": source,
+            "source_url": _clean(row.get("source_url")),
+            "retrieved_at_utc": _clean(row.get("retrieved_at_utc")),
+            "observed_value": value,
+        })
         competition = _clean(row.get("competition_id") or fixture.get("competition_id"))
         if competition:
             group["competitions"].add(competition)
@@ -180,6 +191,7 @@ def _conflict_items(
             season_id=",".join(sorted(group["seasons"])),
             source_id=",".join(sorted(group["sources"])),
             observed_values=tuple(sorted(group["values"])),
+            observations=tuple(group["observations"]),
         ))
     return items
 
@@ -405,6 +417,17 @@ def build_completion_queue(
         for item in conflict_items
     }
 
+    observations_by_key: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    for observation in mapped_external:
+        observations_by_key[(
+            observation["entity_key"], observation["dataset"], observation["field_name"]
+        )].append({
+            "source_id": _clean(observation.get("source_id")),
+            "source_url": _clean(observation.get("source_url")),
+            "retrieved_at_utc": _clean(observation.get("retrieved_at_utc")),
+            "observed_value": _clean(observation.get("observed_value")),
+        })
+
     items: list[dict[str, Any]] = []
     for dataset, rows, fields in (
         ("fixtures", fixtures, FIXTURE_FIELDS),
@@ -437,6 +460,9 @@ def build_completion_queue(
                         season_id=season_id,
                         source_id=observed_sources,
                         observed_values=observed_values,
+                        observations=tuple(observations_by_key.get(
+                            (entity_key, dataset, field_name), []
+                        )),
                         inference_warning=LOCAL_INFERENCE_PROHIBITED.get(
                             (dataset, field_name), ""
                         ),
@@ -456,6 +482,9 @@ def build_completion_queue(
                         season_id=season_id,
                         source_id=sources,
                         observed_values=observed_values,
+                        observations=tuple(observations_by_key.get(
+                            (entity_key, dataset, field_name), []
+                        )),
                         inference_warning=UNVERIFIED_REASON,
                     ))
 

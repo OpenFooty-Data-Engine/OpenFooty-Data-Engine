@@ -1,0 +1,642 @@
+{
+  "schema_version": "evidence-sources-v1",
+  "description": "Registered public sources for evidence-first completion. Sitemaps are discovery indexes; the cited page remains the evidence. Historical sources are not current-fixture substitutes.",
+  "sources": [
+    {
+      "source_id": "premierleague",
+      "name": "Premier League",
+      "category": "competition",
+      "hosts": [
+        "www.premierleague.com"
+      ],
+      "base_url": "https://www.premierleague.com",
+      "robots_url": "https://www.premierleague.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.premierleague.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "premierleague",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "bundesliga",
+      "name": "Bundesliga",
+      "category": "competition",
+      "hosts": [
+        "www.bundesliga.com"
+      ],
+      "base_url": "https://www.bundesliga.com",
+      "robots_url": "https://www.bundesliga.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.bundesliga.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "bundesliga",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "laliga",
+      "name": "LaLiga",
+      "category": "competition",
+      "hosts": [
+        "www.laliga.com"
+      ],
+      "base_url": "https://www.laliga.com",
+      "robots_url": "https://www.laliga.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.laliga.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "laliga",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "legaseriea",
+      "name": "Lega Serie A",
+      "category": "competition",
+      "hosts": [
+        "www.legaseriea.it"
+      ],
+      "base_url": "https://www.legaseriea.it",
+      "robots_url": "https://www.legaseriea.it/robots.txt",
+      "sitemap_urls": [
+        "https://www.legaseriea.it/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "legaseriea",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "ligue1",
+      "name": "Ligue 1",
+      "category": "competition",
+      "hosts": [
+        "www.ligue1.fr"
+      ],
+      "base_url": "https://www.ligue1.fr",
+      "robots_url": "https://www.ligue1.fr/robots.txt",
+      "sitemap_urls": [
+        "https://www.ligue1.fr/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "ligue1",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "uefa",
+      "name": "UEFA",
+      "category": "competition",
+      "hosts": [
+        "www.uefa.com"
+      ],
+      "base_url": "https://www.uefa.com",
+      "robots_url": "https://www.uefa.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.uefa.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "uefa",
+      "request_budget": 8,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "dfb",
+      "name": "DFB",
+      "category": "federation",
+      "hosts": [
+        "www.dfb.de"
+      ],
+      "base_url": "https://www.dfb.de",
+      "robots_url": "https://www.dfb.de/robots.txt",
+      "sitemap_urls": [
+        "https://www.dfb.de/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "kickoff",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "dfb",
+      "request_budget": 6,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "eredivisie",
+      "name": "Eredivisie",
+      "category": "competition",
+      "hosts": [
+        "www.eredivisie.nl"
+      ],
+      "base_url": "https://www.eredivisie.nl",
+      "robots_url": "https://www.eredivisie.nl/robots.txt",
+      "sitemap_urls": [
+        "https://www.eredivisie.nl/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "eredivisie",
+      "request_budget": 6,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "ligaportugal",
+      "name": "Liga Portugal",
+      "category": "competition",
+      "hosts": [
+        "www.ligaportugal.pt"
+      ],
+      "base_url": "https://www.ligaportugal.pt",
+      "robots_url": "https://www.ligaportugal.pt/robots.txt",
+      "sitemap_urls": [
+        "https://www.ligaportugal.pt/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "ligaportugal",
+      "request_budget": 6,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "arsenal",
+      "name": "Arsenal",
+      "category": "club",
+      "hosts": [
+        "www.arsenal.com"
+      ],
+      "base_url": "https://www.arsenal.com",
+      "robots_url": "https://www.arsenal.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.arsenal.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "arsenal",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "chelsea",
+      "name": "Chelsea",
+      "category": "club",
+      "hosts": [
+        "www.chelseafc.com"
+      ],
+      "base_url": "https://www.chelseafc.com",
+      "robots_url": "https://www.chelseafc.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.chelseafc.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "chelsea",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "liverpool",
+      "name": "Liverpool",
+      "category": "club",
+      "hosts": [
+        "www.liverpoolfc.com"
+      ],
+      "base_url": "https://www.liverpoolfc.com",
+      "robots_url": "https://www.liverpoolfc.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.liverpoolfc.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "liverpool",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "mancity",
+      "name": "Manchester City",
+      "category": "club",
+      "hosts": [
+        "www.mancity.com"
+      ],
+      "base_url": "https://www.mancity.com",
+      "robots_url": "https://www.mancity.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.mancity.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "mancity",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "manutd",
+      "name": "Manchester United",
+      "category": "club",
+      "hosts": [
+        "www.manutd.com"
+      ],
+      "base_url": "https://www.manutd.com",
+      "robots_url": "https://www.manutd.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.manutd.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "manutd",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "tottenham",
+      "name": "Tottenham Hotspur",
+      "category": "club",
+      "hosts": [
+        "www.tottenhamhotspur.com"
+      ],
+      "base_url": "https://www.tottenhamhotspur.com",
+      "robots_url": "https://www.tottenhamhotspur.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.tottenhamhotspur.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "tottenham",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "nottinghamforest",
+      "name": "Nottingham Forest",
+      "category": "club",
+      "hosts": [
+        "www.nottinghamforest.co.uk"
+      ],
+      "base_url": "https://www.nottinghamforest.co.uk",
+      "robots_url": "https://www.nottinghamforest.co.uk/robots.txt",
+      "sitemap_urls": [
+        "https://www.nottinghamforest.co.uk/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "nottinghamforest",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "realmadrid",
+      "name": "Real Madrid",
+      "category": "club",
+      "hosts": [
+        "www.realmadrid.com"
+      ],
+      "base_url": "https://www.realmadrid.com",
+      "robots_url": "https://www.realmadrid.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.realmadrid.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "realmadrid",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "barcelona",
+      "name": "FC Barcelona",
+      "category": "club",
+      "hosts": [
+        "www.fcbarcelona.com"
+      ],
+      "base_url": "https://www.fcbarcelona.com",
+      "robots_url": "https://www.fcbarcelona.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.fcbarcelona.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "barcelona",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "bayern",
+      "name": "FC Bayern M\u00fcnchen",
+      "category": "club",
+      "hosts": [
+        "fcbayern.com"
+      ],
+      "base_url": "https://fcbayern.com",
+      "robots_url": "https://fcbayern.com/robots.txt",
+      "sitemap_urls": [
+        "https://fcbayern.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "bayern",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "juventus",
+      "name": "Juventus",
+      "category": "club",
+      "hosts": [
+        "www.juventus.com"
+      ],
+      "base_url": "https://www.juventus.com",
+      "robots_url": "https://www.juventus.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.juventus.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "juventus",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "psg",
+      "name": "Paris Saint-Germain",
+      "category": "club",
+      "hosts": [
+        "www.psg.fr"
+      ],
+      "base_url": "https://www.psg.fr",
+      "robots_url": "https://www.psg.fr/robots.txt",
+      "sitemap_urls": [
+        "https://www.psg.fr/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "venue",
+        "kickoff"
+      ],
+      "authority": 0.95,
+      "independence_group": "psg",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "thefa",
+      "name": "The FA",
+      "category": "federation",
+      "hosts": [
+        "www.thefa.com"
+      ],
+      "base_url": "https://www.thefa.com",
+      "robots_url": "https://www.thefa.com/robots.txt",
+      "sitemap_urls": [
+        "https://www.thefa.com/sitemap.xml"
+      ],
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "players",
+        "availability",
+        "identity",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "thefa",
+      "request_budget": 5,
+      "max_pages_per_item": 2
+    },
+    {
+      "source_id": "openligadb",
+      "name": "OpenLigaDB",
+      "category": "public_dataset",
+      "hosts": [
+        "api.openligadb.de"
+      ],
+      "base_url": "https://api.openligadb.de",
+      "robots_url": "https://api.openligadb.de/robots.txt",
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "standings",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 0.8,
+      "independence_group": "openligadb",
+      "request_budget": 4,
+      "max_pages_per_item": 1
+    },
+    {
+      "source_id": "wikidata",
+      "name": "Wikidata",
+      "category": "historical",
+      "hosts": [
+        "www.wikidata.org",
+        "query.wikidata.org"
+      ],
+      "base_url": "https://www.wikidata.org",
+      "robots_url": "https://www.wikidata.org/robots.txt",
+      "trusted_fields": [
+        "identity",
+        "venue"
+      ],
+      "authority": 0.7,
+      "independence_group": "wikidata",
+      "historical_only": true,
+      "request_budget": 2,
+      "max_pages_per_item": 1
+    },
+    {
+      "source_id": "internetarchive",
+      "name": "Internet Archive CDX",
+      "category": "historical",
+      "hosts": [
+        "web.archive.org",
+        "archive.org"
+      ],
+      "base_url": "https://web.archive.org",
+      "robots_url": "https://archive.org/robots.txt",
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "kickoff",
+        "venue"
+      ],
+      "authority": 0.5,
+      "independence_group": "internetarchive",
+      "historical_only": true,
+      "request_budget": 2,
+      "max_pages_per_item": 1
+    }
+  ]
+}

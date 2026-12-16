@@ -1,0 +1,191 @@
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from openfooty.evidence_discovery import EvidenceDiscovery, discover_queue_paths
+from openfooty.evidence_sources import EvidenceSource, EvidenceSourceError, load_evidence_sources
+
+
+class _Response:
+    def __init__(self, url: str, body: bytes, content_type: str = "text/html"):
+        self.status = 200
+        self._url = url
+        self._body = body
+        self.headers = {"Content-Type": content_type}
+
+    def read(self, size: int = -1) -> bytes:
+        return self._body if size < 0 else self._body[:size]
+
+    def geturl(self) -> str:
+        return self._url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+def _opener(pages: dict[str, str]):
+    def open_request(request, timeout=20):
+        url = request.full_url
+        if url not in pages:
+            raise OSError(f"not found: {url}")
+        content_type = "application/xml" if url.endswith(".xml") else "text/html"
+        return _Response(url, pages[url].encode("utf-8"), content_type)
+    return open_request
+
+
+def _source() -> EvidenceSource:
+    return EvidenceSource(
+        source_id="premierleague",
+        name="Premier League",
+        category="competition",
+        hosts=("www.premierleague.com",),
+        base_url="https://www.premierleague.com",
+        trusted_fields=("fixtures", "results", "kickoff", "venue", "round", "status"),
+        authority=1.0,
+        independence_group="premierleague",
+        sitemap_urls=("https://www.premierleague.com/sitemap.xml",),
+        robots_url="https://www.premierleague.com/robots.txt",
+        request_budget=5,
+    )
+
+
+def _item() -> dict:
+    return {
+        "dataset": "fixtures",
+        "entity_key": "f1",
+        "field_name": "venue",
+        "state": "MISSING",
+        "home_team": "Arsenal",
+        "away_team": "Chelsea",
+        "kickoff_date": "2026-12-20",
+        "observations": [],
+    }
+
+
+def test_discovery_finds_a_registered_page_and_extracts_quotable_evidence(tmp_path):
+    match_url = "https://www.premierleague.com/match/arsenal-chelsea-2026-12-20"
+    pages = {
+        "https://www.premierleague.com/sitemap.xml": (
+            f"<urlset><url><loc>{match_url}</loc></url></urlset>"
+        ),
+        match_url: (
+            "<html><body><h1>Arsenal v Chelsea</h1>"
+            "<p>Kick-off: 17:30 UTC</p><p>Venue: Emirates Stadium</p>"
+            "</body></html>"
+        ),
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener(pages), robots_checker=lambda _url, _agent: True,
+    )
+    item = discovery.discover_item(_item())
+    assert item["evidence_status"] == "FOUND"
+    assert item["evidence"]
+    assert any("Emirates Stadium" in row["quote"] for row in item["evidence"])
+    row = item["evidence"][0]
+    assert row["url"] == match_url
+    assert row["source_id"] == "premierleague"
+    assert row["content_sha256"]
+    assert row["raw_evidence_path"]
+
+
+def test_discovery_records_failures_instead_of_silently_dropping_a_source(tmp_path):
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener({}), robots_checker=lambda _url, _agent: True,
+    )
+    item = discovery.discover_item(_item())
+    assert item["evidence_status"] == "NONE"
+    assert item["evidence_failures"]
+
+
+def test_discovered_queue_is_content_addressed(tmp_path):
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [_item()],
+    }
+    queue_path = tmp_path / "queue.json"
+    queue_path.write_text(json.dumps(queue), encoding="utf-8")
+    sources_path = tmp_path / "sources.json"
+    sources_path.write_text(json.dumps({
+        "schema_version": "evidence-sources-v1",
+        "sources": [{
+            "source_id": "premierleague",
+            "name": "Premier League",
+            "category": "competition",
+            "hosts": ["www.premierleague.com"],
+            "base_url": "https://www.premierleague.com",
+            "trusted_fields": ["fixtures", "venue", "kickoff"],
+            "authority": 1.0,
+            "independence_group": "premierleague",
+        }],
+    }), encoding="utf-8")
+    result = discover_queue_paths(
+        queue_path,
+        sources_path=sources_path,
+        output_dir=tmp_path / "out",
+        opener=_opener({}),
+        robots_checker=lambda _url, _agent: True,
+    )
+    path = tmp_path / "out" / f"completion_queue_evidence_{result['queue_sha256'][:16]}.json"
+    assert path.exists()
+    assert result["discovery"]["summary"]["items"] == 1
+
+
+def test_registry_rejects_unregistered_url_hosts(tmp_path):
+    path = tmp_path / "sources.json"
+    path.write_text(json.dumps({
+        "schema_version": "evidence-sources-v1",
+        "sources": [{
+            "source_id": "bad",
+            "name": "Bad",
+            "category": "competition",
+            "hosts": ["www.example.com"],
+            "base_url": "https://www.example.com",
+            "sitemap_urls": ["https://evil.example/sitemap.xml"],
+            "trusted_fields": ["fixtures"],
+            "authority": 1.0,
+            "independence_group": "bad",
+        }],
+    }), encoding="utf-8")
+    with pytest.raises(EvidenceSourceError):
+        load_evidence_sources(path)
+
+
+def test_discovered_evidence_can_back_an_engine_candidate(tmp_path):
+    from openfooty.completion_evidence import validate_candidate
+
+    match_url = "https://www.premierleague.com/match/arsenal-chelsea-2026-12-20"
+    pages = {
+        "https://www.premierleague.com/sitemap.xml": (
+            f"<urlset><url><loc>{match_url}</loc></url></urlset>"
+        ),
+        match_url: "<html><body><p>Venue: Emirates Stadium is the home ground for this fixture.</p></body></html>",
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener(pages), robots_checker=lambda _url, _agent: True,
+    )
+    item = discovery.discover_item(_item())
+    evidence = next(row for row in item["evidence"] if "Emirates Stadium" in row["quote"])
+    candidate = {
+        "dataset": "fixtures",
+        "entity_key": "f1",
+        "field_name": "venue",
+        "proposed_value": "Emirates Stadium",
+        "source_url": evidence["url"],
+        "retrieved_at_utc": evidence["retrieved_at_utc"],
+        "quoted_evidence": evidence["quote"],
+        "confidence": 0.9,
+        "model_id": "gemini-3.5-flash-lite",
+        "prompt_sha256": "a" * 64,
+        "response_sha256": "b" * 64,
+    }
+    result = validate_candidate(candidate)
+    assert result.outcome == "ACCEPT", result.reasons

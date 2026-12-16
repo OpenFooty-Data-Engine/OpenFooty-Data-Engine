@@ -179,6 +179,17 @@ def main() -> None:
         help="Reviewed provider team-name alias register (defaults to the committed register)",
     )
 
+    discover_evidence_parser = subparsers.add_parser(
+        "discover-evidence",
+        help="Find registered public pages and attach verified quotable evidence to queue items",
+    )
+    discover_evidence_parser.add_argument("--queue", required=True)
+    discover_evidence_parser.add_argument("--sources", default="config/evidence_sources.json")
+    discover_evidence_parser.add_argument("--output", default="data/processed")
+    discover_evidence_parser.add_argument("--evidence-dir", default="data/processed/evidence")
+    discover_evidence_parser.add_argument("--max-items", type=int)
+    discover_evidence_parser.add_argument("--max-passages-per-page", type=int, default=3)
+
     completion_validate_parser = subparsers.add_parser(
         "completion-validate",
         help="Validate completion candidates against the strict evidence contract (offline)",
@@ -948,6 +959,23 @@ def main() -> None:
             "queue": str(path),
             "queue_sha256": queue["queue_sha256"],
             "summary": queue["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "discover-evidence":
+        from .evidence_discovery import discover_queue_paths
+
+        result = discover_queue_paths(
+            args.queue,
+            sources_path=args.sources,
+            output_dir=args.output,
+            evidence_dir=args.evidence_dir,
+            max_items=args.max_items,
+            max_passages_per_page=args.max_passages_per_page,
+        )
+        print(json.dumps({
+            "status": "EVIDENCE_DISCOVERED",
+            "queue": result["discovery"].get("output_path"),
+            "queue_sha256": result["queue_sha256"],
+            "summary": result["discovery"]["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "completion-validate":
         from .completion_candidates import (
