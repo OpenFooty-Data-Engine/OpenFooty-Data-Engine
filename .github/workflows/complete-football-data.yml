@@ -9,7 +9,15 @@ on:
       max_items:
         description: Maximum queue items to investigate in this run
         required: false
-        default: "5"
+        default: "50"
+      max_requests:
+        description: Maximum investigation requests in this run
+        required: false
+        default: "200"
+      max_tokens:
+        description: Maximum investigation tokens in this run
+        required: false
+        default: "200000"
       season:
         description: Season used to build the completion queue
         required: false
@@ -42,8 +50,8 @@ env:
   OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
   OPENROUTER_FREE_MODELS: ${{ vars.OPENROUTER_FREE_MODELS }}
   OPENROUTER_ZERO_COST_CONFIRMED: ${{ vars.OPENROUTER_ZERO_COST_CONFIRMED || 'false' }}
-  COMPLETION_MAX_REQUESTS: "20"
-  COMPLETION_MAX_TOKENS: "20000"
+  COMPLETION_MAX_REQUESTS: "200"
+  COMPLETION_MAX_TOKENS: "200000"
 
 jobs:
   investigate:
@@ -248,7 +256,7 @@ jobs:
       - name: Discover independent evidence for queued fields
         id: evidence
         env:
-          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '50' }}
         run: |
           QUEUE_PATH="${{ steps.queue.outputs.path }}"
           openfooty discover-evidence \
@@ -354,7 +362,9 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
-          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '50' }}
+          COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '200' }}
+          COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '200000' }}
         run: |
           python - <<'PY'
           import json, os
@@ -369,13 +379,13 @@ jobs:
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
 
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
-          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "5"))
+          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "50"))
           items = list(queue.get("items", []))[:limit]
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
           budget = InvestigationBudget(
-              max_requests=int(os.environ.get("COMPLETION_MAX_REQUESTS", "20")),
-              max_tokens=int(os.environ.get("COMPLETION_MAX_TOKENS", "20000")),
+              max_requests=int(os.environ.get("COMPLETION_MAX_REQUESTS", "200")),
+              max_tokens=int(os.environ.get("COMPLETION_MAX_TOKENS", "200000")),
           )
           # A local cooldown ledger keeps the engine workflow independent of the
           # autonomous repository's durable ledger credentials.

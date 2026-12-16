@@ -519,6 +519,12 @@ class EvidenceDiscovery:
             "round": 3, "status": 4, "result_status": 5,
             "home_score": 6, "away_score": 7,
         }
+        today = (self.now or datetime.now(timezone.utc)).date().isoformat()
+
+        def _is_future(item: Mapping[str, Any]) -> bool:
+            kickoff_date = _entity_value(item, "kickoff_date")
+            return bool(kickoff_date) and kickoff_date >= today
+
         ordered = sorted(
             queue["items"],
             key=lambda item: (
@@ -527,6 +533,7 @@ class EvidenceDiscovery:
                     and str(item.get("competition_id") or "") in feed_competitions
                     and str(item.get("field_name") or "") in feed_fields
                 ) else 1,
+                0 if isinstance(item, Mapping) and _is_future(item) else 1,
                 field_order.get(str(item.get("field_name") or ""), 9)
                 if isinstance(item, Mapping) else 9,
                 str(item.get("entity_key") or "") if isinstance(item, Mapping) else "",
