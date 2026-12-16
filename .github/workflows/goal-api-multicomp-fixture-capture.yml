@@ -39,8 +39,11 @@ jobs:
           print("GOAL API registry: " + ("enabled" if enabled else "unregistered or disabled; collection blocked"))
           PY
       - name: Record GOAL API registry skip
-        if: steps.registry_gate.outputs.enabled != 'true'
+        if: always()
         run: |
+          if [ "${{ steps.registry_gate.outputs.enabled }}" = "true" ]; then
+            exit 0
+          fi
           OUT="data/goal_api_trials/multi_competition/$GITHUB_RUN_ID"
           mkdir -p "$OUT"
           cat > "$OUT/report.json" <<'JSON'

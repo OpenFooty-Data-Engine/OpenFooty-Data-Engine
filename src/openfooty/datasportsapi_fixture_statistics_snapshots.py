@@ -425,13 +425,17 @@ def collect_fixture_statistics(
                 report["status"] = "PROVIDER_ACCESS_FAILED"
                 report["stop_reason"] = stop_reason or "DISCOVERY_FAILED"
             else:
-                report["status"] = "COMPLETED_NO_RECENT_TARGET_RESULTS"
+                # Zero eligible fixtures is not a successful collection: keep
+                # the outcome explicit so operators do not read it as coverage.
+                report["status"] = "BLOCKED_NO_ELIGIBLE_TARGETS"
+                report["stop_reason"] = "QUALIFICATION_HAS_NO_ELIGIBLE_FIXTURES"
             _json_write(output / "report.json", report)
             (output / "report.md").write_text(
                 "# DataSportsAPI fixture statistics\n\n"
                 f"Fallback discovery status: `{report['status']}`. "
                 f"Requests attempted: {report['discovery_fallback']['requests_attempted']}. "
-                "No statistics requests were sent.\n",
+                "No statistics requests were sent. "
+                "Zero eligible fixtures is a blocked outcome, not completed coverage.\n",
                 encoding="utf-8",
             )
             return report
