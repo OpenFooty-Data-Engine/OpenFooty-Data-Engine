@@ -254,6 +254,7 @@ def main() -> None:
     )
     promotion_run_parser.add_argument("candidates")
     promotion_run_parser.add_argument("--evidence-verification")
+    promotion_run_parser.add_argument("--queue")
     promotion_run_parser.add_argument("--cutoff-utc", required=True)
     promotion_run_parser.add_argument("--data-dir", default="data/processed")
     promotion_run_parser.add_argument("--promotion-dir", default="data/promotions")
@@ -1191,11 +1192,16 @@ def main() -> None:
             json.loads(Path(args.evidence_verification).read_text(encoding="utf-8"))
             if args.evidence_verification else None
         )
+        queue = (
+            json.loads(Path(args.queue).read_text(encoding="utf-8"))
+            if args.queue else None
+        )
         report = run_completion_promotions(
             list(candidates or []),
             verification,
             CsvStore(args.data_dir),
             cutoff_utc=args.cutoff_utc,
+            queue=queue,
             promotion_dir=args.promotion_dir,
             decision_dir=args.output,
             output_dir=args.output,

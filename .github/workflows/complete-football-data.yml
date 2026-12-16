@@ -439,7 +439,14 @@ jobs:
           if [ "${COMPLETION_PROMOTION_ENABLED,,}" = "true" ]; then
             MODE="--apply"
           fi
-          openfooty promotion-run "$CANDIDATES"             ${VERIFICATION:+--evidence-verification "$VERIFICATION"}             --cutoff-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)"             --data-dir "${{ steps.canonical_data.outputs.data_dir }}"             --promotion-dir data/promotions             --output data/processed             $MODE
+          openfooty promotion-run "$CANDIDATES" \
+            ${VERIFICATION:+--evidence-verification "$VERIFICATION"} \
+            --queue "${{ steps.evidence.outputs.path }}" \
+            --cutoff-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --data-dir "${{ steps.canonical_data.outputs.data_dir }}" \
+            --promotion-dir data/promotions \
+            --output data/processed \
+            $MODE
       - name: Publish promotion summary
         if: always()
         run: |

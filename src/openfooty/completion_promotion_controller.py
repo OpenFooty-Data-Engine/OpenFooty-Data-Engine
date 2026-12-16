@@ -395,12 +395,26 @@ def rollback_completion_promotion(
     }
 
 
+def _candidate_cutoff(candidate: Mapping[str, Any], queue_item: Mapping[str, Any] | None, default: str) -> str:
+    if not isinstance(queue_item, Mapping):
+        return default
+    entity = queue_item.get("entity") if isinstance(queue_item.get("entity"), Mapping) else {}
+    kickoff = str(entity.get("kickoff_utc") or queue_item.get("kickoff_utc") or "").strip()
+    if kickoff:
+        return kickoff
+    date = str(entity.get("kickoff_date") or queue_item.get("kickoff_date") or "").strip()
+    if len(date) == 10:
+        return f"{date}T23:59:59Z"
+    return default
+
+
 def run_completion_promotions(
     candidates: list[Mapping[str, Any]],
     evidence_verification: Mapping[str, Any] | None,
     store: CsvStore,
     *,
     cutoff_utc: str,
+    queue: Mapping[str, Any] | None = None,
     promotion_dir: str | Path,
     decision_dir: str | Path,
     output_dir: str | Path,
@@ -420,6 +434,14 @@ def run_completion_promotions(
     for row in verification_rows or []:
         if isinstance(row, Mapping) and row.get("candidate_id"):
             verifications[str(row["candidate_id"])] = row.get("verification") or {}
+    queue_index: dict[tuple[str, str, str], Mapping[str, Any]] = {}
+    for item in (queue or {}).get("items", []) if isinstance(queue, Mapping) else []:
+        if isinstance(item, Mapping):
+            queue_index.setdefault((
+                str(item.get("dataset") or ""),
+                str(item.get("entity_key") or ""),
+                str(item.get("field_name") or ""),
+            ), item)
     results: list[dict[str, Any]] = []
     promoted = 0
     for candidate in candidates:
@@ -427,10 +449,16 @@ def run_completion_promotions(
             continue
         candidate_id = str(candidate.get("candidate_id") or "")
         verification = verifications.get(candidate_id)
+        queue_item = queue_index.get((
+            str(candidate.get("dataset") or ""),
+            str(candidate.get("entity_key") or ""),
+            str(candidate.get("field_name") or ""),
+        ))
+        candidate_cutoff = _candidate_cutoff(candidate, queue_item, cutoff_utc)
         try:
             decision = evaluate_completion_promotion(
                 candidate,
-                cutoff_utc=cutoff_utc,
+                cutoff_utc=candidate_cutoff,
                 evidence_verification=verification,
                 corroboration_count=int(candidate.get("corroboration_count") or 0),
                 now_utc=now_utc,
@@ -452,6 +480,7 @@ def run_completion_promotions(
             "stage": decision["stage"],
             "blockers": list(decision.get("blockers") or []),
             "decision_path": str(decision_path),
+            "cutoff_utc": candidate_cutoff,
             "applied": False,
         }
         if (

@@ -208,3 +208,34 @@ def test_batch_runner_blocks_unverified_candidate(tmp_path):
     assert report["counts"]["BLOCKED"] == 1
     assert report["promoted"] == 0
     assert "EVIDENCE_NOT_INDEPENDENTLY_VERIFIED" in report["results"][0]["blockers"]
+
+
+def test_batch_runner_uses_fixture_kickoff_as_the_evidence_cutoff(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate()
+    queue = {"items": [{
+        "dataset": "fixtures",
+        "entity_key": candidate["entity_key"],
+        "field_name": candidate["field_name"],
+        "entity": {"kickoff_date": "2026-12-15"},
+    }]}
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED"},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        queue=queue,
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["results"][0]["cutoff_utc"] == "2026-12-15T23:59:59Z"
+    assert report["results"][0]["status"] == "BLOCKED"
+    assert "evidence_before_cutoff" in report["results"][0]["blockers"]
