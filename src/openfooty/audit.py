@@ -12,6 +12,24 @@ from .schemas import SCHEMA_VERSION
 # Three weeks allows for normal international breaks while still flagging a
 # source that has stopped publishing current-season results.
 MAX_RESULT_AGE_DAYS = 21
+FINAL_FIXTURE_STATUSES = frozenset({
+    "finished", "completed", "played", "ft", "aet", "pen", "final",
+})
+
+
+def _fixture_result_errors(
+    fixtures: list[dict[str, str]],
+    results_by_fixture: dict[str, dict[str, str]],
+) -> list[str]:
+    errors: list[str] = []
+    for fixture in fixtures:
+        has_result = fixture["fixture_id"] in results_by_fixture
+        status = str(fixture.get("status") or "").strip().casefold()
+        if status in FINAL_FIXTURE_STATUSES and not has_result:
+            errors.append(f"Finished fixture {fixture['fixture_id']} has no result row")
+        if has_result and status not in FINAL_FIXTURE_STATUSES:
+            errors.append(f"Fixture {fixture['fixture_id']} has a result but is not finished")
+    return errors
 
 
 def audit_collection(
@@ -103,12 +121,7 @@ def audit_collection(
             # running so other integrity and freshness findings are still returned.
             continue
 
-    for fixture in fixtures:
-        has_result = fixture["fixture_id"] in results_by_fixture
-        if fixture.get("status") == "finished" and not has_result:
-            errors.append(f"Finished fixture {fixture['fixture_id']} has no result row")
-        if has_result and fixture.get("status") != "finished":
-            errors.append(f"Fixture {fixture['fixture_id']} has a result but is not finished")
+    errors.extend(_fixture_result_errors(fixtures, results_by_fixture))
 
     provenance_datasets = {
         "competitions": competitions,
