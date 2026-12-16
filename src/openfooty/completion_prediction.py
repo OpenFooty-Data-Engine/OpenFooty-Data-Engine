@@ -19,9 +19,14 @@ PREDICTION_QUEUE_VERSION = "completion-prediction-queue-v1"
 PRIORITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
 DATASET_SPECS: dict[str, dict[str, Any]] = {
     "teams": {
-        "fields": ("canonical_name", "country", "competition_id"),
-        "priority": "P0",
+        "fields": ("name", "country"),
+        "priority": "P1",
         "depends_on": (),
+    },
+    "fixtures": {
+        "fields": ("status", "kickoff_time_local", "kickoff_timezone"),
+        "priority": "P0",
+        "depends_on": ("teams",),
     },
     "team_aliases": {
         "fields": ("team_id", "source_team_id", "alias"),
@@ -31,7 +36,7 @@ DATASET_SPECS: dict[str, dict[str, Any]] = {
     "standings": {
         "fields": (
             "position", "points", "played", "goal_difference",
-            "goals_for", "goals_against", "standings_as_of",
+            "goals_for", "goals_against", "is_official",
         ),
         "priority": "P1",
         "depends_on": ("teams", "competitions", "seasons"),
@@ -43,8 +48,8 @@ DATASET_SPECS: dict[str, dict[str, Any]] = {
     },
     "team_performance": {
         "fields": (
-            "matches", "wins", "draws", "losses",
-            "goals_for", "goals_against", "points_per_game",
+            "matches_played", "wins", "draws", "losses",
+            "goals_for", "goals_against", "points",
         ),
         "priority": "P1",
         "depends_on": ("teams",),
@@ -67,6 +72,10 @@ DATASET_SPECS: dict[str, dict[str, Any]] = {
 }
 UNVERIFIED_REASON = "PRESENT_WITHOUT_SOURCE_URL"
 SUPPORT_DATASETS = ("competitions", "seasons", "fixtures")
+# The canonical match_statistics table is long-format and is validated by
+# completion_typed_evidence. The fixture/result completion worker cannot
+# investigate individual metric columns, so it must not emit them.
+QUEUE_EXCLUDED_DATASETS = frozenset({"match_statistics"})
 
 
 class PredictionQueueError(ValueError):
@@ -75,6 +84,13 @@ class PredictionQueueError(ValueError):
 
 def _clean(value: Any) -> str:
     return str(value or "").strip()
+
+
+def _field_value(row: Mapping[str, Any], field_name: str) -> str:
+    value = _clean(row.get(field_name))
+    if field_name in {"status", "result_status"} and value.casefold() == "unknown":
+        return ""
+    return value
 
 
 def _sha256(payload: Any) -> str:
@@ -120,6 +136,14 @@ def _identity_state(
     if dataset == "teams":
         status = row.get("identity_status") or identity_resolution.get(_clean(row.get("team_id")))
         return ("READY", "") if _identity_approved(status) else ("BLOCKED_BY_DEPENDENCY", "TEAM_IDENTITY_NOT_APPROVED")
+    if dataset == "fixtures":
+        for side in ("home_team_id", "away_team_id"):
+            team_id = _clean(row.get(side))
+            if not team_id:
+                return "BLOCKED_BY_DEPENDENCY", f"{side.upper()}_MISSING"
+            status = identity_resolution.get(team_id) or row.get("identity_status")
+            if not _identity_approved(status):
+                return "BLOCKED_BY_DEPENDENCY", "TEAM_IDENTITY_NOT_APPROVED"
     if dataset in {"team_aliases", "standings", "match_statistics", "team_performance",
                    "player_availability", "tactical_observations", "tactical_assessments"}:
         team_id = _clean(row.get("team_id"))
@@ -165,17 +189,25 @@ def build_prediction_completion_queue(
         if _clean(row.get("team_id")) and _clean(row.get("identity_status"))
     }
     resolution.update({str(key): str(value) for key, value in (identity_resolution or {}).items()})
+    generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
+    generated_date = generated[:10]
     items: list[dict[str, Any]] = []
     for dataset, spec in DATASET_SPECS.items():
+        if dataset in QUEUE_EXCLUDED_DATASETS:
+            continue
         for row in rows_by_dataset.get(dataset, []):
             entity_key = _entity_key(dataset, row)
             if not entity_key:
                 continue
+            if dataset == "fixtures":
+                kickoff_date = _clean(row.get("kickoff_date"))[:10]
+                if kickoff_date and kickoff_date < generated_date:
+                    continue
             dependency_status, dependency_reason = _identity_state(
                 dataset, row, dataset_ids=dataset_ids, identity_resolution=resolution
             )
             for field_name in spec["fields"]:
-                value = _clean(row.get(field_name))
+                value = _field_value(row, field_name)
                 if value and _clean(row.get("source_url")):
                     continue
                 state = "UNVERIFIED" if value else "MISSING"
@@ -200,7 +232,6 @@ def build_prediction_completion_queue(
         item["entity_key"],
         item["field_name"],
     ))
-    generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
     queue_body = {
         "queue_version": PREDICTION_QUEUE_VERSION,
         "generated_at_utc": generated,
