@@ -206,7 +206,7 @@ class APINinjasClient(_JSONClient):
     PROJECT_TARGET_COMPETITIONS = tuple(PROJECT_COMPETITION_CODES.values())
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
-        require_provider_operation(self.provider, "collection")
+        require_provider_operation(self.provider, "quarantine_collection")
         key = api_key or os.getenv("API_NINJAS_API_KEY")
         super().__init__(
             api_key=key or "",
