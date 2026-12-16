@@ -256,12 +256,9 @@ def test_observation_source_hint_preserves_provider_identity(tmp_path):
         (item["dataset"], item["entity_key"], item["field_name"]): item
         for item in queue["items"]
     }
-    assert items[("fixtures", "f1", "kickoff_utc")]["observed_values"] == [
-        "2026-11-27T20:00:00Z"
-    ]
-    assert items[("fixtures", "f1", "kickoff_utc")]["source_id"] == (
-        "football-charts-free-api"
-    )
+    status = items[("fixtures", "f1", "status")]
+    assert status["observed_values"] == ["scheduled"]
+    assert status["source_id"] == "football-charts-free-api"
     assert ("fixtures", "f1", "kickoff_time_local") not in items or (
         items[("fixtures", "f1", "kickoff_time_local")]["observed_values"] == []
     )
@@ -297,3 +294,34 @@ def test_historical_football_charts_local_rows_are_ignored(tmp_path):
     ]
     assert local_items
     assert local_items[0]["observed_values"] == []
+
+
+def test_derived_utc_conflict_is_still_reported(tmp_path):
+    store = _store(tmp_path)
+    store.write("fixtures", [{
+        "fixture_id": "f1",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "home_team_id": "t-home",
+        "away_team_id": "t-away",
+        "kickoff_date": "2026-11-27",
+        "kickoff_time_local": "20:00",
+        "kickoff_timezone": "Europe/London",
+        "status": "",
+        "venue": "",
+        "round": "1",
+    }])
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation(kickoff_utc="2026-11-27T21:00:00Z")],
+    )
+    items = {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+    conflict = items[("fixtures", "f1", "kickoff_utc")]
+    assert conflict["state"] == "CONFLICTING"
+    assert conflict["observed_values"] == [
+        "2026-11-27T20:00:00Z", "2026-11-27T21:00:00Z",
+    ]
