@@ -32,6 +32,19 @@ def _allow_api_ninjas_for_adapter_tests(monkeypatch, tmp_path):
     }), encoding="utf-8")
     monkeypatch.setattr("openfooty.provider_policy.DEFAULT_PATH", policy)
 
+    controls = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json")
+        .read_text(encoding="utf-8")
+    )
+    api_ninjas = controls["sources"]["api-ninjas"]
+    api_ninjas["enabled"] = True
+    api_ninjas["status"] = "COLLECTION_APPROVED"
+    api_ninjas["activity_permissions"]["collection_retention"] = True
+    api_ninjas["excluded_operations"] = []
+    controls_path = tmp_path / "source_controls.json"
+    controls_path.write_text(json.dumps(controls), encoding="utf-8")
+    monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", controls_path)
+
 
 def test_api_ninjas_is_blocked_by_the_committed_policy():
     with pytest.raises(ProviderPolicyBlocked) as error:

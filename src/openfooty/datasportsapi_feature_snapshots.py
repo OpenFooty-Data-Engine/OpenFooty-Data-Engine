@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import source_control
 from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
-from .provider_policy import collection_block
+from .provider_policy import provider_decision
 from .provider_state import ProviderStateStore
 
 MAX_REQUESTS = 54
@@ -120,11 +120,11 @@ def collect_feature_snapshots(
             "No player-to-team impact score, model feature activation, training or prediction is performed.",
         ],
     }
-    blocked = collection_block("datasportsapi")
-    if blocked is not None:
-        report["provider_policy"] = blocked
+    decision = provider_decision("datasportsapi")
+    if not decision["quarantine_allowed"]:
+        report["provider_policy"] = decision
         report["status"] = "SKIPPED_PROVIDER_POLICY_BLOCKED"
-        report["stop_reason"] = f"{blocked.get('state')}: {blocked.get('reason')}"
+        report["stop_reason"] = f"{decision['state']}: {decision['reason']}"
         _json_write(output / "report.json", report)
         (output / "report.md").write_text(
             "# DataSportsAPI feature snapshots\n\n"
@@ -139,7 +139,7 @@ def collect_feature_snapshots(
         (output / "report.md").write_text("# DataSportsAPI feature snapshots\n\nSkipped: API secret missing.\n", encoding="utf-8")
         return report
     try:
-        source_control.require_source_enabled("datasportsapi")
+        source_control.require_source_operation("datasportsapi", "quarantine_collection")
         report["source_permission"] = source_control.source_permission_snapshot("datasportsapi")
     except source_control.SourceControlError as exc:
         report["status"] = "SKIPPED_SOURCE_SWITCH_OFF"
