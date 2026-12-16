@@ -345,6 +345,16 @@ def validate_candidate(
     contradicts_observation: bool = False,
 ) -> ValidationResult:
     """Classify one candidate as ACCEPT, REJECT or ABSTAIN with fixed reasons."""
+    if isinstance(envelope, Mapping):
+        abstain = _clean(envelope.get("abstain_reason"))
+        if abstain:
+            return ValidationResult("ABSTAIN", (abstain,), {
+                "dataset": _clean(envelope.get("dataset")),
+                "entity_key": _clean(envelope.get("entity_key")),
+                "field_name": _clean(envelope.get("field_name")),
+                "proposed_value": "",
+                "abstain_reason": abstain,
+            })
     try:
         normalized = validate_envelope(envelope)
     except EvidenceError as exc:
