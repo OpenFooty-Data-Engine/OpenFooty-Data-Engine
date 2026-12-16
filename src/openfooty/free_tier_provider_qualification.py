@@ -300,17 +300,27 @@ def finish(client, records, targets, **extra):
     }
 
 
-def qualify_datasportsapi(out, targets, opener=urlopen):
+def qualify_datasportsapi(
+    out,
+    targets,
+    opener=urlopen,
+    *,
+    request_cap=DATASPORTS_CAP,
+    windows=None,
+):
     key = os.environ.get("DATASPORTSAPI_API_KEY", "").strip()
     if not key:
         return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c, records = Client("datasportsapi", out, DATASPORTS_CAP, opener, DATASPORTS_GAP), []
+    c, records = Client("datasportsapi", out, request_cap, opener, DATASPORTS_GAP), []
     requests_by_window = {"upcoming": 0, "recent": 0}
     date_coverage = {}
     incomplete, unqueried = [], []
-    for label, days in provider_date_windows():
+    for label, days in (windows or provider_date_windows()):
         window_start_calls = c.calls
-        window_cap = REQUEST_ALLOCATION["datasportsapi"][label]
+        window_cap = min(
+            REQUEST_ALLOCATION["datasportsapi"][label],
+            max(0, request_cap - c.calls),
+        )
         states = {
             day: {"cursor": None, "seen": set(), "page": 0, "attempts": 0,
                   "record_count": 0, "done": False, "complete": False}

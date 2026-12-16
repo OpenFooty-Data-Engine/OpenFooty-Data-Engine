@@ -8,6 +8,7 @@ import os
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.request import urlopen
 
 from . import source_control
 from .free_tier_provider_qualification import Client
@@ -28,10 +29,8 @@ def _json_write(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def load_recent_target_fixtures(report_path: str | Path, *, max_fixtures: int = MAX_FIXTURES) -> tuple[dict, list[dict]]:
+def select_recent_target_fixtures(report: dict, *, max_fixtures: int = MAX_FIXTURES) -> list[dict]:
     """Select the latest finished, scored fixture per target competition within the report's seven-day window."""
-    path = Path(report_path)
-    report = json.loads(path.read_text(encoding="utf-8"))
     generated = _parse_utc(report["generated_at_utc"])
     cutoff = generated - timedelta(days=7)
     provider = report.get("providers", {}).get("datasportsapi", {})
@@ -75,7 +74,38 @@ def load_recent_target_fixtures(report_path: str | Path, *, max_fixtures: int = 
     if len(selected) > max_fixtures:
         selected = sorted(selected, key=lambda row: row["kickoff_utc"], reverse=True)[:max_fixtures]
         selected.sort(key=lambda row: row["competition"])
-    return report, selected
+    return selected
+
+
+def load_recent_target_fixtures(report_path: str | Path, *, max_fixtures: int = MAX_FIXTURES) -> tuple[dict, list[dict]]:
+    """Load a qualification report and select eligible recent fixtures."""
+    path = Path(report_path)
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return report, select_recent_target_fixtures(report, max_fixtures=max_fixtures)
+
+
+def _discover_recent_target_fixtures(
+    raw_dir: Path,
+    *,
+    max_requests: int,
+    opener,
+) -> tuple[dict, list[dict]]:
+    """Fallback discovery when the qualification artifact has no usable records."""
+    from .free_tier_provider_qualification import load_target_definitions, qualify_datasportsapi
+
+    today = datetime.now(timezone.utc).date()
+    recent_days = [today - timedelta(days=offset) for offset in range(1, 8)]
+    discovery = qualify_datasportsapi(
+        raw_dir,
+        load_target_definitions(),
+        opener=opener or urlopen,
+        request_cap=max_requests,
+        windows=[("recent", recent_days)],
+    )
+    discovery["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace(
+        "+00:00", "Z"
+    )
+    return discovery, select_recent_target_fixtures(discovery)
 
 
 def _walk_stat_entries(value: object, fields: Counter, team_ids: set[str]) -> int:
@@ -239,16 +269,80 @@ def collect_fixture_statistics(
         _json_write(output / "report.json", report)
         return report
     if not fixtures:
-        report["status"] = "COMPLETED_NO_RECENT_TARGET_RESULTS"
+        discovery_dir = raw_dir / "discovery"
+        discovery_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            discovery, fixtures = _discover_recent_target_fixtures(
+                discovery_dir,
+                max_requests=min(12, max_requests),
+                opener=opener,
+            )
+        except Exception as exc:  # noqa: BLE001 - report the provider failure explicitly
+            report["discovery_fallback"] = {
+                "status": "FAILED",
+                "error": type(exc).__name__,
+                "requests_attempted": 0,
+                "selected_fixtures": 0,
+            }
+            report["status"] = "PROVIDER_DISCOVERY_FAILED"
+            report["stop_reason"] = type(exc).__name__
+            _json_write(output / "report.json", report)
+            (output / "report.md").write_text(
+                "# DataSportsAPI fixture statistics\n\n"
+                "The qualification artifact had no eligible fixtures and fallback "
+                "provider discovery failed. No statistics requests were sent.\n",
+                encoding="utf-8",
+            )
+            return report
+        _json_write(discovery_dir / "discovery_report.json", discovery)
+        report["discovery_fallback"] = {
+            "status": discovery.get("status"),
+            "stop_reason": discovery.get("stop_reason"),
+            "requests_attempted": discovery.get("requests_attempted", 0),
+            "record_count": discovery.get("record_count", 0),
+            "selected_fixtures": len(fixtures),
+        }
+        report["selected_fixtures"] = fixtures
+        if not fixtures:
+            stop_reason = str(discovery.get("stop_reason") or "")
+            if "402" in stop_reason:
+                report["status"] = "PROVIDER_ACCESS_BLOCKED"
+                report["stop_reason"] = "HTTP_402_PAYMENT_REQUIRED"
+            elif discovery.get("status") == "FAILED":
+                report["status"] = "PROVIDER_ACCESS_FAILED"
+                report["stop_reason"] = stop_reason or "DISCOVERY_FAILED"
+            else:
+                report["status"] = "COMPLETED_NO_RECENT_TARGET_RESULTS"
+            _json_write(output / "report.json", report)
+            (output / "report.md").write_text(
+                "# DataSportsAPI fixture statistics\n\n"
+                f"Fallback discovery status: `{report['status']}`. "
+                f"Requests attempted: {report['discovery_fallback']['requests_attempted']}. "
+                "No statistics requests were sent.\n",
+                encoding="utf-8",
+            )
+            return report
+
+    remaining_requests = max_requests - int(
+        report.get("discovery_fallback", {}).get("requests_attempted", 0) or 0
+    )
+    if remaining_requests <= 0:
+        report["status"] = "REQUEST_BUDGET_EXHAUSTED"
+        report["stop_reason"] = "DISCOVERY_CONSUMED_THE_STATISTICS_BUDGET"
         _json_write(output / "report.json", report)
-        (output / "report.md").write_text("# DataSportsAPI fixture statistics\n\nNo finished, scored target fixtures were found in the qualification report's seven-day window. No provider calls sent.\n", encoding="utf-8")
+        (output / "report.md").write_text(
+            "# DataSportsAPI fixture statistics\n\n"
+            "Fallback discovery consumed the configured request budget, so no "
+            "statistics requests were sent.\n",
+            encoding="utf-8",
+        )
         return report
 
     client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi"}
     if opener is not None:
         client_kwargs["opener"] = opener
-    client = Client("datasportsapi", raw_dir, max_requests, **client_kwargs)
-    for fixture in fixtures[:max_requests]:
+    client = Client("datasportsapi", raw_dir, remaining_requests, **client_kwargs)
+    for fixture in fixtures[:remaining_requests]:
         if client.stop_reason:
             break
         event_id = str(fixture["provider_event_id"])
@@ -299,7 +393,11 @@ def collect_fixture_statistics(
         "unique_statistic_fields": sorted({field for row in report["fixture_statistics"] for field in row["statistic_field_counts"]}),
     }
     if client.stop_reason:
-        report["status"] = "PARTIAL_STOPPED"
+        report["status"] = (
+            "PROVIDER_ACCESS_BLOCKED"
+            if "402" in str(client.stop_reason)
+            else "PARTIAL_STOPPED"
+        )
     elif report["summary"]["fixtures_with_statistic_entries"] < len(fixtures):
         report["status"] = "COMPLETED_WITH_GAPS"
     else:

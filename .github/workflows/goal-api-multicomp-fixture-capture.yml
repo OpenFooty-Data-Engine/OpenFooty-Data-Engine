@@ -38,6 +38,26 @@ jobs:
               output.write("enabled=" + str(enabled).lower() + "\n")
           print("GOAL API registry: " + ("enabled" if enabled else "unregistered or disabled; collection blocked"))
           PY
+      - name: Record GOAL API registry skip
+        if: steps.registry_gate.outputs.enabled != 'true'
+        run: |
+          OUT="data/goal_api_trials/multi_competition/$GITHUB_RUN_ID"
+          mkdir -p "$OUT"
+          cat > "$OUT/report.json" <<'JSON'
+          {
+            "status": "SKIPPED_SOURCE_SWITCH_OFF",
+            "provider": "GOAL API",
+            "requests_attempted": 0,
+            "stop_reason": "goal-api is unregistered or disabled in config/source_controls.json"
+          }
+          JSON
+          cat > "$OUT/report.md" <<'EOF'
+          # GOAL API multi-competition fixture capture
+
+          **Skipped:** `goal-api` is unregistered or disabled in `config/source_controls.json`.
+
+          No GOAL API request was sent. The authoritative source registry must allow quarantine technical evaluation.
+          EOF
       - name: Collect GOAL API target fixtures into quarantine
         if: steps.registry_gate.outputs.enabled == 'true'
         env:

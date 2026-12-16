@@ -55,17 +55,19 @@ def _items(queue):
     }
 
 
-def test_queue_classifies_missing_conflicting_and_hard_abstentions(tmp_path):
+def test_queue_classifies_missing_conflicting_and_local_inference_warnings(tmp_path):
     queue = build_completion_queue(_store(tmp_path), generated_at_utc="2026-12-13T00:00:00Z")
     items = _items(queue)
 
     timezone = items[("fixtures", "f1", "kickoff_timezone")]
     assert timezone["state"] == "MISSING"
-    assert timezone["abstain_reason"] == "TIMEZONE_NOT_INFERABLE_FROM_LOCAL_TIME"
+    assert timezone["inference_warning"] == "TIMEZONE_NOT_INFERABLE_FROM_LOCAL_TIME"
+    assert timezone["abstain_reason"] == ""
 
     result_status = items[("results", "f1", "result_status")]
     assert result_status["state"] == "MISSING"
-    assert result_status["abstain_reason"] == "RESULT_STATUS_NOT_INFERABLE_FROM_DATE"
+    assert result_status["inference_warning"] == "RESULT_STATUS_NOT_INFERABLE_FROM_DATE"
+    assert result_status["abstain_reason"] == ""
 
     conflict = items[("results", "m1", "home_score")]
     assert conflict["state"] == "CONFLICTING"
@@ -100,7 +102,8 @@ def test_queue_marks_present_values_without_provenance_as_unverified(tmp_path):
     status = items[("fixtures", "f1", "status")]
     assert status["state"] == "UNVERIFIED"
     assert status["current_value"] == "scheduled"
-    assert status["abstain_reason"] == "PRESENT_WITHOUT_SOURCE_URL"
+    assert status["inference_warning"] == "PRESENT_WITHOUT_SOURCE_URL"
+    assert status["abstain_reason"] == ""
     assert items[("fixtures", "f1", "venue")]["state"] == "MISSING"
 
 

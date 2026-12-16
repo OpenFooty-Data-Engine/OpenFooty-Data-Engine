@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from . import source_control
+
 BASE_URL = "https://api.goal-api.com/v1"
 DEFAULT_DAYS = 7
 MAX_DAYS = 7
@@ -179,6 +181,15 @@ def collect(api_key: str | None, output_dir: str | Path, *, start_date: date | N
             "provider_promotion": False, "training": False, "prediction_use": False}}
     if not api_key:
         report["limitations"] = ["GOAL_API_KEY is not configured; no network requests were made."]
+        return report
+    try:
+        source_control.require_source_operation("goal-api", "technical_evaluation")
+    except source_control.SourceControlError as exc:
+        report["status"] = getattr(exc, "status", "SKIPPED_SOURCE_CONTROL") or "SKIPPED_SOURCE_CONTROL"
+        report["stop_reason"] = str(exc)
+        report["limitations"] = [
+            "GOAL API is not approved for quarantine technical evaluation in the authoritative source registry."
+        ]
         return report
     client = GoalClient(api_key, output, request_cap, opener=opener, sleep=sleep)
     seen_ids: set[str] = set()

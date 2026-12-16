@@ -275,7 +275,11 @@ def collect_feature_snapshots(
         "suspension_entries": sum(row.get("suspension_entries", 0) for row in report["squad_snapshots"]),
     }
     if client.stop_reason:
-        report["status"] = "PARTIAL_STOPPED"
+        report["status"] = (
+            "PROVIDER_ACCESS_BLOCKED"
+            if "402" in str(client.stop_reason)
+            else "PARTIAL_STOPPED"
+        )
     elif (report["summary"]["current_seasons_found"] < len(league_ids)
           or report["summary"]["standings_snapshots_observed"] < len(selected_seasons)
           or report["summary"]["squad_teams_observed"] < len(team_targets)):

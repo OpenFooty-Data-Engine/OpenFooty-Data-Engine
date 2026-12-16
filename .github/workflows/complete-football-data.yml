@@ -16,6 +16,7 @@ on:
         default: "2026-27"
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -25,7 +26,9 @@ concurrency:
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_ZERO_COST_CONFIRMED: "true"
-  GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS }}
+  # The owner variable wins. The committed fallback prevents a silent empty
+  # allowlist from turning the scheduled investigation into a no-op.
+  GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.8-flash' }}
   COMPLETION_MAX_REQUESTS: "20"
   COMPLETION_MAX_TOKENS: "20000"
 
@@ -59,33 +62,196 @@ jobs:
       - name: Install engine
         run: python -m pip install -e .
 
+      - name: Find latest successful canonical collection artifact
+        id: canonical
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const cutoff = Date.now() - 72 * 60 * 60 * 1000;
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: "collect-football-data.yml",
+              branch: "main", per_page: 30
+            });
+            const run = runs.data.workflow_runs.find(item =>
+              item.status === "completed" &&
+              item.conclusion === "success" &&
+              Date.parse(item.created_at) >= cutoff
+            );
+            if (!run) {
+              core.setOutput("found", "false");
+              core.warning("No successful canonical collection run within 72 hours.");
+              return;
+            }
+            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+              owner, repo, run_id: run.id, per_page: 100
+            });
+            const artifact = artifacts.data.artifacts.find(item =>
+              item.name.startsWith("openfooty-csv-") && !item.expired
+            );
+            if (!artifact) {
+              core.setOutput("found", "false");
+              core.warning(`Run ${run.id} has no openfooty-csv artifact.`);
+              return;
+            }
+            core.setOutput("found", "true");
+            core.setOutput("run_id", String(run.id));
+            core.setOutput("artifact_name", artifact.name);
+      - name: Download canonical collection snapshot
+        if: steps.canonical.outputs.found == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.canonical.outputs.artifact_name }}
+          run-id: ${{ steps.canonical.outputs.run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: canonical-artifact
+      - name: Resolve canonical data directory
+        id: canonical_data
+        run: |
+          mkdir -p data/processed
+          DATA_DIR="$(find canonical-artifact -name fixtures.csv -printf '%h\n' 2>/dev/null | head -1)"
+          if [ -z "$DATA_DIR" ]; then
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          Path("data/processed/canonical_snapshot_validation.json").write_text(json.dumps({
+              "valid": False,
+              "status": "CANONICAL_SNAPSHOT_UNAVAILABLE",
+              "reason": "No successful collect-football-data artifact containing fixtures.csv was found within 72 hours.",
+              "promotion_performed": False,
+          }, indent=2) + "\n", encoding="utf-8")
+          PY
+            echo "::error::Canonical collection artifact unavailable; refusing to build a queue from an empty snapshot."
+            exit 1
+          fi
+          for name in teams.csv seasons.csv fixtures.csv; do
+            if [ ! -s "$DATA_DIR/$name" ]; then
+              echo "::error::Canonical snapshot is missing $name in $DATA_DIR"
+              exit 1
+            fi
+          done
+          echo "data_dir=$DATA_DIR" >> "$GITHUB_OUTPUT"
+          echo "Canonical data directory: $DATA_DIR"
+      - name: Validate canonical snapshot structure
+        run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          python - "$DATA_DIR" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError, validate_canonical_fixture_snapshot,
+          )
+          try:
+              report = validate_canonical_fixture_snapshot(sys.argv[1])
+          except (CanonicalSnapshotError, OSError, ValueError) as exc:
+              report = {"valid": False, "status": "INVALID", "reason": str(exc)}
+              Path("data/processed/canonical_snapshot_validation.json").write_text(
+                  json.dumps(report, indent=2) + "\n", encoding="utf-8"
+              )
+              print(json.dumps(report, indent=2))
+              raise SystemExit(1)
+          Path("data/processed/canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Download recent quarantine artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs
+          download() {
+            wf="$1"; prefix="$2"; dest="$3"
+            run_id="$(gh run list --workflow "$wf" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+            if [ -z "$run_id" ]; then
+              echo "No successful $wf run is available."
+              return 0
+            fi
+            artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq ".artifacts[] | select(.name | startswith(\"$prefix\")) | .name" 2>/dev/null | head -1)"
+            if [ -z "$artifact" ]; then
+              echo "No $prefix artifact on $wf run $run_id."
+              return 0
+            fi
+            mkdir -p "$dest"
+            gh run download "$run_id" --name "$artifact" --dir "$dest" || true
+            echo "Downloaded $artifact from $wf run $run_id"
+          }
+          download football_charts_fixture_quarantine.yml football-charts-daily- quarantine-inputs/football-charts
+          download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
+          download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
+          download collect-datasportsapi-fixture-statistics.yml datasportsapi-fixture-statistics- quarantine-inputs/datasportsapi
+      - name: Ingest quarantine observations into the shared ledger
+        run: |
+          set -euo pipefail
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          ingest() {
+            directory="$1"; source_id="$2"
+            if [ -d "quarantine-inputs/$directory" ]; then
+              openfooty ingest-observations \
+                --input "quarantine-inputs/$directory" \
+                --source-id "$source_id" \
+                --data-dir "$DATA_DIR" \
+                --output "$DATA_DIR"
+            fi
+          }
+          ingest football-charts football-charts-free-api
+          ingest goal-api goal-api
+          ingest api-ninjas api-ninjas
+          ingest datasportsapi datasportsapi
       - name: Build the field-level completion queue
         id: queue
         env:
           COMPLETION_SEASON: ${{ github.event.inputs.season || '2026-27' }}
         run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          openfooty completion-queue \
+            --data-dir "$DATA_DIR" \
+            --observation-dir quarantine-inputs \
+            --season "$COMPLETION_SEASON" \
+            --output data/processed
+          QUEUE_PATH="$(ls -t data/processed/completion_queue_*.json | head -1)"
+          echo "path=$QUEUE_PATH" >> "$GITHUB_OUTPUT"
+          echo "queue=$QUEUE_PATH"
+      - name: Preflight Gemini completion configuration
+        id: gemini_preflight
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.8-flash' }}
+        run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
-          from openfooty.completion_queue import build_completion_queue, write_completion_queue
-          from openfooty.csv_store import CsvStore
-
-          queue = build_completion_queue(
-              CsvStore("data/processed"),
-              current_season=os.environ["COMPLETION_SEASON"],
+          key = os.environ.get("GEMINI_API_KEY", "").strip()
+          models = [item.strip() for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",") if item.strip()]
+          if not key:
+              status, reason = "BLOCKED_SECRET_MISSING", "GEMINI_API_KEY is not configured."
+          elif not models:
+              status, reason = "BLOCKED_MODEL_ALLOWLIST_MISSING", "GEMINI_FREE_MODELS is empty."
+          else:
+              status, reason = "READY", ""
+          payload = {
+              "status": status,
+              "reason": reason,
+              "model_allowlist_count": len(models),
+              "zero_cost_confirmed": os.environ.get("GEMINI_ZERO_COST_CONFIRMED") == "true",
+              "secret_present": bool(key),
+          }
+          Path("data/processed").mkdir(parents=True, exist_ok=True)
+          Path("data/processed/completion_configuration.json").write_text(
+              json.dumps(payload, indent=2) + "\n", encoding="utf-8"
           )
-          path = write_completion_queue(queue, "data/processed")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"path={path}\n")
-              output.write(f"sha256={queue['queue_sha256']}\n")
-          print(json.dumps({
-              "queue": str(path),
-              "queue_sha256": queue["queue_sha256"],
-              "summary": queue["summary"],
-          }, indent=2, sort_keys=True))
+          print(json.dumps(payload, indent=2))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"status={status}\n")
+          if status != "READY":
+              raise SystemExit(1)
           PY
 
       - name: Investigate queued fields with grounded Gemini
+        if: steps.gemini_preflight.outputs.status == 'READY'
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.queue.outputs.path }}
@@ -114,11 +280,20 @@ jobs:
           # A local cooldown ledger keeps the engine workflow independent of the
           # autonomous repository's durable ledger credentials.
           ledger = QuotaLedger("data/cache/gemini_quota_ledger.json")
+          allowlist = [
+              item.strip()
+              for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",")
+              if item.strip()
+          ]
+          model_id = (
+              os.environ.get("GEMINI_MODEL", "").strip()
+              or (allowlist[0] if allowlist else "gemini-3.8-flash")
+          )
           result = run_completion_worker(
               items,
               build_grounded_investigator(ledger=ledger),
               budget=budget,
-              model_id=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+              model_id=model_id,
               allowed_hosts=config.get("allowed_hosts") or DEFAULT_ALLOWED_HOSTS,
               aggregator_hosts=config.get("aggregator_hosts") or DEFAULT_AGGREGATOR_HOSTS,
           )
@@ -128,15 +303,43 @@ jobs:
           PY
 
       - name: Validate candidates against the evidence contract
+        if: steps.gemini_preflight.outputs.status == 'READY'
         run: |
           openfooty completion-validate data/processed/completion_candidates.json \
             --queue "${{ steps.queue.outputs.path }}" --output data/processed
 
       - name: Report the completeness delta
+        if: steps.gemini_preflight.outputs.status == 'READY'
         run: |
+          CANDIDATES="$(ls -t data/processed/completion_candidates_*.json 2>/dev/null | head -1 || true)"
+          if [ -z "$CANDIDATES" ]; then
+            CANDIDATES="data/processed/completion_candidates.json"
+          fi
           openfooty completion-report \
             --queue "${{ steps.queue.outputs.path }}" \
-            --candidates "$(ls -t data/processed/completion_candidates_*.json | head -1)" \
+            --candidates "$CANDIDATES" \
+            --output data/processed
+
+      - name: Build field-level completeness report
+        if: steps.canonical_data.outputs.data_dir != ''
+        env:
+          COMPLETION_SEASON: ${{ github.event.inputs.season || '2026-27' }}
+        run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          openfooty completeness-report \
+            --data-dir "$DATA_DIR" \
+            --season "$COMPLETION_SEASON" \
+            --output data/processed
+
+      - name: Build prediction-readiness report
+        if: steps.canonical_data.outputs.data_dir != ''
+        env:
+          COMPLETION_SEASON: ${{ github.event.inputs.season || '2026-27' }}
+        run: |
+          DATA_DIR="${{ steps.canonical_data.outputs.data_dir }}"
+          openfooty prediction-readiness \
+            --data-dir "$DATA_DIR" \
+            --season "$COMPLETION_SEASON" \
             --output data/processed
 
       - name: Upload completion artifacts
@@ -151,6 +354,14 @@ jobs:
             data/processed/completion_candidates.csv
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md
+            data/processed/completion_configuration.json
+            data/processed/canonical_snapshot_validation.json
+            data/processed/observation_ingestion_*.json
+            data/processed/observation_ingestion_*.md
+            data/processed/field_completeness_*.json
+            data/processed/field_completeness_*.md
+            data/processed/prediction_readiness_*.json
+            data/processed/prediction_readiness_*.md
           if-no-files-found: warn
           retention-days: 30
 
@@ -177,11 +388,26 @@ jobs:
           git checkout -b "$branch"
           # data/ is ignored for normal development. Force-add only the
           # generated completion artifacts, never canonical provider data.
-          git add -f data/processed/completion_queue_*.json \
+          files=()
+          for pattern in \
+            data/processed/completion_queue_*.json \
             data/processed/completion_candidates_*.json \
             data/processed/completion_candidates.csv \
             data/processed/completion_report_*.json \
-            data/processed/completion_report_*.md
+            data/processed/completion_report_*.md \
+            data/processed/field_completeness_*.json \
+            data/processed/field_completeness_*.md \
+            data/processed/prediction_readiness_*.json \
+            data/processed/prediction_readiness_*.md; do
+            if compgen -G "$pattern" > /dev/null; then
+              files+=("$pattern")
+            fi
+          done
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No new candidate artifacts"
+            exit 0
+          fi
+          git add -f "${files[@]}"
           if git diff --cached --quiet; then
             echo "No new candidate artifacts"
             exit 0

@@ -170,6 +170,14 @@ def main() -> None:
     completion_queue_parser.add_argument("--data-dir", default="data/processed")
     completion_queue_parser.add_argument("--output", default="data/processed")
     completion_queue_parser.add_argument("--season", default="2026-27")
+    completion_queue_parser.add_argument(
+        "--observation-dir", action="append", default=[],
+        help="Quarantine file or directory of provider observations to include",
+    )
+    completion_queue_parser.add_argument(
+        "--team-alias-path",
+        help="Reviewed provider team-name alias register (defaults to the committed register)",
+    )
 
     completion_validate_parser = subparsers.add_parser(
         "completion-validate",
@@ -186,6 +194,36 @@ def main() -> None:
     completion_report_parser.add_argument("--queue")
     completion_report_parser.add_argument("--candidates")
     completion_report_parser.add_argument("--output", default="data/processed")
+
+    ingest_parser = subparsers.add_parser(
+        "ingest-observations",
+        help="Normalize quarantine provider observations into the shared source-observation ledger",
+    )
+    ingest_parser.add_argument("--input", action="append", required=True)
+    ingest_parser.add_argument("--data-dir", default="data/processed")
+    ingest_parser.add_argument("--output", default="data/processed")
+    ingest_parser.add_argument("--source-id", default="")
+    ingest_parser.add_argument("--retrieved-at-utc", default="")
+    ingest_parser.add_argument("--dry-run", action="store_true")
+
+    completeness_parser = subparsers.add_parser(
+        "completeness-report",
+        help="Measure field-level completeness per competition, dataset, field and provider",
+    )
+    completeness_parser.add_argument("--data-dir", default="data/processed")
+    completeness_parser.add_argument("--output", default="data/processed")
+    completeness_parser.add_argument("--season", default="2026-27")
+    completeness_parser.add_argument("--freshness-days", type=int, default=21)
+
+    readiness_parser = subparsers.add_parser(
+        "prediction-readiness",
+        help="Apply the identity, completeness, provenance, freshness and chronology gate",
+    )
+    readiness_parser.add_argument("--data-dir", default="data/processed")
+    readiness_parser.add_argument("--output", default="data/processed")
+    readiness_parser.add_argument("--season", default="2026-27")
+    readiness_parser.add_argument("--freshness-hours", type=int, default=168)
+    readiness_parser.add_argument("--min-historical-matches", type=int, default=1)
 
     args = parser.parse_args()
 
@@ -849,7 +887,12 @@ def main() -> None:
         from .csv_store import CsvStore
 
         store = CsvStore(args.data_dir)
-        queue = build_completion_queue(store, current_season=args.season)
+        queue = build_completion_queue(
+            store,
+            current_season=args.season,
+            observation_paths=args.observation_dir,
+            team_alias_path=args.team_alias_path,
+        )
         path = write_completion_queue(queue, args.output)
         print(json.dumps({
             "status": "QUEUE_WRITTEN",
@@ -954,6 +997,75 @@ def main() -> None:
             "status": "REPORT_WRITTEN",
             "report": str(path),
             "markdown": str(markdown_path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "ingest-observations":
+        from .csv_store import CsvStore
+        from .observation_ingestion import (
+            ingest_observation_paths,
+            render_ingestion_markdown,
+            write_ingestion_report,
+        )
+
+        report = ingest_observation_paths(
+            CsvStore(args.data_dir),
+            args.input,
+            source_hint=args.source_id,
+            retrieved_at_utc=args.retrieved_at_utc,
+            dry_run=args.dry_run,
+        )
+        path = write_ingestion_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_ingestion_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "completeness-report":
+        from .completeness import (
+            build_field_completeness,
+            render_completeness_markdown,
+            write_completeness_report,
+        )
+        from .csv_store import CsvStore
+
+        report = build_field_completeness(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_days=args.freshness_days,
+        )
+        path = write_completeness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_completeness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "prediction-readiness":
+        from .csv_store import CsvStore
+        from .prediction_readiness import (
+            build_prediction_readiness_report,
+            render_readiness_markdown,
+            write_readiness_report,
+        )
+
+        report = build_prediction_readiness_report(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_hours=args.freshness_hours,
+            min_historical_matches=args.min_historical_matches,
+        )
+        path = write_readiness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_readiness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
             "summary": report["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "status":

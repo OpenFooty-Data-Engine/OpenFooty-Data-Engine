@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .completion_queue import (
     FIXTURE_FIELDS,
-    HARD_ABSTENTIONS,
+    LOCAL_INFERENCE_PROHIBITED as HARD_ABSTENTIONS,
     RESULT_FIELDS,
     canonical_sha256,
 )
