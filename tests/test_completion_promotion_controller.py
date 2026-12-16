@@ -1,0 +1,144 @@
+import json
+
+from openfooty.completion_promotion_controller import (
+    PROMOTED,
+    apply_completion_promotion,
+    evaluate_completion_promotion,
+    rollback_completion_promotion,
+)
+from openfooty.csv_store import CsvStore
+from openfooty.schemas import SCHEMAS
+
+
+def _fixture_row(**overrides):
+    row = {column: "" for column in SCHEMAS["fixtures"]}
+    row.update({
+        "fixture_id": "openfootball:fixture:1",
+        "competition_id": "eng-premier-league",
+        "season_id": "eng-premier-league:2026-27",
+        "home_team_id": "home",
+        "away_team_id": "away",
+        "kickoff_date": "2026-12-20",
+        "status": "scheduled",
+        "source_id": "openfootball",
+        "source_url": "https://github.com/openfootball",
+        "retrieved_at_utc": "2026-12-15T00:00:00Z",
+        "parser_version": "openfootball-v1",
+        "source_record_id": "1",
+    })
+    row.update(overrides)
+    return row
+
+
+def _candidate(**overrides):
+    candidate = {
+        "candidate_id": "candidate-1",
+        "dataset": "fixtures",
+        "entity_key": "openfootball:fixture:1",
+        "field_name": "kickoff_timezone",
+        "current_state": "MISSING",
+        "current_value": "",
+        "proposed_value": "Europe/London",
+        "source_url": "https://www.premierleague.com/news/1",
+        "retrieved_at_utc": "2026-12-16T08:00:00Z",
+        "quoted_evidence": "Kick-off is 15:00 UTC+0",
+        "confidence": 0.9,
+        "model_id": "gemini-test",
+        "prompt_sha256": "a" * 64,
+        "response_sha256": "b" * 64,
+        "validator_outcome": "ACCEPT",
+        "timezone_source": "Premier League official fixture page",
+        "created_at_utc": "2026-12-16T08:01:00Z",
+    }
+    candidate.update(overrides)
+    return candidate
+
+
+def _decision(candidate):
+    return evaluate_completion_promotion(
+        candidate,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        evidence_verification={"status": "VERIFIED", "quote_found": True},
+        now_utc="2026-12-16T09:00:00Z",
+    )
+
+
+def test_promotable_candidate_updates_one_row_and_records_audit(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate()
+    decision = _decision(candidate)
+    assert decision["status"] == "PROMOTABLE"
+    assert decision["stage"] == "PROMOTION_READY"
+
+    result = apply_completion_promotion(
+        decision, candidate, store,
+        promotion_dir=tmp_path / "promotions",
+        expected_previous="",
+        now_utc="2026-12-16T09:05:00Z",
+    )
+    assert result["status"] == PROMOTED
+    row = store.read("fixtures")[0]
+    assert row["kickoff_timezone"] == "Europe/London"
+    assert row["source_url"] == "https://github.com/openfootball"
+    audit = json.loads(open(result["audit_path"], encoding="utf-8").read())
+    assert audit["before_value"] == ""
+    assert audit["after_value"] == "Europe/London"
+    assert audit["evidence"]["status"] == "VERIFIED"
+
+
+def test_repeated_apply_is_idempotent_and_rollback_restores_value(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate()
+    decision = _decision(candidate)
+    first = apply_completion_promotion(
+        decision, candidate, store, promotion_dir=tmp_path / "promotions",
+        expected_previous="",
+    )
+    second = apply_completion_promotion(
+        decision, candidate, store, promotion_dir=tmp_path / "promotions",
+        expected_previous="",
+    )
+    assert second["status"] == "ALREADY_PROMOTED"
+    assert second["promotion_id"] == first["promotion_id"]
+
+    rollback = rollback_completion_promotion(first["audit_path"], store)
+    assert rollback["status"] == "ROLLED_BACK"
+    assert store.read("fixtures")[0]["kickoff_timezone"] == ""
+    again = rollback_completion_promotion(first["audit_path"], store)
+    assert again["status"] == "ALREADY_ROLLED_BACK"
+
+
+def test_stale_expected_value_is_refused(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(kickoff_timezone="Europe/Paris")])
+    candidate = _candidate()
+    decision = _decision(candidate)
+    result = apply_completion_promotion(
+        decision, candidate, store, promotion_dir=tmp_path / "promotions",
+        expected_previous="Europe/London",
+    )
+    assert result["status"] == "NOT_APPLIED"
+    assert result["reason"] == "STALE_OR_CONFLICTING_EXPECTED_VALUE"
+    assert store.read("fixtures")[0]["kickoff_timezone"] == "Europe/Paris"
+
+
+def test_field_without_canonical_column_is_blocked(tmp_path):
+    candidate = _candidate(field_name="kickoff_utc", proposed_value="2026-12-20T15:00:00Z")
+    decision = _decision(candidate)
+    assert decision["status"] == "BLOCKED"
+    assert "CANONICAL_COLUMN_NOT_AVAILABLE" in decision["blockers"]
+    assert decision["stage"] == "REJECTED"
+
+
+def test_unverified_evidence_is_blocked(tmp_path):
+    candidate = _candidate()
+    decision = evaluate_completion_promotion(
+        candidate,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        evidence_verification={"status": "QUOTE_NOT_FOUND"},
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert decision["status"] == "BLOCKED"
+    assert "EVIDENCE_NOT_INDEPENDENTLY_VERIFIED" in decision["blockers"]

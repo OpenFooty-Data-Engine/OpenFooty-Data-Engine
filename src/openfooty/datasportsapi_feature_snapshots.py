@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import source_control
 from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
+from .provider_state import ProviderStateStore
 
 MAX_REQUESTS = 54
 RATE_GAP_SECONDS = 6.1
@@ -74,6 +75,7 @@ def collect_feature_snapshots(
     max_requests: int = MAX_REQUESTS,
     gap_seconds: float = RATE_GAP_SECONDS,
     now_fn=lambda: datetime.now(timezone.utc),
+    state_path: str | Path | None = None,
 ) -> dict:
     """Collect current standings and sampled squads without retries or canonical ingestion."""
     output = Path(output_dir)
@@ -132,7 +134,23 @@ def collect_feature_snapshots(
         (output / "report.md").write_text("# DataSportsAPI feature snapshots\n\nSkipped: source switch is OFF; no request was sent.\n", encoding="utf-8")
         return report
 
-    client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi"}
+    state_store = ProviderStateStore(state_path) if state_path else None
+    if state_store is not None:
+        available, state_record = state_store.is_available("datasportsapi")
+        if not available:
+            report["provider_state"] = state_record
+            report["status"] = "SKIPPED_PROVIDER_STATE_BLOCKED"
+            report["stop_reason"] = str((state_record or {}).get("reason") or "PROVIDER_STATE_BLOCKED")
+            _json_write(output / "report.json", report)
+            (output / "report.md").write_text(
+                "# DataSportsAPI feature snapshots\n\n"
+                f"Skipped by durable provider state: `{report['stop_reason']}`. "
+                "No provider request was sent.\n",
+                encoding="utf-8",
+            )
+            return report
+
+    client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi", "state_store": state_store}
     if opener is not None:
         client_kwargs["opener"] = opener
     client = Client("datasportsapi", raw_dir, max_requests, **client_kwargs)
@@ -260,6 +278,9 @@ def collect_feature_snapshots(
 
     report["requests_attempted"] = client.calls
     report["stop_reason"] = client.stop_reason
+    report["provider_error"] = client.last_error
+    if state_store is not None:
+        report["provider_state"] = state_store.summary()
     report["raw_response_manifest"] = [
         {**row, "raw_file": f"raw/{row['raw_file']}" if row.get("raw_file") else None}
         for row in client.responses
@@ -275,7 +296,11 @@ def collect_feature_snapshots(
         "suspension_entries": sum(row.get("suspension_entries", 0) for row in report["squad_snapshots"]),
     }
     if client.stop_reason:
-        report["status"] = "PARTIAL_STOPPED"
+        report["status"] = (
+            "PROVIDER_ACCESS_BLOCKED"
+            if "402" in str(client.stop_reason)
+            else "PARTIAL_STOPPED"
+        )
     elif (report["summary"]["current_seasons_found"] < len(league_ids)
           or report["summary"]["standings_snapshots_observed"] < len(selected_seasons)
           or report["summary"]["squad_teams_observed"] < len(team_targets)):
@@ -325,8 +350,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/feature_snapshots/datasportsapi")
     parser.add_argument("--teams-per-competition", type=int, default=2)
+    parser.add_argument("--state-path")
     args = parser.parse_args(argv)
-    report = collect_feature_snapshots(args.output_dir, teams_per_competition=args.teams_per_competition)
+    report = collect_feature_snapshots(
+        args.output_dir, teams_per_competition=args.teams_per_competition,
+        state_path=args.state_path,
+    )
     print(json.dumps({key: report.get(key) for key in ("status", "requests_attempted", "stop_reason", "summary")}, indent=2))
     return 0
 

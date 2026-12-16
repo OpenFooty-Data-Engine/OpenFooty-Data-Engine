@@ -42,12 +42,21 @@ def build_skip_record(
             f"{source_id}/{operation} is enabled; refusing to write a false skip record"
         )
     env = environment if environment is not None else os.environ
+    source_status = str(state.get("status") or "")
+    policy_restricted = (
+        source_status == "RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION"
+    )
     return {
         "schema_version": 1,
-        "status": "SKIPPED_SOURCE_SWITCH_OFF",
+        "status": (
+            "SKIPPED_PROVIDER_POLICY_RESTRICTED"
+            if policy_restricted else "SKIPPED_SOURCE_SWITCH_OFF"
+        ),
         "reason": reason,
         "source_id": source_id,
         "operation": operation,
+        "source_status": source_status,
+        "policy_restricted": policy_restricted,
         "global_switch_enabled": global_enabled,
         "source_switch_enabled": source_enabled,
         "provider_requests_attempted": 0,

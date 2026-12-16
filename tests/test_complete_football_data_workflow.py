@@ -1,0 +1,33 @@
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "complete-football-data.yml"
+
+
+def test_completion_workflow_selects_a_preferred_model_and_bounds_items():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}" in text
+    assert "COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '5' }}" in text
+    assert "default: \"5\"" in text
+
+
+def test_completion_workflow_records_and_fails_on_provider_wide_errors():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "completion_worker_errors.json" in text
+    assert "Provider-wide investigation failure" in text
+    assert 'result["summary"]["processed"] == len(errors)' in text
+    assert 'result["summary"]["accepted"] == 0' in text
+
+
+def test_completion_workflow_discovers_evidence_then_uses_ungrounded_models():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    discovery = text.index("Discover independent evidence for queued fields")
+    probe = text.index("Probe ungrounded Gemini access")
+    worker = text.index("Investigate queued fields from supplied evidence")
+    assert discovery < probe < worker
+    assert "completion_ungrounded_probe.json" in text
+    assert "grounding=False" in text
+    assert "grounding=True" not in text
+    assert "build_grounded_investigator" not in text
+    assert "require_supplied_evidence=True" in text
+    assert "steps.evidence.outputs.path" in text

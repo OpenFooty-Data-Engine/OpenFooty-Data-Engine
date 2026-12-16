@@ -215,3 +215,21 @@ def test_load_team_targets_rejects_non_positive_sample_size(tmp_path):
     with pytest.raises(ValueError, match="teams_per_competition"):
         load_team_targets(path, teams_per_competition=0)
 
+
+
+def test_http_402_is_reported_as_provider_access_blocked(tmp_path):
+    def opener(request, timeout):
+        raise HTTPError(request.full_url, 402, "Payment Required", {}, BytesIO(b"{}"))
+
+    result = collect_feature_snapshots(
+        tmp_path,
+        "test-key",
+        league_ids={"Premier League": "195828"},
+        team_targets=[_team("Premier League", 1)],
+        opener=opener,
+        gap_seconds=0,
+    )
+
+    assert result["status"] == "PROVIDER_ACCESS_BLOCKED"
+    assert result["requests_attempted"] == 1
+    assert "402" in str(result["stop_reason"])

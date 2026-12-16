@@ -1,0 +1,560 @@
+"""Evidence-first source discovery for the completion queue.
+
+Models never supply URLs. This module finds pages from a registered source
+registry, fetches them under the existing robots-aware public extractor, keeps
+the raw response, and emits quotable passages. A model may only select one of
+those evidence IDs.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+from collections import Counter
+from datetime import date as date_type, datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable, Mapping
+from urllib.parse import urlparse
+from urllib.request import urlopen
+
+from .completion_queue import canonical_sha256
+from .evidence_retrieval import _visible_text
+from .evidence_sources import EvidenceSource, load_evidence_sources, sources_for_field
+from .website_extraction import (
+    USER_AGENT,
+    ExtractionError,
+    PublicWebsiteExtractor,
+    _read_robots,
+)
+
+DISCOVERY_VERSION = "evidence-discovery-v1"
+_LOC = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.IGNORECASE | re.DOTALL)
+_RSS_LINK = re.compile(r"<link>\s*(https://[^<\s]+)\s*</link>", re.IGNORECASE)
+_RSS_HREF = re.compile(r"<link[^>]+href=[\"'](https://[^\"']+)[\"']", re.IGNORECASE)
+_SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
+_SPACE = re.compile(r"\s+")
+_DATE_TOKEN = re.compile(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b")
+
+_FIELD_KEYWORDS = {
+    "kickoff_utc": ("kick-off", "kickoff", "kick off", "start", "starts", "utc", "gmt"),
+    "kickoff_time_local": ("kick-off", "kickoff", "kick off", "start", "starts", "local"),
+    "kickoff_timezone": ("timezone", "time zone", "utc", "gmt", "cet", "bst", "local time"),
+    "venue": ("venue", "stadium", "ground", "at the", "played at"),
+    "round": ("round", "matchday", "gameweek", "md"),
+    "status": ("full-time", "full time", "postponed", "cancelled", "abandoned", "scheduled", "live", "ft"),
+    "result_status": ("full-time", "full time", "postponed", "cancelled", "abandoned", "scheduled", "live", "ft"),
+    "home_score": ("full-time", "full time", "ft", "score", "result", "beat", "drew"),
+    "away_score": ("full-time", "full time", "ft", "score", "result", "beat", "drew"),
+    "half_time_home_score": ("half-time", "half time", "ht", "score"),
+    "half_time_away_score": ("half-time", "half time", "ht", "score"),
+}
+
+
+class EvidenceDiscoveryError(ValueError):
+    """The discovery input or registry is invalid."""
+
+
+def _clean(value: object) -> str:
+    return _SPACE.sub(" ", str(value or "")).strip()
+
+
+def _slug(value: object) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", _clean(value).casefold()).strip("-")
+
+
+def _utc_now(value: datetime | None = None) -> str:
+    current = value or datetime.now(timezone.utc)
+    if current.tzinfo is None or current.utcoffset() is None:
+        raise EvidenceDiscoveryError("discovery time must be timezone-aware")
+    return current.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _evidence_id(source_id: str, url: str, quote: str, content_sha256: str) -> str:
+    body = "\x1f".join((source_id, url, quote, content_sha256)).encode("utf-8")
+    return "ev_" + hashlib.sha256(body).hexdigest()[:24]
+
+
+def _field_keywords(field_name: str) -> tuple[str, ...]:
+    return _FIELD_KEYWORDS.get(field_name, ("fixture", "match", "team", "score"))
+
+
+def _sentences(text: str) -> list[str]:
+    cleaned = _SPACE.sub(" ", text)
+    rows = []
+    for sentence in _SENTENCE.split(cleaned):
+        sentence = _clean(sentence)
+        if 30 <= len(sentence) <= 700:
+            rows.append(sentence)
+    return rows
+
+
+def _entity_value(item: Mapping[str, Any], key: str) -> str:
+    entity = item.get("entity") if isinstance(item.get("entity"), Mapping) else {}
+    return _clean(entity.get(key) or item.get(key))
+
+
+def _render_template(template: str, item: Mapping[str, Any]) -> str:
+    values = {
+        "home_slug": _slug(_entity_value(item, "home_team")),
+        "away_slug": _slug(_entity_value(item, "away_team")),
+        "home": _slug(_entity_value(item, "home_team")),
+        "away": _slug(_entity_value(item, "away_team")),
+        "date": _entity_value(item, "kickoff_date"),
+        "competition": _slug(_entity_value(item, "competition_id")),
+        "season": _slug(_entity_value(item, "season_id")),
+        "fixture_id": _slug(item.get("entity_key")),
+    }
+    try:
+        return template.format(**values)
+    except KeyError:
+        return ""
+
+
+def _team_key(value: object) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", _clean(value).casefold()).split())
+
+
+def _same_team(left: object, right: object) -> bool:
+    a, b = _team_key(left), _team_key(right)
+    if not a or not b:
+        return False
+    return a == b or (min(len(a), len(b)) >= 6 and (a in b or b in a))
+
+
+def _date_close(left: str, right: str) -> bool:
+    try:
+        a = date_type.fromisoformat(left[:10])
+        b = date_type.fromisoformat(right[:10])
+    except ValueError:
+        return left[:10] == right[:10]
+    return abs((a - b).days) <= 1
+
+
+def _feed_quote(match: Mapping[str, Any]) -> str:
+    team1 = (match.get("team1") or {}).get("teamName") if isinstance(match.get("team1"), Mapping) else ""
+    team2 = (match.get("team2") or {}).get("teamName") if isinstance(match.get("team2"), Mapping) else ""
+    results = match.get("matchResults") if isinstance(match.get("matchResults"), list) else []
+    final = next(
+        (row for row in results if isinstance(row, Mapping) and row.get("resultTypeKind") == "After90Minutes"),
+        results[-1] if results and isinstance(results[-1], Mapping) else {},
+    )
+    score = ""
+    if isinstance(final, Mapping) and final.get("pointsTeam1") is not None:
+        score = f"result {final.get('pointsTeam1')}-{final.get('pointsTeam2')}"
+    group = (match.get("group") or {}).get("groupName") if isinstance(match.get("group"), Mapping) else ""
+    parts = [
+        f"OpenLigaDB match {match.get('matchID')}: {team1} vs {team2}",
+        f"kickoff_utc {match.get('matchDateTimeUTC') or match.get('matchDateTime')}",
+        f"kickoff_local {match.get('matchDateTime')}",
+        f"round {group}",
+        f"status {'completed' if match.get('matchIsFinished') else 'scheduled'}",
+        score,
+    ]
+    return "; ".join(part for part in parts if part and not part.endswith("None")) + "."
+
+
+class EvidenceDiscovery:
+    """Find, fetch and quote evidence for completion queue items."""
+
+    def __init__(
+        self,
+        sources: Iterable[EvidenceSource],
+        output_dir: str | Path,
+        *,
+        opener: Callable = urlopen,
+        robots_checker: Callable[[str, str], bool] | None = None,
+        now: datetime | None = None,
+        max_passages_per_page: int = 3,
+    ) -> None:
+        self.sources = tuple(sources)
+        if not self.sources:
+            raise EvidenceDiscoveryError("at least one evidence source is required")
+        self.output_dir = Path(output_dir)
+        self.opener = opener
+        self.now = now
+        self.max_passages_per_page = max_passages_per_page
+        self._robots: dict[str, Any] = {}
+        self._robots_checker = robots_checker
+        self._extractors = {
+            source.source_id: PublicWebsiteExtractor(
+                source.source_policy(),
+                self.output_dir,
+                opener=opener,
+                robots_checker=self._robots_allowed,
+                sleeper=lambda _seconds: None,
+                clock=lambda: 0.0,
+            )
+            for source in self.sources
+        }
+        self._pages: dict[str, Any] = {}
+        self._failures: list[dict[str, str]] = []
+        self._requests: Counter[str] = Counter()
+        self._pages_fetched = 0
+        self._pages_failed = 0
+
+    def _robots_allowed(self, url: str, user_agent: str) -> bool:
+        if self._robots_checker is not None:
+            return bool(self._robots_checker(url, user_agent))
+        host = urlparse(url).hostname or ""
+        source = next((row for row in self.sources if host in row.hosts), None)
+        if source is None:
+            return False
+        if source.source_id not in self._robots:
+            self._robots[source.source_id] = _read_robots(
+                source.robots_url or source.base_url.rstrip("/") + "/robots.txt",
+                USER_AGENT,
+                self.opener,
+            )
+        return bool(self._robots[source.source_id].can_fetch(user_agent, url))
+
+    def _extract(self, source: EvidenceSource, url: str):
+        if url in self._pages:
+            return self._pages[url]
+        if self._requests[source.source_id] >= source.request_budget:
+            self._failures.append({
+                "source_id": source.source_id, "url": url,
+                "reason": "SOURCE_REQUEST_BUDGET_EXHAUSTED",
+            })
+            return None
+        self._requests[source.source_id] += 1
+        try:
+            result = self._extractors[source.source_id].extract(url)
+        except (ExtractionError, OSError, ValueError) as exc:
+            self._pages_failed += 1
+            self._failures.append({
+                "source_id": source.source_id, "url": url,
+                "reason": f"{type(exc).__name__}: {exc}"[:300],
+            })
+            self._pages[url] = None
+            return None
+        self._pages_fetched += 1
+        self._pages[url] = result
+        return result
+
+    def _raw_document(self, result: Any) -> str:
+        try:
+            return Path(result.raw_evidence_path).read_bytes().decode("utf-8", errors="replace")
+        except OSError:
+            return ""
+
+    def _document_text(self, result: Any) -> str:
+        try:
+            raw = Path(result.raw_evidence_path).read_bytes()
+        except OSError:
+            return ""
+        return _visible_text(raw, result.content_type or "")
+
+    def _sitemap_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
+        home = _slug(_entity_value(item, "home_team"))
+        away = _slug(_entity_value(item, "away_team"))
+        date = _entity_value(item, "kickoff_date")
+        date_compact = date.replace("-", "")
+        candidates: list[str] = []
+        for sitemap_url in source.sitemap_urls:
+            result = self._extract(source, sitemap_url)
+            if result is None:
+                continue
+            text = self._raw_document(result)
+            locations = [html.unescape(match).strip() for match in _LOC.findall(text)]
+            nested = [
+                url for url in locations
+                if url.endswith(".xml") and "sitemap" in url.casefold()
+            ][:2]
+            for url in nested:
+                nested_result = self._extract(source, url)
+                if nested_result is not None:
+                    locations.extend(
+                        html.unescape(match).strip()
+                        for match in _LOC.findall(self._raw_document(nested_result))
+                    )
+            for url in locations:
+                lowered = url.casefold()
+                has_home = bool(home) and home in lowered
+                has_away = bool(away) and away in lowered
+                has_date = bool(date) and (date in lowered or date_compact in lowered)
+                if (has_home and has_away) or ((has_home or has_away) and has_date):
+                    candidates.append(url)
+        return candidates
+
+    def _rss_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
+        home = _slug(_entity_value(item, "home_team"))
+        away = _slug(_entity_value(item, "away_team"))
+        candidates: list[str] = []
+        for rss_url in source.rss_urls:
+            result = self._extract(source, rss_url)
+            if result is None:
+                continue
+            text = self._raw_document(result)
+            links = _RSS_LINK.findall(text) + _RSS_HREF.findall(text)
+            for url in links:
+                lowered = url.casefold()
+                if (home and home in lowered) or (away and away in lowered):
+                    candidates.append(html.unescape(url))
+        return candidates
+
+    def _template_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
+        return [
+            rendered for template in source.url_templates
+            if (rendered := _render_template(template, item))
+        ]
+
+    def _existing_observation_urls(self, item: Mapping[str, Any]) -> list[tuple[EvidenceSource, str]]:
+        found = []
+        for observation in item.get("observations") or []:
+            if not isinstance(observation, Mapping):
+                continue
+            url = _clean(observation.get("source_url"))
+            parsed = urlparse(url)
+            if parsed.scheme != "https" or not parsed.hostname:
+                continue
+            source = next((row for row in self.sources if parsed.hostname in row.hosts), None)
+            if source is not None:
+                found.append((source, url))
+        return found
+
+    def _passages(self, text: str, item: Mapping[str, Any]) -> list[str]:
+        field_name = _clean(item.get("field_name"))
+        keywords = _field_keywords(field_name)
+        teams = {
+            _entity_value(item, "home_team").casefold(),
+            _entity_value(item, "away_team").casefold(),
+        } - {""}
+        date = _entity_value(item, "kickoff_date")
+        scored: list[tuple[int, str]] = []
+        for sentence in _sentences(text):
+            lowered = sentence.casefold()
+            score = sum(2 for keyword in keywords if keyword in lowered)
+            score += sum(3 for team in teams if team in lowered)
+            if date and date in sentence:
+                score += 2
+            if score:
+                scored.append((score, sentence))
+        scored.sort(key=lambda pair: (-pair[0], pair[1]))
+        return [sentence for _score, sentence in scored[: self.max_passages_per_page]]
+
+    def _evidence_for_page(
+        self,
+        source: EvidenceSource,
+        result: Any,
+        item: Mapping[str, Any],
+    ) -> list[dict[str, Any]]:
+        text = self._document_text(result)
+        rows = []
+        for quote in self._passages(text, item):
+            rows.append({
+                "evidence_id": _evidence_id(
+                    source.source_id, result.final_url, quote, result.payload_sha256
+                ),
+                "source_id": source.source_id,
+                "source_name": source.name,
+                "source_category": source.category,
+                "authority": source.authority,
+                "independence_group": source.independence_group,
+                "historical": source.historical_only,
+                "url": result.final_url,
+                "retrieved_at_utc": result.retrieved_at_utc,
+                "content_sha256": result.payload_sha256,
+                "quote": quote,
+                "field_name": _clean(item.get("field_name")),
+                "raw_evidence_path": result.raw_evidence_path,
+                "metadata_path": result.metadata_path,
+            })
+        return rows
+
+    def _feed_evidence(
+        self,
+        source: EvidenceSource,
+        item: Mapping[str, Any],
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        home = _entity_value(item, "home_team")
+        away = _entity_value(item, "away_team")
+        date = _entity_value(item, "kickoff_date")
+        for feed_url in source.feed_urls:
+            result = self._extract(source, feed_url)
+            if result is None:
+                continue
+            try:
+                payload = json.loads(self._raw_document(result))
+            except (json.JSONDecodeError, TypeError):
+                self._failures.append({
+                    "source_id": source.source_id, "url": feed_url,
+                    "reason": "FEED_IS_NOT_JSON",
+                })
+                continue
+            if not isinstance(payload, list):
+                continue
+            for match in payload:
+                if not isinstance(match, Mapping):
+                    continue
+                team1 = match.get("team1") if isinstance(match.get("team1"), Mapping) else {}
+                team2 = match.get("team2") if isinstance(match.get("team2"), Mapping) else {}
+                if not (_same_team(home, team1.get("teamName")) and _same_team(away, team2.get("teamName"))):
+                    continue
+                kickoff = _clean(match.get("matchDateTimeUTC") or match.get("matchDateTime"))
+                if date and not _date_close(kickoff, date):
+                    continue
+                quote = _feed_quote(match)
+                rows.append({
+                    "evidence_id": _evidence_id(
+                        source.source_id, feed_url, quote, result.payload_sha256
+                    ),
+                    "source_id": source.source_id,
+                    "source_name": source.name,
+                    "source_category": source.category,
+                    "authority": source.authority,
+                    "independence_group": source.independence_group,
+                    "historical": source.historical_only,
+                    "url": feed_url,
+                    "retrieved_at_utc": result.retrieved_at_utc,
+                    "content_sha256": result.payload_sha256,
+                    "quote": quote,
+                    "field_name": _clean(item.get("field_name")),
+                    "raw_evidence_path": result.raw_evidence_path,
+                    "metadata_path": result.metadata_path,
+                })
+        return rows
+
+    def discover_item(self, item: Mapping[str, Any]) -> dict[str, Any]:
+        if not isinstance(item, Mapping):
+            raise EvidenceDiscoveryError("queue item must be an object")
+        enriched = dict(item)
+        failure_start = len(self._failures)
+        evidence: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        sources = sources_for_field(self.sources, _clean(item.get("field_name")))
+        candidates: list[tuple[EvidenceSource, str]] = self._existing_observation_urls(item)
+        for source in sources:
+            if source.historical_only:
+                continue
+            for row in self._feed_evidence(source, item):
+                if row["evidence_id"] not in {existing["evidence_id"] for existing in evidence}:
+                    evidence.append(row)
+            for url in (
+                *self._template_candidates(source, item),
+                *self._sitemap_candidates(source, item),
+                *self._rss_candidates(source, item),
+            ):
+                if urlparse(url).hostname in source.hosts:
+                    candidates.append((source, url))
+        for source, url in candidates:
+            if url in seen:
+                continue
+            seen.add(url)
+            result = self._extract(source, url)
+            if result is None:
+                continue
+            for row in self._evidence_for_page(source, result, item):
+                if row["evidence_id"] not in {existing["evidence_id"] for existing in evidence}:
+                    evidence.append(row)
+        evidence.sort(key=lambda row: (-float(row["authority"]), row["source_id"], row["url"], row["quote"]))
+        enriched["evidence"] = evidence
+        enriched["evidence_status"] = "FOUND" if evidence else "NONE"
+        enriched["evidence_failures"] = self._failures[failure_start:]
+        return enriched
+
+    def discover_queue(
+        self,
+        queue: Mapping[str, Any],
+        *,
+        max_items: int | None = None,
+    ) -> dict[str, Any]:
+        if not isinstance(queue, Mapping) or not isinstance(queue.get("items"), list):
+            raise EvidenceDiscoveryError("completion queue must contain an items list")
+        feed_competitions = {
+            competition
+            for source in self.sources
+            for competition in source.feed_competitions
+        }
+        feed_fields = {
+            "kickoff_utc", "kickoff_time_local", "home_score", "away_score",
+            "half_time_home_score", "half_time_away_score", "round", "status",
+            "result_status",
+        }
+        field_order = {
+            "kickoff_time_local": 0, "kickoff_utc": 1, "venue": 2,
+            "round": 3, "status": 4, "result_status": 5,
+            "home_score": 6, "away_score": 7,
+        }
+        ordered = sorted(
+            queue["items"],
+            key=lambda item: (
+                0 if (
+                    isinstance(item, Mapping)
+                    and str(item.get("competition_id") or "") in feed_competitions
+                    and str(item.get("field_name") or "") in feed_fields
+                ) else 1,
+                field_order.get(str(item.get("field_name") or ""), 9)
+                if isinstance(item, Mapping) else 9,
+                str(item.get("entity_key") or "") if isinstance(item, Mapping) else "",
+            ),
+        )
+        items = ordered[:max_items] if max_items is not None else ordered
+        discovered = [self.discover_item(item) for item in items]
+        result = dict(queue)
+        result["items"] = discovered
+        result["discovery"] = {
+            "discovery_version": DISCOVERY_VERSION,
+            "generated_at_utc": _utc_now(self.now),
+            "summary": {
+                "items": len(discovered),
+                "items_with_evidence": sum(1 for item in discovered if item.get("evidence")),
+                "evidence": sum(len(item.get("evidence") or []) for item in discovered),
+                "pages_fetched": self._pages_fetched,
+                "pages_failed": self._pages_failed,
+                "sources_attempted": len({row["source_id"] for row in self._failures}),
+                "failures": len(self._failures),
+            },
+            "failures": self._failures[:500],
+        }
+        result["queue_sha256"] = canonical_sha256({
+            "queue_version": result.get("queue_version"),
+            "current_season": result.get("current_season"),
+            "items": discovered,
+        })
+        return result
+
+
+def write_discovered_queue(queue: Mapping[str, Any], output_dir: str | Path) -> Path:
+    digest = str(queue.get("queue_sha256") or "")
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+        raise ValueError("Discovered queue is missing its SHA-256 digest")
+    directory = Path(output_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / f"completion_queue_evidence_{digest[:16]}.json"
+    payload = json.dumps(queue, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") != payload:
+        raise FileExistsError(f"Refusing to overwrite a different discovered queue: {path}")
+    if not path.exists():
+        path.write_text(payload, encoding="utf-8")
+    return path
+
+
+def discover_queue_paths(
+    queue_path: str | Path,
+    *,
+    sources_path: str | Path | None = None,
+    output_dir: str | Path,
+    evidence_dir: str | Path | None = None,
+    max_items: int | None = None,
+    max_passages_per_page: int = 3,
+    opener: Callable = urlopen,
+    robots_checker: Callable[[str, str], bool] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    queue = json.loads(Path(queue_path).read_text(encoding="utf-8"))
+    discovery = EvidenceDiscovery(
+        load_evidence_sources(sources_path),
+        evidence_dir or output_dir,
+        opener=opener,
+        robots_checker=robots_checker,
+        now=now,
+        max_passages_per_page=max_passages_per_page,
+    )
+    result = discovery.discover_queue(queue, max_items=max_items)
+    path = write_discovered_queue(result, output_dir)
+    result["discovery"]["queue_path"] = str(queue_path)
+    result["discovery"]["output_path"] = str(path)
+    return result

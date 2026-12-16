@@ -50,3 +50,14 @@ def test_lifecycle_label_never_creates_a_skip_record(tmp_path, status):
     config = _config(status=status)
     with pytest.raises(ValueError, match="refusing to write a false skip record"):
         build_skip_record("sample", "collection", config=config)
+
+
+def test_policy_restriction_is_not_reported_as_a_plain_switch_skip():
+    config = _config(
+        source_enabled=False,
+        status="RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION",
+    )
+    record = build_skip_record("sample", "collection", config=config)
+    assert record["status"] == "SKIPPED_PROVIDER_POLICY_RESTRICTED"
+    assert record["policy_restricted"] is True
+    assert record["provider_requests_attempted"] == 0

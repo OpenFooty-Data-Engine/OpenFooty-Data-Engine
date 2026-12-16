@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .csv_store import CsvStore
+from .observation_contract import load_observation_records, name_key
 
 QUEUE_VERSION = "completion-queue-v1"
 
@@ -36,15 +37,20 @@ RESULT_FIELDS = (
     "result_status",
 )
 
-# A missing field is not automatically inferable. These reasons travel with the
-# queue item so the evidence validator can ABSTAIN instead of guessing.
-HARD_ABSTENTIONS = {
+# These fields cannot be inferred from the local calendar alone. They remain
+# eligible for grounded investigation; the warning tells the operator (and the
+# evidence contract) that a date-only or local-time-only answer is not enough.
+LOCAL_INFERENCE_PROHIBITED = {
     ("fixtures", "kickoff_timezone"): "TIMEZONE_NOT_INFERABLE_FROM_LOCAL_TIME",
     ("fixtures", "status"): "STATUS_NOT_INFERABLE_FROM_DATE",
     ("results", "result_status"): "RESULT_STATUS_NOT_INFERABLE_FROM_DATE",
 }
 
 UNVERIFIED_REASON = "PRESENT_WITHOUT_SOURCE_URL"
+
+DEFAULT_TEAM_ALIAS_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "identity" / "team_aliases_2026-27.json"
+)
 
 
 def canonical_sha256(payload: Any) -> str:
@@ -81,6 +87,26 @@ def _current_season_ids(seasons: Iterable[Mapping[str, str]], aliases: set[str])
     return ids
 
 
+def _fixture_context(
+    fixture: Mapping[str, str],
+    teams: Mapping[str, str],
+) -> dict[str, str]:
+    home_id = _clean(fixture.get("home_team_id"))
+    away_id = _clean(fixture.get("away_team_id"))
+    return {
+        "fixture_id": _clean(fixture.get("fixture_id")),
+        "home_team_id": home_id,
+        "away_team_id": away_id,
+        "home_team": teams.get(home_id, ""),
+        "away_team": teams.get(away_id, ""),
+        "kickoff_date": _clean(fixture.get("kickoff_date"))[:10],
+        "kickoff_utc": _clean(fixture.get("kickoff_utc")),
+        "venue": _clean(fixture.get("venue")),
+        "competition_id": _clean(fixture.get("competition_id")),
+        "season_id": _clean(fixture.get("season_id")),
+    }
+
+
 def _item(
     dataset: str,
     entity_key: str,
@@ -92,7 +118,10 @@ def _item(
     season_id: str = "",
     source_id: str = "",
     observed_values: tuple[str, ...] = (),
+    observations: tuple[dict[str, str], ...] = (),
     abstain_reason: str = "",
+    inference_warning: str = "",
+    entity: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     identity = {
         "dataset": dataset,
@@ -108,7 +137,10 @@ def _item(
         "season_id": season_id,
         "source_id": source_id,
         "observed_values": list(observed_values),
+        "observations": list(observations),
         "abstain_reason": abstain_reason,
+        "inference_warning": inference_warning,
+        "entity": dict(entity or {}),
     }
 
 
@@ -118,9 +150,13 @@ def _conflict_items(
     season_ids: set[str],
     stale_fixture_ids: set[str],
     fixtures_by_id: Mapping[str, Mapping[str, str]],
+    teams: Mapping[str, str],
 ) -> list[dict[str, Any]]:
-    grouped: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
-        lambda: {"values": set(), "sources": set(), "competitions": set(), "seasons": set()}
+    grouped: dict[tuple[str, str, str], dict[str, Any]] = defaultdict(
+        lambda: {
+            "values": set(), "sources": set(), "competitions": set(),
+            "seasons": set(), "observations": [],
+        }
     )
     for row in observations:
         dataset = _clean(row.get("dataset"))
@@ -152,6 +188,12 @@ def _conflict_items(
         source = _clean(row.get("source_id"))
         if source:
             group["sources"].add(source)
+        group["observations"].append({
+            "source_id": source,
+            "source_url": _clean(row.get("source_url")),
+            "retrieved_at_utc": _clean(row.get("retrieved_at_utc")),
+            "observed_value": value,
+        })
         competition = _clean(row.get("competition_id") or fixture.get("competition_id"))
         if competition:
             group["competitions"].add(competition)
@@ -172,8 +214,134 @@ def _conflict_items(
             season_id=",".join(sorted(group["seasons"])),
             source_id=",".join(sorted(group["sources"])),
             observed_values=tuple(sorted(group["values"])),
+            observations=tuple(group["observations"]),
+            entity=_fixture_context(fixture, teams),
         ))
     return items
+
+
+def _load_team_aliases(path: str | Path | None) -> dict[str, str]:
+    """Load the reviewed provider-name alias register when it is available."""
+    alias_path = Path(path) if path is not None else DEFAULT_TEAM_ALIAS_PATH
+    if not alias_path.is_file():
+        return {}
+    try:
+        payload = json.loads(alias_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    aliases: dict[str, str] = {}
+    for row in payload.get("aliases", []) or []:
+        if not isinstance(row, Mapping):
+            continue
+        provider_name = name_key(row.get("provider_name"))
+        canonical_name = name_key(row.get("canonical_display_name"))
+        if provider_name and canonical_name:
+            aliases[provider_name] = canonical_name
+    return aliases
+
+
+def _fixture_match_index(
+    store: CsvStore,
+    fixtures: Iterable[Mapping[str, str]],
+    aliases: Mapping[str, str],
+) -> tuple[dict[tuple[str, str, str, str], str], dict[tuple[str, str, str], str | None]]:
+    teams = {
+        _clean(row.get("team_id")): name_key(row.get("name"))
+        for row in store.read("teams")
+        if _clean(row.get("team_id"))
+    }
+    with_competition: dict[tuple[str, str, str, str], str] = {}
+    without_competition: dict[tuple[str, str, str], str | None] = {}
+    for fixture in fixtures:
+        fixture_id = _clean(fixture.get("fixture_id"))
+        if not fixture_id:
+            continue
+        home = teams.get(_clean(fixture.get("home_team_id")), "")
+        away = teams.get(_clean(fixture.get("away_team_id")), "")
+        date_value = _clean(fixture.get("kickoff_date"))[:10]
+        if not (home and away and date_value):
+            continue
+        competition = name_key(fixture.get("competition_id"))
+        with_competition[(competition, date_value, home, away)] = fixture_id
+        key = (date_value, home, away)
+        if key in without_competition and without_competition[key] != fixture_id:
+            without_competition[key] = None
+        else:
+            without_competition[key] = fixture_id
+    return with_competition, without_competition
+
+
+def _map_external_observations(
+    store: CsvStore,
+    fixtures: list[Mapping[str, str]],
+    observations: Iterable[Mapping[str, Any]],
+    *,
+    aliases: Mapping[str, str],
+) -> tuple[list[dict[str, str]], dict[tuple[str, str, str], dict[str, set[str]]], dict[str, int]]:
+    """Map provider observations onto canonical fixtures for investigation only.
+
+    Matching uses reviewed provider aliases, the source-supplied competition,
+    kickoff date and normalized team names. It is a reconciliation aid, not an
+    approved canonical identity and never a promotion decision.
+    """
+    with_competition, without_competition = _fixture_match_index(store, fixtures, aliases)
+    fixtures_by_id = {_clean(row.get("fixture_id")): row for row in fixtures}
+    mapped: list[dict[str, str]] = []
+    values: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
+        lambda: {"values": set(), "sources": set()}
+    )
+    stats = {
+        "external_observations": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "missing_identity": 0,
+        "missing_source_url": 0,
+        "missing_retrieved_at_utc": 0,
+    }
+    for observation in observations:
+        stats["external_observations"] += 1
+        if not _clean(observation.get("source_url")):
+            stats["missing_source_url"] += 1
+        if not _clean(observation.get("retrieved_at_utc")):
+            stats["missing_retrieved_at_utc"] += 1
+        home = aliases.get(name_key(observation.get("home_team")), name_key(observation.get("home_team")))
+        away = aliases.get(name_key(observation.get("away_team")), name_key(observation.get("away_team")))
+        date_value = _clean(observation.get("kickoff_date"))[:10]
+        if not date_value:
+            date_value = _clean(observation.get("kickoff_utc"))[:10]
+        if not (home and away and date_value):
+            stats["missing_identity"] += 1
+            continue
+        competition = name_key(observation.get("competition_id"))
+        fixture_id = with_competition.get((competition, date_value, home, away))
+        if fixture_id is None:
+            fixture_id = without_competition.get((date_value, home, away))
+        if fixture_id is None:
+            stats["unmatched"] += 1
+            continue
+        stats["matched"] += 1
+        fixture = fixtures_by_id.get(fixture_id, {})
+        source_id = _clean(observation.get("source_id"))
+        for field_name in (*FIXTURE_FIELDS, *RESULT_FIELDS):
+            value = _clean(observation.get(field_name))
+            if not value:
+                continue
+            dataset = "results" if field_name in RESULT_FIELDS else "fixtures"
+            values[(fixture_id, dataset, field_name)]["values"].add(value)
+            if source_id:
+                values[(fixture_id, dataset, field_name)]["sources"].add(source_id)
+            mapped.append({
+                "dataset": dataset,
+                "entity_key": fixture_id,
+                "field_name": field_name,
+                "observed_value": value,
+                "source_id": source_id,
+                "source_url": _clean(observation.get("source_url")),
+                "retrieved_at_utc": _clean(observation.get("retrieved_at_utc")),
+                "season_id": _clean(fixture.get("season_id")),
+                "competition_id": _clean(fixture.get("competition_id")),
+            })
+    return mapped, values, stats
 
 
 def build_completion_queue(
@@ -181,13 +349,17 @@ def build_completion_queue(
     *,
     current_season: str = "2026-27",
     generated_at_utc: str | None = None,
+    observation_paths: Iterable[str | Path] = (),
+    observations: Iterable[Mapping[str, Any]] = (),
+    team_alias_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic queue of missing, conflicting or unverified fields.
 
     Only the current season and its canonical fixture/result rows are scanned.
-    Shared observations are inspected for contradictory values, but they are not
-    joined to canonical rows without an approved identity mapping. That keeps the
-    queue honest: an observation conflict is reported under its own entity key.
+    Canonical values and mapped provider observations are inspected together for
+    contradictory values. Provider observations are matched with reviewed team
+    aliases plus date and team names; that match is a reconciliation aid for
+    investigation, not an approved canonical identity or a promotion decision.
     """
     aliases = {current_season}
     if current_season in CURRENT_SEASON_ALIASES:
@@ -211,6 +383,11 @@ def build_completion_queue(
         for row in fixtures
         if _clean(row.get("fixture_id"))
     }
+    teams = {
+        _clean(row.get("team_id")): _clean(row.get("name"))
+        for row in store.read("teams")
+        if _clean(row.get("team_id"))
+    }
     fixture_ids = set(fixtures_by_id)
     stale_fixture_ids = set(all_fixtures_by_id) - fixture_ids
     results = [
@@ -218,11 +395,50 @@ def build_completion_queue(
         if _clean(row.get("fixture_id")) in fixture_ids
     ]
 
+    external_observations = list(observations)
+    observation_load_failures: list[dict[str, str]] = []
+    if observation_paths:
+        loaded, observation_load_failures = load_observation_records(observation_paths)
+        external_observations.extend(loaded)
+    alias_map = _load_team_aliases(team_alias_path)
+    mapped_external, external_values, external_stats = _map_external_observations(
+        store, fixtures, external_observations, aliases=alias_map
+    )
+
+    canonical_observations: list[dict[str, str]] = []
+    for dataset, rows, fields in (
+        ("fixtures", fixtures, FIXTURE_FIELDS),
+        ("results", results, RESULT_FIELDS),
+    ):
+        for row in rows:
+            entity_key = _clean(row.get("fixture_id"))
+            if not entity_key:
+                continue
+            linked = fixtures_by_id.get(entity_key, {})
+            for field_name in fields:
+                value = _clean(row.get(field_name))
+                if not value:
+                    continue
+                canonical_observations.append({
+                    "dataset": dataset,
+                    "entity_key": entity_key,
+                    "field_name": field_name,
+                    "observed_value": value,
+                    "source_id": "canonical",
+                    "source_url": _clean(row.get("source_url")),
+                    "retrieved_at_utc": _clean(row.get("retrieved_at_utc")),
+                    "season_id": _clean(row.get("season_id") or linked.get("season_id")),
+                    "competition_id": _clean(
+                        row.get("competition_id") or linked.get("competition_id")
+                    ),
+                })
+
     conflict_items = _conflict_items(
-        store.read("source_observations"),
+        [*canonical_observations, *store.read("source_observations"), *mapped_external],
         season_ids=season_ids,
         stale_fixture_ids=stale_fixture_ids,
         fixtures_by_id=fixtures_by_id,
+        teams=teams,
     )
     # A conflicting field is reported once, as CONFLICTING. It is not also
     # queued as missing or unverified under the same entity key.
@@ -230,6 +446,17 @@ def build_completion_queue(
         (item["dataset"], item["entity_key"], item["field_name"])
         for item in conflict_items
     }
+
+    observations_by_key: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    for observation in mapped_external:
+        observations_by_key[(
+            observation["entity_key"], observation["dataset"], observation["field_name"]
+        )].append({
+            "source_id": _clean(observation.get("source_id")),
+            "source_url": _clean(observation.get("source_url")),
+            "retrieved_at_utc": _clean(observation.get("retrieved_at_utc")),
+            "observed_value": _clean(observation.get("observed_value")),
+        })
 
     items: list[dict[str, Any]] = []
     for dataset, rows, fields in (
@@ -250,6 +477,9 @@ def build_completion_queue(
                 if (dataset, entity_key, field_name) in conflicting:
                     continue
                 value = _clean(row.get(field_name))
+                external = external_values.get((entity_key, dataset, field_name), {})
+                observed_values = tuple(sorted(external.get("values", set())))
+                observed_sources = ",".join(sorted(external.get("sources", set())))
                 if not value:
                     items.append(_item(
                         dataset,
@@ -258,9 +488,21 @@ def build_completion_queue(
                         "MISSING",
                         competition_id=competition_id,
                         season_id=season_id,
-                        abstain_reason=HARD_ABSTENTIONS.get((dataset, field_name), ""),
+                        source_id=observed_sources,
+                        observed_values=observed_values,
+                        observations=tuple(observations_by_key.get(
+                            (entity_key, dataset, field_name), []
+                        )),
+                        inference_warning=LOCAL_INFERENCE_PROHIBITED.get(
+                            (dataset, field_name), ""
+                        ),
+                        entity=_fixture_context(linked, teams),
                     ))
                 elif not _clean(row.get("source_url")):
+                    row_source = _clean(row.get("source_id"))
+                    sources = ",".join(
+                        sorted({item for item in (row_source, observed_sources) if item})
+                    )
                     items.append(_item(
                         dataset,
                         entity_key,
@@ -269,7 +511,13 @@ def build_completion_queue(
                         current_value=value,
                         competition_id=competition_id,
                         season_id=season_id,
-                        abstain_reason=UNVERIFIED_REASON,
+                        source_id=sources,
+                        observed_values=observed_values,
+                        observations=tuple(observations_by_key.get(
+                            (entity_key, dataset, field_name), []
+                        )),
+                        inference_warning=UNVERIFIED_REASON,
+                        entity=_fixture_context(linked, teams),
                     ))
 
     items.extend(conflict_items)
@@ -284,6 +532,9 @@ def build_completion_queue(
     state_counts = Counter(item["state"] for item in ordered)
     dataset_counts = Counter(item["dataset"] for item in ordered)
     field_counts = Counter(f"{item['dataset']}.{item['field_name']}" for item in ordered)
+    inference_warnings = Counter(
+        item["inference_warning"] for item in ordered if item.get("inference_warning")
+    )
     generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
     queue_sha256 = canonical_sha256({
         "queue_version": QUEUE_VERSION,
@@ -299,13 +550,23 @@ def build_completion_queue(
             "by_state": dict(sorted(state_counts.items())),
             "by_dataset": dict(sorted(dataset_counts.items())),
             "by_field": dict(sorted(field_counts.items())),
+            "by_inference_warning": dict(sorted(inference_warnings.items())),
             "current_season_fixtures": len(fixtures),
             "current_season_results": len(results),
+            "external_observation_inputs": len(external_observations),
+            "external_observation_match": dict(sorted(external_stats.items())),
+            "external_observation_load_failures": len(observation_load_failures),
+            "external_observation_load_failure_reasons": dict(sorted(Counter(
+                _clean(row.get("reason")) or "unknown"
+                for row in observation_load_failures
+            ).items())),
             "note": (
                 "MISSING means the canonical field is empty in this snapshot. "
                 "UNVERIFIED means a value is present without a row-level source_url. "
-                "Neither state asserts that any provider offers a replacement value, "
-                "and no value is inferred."
+                "CONFLICTING means canonical or provider observations disagree. "
+                "Provider observations are matched with reviewed aliases for "
+                "investigation only; the queue never promotes a value and never "
+                "infers a missing timezone, status or result from a date."
             ),
         },
         "items": ordered,

@@ -170,6 +170,25 @@ def main() -> None:
     completion_queue_parser.add_argument("--data-dir", default="data/processed")
     completion_queue_parser.add_argument("--output", default="data/processed")
     completion_queue_parser.add_argument("--season", default="2026-27")
+    completion_queue_parser.add_argument(
+        "--observation-dir", action="append", default=[],
+        help="Quarantine file or directory of provider observations to include",
+    )
+    completion_queue_parser.add_argument(
+        "--team-alias-path",
+        help="Reviewed provider team-name alias register (defaults to the committed register)",
+    )
+
+    discover_evidence_parser = subparsers.add_parser(
+        "discover-evidence",
+        help="Find registered public pages and attach verified quotable evidence to queue items",
+    )
+    discover_evidence_parser.add_argument("--queue", required=True)
+    discover_evidence_parser.add_argument("--sources", default="config/evidence_sources.json")
+    discover_evidence_parser.add_argument("--output", default="data/processed")
+    discover_evidence_parser.add_argument("--evidence-dir", default="data/processed/evidence")
+    discover_evidence_parser.add_argument("--max-items", type=int)
+    discover_evidence_parser.add_argument("--max-passages-per-page", type=int, default=3)
 
     completion_validate_parser = subparsers.add_parser(
         "completion-validate",
@@ -186,6 +205,85 @@ def main() -> None:
     completion_report_parser.add_argument("--queue")
     completion_report_parser.add_argument("--candidates")
     completion_report_parser.add_argument("--output", default="data/processed")
+
+    provider_state_parser = subparsers.add_parser(
+        "provider-state",
+        help="Show the durable provider operational state ledger",
+    )
+    provider_state_parser.add_argument("--state-path", default="data/provider_state/provider_state.jsonl")
+    provider_state_parser.add_argument("--provider")
+
+    provider_candidates_parser = subparsers.add_parser(
+        "provider-candidates",
+        help="Show screened provider replacements without activating them",
+    )
+    provider_candidates_parser.add_argument("--path")
+
+    evidence_verify_parser = subparsers.add_parser(
+        "evidence-verify",
+        help="Fetch cited evidence, hash it and verify the quoted passage",
+    )
+    evidence_verify_parser.add_argument("candidates")
+    evidence_verify_parser.add_argument("--output", default="data/processed/evidence")
+    evidence_verify_parser.add_argument("--timeout", type=int, default=20)
+    evidence_verify_parser.add_argument("--max-bytes", type=int, default=2_000_000)
+
+    promotion_decide_parser = subparsers.add_parser(
+        "promotion-decide",
+        help="Apply the field-specific promotion policy to one validated candidate",
+    )
+    promotion_decide_parser.add_argument("candidate")
+    promotion_decide_parser.add_argument("--cutoff-utc", required=True)
+    promotion_decide_parser.add_argument("--evidence-verification")
+    promotion_decide_parser.add_argument("--corroboration-count", type=int, default=0)
+    promotion_decide_parser.add_argument("--output", default="data/processed")
+
+    promotion_apply_parser = subparsers.add_parser(
+        "promotion-apply",
+        help="Atomically apply one PROMOTION_READY candidate and write a rollback audit",
+    )
+    promotion_apply_parser.add_argument("decision")
+    promotion_apply_parser.add_argument("candidate")
+    promotion_apply_parser.add_argument("--data-dir", default="data/processed")
+    promotion_apply_parser.add_argument("--promotion-dir", default="data/promotions")
+    promotion_apply_parser.add_argument("--expected-previous", default="")
+
+    promotion_rollback_parser = subparsers.add_parser(
+        "promotion-rollback",
+        help="Restore the previous canonical value recorded in a promotion audit",
+    )
+    promotion_rollback_parser.add_argument("audit")
+    promotion_rollback_parser.add_argument("--data-dir", default="data/processed")
+
+    ingest_parser = subparsers.add_parser(
+        "ingest-observations",
+        help="Normalize quarantine provider observations into the shared source-observation ledger",
+    )
+    ingest_parser.add_argument("--input", action="append", required=True)
+    ingest_parser.add_argument("--data-dir", default="data/processed")
+    ingest_parser.add_argument("--output", default="data/processed")
+    ingest_parser.add_argument("--source-id", default="")
+    ingest_parser.add_argument("--retrieved-at-utc", default="")
+    ingest_parser.add_argument("--dry-run", action="store_true")
+
+    completeness_parser = subparsers.add_parser(
+        "completeness-report",
+        help="Measure field-level completeness per competition, dataset, field and provider",
+    )
+    completeness_parser.add_argument("--data-dir", default="data/processed")
+    completeness_parser.add_argument("--output", default="data/processed")
+    completeness_parser.add_argument("--season", default="2026-27")
+    completeness_parser.add_argument("--freshness-days", type=int, default=21)
+
+    readiness_parser = subparsers.add_parser(
+        "prediction-readiness",
+        help="Apply the identity, completeness, provenance, freshness and chronology gate",
+    )
+    readiness_parser.add_argument("--data-dir", default="data/processed")
+    readiness_parser.add_argument("--output", default="data/processed")
+    readiness_parser.add_argument("--season", default="2026-27")
+    readiness_parser.add_argument("--freshness-hours", type=int, default=168)
+    readiness_parser.add_argument("--min-historical-matches", type=int, default=1)
 
     args = parser.parse_args()
 
@@ -849,13 +947,35 @@ def main() -> None:
         from .csv_store import CsvStore
 
         store = CsvStore(args.data_dir)
-        queue = build_completion_queue(store, current_season=args.season)
+        queue = build_completion_queue(
+            store,
+            current_season=args.season,
+            observation_paths=args.observation_dir,
+            team_alias_path=args.team_alias_path,
+        )
         path = write_completion_queue(queue, args.output)
         print(json.dumps({
             "status": "QUEUE_WRITTEN",
             "queue": str(path),
             "queue_sha256": queue["queue_sha256"],
             "summary": queue["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "discover-evidence":
+        from .evidence_discovery import discover_queue_paths
+
+        result = discover_queue_paths(
+            args.queue,
+            sources_path=args.sources,
+            output_dir=args.output,
+            evidence_dir=args.evidence_dir,
+            max_items=args.max_items,
+            max_passages_per_page=args.max_passages_per_page,
+        )
+        print(json.dumps({
+            "status": "EVIDENCE_DISCOVERED",
+            "queue": result["discovery"].get("output_path"),
+            "queue_sha256": result["queue_sha256"],
+            "summary": result["discovery"]["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "completion-validate":
         from .completion_candidates import (
@@ -954,6 +1074,173 @@ def main() -> None:
             "status": "REPORT_WRITTEN",
             "report": str(path),
             "markdown": str(markdown_path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "provider-state":
+        from .provider_state import ProviderStateStore
+
+        store = ProviderStateStore(args.state_path)
+        if args.provider:
+            print(json.dumps({
+                "provider": args.provider,
+                "current": store.current(args.provider),
+                "available": store.is_available(args.provider)[0],
+            }, indent=2, sort_keys=True))
+        else:
+            print(json.dumps(store.summary(), indent=2, sort_keys=True))
+    elif args.command == "provider-candidates":
+        from .provider_candidates import candidate_summary, load_provider_candidates
+
+        payload = load_provider_candidates(args.path)
+        print(json.dumps({
+            "summary": candidate_summary(payload),
+            "candidates": payload.get("candidates", []),
+        }, indent=2, sort_keys=True))
+    elif args.command == "evidence-verify":
+        from .evidence_retrieval import verify_candidates, write_evidence_verification
+
+        payload = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
+        candidates = payload.get("candidates", []) if isinstance(payload, dict) else payload
+        if not isinstance(candidates, list):
+            print(json.dumps({
+                "status": "INVALID_INPUT",
+                "error": "candidates file must be a list or contain a candidates list",
+            }))
+            raise SystemExit(2)
+        verifications = verify_candidates(
+            candidates, args.output, timeout=args.timeout, max_bytes=args.max_bytes,
+        )
+        path = write_evidence_verification(candidates, verifications, args.output)
+        counts: dict[str, int] = {}
+        for verification in verifications:
+            status = str(verification.get("status") or "UNKNOWN")
+            counts[status] = counts.get(status, 0) + 1
+        print(json.dumps({
+            "status": "EVIDENCE_VERIFIED",
+            "artifact": str(path),
+            "count": len(verifications),
+            "outcomes": dict(sorted(counts.items())),
+        }, indent=2, sort_keys=True))
+    elif args.command == "promotion-decide":
+        from .completion_promotion import record_promotion_decision
+        from .completion_promotion_controller import evaluate_completion_promotion
+
+        candidate = json.loads(Path(args.candidate).read_text(encoding="utf-8"))
+        verification = None
+        if args.evidence_verification:
+            verification = json.loads(Path(args.evidence_verification).read_text(encoding="utf-8"))
+            if isinstance(verification, dict) and "verifications" in verification:
+                rows = verification.get("verifications") or []
+                match = next(
+                    (
+                        row for row in rows
+                        if str(row.get("candidate_id") or "") == str(candidate.get("candidate_id") or "")
+                        and str(row.get("entity_key") or "") == str(candidate.get("entity_key") or "")
+                        and str(row.get("field_name") or "") == str(candidate.get("field_name") or "")
+                    ),
+                    None,
+                )
+                verification = (match or {}).get("verification")
+        decision = evaluate_completion_promotion(
+            candidate,
+            cutoff_utc=args.cutoff_utc,
+            evidence_verification=verification,
+            corroboration_count=args.corroboration_count,
+        )
+        path = record_promotion_decision(decision, args.output)
+        print(json.dumps({
+            "status": "DECISION_WRITTEN",
+            "artifact": str(path),
+            "decision": decision,
+        }, indent=2, sort_keys=True))
+    elif args.command == "promotion-apply":
+        from .completion_promotion_controller import apply_completion_promotion
+        from .csv_store import CsvStore
+
+        decision_payload = json.loads(Path(args.decision).read_text(encoding="utf-8"))
+        decision = decision_payload.get("decision", decision_payload) if isinstance(decision_payload, dict) else {}
+        candidate = json.loads(Path(args.candidate).read_text(encoding="utf-8"))
+        result = apply_completion_promotion(
+            decision,
+            candidate,
+            CsvStore(args.data_dir),
+            promotion_dir=args.promotion_dir,
+            expected_previous=args.expected_previous,
+        )
+        print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "promotion-rollback":
+        from .completion_promotion_controller import rollback_completion_promotion
+        from .csv_store import CsvStore
+
+        result = rollback_completion_promotion(args.audit, CsvStore(args.data_dir))
+        print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "ingest-observations":
+        from .csv_store import CsvStore
+        from .observation_ingestion import (
+            ingest_observation_paths,
+            render_ingestion_markdown,
+            write_ingestion_report,
+        )
+
+        report = ingest_observation_paths(
+            CsvStore(args.data_dir),
+            args.input,
+            source_hint=args.source_id,
+            retrieved_at_utc=args.retrieved_at_utc,
+            dry_run=args.dry_run,
+        )
+        path = write_ingestion_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_ingestion_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "completeness-report":
+        from .completeness import (
+            build_field_completeness,
+            render_completeness_markdown,
+            write_completeness_report,
+        )
+        from .csv_store import CsvStore
+
+        report = build_field_completeness(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_days=args.freshness_days,
+        )
+        path = write_completeness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_completeness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "prediction-readiness":
+        from .csv_store import CsvStore
+        from .prediction_readiness import (
+            build_prediction_readiness_report,
+            render_readiness_markdown,
+            write_readiness_report,
+        )
+
+        report = build_prediction_readiness_report(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_hours=args.freshness_hours,
+            min_historical_matches=args.min_historical_matches,
+        )
+        path = write_readiness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_readiness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
             "summary": report["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "status":

@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .completion_queue import (
     FIXTURE_FIELDS,
-    HARD_ABSTENTIONS,
+    LOCAL_INFERENCE_PROHIBITED as HARD_ABSTENTIONS,
     RESULT_FIELDS,
     canonical_sha256,
 )
@@ -59,6 +59,23 @@ DEFAULT_ALLOWED_HOSTS = frozenset({
     "raw.githubusercontent.com",
     "github.com",
     "www.statsbomb.com",
+    "www.arsenal.com",
+    "www.chelseafc.com",
+    "www.liverpoolfc.com",
+    "www.mancity.com",
+    "www.manutd.com",
+    "www.tottenhamhotspur.com",
+    "www.nottinghamforest.co.uk",
+    "www.realmadrid.com",
+    "www.fcbarcelona.com",
+    "fcbayern.com",
+    "www.juventus.com",
+    "www.psg.fr",
+    "www.thefa.com",
+    "www.wikidata.org",
+    "query.wikidata.org",
+    "web.archive.org",
+    "archive.org",
 })
 DEFAULT_AGGREGATOR_HOSTS = frozenset({
     "open-matchday", "strikerapi", "sportstatsapi", "sportsapipro",
