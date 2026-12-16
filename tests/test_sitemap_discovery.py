@@ -169,3 +169,21 @@ def test_content_length_over_cap_is_rejected_before_body_read(tmp_path):
         assert getattr(exc, "status", "") == SIZE_LIMIT_EXCEEDED
     else:
         raise AssertionError("oversized Content-Length was accepted")
+
+
+def test_robots_timeout_is_a_recorded_failure_not_a_crash(tmp_path):
+    pages = {"https://www.premierleague.com/sitemap.xml": b"<urlset></urlset>"}
+
+    def robots(_url):
+        raise TimeoutError("read timed out")
+
+    result = discover_sitemap_urls(
+        ["https://www.premierleague.com/sitemap.xml"],
+        source_id="premierleague",
+        allowed_hosts=("www.premierleague.com",),
+        output_dir=tmp_path,
+        opener=_opener(pages),
+        robots_checker=robots,
+    )
+    assert result["failures"][0]["status"] == "NETWORK_ERROR"
+    assert result["summary"]["sitemaps_fetched"] == 0

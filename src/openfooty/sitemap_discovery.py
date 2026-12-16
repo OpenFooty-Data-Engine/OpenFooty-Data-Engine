@@ -167,8 +167,13 @@ def fetch_sitemap(
     _validate(url, allowed_hosts)
     if max_bytes < 1:
         raise ValueError("max_bytes must be positive")
-    if robots_checker is not None and not robots_checker(url):
-        raise SitemapError(ACCESS_DENIED, "robots.txt disallows sitemap retrieval")
+    if robots_checker is not None:
+        try:
+            allowed = robots_checker(url)
+        except Exception as exc:  # noqa: BLE001 - a robots outage is a recorded failure
+            raise SitemapError(NETWORK_ERROR, f"robots policy unavailable: {exc}") from exc
+        if not allowed:
+            raise SitemapError(ACCESS_DENIED, "robots.txt disallows sitemap retrieval")
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/xml, text/xml, */*"})
     status: int | None = None
     final_url = url
