@@ -131,3 +131,90 @@ def test_bad_timezone_local_time_and_date_consistency_block_readiness():
     assert assessment["prediction_ready"] is False
     assert "KICKOFF_TIMEZONE_NOT_IANA" in assessment["blockers"]
     assert "KICKOFF_LOCAL_TIME_NOT_HH_MM" in assessment["blockers"]
+
+
+def test_missing_timezone_keeps_outcome_prediction_available():
+    assessment = assess_fixture_readiness(
+        _fixture(kickoff_timezone=""),
+        results_by_fixture={},
+        team_ids={"home", "away"},
+        performance_by_team=_performance(),
+        now_utc="2026-12-01T00:00:00Z",
+    )
+    assert assessment["schedule_confirmed"] is True
+    assert assessment["outcome_prediction_ready"] is True
+    assert assessment["exact_time_ready"] is False
+    assert assessment["prediction_ready"] is False
+    assert assessment["readiness_level"] == "OUTCOME_PREDICTION_READY"
+    assert assessment["capability_blockers"]["exact_time"] == [
+        "IDENTITY_OR_SCHEDULE_FIELD_MISSING:kickoff_timezone",
+        "KICKOFF_UNRESOLVED:kickoff_timezone_missing",
+    ]
+
+
+def test_missing_history_blocks_outcome_but_not_schedule_confirmation():
+    assessment = assess_fixture_readiness(
+        _fixture(),
+        results_by_fixture={},
+        team_ids={"home", "away"},
+        performance_by_team={},
+        now_utc="2026-12-01T00:00:00Z",
+    )
+    assert assessment["schedule_confirmed"] is True
+    assert assessment["outcome_prediction_ready"] is False
+    assert assessment["exact_time_ready"] is False
+    assert assessment["readiness_level"] == "SCHEDULE_CONFIRMED"
+
+
+def test_past_kickoff_date_blocks_outcome_prediction():
+    assessment = assess_fixture_readiness(
+        _fixture(kickoff_date="2026-11-30"),
+        results_by_fixture={},
+        team_ids={"home", "away"},
+        performance_by_team=_performance(),
+        now_utc="2026-12-01T00:00:00Z",
+    )
+    assert assessment["schedule_confirmed"] is True
+    assert assessment["outcome_prediction_ready"] is False
+    assert "KICKOFF_DATE_IN_PAST" in assessment["blockers"]
+    assert assessment["readiness_level"] == "SCHEDULE_CONFIRMED"
+
+
+def test_complete_fixture_is_exact_time_ready():
+    assessment = assess_fixture_readiness(
+        _fixture(),
+        results_by_fixture={},
+        team_ids={"home", "away"},
+        performance_by_team=_performance(),
+        now_utc="2026-12-01T00:00:00Z",
+    )
+    assert assessment["schedule_confirmed"] is True
+    assert assessment["outcome_prediction_ready"] is True
+    assert assessment["exact_time_ready"] is True
+    assert assessment["readiness_level"] == "EXACT_TIME_READY"
+
+
+def test_report_exposes_capability_counts(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write("seasons", [{
+        "season_id": "eng-pl:2026-27", "competition_id": "eng-pl",
+        "season_name": "2026-27", "is_current": "true",
+    }])
+    store.write("teams", [
+        {"team_id": "home", "name": "Home"},
+        {"team_id": "away", "name": "Away"},
+    ])
+    store.write("fixtures", [_fixture(kickoff_timezone="")])
+    store.write("team_performance", [
+        {"team_id": "home", "season_id": "eng-pl:2026-27", "matches_played": "10"},
+        {"team_id": "away", "season_id": "eng-pl:2026-27", "matches_played": "10"},
+    ])
+    report = build_prediction_readiness_report(
+        store, generated_at_utc="2026-12-01T00:00:00Z"
+    )
+    assert report["summary"]["fixtures_assessed"] == 1
+    assert report["summary"]["schedule_confirmed"] == 1
+    assert report["summary"]["outcome_prediction_ready"] == 1
+    assert report["summary"]["exact_time_ready"] == 0
+    assert report["summary"]["prediction_ready"] == 0
+    assert report["competitions"][0]["outcome_prediction_ready"] == 1

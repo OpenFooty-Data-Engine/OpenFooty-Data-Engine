@@ -129,3 +129,32 @@ Live candidate automatically.
 
 If Live validation is not performed, record that explicitly in the handoff. A
 successful scheduled generateContent run does not imply Live acceptance.
+
+## Prediction identity overlay
+
+The prediction-critical queue consumes the committed identity registry at
+`data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json`.
+Only source links marked `approved` whose canonical team is `evidence_reviewed`
+become `APPROVED` for the queue. `source_seeded_unreviewed`, `disputed`,
+`retired`, and conflicting duplicate links remain blocked. The overlay is
+reported in the queue as `identity_overlay`, so an increase in investigable
+items is always traceable to a registry decision.
+
+The overlay does not review identities and does not change canonical team rows.
+
+## Prediction readiness v2
+
+`openfooty prediction-readiness` now reports three separate capability levels
+instead of one pass/fail result:
+
+| Level | Meaning |
+| --- | --- |
+| `SCHEDULE_CONFIRMED` | Identity, schedule fields, provenance and freshness pass. |
+| `OUTCOME_PREDICTION_READY` | Schedule is confirmed, the fixture is still in the future, and both teams have the minimum history. Exact kickoff time and timezone may still be missing. |
+| `EXACT_TIME_READY` | Outcome prediction is ready and kickoff local time, IANA timezone, exact UTC kickoff and pre-kickoff chronology all pass. |
+
+`prediction_ready` remains the strict exact-time result for existing consumers.
+`outcome_prediction_ready` is the level that a missing timezone alone must not
+block. `capability_blockers` records which gate each blocker belongs to, so a
+report never implies that an unresolved kickoff time is the same problem as an
+unresolved team identity.
