@@ -1,19 +1,19 @@
 # Football Charts fixture quarantine probe
 
-- Retrieved: 2026-12-16T02:14:43.356849+00:00
+- Retrieved: 2026-12-16T17:06:48.373488+00:00
 - Status: **CANDIDATE_ONLY**
 - API key used: False
 - Requests: 15/15
 - Successful league responses: 15/15
-- Total fixtures: 121
-- Fixtures in next seven source-calendar dates: 121
+- Total fixtures: 119
+- Fixtures in next seven source-calendar dates: 119
 - Peak single-day count in the seven-date window: 56
 - Dates with published fixtures in the seven-date window: 6/7
-- Scheduled fixtures: 121
+- Scheduled fixtures: 118
 - Duplicate fixture rows: 0
 - Provider-supplied kickoff_utc present: 0
-- Kickoff UTC derived under documented contract: 121
-- Provider model predictions present (not used): 121
+- Kickoff UTC derived under documented contract: 119
+- Provider model predictions present (not used): 119
 
 ## Per-competition results
 
@@ -33,7 +33,7 @@
 | Primeira Liga (portugal1) | OK | 9 | 9 | 9 | 2026-12-19 | 2026-12-20 |
 | Scottish Premiership (scot-premier) | OK | 6 | 6 | 6 | 2026-12-19 | 2026-12-20 |
 | Süper Lig (turkey1) | OK | 9 | 9 | 9 | 2026-12-18 | 2026-12-21 |
-| Saudi Pro League (saudi1) | OK | 7 | 7 | 7 | 2026-12-16 | 2026-12-18 |
+| Saudi Pro League (saudi1) | OK | 5 | 4 | 5 | 2026-12-16 | 2026-12-18 |
 
 ## Quality and operating boundary
 

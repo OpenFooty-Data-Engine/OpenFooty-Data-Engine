@@ -1,12 +1,12 @@
 # Football Charts current-season results quarantine probe
 
-- Retrieved: 2026-12-16T02:15:43.051773+00:00
+- Retrieved: 2026-12-16T17:07:48.537267+00:00
 - Status: **CANDIDATE_ONLY**
 - Requests: 10/10
-- Result rows: 1519
-- Valid identity rows: 1519
-- Valid final scores: 1519
-- Kickoff UTC derived under the documented API contract: 1519
+- Result rows: 1521
+- Valid identity rows: 1521
+- Valid final scores: 1521
+- Kickoff UTC derived under the documented API contract: 1521
 
 ## Per-competition results
 
@@ -21,7 +21,7 @@
 | Primeira Liga (portugal1) | OK | 125 | 125 | 125 |
 | Scottish Premiership (scot-premier) | OK | 105 | 105 | 105 |
 | Süper Lig (turkey1) | OK | 135 | 135 | 135 |
-| Saudi Pro League (saudi1) | OK | 133 | 133 | 133 |
+| Saudi Pro League (saudi1) | OK | 135 | 135 | 135 |
 
 Raw payloads and headers are retained unchanged with SHA-256 hashes.
 
