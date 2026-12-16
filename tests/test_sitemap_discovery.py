@@ -89,6 +89,28 @@ def test_404_tries_alternative_sitemap_paths(tmp_path):
     assert result["failures"][0]["status"] == "SITEMAP_NOT_FOUND"
 
 
+def test_configured_sitemap_404_does_not_try_generic_alternatives(tmp_path):
+    requested = []
+
+    def opener(request, timeout=20):
+        requested.append(request.full_url)
+        raise HTTPError(request.full_url, 404, "Not Found", {}, BytesIO(b""))
+
+    result = discover_sitemap_urls(
+        ["https://www.premierleague.com/news/sitemap.xml"],
+        source_id="premierleague",
+        allowed_hosts=("www.premierleague.com",),
+        output_dir=tmp_path,
+        opener=opener,
+        robots_checker=lambda _url: True,
+        fallback_paths=False,
+    )
+
+    assert requested == ["https://www.premierleague.com/news/sitemap.xml"]
+    assert result["failures"][0]["status"] == "SITEMAP_NOT_FOUND"
+    assert result["summary"]["sitemaps_fetched"] == 0
+
+
 def test_403_is_recorded_without_trying_alternatives(tmp_path):
     requested = []
 
