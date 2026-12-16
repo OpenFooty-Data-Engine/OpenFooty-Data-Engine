@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Iterable
+from typing import Iterable, Mapping
 from urllib.parse import urlparse
 
 from .website_extraction import SourcePolicy
@@ -49,6 +49,7 @@ class EvidenceSource:
     rss_urls: tuple[str, ...] = ()
     feed_urls: tuple[str, ...] = ()
     feed_competitions: tuple[str, ...] = ()
+    feed_competition_urls: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     url_templates: tuple[str, ...] = ()
     robots_url: str = ""
     historical_only: bool = False
@@ -141,11 +142,26 @@ def load_evidence_sources(path: str | Path | None = None) -> tuple[EvidenceSourc
             _https_url(url, "feed_urls")
             for url in _string_tuple(raw.get("feed_urls"), "feed_urls")
         )
+        raw_feed_map = raw.get("feed_competition_urls") or {}
+        if not isinstance(raw_feed_map, dict):
+            raise EvidenceSourceError(f"feed_competition_urls must be an object for {source_id}")
+        feed_competition_urls: dict[str, tuple[str, ...]] = {}
+        for competition, urls in raw_feed_map.items():
+            competition = str(competition or "").strip()
+            if not competition:
+                raise EvidenceSourceError(f"feed_competition_urls has an empty competition for {source_id}")
+            feed_competition_urls[competition] = tuple(
+                _https_url(url, "feed_competition_urls")
+                for url in _string_tuple(urls, "feed_competition_urls")
+            )
         feed_competitions = _string_tuple(raw.get("feed_competitions"), "feed_competitions")
+        if not feed_competitions and feed_competition_urls:
+            feed_competitions = tuple(feed_competition_urls)
         robots_url = str(raw.get("robots_url") or "").strip()
         if robots_url:
             robots_url = _https_url(robots_url, "robots_url")
-        for url in (*sitemaps, *rss, *feeds, *templates):
+        mapped_feeds = tuple(url for urls in feed_competition_urls.values() for url in urls)
+        for url in (*sitemaps, *rss, *feeds, *mapped_feeds, *templates):
             if urlparse(url).hostname not in hosts:
                 raise EvidenceSourceError(f"URL host is not registered for {source_id}: {url}")
         budget = raw.get("request_budget", 6)
@@ -168,6 +184,7 @@ def load_evidence_sources(path: str | Path | None = None) -> tuple[EvidenceSourc
             rss_urls=rss,
             feed_urls=feeds,
             feed_competitions=feed_competitions,
+            feed_competition_urls=feed_competition_urls,
             url_templates=templates,
             robots_url=robots_url,
             historical_only=bool(raw.get("historical_only", False)),

@@ -677,6 +677,54 @@
       "independence_group": "efl",
       "request_budget": 8,
       "max_pages_per_item": 2
+    },
+    {
+      "source_id": "openfootball",
+      "name": "OpenFootball football.json",
+      "category": "public_dataset",
+      "hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "base_url": "https://raw.githubusercontent.com",
+      "robots_url": "https://raw.githubusercontent.com/robots.txt",
+      "feed_competition_urls": {
+        "eng-premier-league": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json"
+        ],
+        "eng-championship": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.2.json"
+        ],
+        "es-laliga": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json"
+        ],
+        "de-bundesliga": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json"
+        ],
+        "it-serie-a": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/it.1.json"
+        ],
+        "fr-ligue-1": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/fr.1.json"
+        ],
+        "pt-primeira-liga": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
+        ],
+        "nl-eredivisie": [
+          "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/nl.1.json"
+        ]
+      },
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "kickoff",
+        "round",
+        "status",
+        "venue"
+      ],
+      "authority": 0.85,
+      "independence_group": "openfootball",
+      "request_budget": 12,
+      "max_pages_per_item": 1
     }
   ]
 }
