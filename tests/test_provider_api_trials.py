@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 import pytest
 
 from scripts import qualify_api_trials
-from openfooty.provider_policy import ProviderPolicyBlocked, require_collection_allowed
+from openfooty.provider_policy import require_collection_allowed
 
 from openfooty.provider_api_trials import (
     APIFootballClient,
