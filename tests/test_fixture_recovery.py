@@ -123,3 +123,61 @@ def test_readiness_reports_dimensions_and_recovery_owner():
     assert by_id["past"]["primary_blocker"] == "KICKOFF_DATE_IN_PAST"
     assert by_id["past"]["recovery_owner"] == "PAST_FIXTURE_RECONCILIATION_WORKER"
     assert report["by_competition"]["eng-championship"]["fixtures"] == 3
+
+
+def test_readiness_requires_measured_history_when_requested():
+    report = diagnose_prediction_readiness(
+        [_fixture(fixture_id="ready")],
+        now_utc=NOW,
+        require_history=True,
+    )
+    assert report["fixtures"][0]["prediction_ready"] is False
+    assert (
+        report["fixtures"][0]["primary_blocker"]
+        == "HISTORICAL_FEATURE_COVERAGE_UNMEASURED"
+    )
+
+
+def test_history_feature_counts_uses_prior_final_results_only():
+    from openfooty.prediction_readiness_diagnostics import history_feature_counts
+
+    fixtures = [
+        _fixture(fixture_id="f1", kickoff_date="2026-12-01"),
+        _fixture(fixture_id="f2", kickoff_date="2026-12-08"),
+        _fixture(fixture_id="f3", kickoff_date="2026-12-15"),
+    ]
+    results = [
+        {"fixture_id": "f1", "result_status": "final", "home_score": "1", "away_score": "0"},
+        {"fixture_id": "f2", "result_status": "final", "home_score": "2", "away_score": "2"},
+    ]
+    counts = history_feature_counts(fixtures, results)
+    assert counts["f2"] == 1
+    assert counts["f3"] == 2
+
+
+def test_completed_lifecycle_is_not_prediction_eligible():
+    report = diagnose_prediction_readiness(
+        [_fixture(fixture_id="completed", status="completed")],
+        now_utc=NOW,
+    )
+    assert report["fixtures"][0]["prediction_ready"] is False
+    assert report["fixtures"][0]["primary_blocker"] == "LIFECYCLE_NOT_ELIGIBLE"
+
+
+def test_field_provenance_must_cover_required_fields():
+    report = diagnose_prediction_readiness(
+        [_fixture(fixture_id="f1")],
+        now_utc=NOW,
+        provenance_rows=[
+            {
+                "fixture_id": "f1",
+                "field_name": "kickoff_time_local",
+                "source_id": "official",
+                "source_url": "https://example.test",
+                "provenance_status": "VERIFIED",
+            }
+        ],
+        required_provenance_fields=("status",),
+    )
+    assert report["fixtures"][0]["prediction_ready"] is False
+    assert report["fixtures"][0]["primary_blocker"] == "MISSING_FIELD_PROVENANCE"

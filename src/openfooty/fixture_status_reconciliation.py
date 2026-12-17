@@ -206,11 +206,11 @@ def reconcile_lifecycle_statuses(
     status_observations: Iterable[Mapping[str, Any]],
     results: Iterable[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
-    """Apply only supported lifecycle transitions; conflicts stay unresolved."""
+    """Apply only supported lifecycle transitions; every rejection is recorded."""
     final_results = {
-        _clean(result.get("fixture_id"))
+        _clean(result.get("fixture_id")): result
         for result in results
-        if _final_score(result)
+        if _clean(result.get("fixture_id")) and _final_score(result)
     }
     observed: dict[str, list[dict[str, str]]] = {}
     for row in status_observations:
@@ -229,19 +229,29 @@ def reconcile_lifecycle_statuses(
     for fixture in fixtures:
         row = {str(key): str(value or "") for key, value in fixture.items()}
         fixture_id = _clean(row.get("fixture_id"))
-        if fixture_id in final_results and _clean(row.get("status")).casefold() != "completed":
-            decision = validate_status_transition(row.get("status"), "completed")
-            if decision["valid"]:
+        current = _clean(row.get("status"))
+        current_normalized = normalize_lifecycle_status(current)
+
+        result = final_results.get(fixture_id) if fixture_id else None
+        if result is not None and current_normalized != "COMPLETED":
+            if current_normalized in {"UNKNOWN", "SCHEDULED"}:
                 changes.append({
                     "fixture_id": fixture_id,
-                    "previous_status": row.get("status", ""),
-                    "new_status": "completed",
+                    "previous_status": current,
+                    "new_status": "COMPLETED",
                     "reason": "FINAL_RESULT",
                 })
                 row["status"] = "completed"
                 row["record_hash"] = ""
-                updated.append(row)
-                continue
+            else:
+                unresolved.append({
+                    "fixture_id": fixture_id,
+                    "reason": "TERMINAL_STATUS_DISAGREES_WITH_FINAL_RESULT",
+                    "observed": current,
+                })
+            updated.append(row)
+            continue
+
         candidates = observed.get(fixture_id, [])
         grounded = [
             item for item in candidates
@@ -250,33 +260,54 @@ def reconcile_lifecycle_statuses(
         if not grounded:
             updated.append(row)
             continue
-        distinct = {normalize_lifecycle_status(item["status"]) for item in grounded}
+        distinct = {
+            (
+                normalize_lifecycle_status(item["status"]),
+                _clean(item["status"]).casefold()
+                if normalize_lifecycle_status(item["status"]) == "UNKNOWN"
+                else "",
+            )
+            for item in grounded
+        }
         if len(distinct) > 1:
             unresolved.append({
                 "fixture_id": fixture_id,
                 "reason": "CONFLICTING_LIFECYCLE_OBSERVATIONS",
-                "observed": ",".join(sorted(distinct)),
+                "observed": ",".join(sorted(item["status"] for item in grounded)),
             })
             updated.append(row)
             continue
         candidate = grounded[0]
-        decision = validate_status_transition(
-            row.get("status"), candidate["status"], has_evidence=True
-        )
+        normalized = normalize_lifecycle_status(candidate["status"])
+        if normalized == "UNKNOWN":
+            raw = _clean(candidate["status"])
+            unresolved.append({
+                "fixture_id": fixture_id,
+                "reason": (
+                    "UNKNOWN_LIFECYCLE_OBSERVATION"
+                    if raw.casefold() in {"", "unknown"}
+                    else "UNRECOGNIZED_LIFECYCLE_STATUS"
+                ),
+                "observed": raw,
+            })
+            updated.append(row)
+            continue
+        decision = validate_status_transition(current, candidate["status"], has_evidence=True)
         if decision["valid"]:
             changes.append({
                 "fixture_id": fixture_id,
-                "previous_status": row.get("status", ""),
-                "new_status": normalize_lifecycle_status(candidate["status"]),
+                "previous_status": current,
+                "new_status": normalized,
                 "reason": "GROUNDED_OBSERVATION",
             })
-            row["status"] = normalize_lifecycle_status(candidate["status"])
+            row["status"] = normalized
             row["record_hash"] = ""
-        elif decision["exceptional"]:
+        else:
             unresolved.append({
                 "fixture_id": fixture_id,
                 "reason": str(decision["reason"]),
                 "observed": candidate["status"],
+                "exceptional": str(bool(decision["exceptional"])).lower(),
             })
         updated.append(row)
     return {

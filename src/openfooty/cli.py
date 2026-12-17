@@ -19,6 +19,91 @@ def _derive_performance(store, catalogue) -> dict[str, list[dict[str, str]]]:
     return derived
 
 
+def _recovery_observations(store, fixtures):
+    from .completion_queue import load_team_aliases, map_external_observations
+    from .observation_contract import observations_from_ledger
+
+    ledger = store.read("source_observations")
+    wide = observations_from_ledger(ledger)
+    mapped, _, stats = map_external_observations(
+        store,
+        fixtures,
+        wide,
+        aliases=load_team_aliases(),
+        max_date_shift_days=0,
+    )
+    publication_states: dict[str, str] = {}
+    lifecycle_observations: list[dict[str, str]] = []
+    for row in mapped:
+        fixture_id = row.get("entity_key", "")
+        field = row.get("field_name", "")
+        if not fixture_id:
+            continue
+        if field == "kickoff_utc":
+            publication_states[fixture_id] = "OFFICIAL_TIME_PUBLISHED_UNPROMOTED"
+        elif field == "kickoff_time_local":
+            publication_states.setdefault(
+                fixture_id, "OFFICIAL_TIME_PUBLISHED_UNPROMOTED"
+            )
+        elif field == "kickoff_date":
+            publication_states.setdefault(fixture_id, "OFFICIAL_DATE_ONLY")
+        elif field == "status":
+            lifecycle_observations.append({
+                "fixture_id": fixture_id,
+                "observed_value": row.get("observed_value", ""),
+                "source_id": row.get("source_id", ""),
+                "source_url": row.get("source_url", ""),
+                "retrieved_at_utc": row.get("retrieved_at_utc", ""),
+            })
+    return publication_states, lifecycle_observations, stats
+
+def _wide_observations(store):
+    from .observation_contract import observations_from_ledger
+
+    return observations_from_ledger(store.read("source_observations"))
+
+def _unmatched_observations(store, fixtures):
+    from .completion_queue import load_team_aliases, map_external_observations
+
+    unmatched: list[dict[str, str]] = []
+    map_external_observations(
+        store,
+        fixtures,
+        _wide_observations(store),
+        aliases=load_team_aliases(),
+        max_date_shift_days=0,
+        unmatched_out=unmatched,
+    )
+    return unmatched
+
+
+def _official_source_context(config_path, data_dir):
+    covered: set[str] = set()
+    windows: dict[str, int] = {}
+    authorizations: dict[str, str] = {}
+    official_source_ids: set[str] = set()
+    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    for source in config.get("sources", []):
+        competition = str(source.get("competition_id") or "")
+        if not competition:
+            continue
+        covered.add(competition)
+        official_source_ids.add(str(source.get("source_id") or ""))
+        windows[competition] = int(source.get("publication_lag_days") or 14)
+        authorizations[competition] = str(
+            source.get("automation_authorization") or "LICENSE_REVIEW_REQUIRED"
+        )
+    statuses: dict[str, str] = {}
+    report_path = Path(data_dir) / "official_schedule_collection.json"
+    if report_path.exists():
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        for source in report.get("sources", []):
+            competition = str(source.get("competition_id") or "")
+            if competition:
+                statuses[competition] = str(source.get("source_status") or "")
+    return covered, windows, statuses, authorizations, official_source_ids
+
+
 def _write_audit(store, catalogue, data_dir: str) -> dict:
     from .audit import audit_collection
 
@@ -313,6 +398,23 @@ def main() -> None:
     recovery_diagnostics_parser.add_argument("--data-dir", default="data/processed")
     recovery_diagnostics_parser.add_argument("--output", default="data/processed")
     recovery_diagnostics_parser.add_argument("--require-venue", action="store_true")
+
+    identity_review_parser = subparsers.add_parser(
+        "identity-review",
+        help="Build read-only identity dispositions for provider observations",
+    )
+    identity_review_parser.add_argument("--data-dir", default="data/processed")
+    identity_review_parser.add_argument("--output", default="data/processed")
+
+    kickoff_audit_parser = subparsers.add_parser(
+        "kickoff-publication-audit",
+        help="Classify every missing kickoff clock by publication and identity cause",
+    )
+    kickoff_audit_parser.add_argument("--data-dir", default="data/processed")
+    kickoff_audit_parser.add_argument("--output", default="data/processed")
+    kickoff_audit_parser.add_argument(
+        "--config", default="config/official_competition_sources.json"
+    )
 
     collect_official_schedules_parser = subparsers.add_parser(
         "collect-official-schedules",
@@ -1344,54 +1446,191 @@ def main() -> None:
         from .fixture_status_reconciliation import reconcile_lifecycle_statuses
         from .kickoff_clock_recovery import recover_kickoff_clocks
         from .past_fixture_reconciliation import reconcile_past_fixtures
-        from .prediction_readiness_diagnostics import diagnose_prediction_readiness
-
-        store = CsvStore(args.data_dir)
-        fixtures = store.read("fixtures")
-        results = store.read("results")
-        clock = recover_kickoff_clocks(fixtures)
-        past = reconcile_past_fixtures(fixtures, results)
-        lifecycle = reconcile_lifecycle_statuses(fixtures, [])
-        readiness = diagnose_prediction_readiness(
-            fixtures,
-            provenance_rows=store.read("fixture_field_provenance"),
-            require_venue=args.require_venue,
+        from .prediction_readiness_diagnostics import (
+            diagnose_prediction_readiness,
+            history_feature_counts,
         )
+
         output = Path(args.output)
-        output.mkdir(parents=True, exist_ok=True)
-        payloads = {
-            "kickoff_clock_recovery.json": clock,
-            "past_fixture_reconciliation.json": past,
-            "fixture_status_reconciliation.json": lifecycle,
-            "prediction_readiness_diagnostics.json": readiness,
-        }
-        for name, payload in payloads.items():
-            (output / name).write_text(
-                json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        try:
+            store = CsvStore(args.data_dir)
+            fixtures = store.read("fixtures")
+            results = store.read("results")
+            publication_states, lifecycle_observations, mapping = _recovery_observations(
+                store, fixtures
             )
-        print(json.dumps({
-            "kickoff": clock["summary"],
-            "past": past["summary"],
-            "lifecycle": lifecycle["summary"],
-            "readiness": readiness["summary"],
-        }, sort_keys=True))
+            clock = recover_kickoff_clocks(
+                fixtures, publication_states=publication_states
+            )
+            past = reconcile_past_fixtures(fixtures, results)
+            lifecycle = reconcile_lifecycle_statuses(
+                fixtures, lifecycle_observations, results
+            )
+            readiness = diagnose_prediction_readiness(
+                fixtures,
+                history_features=history_feature_counts(fixtures, results),
+                require_history=True,
+                provenance_rows=store.read("fixture_field_provenance"),
+                require_venue=args.require_venue,
+            )
+            payloads = {
+                "kickoff_clock_recovery.json": clock,
+                "past_fixture_reconciliation.json": past,
+                "fixture_status_reconciliation.json": lifecycle,
+                "prediction_readiness_diagnostics.json": readiness,
+            }
+            output.mkdir(parents=True, exist_ok=True)
+            for name, payload in payloads.items():
+                (output / name).write_text(
+                    json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+            print(json.dumps({
+                "kickoff": clock["summary"],
+                "past": past["summary"],
+                "lifecycle": lifecycle["summary"],
+                "readiness": readiness["summary"],
+                "observation_mapping": mapping,
+            }, sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "recovery-diagnostics-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "data_dir": str(args.data_dir),
+            }
+            (output / "recovery_diagnostics_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "identity-review":
+        from .completion_queue import load_team_aliases
+        from .csv_store import CsvStore
+        from .identity_review import build_identity_review
+
+        output = Path(args.output)
+        try:
+            store = CsvStore(args.data_dir)
+            report = build_identity_review(
+                store.read("fixtures"),
+                store.read("teams"),
+                _unmatched_observations(store, store.read("fixtures")),
+                aliases=load_team_aliases(),
+            )
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "identity_review.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "identity-review-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "data_dir": str(args.data_dir),
+            }
+            (output / "identity_review_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "kickoff-publication-audit":
+        from .completion_queue import load_team_aliases
+        from .csv_store import CsvStore
+        from .identity_review import build_identity_review
+        from .kickoff_publication_audit import build_kickoff_publication_audit
+
+        output = Path(args.output)
+        try:
+            store = CsvStore(args.data_dir)
+            fixtures = store.read("fixtures")
+            publication_states, _, mapping = _recovery_observations(store, fixtures)
+            identity = build_identity_review(
+                fixtures,
+                store.read("teams"),
+                _unmatched_observations(store, fixtures),
+                aliases=load_team_aliases(),
+            )
+            (
+                covered,
+                windows,
+                statuses,
+                authorizations,
+                official_source_ids,
+            ) = _official_source_context(args.config, args.data_dir)
+            official_observations = [
+                row
+                for row in _wide_observations(store)
+                if row.get("source_id") in official_source_ids
+            ]
+            audit = build_kickoff_publication_audit(
+                fixtures,
+                publication_states=publication_states,
+                identity_events=identity["events"],
+                observations=official_observations,
+                teams=store.read("teams"),
+                source_statuses=statuses,
+                covered_competitions=covered,
+                publication_windows=windows,
+            )
+            audit["observation_mapping"] = mapping
+            audit["source_authorization"] = authorizations
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "kickoff_publication_audit.json").write_text(
+                json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(audit["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "kickoff-publication-audit-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "data_dir": str(args.data_dir),
+            }
+            (output / "kickoff_publication_audit_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
     elif args.command == "collect-official-schedules":
         from .csv_store import CsvStore
         from .official_schedule_collection import collect_official_schedules
 
-        report = collect_official_schedules(
-            args.config,
-            CsvStore(args.data_dir),
-            raw_dir=args.raw_dir,
-            output_dir=args.output,
-            source_ids=args.source,
-            dry_run=args.dry_run,
-        )
-        print(json.dumps(report, sort_keys=True))
-        if args.require_all_sources and (
-            report["summary"]["sources_unavailable"]
-            or report["summary"]["fixtures_seen"] == 0
-        ):
+        try:
+            report = collect_official_schedules(
+                args.config,
+                CsvStore(args.data_dir),
+                raw_dir=args.raw_dir,
+                output_dir=args.output,
+                source_ids=args.source,
+                dry_run=args.dry_run,
+            )
+            print(json.dumps(report, sort_keys=True))
+            if args.require_all_sources and (
+                report["summary"]["sources_unavailable"]
+                or report["summary"]["fixtures_seen"] == 0
+            ):
+                sys.exit(1)
+        except Exception as error:
+            output = Path(args.output)
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "official-schedule-collection-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "config": str(args.config),
+            }
+            (output / "official_schedule_collection_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
             sys.exit(1)
     elif args.command == "backfill-field-provenance":
         from .csv_store import CsvStore

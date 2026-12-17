@@ -231,7 +231,13 @@ jobs:
         run: |
           openfooty recovery-diagnostics \
             --data-dir data/processed \
-            --output data/processed
+            --output data/processed || true
+          openfooty identity-review \
+            --data-dir data/processed \
+            --output data/processed || true
+          openfooty kickoff-publication-audit \
+            --data-dir data/processed \
+            --output data/processed || true
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           from pathlib import Path
@@ -243,6 +249,20 @@ jobs:
               print(f"- Blocked: {report['summary']['blocked']}")
               for blocker, count in report["summary"]["primary_blockers"].items():
                   print(f"- {blocker}: {count}")
+          identity_path = Path("data/processed/identity_review.json")
+          if identity_path.exists():
+              identity = json.loads(identity_path.read_text())
+              print("### Unmatched observation identity review")
+              for disposition, count in identity["summary"].items():
+                  if disposition not in {"source_events", "field_observations"}:
+                      print(f"- {disposition}: {count}")
+          publication_path = Path("data/processed/kickoff_publication_audit.json")
+          if publication_path.exists():
+              publication = json.loads(publication_path.read_text())
+              print("### Kickoff publication audit")
+              for classification, count in publication["summary"].items():
+                  if classification != "fixtures_missing_clock":
+                      print(f"- {classification}: {count}")
           PY
 
       - name: Rebuild derived standings and team performance
