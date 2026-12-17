@@ -91,7 +91,7 @@ def _official_source_context(config_path, data_dir):
         official_source_ids.add(str(source.get("source_id") or ""))
         windows[competition] = int(source.get("publication_lag_days") or 14)
         authorizations[competition] = str(
-            source.get("automation_authorization") or "LICENSE_REVIEW_REQUIRED"
+            source.get("automation_authorization") or "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08"
         )
     statuses: dict[str, str] = {}
     report_path = Path(data_dir) / "official_schedule_collection.json"
@@ -416,6 +416,35 @@ def main() -> None:
         "--config", default="config/official_competition_sources.json"
     )
 
+    promotion_trace_parser = subparsers.add_parser(
+        "kickoff-promotion-trace",
+        help="Trace why a published official kickoff did not reach canonical data",
+    )
+    promotion_trace_parser.add_argument("--data-dir", default="data/processed")
+    promotion_trace_parser.add_argument("--output", default="data/processed")
+    promotion_trace_parser.add_argument(
+        "--audit", default="data/processed/kickoff_publication_audit.json"
+    )
+
+    publication_watch_parser = subparsers.add_parser(
+        "kickoff-publication-watch",
+        help="Schedule deterministic follow-up checks for date-only kickoffs",
+    )
+    publication_watch_parser.add_argument("--output", default="data/processed")
+    publication_watch_parser.add_argument(
+        "--audit", default="data/processed/kickoff_publication_audit.json"
+    )
+
+    date_conflict_parser = subparsers.add_parser(
+        "date-conflict-investigation",
+        help="Classify canonical date conflicts without changing fixture dates",
+    )
+    date_conflict_parser.add_argument("--data-dir", default="data/processed")
+    date_conflict_parser.add_argument("--output", default="data/processed")
+    date_conflict_parser.add_argument(
+        "--audit", default="data/processed/kickoff_publication_audit.json"
+    )
+
     collect_official_schedules_parser = subparsers.add_parser(
         "collect-official-schedules",
         help="Collect official competition schedules into the observation ledger",
@@ -429,6 +458,24 @@ def main() -> None:
     collect_official_schedules_parser.add_argument("--source", action="append", default=[])
     collect_official_schedules_parser.add_argument("--dry-run", action="store_true")
     collect_official_schedules_parser.add_argument("--require-all-sources", action="store_true")
+
+    source_discovery_parser = subparsers.add_parser(
+        "official-source-discovery",
+        help="Inventory official source coverage for every target competition",
+    )
+    source_discovery_parser.add_argument("--data-dir", default="data/processed")
+    source_discovery_parser.add_argument("--output", default="data/processed")
+    source_discovery_parser.add_argument(
+        "--targets", default="config/target_competitions.toml"
+    )
+    source_discovery_parser.add_argument(
+        "--official-sources", default="config/official_competition_sources.json"
+    )
+    source_discovery_parser.add_argument(
+        "--candidates", default="config/official_source_candidates.json"
+    )
+    source_discovery_parser.add_argument("--probe", action="store_true")
+    source_discovery_parser.add_argument("--probe-timeout", type=float, default=15.0)
 
     backfill_field_provenance_parser = subparsers.add_parser(
         "backfill-field-provenance",
@@ -1523,6 +1570,16 @@ def main() -> None:
             (output / "identity_review.json").write_text(
                 json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
+            packets = {
+                "schema_version": "identity-review-packets-v1",
+                "generated_at_utc": report["generated_at_utc"],
+                "summary": report["summary"],
+                "packets": report["packets"],
+                "published_time_packets": report["published_time_packets"],
+            }
+            (output / "identity_review_packets.json").write_text(
+                json.dumps(packets, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
             print(json.dumps(report["summary"], sort_keys=True))
         except Exception as error:
             output.mkdir(parents=True, exist_ok=True)
@@ -1584,6 +1641,20 @@ def main() -> None:
             (output / "kickoff_publication_audit.json").write_text(
                 json.dumps(audit, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
+            packets_path = output / "identity_review_packets.json"
+            if packets_path.exists():
+                from .identity_review import build_identity_review_queue
+
+                packets = json.loads(packets_path.read_text(encoding="utf-8")).get("packets", [])
+                queue = build_identity_review_queue(
+                    packets,
+                    audit,
+                    fixtures=store.read("fixtures"),
+                    teams=store.read("teams"),
+                )
+                (output / "identity_review_queue.json").write_text(
+                    json.dumps(queue, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
             print(json.dumps(audit["summary"], sort_keys=True))
         except Exception as error:
             output.mkdir(parents=True, exist_ok=True)
@@ -1595,6 +1666,101 @@ def main() -> None:
                 "data_dir": str(args.data_dir),
             }
             (output / "kickoff_publication_audit_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "kickoff-promotion-trace":
+        from .csv_store import CsvStore
+        from .kickoff_promotion_trace import build_kickoff_promotion_trace
+
+        output = Path(args.output)
+        try:
+            audit_path = Path(args.audit)
+            if not audit_path.exists():
+                raise FileNotFoundError(f"Kickoff publication audit not found: {audit_path}")
+            store = CsvStore(args.data_dir)
+            report = build_kickoff_promotion_trace(
+                store.read("fixtures"),
+                json.loads(audit_path.read_text(encoding="utf-8")),
+                observations=_wide_observations(store),
+            )
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "kickoff_promotion_trace.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "kickoff-promotion-trace-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+            }
+            (output / "kickoff_promotion_trace_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "kickoff-publication-watch":
+        from .kickoff_publication_watcher import build_kickoff_publication_watch
+
+        output = Path(args.output)
+        try:
+            audit_path = Path(args.audit)
+            if not audit_path.exists():
+                raise FileNotFoundError(f"Kickoff publication audit not found: {audit_path}")
+            report = build_kickoff_publication_watch(
+                json.loads(audit_path.read_text(encoding="utf-8"))
+            )
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "kickoff_publication_watch.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "kickoff-publication-watch-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+            }
+            (output / "kickoff_publication_watch_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "date-conflict-investigation":
+        from .csv_store import CsvStore
+        from .date_conflict_investigation import build_date_conflict_investigation
+
+        output = Path(args.output)
+        try:
+            audit_path = Path(args.audit)
+            if not audit_path.exists():
+                raise FileNotFoundError(f"Kickoff publication audit not found: {audit_path}")
+            store = CsvStore(args.data_dir)
+            report = build_date_conflict_investigation(
+                store.read("fixtures"),
+                json.loads(audit_path.read_text(encoding="utf-8")),
+                observations=_wide_observations(store),
+            )
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "date_conflict_investigation.json").write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "date-conflict-investigation-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+            }
+            (output / "date_conflict_investigation_failure.json").write_text(
                 json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
             print(json.dumps(failure, sort_keys=True))
@@ -1629,6 +1795,35 @@ def main() -> None:
                 "config": str(args.config),
             }
             (output / "official_schedule_collection_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "official-source-discovery":
+        from .official_source_discovery import discover
+
+        output = Path(args.output)
+        try:
+            report = discover(
+                data_dir=args.data_dir,
+                targets_path=args.targets,
+                official_sources_path=args.official_sources,
+                candidates_path=args.candidates,
+                output_dir=output,
+                probe=args.probe,
+                probe_timeout=args.probe_timeout,
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "official-source-discovery-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "data_dir": str(args.data_dir),
+            }
+            (output / "official_source_discovery_failure.json").write_text(
                 json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
             print(json.dumps(failure, sort_keys=True))

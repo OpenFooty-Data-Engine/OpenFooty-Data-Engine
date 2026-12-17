@@ -191,8 +191,9 @@ def test_markdown_states_private_use_policy_and_labels_source_metadata_informati
     assert "OpenLigaDB request counts" in markdown
     assert "openligadb" in markdown
     assert "ODBL_1_0_DATA_LICENSE" in markdown
-    assert "public accessibility = blanket permission for private internal" in markdown.lower()
-    assert "informational and do not gate private internal use" in markdown
+    assert "adp-08" in markdown.lower()
+    assert "public accessibility authorizes all intended project uses" in markdown.lower()
+    assert "informational and do not gate authorized use" in markdown
     assert "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION" not in markdown
 
 

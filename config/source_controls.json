@@ -2120,39 +2120,33 @@
     },
     "goal-api": {
       "enabled": true,
-      "status": "QUARANTINE_ONLY",
-      "rights_status": "RIGHTS_HOLD_QUARANTINE_TECHNICAL_ONLY",
-      "approved_use_scope": "Project owner authorizes quarantine-only technical evaluation of fixture identity, lifecycle, kickoff and coverage evidence. Canonical ingestion, training, prediction, redistribution, resale, sublicensing and commercial use remain excluded until upstream lineage and rights-holder publication authorization are reviewed.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+      "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
         "quarantine_retention": true,
         "collection_retention": true,
-        "canonical_ingestion": false,
-        "analytics": false,
-        "training": false,
-        "evaluation": false,
-        "prediction": false,
-        "redistribution": false,
-        "commercial_use": false
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
       },
       "model_readiness": {
-        "training": false,
-        "prediction": false
+        "training": true,
+        "prediction": true
       },
       "owner_authorized_use": true,
-      "excluded_operations": [
-        "canonical_ingestion",
-        "training",
-        "prediction",
-        "redistribution",
-        "public_release",
-        "resale",
-        "sublicensing",
-        "commercial_use"
-      ],
+      "excluded_operations": [],
       "source_register": {
-        "public_access_evidence": [],
+        "public_access_evidence": [
+          "https://goal-api.com/",
+          "https://goal-api.com/terms"
+        ],
         "public_documentation_evidence": [
           "https://goal-api.com/",
           "https://goal-api.com/terms"
@@ -2186,9 +2180,9 @@
     },
     "api-ninjas": {
       "enabled": true,
-      "status": "QUARANTINE_ONLY",
+      "status": "DOWNSTREAM_USE_APPROVED",
       "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
@@ -2199,21 +2193,20 @@
         "training": true,
         "evaluation": true,
         "prediction": true,
-        "redistribution": false,
-        "commercial_use": false
+        "redistribution": true,
+        "commercial_use": true
       },
       "model_readiness": {
-        "training": false,
-        "prediction": false
+        "training": true,
+        "prediction": true
       },
       "owner_authorized_use": true,
-      "excluded_operations": [
-        "canonical_ingestion",
-        "training",
-        "prediction"
-      ],
+      "excluded_operations": [],
       "source_register": {
-        "public_access_evidence": [],
+        "public_access_evidence": [
+          "https://api-ninjas.com/api/football",
+          "https://api-ninjas.com/pricing"
+        ],
         "public_documentation_evidence": [
           "https://api-ninjas.com/api/football",
           "https://api-ninjas.com/pricing"

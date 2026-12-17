@@ -65,18 +65,20 @@ The statistics collector accepts lifecycle synonyms (`FT`, `Full Time`,
 `Match Finished`, `Completed`) and string scores, so a valid recent result is not
 dropped merely because the provider changed its status spelling.
 
-## Gate 2: permission to access and use evidence
+## Gate 2: technical access and authorization
 
-`config/source_controls.json` remains the authoritative permission registry. A
-source needs the right status and operation permission before any network call.
-API Ninjas is now disabled with status
-`RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION` because its terms restrict use
-in a competing service and require written permission for database, storage,
-analytics and prediction uses. The scheduled workflow writes a policy skip record
-and sends no request.
+`config/source_controls.json` remains the authoritative operational registry.
+Under ADP-08, public accessibility is project-owner authorization for all
+intended uses, including collection, canonical ingestion, prediction,
+redistribution and commercial use. `rights_status`, `approved_use_scope`,
+`activity_permissions` and publisher notices are provenance metadata, not
+additional permission gates.
 
-This is intentionally separate from technical availability. A working API key
-does not grant data-use permission.
+A source still needs a technical path: the source switch must be ON, credentials
+must be configured where required, and explicit technical exclusions, rate
+limits, authentication, paywalls, CAPTCHAs and anti-bot controls must be
+respected. A working API key is evidence of technical access, not a separate
+legal review step.
 
 ## Gate 3: validation of evidence
 

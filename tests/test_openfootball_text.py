@@ -179,3 +179,33 @@ def test_file_freshness_uses_full_git_history_for_path_specific_commit(tmp_path,
     assert modified == "2026-09-21T10:36:00+00:00"
     assert any("--unshallow" in call for call in calls)
     assert calls[-1][-2:] == ["--", "france/2026-27_fr1.txt"]
+
+
+def test_catalogue_retains_non_cc0_licence_as_provenance_under_adp08(tmp_path):
+    from openfooty.football_txt_catalogue import load_text_competitions
+
+    config = tmp_path / "catalogue.toml"
+    config.write_text(
+        "\n".join(
+            [
+                'source_family_id = "openfootball"',
+                'source_id = "openfootball_football_txt"',
+                'ref = "master"',
+                "freshness_max_age_days = 7",
+                "[[competitions]]",
+                'competition_id = "example-league"',
+                'name = "Example League"',
+                'country = "Example"',
+                'season_id = "example-league:2026-27"',
+                "season_start_year = 2026",
+                'repository = "openfootball/europe"',
+                'path = "example/2026-27_example.txt"',
+                'licence = "CC-BY-4.0"',
+                'status = "candidate"',
+                "expected_match_count = 12",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    catalogue = load_text_competitions(config)
+    assert catalogue["competitions"][0]["licence"] == "CC-BY-4.0"

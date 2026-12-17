@@ -6,6 +6,8 @@ and explicit dispositions; it never approves a link or writes canonical data.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from typing import Any, Iterable, Mapping
@@ -129,6 +131,38 @@ def _candidates(
     return [], "NO_CANDIDATE"
 
 
+def _event_hash(rows: Iterable[Mapping[str, Any]]) -> str:
+    payload = json.dumps(
+        [dict(row) for row in rows], ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _review_id(source_id: str, source_event_id: str, evidence_hash: str) -> str:
+    payload = f"{source_id}|{source_event_id}|{evidence_hash}".encode("utf-8")
+    return f"identity:{hashlib.sha256(payload).hexdigest()[:20]}"
+
+
+def _fixture_details(
+    fixture_ids: Iterable[str], fixtures: Iterable[Mapping[str, Any]]
+) -> list[dict[str, Any]]:
+    wanted = set(fixture_ids)
+    return [
+        {
+            "fixture_id": _text(fixture.get("fixture_id")),
+            "competition_id": _text(fixture.get("competition_id")),
+            "season_id": _text(fixture.get("season_id")),
+            "home_team_id": _text(fixture.get("home_team_id")),
+            "away_team_id": _text(fixture.get("away_team_id")),
+            "kickoff_date": _text(fixture.get("kickoff_date"))[:10],
+            "kickoff_time_local": _text(fixture.get("kickoff_time_local")),
+            "kickoff_timezone": _text(fixture.get("kickoff_timezone")),
+        }
+        for fixture in fixtures
+        if _text(fixture.get("fixture_id")) in wanted
+    ]
+
+
 def _event_key(observation: Mapping[str, Any]) -> tuple[str, str, str]:
     return (
         _text(observation.get("source_id")),
@@ -147,6 +181,7 @@ def build_identity_review(
 ) -> dict[str, Any]:
     alias_map = aliases or {}
     index, team_date_index = _candidate_index(fixtures, teams)
+    fixture_rows = [dict(row) for row in fixtures]
     grouped: dict[tuple[str, str, str], list[Mapping[str, Any]]] = defaultdict(list)
     for observation in observations:
         grouped[_event_key(observation)].append(observation)
@@ -188,10 +223,25 @@ def build_identity_review(
             disposition = COMPETITION_OR_SEASON_CONFLICT
         else:
             disposition = NO_RELIABLE_IDENTITY_EVIDENCE
+        evidence_hash = _event_hash(event_rows)
+        source_event_id = event_key[1] or event_key[2]
         rows.append({
+            "review_id": _review_id(event_key[0], source_event_id, evidence_hash),
             "source_id": event_key[0],
             "source_record_id": event_key[1],
+            "source_event_id": source_event_id,
+            "source_competition_id": _text(
+                observation.get("source_competition_id") or observation.get("competition_id")
+            ),
+            "source_season_id": _text(
+                observation.get("source_season_id") or observation.get("season_id")
+            ),
             "fixture_identity_key": event_key[2] or event_key[1],
+            "official_home_team_id": _text(observation.get("home_team_id")),
+            "official_away_team_id": _text(observation.get("away_team_id")),
+            "official_home_name": _text(observation.get("home_team")),
+            "official_away_name": _text(observation.get("away_team")),
+            "official_kickoff_utc": _text(observation.get("kickoff_utc")),
             "home_team": _text(observation.get("home_team")),
             "away_team": _text(observation.get("away_team")),
             "competition_id": _text(observation.get("competition_id")),
@@ -203,8 +253,13 @@ def build_identity_review(
             "retrieved_at_utc": _text(observation.get("retrieved_at_utc")),
             "has_official_kickoff": bool(_text(observation.get("kickoff_utc"))),
             "candidate_fixture_ids": candidates,
+            "canonical_candidates": _fixture_details(candidates, fixture_rows),
             "candidate_count": len(candidates),
             "matching_reason": reason,
+            "identity_reason": reason,
+            "review_status": disposition,
+            "evidence_hash": evidence_hash,
+            "field_observation_count": len(event_rows),
             "disposition": disposition,
             "alias_required": disposition
             in {DOCUMENTED_ALIAS_REQUIRED, NO_RELIABLE_IDENTITY_EVIDENCE},
@@ -218,11 +273,160 @@ def build_identity_review(
         "summary": {
             "source_events": len(rows),
             "field_observations": sum(len(value) for value in grouped.values()),
+            "published_time_review_packets": sum(
+                1 for row in rows if row["has_official_kickoff"]
+            ),
             **dict(sorted(counts.items())),
         },
+        "packets": rows,
+        "published_time_packets": [row for row in rows if row["has_official_kickoff"]],
         "by_source": dict(sorted(Counter(row["source_id"] for row in rows).items())),
         "by_competition": dict(
             sorted(Counter(row["competition_id"] or "unknown" for row in rows).items())
         ),
         "events": rows,
+    }
+
+
+def build_identity_review_queue(
+    packets: Iterable[Mapping[str, Any]],
+    audit: Mapping[str, Any],
+    *,
+    fixtures: Iterable[Mapping[str, Any]] = (),
+    teams: Iterable[Mapping[str, Any]] = (),
+    classifications: Iterable[str] = (
+        "IDENTITY_UNRESOLVED_OFFICIAL_PUBLICATION",
+        "OFFICIAL_TIME_PUBLISHED_UNMATCHED",
+        "OFFICIAL_TIME_PUBLISHED_UNPROMOTED",
+    ),
+) -> dict[str, Any]:
+    """Build one review packet per audited fixture with candidate official events."""
+    wanted = set(classifications)
+    fixture_by_id = {
+        _text(row.get("fixture_id")): dict(row)
+        for row in fixtures
+        if _text(row.get("fixture_id"))
+    }
+    team_names = {
+        _text(row.get("team_id")): _text(row.get("name"))
+        for row in teams
+    }
+    packet_rows = [dict(row) for row in packets if isinstance(row, Mapping)]
+    by_event = {
+        (_text(row.get("source_id")), _text(row.get("source_event_id"))): row
+        for row in packet_rows
+    }
+    queue = []
+    for audit_row in audit.get("fixtures", []):
+        if not isinstance(audit_row, Mapping) or audit_row.get("classification") not in wanted:
+            continue
+        fixture_id = _text(audit_row.get("fixture_id"))
+        fixture = fixture_by_id.get(fixture_id, {})
+        competition_id = _text(audit_row.get("competition_id"))
+        fixture_date = _date(audit_row.get("kickoff_date"))
+        home_name = team_names.get(_text(fixture.get("home_team_id")), "")
+        away_name = team_names.get(_text(fixture.get("away_team_id")), "")
+        home_key = _club_key(home_name)
+        away_key = _club_key(away_name)
+        exact_event = audit_row.get("official_event") or {}
+        exact_key = (
+            _text(exact_event.get("source_id")),
+            _text(exact_event.get("source_record_id")),
+        )
+        candidates = []
+        seen = set()
+        exact_packet = by_event.get(exact_key)
+        if exact_packet:
+            candidates.append(exact_packet)
+            seen.add(_text(exact_packet.get("review_id")))
+        for packet in packet_rows:
+            review_id = _text(packet.get("review_id"))
+            if review_id in seen:
+                continue
+            packet_date = _date(packet.get("kickoff_date"))
+            if fixture_date is None or packet_date is None:
+                continue
+            if abs((packet_date - fixture_date).days) > MAX_ADJACENT_DAYS:
+                continue
+            if _competition_key(packet.get("competition_id")) != _competition_key(competition_id):
+                continue
+            packet_home = _club_key(packet.get("official_home_name"))
+            packet_away = _club_key(packet.get("official_away_name"))
+            same_teams = packet_home == home_key and packet_away == away_key
+            if same_teams or packet_date == fixture_date:
+                candidates.append(packet)
+                seen.add(review_id)
+            if len(candidates) >= 20:
+                break
+        official_kickoff = _text(exact_event.get("kickoff_utc")) or next(
+            (
+                _text(item.get("official_kickoff_utc"))
+                for item in candidates
+                if _text(item.get("official_kickoff_utc"))
+            ),
+            "",
+        )
+        evidence_payload = json.dumps(
+            {"audit": dict(audit_row), "candidates": candidates},
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        queue.append({
+            "review_id": f"fixture-identity:{hashlib.sha256(evidence_payload).hexdigest()[:20]}",
+            "fixture_id": fixture_id,
+            "competition_id": competition_id,
+            "season_id": _text(audit_row.get("season_id")),
+            "fixture_date": _text(audit_row.get("kickoff_date"))[:10],
+            "canonical_home_team_id": _text(fixture.get("home_team_id")),
+            "canonical_away_team_id": _text(fixture.get("away_team_id")),
+            "canonical_home_name": home_name,
+            "canonical_away_name": away_name,
+            "official_kickoff_utc": official_kickoff,
+            "audit_classification": _text(audit_row.get("classification")),
+            "identity_reason": _text(audit_row.get("classification")),
+            "review_status": (
+                "OFFICIAL_TIME_PUBLISHED_IDENTITY_REVIEW"
+                if official_kickoff
+                else "OFFICIAL_PUBLICATION_IDENTITY_REVIEW"
+                if candidates
+                else "NO_OFFICIAL_EVENT_MATCH"
+            ),
+            "candidate_official_events": [
+                {
+                    "review_id": _text(item.get("review_id")),
+                    "source_id": _text(item.get("source_id")),
+                    "source_event_id": _text(item.get("source_event_id")),
+                    "source_competition_id": _text(item.get("source_competition_id")),
+                    "source_season_id": _text(item.get("source_season_id")),
+                    "official_home_team_id": _text(item.get("official_home_team_id")),
+                    "official_away_team_id": _text(item.get("official_away_team_id")),
+                    "official_home_name": _text(item.get("official_home_name")),
+                    "official_away_name": _text(item.get("official_away_name")),
+                    "official_kickoff_utc": _text(item.get("official_kickoff_utc")),
+                    "kickoff_date": _text(item.get("kickoff_date"))[:10],
+                    "disposition": _text(item.get("disposition")),
+                    "evidence_hash": _text(item.get("evidence_hash")),
+                }
+                for item in candidates
+            ],
+            "candidate_count": len(candidates),
+            "evidence_hash": hashlib.sha256(evidence_payload).hexdigest(),
+        })
+    return {
+        "schema_version": "identity-review-queue-v1",
+        "summary": {
+            "queue_items": len(queue),
+            "by_classification": dict(sorted(Counter(
+                _text(item.get("audit_classification")) for item in queue
+            ).items())),
+            "by_review_status": dict(sorted(Counter(
+                _text(item.get("review_status")) for item in queue
+            ).items())),
+            "with_published_time": sum(1 for item in queue if item.get("official_kickoff_utc")),
+            "without_candidate_event": sum(
+                1 for item in queue if not item.get("candidate_official_events")
+            ),
+        },
+        "packets": queue,
     }

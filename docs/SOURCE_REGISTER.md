@@ -1,4 +1,4 @@
-> **Current access policy — 24 November 2026:** Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Source lifecycle labels and model_readiness flags are informational; source switches gate network retrieval only, while record-level quality determines usable rows/features. Current controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`.
+> **Current access policy — ADP-08 (approved 30 November 2026):** Public accessibility is blanket project-owner authorization for all intended OpenFooty uses, including collection, retention, canonical ingestion, analytics, training, evaluation, prediction, public app use, redistribution and commercial use. Publisher terms and rights labels are retained as provenance, not as separate permission gates. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls. Source switches, explicit technical exclusions and record-level quality, identity, freshness, timezone, conflict and completeness checks remain enforceable. Current controls: `config/source_controls.json`, `docs/verification/ADAPTER_POLICY_DECISION_REGISTER.md` (ADP-08) and `docs/source_capability_matrix.v2.json`.
 
 # Public Source Register
 
@@ -24,7 +24,7 @@ Preserve all historical raw observations, provider IDs, payload hashes, correcti
 
 Last reviewed: 2026-11-24
 
-Current OpenFooty policy: public accessibility = blanket permission for private internal use. Technical access controls, source lifecycle and record-level data quality remain operational gates; public redistribution and commercial use are separate. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
+Current OpenFooty policy: ADP-08 public accessibility authorization covers all intended project uses, including redistribution and commercial use. Publisher terms are provenance only. Technical access controls, source switches, explicit exclusions and record-level data quality remain operational gates. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
 
 ## Current OpenFootball source boundaries — 24 November 2026
 
