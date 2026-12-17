@@ -136,12 +136,15 @@ jobs:
         if: steps.free_tier_artifact.outputs.downloaded == 'true'
         run: |
           openfooty ingest-observations             --input quarantine-inputs/football-data-observations.json             --source-id football-data-org             --data-dir data/processed             --output data/processed
-      - name: Fetch football-data.org historical matches
+      - name: Fetch football-data.org past and upcoming matches
         continue-on-error: true
         env:
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
         run: |
-          openfooty fetch-football-data-history --days 60 --output quarantine-inputs/football-data-history
+          openfooty fetch-football-data-history \
+            --days 60 \
+            --days-ahead 45 \
+            --output quarantine-inputs/football-data-history
       - name: Extract football-data.org historical observations
         if: hashFiles('quarantine-inputs/football-data-history/*.raw') != ''
         run: |

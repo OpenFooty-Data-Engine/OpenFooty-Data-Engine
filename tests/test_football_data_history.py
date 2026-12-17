@@ -2,7 +2,11 @@ import io
 import json
 from datetime import date
 
-from openfooty.football_data_history import date_windows, fetch_football_data_history
+from openfooty.football_data_history import (
+    date_windows,
+    fetch_football_data_history,
+    future_date_windows,
+)
 
 
 class _Response(io.BytesIO):
@@ -29,6 +33,32 @@ def test_date_windows_are_bounded():
         (date(2026, 12, 4), date(2026, 12, 11)),
         (date(2026, 12, 12), date(2026, 12, 16)),
     ]
+
+
+def test_future_date_windows_cover_upcoming_fixtures():
+    windows = future_date_windows(20, today=date(2026, 12, 16))
+
+    assert windows == [
+        (date(2026, 12, 16), date(2026, 12, 23)),
+        (date(2026, 12, 24), date(2026, 12, 31)),
+        (date(2027, 1, 1), date(2027, 1, 5)),
+    ]
+
+
+def test_history_fetch_can_request_upcoming_matches(tmp_path):
+    report = fetch_football_data_history(
+        tmp_path,
+        days=0,
+        days_ahead=7,
+        today=date(2026, 12, 16),
+        token="token",
+        opener=_opener({"matches": [{"id": 1, "utcDate": "2026-12-20T15:00:00Z"}]}),
+        sleep=lambda _: None,
+    )
+
+    assert report["windows"] == 2
+    assert report["future_windows"] == 1
+    assert report["future_matches"] == 1
 
 
 def test_history_fetch_writes_grounded_raw_windows(tmp_path):

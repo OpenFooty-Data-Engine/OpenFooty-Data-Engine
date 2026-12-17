@@ -302,6 +302,7 @@ def main() -> None:
         help="Fetch bounded recent football-data.org matches for kickoff-clock completion",
     )
     fetch_football_data_history_parser.add_argument("--days", type=int, default=60)
+    fetch_football_data_history_parser.add_argument("--days-ahead", type=int, default=0)
     fetch_football_data_history_parser.add_argument("--output", required=True)
 
     extract_football_data_parser = subparsers.add_parser(
@@ -1301,7 +1302,12 @@ def main() -> None:
     elif args.command == "fetch-football-data-history":
         from .football_data_history import fetch_football_data_history
 
-        print(json.dumps(fetch_football_data_history(args.output, days=args.days), sort_keys=True))
+        print(json.dumps(
+            fetch_football_data_history(
+                args.output, days=args.days, days_ahead=args.days_ahead
+            ),
+            sort_keys=True,
+        ))
     elif args.command == "extract-football-data-observations":
         from .football_data_observations import write_football_data_observations
 
