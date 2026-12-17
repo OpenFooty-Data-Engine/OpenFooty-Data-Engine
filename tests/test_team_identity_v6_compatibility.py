@@ -82,7 +82,7 @@ def _parse(team_name: str = "North City FC") -> dict[str, list[dict[str, str]]]:
 def test_schema_v7_preserves_the_frozen_v6_identity_headers():
     # Schema v7 is additive: it adds the completion_candidates overlay but
     # leaves every v6 dataset's columns and order untouched.
-    assert SCHEMA_VERSION == "7"
+    assert SCHEMA_VERSION == "8"
     for dataset, expected in V6_IDENTITY_COLUMNS.items():
         assert SCHEMAS[dataset] == expected
     assert "completion_candidates" in SCHEMAS

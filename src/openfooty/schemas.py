@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "7"
+SCHEMA_VERSION = "8"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -40,6 +40,12 @@ SCHEMAS = {
     ),
     "match_statistics": ("fixture_id", "team_id", "statistic", "value", "unit", *COMMON_PROVENANCE),
     "source_observations": ("observation_id", "dataset", "entity_key", "field_name", "observed_value", "observed_at_utc", *COMMON_PROVENANCE),
+    "fixture_field_provenance": (
+        "fixture_id", "field_name", "field_value_hash", "source_id", "source_url",
+        "source_record_id", "evidence_observation_id", "promotion_id", "authority_class",
+        "verified_at_utc", "valid_from_utc", "valid_to_utc", "provenance_status",
+        "record_hash",
+    ),
     "collection_runs": ("run_id", "mode", "source_id", "competition_id", "dataset", "started_at_utc", "finished_at_utc", "status", "records_seen", "records_written", "error_summary"),
     # Provider-native compatibility export; collected fields are also flattened into shared source_observations.
     "provider_match_observations": (

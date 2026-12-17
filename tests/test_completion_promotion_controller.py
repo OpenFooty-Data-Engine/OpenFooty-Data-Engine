@@ -85,6 +85,14 @@ def test_promotable_candidate_updates_one_row_and_records_audit(tmp_path):
     assert ledger[0]["observed_value"] == "Europe/London"
     assert ledger[0]["source_id"] == "completion-evidence"
     assert ledger[0]["source_url"] == "https://www.premierleague.com/news/1"
+    provenance = store.read("fixture_field_provenance")
+    assert len(provenance) == 1
+    assert provenance[0]["field_name"] == "kickoff_timezone"
+    assert provenance[0]["field_value_hash"] == __import__("hashlib").sha256(
+        b"Europe/London"
+    ).hexdigest()
+    assert provenance[0]["evidence_observation_id"] == ledger[0]["observation_id"]
+    assert provenance[0]["provenance_status"] == "VERIFIED"
     row = store.read("fixtures")[0]
     assert row["kickoff_timezone"] == "Europe/London"
     assert row["source_url"] == "https://github.com/openfootball"

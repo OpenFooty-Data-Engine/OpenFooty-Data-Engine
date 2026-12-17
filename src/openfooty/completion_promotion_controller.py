@@ -324,9 +324,26 @@ def apply_completion_promotion(
         if str(item.get("observation_id") or "") != observation["observation_id"]
     ]
     observations.append(observation)
+
+    from .field_provenance import AUTHORITY_COMPLETION_EVIDENCE, record_promotion_provenance
+
+    provenance = record_promotion_provenance(
+        store.read("fixture_field_provenance"),
+        fixture_id=entity_key,
+        field_name=field_name,
+        value=proposed,
+        source_id=str(candidate.get("source_id") or "completion-evidence"),
+        source_url=str(candidate.get("source_url") or ""),
+        source_record_id=str(candidate.get("source_record_id") or promotion_id),
+        evidence_observation_id=observation["observation_id"],
+        promotion_id=promotion_id,
+        authority_class=str(candidate.get("authority_class") or AUTHORITY_COMPLETION_EVIDENCE),
+        verified_at_utc=_iso(_utc(now_utc)),
+    )
     store.write_many_atomic({
         dataset: replacement,
         "source_observations": observations,
+        "fixture_field_provenance": provenance,
     })
 
     audit = {
@@ -404,7 +421,17 @@ def rollback_completion_promotion(
     updated[column] = str(audit.get("before_value") or "")
     if "record_hash" in updated:
         updated.pop("record_hash")
-    store.write_many_atomic({dataset: [updated if item is row else item for item in rows]})
+    from .field_provenance import supersede_promotion_provenance
+
+    provenance = supersede_promotion_provenance(
+        store.read("fixture_field_provenance"),
+        promotion_id=str(audit.get("promotion_id") or ""),
+        valid_to_utc=_iso(_utc(now_utc)),
+    )
+    store.write_many_atomic({
+        dataset: [updated if item is row else item for item in rows],
+        "fixture_field_provenance": provenance,
+    })
     rollback = {
         "schema_version": PROMOTION_CONTROLLER_VERSION,
         "status": "ROLLED_BACK",
