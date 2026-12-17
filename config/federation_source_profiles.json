@@ -99,6 +99,106 @@
           "url": "https://www.bundesliga.com/en/bundesliga/matchday",
           "parser": "embedded_json",
           "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/15",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/16",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/17",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/18",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/19",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/20",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/21",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/22",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/23",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/24",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/25",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/26",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/27",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/28",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/29",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/30",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/31",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/32",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/33",
+          "parser": "embedded_json",
+          "parser_config": {}
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/34",
+          "parser": "embedded_json",
+          "parser_config": {}
         }
       ],
       "field_map": {
@@ -111,7 +211,7 @@
         "venue": "venue.name"
       },
       "request_budget": {
-        "max_requests": 8,
+        "max_requests": 30,
         "max_bytes": 8000000,
         "retries": 2
       },
@@ -126,7 +226,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday; collection writes observations only until full-season coverage is reviewed."
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday and matchdays 15-34; collection writes observations only until full-season coverage is reviewed."
       ]
     },
     {
@@ -169,7 +269,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday; collection writes observations only until full-season coverage is reviewed."
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday and matchdays 15-34; collection writes observations only until full-season coverage is reviewed."
       ]
     },
     {
