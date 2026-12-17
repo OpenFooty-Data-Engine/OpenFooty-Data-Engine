@@ -13,7 +13,7 @@ def _run(monkeypatch, argv):
     cli.main()
 
 
-def _queue(path, *, state="MISSING", entity_key="f1", field_name="venue"):
+def _queue(path, *, state="MISSING", entity_key="f1", field_name="venue", evidence=None):
     payload = {
         "queue_version": "completion-queue-v1",
         "current_season": "2026-27",
@@ -27,6 +27,7 @@ def _queue(path, *, state="MISSING", entity_key="f1", field_name="venue"):
             "competition_id": "eng-pl",
             "season_id": "eng-pl:2026-27",
             "source_id": "",
+            "evidence": evidence or [],
         }],
     }
     path.write_text(json.dumps(payload), encoding="utf-8")
@@ -148,3 +149,43 @@ def test_validate_requires_adjudication_for_a_conflicting_queue_item(
     assert "CONTRADICTION_REQUIRES_ADJUDICATION" in (
         artifact["candidates"][0]["validator_reason"]
     )
+
+
+def test_validate_maps_supplied_evidence_ids_to_adjudication_sources(
+    monkeypatch, tmp_path, capsys,
+):
+    queue_path = _queue(
+        tmp_path / "queue.json", state="CONFLICTING", field_name="kickoff_utc",
+        evidence=[
+            {
+                "evidence_id": "ev_official",
+                "source_id": "premierleague-official",
+                "url": "https://footballapi.pulselive.com/football/fixtures?compSeasons=841",
+                "quote": '{"kickoff":{"millis":1797775200000,"label":"Sun 20 Dec 2026, 14:00 GMT"}}',
+            },
+            {
+                "evidence_id": "ev_openfootball",
+                "source_id": "openfootball",
+                "url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json",
+                "quote": '{"date":"2026-12-19","time":"15:00","team1":"Brighton & Hove Albion FC"}',
+            },
+        ],
+    )
+    candidates_path = tmp_path / "candidates.json"
+    candidates_path.write_text(json.dumps([_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-20T14:00:00Z",
+        source_url="https://footballapi.pulselive.com/football/fixtures?compSeasons=841",
+        quoted_evidence='{"kickoff":{"millis":1797775200000,"label":"Sun 20 Dec 2026, 14:00 GMT"}}',
+        adjudication={
+            "evidence_ids": ["ev_official", "ev_openfootball"],
+            "reason": "The organiser fixture list supersedes the pre-season draft.",
+        },
+    )]), encoding="utf-8")
+
+    _run(monkeypatch, [
+        "completion-validate", str(candidates_path),
+        "--queue", str(queue_path), "--output", str(tmp_path / "out"),
+    ])
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["outcomes"] == {"ACCEPT": 1}

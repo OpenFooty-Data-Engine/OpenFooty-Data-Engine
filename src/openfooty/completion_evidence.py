@@ -375,6 +375,27 @@ def _validate_result_status(value: str) -> list[str]:
     return []
 
 
+def resolve_adjudication_sources(
+    candidate: Mapping[str, Any], queue_item: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Map supplied evidence IDs to their URLs for engine re-validation."""
+    adjudication = candidate.get("adjudication")
+    if not isinstance(adjudication, Mapping) or adjudication.get("sources"):
+        return dict(candidate)
+    evidence_ids = adjudication.get("evidence_ids")
+    if not isinstance(evidence_ids, list):
+        return dict(candidate)
+    urls = {
+        str(row.get("evidence_id")): str(row.get("url") or "")
+        for row in (queue_item.get("evidence") or [])
+        if isinstance(row, Mapping) and row.get("evidence_id") and row.get("url")
+    }
+    sources = [urls[str(evidence_id)] for evidence_id in evidence_ids if str(evidence_id) in urls]
+    if len(sources) < 2:
+        return dict(candidate)
+    return {**candidate, "adjudication": {**adjudication, "sources": sources}}
+
+
 def _validate_adjudication(envelope: Mapping[str, Any]) -> list[str]:
     adjudication = envelope.get("adjudication")
     if not isinstance(adjudication, Mapping):

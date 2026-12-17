@@ -1073,7 +1073,11 @@ def main() -> None:
         from .completion_candidates import (
             append_candidates, build_candidate_record, write_candidate_artifact,
         )
-        from .completion_evidence import ValidationResult, validate_candidate
+        from .completion_evidence import (
+            ValidationResult,
+            resolve_adjudication_sources,
+            validate_candidate,
+        )
         from .csv_store import CsvStore
 
         if not args.queue:
@@ -1123,6 +1127,7 @@ def main() -> None:
                 )
                 records.append(build_candidate_record(raw, raw, result))
                 continue
+            raw = resolve_adjudication_sources(raw, queue_item)
             result = validate_candidate(
                 raw, contradicts_observation=identity in conflicts,
             )
