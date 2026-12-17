@@ -78,6 +78,13 @@ def test_promotable_candidate_updates_one_row_and_records_audit(tmp_path):
         now_utc="2026-12-16T09:05:00Z",
     )
     assert result["status"] == PROMOTED
+    ledger = store.read("source_observations")
+    assert len(ledger) == 1
+    assert ledger[0]["entity_key"] == "openfootball:fixture:1"
+    assert ledger[0]["field_name"] == "kickoff_timezone"
+    assert ledger[0]["observed_value"] == "Europe/London"
+    assert ledger[0]["source_id"] == "completion-evidence"
+    assert ledger[0]["source_url"] == "https://www.premierleague.com/news/1"
     row = store.read("fixtures")[0]
     assert row["kickoff_timezone"] == "Europe/London"
     assert row["source_url"] == "https://github.com/openfootball"
