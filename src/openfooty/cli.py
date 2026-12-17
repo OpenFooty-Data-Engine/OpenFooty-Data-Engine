@@ -123,6 +123,16 @@ def main() -> None:
     backfill_kickoff_parser.add_argument("--data-dir", default="data/processed")
     backfill_kickoff_parser.add_argument("--output", default="data/processed")
     backfill_kickoff_parser.add_argument("--dry-run", action="store_true")
+    backfill_kickoff_parser.add_argument(
+        "--adjudicate-date-conflicts",
+        action="store_true",
+        help="Correct a canonical date only when grounded providers agree on one UTC instant.",
+    )
+    backfill_kickoff_parser.add_argument(
+        "--allow-single-provider-date-correction",
+        action="store_true",
+        help="Allow a small correction from football-data.org alone when no second provider maps.",
+    )
     reconcile_status_parser.add_argument("--output", default="data/processed")
 
     api_parser = subparsers.add_parser(
@@ -286,6 +296,13 @@ def main() -> None:
     )
     promotion_rollback_parser.add_argument("audit")
     promotion_rollback_parser.add_argument("--data-dir", default="data/processed")
+
+    extract_football_data_parser = subparsers.add_parser(
+        "extract-football-data-observations",
+        help="Convert football-data.org raw qualification artifacts into observation records",
+    )
+    extract_football_data_parser.add_argument("--artifact", required=True)
+    extract_football_data_parser.add_argument("--output", required=True)
 
     ingest_parser = subparsers.add_parser(
         "ingest-observations",
@@ -747,7 +764,12 @@ def main() -> None:
         from .kickoff_time_backfill import backfill_kickoff_times, write_backfill_report
 
         store = CsvStore(args.data_dir)
-        report = backfill_kickoff_times(store, dry_run=args.dry_run)
+        report = backfill_kickoff_times(
+            store,
+            dry_run=args.dry_run,
+            adjudicate_date_conflicts=args.adjudicate_date_conflicts,
+            allow_single_provider_date_correction=args.allow_single_provider_date_correction,
+        )
         report_path = write_backfill_report(report, args.output)
         print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "derive-performance":
@@ -1264,6 +1286,11 @@ def main() -> None:
 
         result = rollback_completion_promotion(args.audit, CsvStore(args.data_dir))
         print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "extract-football-data-observations":
+        from .football_data_observations import write_football_data_observations
+
+        path, count = write_football_data_observations(args.artifact, args.output)
+        print(json.dumps({"status": "EXTRACTED", "records": count, "artifact": str(path)}))
     elif args.command == "ingest-observations":
         from .csv_store import CsvStore
         from .observation_ingestion import (

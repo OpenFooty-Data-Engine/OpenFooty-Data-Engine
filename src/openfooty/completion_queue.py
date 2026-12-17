@@ -329,8 +329,10 @@ def _adjacent_fixture_match(
     date_value: str,
     home: str,
     away: str,
+    *,
+    max_days: int = 1,
 ) -> str | None:
-    """Return a unique fixture one day either side of the provider date."""
+    """Return a unique fixture within the provider date window."""
     try:
         provider_date = date.fromisoformat(date_value)
     except ValueError:
@@ -341,7 +343,7 @@ def _adjacent_fixture_match(
             delta = abs((date.fromisoformat(fixture_date) - provider_date).days)
         except ValueError:
             continue
-        if delta == 1:
+        if 0 < delta <= max_days:
             candidates.append(fixture_id)
     return candidates[0] if len(candidates) == 1 else None
 
@@ -352,6 +354,7 @@ def _map_external_observations(
     observations: Iterable[Mapping[str, Any]],
     *,
     aliases: Mapping[str, str],
+    max_date_shift_days: int = 1,
 ) -> tuple[list[dict[str, str]], dict[tuple[str, str, str], dict[str, set[str]]], dict[str, int]]:
     """Map provider observations onto canonical fixtures for investigation only.
 
@@ -395,7 +398,9 @@ def _map_external_observations(
         if fixture_id is None:
             fixture_id = without_competition.get((date_value, home, away))
         if fixture_id is None:
-            fixture_id = _adjacent_fixture_match(by_teams, date_value, home, away)
+            fixture_id = _adjacent_fixture_match(
+                by_teams, date_value, home, away, max_days=max_date_shift_days
+            )
             if fixture_id is not None:
                 stats["date_shifted"] += 1
         if fixture_id is None:
