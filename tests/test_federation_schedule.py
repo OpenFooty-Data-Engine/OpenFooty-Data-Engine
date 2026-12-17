@@ -207,6 +207,17 @@ def test_profile_registry_contains_all_fifteen_unadapted_sources():
     }
 
 
+def test_bundesliga_profile_covers_future_matchdays_within_budget():
+    profiles = load_profiles("config/federation_source_profiles.json")
+    profile = next(p for p in profiles if p.source_id == "bundesliga-official")
+    urls = [page["url"] for page in profile.pages]
+
+    assert len(urls) == len(set(urls))
+    assert "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/15" in urls
+    assert "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/34" in urls
+    assert profile.request_budget["max_requests"] >= len(urls)
+
+
 def test_qualification_records_identity_state_without_canonical_writes(tmp_path):
     body = json.dumps([{
         "id": "m1",
