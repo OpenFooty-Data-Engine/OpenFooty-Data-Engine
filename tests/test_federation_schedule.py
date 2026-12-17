@@ -193,7 +193,14 @@ def test_profile_registry_contains_all_fifteen_unadapted_sources():
         "fifa-world-cup-official",
         "caf-official",
     }
-    assert not any(profile.collection_enabled for profile in profiles)
+    enabled = {profile.source_id for profile in profiles if profile.collection_enabled}
+    assert enabled == {
+        "premierleague-official",
+        "bundesliga-official",
+        "bundesliga-2-official",
+        "spfl-official",
+        "tff-official",
+    }
 
 
 def test_qualification_records_identity_state_without_canonical_writes(tmp_path):
@@ -504,8 +511,8 @@ def test_json_field_map_supports_list_indexes_and_zero_scores():
     body = json.dumps({"content": [{
         "altIds": {"opta": "g2645195"},
         "teams": [
-            {"team": {"name": "Arsenal"}, "score": 3},
-            {"team": {"name": "Coventry City"}, "score": 0},
+            {"team": {"name": "Arsenal"}, "score": 3.0},
+            {"team": {"name": "Coventry City"}, "score": 0.0},
         ],
         "kickoff": {"millis": 1787338800000},
         "status": "C",

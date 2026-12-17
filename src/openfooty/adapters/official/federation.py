@@ -215,7 +215,10 @@ def _score(value: object) -> str:
             if key in value:
                 return _score(value[key])
         return ""
-    return "" if value in (None, "") else _text(value)
+    text = _text(value)
+    if re.fullmatch(r"\d+\.0+", text):
+        return text.split(".", 1)[0]
+    return text
 
 
 def _kickoff_candidates(item: Mapping[str, Any]) -> list[Any]:
