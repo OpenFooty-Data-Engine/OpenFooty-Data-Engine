@@ -240,3 +240,36 @@ def test_explicit_local_time_survives_utc_source_semantics():
     )
     assert observation["kickoff_utc"] == "2026-12-19T12:30:00Z"
     assert observation["kickoff_time_local"] == "12:30"
+
+
+def test_load_observation_records_reads_espn_fixture_report(tmp_path):
+    report = {
+        "source_id": "espn",
+        "generated_at_utc": "2026-12-09T04:58:54Z",
+        "fixtures": [{
+            "source_id": "espn",
+            "source_event_id": "401883120",
+            "competition_slug": "eng.1",
+            "season": 2026,
+            "home_team": "Arsenal",
+            "away_team": "Chelsea",
+            "kickoff_utc": "2026-12-20T15:00:00Z",
+            "venue": "Emirates Stadium",
+            "status": "scheduled",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261220",
+            "retrieved_at_utc": "2026-12-09T04:58:54Z",
+        }],
+    }
+    path = tmp_path / "espn_fixtures.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+    observations, failures = load_observation_records([path])
+    assert failures == []
+    assert len(observations) == 1
+    observation = observations[0]
+    assert observation["source_id"] == "espn"
+    assert observation["source_record_id"] == "401883120"
+    assert observation["competition_id"] == "eng.1"
+    assert observation["venue"] == "Emirates Stadium"
+    assert observation["status"] == "scheduled"
+    assert observation["kickoff_utc"] == "2026-12-20T15:00:00Z"
+    assert observation["source_url"].startswith("https://site.api.espn.com/")

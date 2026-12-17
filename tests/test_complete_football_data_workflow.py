@@ -33,3 +33,10 @@ def test_completion_workflow_discovers_evidence_then_uses_ungrounded_models():
     assert "build_grounded_investigator" not in text
     assert "require_supplied_evidence=True" in text
     assert "steps.evidence.outputs.path" in text
+
+
+def test_completion_workflow_ingests_retained_espn_quarantine_fixtures():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn" in text
+    assert "ingest espn espn" in text
+    assert "--observation-dir espn=quarantine-inputs/espn" in text

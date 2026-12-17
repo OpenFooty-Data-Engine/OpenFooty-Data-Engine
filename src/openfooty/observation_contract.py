@@ -377,6 +377,7 @@ def normalize_observation(
             record,
             "source_record_id",
             "provider_event_id",
+            "source_event_id",
             "provider_fixture_id",
             "provider_match_id",
             "match_id",
@@ -425,6 +426,7 @@ def normalize_observation(
         "target_competition",
         "target_competition_name",
         "competition_name",
+        "competition_slug",
         "competition",
         "league",
         "league_name",
@@ -669,6 +671,7 @@ def _records_from_payload(
                 "records",
                 "fixture_observations",
                 "fixture_statistics",
+                "fixtures",
                 "observations",
                 "matches",
                 "results",
@@ -686,6 +689,7 @@ def _records_from_payload(
     for key in (
         "fixture_observations",
         "fixture_statistics",
+        "fixtures",
         "observations",
         "records",
         "matches",
@@ -702,7 +706,7 @@ def _records_from_payload(
     for key, value in payload.items():
         if not isinstance(value, Mapping):
             continue
-        for nested_key in ("fixture_observations", "observations", "records", "matches"):
+        for nested_key in ("fixture_observations", "fixtures", "observations", "records", "matches"):
             rows = value.get(nested_key)
             if isinstance(rows, list):
                 for row in rows:
