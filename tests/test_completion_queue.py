@@ -121,6 +121,7 @@ def test_provider_utc_conflict_is_queued_as_the_canonical_local_clock(tmp_path):
     items = _items(build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z"))
     conflict = items[("fixtures", "f1", "kickoff_time_local")]
     assert conflict["state"] == "CONFLICTING"
+    assert conflict["current_value"] == "15:00"
     assert conflict["observed_values"] == ["14:00", "15:00"]
     assert conflict["source_id"] == "canonical,srcA"
     assert ("fixtures", "f1", "kickoff_utc") not in items

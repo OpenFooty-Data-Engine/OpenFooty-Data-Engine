@@ -286,6 +286,10 @@ def _conflict_items(
             entity_key,
             field_name,
             "CONFLICTING",
+            current_value=(
+                _canonical_field_value(group["fixture"], field_name)
+                if dataset == "fixtures" else ""
+            ),
             competition_id=",".join(sorted(group["competitions"])),
             season_id=",".join(sorted(group["seasons"])),
             source_id=",".join(sorted(group["sources"])),
