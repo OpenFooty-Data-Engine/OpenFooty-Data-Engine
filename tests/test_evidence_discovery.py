@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from openfooty.evidence_discovery import EvidenceDiscovery, discover_queue_paths
+from openfooty.evidence_discovery import EvidenceDiscovery, _discovered_order, discover_queue_paths
 from openfooty.evidence_sources import EvidenceSource, EvidenceSourceError, load_evidence_sources
 
 
@@ -68,6 +68,35 @@ def _item() -> dict:
         "kickoff_date": "2026-12-20",
         "observations": [],
     }
+
+
+def test_discovered_queue_keeps_critical_fields_ahead_of_optional_evidence():
+    today = "2026-12-13"
+    optional_with_evidence = {
+        "dataset": "fixtures", "entity_key": "f1", "field_name": "round",
+        "state": "CONFLICTING", "kickoff_date": "2026-12-20",
+        "evidence": [{"quote": "Matchday 14"}],
+    }
+    critical_without_evidence = {
+        "dataset": "fixtures", "entity_key": "f2", "field_name": "kickoff_time_local",
+        "state": "MISSING", "kickoff_date": "2026-12-20", "evidence": [],
+    }
+    ordered = sorted(
+        [optional_with_evidence, critical_without_evidence],
+        key=lambda item: _discovered_order(item, today),
+    )
+    assert ordered[0] is critical_without_evidence
+
+    critical_with_evidence = {
+        "dataset": "fixtures", "entity_key": "f3", "field_name": "kickoff_time_local",
+        "state": "MISSING", "kickoff_date": "2026-12-20",
+        "evidence": [{"quote": "Kick-off: 15:00"}],
+    }
+    ordered = sorted(
+        [critical_without_evidence, critical_with_evidence],
+        key=lambda item: _discovered_order(item, today),
+    )
+    assert ordered[0] is critical_with_evidence
 
 
 def test_discovery_finds_a_registered_page_and_extracts_quotable_evidence(tmp_path):
