@@ -75,6 +75,18 @@ def test_queue_classifies_missing_conflicting_and_local_inference_warnings(tmp_p
     assert conflict["source_id"] == "srcA,srcB"
 
 
+def test_prediction_critical_fields_are_investigated_before_optional_fields(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["kickoff_time_local"] = ""
+    store.write("fixtures", fixtures)
+
+    queue = build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z")
+    fields = [item["field_name"] for item in queue["items"] if item["entity_key"] == "f1"]
+
+    assert fields.index("kickoff_time_local") < fields.index("venue")
+
+
 def test_conflicting_field_is_not_also_queued_as_unverified(tmp_path):
     store = _store(tmp_path)
     store.write("source_observations", [
