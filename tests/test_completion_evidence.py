@@ -280,3 +280,26 @@ def test_rejects_the_local_clock_for_utc_kickoff_time():
     ))
     assert result.outcome == "REJECT"
     assert "UTC_TIME_MATCHES_SOURCE_LOCAL_TIME" in result.reasons
+
+
+def test_accepts_official_label_time_when_it_derives_the_utc_value():
+    quote = '{"kickoff":{"millis":1797775200000,"label":"Sun 20 Dec 2026, 14:00 GMT"}}'
+    result = validate_candidate(_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-20T14:00:00Z",
+        quoted_evidence=quote,
+        source_url="https://footballapi.pulselive.com/football/fixtures?compSeasons=841",
+    ))
+    assert result.outcome == "ACCEPT"
+
+
+def test_rejects_a_utc_value_that_contradicts_the_official_label_time():
+    quote = '{"kickoff":{"millis":1797775200000,"label":"Sun 20 Dec 2026, 14:00 GMT"}}'
+    result = validate_candidate(_candidate(
+        field_name="kickoff_utc",
+        proposed_value="2026-12-20T15:00:00Z",
+        quoted_evidence=quote,
+        source_url="https://footballapi.pulselive.com/football/fixtures?compSeasons=841",
+    ))
+    assert result.outcome == "REJECT"
+    assert "QUOTE_DOES_NOT_CONTAIN_VALUE" in result.reasons

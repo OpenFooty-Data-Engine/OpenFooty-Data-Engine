@@ -415,6 +415,70 @@ def test_discovery_reads_openfootball_feed_by_competition(tmp_path):
     assert enriched["evidence"][0]["quote"] in payload
 
 
+def test_discovery_reads_official_premier_league_fixture_feed(tmp_path):
+    feed = "https://footballapi.pulselive.com/football/fixtures?compSeasons=841&page=0&pageSize=400"
+    payload = json.dumps({
+        "pageInfo": {"page": 0, "numPages": 1, "pageSize": 400, "numEntries": 1},
+        "content": [{
+            "gameweek": {
+                "id": 19776.0,
+                "compSeason": {"label": "English Premier League Season 2026/2027", "id": 841.0},
+                "gameweek": 16.0,
+            },
+            "kickoff": {"millis": 1797775200000.0, "label": "Sun 20 Dec 2026, 14:00 GMT"},
+            "teams": [
+                {"team": {"name": "Brighton & Hove Albion", "id": 131.0}},
+                {"team": {"name": "Ipswich Town", "id": 8.0}},
+            ],
+            "ground": {"name": "American Express Stadium", "city": "Brighton"},
+            "status": "U",
+            "id": 129076.0,
+        }],
+    })
+
+    calls = []
+
+    def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
+        calls.append(request.full_url)
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    source = EvidenceSource(
+        source_id="premierleague-official",
+        name="Premier League official fixture API",
+        category="competition",
+        hosts=("footballapi.pulselive.com",),
+        base_url="https://footballapi.pulselive.com",
+        trusted_fields=("fixtures", "kickoff", "venue", "round", "status"),
+        authority=1.0,
+        independence_group="premierleague-official",
+        feed_competition_urls={"eng-pl": (feed,)},
+        robots_url="https://footballapi.pulselive.com/robots.txt",
+        request_budget=1,
+    )
+    item = {
+        "dataset": "fixtures", "entity_key": "f1", "field_name": "kickoff_utc",
+        "state": "CONFLICTING", "competition_id": "eng-pl",
+        "entity": {
+            "home_team": "Brighton & Hove Albion FC", "away_team": "Ipswich Town FC",
+            "kickoff_date": "2026-12-19",
+        },
+        "observations": [],
+    }
+    discovery = EvidenceDiscovery(
+        [source], tmp_path / "evidence", opener=opener,
+        robots_checker=lambda _url, _agent: True,
+    )
+    enriched = discovery.discover_item(item)
+    assert enriched["evidence_status"] == "FOUND"
+    evidence = enriched["evidence"][0]
+    assert evidence["source_id"] == "premierleague-official"
+    assert "Sun 20 Dec 2026, 14:00 GMT" in evidence["quote"]
+    assert evidence["quote"] in payload
+    assert calls == [feed]
+
+
 def test_discovery_investigates_the_nearest_future_fixture_first(tmp_path):
     from datetime import datetime, timezone
 
