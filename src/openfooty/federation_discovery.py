@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
-from .adapters.official.federation import _candidate_lists, _json_score
+from .adapters.official.federation import _candidate_lists, _flatten, _json_score
 
 SCHEMA_VERSION = "federation-discovery-v1"
 USER_AGENT = "OpenFooty-Data-Engine/1.0 (+https://github.com/OpenFooty-Data-Engine)"
@@ -249,19 +249,40 @@ def _json_ld_events(text: str) -> list[Mapping[str, Any]]:
     return events
 
 
+def _fixture_item_score(item: Mapping[str, Any]) -> int:
+    paths = " ".join(_flatten(item)).casefold()
+    has_home = "home" in paths
+    has_away = "away" in paths
+    has_team = any(term in paths for term in ("team", "club", "competitor"))
+    has_schedule = any(
+        term in paths
+        for term in ("kickoff", "startdate", "datetime", "date", "time", "status", "round", "matchday", "venue")
+    )
+    if has_home and has_away and has_schedule:
+        return 3
+    if has_home and has_away and has_team:
+        return 2
+    return 0
+
+
 def _fixture_records(body: Any) -> tuple[int, list[str], str]:
+    candidates = []
     if isinstance(body, list) and _json_score(body):
-        sample = [item for item in body[:20] if isinstance(item, Mapping)]
-        fields = sorted({str(key) for item in sample for key in item})
-        return len(body), fields, ""
-    candidates = _candidate_lists(body)
+        candidates.append((_json_score(body), "root", body))
+    candidates.extend(_candidate_lists(body))
     if not candidates:
         return 0, [], ""
     candidates.sort(key=lambda row: (-row[0], row[1]))
     score, path, items = candidates[0]
-    sample = [item for item in items[:20] if isinstance(item, Mapping)]
-    fields = sorted({str(key) for item in sample for key in item})
-    return len(items), fields, f"score={score};path={path}"
+    matched = [
+        item
+        for item in items[:50]
+        if isinstance(item, Mapping) and _fixture_item_score(item) >= 2
+    ]
+    if not matched:
+        return 0, [], f"score={score};path={path};fixture_fields=0"
+    fields = sorted({str(key) for item in matched for key in item})
+    return len(matched), fields, f"score={score};path={path}"
 
 
 def _embedded_bodies(page: _Page) -> list[tuple[str, Any]]:

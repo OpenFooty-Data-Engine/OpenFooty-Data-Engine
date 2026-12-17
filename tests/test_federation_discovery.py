@@ -189,3 +189,53 @@ def test_mines_javascript_bundle_for_public_endpoint():
         and endpoint["fixture_records"] == 2
         for endpoint in report["endpoints"]
     )
+
+
+def test_json_ld_organisation_is_not_fixture_evidence():
+    organisation = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SportsOrganization",
+                "name": "Wedstrijden",
+                "description": "Lokale speelschema en uitslagen",
+                "url": "https://federation.example/fixtures",
+            }
+        ],
+    }
+    html = (
+        "<html><body><script type='application/ld+json'>"
+        + json.dumps(organisation)
+        + "</script></body></html>"
+    )
+    opener = _opener({"https://federation.example/fixtures": (html, "text/html")})
+
+    report = discover_profile(_profile(), opener=opener)
+
+    assert report["initial_page"]["fixture_records"] == 0
+    assert report["state"] != EMBEDDED_SCHEDULE_DATA_FOUND
+
+
+def test_json_ld_sports_event_is_fixture_evidence():
+    event = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SportsEvent",
+                "homeTeam": {"name": "Home"},
+                "awayTeam": {"name": "Away"},
+                "startDate": "2026-12-20T15:00:00Z",
+            }
+        ],
+    }
+    html = (
+        "<html><body><script type='application/ld+json'>"
+        + json.dumps(event)
+        + "</script></body></html>"
+    )
+    opener = _opener({"https://federation.example/fixtures": (html, "text/html")})
+
+    report = discover_profile(_profile(), opener=opener)
+
+    assert report["initial_page"]["fixture_records"] == 1
+    assert report["state"] == EMBEDDED_SCHEDULE_DATA_FOUND
