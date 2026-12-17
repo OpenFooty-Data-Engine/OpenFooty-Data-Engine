@@ -193,18 +193,35 @@ def _statistics_cells(
     competition_id: str,
     fixtures: Iterable[Mapping[str, str]],
     statistics: Iterable[Mapping[str, str]],
+    *,
+    now: datetime,
+    freshness_days: int,
 ) -> list[dict[str, Any]]:
     fixture_ids = {
         _clean(row.get("fixture_id")) for row in fixtures if _clean(row.get("fixture_id"))
     }
     by_fixture: dict[str, set[str]] = defaultdict(set)
+    provenance_by_fixture: dict[str, int] = defaultdict(int)
+    fresh_by_fixture: dict[str, int] = defaultdict(int)
+    verified_by_fixture: dict[str, int] = defaultdict(int)
     for row in statistics:
         fixture_id = _clean(row.get("fixture_id"))
-        if fixture_id in fixture_ids:
-            by_fixture[fixture_id].add(_clean(row.get("statistic")))
+        if fixture_id not in fixture_ids:
+            continue
+        by_fixture[fixture_id].add(_clean(row.get("statistic")))
+        if _clean(row.get("source_url")):
+            provenance_by_fixture[fixture_id] += 1
+        age = _age_days(row.get("retrieved_at_utc"), now)
+        if age is not None and age <= freshness_days:
+            fresh_by_fixture[fixture_id] += 1
+        if _clean(row.get("record_hash")):
+            verified_by_fixture[fixture_id] += 1
     statistic_names = sorted({name for names in by_fixture.values() for name in names if name})
     total = len(fixture_ids)
     covered = len(by_fixture)
+    provenance = sum(1 for fixture_id in by_fixture if provenance_by_fixture[fixture_id])
+    fresh = sum(1 for fixture_id in by_fixture if fresh_by_fixture[fixture_id])
+    verified = sum(1 for fixture_id in by_fixture if verified_by_fixture[fixture_id])
     cells = [{
         "competition_id": competition_id,
         "dataset": "match_statistics",
@@ -212,8 +229,9 @@ def _statistics_cells(
         "rows": total,
         "present": covered,
         "missing": total - covered,
-        "with_source_url": covered,
-        "fresh": covered,
+        "with_source_url": provenance,
+        "fresh": fresh,
+        "verified": verified,
         "completeness": _ratio(covered, total),
         "status": _status(covered, total),
     }]
@@ -226,8 +244,18 @@ def _statistics_cells(
             "rows": total,
             "present": present,
             "missing": total - present,
-            "with_source_url": present,
-            "fresh": present,
+            "with_source_url": sum(
+                1 for fixture_id, names in by_fixture.items()
+                if name in names and provenance_by_fixture[fixture_id]
+            ),
+            "fresh": sum(
+                1 for fixture_id, names in by_fixture.items()
+                if name in names and fresh_by_fixture[fixture_id]
+            ),
+            "verified": sum(
+                1 for fixture_id, names in by_fixture.items()
+                if name in names and verified_by_fixture[fixture_id]
+            ),
             "completeness": _ratio(present, total),
             "status": _status(present, total),
         })
@@ -240,15 +268,17 @@ def _provider_cells(
     now: datetime,
     freshness_days: int,
 ) -> list[dict[str, Any]]:
-    grouped: dict[tuple[str, str, str], list[Mapping[str, str]]] = defaultdict(list)
+    grouped: dict[tuple[str, str, str, str, str], list[Mapping[str, str]]] = defaultdict(list)
     for row in observations:
         grouped[(
             _clean(row.get("source_id")) or "unknown",
+            _clean(row.get("competition_id")) or "unknown",
+            _clean(row.get("season_id")) or "unknown",
             _clean(row.get("dataset")) or "unknown",
             _clean(row.get("field_name")) or "unknown",
         )].append(row)
     cells = []
-    for (source_id, dataset, field_name), rows in sorted(grouped.items()):
+    for (source_id, competition_id, season_id, dataset, field_name), rows in sorted(grouped.items()):
         entities = {_clean(row.get("entity_key")) for row in rows if _clean(row.get("entity_key"))}
         latest = max(
             (_parse_utc(row.get("retrieved_at_utc")) for row in rows),
@@ -257,6 +287,8 @@ def _provider_cells(
         age = max(0, (now - latest).days) if latest is not None else None
         cells.append({
             "source_id": source_id,
+            "competition_id": competition_id,
+            "season_id": season_id,
             "dataset": dataset,
             "field_name": field_name,
             "observations": len(rows),
@@ -271,14 +303,29 @@ def _provider_cells(
     return cells
 
 
+def load_target_competition_ids(path: str | Path) -> list[str]:
+    import tomllib
+
+    payload = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    return [
+        _clean(item.get("competition_id"))
+        for item in payload.get("competitions", [])
+        if _clean(item.get("competition_id"))
+    ]
+
+
 def build_field_completeness(
     store: CsvStore,
     *,
     current_season: str = "2026-27",
     generated_at_utc: str | None = None,
     freshness_days: int = FRESHNESS_DAYS,
+    target_competitions: Iterable[str] | None = None,
+    target_seasons: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     now = _parse_utc(generated_at_utc) or datetime.now(timezone.utc)
+    if target_competitions is None and Path("config/target_competitions.toml").exists():
+        target_competitions = load_target_competition_ids("config/target_competitions.toml")
     aliases = set(CURRENT_SEASON_ALIASES) | {current_season}
     fixtures, results, season_ids = _current_rows(store, aliases)
     standings = [
@@ -297,11 +344,24 @@ def build_field_completeness(
     grouped = _rows_by_competition(fixtures, results, standings, performance)
     # Provider-only competition labels are not canonical identities. They stay in
     # the provider matrix instead of creating a denominator-less competition row.
+    configured_competitions = {
+        _clean(row.get("competition_id"))
+        for row in store.read("competitions")
+        if _clean(row.get("competition_id"))
+    }
+    target_ids = {
+        _clean(item) for item in (target_competitions or []) if _clean(item)
+    }
     competition_ids = {
         competition_id
-        for competition_id in grouped
+        for competition_id in set(grouped) | configured_competitions | target_ids
         if competition_id and competition_id != "unknown"
     }
+    configured_seasons = {
+        _clean(item) for item in (target_seasons or []) if _clean(item)
+    }
+    if not configured_seasons:
+        configured_seasons = season_ids or {current_season}
     cells: list[dict[str, Any]] = []
     for competition_id in sorted(competition_ids):
         dataset_rows = grouped.get(competition_id, {})
@@ -317,6 +377,8 @@ def build_field_completeness(
             competition_id,
             dataset_rows.get("fixtures", []),
             statistics,
+            now=now,
+            freshness_days=freshness_days,
         ))
 
     provider_cells = _provider_cells(
@@ -348,6 +410,11 @@ def build_field_completeness(
         "freshness_days": freshness_days,
         "summary": {
             "competitions": len(competition_ids),
+            "target_competitions": len(target_ids) if target_ids else len(competition_ids),
+            "target_seasons": sorted(configured_seasons),
+            "competitions_without_fixtures": sum(
+                1 for competition_id in competition_ids if not grouped.get(competition_id)
+            ),
             "current_season_fixtures": len(fixtures),
             "current_season_results": len(results),
             "field_cells": len(cells),

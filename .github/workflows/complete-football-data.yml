@@ -10,6 +10,10 @@ on:
         description: Maximum queue items to investigate in this run
         required: false
         default: "50"
+      discovery_max_items:
+        description: Maximum queue items to match against the source index (0 = all)
+        required: false
+        default: "0"
       max_requests:
         description: Maximum investigation requests in this run
         required: false
@@ -259,18 +263,32 @@ jobs:
       - name: Discover independent evidence for queued fields
         id: evidence
         env:
-          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '50' }}
+          COMPLETION_DISCOVERY_MAX_ITEMS: ${{ github.event.inputs.discovery_max_items || '0' }}
         run: |
           QUEUE_PATH="${{ steps.queue.outputs.path }}"
-          openfooty discover-evidence \
-            --queue "$QUEUE_PATH" \
-            --sources config/evidence_sources.json \
-            --max-items "$COMPLETION_MAX_ITEMS" \
-            --output data/processed \
+          args=(
+            --queue "$QUEUE_PATH"
+            --sources config/evidence_sources.json
+            --output data/processed
             --evidence-dir data/processed/evidence
+          )
+          if [ "$COMPLETION_DISCOVERY_MAX_ITEMS" != "0" ]; then
+            args+=(--max-items "$COMPLETION_DISCOVERY_MAX_ITEMS")
+          fi
+          openfooty discover-evidence "${args[@]}"
           EVIDENCE_QUEUE="$(ls -t data/processed/completion_queue_evidence_*.json | head -1)"
           echo "path=$EVIDENCE_QUEUE" >> "$GITHUB_OUTPUT"
           echo "Evidence queue: $EVIDENCE_QUEUE"
+          python - "$EVIDENCE_QUEUE" <<'PY'
+          import json, sys
+          from pathlib import Path
+          queue = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          summary = queue.get("discovery", {}).get("summary", {})
+          Path("data/processed/evidence_discovery_summary.json").write_text(
+              json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
 
       - name: Preflight Gemini completion configuration
         id: gemini_preflight
@@ -415,8 +433,11 @@ jobs:
           write_worker_artifacts(result, "data/processed")
           errors = list(result.get("errors") or [])
           error_counts = dict(sorted(Counter(str(row.get("error") or "unknown") for row in errors).items()))
+          discovery_summary = queue.get("discovery", {}).get("summary", {})
           diagnostics = {
               "summary": result["summary"],
+              "discovery_summary": discovery_summary,
+              "items_sent_to_gemini": result["summary"].get("processed"),
               "error_counts": error_counts,
               "errors": errors,
           }
@@ -569,6 +590,7 @@ jobs:
             data/processed/completion_candidates_*.json
             data/processed/completion_candidates.csv
             data/processed/completion_worker_errors.json
+            data/processed/evidence_discovery_summary.json
             data/processed/completion_ungrounded_probe.json
             data/processed/completion_report_*.json
             data/processed/completion_report_*.md

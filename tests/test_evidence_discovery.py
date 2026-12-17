@@ -514,3 +514,245 @@ def test_configured_feed_competition_keys_match_canonical_ids():
         )["competitions"]
     }
     assert configured <= canonical
+
+
+def _feed_source(feed: str, *, budget: int = 1) -> EvidenceSource:
+    return EvidenceSource(
+        source_id="openligadb",
+        name="OpenLigaDB",
+        category="public_dataset",
+        hosts=("api.openligadb.de",),
+        base_url="https://api.openligadb.de",
+        trusted_fields=("fixtures", "kickoff", "results", "round", "status"),
+        authority=0.8,
+        independence_group="openligadb",
+        feed_urls=(feed,),
+        feed_competitions=("de-bundesliga",),
+        robots_url="",
+        request_budget=budget,
+    )
+
+
+def _feed_item(home: str, away: str, date: str, key: str) -> dict:
+    return {
+        "dataset": "fixtures", "entity_key": key, "field_name": "kickoff_time_local",
+        "state": "MISSING", "competition_id": "de-bundesliga",
+        "entity": {"home_team": home, "away_team": away, "kickoff_date": date},
+        "observations": [],
+    }
+
+
+def test_queue_index_fetches_a_feed_once_for_all_matching_items(tmp_path):
+    feed = "https://api.openligadb.de/getmatchdata/bl1/2026/"
+    payload = json.dumps([
+        {
+            "matchID": 1,
+            "matchDateTime": "2027-03-20T15:30:00",
+            "matchDateTimeUTC": "2027-03-20T14:30:00Z",
+            "team1": {"teamName": "SC Freiburg"},
+            "team2": {"teamName": "SV 07 Elversberg"},
+        },
+        {
+            "matchID": 2,
+            "matchDateTime": "2027-03-21T17:30:00",
+            "matchDateTimeUTC": "2027-03-21T16:30:00Z",
+            "team1": {"teamName": "VfB Stuttgart"},
+            "team2": {"teamName": "FC Bayern München"},
+        },
+    ])
+    calls: list[str] = []
+
+    def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
+        calls.append(request.full_url)
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            _feed_item("SC Freiburg", "SV 07 Elversberg", "2027-03-20", "f1"),
+            _feed_item("VfB Stuttgart", "FC Bayern München", "2027-03-21", "f2"),
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [_feed_source(feed)], tmp_path / "evidence",
+        opener=opener, robots_checker=lambda _url, _agent: True,
+    )
+    result = discovery.discover_queue(queue)
+
+    assert calls == [feed]
+    assert [item["evidence_status"] for item in result["items"]] == ["FOUND", "FOUND"]
+    summary = result["discovery"]["summary"]
+    assert summary["queue_items_available"] == 2
+    assert summary["items_examined"] == 2
+    assert summary["items_with_evidence"] == 2
+    assert summary["items_unmatched_by_identity"] == 0
+    assert summary["items_with_no_published_evidence"] == 0
+    assert summary["items_eligible_for_gemini"] == 2
+    assert summary["source_requests_used"] == 1
+    assert result["discovery"]["source_index"]["events_indexed"] == 2
+
+
+def test_queue_index_fetches_each_shared_page_once(tmp_path):
+    sitemap = "https://www.premierleague.com/sitemap.xml"
+    arsenal_url = "https://www.premierleague.com/match/arsenal-chelsea-2026-12-20"
+    liverpool_url = "https://www.premierleague.com/match/liverpool-everton-2026-12-21"
+    pages = {
+        sitemap: (
+            "<urlset>"
+            f"<url><loc>{arsenal_url}</loc></url>"
+            f"<url><loc>{liverpool_url}</loc></url>"
+            "</urlset>"
+        ),
+        arsenal_url: "<html><body><p>Arsenal host Chelsea at Emirates Stadium on 2026-12-20.</p></body></html>",
+        liverpool_url: "<html><body><p>Liverpool host Everton at Anfield on 2026-12-21.</p></body></html>",
+    }
+    calls: list[str] = []
+
+    def opener(request, timeout=20):
+        calls.append(request.full_url)
+        return _opener(pages)(request, timeout=timeout)
+
+    source = EvidenceSource(
+        source_id="premierleague",
+        name="Premier League",
+        category="competition",
+        hosts=("www.premierleague.com",),
+        base_url="https://www.premierleague.com",
+        trusted_fields=("fixtures", "kickoff", "venue", "round", "status"),
+        authority=1.0,
+        independence_group="premierleague",
+        sitemap_urls=(sitemap,),
+        robots_url="",
+        request_budget=3,
+    )
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            {
+                **_item(), "entity_key": "f1",
+                "entity": {
+                    "home_team": "Arsenal", "away_team": "Chelsea",
+                    "kickoff_date": "2026-12-20",
+                },
+            },
+            {
+                **_item(), "entity_key": "f2",
+                "entity": {
+                    "home_team": "Liverpool", "away_team": "Everton",
+                    "kickoff_date": "2026-12-21",
+                },
+            },
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [source], tmp_path / "evidence",
+        opener=opener, robots_checker=lambda _url, _agent: True,
+    )
+    result = discovery.discover_queue(queue)
+
+    assert calls.count(sitemap) == 1
+    assert calls.count(arsenal_url) == 1
+    assert calls.count(liverpool_url) == 1
+    assert [item["evidence_status"] for item in result["items"]] == ["FOUND", "FOUND"]
+    summary = result["discovery"]["summary"]
+    assert summary["source_requests_used"] == 3
+    assert summary["items_with_evidence"] == 2
+    assert summary["items_unmatched_by_identity"] == 0
+    assert summary["items_eligible_for_gemini"] == 2
+    assert result["discovery"]["source_index"]["pages_indexed"] == 2
+
+
+def test_queue_index_examines_a_limited_batch_but_indexes_the_whole_queue(tmp_path):
+    feed = "https://api.openligadb.de/getmatchdata/bl1/2026/"
+    payload = json.dumps([
+        {
+            "matchID": 1,
+            "matchDateTimeUTC": "2027-03-20T14:30:00Z",
+            "team1": {"teamName": "SC Freiburg"},
+            "team2": {"teamName": "SV 07 Elversberg"},
+        },
+        {
+            "matchID": 2,
+            "matchDateTimeUTC": "2027-03-21T16:30:00Z",
+            "team1": {"teamName": "VfB Stuttgart"},
+            "team2": {"teamName": "FC Bayern München"},
+        },
+    ])
+
+    def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            _feed_item("SC Freiburg", "SV 07 Elversberg", "2027-03-20", "f1"),
+            _feed_item("VfB Stuttgart", "FC Bayern München", "2027-03-21", "f2"),
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [_feed_source(feed)], tmp_path / "evidence",
+        opener=opener, robots_checker=lambda _url, _agent: True,
+    )
+    result = discovery.discover_queue(queue, max_items=1)
+
+    summary = result["discovery"]["summary"]
+    assert summary["queue_items_available"] == 2
+    assert summary["items_examined"] == 1
+    assert summary["items_with_evidence"] == 1
+    assert summary["source_requests_used"] == 1
+    assert result["discovery"]["source_index"]["events_indexed"] == 2
+
+
+def test_queue_index_matches_4953_items_without_source_starvation(tmp_path):
+    from datetime import date, timedelta
+
+    feed = "https://api.openligadb.de/getmatchdata/bl1/2026/"
+    start = date(2027, 1, 1)
+    matches = []
+    items = []
+    for index in range(4953):
+        match_date = (start + timedelta(days=index)).isoformat()
+        home = f"Home Club {index}"
+        away = f"Away Club {index}"
+        matches.append({
+            "matchID": index + 1,
+            "matchDateTimeUTC": f"{match_date}T14:30:00Z",
+            "team1": {"teamName": home},
+            "team2": {"teamName": away},
+        })
+        items.append(_feed_item(home, away, match_date, f"f{index}"))
+    payload = json.dumps(matches)
+    calls: list[str] = []
+
+    def opener(request, timeout=20):
+        if request.full_url.endswith("/robots.txt"):
+            raise OSError("no robots.txt in this fixture")
+        calls.append(request.full_url)
+        return _Response(feed, payload.encode("utf-8"), "application/json")
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": items,
+    }
+    discovery = EvidenceDiscovery(
+        [_feed_source(feed)], tmp_path / "evidence",
+        opener=opener, robots_checker=lambda _url, _agent: True,
+    )
+    result = discovery.discover_queue(queue)
+
+    assert calls == [feed]
+    summary = result["discovery"]["summary"]
+    assert summary["queue_items_available"] == 4953
+    assert summary["items_examined"] == 4953
+    assert summary["items_with_evidence"] == 4953
+    assert summary["items_unmatched_by_identity"] == 0
+    assert summary["source_requests_used"] == 1
+    assert result["discovery"]["source_index"]["events_indexed"] == 4953

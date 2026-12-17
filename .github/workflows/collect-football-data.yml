@@ -158,6 +158,7 @@ jobs:
         run: |
           openfooty collect-official-schedules \
             --config config/official_competition_sources.json \
+            --federation-profiles config/federation_source_profiles.json \
             --data-dir data/processed \
             --raw-dir data/raw/official_schedules \
             --output data/processed \
