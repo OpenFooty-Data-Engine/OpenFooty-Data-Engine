@@ -494,9 +494,23 @@ def _map_external_observations(
     return mapped, values, stats
 
 
+_FIELD_INVESTIGATION_PRIORITY = {
+    "kickoff_time_local": 0,
+    "kickoff_utc": 0,
+    "status": 0,
+    "result_status": 0,
+    "home_score": 1,
+    "away_score": 1,
+    "half_time_home_score": 1,
+    "half_time_away_score": 1,
+    "round": 2,
+    "venue": 3,
+}
+
+
 def _investigation_order(
     item: Mapping[str, Any], today: str
-) -> tuple[int, int, str, str, str, str, str]:
+) -> tuple[int, int, int, str, str, str, str, str]:
     if item.get("state") == "CONFLICTING":
         priority = 0
     elif item.get("observations"):
@@ -509,9 +523,13 @@ def _investigation_order(
     # Future fixtures are the only ones whose completion can still be used for
     # a pre-kickoff prediction; past fixtures follow for historical backfill.
     future_rank = 0 if kickoff_date and kickoff_date >= today else 1
+    field_priority = _FIELD_INVESTIGATION_PRIORITY.get(
+        _clean(item.get("field_name")), 2
+    )
     return (
         future_rank,
         priority,
+        field_priority,
         _clean(item.get("dataset")),
         kickoff_date or "9999-12-31",
         _clean(item.get("entity_key")),
