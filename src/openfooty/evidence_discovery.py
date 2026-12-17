@@ -4,6 +4,10 @@ Models never supply URLs. This module finds pages from a registered source
 registry, fetches them under the existing robots-aware public extractor, keeps
 the raw response, and emits quotable passages. A model may only select one of
 those evidence IDs.
+
+Queue discovery builds a shared source index once per run, then matches every
+queue item locally against the indexed records. Source request budgets therefore
+bound source retrieval, not the number of queue items that can be examined.
 """
 
 from __future__ import annotations
@@ -13,7 +17,8 @@ import html
 import json
 import re
 from collections import Counter
-from datetime import date as date_type, datetime, timezone
+from dataclasses import dataclass
+from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlparse
@@ -34,7 +39,7 @@ from .website_extraction import (
     _read_robots,
 )
 
-DISCOVERY_VERSION = "evidence-discovery-v1"
+DISCOVERY_VERSION = "evidence-discovery-v2"
 _LOC = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.IGNORECASE | re.DOTALL)
 _RSS_LINK = re.compile(r"<link>\s*(https://[^<\s]+)\s*</link>", re.IGNORECASE)
 _RSS_HREF = re.compile(r"<link[^>]+href=[\"'](https://[^\"']+)[\"']", re.IGNORECASE)
@@ -60,6 +65,15 @@ _FIELD_KEYWORDS = {
 
 class EvidenceDiscoveryError(ValueError):
     """The discovery input or registry is invalid."""
+
+
+@dataclass
+class _IndexedPage:
+    source: EvidenceSource
+    url: str
+    result: Any
+    text: str
+    events: list[dict[str, Any]]
 
 
 def _clean(value: object) -> str:
@@ -316,10 +330,18 @@ class EvidenceDiscovery:
         }
         self._pages: dict[str, Any] = {}
         self._sitemap_cache: dict[str, dict[str, Any]] = {}
+        self._sitemap_buckets: dict[str, dict[str, Any]] = {}
         self._failures: list[dict[str, str]] = []
         self._requests: Counter[str] = Counter()
         self._pages_fetched = 0
         self._pages_failed = 0
+        self._index_pages: list[_IndexedPage] = []
+        self._index_pages_without_events: list[_IndexedPage] = []
+        self._index_events_by_date: dict[str, list[dict[str, Any]]] = {}
+        self._index_undated_events: list[dict[str, Any]] = []
+        self._index_all_events: list[dict[str, Any]] = []
+        self._index_urls: set[str] = set()
+        self._index_stats: dict[str, dict[str, Any]] = {}
 
     def _robots_allowed(self, url: str, user_agent: str) -> bool:
         if self._robots_checker is not None:
@@ -373,6 +395,26 @@ class EvidenceDiscovery:
             return ""
         return _visible_text(raw, result.content_type or "")
 
+    def _sitemap_url_buckets(self, source: EvidenceSource, cached: Mapping[str, Any]) -> dict[str, Any]:
+        buckets = self._sitemap_buckets.get(source.source_id)
+        if buckets is None:
+            by_date: dict[str, list[str]] = {}
+            undated: list[str] = []
+            for url in cached["urls"]:
+                dates = _url_dates(url.casefold())
+                if dates:
+                    for date in dates:
+                        by_date.setdefault(date, []).append(url)
+                else:
+                    undated.append(url)
+            buckets = {
+                "by_date": {date: tuple(dict.fromkeys(urls)) for date, urls in by_date.items()},
+                "undated": tuple(dict.fromkeys(undated)),
+            }
+            self._sitemap_buckets[source.source_id] = buckets
+        return buckets
+
+
     def _sitemap_candidates(self, source: EvidenceSource, item: Mapping[str, Any]) -> list[str]:
         cached = self._sitemap_cache.get(source.source_id)
         if cached is None:
@@ -392,7 +434,11 @@ class EvidenceDiscovery:
                 robots_checker=lambda url: self._robots_allowed(url, USER_AGENT),
                 max_bytes=SITEMAP_MAX_BYTES,
                 max_sitemaps=remaining,
-                fallback_paths=not source.sitemap_urls,
+                fallback_paths=(
+                    not source.sitemap_urls
+                    and not source.feed_urls
+                    and not source.feed_competition_urls
+                ),
                 now=self.now,
             )
             self._sitemap_cache[source.source_id] = cached
@@ -407,8 +453,11 @@ class EvidenceDiscovery:
         away = _slug(_entity_value(item, "away_team"))
         date = _entity_value(item, "kickoff_date")
         date_compact = date.replace("-", "")
+        buckets = self._sitemap_url_buckets(source, cached)
+        pool = list(buckets["by_date"].get(date, ())) if date else []
+        pool.extend(buckets["undated"][:50])
         candidates: list[str] = []
-        for url in cached["urls"]:
+        for url in dict.fromkeys(pool):
             lowered = url.casefold()
             url_dates = _url_dates(lowered)
             if date and url_dates and date not in url_dates:
@@ -416,7 +465,7 @@ class EvidenceDiscovery:
             has_home = bool(home) and home in lowered
             has_away = bool(away) and away in lowered
             has_date = bool(date) and (date in lowered or date_compact in lowered)
-            if (has_home and has_away) or ((has_home or has_away) and has_date):
+            if (has_home and has_away) or has_date:
                 candidates.append(url)
         return candidates
 
@@ -578,6 +627,408 @@ class EvidenceDiscovery:
                 })
         return rows
 
+    def _index_event(
+        self,
+        source: EvidenceSource,
+        url: str,
+        result: Any,
+        *,
+        home_team: str,
+        away_team: str,
+        kickoff: str = "",
+        competition_id: str = "",
+        native_id: str = "",
+        quote: str = "",
+    ) -> dict[str, Any] | None:
+        if not home_team or not away_team:
+            return None
+        return {
+            "source": source,
+            "url": url,
+            "result": result,
+            "home_team": home_team,
+            "away_team": away_team,
+            "kickoff": kickoff,
+            "kickoff_date": kickoff[:10] if kickoff else "",
+            "competition_id": competition_id,
+            "native_id": native_id,
+            "quote": quote,
+            "page": None,
+        }
+
+    def _index_payload_events(
+        self,
+        source: EvidenceSource,
+        url: str,
+        result: Any,
+        payload: Any,
+        raw_text: str,
+        *,
+        competition_id: str = "",
+    ) -> list[dict[str, Any]]:
+        matches = (
+            payload.get("matches") or payload.get("content")
+            if isinstance(payload, Mapping) else payload
+        )
+        if not isinstance(matches, list):
+            return []
+        rows: list[dict[str, Any]] = []
+        for match in matches:
+            if not isinstance(match, Mapping):
+                continue
+            home, away = _feed_pair(match)
+            event = self._index_event(
+                source,
+                url,
+                result,
+                home_team=home,
+                away_team=away,
+                kickoff=_feed_kickoff(match),
+                competition_id=(
+                    _clean(match.get("competition_id") or match.get("competitionId"))
+                    or competition_id
+                ),
+                native_id=_clean(
+                    match.get("matchID")
+                    or match.get("id")
+                    or match.get("fixture_id")
+                    or match.get("eventId")
+                ),
+                quote=_feed_quote(raw_text, match),
+            )
+            if event:
+                rows.append(event)
+        return rows
+
+    def _index_json_ld_events(
+        self, source: EvidenceSource, url: str, result: Any
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for block in result.json_ld or []:
+            candidates = block if isinstance(block, list) else [block]
+            for event in candidates:
+                if not isinstance(event, Mapping):
+                    continue
+                home = _feed_team_name(event.get("homeTeam"))
+                away = _feed_team_name(event.get("awayTeam"))
+                if not home or not away:
+                    continue
+                row = self._index_event(
+                    source,
+                    url,
+                    result,
+                    home_team=home,
+                    away_team=away,
+                    kickoff=_clean(event.get("startDate") or event.get("doorTime")),
+                    competition_id=(
+                        _clean(event.get("superEvent"))
+                        if isinstance(event.get("superEvent"), str) else ""
+                    ),
+                    native_id=_clean(event.get("@id") or event.get("url")),
+                )
+                if row:
+                    rows.append(row)
+        return rows
+
+    def _index_table_events(
+        self, source: EvidenceSource, url: str, result: Any
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for table in result.html_tables or []:
+            if len(table) < 2:
+                continue
+            header = [str(cell).casefold() for cell in table[0]]
+            for values in table[1:]:
+                if len(values) < 2:
+                    continue
+                cells = dict(zip(header, values))
+                home = next(
+                    (
+                        cells[key] for key in header
+                        if any(hint in key for hint in ("home", "local", "team1"))
+                    ),
+                    "",
+                )
+                away = next(
+                    (
+                        cells[key] for key in header
+                        if any(hint in key for hint in ("away", "visitor", "team2"))
+                    ),
+                    "",
+                )
+                date_value = next(
+                    (
+                        cells[key] for key in header
+                        if any(hint in key for hint in ("date", "kickoff", "time"))
+                    ),
+                    "",
+                )
+                row = self._index_event(
+                    source,
+                    url,
+                    result,
+                    home_team=_clean(home),
+                    away_team=_clean(away),
+                    kickoff=_clean(date_value),
+                    competition_id="",
+                    native_id="",
+                )
+                if row:
+                    rows.append(row)
+        return rows
+
+    def _add_index_page(
+        self,
+        source: EvidenceSource,
+        url: str,
+        result: Any,
+        *,
+        competition_id: str = "",
+    ) -> None:
+        if url in self._index_urls:
+            return
+        raw_text = self._raw_document(result)
+        text = self._document_text(result)
+        payload = result.json_data
+        if payload is None and raw_text.lstrip().startswith(("{", "[")):
+            try:
+                payload = json.loads(raw_text)
+            except (json.JSONDecodeError, TypeError):
+                payload = None
+        events: list[dict[str, Any]] = []
+        if payload is not None:
+            events.extend(
+                self._index_payload_events(
+                    source, url, result, payload, raw_text,
+                    competition_id=competition_id,
+                )
+            )
+        events.extend(self._index_json_ld_events(source, url, result))
+        events.extend(self._index_table_events(source, url, result))
+        page = _IndexedPage(
+            source=source, url=url, result=result, text=text, events=events
+        )
+        self._index_pages.append(page)
+        if events:
+            for event in events:
+                event["page"] = page
+                self._index_all_events.append(event)
+                kickoff_date = _clean(event.get("kickoff_date"))
+                if kickoff_date:
+                    self._index_events_by_date.setdefault(kickoff_date, []).append(event)
+                else:
+                    self._index_undated_events.append(event)
+        else:
+            self._index_pages_without_events.append(page)
+        self._index_urls.add(url)
+
+    def _index_source(self, source: EvidenceSource, items: Iterable[Mapping[str, Any]]) -> None:
+        started = self._requests[source.source_id]
+        feed_urls = list(dict.fromkeys([
+            *source.feed_urls,
+            *(url for urls in source.feed_competition_urls.values() for url in urls),
+        ]))
+        competition_for_feed = {
+            url: competition
+            for competition, urls in source.feed_competition_urls.items()
+            for url in urls
+        }
+        for feed_url in feed_urls:
+            result = self._extract(source, feed_url)
+            if result is not None:
+                self._add_index_page(
+                    source, feed_url, result,
+                    competition_id=competition_for_feed.get(feed_url, ""),
+                )
+        candidates: Counter[str] = Counter()
+        for item in items:
+            for observed_source, url in self._existing_observation_urls(item):
+                if observed_source.source_id == source.source_id:
+                    candidates[url] += 1
+            for url in self._template_candidates(source, item):
+                candidates[url] += 1
+            if source.sitemap_urls or source.robots_url:
+                for url in self._sitemap_candidates(source, item):
+                    candidates[url] += 1
+        remaining = max(0, source.request_budget - self._requests[source.source_id])
+        cached_sitemap = self._sitemap_cache.get(source.source_id)
+        if cached_sitemap:
+            buckets = self._sitemap_url_buckets(source, cached_sitemap)
+            for url in buckets["undated"][:remaining]:
+                candidates.setdefault(url, 0)
+        for url, _count in sorted(candidates.items(), key=lambda pair: (-pair[1], pair[0])):
+            if remaining <= 0:
+                break
+            if url in self._index_urls:
+                continue
+            result = self._extract(source, url)
+            remaining -= 1
+            if result is not None:
+                self._add_index_page(source, url, result)
+        self._index_stats[source.source_id] = {
+            "requests": self._requests[source.source_id] - started,
+            "pages": sum(1 for page in self._index_pages if page.source.source_id == source.source_id),
+            "events": sum(len(page.events) for page in self._index_pages if page.source.source_id == source.source_id),
+        }
+
+    def build_source_index(self, items: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
+        rows = [item for item in items if isinstance(item, Mapping)]
+        self._index_pages = []
+        self._index_pages_without_events = []
+        self._index_events_by_date = {}
+        self._index_undated_events = []
+        self._index_all_events = []
+        self._index_urls = set()
+        self._index_stats = {}
+        for source in sorted(self.sources, key=lambda row: (-row.authority, row.source_id)):
+            if source.historical_only:
+                continue
+            self._index_source(source, rows)
+        return {
+            "sources_indexed": len(self._index_stats),
+            "pages_indexed": len(self._index_pages),
+            "events_indexed": sum(len(page.events) for page in self._index_pages),
+            "source_requests_used": sum(self._requests.values()),
+            "by_source": dict(sorted(self._index_stats.items())),
+        }
+
+    def _event_matches(self, event: Mapping[str, Any], item: Mapping[str, Any]) -> bool:
+        if not (
+            _same_team(_entity_value(item, "home_team"), event.get("home_team"))
+            and _same_team(_entity_value(item, "away_team"), event.get("away_team"))
+        ):
+            return False
+        item_date = _entity_value(item, "kickoff_date")
+        event_date = _clean(event.get("kickoff_date"))
+        if item_date and event_date and not _date_close(item_date, event_date):
+            return False
+        item_competition = _clean(item.get("competition_id"))
+        event_competition = _clean(event.get("competition_id"))
+        if item_competition and event_competition and item_competition != event_competition:
+            return False
+        return True
+
+    def _page_text_matches(self, text: str, item: Mapping[str, Any]) -> bool:
+        normalized = f" {_team_key(text)} "
+        home = _team_key(_entity_value(item, "home_team"))
+        away = _team_key(_entity_value(item, "away_team"))
+        return bool(home and away and f" {home} " in normalized and f" {away} " in normalized)
+
+    def _evidence_from_event(
+        self,
+        page: _IndexedPage,
+        event: Mapping[str, Any],
+        item: Mapping[str, Any],
+    ) -> dict[str, Any] | None:
+        quote = _clean(event.get("quote"))
+        if not quote:
+            passages = self._passages(page.text, item)
+            quote = passages[0] if passages else ""
+        if not quote:
+            return None
+        source = page.source
+        result = page.result
+        return {
+            "evidence_id": _evidence_id(
+                source.source_id, page.url, quote, result.payload_sha256
+            ),
+            "source_id": source.source_id,
+            "source_name": source.name,
+            "source_category": source.category,
+            "authority": source.authority,
+            "independence_group": source.independence_group,
+            "historical": source.historical_only,
+            "url": page.url,
+            "retrieved_at_utc": result.retrieved_at_utc,
+            "content_sha256": result.payload_sha256,
+            "quote": quote,
+            "field_name": _clean(item.get("field_name")),
+            "raw_evidence_path": result.raw_evidence_path,
+            "metadata_path": result.metadata_path,
+        }
+
+    def _candidate_events(self, item: Mapping[str, Any]) -> list[dict[str, Any]]:
+        date = _entity_value(item, "kickoff_date")
+        if not date:
+            return self._index_all_events
+        dates = {date[:10]}
+        try:
+            current = date_type.fromisoformat(date[:10])
+            dates = {
+                (current + timedelta(days=offset)).isoformat()
+                for offset in (-1, 0, 1)
+            }
+        except ValueError:
+            pass
+        rows: list[dict[str, Any]] = []
+        seen: set[int] = set()
+        for value in sorted(dates):
+            for event in self._index_events_by_date.get(value, ()):
+                marker = id(event)
+                if marker not in seen:
+                    seen.add(marker)
+                    rows.append(event)
+        rows.extend(self._index_undated_events)
+        return rows
+
+    def _discover_item_from_index(self, item: Mapping[str, Any]) -> dict[str, Any]:
+        enriched = dict(item)
+        evidence: list[dict[str, Any]] = []
+        identity_matched = False
+        allowed = {
+            source.source_id
+            for source in sources_for_field(self.sources, _clean(item.get("field_name")))
+            if not source.historical_only
+        }
+        seen: set[str] = set()
+        for event in self._candidate_events(item):
+            page = event.get("page")
+            if page is None or page.source.source_id not in allowed:
+                continue
+            if not self._event_matches(event, item):
+                continue
+            identity_matched = True
+            row = self._evidence_from_event(page, event, item)
+            if row and row["evidence_id"] not in seen:
+                seen.add(row["evidence_id"])
+                evidence.append(row)
+        for page in self._index_pages_without_events:
+            if page.source.source_id not in allowed:
+                continue
+            if not self._page_text_matches(page.text, item):
+                continue
+            identity_matched = True
+            for quote in self._passages(page.text, item):
+                row = {
+                    "evidence_id": _evidence_id(
+                        page.source.source_id, page.url, quote, page.result.payload_sha256
+                    ),
+                    "source_id": page.source.source_id,
+                    "source_name": page.source.name,
+                    "source_category": page.source.category,
+                    "authority": page.source.authority,
+                    "independence_group": page.source.independence_group,
+                    "historical": page.source.historical_only,
+                    "url": page.url,
+                    "retrieved_at_utc": page.result.retrieved_at_utc,
+                    "content_sha256": page.result.payload_sha256,
+                    "quote": quote,
+                    "field_name": _clean(item.get("field_name")),
+                    "raw_evidence_path": page.result.raw_evidence_path,
+                    "metadata_path": page.result.metadata_path,
+                }
+                if row["evidence_id"] not in seen:
+                    seen.add(row["evidence_id"])
+                    evidence.append(row)
+        evidence.sort(key=lambda row: (-float(row["authority"]), row["source_id"], row["url"], row["quote"]))
+        enriched["evidence"] = evidence
+        enriched["evidence_status"] = "FOUND" if evidence else "NONE"
+        enriched["evidence_failures"] = []
+        enriched["evidence_identity_matched"] = identity_matched
+        return enriched
+
+
+
     def discover_item(self, item: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(item, Mapping):
             raise EvidenceDiscoveryError("queue item must be an object")
@@ -624,6 +1075,8 @@ class EvidenceDiscovery:
     ) -> dict[str, Any]:
         if not isinstance(queue, Mapping) or not isinstance(queue.get("items"), list):
             raise EvidenceDiscoveryError("completion queue must contain an items list")
+        if any(not isinstance(item, Mapping) for item in queue["items"]):
+            raise EvidenceDiscoveryError("completion queue items must be objects")
         feed_competitions = {
             competition
             for source in self.sources
@@ -671,22 +1124,37 @@ class EvidenceDiscovery:
                 str(item.get("entity_key") or "") if isinstance(item, Mapping) else "",
             ),
         )
+        index_summary = self.build_source_index(ordered)
         items = ordered[:max_items] if max_items is not None else ordered
-        discovered = [self.discover_item(item) for item in items]
+        discovered = [self._discover_item_from_index(item) for item in items]
+        discovered.sort(key=lambda item: 0 if item.get("evidence") else 1)
         result = dict(queue)
         result["items"] = discovered
+        per_source_failures = Counter(row["source_id"] for row in self._failures)
+        items_with_evidence = sum(1 for item in discovered if item.get("evidence"))
         result["discovery"] = {
             "discovery_version": DISCOVERY_VERSION,
             "generated_at_utc": _utc_now(self.now),
             "summary": {
                 "items": len(discovered),
-                "items_with_evidence": sum(1 for item in discovered if item.get("evidence")),
+                "queue_items_available": len(ordered),
+                "items_examined": len(discovered),
+                "items_with_evidence": items_with_evidence,
                 "evidence": sum(len(item.get("evidence") or []) for item in discovered),
+                "evidence_records": sum(len(item.get("evidence") or []) for item in discovered),
+                "items_unmatched_by_identity": sum(
+                    1 for item in discovered if not item.get("evidence_identity_matched")
+                ),
+                "items_with_no_published_evidence": len(discovered) - items_with_evidence,
+                "items_eligible_for_gemini": items_with_evidence,
                 "pages_fetched": self._pages_fetched,
                 "pages_failed": self._pages_failed,
                 "sources_attempted": len({row["source_id"] for row in self._failures}),
+                "source_requests_used": sum(self._requests.values()),
                 "failures": len(self._failures),
+                "per_source_failures": dict(sorted(per_source_failures.items())),
             },
+            "source_index": index_summary,
             "failures": self._failures[:500],
         }
         result["queue_sha256"] = canonical_sha256({
