@@ -71,6 +71,10 @@ def test_collect_resolves_league_and_queries_inclusive_date_window(tmp_path):
     assert result["status"]=="COMPLETED" and result["requests_attempted"]==3
     assert len(calls)==3 and "leagueId=fr-l2" in calls[1] and "2026-12-02" in calls[2]
     assert result["summary"]["fixture_observations"]==2
+    observations=result["fixture_observations"]
+    assert all("api.goal-api.com/v1/fixtures/date/" in row["source_url"] for row in observations)
+    assert all(row["retrieved_at_utc"].endswith("Z") for row in observations)
+    assert observations[0]["source_url"].startswith(calls[1])
 
 def test_missing_pagination_metadata_is_not_complete(tmp_path):
     def opener(request,timeout=25):
