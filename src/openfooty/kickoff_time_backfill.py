@@ -59,6 +59,10 @@ def _skip(report: dict[str, Any], fixture: Mapping[str, str], reason: str) -> No
     report["summary"][reason] = report["summary"].get(reason, 0) + 1
 
 
+def _single_provider_date_source(source_id: str) -> bool:
+    return source_id == "football-data-org" or source_id.endswith("-official")
+
+
 def _safe_to_correct_date(fixture: Mapping[str, str]) -> bool:
     if _clean(fixture.get("home_score")) or _clean(fixture.get("away_score")):
         return False
@@ -195,7 +199,7 @@ def backfill_kickoff_times(
             single_provider = (
                 allow_single_provider_date_correction
                 and len(sources) == 1
-                and sources <= {"football-data-org"}
+                and all(_single_provider_date_source(source) for source in sources)
                 and grounded
                 and 1 <= day_shift <= 4
             )
