@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 from urllib.parse import urlparse
@@ -34,6 +35,16 @@ _OFFSET = re.compile(
 _DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ASCII_INTEGER = re.compile(r"^[0-9]+$")
 _LOCAL_TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$")
+_LABEL_KICKOFF = re.compile(
+    r"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?"
+    r"(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+"
+    r"(\d{4}),?\s+(\d{2}:\d{2})\s*(GMT|UTC|BST|CET|CEST|WET|WEST|EET|EEST)\b",
+    re.IGNORECASE,
+)
+_ZONE_HOURS = {
+    "GMT": 0, "UTC": 0, "BST": 1, "CET": 1, "CEST": 2,
+    "WET": 0, "WEST": 1, "EET": 2, "EEST": 3,
+}
 _ALLOWED_RESULT_STATUS = frozenset({
     "completed", "final", "postponed", "cancelled", "abandoned",
     "scheduled", "live", "unknown",
@@ -133,9 +144,23 @@ def _host_matches(host: str, allowlist: Iterable[str]) -> bool:
     )
 
 
+_HOST_PATH_PREFIXES = {
+    "footballapi.pulselive.com": ("/football/",),
+}
+
+
 def is_allowlisted_host(url: str) -> bool:
     host = host_of(url)
-    return bool(host) and _host_matches(host, ALLOWED_HOSTS)
+    if not host or not _host_matches(host, ALLOWED_HOSTS):
+        return False
+    prefixes = _HOST_PATH_PREFIXES.get(host)
+    if prefixes is None:
+        return True
+    raw_path = urlparse(url).path or "/"
+    if ".." in raw_path.split("/"):
+        return False
+    path = posixpath.normpath(raw_path)
+    return any(path.startswith(prefix) for prefix in prefixes)
 
 
 def is_aggregator_host(url: str) -> bool:
@@ -275,6 +300,69 @@ def _clock(value: str) -> str:
     return parsed.strftime("%H:%M")
 
 
+def _label_kickoff_utc(text: str) -> datetime | None:
+    match = _LABEL_KICKOFF.search(text)
+    if match is None:
+        return None
+    day, month, year, clock, zone = match.groups()
+    try:
+        parsed = datetime.strptime(
+            f"{day} {month} {year} {clock}", "%d %b %Y %H:%M"
+        )
+    except ValueError:
+        return None
+    offset = timezone(timedelta(hours=_ZONE_HOURS[zone.upper()]))
+    return parsed.replace(tzinfo=offset).astimezone(timezone.utc)
+
+
+def _quoted_kickoff_utc(quote: str) -> datetime | None:
+    payload = None
+    try:
+        payload = json.loads(quote)
+    except (TypeError, ValueError):
+        pass
+    if isinstance(payload, Mapping):
+        for key in ("kickoff", "provisionalKickoff"):
+            block = payload.get(key)
+            if not isinstance(block, Mapping):
+                continue
+            millis = block.get("millis")
+            if isinstance(millis, (int, float)) and not isinstance(millis, bool):
+                if isinstance(millis, float) and not millis.is_integer():
+                    return None
+                seconds, remainder = divmod(int(millis), 1000)
+                if remainder:
+                    return None
+                resolved = datetime.fromtimestamp(seconds, tz=timezone.utc)
+                label = str(block.get("label") or "").strip()
+                if label:
+                    labelled = _label_kickoff_utc(label)
+                    if labelled is None or labelled != resolved:
+                        return None
+                return resolved
+        explicit = _clean(payload.get("matchDateTimeUTC"))
+        if explicit:
+            try:
+                return _utc(explicit, "matchDateTimeUTC")
+            except EvidenceError:
+                return None
+    return _label_kickoff_utc(quote)
+
+
+def _quote_supports_value(field_name: str, value: str, quote: str) -> bool:
+    if value.casefold() in quote.casefold():
+        return True
+    if field_name != "kickoff_utc":
+        return False
+    quoted = _quoted_kickoff_utc(quote)
+    if quoted is None:
+        return False
+    try:
+        return _utc(value, "proposed_value") == quoted
+    except EvidenceError:
+        return False
+
+
 def _quoted_local_and_utc_clocks(quote: str) -> tuple[str, str] | None:
     try:
         payload = json.loads(quote)
@@ -315,6 +403,27 @@ def _validate_result_status(value: str) -> list[str]:
     if value.casefold() not in _ALLOWED_RESULT_STATUS:
         return ["UNKNOWN_RESULT_STATUS"]
     return []
+
+
+def resolve_adjudication_sources(
+    candidate: Mapping[str, Any], queue_item: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Map supplied evidence IDs to their URLs for engine re-validation."""
+    adjudication = candidate.get("adjudication")
+    if not isinstance(adjudication, Mapping) or adjudication.get("sources"):
+        return dict(candidate)
+    evidence_ids = adjudication.get("evidence_ids")
+    if not isinstance(evidence_ids, list):
+        return dict(candidate)
+    urls = {
+        str(row.get("evidence_id")): str(row.get("url") or "")
+        for row in (queue_item.get("evidence") or [])
+        if isinstance(row, Mapping) and row.get("evidence_id") and row.get("url")
+    }
+    sources = [urls[str(evidence_id)] for evidence_id in evidence_ids if str(evidence_id) in urls]
+    if len(sources) < 2:
+        return dict(candidate)
+    return {**candidate, "adjudication": {**adjudication, "sources": sources}}
 
 
 def _validate_adjudication(envelope: Mapping[str, Any]) -> list[str]:
@@ -408,7 +517,7 @@ def validate_candidate(
         if _DATE_ONLY.fullmatch(value):
             reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
 
-    if field_name != "kickoff_timezone" and value.casefold() not in quote.casefold():
+    if field_name != "kickoff_timezone" and not _quote_supports_value(field_name, value, quote):
         reasons.append("QUOTE_DOES_NOT_CONTAIN_VALUE")
     if contradicts_observation:
         reasons.extend(_validate_adjudication(normalized))

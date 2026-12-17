@@ -725,6 +725,33 @@
       "independence_group": "openfootball",
       "request_budget": 12,
       "max_pages_per_item": 1
+    },
+    {
+      "source_id": "premierleague-official",
+      "name": "Premier League official fixture API",
+      "category": "competition",
+      "hosts": [
+        "footballapi.pulselive.com"
+      ],
+      "base_url": "https://footballapi.pulselive.com",
+      "robots_url": "https://footballapi.pulselive.com/robots.txt",
+      "trusted_fields": [
+        "fixtures",
+        "results",
+        "kickoff",
+        "venue",
+        "round",
+        "status"
+      ],
+      "authority": 1.0,
+      "independence_group": "premierleague-official",
+      "request_budget": 1,
+      "max_pages_per_item": 1,
+      "feed_competition_urls": {
+        "eng-pl": [
+          "https://footballapi.pulselive.com/football/fixtures?compSeasons=841&page=0&pageSize=400"
+        ]
+      }
     }
   ]
 }
