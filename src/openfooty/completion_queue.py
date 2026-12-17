@@ -16,7 +16,11 @@ from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .csv_store import CsvStore
-from .observation_contract import load_observation_records, name_key
+from .observation_contract import (
+    load_observation_records,
+    name_key,
+    observations_from_ledger,
+)
 
 QUEUE_VERSION = "completion-queue-v1"
 
@@ -348,6 +352,27 @@ def _adjacent_fixture_match(
     return candidates[0] if len(candidates) == 1 else None
 
 
+def _dedupe_mapped_observations(
+    observations: Iterable[Mapping[str, str]],
+) -> list[dict[str, str]]:
+    unique: dict[tuple[str, ...], dict[str, str]] = {}
+    for observation in observations:
+        key = tuple(
+            _clean(observation.get(name))
+            for name in (
+                "entity_key",
+                "dataset",
+                "field_name",
+                "source_id",
+                "source_url",
+                "retrieved_at_utc",
+                "observed_value",
+            )
+        )
+        unique.setdefault(key, dict(observation))
+    return list(unique.values())
+
+
 def _map_external_observations(
     store: CsvStore,
     fixtures: list[Mapping[str, str]],
@@ -518,7 +543,8 @@ def build_completion_queue(
         if _clean(row.get("fixture_id")) in fixture_ids
     ]
 
-    external_observations = list(observations)
+    ledger_observations = observations_from_ledger(store.read("source_observations"))
+    external_observations = [*ledger_observations, *observations]
     observation_load_failures: list[dict[str, str]] = []
     if observation_paths:
         for entry in observation_paths:
@@ -532,6 +558,7 @@ def build_completion_queue(
     mapped_external, external_values, external_stats = _map_external_observations(
         store, fixtures, external_observations, aliases=alias_map
     )
+    mapped_external = _dedupe_mapped_observations(mapped_external)
 
     canonical_observations: list[dict[str, str]] = []
     for dataset, rows, fields in (
@@ -687,6 +714,7 @@ def build_completion_queue(
             "by_inference_warning": dict(sorted(inference_warnings.items())),
             "current_season_fixtures": len(fixtures),
             "current_season_results": len(results),
+            "ledger_observation_inputs": len(ledger_observations),
             "external_observation_inputs": len(external_observations),
             "external_observation_match": dict(sorted(external_stats.items())),
             "external_observation_load_failures": len(observation_load_failures),

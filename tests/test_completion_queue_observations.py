@@ -296,6 +296,45 @@ def test_historical_football_charts_local_rows_are_ignored(tmp_path):
     assert local_items[0]["observed_values"] == []
 
 
+def test_shared_ledger_observations_reach_the_queue(tmp_path):
+    store = _store(tmp_path)
+    store.write("source_observations", [
+        {
+            "observation_id": f"fd-{index}",
+            "dataset": "fixtures",
+            "entity_key": "football-data-org:match:564698",
+            "field_name": field_name,
+            "observed_value": value,
+            "source_id": "football-data-org",
+            "source_url": "https://api.football-data.org/v4/matches?dateFrom=2026-11-27",
+            "retrieved_at_utc": "2026-11-28T00:00:00Z",
+        }
+        for index, (field_name, value) in enumerate((
+            ("competition_id", "eng-pl"),
+            ("home_team", "Nottingham Forest"),
+            ("away_team", "Chelsea"),
+            ("kickoff_date", "2026-11-27"),
+            ("venue", "City Ground"),
+            ("home_score", "3"),
+            ("away_score", "1"),
+            ("result_status", "completed"),
+        ))
+    ])
+
+    queue = build_completion_queue(store, generated_at_utc="2026-11-29T00:00:00Z")
+
+    items = {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+    venue = items[("fixtures", "f1", "venue")]
+    assert venue["observed_values"] == ["City Ground"]
+    assert venue["source_id"] == "football-data-org"
+    score = items[("results", "f1", "home_score")]
+    assert score["observed_values"] == ["3"]
+    assert queue["summary"]["ledger_observation_inputs"] == 1
+
+
 def test_derived_utc_conflict_is_still_reported(tmp_path):
     store = _store(tmp_path)
     store.write("fixtures", [{

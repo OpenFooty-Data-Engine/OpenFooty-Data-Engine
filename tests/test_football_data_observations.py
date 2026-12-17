@@ -23,6 +23,7 @@ def _artifact(tmp_path: Path) -> Path:
                 "competition": {"id": 2014, "name": "Primera Division"},
                 "homeTeam": {"id": 559, "name": "Sevilla FC"},
                 "awayTeam": {"id": 5335, "name": "Real Racing Club de Santander"},
+                "venue": "Ramón Sánchez-Pizjuán",
             },
             {
                 "id": 999,
@@ -49,6 +50,7 @@ def test_extract_football_data_observations_maps_competitions_and_provenance(tmp
     assert record["season_id"] == "es-laliga:2026-27"
     assert record["kickoff_utc"] == "2026-12-19T13:00:00Z"
     assert record["kickoff_date"] == "2026-12-19"
+    assert record["venue"] == "Ramón Sánchez-Pizjuán"
     assert record["retrieved_at_utc"] == "2026-12-16T14:25:09Z"
     assert record["source_url"].startswith("https://api.football-data.org/v4/matches?")
     assert "dateFrom=2026-12-16" in record["source_url"]

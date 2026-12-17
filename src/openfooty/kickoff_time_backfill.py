@@ -21,18 +21,9 @@ from .completion_queue import (
     _map_external_observations,
 )
 from .csv_store import CsvStore
-from .observation_contract import name_key
+from .observation_contract import name_key, observations_from_ledger
 
 BACKFILL_VERSION = "kickoff-time-backfill-v1"
-
-_LEDGER_FIELDS = {
-    "home_team",
-    "away_team",
-    "kickoff_date",
-    "kickoff_utc",
-    "kickoff_time_local",
-    "competition_id",
-}
 
 
 def _clean(value: object) -> str:
@@ -52,38 +43,6 @@ def _utc(value: object) -> datetime | None:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
-
-
-def observations_from_ledger(rows: Iterable[Mapping[str, Any]]) -> list[dict[str, str]]:
-    """Pivot long-form ledger rows into one wide record per source entity."""
-    grouped: dict[tuple[str, str], dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
-    metadata: dict[tuple[str, str], dict[str, str]] = {}
-    for row in rows:
-        if _clean(row.get("dataset")) != "fixtures":
-            continue
-        source_id = _clean(row.get("source_id"))
-        entity_key = _clean(row.get("entity_key"))
-        field_name = _clean(row.get("field_name"))
-        if not (source_id and entity_key and field_name in _LEDGER_FIELDS):
-            continue
-        key = (source_id, entity_key)
-        grouped[key][field_name].add(_clean(row.get("observed_value")))
-        meta = metadata.setdefault(key, {})
-        for name in ("source_url", "retrieved_at_utc"):
-            value = _clean(row.get(name))
-            if value and name not in meta:
-                meta[name] = value
-    records = []
-    for key, fields in grouped.items():
-        wide = {
-            name: (next(iter(values)) if len(values) == 1 else "")
-            for name, values in fields.items()
-        }
-        wide["source_id"] = key[0]
-        wide["entity_key"] = key[1]
-        wide.update(metadata[key])
-        records.append(wide)
-    return records
 
 
 def _skip(report: dict[str, Any], fixture: Mapping[str, str], reason: str) -> None:
