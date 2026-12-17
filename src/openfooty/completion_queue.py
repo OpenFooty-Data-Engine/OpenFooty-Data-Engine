@@ -110,6 +110,24 @@ def _derived_kickoff_utc(row: Mapping[str, Any]) -> str:
     return first.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+def _local_clock_from_utc(
+    utc_value: str, timezone_name: str, kickoff_date: str
+) -> str:
+    """Return the local clock for a UTC instant in the canonical fixture zone."""
+    if not (utc_value and timezone_name and kickoff_date):
+        return ""
+    try:
+        instant = datetime.fromisoformat(utc_value.replace("Z", "+00:00"))
+        if instant.tzinfo is None or instant.utcoffset() is None:
+            return ""
+        local = instant.astimezone(ZoneInfo(timezone_name))
+    except (ValueError, ZoneInfoNotFoundError):
+        return ""
+    if local.date().isoformat() != kickoff_date:
+        return ""
+    return local.strftime("%H:%M")
+
+
 def _canonical_field_value(row: Mapping[str, Any], field_name: str) -> str:
     value = _clean(row.get(field_name))
     if not value and field_name == "kickoff_utc":
@@ -231,6 +249,15 @@ def _conflict_items(
             # A known fixture outside the requested season is stale evidence.
             continue
         fixture = fixtures_by_id.get(entity_key, {})
+        if dataset == "fixtures" and field_name == "kickoff_utc":
+            local = _local_clock_from_utc(
+                value,
+                _clean(fixture.get("kickoff_timezone")),
+                _clean(fixture.get("kickoff_date"))[:10],
+            )
+            if local:
+                field_name = "kickoff_time_local"
+                value = local
         group = grouped[(dataset, entity_key, field_name)]
         group["fixture"] = fixture
         group["values"].add(value)
