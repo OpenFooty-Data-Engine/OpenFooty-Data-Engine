@@ -63,6 +63,7 @@ UNVERIFIED_REASON = "PRESENT_WITHOUT_SOURCE_URL"
 DEFAULT_TEAM_ALIAS_PATH = (
     Path(__file__).resolve().parents[2] / "data" / "identity" / "team_aliases_2026-27.json"
 )
+OFFICIAL_NAME_VARIANTS_GLOB = "official_competition_source_catalog_*.json"
 
 
 def canonical_sha256(payload: Any) -> str:
@@ -300,24 +301,62 @@ def _conflict_items(
     return items
 
 
-def _load_team_aliases(path: str | Path | None) -> dict[str, str]:
-    """Load the reviewed provider-name alias register when it is available."""
-    alias_path = Path(path) if path is not None else DEFAULT_TEAM_ALIAS_PATH
-    if not alias_path.is_file():
+def _official_name_variant_aliases() -> dict[str, str]:
+    """Reverse the reviewed canonical-to-official name variants for matching."""
+    directory = DEFAULT_TEAM_ALIAS_PATH.parent
+    catalogs = sorted(directory.glob(OFFICIAL_NAME_VARIANTS_GLOB))
+    if not catalogs:
         return {}
     try:
-        payload = json.loads(alias_path.read_text(encoding="utf-8"))
+        payload = json.loads(catalogs[-1].read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
     aliases: dict[str, str] = {}
-    for row in payload.get("aliases", []) or []:
-        if not isinstance(row, Mapping):
+    for variants in (payload.get("explicit_name_variants") or {}).values():
+        if not isinstance(variants, Mapping):
             continue
-        provider_name = name_key(row.get("provider_name"))
-        canonical_name = name_key(row.get("canonical_display_name"))
-        if provider_name and canonical_name:
-            aliases[provider_name] = canonical_name
+        for canonical_name, official_name in variants.items():
+            official = name_key(official_name)
+            canonical = name_key(canonical_name)
+            if official and canonical:
+                aliases[official] = canonical
+                aliases[canonical] = canonical
     return aliases
+
+
+def _load_team_aliases(path: str | Path | None) -> dict[str, str]:
+    """Load reviewed provider-name aliases, including explicit official variants."""
+    alias_path = Path(path) if path is not None else DEFAULT_TEAM_ALIAS_PATH
+    aliases: dict[str, str] = {}
+    if alias_path.is_file():
+        try:
+            payload = json.loads(alias_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            payload = {}
+        for row in payload.get("aliases", []) or []:
+            if not isinstance(row, Mapping):
+                continue
+            provider_name = name_key(row.get("provider_name"))
+            canonical_name = name_key(row.get("canonical_display_name"))
+            if provider_name and canonical_name:
+                aliases[provider_name] = canonical_name
+    if alias_path == DEFAULT_TEAM_ALIAS_PATH:
+        aliases.update(_official_name_variant_aliases())
+    return aliases
+
+
+def _name_resolver(aliases: Mapping[str, str]):
+    """Follow alias chains until they settle or repeat."""
+
+    def resolve(value: object) -> str:
+        key = name_key(value)
+        seen: set[str] = set()
+        while key in aliases and aliases[key] != key and key not in seen:
+            seen.add(key)
+            key = aliases[key]
+        return key
+
+    return resolve
 
 
 def _fixture_match_index(
@@ -334,6 +373,7 @@ def _fixture_match_index(
         for row in store.read("teams")
         if _clean(row.get("team_id"))
     }
+    resolve = _name_resolver(aliases)
     with_competition: dict[tuple[str, str, str, str], str] = {}
     without_competition: dict[tuple[str, str, str], str | None] = {}
     by_teams: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
@@ -343,8 +383,8 @@ def _fixture_match_index(
             continue
         home = teams.get(_clean(fixture.get("home_team_id")), "")
         away = teams.get(_clean(fixture.get("away_team_id")), "")
-        home = aliases.get(home, home)
-        away = aliases.get(away, away)
+        home = resolve(home)
+        away = resolve(away)
         date_value = _clean(fixture.get("kickoff_date"))[:10]
         if not (home and away and date_value):
             continue
@@ -422,6 +462,7 @@ def _map_external_observations(
     with_competition, without_competition, by_teams = _fixture_match_index(
         store, fixtures, aliases
     )
+    resolve = _name_resolver(aliases)
     fixtures_by_id = {_clean(row.get("fixture_id")): row for row in fixtures}
     mapped: list[dict[str, str]] = []
     values: dict[tuple[str, str, str], dict[str, set[str]]] = defaultdict(
@@ -442,8 +483,8 @@ def _map_external_observations(
             stats["missing_source_url"] += 1
         if not _clean(observation.get("retrieved_at_utc")):
             stats["missing_retrieved_at_utc"] += 1
-        home = aliases.get(name_key(observation.get("home_team")), name_key(observation.get("home_team")))
-        away = aliases.get(name_key(observation.get("away_team")), name_key(observation.get("away_team")))
+        home = resolve(observation.get("home_team"))
+        away = resolve(observation.get("away_team"))
         date_value = _clean(observation.get("kickoff_date"))[:10]
         if not date_value:
             date_value = _clean(observation.get("kickoff_utc"))[:10]

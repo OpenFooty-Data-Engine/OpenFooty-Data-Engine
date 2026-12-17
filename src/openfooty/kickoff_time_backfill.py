@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -24,6 +24,7 @@ from .csv_store import CsvStore
 from .observation_contract import name_key, observations_from_ledger
 
 BACKFILL_VERSION = "kickoff-time-backfill-v1"
+_DATE_ONLY_UTC_SOURCES = {"football-data-org"}
 
 
 def _clean(value: object) -> str:
@@ -114,6 +115,7 @@ def backfill_kickoff_times(
             "filled": 0,
             "skipped_no_utc": 0,
             "skipped_conflicting_utc": 0,
+            "skipped_date_only_utc": 0,
             "skipped_missing_timezone": 0,
             "skipped_invalid_timezone": 0,
             "skipped_invalid_utc": 0,
@@ -152,13 +154,24 @@ def backfill_kickoff_times(
 
         entries = by_fixture.get(_clean(fixture.get("fixture_id")), [])
         parsed: dict[datetime, list[dict[str, str]]] = defaultdict(list)
+        date_only = False
         for entry in entries:
             instant = _utc(entry.get("observed_value"))
             if instant is None:
                 continue
+            if (
+                _clean(entry.get("source_id")) in _DATE_ONLY_UTC_SOURCES
+                and instant.time() == time(0, 0)
+            ):
+                date_only = True
+                continue
             parsed[instant].append(entry)
         if not parsed:
-            _skip(report, fixture, "skipped_no_utc")
+            _skip(
+                report,
+                fixture,
+                "skipped_date_only_utc" if date_only else "skipped_no_utc",
+            )
             continue
         if len(parsed) > 1:
             _skip(report, fixture, "skipped_conflicting_utc")

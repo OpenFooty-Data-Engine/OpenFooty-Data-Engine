@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from openfooty.completion_queue import _load_team_aliases, _name_resolver
 from openfooty.csv_store import CsvStore
 from openfooty.kickoff_time_backfill import backfill_kickoff_times
 
@@ -96,6 +97,96 @@ def test_backfill_skips_conflicting_utc(tmp_path):
 
     assert report["summary"]["filled"] == 0
     assert report["summary"]["skipped_conflicting_utc"] == 1
+    assert store.read("fixtures")[0]["kickoff_time_local"] == ""
+
+
+def test_official_name_variants_resolve_to_canonical_names():
+    resolve = _name_resolver(_load_team_aliases(None))
+
+    assert resolve("Sport-Club Freiburg") == "sc freiburg"
+    assert resolve("SV Elversberg") == "sv 07 elversberg"
+    assert resolve("SV 07 Elversberg") == "sv 07 elversberg"
+    assert resolve("TSG Hoffenheim") == "tsg 1899 hoffenheim"
+    assert resolve("TSG 1899 Hoffenheim") == "tsg 1899 hoffenheim"
+
+
+def test_backfill_uses_official_canonical_name_variants(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write_many_atomic(
+        {
+            "teams": [
+                {"team_id": "t1", "name": "SC Freiburg", "country": "Germany"},
+                {"team_id": "t2", "name": "SC Paderborn 07", "country": "Germany"},
+            ],
+            "fixtures": [
+                {
+                    "fixture_id": "f1",
+                    "competition_id": "de-bundesliga",
+                    "season_id": "de-bundesliga:2026-27",
+                    "home_team_id": "t1",
+                    "away_team_id": "t2",
+                    "kickoff_date": "2027-01-30",
+                    "kickoff_time_local": "",
+                    "kickoff_timezone": "Europe/Berlin",
+                    "status": "scheduled",
+                }
+            ],
+        }
+    )
+    base = {
+        "dataset": "fixtures",
+        "entity_key": "de bundesliga|2027-01-30|sport club freiburg|sc paderborn 07",
+        "source_id": "bundesliga-official",
+        "source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/19",
+        "retrieved_at_utc": "2026-12-17T00:00:00Z",
+    }
+    store.write(
+        "source_observations",
+        [
+            {**base, "field_name": "competition_id", "observed_value": "de-bundesliga"},
+            {**base, "field_name": "home_team", "observed_value": "Sport-Club Freiburg"},
+            {**base, "field_name": "away_team", "observed_value": "SC Paderborn 07"},
+            {**base, "field_name": "kickoff_date", "observed_value": "2027-01-30"},
+            {**base, "field_name": "kickoff_utc", "observed_value": "2027-01-30T14:30:00Z"},
+        ],
+    )
+
+    report = backfill_kickoff_times(store)
+
+    assert report["summary"]["filled"] == 1
+    assert store.read("fixtures")[0]["kickoff_time_local"] == "15:30"
+
+
+def test_backfill_ignores_football_data_midnight_placeholder(tmp_path):
+    store = _store(tmp_path)
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-20T00:00:00Z",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+    _observation(store, source_id="bundesliga-official", kickoff_utc="2026-12-20T19:00:00Z")
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 1
+    assert report["summary"]["skipped_conflicting_utc"] == 0
+    assert store.read("fixtures")[0]["kickoff_time_local"] == "20:00"
+
+
+def test_backfill_does_not_fill_from_football_data_midnight_placeholder(tmp_path):
+    store = _store(tmp_path)
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-20T00:00:00Z",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+
+    report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
+
+    assert report["summary"]["filled"] == 0
+    assert report["summary"]["skipped_date_only_utc"] == 1
     assert store.read("fixtures")[0]["kickoff_time_local"] == ""
 
 

@@ -20,6 +20,7 @@ SCHEMA_VERSION = "kickoff-recovery-queue-v1"
 MISSING_KICKOFF_CLOCK = "MISSING_KICKOFF_CLOCK"
 
 CONFLICTING_UTC = "CONFLICTING_UTC_EVIDENCE"
+DATE_ONLY_UTC = "DATE_ONLY_UTC_EVIDENCE"
 DATE_CORRECTION_REQUIRED = "DATE_CORRECTION_REQUIRES_CORROBORATION"
 NO_UTC_OBSERVATION = "NO_UTC_OBSERVATION"
 DATE_ONLY_EVIDENCE = "DATE_ONLY_EVIDENCE"
@@ -81,6 +82,8 @@ def _state_for(
 ) -> str:
     if backfill_reason == "skipped_conflicting_utc":
         return CONFLICTING_UTC
+    if backfill_reason == "skipped_date_only_utc":
+        return DATE_ONLY_UTC
     if backfill_reason == "skipped_date_correction_insufficient_sources":
         return DATE_CORRECTION_REQUIRED
     if has_local:

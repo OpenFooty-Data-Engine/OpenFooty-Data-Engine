@@ -256,7 +256,7 @@ jobs:
           from pathlib import Path
           report = json.loads(Path("data/processed/kickoff_time_backfill_report.json").read_text())
           print("### Local kickoff backfill")
-          for key in ("missing_local", "filled", "date_corrected", "date_corrected_by_two_sources", "date_corrected_by_single_provider", "skipped_no_utc", "skipped_conflicting_utc", "skipped_date_correction_insufficient_sources", "skipped_ambiguous_local_time"):
+          for key in ("missing_local", "filled", "date_corrected", "date_corrected_by_two_sources", "date_corrected_by_single_provider", "skipped_no_utc", "skipped_date_only_utc", "skipped_conflicting_utc", "skipped_date_correction_insufficient_sources", "skipped_ambiguous_local_time"):
               print(f"- {key}: {report['summary'][key]}")
           PY
       - name: Compare retained OpenFootball fixture snapshot
