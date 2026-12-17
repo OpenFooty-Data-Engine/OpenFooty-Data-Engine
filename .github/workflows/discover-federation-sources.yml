@@ -1,0 +1,78 @@
+name: Discover federation schedule sources
+
+on:
+  schedule:
+    - cron: "40 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: Optional single profile ID to discover
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discover-federation-sources
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install engine
+        run: python -m pip install -e .
+      - name: Discover public schedule evidence
+        env:
+          SOURCE: ${{ github.event.inputs.source || '' }}
+        run: |
+          args=(--profiles config/federation_source_profiles.json
+                --output data/processed)
+          if [ -n "$SOURCE" ]; then
+            args+=(--source "$SOURCE")
+          fi
+          openfooty discover-federation-sources "${args[@]}"
+      - name: Publish discovery summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/federation_discovery.json")
+          if not path.exists():
+              print("No federation discovery report was produced.")
+              raise SystemExit(0)
+          report = json.loads(path.read_text(encoding="utf-8"))
+          print("### Federation source discovery")
+          print(f"- Profiles: {report['summary']['profiles']}")
+          print(f"- With fixture records: {report['summary']['with_fixture_records']}")
+          print(f"- Collection enabled: {report['summary']['collection_enabled']}")
+          print(f"- Auto-enable performed: {report['summary']['auto_enable_performed']}")
+          print("")
+          print("| Source | State | Requests | Fixture records | Candidate URLs | Enabled |")
+          print("|---|---|---:|---:|---:|---|")
+          for item in report["profiles"]:
+              records = item["initial_page"].get("fixture_records", 0)
+              records = max([records, *[row["fixture_records"] for row in item["endpoints"]]])
+              print(
+                  f"| {item['source_id']} | {item['state']} | {item['requests_attempted']} | "
+                  f"{records} | {len(item['candidate_urls'])} | {item['collection_enabled']} |"
+              )
+          print("")
+          print("Discovery records evidence only. It does not enable a source or write canonical data.")
+          PY
+      - name: Upload discovery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: federation-discovery-${{ github.run_id }}
+          path: data/processed/federation_discovery.json
+          if-no-files-found: warn
+          retention-days: 90

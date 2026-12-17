@@ -521,6 +521,19 @@ def main() -> None:
     federation_qualify_parser.add_argument("--output", default="data/processed")
     federation_qualify_parser.add_argument("--profile", action="append", default=[])
 
+    federation_discovery_parser = subparsers.add_parser(
+        "discover-federation-sources",
+        help="Discover embedded schedule data and same-site public endpoints",
+    )
+    federation_discovery_parser.add_argument(
+        "--profiles", default="config/federation_source_profiles.json"
+    )
+    federation_discovery_parser.add_argument("--source", action="append", default=[])
+    federation_discovery_parser.add_argument("--output", default="data/processed")
+    federation_discovery_parser.add_argument("--timeout", type=float, default=15.0)
+    federation_discovery_parser.add_argument("--max-requests", type=int, default=8)
+    federation_discovery_parser.add_argument("--max-bytes", type=int, default=2_000_000)
+
     source_discovery_parser = subparsers.add_parser(
         "official-source-discovery",
         help="Inventory official source coverage for every target competition",
@@ -1894,6 +1907,29 @@ def main() -> None:
             )
             print(json.dumps(failure, sort_keys=True))
             sys.exit(1)
+    elif args.command == "discover-federation-sources":
+        from .federation_discovery import (
+            discover_profiles,
+            load_profiles,
+            write_discovery_report,
+        )
+
+        profiles = load_profiles(args.profiles)
+        if args.source:
+            selected = {str(value) for value in args.source}
+            profiles = [
+                profile
+                for profile in profiles
+                if str(profile.get("source_id")) in selected
+            ]
+        report = discover_profiles(
+            profiles,
+            timeout=args.timeout,
+            max_requests=args.max_requests,
+            max_bytes=args.max_bytes,
+        )
+        path = write_discovery_report(report, args.output)
+        print(json.dumps({**report["summary"], "report": str(path)}, sort_keys=True))
     elif args.command == "federation-schedule-qualify":
         from .adapters.official.federation import (
             load_profiles,
