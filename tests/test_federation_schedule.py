@@ -605,3 +605,47 @@ def test_html_match_cards_parses_lega_b_cards():
     assert fixture.kickoff_time_local == "20:30"
     assert fixture.status == "scheduled"
     assert fixture.round == "Regular season"
+
+
+def test_json_field_map_parses_uefa_match_api_shape():
+    body = json.dumps([{
+        "id": "2049696",
+        "homeTeam": {"translations": {"displayName": {"EN": "LASK"}}},
+        "awayTeam": {"translations": {"displayName": {"EN": "Porto"}}},
+        "kickOffTime": {"dateTime": "2027-01-27T20:00:00Z"},
+        "status": "UPCOMING",
+        "score": {"total": {"home": None, "away": None}},
+        "stadium": {"translations": {"mediaName": {"EN": "Oberösterreich Arena"}}},
+        "round": {"translations": {"name": {"EN": "League phase"}}},
+    }])
+    profile = _profile(
+        "json",
+        field_map={
+            "source_record_id": "id",
+            "home_team": "homeTeam.translations.displayName.EN",
+            "away_team": "awayTeam.translations.displayName.EN",
+            "kickoff": "kickOffTime.dateTime",
+            "status": "status",
+            "home_score": "score.total.home",
+            "away_score": "score.total.away",
+            "venue": "stadium.translations.mediaName.EN",
+            "round": "round.translations.name.EN",
+        },
+    )
+    profile["timezone"] = "Europe/Zurich"
+    adapter = FederationScheduleAdapter(
+        profile, now_utc=NOW, client=StaticClient(body, "application/json")
+    )
+
+    result = adapter.collect()
+
+    assert len(result.fixtures) == 1
+    fixture = result.fixtures[0]
+    assert fixture.source_record_id == "2049696"
+    assert fixture.home_team == "LASK"
+    assert fixture.away_team == "Porto"
+    assert fixture.kickoff_utc == "2027-01-27T20:00:00Z"
+    assert fixture.kickoff_time_local == "21:00"
+    assert fixture.status == "scheduled"
+    assert fixture.venue == "Oberösterreich Arena"
+    assert fixture.round == "League phase"

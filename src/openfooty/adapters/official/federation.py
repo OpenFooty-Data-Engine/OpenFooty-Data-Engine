@@ -61,6 +61,7 @@ PARSER_STRATEGIES = {
 STATUS_MAP = {
     "scheduled": "scheduled",
     "notstarted": "scheduled",
+    "upcoming": "scheduled",
     "ns": "scheduled",
     "timed": "scheduled",
     "prematch": "scheduled",

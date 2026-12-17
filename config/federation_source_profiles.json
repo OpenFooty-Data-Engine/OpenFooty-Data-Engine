@@ -258,19 +258,38 @@
       "competition_id": "uefa-champions-league",
       "season_id": "uefa-champions-league:2026-27",
       "timezone": "Europe/Zurich",
-      "qualification_status": "PROFILE_DEFINED",
+      "qualification_status": "IDENTITY_QUALIFIED",
       "collection_enabled": false,
       "pages": [
         {
-          "url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
-          "parser": "embedded_json",
+          "url": "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=500&offset=0",
+          "parser": "json",
           "parser_config": {}
         }
       ],
-      "field_map": {},
+      "field_map": {
+        "source_record_id": "id",
+        "home_team": [
+          "homeTeam.translations.displayName.EN",
+          "homeTeam.internationalName"
+        ],
+        "away_team": [
+          "awayTeam.translations.displayName.EN",
+          "awayTeam.internationalName"
+        ],
+        "kickoff": "kickOffTime.dateTime",
+        "status": "status",
+        "home_score": "score.total.home",
+        "away_score": "score.total.away",
+        "venue": "stadium.translations.mediaName.EN",
+        "round": [
+          "round.translations.name.EN",
+          "matchday.translations.longName.EN"
+        ]
+      },
       "request_budget": {
-        "max_requests": 8,
-        "max_bytes": 8000000,
+        "max_requests": 4,
+        "max_bytes": 12000000,
         "retries": 2
       },
       "supported_fields": [
@@ -279,12 +298,14 @@
         "away_team",
         "kickoff",
         "status",
+        "home_score",
+        "away_score",
         "venue",
         "round"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "Public UEFA match API qualified on 234 fixtures. Collection remains disabled pending canonical ingestion review."
       ]
     },
     {
@@ -293,19 +314,38 @@
       "competition_id": "uefa-europa-league",
       "season_id": "uefa-europa-league:2026-27",
       "timezone": "Europe/Zurich",
-      "qualification_status": "PROFILE_DEFINED",
+      "qualification_status": "IDENTITY_QUALIFIED",
       "collection_enabled": false,
       "pages": [
         {
-          "url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
-          "parser": "embedded_json",
+          "url": "https://match.uefa.com/v5/matches?competitionId=14&seasonYear=2027&limit=500&offset=0",
+          "parser": "json",
           "parser_config": {}
         }
       ],
-      "field_map": {},
+      "field_map": {
+        "source_record_id": "id",
+        "home_team": [
+          "homeTeam.translations.displayName.EN",
+          "homeTeam.internationalName"
+        ],
+        "away_team": [
+          "awayTeam.translations.displayName.EN",
+          "awayTeam.internationalName"
+        ],
+        "kickoff": "kickOffTime.dateTime",
+        "status": "status",
+        "home_score": "score.total.home",
+        "away_score": "score.total.away",
+        "venue": "stadium.translations.mediaName.EN",
+        "round": [
+          "round.translations.name.EN",
+          "matchday.translations.longName.EN"
+        ]
+      },
       "request_budget": {
-        "max_requests": 8,
-        "max_bytes": 8000000,
+        "max_requests": 4,
+        "max_bytes": 12000000,
         "retries": 2
       },
       "supported_fields": [
@@ -314,12 +354,14 @@
         "away_team",
         "kickoff",
         "status",
+        "home_score",
+        "away_score",
         "venue",
         "round"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "Public UEFA match API qualified on 224 fixtures. Collection remains disabled pending canonical ingestion review."
       ]
     },
     {
@@ -328,19 +370,38 @@
       "competition_id": "uefa-conference-league",
       "season_id": "uefa-conference-league:2026-27",
       "timezone": "Europe/Zurich",
-      "qualification_status": "PROFILE_DEFINED",
+      "qualification_status": "IDENTITY_QUALIFIED",
       "collection_enabled": false,
       "pages": [
         {
-          "url": "https://www.uefa.com/uefaconferenceleague/fixtures-results/",
-          "parser": "embedded_json",
+          "url": "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=500&offset=0",
+          "parser": "json",
           "parser_config": {}
         }
       ],
-      "field_map": {},
+      "field_map": {
+        "source_record_id": "id",
+        "home_team": [
+          "homeTeam.translations.displayName.EN",
+          "homeTeam.internationalName"
+        ],
+        "away_team": [
+          "awayTeam.translations.displayName.EN",
+          "awayTeam.internationalName"
+        ],
+        "kickoff": "kickOffTime.dateTime",
+        "status": "status",
+        "home_score": "score.total.home",
+        "away_score": "score.total.away",
+        "venue": "stadium.translations.mediaName.EN",
+        "round": [
+          "round.translations.name.EN",
+          "matchday.translations.longName.EN"
+        ]
+      },
       "request_budget": {
-        "max_requests": 8,
-        "max_bytes": 8000000,
+        "max_requests": 4,
+        "max_bytes": 20000000,
         "retries": 2
       },
       "supported_fields": [
@@ -349,12 +410,14 @@
         "away_team",
         "kickoff",
         "status",
+        "home_score",
+        "away_score",
         "venue",
         "round"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "Public UEFA match API qualified on 366 fixtures. Collection remains disabled pending canonical ingestion review."
       ]
     },
     {
