@@ -305,6 +305,14 @@ def main() -> None:
     fetch_football_data_history_parser.add_argument("--days-ahead", type=int, default=0)
     fetch_football_data_history_parser.add_argument("--output", required=True)
 
+    backfill_field_provenance_parser = subparsers.add_parser(
+        "backfill-field-provenance",
+        help="Backfill append-only field provenance from promotion audits",
+    )
+    backfill_field_provenance_parser.add_argument("--data-dir", default="data/processed")
+    backfill_field_provenance_parser.add_argument("--promotions", default="data/processed")
+    backfill_field_provenance_parser.add_argument("--output", default="data/processed")
+
     extract_football_data_parser = subparsers.add_parser(
         "extract-football-data-observations",
         help="Convert football-data.org raw qualification artifacts into observation records",
@@ -1305,6 +1313,18 @@ def main() -> None:
         print(json.dumps(
             fetch_football_data_history(
                 args.output, days=args.days, days_ahead=args.days_ahead
+            ),
+            sort_keys=True,
+        ))
+    elif args.command == "backfill-field-provenance":
+        from .csv_store import CsvStore
+        from .field_provenance import backfill_field_provenance
+
+        print(json.dumps(
+            backfill_field_provenance(
+                CsvStore(args.data_dir),
+                promotion_dir=args.promotions,
+                output_dir=args.output,
             ),
             sort_keys=True,
         ))
