@@ -315,3 +315,10 @@ def test_rejects_a_utc_value_that_contradicts_the_official_label_time():
     ))
     assert result.outcome == "REJECT"
     assert "QUOTE_DOES_NOT_CONTAIN_VALUE" in result.reasons
+
+
+def test_official_host_is_limited_to_the_fixture_path():
+    assert is_allowlisted_host(
+        "https://footballapi.pulselive.com/football/fixtures?compSeasons=841"
+    )
+    assert not is_allowlisted_host("https://footballapi.pulselive.com/admin/keys")

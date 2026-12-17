@@ -143,9 +143,20 @@ def _host_matches(host: str, allowlist: Iterable[str]) -> bool:
     )
 
 
+_HOST_PATH_PREFIXES = {
+    "footballapi.pulselive.com": ("/football/",),
+}
+
+
 def is_allowlisted_host(url: str) -> bool:
     host = host_of(url)
-    return bool(host) and _host_matches(host, ALLOWED_HOSTS)
+    if not host or not _host_matches(host, ALLOWED_HOSTS):
+        return False
+    prefixes = _HOST_PATH_PREFIXES.get(host)
+    if prefixes is None:
+        return True
+    path = urlparse(url).path
+    return any(path.startswith(prefix) for prefix in prefixes)
 
 
 def is_aggregator_host(url: str) -> bool:
