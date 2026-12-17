@@ -297,7 +297,37 @@ def apply_completion_promotion(
     if "record_hash" in updated:
         updated.pop("record_hash")
     replacement = [updated if item is row else item for item in rows]
-    store.write_many_atomic({dataset: replacement})
+
+    observation = {
+        "observation_id": _sha256({
+            "promotion_id": promotion_id,
+            "field_name": field_name,
+        }),
+        "dataset": dataset,
+        "entity_key": entity_key,
+        "field_name": field_name,
+        "observed_value": proposed,
+        "observed_at_utc": _iso(_utc(now_utc)),
+        "source_id": "completion-evidence",
+        "source_url": str(candidate.get("source_url") or ""),
+        "retrieved_at_utc": str(candidate.get("retrieved_at_utc") or ""),
+        "parser_version": PROMOTION_CONTROLLER_VERSION,
+        "source_record_id": promotion_id,
+        "record_hash": _sha256({
+            "promotion_id": promotion_id,
+            "field_name": field_name,
+            "observed_value": proposed,
+        }),
+    }
+    observations = [
+        item for item in store.read("source_observations")
+        if str(item.get("observation_id") or "") != observation["observation_id"]
+    ]
+    observations.append(observation)
+    store.write_many_atomic({
+        dataset: replacement,
+        "source_observations": observations,
+    })
 
     audit = {
         "schema_version": PROMOTION_CONTROLLER_VERSION,
