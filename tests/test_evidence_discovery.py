@@ -219,6 +219,41 @@ def test_discovery_reads_nested_fixture_context(tmp_path):
     assert any("Arsenal" in row["quote"] for row in enriched["evidence"])
 
 
+def test_discovery_skips_sitemap_pages_with_a_different_fixture_date(tmp_path):
+    old_url = "https://www.premierleague.com/match/arsenal-chelsea-2019-09-30"
+    match_url = "https://www.premierleague.com/match/arsenal-chelsea-2026-12-20"
+    pages = {
+        "https://www.premierleague.com/sitemap.xml": (
+            "<urlset>"
+            f"<url><loc>{old_url}</loc></url>"
+            f"<url><loc>{match_url}</loc></url>"
+            "</urlset>"
+        ),
+        old_url: "<html><body><p>Arsenal host Chelsea at Old Trafford on 30 September 2019.</p></body></html>",
+        match_url: "<html><body><p>Arsenal host Chelsea at Emirates Stadium on 20 December 2026.</p></body></html>",
+    }
+    requested: list[str] = []
+
+    def opener(request, timeout=20):
+        requested.append(request.full_url)
+        return _opener(pages)(request, timeout=timeout)
+
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=opener, robots_checker=lambda _url, _agent: True,
+    )
+    item = _item()
+    item["entity"] = {
+        "home_team": "Arsenal", "away_team": "Chelsea",
+        "kickoff_date": "2026-12-20",
+    }
+    enriched = discovery.discover_item(item)
+    assert old_url not in requested
+    assert match_url in requested
+    assert enriched["evidence"]
+    assert all("Old Trafford" not in row["quote"] for row in enriched["evidence"])
+
+
 def test_discovery_reads_registered_json_feed(tmp_path):
     feed = "https://api.openligadb.de/getmatchdata/bl1/2026/"
     payload = json.dumps([{
