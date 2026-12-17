@@ -37,12 +37,13 @@ def _observation(
     source_id: str = "goal-api",
     kickoff_utc: str = "2026-12-20T19:00:00Z",
     kickoff_date: str = "2026-12-20",
+    source_url: str = "https://goal-api.com/documentation",
 ) -> None:
     base = {
         "dataset": "fixtures",
         "entity_key": f"esp-la-liga|{kickoff_date}|barcelona|real sociedad",
         "source_id": source_id,
-        "source_url": "https://goal-api.com/documentation",
+        "source_url": source_url,
         "retrieved_at_utc": "2026-12-16T00:00:00Z",
     }
     rows = [
@@ -131,6 +132,100 @@ def test_backfill_does_not_overwrite_existing_local_clock(tmp_path):
     assert store.read("fixtures")[0]["kickoff_time_local"] == "21:00"
 
 
+def test_backfill_corrects_date_when_two_grounded_sources_agree(tmp_path):
+    store = _store(tmp_path)
+    _observation(
+        store, source_id="goal-api", kickoff_utc="2026-12-19T19:00:00Z", kickoff_date="2026-12-19"
+    )
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-19T19:00:00Z",
+        kickoff_date="2026-12-19",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+    )
+
+    fixture = store.read("fixtures")[0]
+    assert report["summary"]["filled"] == 1
+    assert report["summary"]["date_corrected"] == 1
+    assert report["summary"]["date_corrected_by_two_sources"] == 1
+    assert fixture["kickoff_date"] == "2026-12-19"
+    assert fixture["kickoff_time_local"] == "20:00"
+    assert report["filled"][0]["date_correction_basis"] == "two_sources"
+
+
+def test_backfill_rejects_single_source_date_correction_by_default(tmp_path):
+    store = _store(tmp_path)
+    _observation(store, kickoff_utc="2026-12-19T19:00:00Z", kickoff_date="2026-12-19")
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+    )
+
+    assert report["summary"]["filled"] == 0
+    assert report["summary"]["skipped_date_correction_insufficient_sources"] == 1
+    assert store.read("fixtures")[0]["kickoff_date"] == "2026-12-20"
+
+
+def test_backfill_allows_football_data_single_provider_date_correction(tmp_path):
+    store = _store(tmp_path)
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-18T19:00:00Z",
+        kickoff_date="2026-12-18",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+        allow_single_provider_date_correction=True,
+    )
+
+    fixture = store.read("fixtures")[0]
+    assert report["summary"]["date_corrected_by_single_provider"] == 1
+    assert fixture["kickoff_date"] == "2026-12-18"
+    assert report["filled"][0]["date_correction_basis"] == "single_provider"
+
+
+def test_backfill_does_not_correct_date_for_finished_fixture(tmp_path):
+    store = _store(tmp_path)
+    fixture = store.read("fixtures")[0]
+    fixture["status"] = "finished"
+    fixture["home_score"] = "2"
+    fixture["away_score"] = "1"
+    store.write("fixtures", [fixture])
+    _observation(
+        store, source_id="goal-api", kickoff_utc="2026-12-19T19:00:00Z", kickoff_date="2026-12-19"
+    )
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-19T19:00:00Z",
+        kickoff_date="2026-12-19",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+    )
+
+    assert report["summary"]["skipped_date_correction_unsafe"] == 1
+    assert store.read("fixtures")[0]["kickoff_date"] == "2026-12-20"
+
+
 def test_canonical_collector_ingests_goal_before_backfilling():
     workflow = Path(".github/workflows/collect-football-data.yml").read_text(encoding="utf-8")
 
@@ -138,4 +233,12 @@ def test_canonical_collector_ingests_goal_before_backfilling():
     assert workflow.index("Ingest GOAL API quarantine observations") < workflow.index(
         "Backfill local kickoff clocks from provider UTC"
     )
-    assert "openfooty backfill-kickoff-time --data-dir data/processed" in workflow
+    assert workflow.index("Extract football-data.org observations") < workflow.index(
+        "Ingest football-data.org observations"
+    )
+    assert workflow.index("Ingest football-data.org observations") < workflow.index(
+        "Backfill local kickoff clocks from provider UTC"
+    )
+    assert "openfooty backfill-kickoff-time" in workflow
+    assert "--adjudicate-date-conflicts" in workflow
+    assert "--allow-single-provider-date-correction" in workflow
