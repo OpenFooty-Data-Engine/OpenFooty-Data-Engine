@@ -217,6 +217,7 @@ jobs:
           download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
           download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
           download collect-datasportsapi-fixture-statistics.yml datasportsapi-fixture-statistics- quarantine-inputs/datasportsapi
+          download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn
       - name: Ingest quarantine observations into the shared ledger
         run: |
           set -euo pipefail
@@ -235,6 +236,7 @@ jobs:
           ingest goal-api goal-api
           ingest api-ninjas api-ninjas
           ingest datasportsapi datasportsapi
+          ingest espn espn
       - name: Build the field-level completion queue
         id: queue
         env:
@@ -247,6 +249,7 @@ jobs:
             --observation-dir goal-api=quarantine-inputs/goal-api \
             --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
             --observation-dir datasportsapi=quarantine-inputs/datasportsapi \
+            --observation-dir espn=quarantine-inputs/espn \
             --season "$COMPLETION_SEASON" \
             --output data/processed
           QUEUE_PATH="$(ls -t data/processed/completion_queue_*.json | head -1)"
