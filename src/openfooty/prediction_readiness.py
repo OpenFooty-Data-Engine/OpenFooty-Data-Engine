@@ -21,8 +21,8 @@ from .prediction_data_adapter import _kickoff_utc
 
 REPORT_VERSION = "prediction-readiness-v2"
 CURRENT_SEASON_ALIASES = {"2026-27", "2026/27", "2026", "2627"}
-DEFAULT_FRESHNESS_HOURS = 168
-DEFAULT_MIN_HISTORICAL_MATCHES = 1
+DEFAULT_FRESHNESS_HOURS = 24
+DEFAULT_MIN_HISTORICAL_MATCHES = 10
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LOCAL_TIME = re.compile(r"^\d{2}:\d{2}(:\d{2})?$")
@@ -109,6 +109,7 @@ def assess_fixture_readiness(
     results_by_fixture: Mapping[str, Mapping[str, str]],
     team_ids: set[str],
     performance_by_team: Mapping[str, list[Mapping[str, str]]],
+    historical_matches_by_team: Mapping[str, list[Mapping[str, str]]] | None = None,
     now_utc: str | datetime | None = None,
     freshness_hours: int = DEFAULT_FRESHNESS_HOURS,
     min_historical_matches: int = DEFAULT_MIN_HISTORICAL_MATCHES,
@@ -202,14 +203,34 @@ def assess_fixture_readiness(
     ):
         blockers.append("RESULT_PRESENT_BEFORE_COMPLETION")
 
+    kickoff_instant = _parse_utc(evidence.get("kickoff_utc"))
+    evidence["historical_match_contract"] = {
+        "required": min_historical_matches,
+        "weights": {"most_recent_five": 0.6, "previous_five": 0.4},
+    }
     for team_id, side in ((home_id, "HOME"), (away_id, "AWAY")):
         rows = performance_by_team.get(team_id, [])
+        if not rows:
+            blockers.append(f"{side}_TEAM_PERFORMANCE_ROW_MISSING")
         played = 0
         for row in rows:
             try:
                 played = max(played, int(_clean(row.get("matches_played")) or 0))
             except ValueError:
                 continue
+        actual_history = 0
+        if historical_matches_by_team is not None:
+            for row in historical_matches_by_team.get(team_id, []):
+                row_kickoff = _parse_utc(row.get("kickoff_utc"))
+                if kickoff_instant is not None and row_kickoff is not None:
+                    if row_kickoff >= kickoff_instant:
+                        continue
+                if _clean(row.get("result_status")) or (
+                    _clean(row.get("home_score")) and _clean(row.get("away_score"))
+                ):
+                    actual_history += 1
+            played = actual_history
+        evidence[f"{side.lower()}_historical_matches"] = played
         if played < min_historical_matches:
             blockers.append(f"{side}_TEAM_HISTORY_BELOW_MINIMUM")
 
@@ -283,7 +304,9 @@ def _capability_blockers(blockers: list[str]) -> dict[str, list[str]]:
             "CANONICAL_ROW_STALE",
         }:
             result["provenance"].append(blocker)
-        elif blocker.endswith("_TEAM_HISTORY_BELOW_MINIMUM"):
+        elif blocker.endswith("_TEAM_HISTORY_BELOW_MINIMUM") or blocker.endswith(
+            "_TEAM_PERFORMANCE_ROW_MISSING"
+        ):
             result["history"].append(blocker)
         elif blocker.startswith("IDENTITY_OR_SCHEDULE_FIELD_MISSING:"):
             field_name = blocker.rsplit(":", 1)[-1]
@@ -335,6 +358,19 @@ def build_prediction_readiness_report(
         team_id = _clean(row.get("team_id"))
         if team_id:
             performance_by_team[team_id].append(row)
+    historical_matches_by_team: dict[str, list[Mapping[str, str]]] = defaultdict(list)
+    fixture_by_id = {_clean(row.get("fixture_id")): row for row in store.read("fixtures")}
+    for result in store.read("results"):
+        fixture = fixture_by_id.get(_clean(result.get("fixture_id")))
+        if fixture is None:
+            continue
+        match = {**fixture, **result}
+        for team_id in (
+            _clean(fixture.get("home_team_id")),
+            _clean(fixture.get("away_team_id")),
+        ):
+            if team_id:
+                historical_matches_by_team[team_id].append(match)
 
     assessments = [
         assess_fixture_readiness(
@@ -342,6 +378,7 @@ def build_prediction_readiness_report(
             results_by_fixture=results_by_fixture,
             team_ids=team_ids,
             performance_by_team=performance_by_team,
+            historical_matches_by_team=historical_matches_by_team,
             now_utc=now,
             freshness_hours=freshness_hours,
             min_historical_matches=min_historical_matches,
@@ -390,7 +427,9 @@ def build_prediction_readiness_report(
         "generated_at_utc": generated,
         "current_season": current_season,
         "freshness_hours": freshness_hours,
+        "freshness_policy": "ADP-01 schedule evidence maximum age",
         "min_historical_matches": min_historical_matches,
+        "historical_window_weights": {"most_recent_five": 0.6, "previous_five": 0.4},
         "summary": {
             "fixtures_assessed": len(assessments),
             "schedule_confirmed": schedule_confirmed,

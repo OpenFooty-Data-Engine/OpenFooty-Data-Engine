@@ -62,6 +62,27 @@ def _wide_observations(store):
 
     return observations_from_ledger(store.read("source_observations"))
 
+def _load_crosswalk(path: str, kind: str) -> dict[tuple[str, str], str]:
+    if not path:
+        return {}
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    rows = payload.get("mappings", payload) if isinstance(payload, dict) else payload
+    crosswalk: dict[tuple[str, str], str] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        source_id = str(row.get("source_id") or "").strip()
+        if kind == "team":
+            native_id = str(row.get("source_team_id") or "").strip()
+            canonical_id = str(row.get("canonical_team_id") or "").strip()
+        else:
+            native_id = str(row.get("source_record_id") or "").strip()
+            canonical_id = str(row.get("fixture_id") or "").strip()
+        if source_id and native_id and canonical_id:
+            crosswalk[(source_id, native_id)] = canonical_id
+    return crosswalk
+
+
 def _unmatched_observations(store, fixtures):
     from .completion_queue import load_team_aliases, map_external_observations
 
@@ -405,6 +426,8 @@ def main() -> None:
     )
     identity_review_parser.add_argument("--data-dir", default="data/processed")
     identity_review_parser.add_argument("--output", default="data/processed")
+    identity_review_parser.add_argument("--team-crosswalk", default="")
+    identity_review_parser.add_argument("--event-crosswalk", default="")
 
     kickoff_audit_parser = subparsers.add_parser(
         "kickoff-publication-audit",
@@ -415,6 +438,8 @@ def main() -> None:
     kickoff_audit_parser.add_argument(
         "--config", default="config/official_competition_sources.json"
     )
+    kickoff_audit_parser.add_argument("--team-crosswalk", default="")
+    kickoff_audit_parser.add_argument("--event-crosswalk", default="")
 
     promotion_trace_parser = subparsers.add_parser(
         "kickoff-promotion-trace",
@@ -456,8 +481,20 @@ def main() -> None:
     collect_official_schedules_parser.add_argument("--raw-dir", default="data/raw/official_schedules")
     collect_official_schedules_parser.add_argument("--output", default="data/processed")
     collect_official_schedules_parser.add_argument("--source", action="append", default=[])
+    collect_official_schedules_parser.add_argument("--federation-profiles", default="")
     collect_official_schedules_parser.add_argument("--dry-run", action="store_true")
     collect_official_schedules_parser.add_argument("--require-all-sources", action="store_true")
+
+    federation_qualify_parser = subparsers.add_parser(
+        "federation-schedule-qualify",
+        help="Dry-run every federation source profile without canonical writes",
+    )
+    federation_qualify_parser.add_argument(
+        "--profiles", default="config/federation_source_profiles.json"
+    )
+    federation_qualify_parser.add_argument("--raw-dir", default="data/raw/federation_qualification")
+    federation_qualify_parser.add_argument("--output", default="data/processed")
+    federation_qualify_parser.add_argument("--profile", action="append", default=[])
 
     source_discovery_parser = subparsers.add_parser(
         "official-source-discovery",
@@ -1565,6 +1602,8 @@ def main() -> None:
                 store.read("teams"),
                 _unmatched_observations(store, store.read("fixtures")),
                 aliases=load_team_aliases(),
+                team_crosswalk=_load_crosswalk(args.team_crosswalk, "team"),
+                event_crosswalk=_load_crosswalk(args.event_crosswalk, "event"),
             )
             output.mkdir(parents=True, exist_ok=True)
             (output / "identity_review.json").write_text(
@@ -1611,6 +1650,8 @@ def main() -> None:
                 store.read("teams"),
                 _unmatched_observations(store, fixtures),
                 aliases=load_team_aliases(),
+                team_crosswalk=_load_crosswalk(args.team_crosswalk, "team"),
+                event_crosswalk=_load_crosswalk(args.event_crosswalk, "event"),
             )
             (
                 covered,
@@ -1777,6 +1818,7 @@ def main() -> None:
                 output_dir=args.output,
                 source_ids=args.source,
                 dry_run=args.dry_run,
+                federation_profiles=args.federation_profiles or None,
             )
             print(json.dumps(report, sort_keys=True))
             if args.require_all_sources and (
@@ -1795,6 +1837,35 @@ def main() -> None:
                 "config": str(args.config),
             }
             (output / "official_schedule_collection_failure.json").write_text(
+                json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            print(json.dumps(failure, sort_keys=True))
+            sys.exit(1)
+    elif args.command == "federation-schedule-qualify":
+        from .adapters.official.federation import (
+            load_profiles,
+            qualify_federation_profiles,
+        )
+
+        output = Path(args.output)
+        try:
+            report = qualify_federation_profiles(
+                load_profiles(args.profiles),
+                raw_dir=args.raw_dir,
+                output_dir=output,
+                profile_ids=args.profile,
+            )
+            print(json.dumps(report["summary"], sort_keys=True))
+        except Exception as error:
+            output.mkdir(parents=True, exist_ok=True)
+            failure = {
+                "schema_version": "federation-source-qualification-failure-v1",
+                "status": "FAILED",
+                "error_type": type(error).__name__,
+                "error": str(error),
+                "profiles": str(args.profiles),
+            }
+            (output / "federation_source_qualification_failure.json").write_text(
                 json.dumps(failure, indent=2, sort_keys=True) + "\n", encoding="utf-8"
             )
             print(json.dumps(failure, sort_keys=True))

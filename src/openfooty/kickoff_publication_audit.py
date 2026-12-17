@@ -60,15 +60,22 @@ def _date(value: object) -> date | None:
         return None
 
 
+def _events_for_fixture(
+    fixture_id: str,
+    events: Iterable[Mapping[str, Any]],
+) -> list[Mapping[str, Any]]:
+    return [
+        event for event in events
+        if fixture_id in (event.get("candidate_fixture_ids") or [])
+    ]
+
+
 def _event_for_fixture(
     fixture_id: str,
     events: Iterable[Mapping[str, Any]],
 ) -> Mapping[str, Any] | None:
-    for event in events:
-        candidates = event.get("candidate_fixture_ids") or []
-        if fixture_id in candidates:
-            return event
-    return None
+    matched = _events_for_fixture(fixture_id, events)
+    return matched[0] if len(matched) == 1 else None
 
 
 def build_kickoff_publication_audit(
@@ -103,6 +110,9 @@ def build_kickoff_publication_audit(
             ),
             "source_url": _text(observation.get("source_url")),
             "competition_id": _text(observation.get("competition_id")),
+            "season_id": _text(
+                observation.get("season_id") or observation.get("source_season_id")
+            ),
             "home_team": _text(observation.get("home_team")),
             "away_team": _text(observation.get("away_team")),
             "kickoff_date": _text(observation.get("kickoff_date"))[:10],
@@ -110,11 +120,12 @@ def build_kickoff_publication_audit(
             "has_official_kickoff": bool(_text(observation.get("kickoff_utc"))),
             "candidate_fixture_ids": [],
             "candidate_count": 0,
+            "identity_basis": "SOURCE_OBSERVATION",
         })
     team_names = {
         _text(row.get("team_id")): club_key(row.get("name")) for row in teams
     }
-    events_by_teams_date: dict[tuple[str, str, str], Mapping[str, Any]] = {}
+    events_by_teams_date: dict[tuple[str, str, str], list[Mapping[str, Any]]] = {}
     official_dates: dict[str, list[date]] = {}
     for event in events:
         key = (
@@ -123,7 +134,7 @@ def build_kickoff_publication_audit(
             club_key(event.get("away_team")),
         )
         if all(key):
-            events_by_teams_date[key] = event
+            events_by_teams_date.setdefault(key, []).append(event)
         event_date = _date(event.get("kickoff_date"))
         if event_date is not None:
             official_dates.setdefault(
@@ -137,14 +148,22 @@ def build_kickoff_publication_audit(
         if local and zone:
             continue
         competition = _text(fixture.get("competition_id"))
-        event = _event_for_fixture(fixture_id, events)
+        matched_events = _events_for_fixture(fixture_id, events)
+        event = matched_events[0] if len(matched_events) == 1 else None
+        candidate_count = len(matched_events) if matched_events else 0
         if event is None:
             home = team_names.get(_text(fixture.get("home_team_id")), "")
             away = team_names.get(_text(fixture.get("away_team_id")), "")
             date_text = _text(fixture.get("kickoff_date"))[:10]
-            event = events_by_teams_date.get((date_text, home, away))
+            same_date = events_by_teams_date.get((date_text, home, away), [])
+            if len(same_date) == 1:
+                event = same_date[0]
+                candidate_count = max(candidate_count, 1)
+            elif len(same_date) > 1:
+                candidate_count = len(same_date)
             if event is None:
                 fixture_date = _date(date_text)
+                nearby = []
                 for candidate in events:
                     candidate_date = _date(candidate.get("kickoff_date"))
                     if fixture_date is None or candidate_date is None:
@@ -154,9 +173,12 @@ def build_kickoff_publication_audit(
                     if _same_club(candidate.get("home_team"), home) and _same_club(
                         candidate.get("away_team"), away
                     ):
-                        event = candidate
-                        break
-        candidate_count = int((event or {}).get("candidate_count") or 0)
+                        nearby.append(candidate)
+                if len(nearby) == 1:
+                    event = nearby[0]
+                    candidate_count = max(candidate_count, 1)
+                elif len(nearby) > 1:
+                    candidate_count = len(nearby)
         publication_state = states.get(fixture_id, "")
         window = int(windows.get(competition, 14))
         clock = classify_clock_state(
@@ -219,9 +241,18 @@ def build_kickoff_publication_audit(
                 "source_id": _text((event or {}).get("source_id")),
                 "source_record_id": _text((event or {}).get("source_record_id")),
                 "source_url": _text((event or {}).get("source_url")),
+                "competition_id": _text((event or {}).get("competition_id")),
+                "season_id": _text((event or {}).get("season_id")),
+                "home_team": _text((event or {}).get("home_team")),
+                "away_team": _text((event or {}).get("away_team")),
                 "kickoff_date": _text((event or {}).get("kickoff_date")),
                 "kickoff_utc": _text((event or {}).get("kickoff_utc")),
                 "has_official_kickoff": bool((event or {}).get("has_official_kickoff")),
+                "candidate_count": candidate_count,
+                "identity_basis": _text(
+                    (event or {}).get("matching_evidence")
+                    or (event or {}).get("identity_basis")
+                ),
             },
         })
 

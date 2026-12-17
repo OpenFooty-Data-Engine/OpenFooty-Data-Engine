@@ -70,3 +70,75 @@ def test_field_completeness_uses_no_denominator_for_absent_datasets(tmp_path):
         for cell in report["competition_field_matrix"]
     }
     assert cells[("eng-pl", "standings", "points")]["status"] == "NO_DENOMINATOR"
+
+
+def test_target_competition_without_fixtures_still_appears_in_matrix(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write("seasons", [{
+        **_prov(), "season_id": "eng-pl:2026-27", "competition_id": "eng-pl",
+        "season_name": "2026-27", "is_current": "true",
+    }])
+    store.write("fixtures", [{
+        **_prov(), "fixture_id": "f1", "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27", "home_team_id": "h", "away_team_id": "a",
+        "kickoff_date": "2026-12-20", "kickoff_time_local": "15:00",
+        "kickoff_timezone": "Europe/London", "status": "scheduled",
+        "venue": "Stadium", "round": "1",
+    }])
+
+    report = build_field_completeness(
+        store,
+        generated_at_utc="2026-11-21T00:00:00Z",
+        target_competitions=["eng-pl", "de-bundesliga"],
+    )
+
+    competitions = {cell["competition_id"] for cell in report["competition_field_matrix"]}
+    assert competitions == {"eng-pl", "de-bundesliga"}
+    assert report["summary"]["competitions_without_fixtures"] == 1
+    assert report["summary"]["target_competitions"] == 2
+
+
+def test_statistics_freshness_and_provenance_are_measured_independently(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write("seasons", [{
+        **_prov(), "season_id": "eng-pl:2026-27", "competition_id": "eng-pl",
+        "season_name": "2026-27", "is_current": "true",
+    }])
+    store.write("fixtures", [{
+        **_prov(), "fixture_id": "f1", "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27", "home_team_id": "h", "away_team_id": "a",
+        "kickoff_date": "2026-12-20", "kickoff_time_local": "15:00",
+        "kickoff_timezone": "Europe/London", "status": "scheduled",
+        "venue": "Stadium", "round": "1",
+    }])
+    store.write("match_statistics", [
+        {
+            **_prov(), "fixture_id": "f1", "team_id": "h", "statistic": "shots",
+            "value": "10", "source_url": "", "retrieved_at_utc": "2026-11-01T00:00:00Z",
+        },
+        {
+            **_prov(), "fixture_id": "f1", "team_id": "a", "statistic": "shots",
+            "value": "8", "source_url": "https://example.test/stats",
+            "retrieved_at_utc": "2026-11-20T10:00:00Z",
+        },
+    ])
+
+    report = build_field_completeness(
+        store,
+        generated_at_utc="2026-11-21T00:00:00Z",
+        freshness_days=7,
+        target_competitions=["eng-pl"],
+    )
+    cells = {
+        (cell["dataset"], cell["field_name"]): cell
+        for cell in report["competition_field_matrix"]
+        if cell["competition_id"] == "eng-pl"
+    }
+    coverage = cells[("match_statistics", "fixture_statistics_present")]
+    assert coverage["present"] == 1
+    assert coverage["with_source_url"] == 1
+    assert coverage["fresh"] == 1
+    shots = cells[("match_statistics", "shots")]
+    assert shots["present"] == 1
+    assert shots["with_source_url"] == 1
+    assert shots["fresh"] == 1

@@ -31,6 +31,10 @@ class RawPayload:
     url: str
     body: bytes
     content_type: str = ""
+    status: int = 200
+    etag: str = ""
+    last_modified: str = ""
+    not_modified: bool = False
 
     @property
     def sha256(self) -> str:

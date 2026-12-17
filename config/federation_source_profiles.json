@@ -1,0 +1,547 @@
+{
+  "schema_version": "federation-source-profiles-v1",
+  "description": "One generic collector profile per unadapted federation source. Profiles remain disabled until a retained sample parses and identity is qualified.",
+  "profiles": [
+    {
+      "source_id": "premierleague-official",
+      "publisher": "Premier League",
+      "competition_id": "eng-pl",
+      "season_id": "eng-pl:2026-27",
+      "timezone": "Europe/London",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.premierleague.com/fixtures",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "laliga-hypermotion-official",
+      "publisher": "LALIGA Hypermotion",
+      "competition_id": "esp-segunda-division",
+      "season_id": "esp-segunda-division:2026-27",
+      "timezone": "Europe/Madrid",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.laliga.com/en-GB/laliga-hypermotion/calendar",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "bundesliga-official",
+      "publisher": "DFL Bundesliga",
+      "competition_id": "de-bundesliga",
+      "season_id": "de-bundesliga:2026-27",
+      "timezone": "Europe/Berlin",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/matchday",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {
+        "source_record_id": "matchId",
+        "home_team": "teams.home.nameFull",
+        "away_team": "teams.away.nameFull",
+        "kickoff": "plannedKickOff",
+        "status": "matchStatus",
+        "round": "matchday",
+        "venue": "venue.name"
+      },
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Collection remains disabled until full-season coverage is reviewed."
+      ]
+    },
+    {
+      "source_id": "bundesliga-2-official",
+      "publisher": "DFL 2. Bundesliga",
+      "competition_id": "de-2-bundesliga",
+      "season_id": "de-2-bundesliga:2026-27",
+      "timezone": "Europe/Berlin",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.bundesliga.com/en/2bundesliga/matchday",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {
+        "source_record_id": "matchId",
+        "home_team": "teams.home.nameFull",
+        "away_team": "teams.away.nameFull",
+        "kickoff": "plannedKickOff",
+        "status": "matchStatus",
+        "round": "matchday",
+        "venue": "venue.name"
+      },
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Collection remains disabled until full-season coverage is reviewed."
+      ]
+    },
+    {
+      "source_id": "lega-b-official",
+      "publisher": "Lega B",
+      "competition_id": "it-serie-b",
+      "season_id": "it-serie-b:2026-27",
+      "timezone": "Europe/Rome",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.legab.it/seriebkt/calendario",
+          "parser": "html_table",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "ligue2-official-candidate",
+      "publisher": "LFP Ligue 2",
+      "competition_id": "fr-ligue-2",
+      "season_id": "fr-ligue-2:2026-27",
+      "timezone": "Europe/Paris",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://ligue1.com/en",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "uefa-champions-official",
+      "publisher": "UEFA Champions League",
+      "competition_id": "uefa-champions-league",
+      "season_id": "uefa-champions-league:2026-27",
+      "timezone": "Europe/Zurich",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "uefa-europa-official",
+      "publisher": "UEFA Europa League",
+      "competition_id": "uefa-europa-league",
+      "season_id": "uefa-europa-league:2026-27",
+      "timezone": "Europe/Zurich",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "uefa-conference-official",
+      "publisher": "UEFA Conference League",
+      "competition_id": "uefa-conference-league",
+      "season_id": "uefa-conference-league:2026-27",
+      "timezone": "Europe/Zurich",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.uefa.com/uefaconferenceleague/fixtures-results/",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "eredivisie-official",
+      "publisher": "Eredivisie",
+      "competition_id": "nl-eredivisie",
+      "season_id": "nl-eredivisie:2026-27",
+      "timezone": "Europe/Amsterdam",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://eredivisie.nl/competitie/wedstrijden/",
+          "parser": "html_table",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "spfl-official",
+      "publisher": "Scottish Professional Football League",
+      "competition_id": "sco-premiership",
+      "season_id": "sco-premiership:2026-27",
+      "timezone": "Europe/London",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://spfl.co.uk/league/premiership/fixtures",
+          "parser": "html_table",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "tff-official",
+      "publisher": "Turkish Football Federation",
+      "competition_id": "tr-super-lig",
+      "season_id": "tr-super-lig:2026-27",
+      "timezone": "Europe/Istanbul",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.tff.org/default.aspx?pageID=198",
+          "parser": "html_table",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "spl-official",
+      "publisher": "Saudi Pro League",
+      "competition_id": "saudi-pro-league",
+      "season_id": "saudi-pro-league:2026-27",
+      "timezone": "Asia/Riyadh",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.spl.com.sa/en/fixtures",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "fifa-world-cup-official",
+      "publisher": "FIFA World Cup",
+      "competition_id": "fifa-world-cup",
+      "season_id": "fifa-world-cup:2026",
+      "timezone": "America/New_York",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    },
+    {
+      "source_id": "caf-official",
+      "publisher": "CAF Africa Cup of Nations",
+      "competition_id": "afcon",
+      "season_id": "afcon:2027",
+      "timezone": "Africa/Casablanca",
+      "qualification_status": "PROFILE_DEFINED",
+      "collection_enabled": false,
+      "pages": [
+        {
+          "url": "https://www.cafonline.com/",
+          "parser": "embedded_json",
+          "parser_config": {}
+        }
+      ],
+      "field_map": {},
+      "request_budget": {
+        "max_requests": 8,
+        "max_bytes": 8000000,
+        "retries": 2
+      },
+      "supported_fields": [
+        "source_record_id",
+        "home_team",
+        "away_team",
+        "kickoff",
+        "status",
+        "venue",
+        "round"
+      ],
+      "parser_version": "federation-parser-v1",
+      "notes": [
+        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+      ]
+    }
+  ]
+}

@@ -21,6 +21,7 @@ from .adapters.official.base import (
     OfficialScheduleResult,
 )
 from .adapters.official.efl import EFLScheduleAdapter
+from .adapters.official.federation import FederationScheduleAdapter
 from .adapters.official.laliga import LaLigaScheduleAdapter
 from .adapters.official.liga_portugal import LigaPortugalScheduleAdapter
 from .adapters.official.ligue1 import Ligue1ScheduleAdapter
@@ -36,6 +37,7 @@ ADAPTERS: dict[str, type[OfficialScheduleAdapter]] = {
     "ligue1": Ligue1ScheduleAdapter,
     "serie_a": SerieAScheduleAdapter,
     "liga_portugal": LigaPortugalScheduleAdapter,
+    "federation": FederationScheduleAdapter,
 }
 
 
@@ -55,6 +57,8 @@ def _write_raw_payloads(result: OfficialScheduleResult, raw_dir: Path) -> list[d
     written = []
     for payload in result.payloads:
         suffix = ".json" if "json" in payload.content_type else ".html"
+        if "xml" in payload.content_type:
+            suffix = ".xml"
         if "calendar" in payload.content_type or payload.url.endswith(".ics"):
             suffix = ".ics"
         path = directory / f"{payload.sha256}{suffix}"
@@ -78,14 +82,31 @@ def collect_official_schedules(
     now_utc: datetime | None = None,
     source_ids: Iterable[str] | None = None,
     dry_run: bool = False,
+    federation_profiles: str | Path | None = None,
 ) -> dict[str, Any]:
     now = now_utc or datetime.now(timezone.utc)
     selected = set(source_ids or [])
     reports: list[dict[str, Any]] = []
     ledger_rows: dict[str, dict[str, str]] = {}
     failures: list[dict[str, str]] = []
+    sources = load_sources(config_path)
+    if federation_profiles:
+        from .adapters.official.federation import load_profiles
 
-    for config in load_sources(config_path):
+        existing_ids = {str(source.get("source_id") or "") for source in sources}
+        for profile in load_profiles(federation_profiles):
+            if not profile.collection_enabled or profile.source_id in existing_ids:
+                continue
+            sources.append({
+                "source_id": profile.source_id,
+                "publisher": profile.publisher,
+                "competition_id": profile.competition_id,
+                "season_id": profile.season_id,
+                "adapter": "federation",
+                "profile": profile.as_dict(),
+            })
+
+    for config in sources:
         source_id = str(config.get("source_id") or "")
         if selected and source_id not in selected:
             continue
@@ -100,7 +121,23 @@ def collect_official_schedules(
                 "raw_payloads": [],
             })
             continue
-        result = adapter_type(config, now_utc=now).collect()
+        try:
+            result = adapter_type(config, now_utc=now).collect()
+        except Exception as error:  # noqa: BLE001 - one source must not stop the loop
+            reports.append({
+                "source_id": source_id,
+                "publisher": str(config.get("publisher") or ""),
+                "competition_id": str(config.get("competition_id") or ""),
+                "season_id": str(config.get("season_id") or ""),
+                "source_status": "ADAPTER_FAILED",
+                "fixtures": 0,
+                "accepted_observations": 0,
+                "publication_states": {},
+                "errors": [f"{type(error).__name__}: {error}"],
+                "notes": [],
+                "raw_payloads": [],
+            })
+            continue
         raw_payloads = [] if dry_run else _write_raw_payloads(result, Path(raw_dir))
         states = Counter(fixture.publication_state for fixture in result.fixtures)
         accepted = 0

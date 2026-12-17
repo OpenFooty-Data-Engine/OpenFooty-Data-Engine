@@ -73,55 +73,112 @@ def _date(value: object) -> date | None:
         return None
 
 
+def _season_key(value: object) -> str:
+    return _name_key(value)
+
+
 def _candidate_index(
     fixtures: Iterable[Mapping[str, Any]],
     teams: Iterable[Mapping[str, Any]],
 ) -> tuple[
     dict[tuple[str, str, str, str], list[str]],
     dict[tuple[str, str, str], list[str]],
+    dict[tuple[str, str, str, str, str], list[str]],
+    dict[tuple[str, str, str, str], list[str]],
 ]:
     names = {_text(row.get("team_id")): _club_key(row.get("name")) for row in teams}
     index: dict[tuple[str, str, str, str], list[str]] = defaultdict(list)
     team_date_index: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    season_index: dict[tuple[str, str, str, str, str], list[str]] = defaultdict(list)
+    native_index: dict[tuple[str, str, str, str], list[str]] = defaultdict(list)
     for fixture in fixtures:
         home = names.get(_text(fixture.get("home_team_id")), "")
         away = names.get(_text(fixture.get("away_team_id")), "")
         kickoff_date = _text(fixture.get("kickoff_date"))[:10]
         if not (home and away and kickoff_date):
             continue
-        key = (
-            _competition_key(fixture.get("competition_id")),
-            kickoff_date,
-            home,
-            away,
-        )
-        index[key].append(_text(fixture.get("fixture_id")))
-        team_date_index[(kickoff_date, home, away)].append(
-            _text(fixture.get("fixture_id"))
-        )
-    return index, team_date_index
+        competition = _competition_key(fixture.get("competition_id"))
+        season = _season_key(fixture.get("season_id"))
+        fixture_id = _text(fixture.get("fixture_id"))
+        index[(competition, kickoff_date, home, away)].append(fixture_id)
+        team_date_index[(kickoff_date, home, away)].append(fixture_id)
+        if season:
+            season_index[(competition, season, kickoff_date, home, away)].append(fixture_id)
+        home_id = _text(fixture.get("home_team_id"))
+        away_id = _text(fixture.get("away_team_id"))
+        if season and home_id and away_id:
+            native_index[(season, home_id, away_id, kickoff_date)].append(fixture_id)
+    return index, team_date_index, season_index, native_index
 
 
 def _candidates(
     observation: Mapping[str, Any],
     index: Mapping[tuple[str, str, str, str], list[str]],
     aliases: Mapping[str, str],
+    *,
+    season_index: Mapping[tuple[str, str, str, str, str], list[str]] | None = None,
+    native_index: Mapping[tuple[str, str, str, str], list[str]] | None = None,
+    team_crosswalk: Mapping[tuple[str, str], str] | None = None,
+    event_crosswalk: Mapping[tuple[str, str], str] | None = None,
 ) -> tuple[list[str], str]:
+    source_id = _text(observation.get("source_id"))
+    source_record_id = _text(
+        observation.get("source_record_id") or observation.get("entity_key")
+    )
+    if event_crosswalk and (source_id, source_record_id) in event_crosswalk:
+        return [event_crosswalk[(source_id, source_record_id)]], "NATIVE_EVENT_CROSSWALK"
+
     home = _club_key(aliases.get(_text(observation.get("home_team")), observation.get("home_team")))
     away = _club_key(aliases.get(_text(observation.get("away_team")), observation.get("away_team")))
     kickoff_date = _text(observation.get("kickoff_date"))[:10] or _text(
         observation.get("kickoff_utc")
     )[:10]
     competition = _competition_key(observation.get("competition_id"))
+    season = _season_key(
+        observation.get("season_id") or observation.get("source_season_id")
+    )
     if not (home and away and kickoff_date):
         return [], "MISSING_IDENTITY_FIELDS"
+
+    source_home_id = _text(
+        observation.get("source_home_team_id") or observation.get("home_team_id")
+    )
+    source_away_id = _text(
+        observation.get("source_away_team_id") or observation.get("away_team_id")
+    )
+    if team_crosswalk and native_index and season and source_home_id and source_away_id:
+        canonical_home = team_crosswalk.get((source_id, source_home_id))
+        canonical_away = team_crosswalk.get((source_id, source_away_id))
+        if canonical_home and canonical_away:
+            native = native_index.get((season, canonical_home, canonical_away, kickoff_date), [])
+            if native:
+                return sorted(set(native)), "NATIVE_TEAM_IDS_SEASON_DATE"
+
+    if season and season_index:
+        exact = season_index.get((competition, season, kickoff_date, home, away), [])
+        if exact:
+            return sorted(set(exact)), "EXACT_COMPETITION_SEASON_DATE_TEAMS"
+        date_value = _date(kickoff_date)
+        if date_value is None:
+            return [], "INVALID_DATE"
+        adjacent: list[str] = []
+        for days in range(1, MAX_ADJACENT_DAYS + 1):
+            for offset in (-days, days):
+                candidate_date = date.fromordinal(date_value.toordinal() + offset).isoformat()
+                adjacent.extend(
+                    season_index.get((competition, season, candidate_date, home, away), [])
+                )
+        if adjacent:
+            return sorted(set(adjacent)), "ADJACENT_DATE_TEAMS_SEASON"
+        return [], "NO_CANDIDATE_IN_SEASON"
+
     exact = index.get((competition, kickoff_date, home, away), [])
     if exact:
         return sorted(set(exact)), "EXACT_COMPETITION_DATE_TEAMS"
     date_value = _date(kickoff_date)
     if date_value is None:
         return [], "INVALID_DATE"
-    adjacent: list[str] = []
+    adjacent = []
     for days in range(1, MAX_ADJACENT_DAYS + 1):
         for offset in (-days, days):
             candidate_date = date.fromordinal(date_value.toordinal() + offset).isoformat()
@@ -177,10 +234,12 @@ def build_identity_review(
     observations: Iterable[Mapping[str, Any]],
     *,
     aliases: Mapping[str, str] | None = None,
+    team_crosswalk: Mapping[tuple[str, str], str] | None = None,
+    event_crosswalk: Mapping[tuple[str, str], str] | None = None,
     now_utc: datetime | None = None,
 ) -> dict[str, Any]:
     alias_map = aliases or {}
-    index, team_date_index = _candidate_index(fixtures, teams)
+    index, team_date_index, season_index, native_index = _candidate_index(fixtures, teams)
     fixture_rows = [dict(row) for row in fixtures]
     grouped: dict[tuple[str, str, str], list[Mapping[str, Any]]] = defaultdict(list)
     for observation in observations:
@@ -189,7 +248,15 @@ def build_identity_review(
     rows: list[dict[str, Any]] = []
     for event_key, event_rows in grouped.items():
         observation = event_rows[0]
-        candidates, reason = _candidates(observation, index, alias_map)
+        candidates, reason = _candidates(
+            observation,
+            index,
+            alias_map,
+            season_index=season_index,
+            native_index=native_index,
+            team_crosswalk=team_crosswalk,
+            event_crosswalk=event_crosswalk,
+        )
         home_raw = _text(observation.get("home_team"))
         away_raw = _text(observation.get("away_team"))
         alias_used = any(
@@ -209,15 +276,22 @@ def build_identity_review(
         kickoff_date = _text(observation.get("kickoff_date"))[:10] or _text(
             observation.get("kickoff_utc")
         )[:10]
+        season_value = _text(
+            observation.get("season_id") or observation.get("source_season_id")
+        )
         if len(candidates) > 1:
             disposition = MULTIPLE_CANDIDATES
+        elif len(candidates) == 1 and has_official_context and reason in {
+            "NATIVE_EVENT_CROSSWALK", "NATIVE_TEAM_IDS_SEASON_DATE"
+        }:
+            disposition = EXACT_IDENTITY_ESTABLISHED
         elif len(candidates) == 1 and has_official_context and alias_used:
             disposition = DOCUMENTED_ALIAS_REQUIRED
         elif len(candidates) == 1 and has_official_context:
             disposition = ELIGIBLE_FOR_LINK_REVIEW
         elif len(candidates) == 1:
             disposition = NO_RELIABLE_IDENTITY_EVIDENCE
-        elif reason == "NO_CANDIDATE" and team_date_index.get(
+        elif reason in {"NO_CANDIDATE", "NO_CANDIDATE_IN_SEASON"} and team_date_index.get(
             (kickoff_date, home, away)
         ):
             disposition = COMPETITION_OR_SEASON_CONFLICT
@@ -245,7 +319,15 @@ def build_identity_review(
             "home_team": _text(observation.get("home_team")),
             "away_team": _text(observation.get("away_team")),
             "competition_id": _text(observation.get("competition_id")),
-            "season_id": _text(observation.get("season_id")),
+            "season_id": season_value,
+            "source_home_team_id": _text(
+                observation.get("source_home_team_id") or observation.get("home_team_id")
+            ),
+            "source_away_team_id": _text(
+                observation.get("source_away_team_id") or observation.get("away_team_id")
+            ),
+            "season_evidence": "PRESENT" if season_value else "MISSING",
+            "matching_evidence": reason,
             "round": _text(observation.get("round")),
             "kickoff_date": _text(observation.get("kickoff_date"))[:10],
             "kickoff_utc": _text(observation.get("kickoff_utc")),
