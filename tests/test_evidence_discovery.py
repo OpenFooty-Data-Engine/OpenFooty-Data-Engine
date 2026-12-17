@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 
@@ -396,3 +398,20 @@ def test_discovery_investigates_the_nearest_future_fixture_first(tmp_path):
     )
     result = discovery.discover_queue(queue, max_items=1)
     assert result["items"][0]["entity_key"] == "near"
+
+
+def test_configured_feed_competition_keys_match_canonical_ids():
+    root = Path(__file__).resolve().parents[1]
+    sources = json.loads((root / "config/evidence_sources.json").read_text(encoding="utf-8"))
+    configured = {
+        competition
+        for source in sources["sources"]
+        for competition in (source.get("feed_competition_urls") or {})
+    }
+    canonical = {
+        row["competition_id"]
+        for row in tomllib.loads(
+            (root / "config/openfootball_competitions.toml").read_text(encoding="utf-8")
+        )["competitions"]
+    }
+    assert configured <= canonical
