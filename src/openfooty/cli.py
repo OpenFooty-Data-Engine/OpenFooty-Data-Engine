@@ -297,6 +297,13 @@ def main() -> None:
     promotion_rollback_parser.add_argument("audit")
     promotion_rollback_parser.add_argument("--data-dir", default="data/processed")
 
+    fetch_football_data_history_parser = subparsers.add_parser(
+        "fetch-football-data-history",
+        help="Fetch bounded recent football-data.org matches for kickoff-clock completion",
+    )
+    fetch_football_data_history_parser.add_argument("--days", type=int, default=60)
+    fetch_football_data_history_parser.add_argument("--output", required=True)
+
     extract_football_data_parser = subparsers.add_parser(
         "extract-football-data-observations",
         help="Convert football-data.org raw qualification artifacts into observation records",
@@ -1286,6 +1293,10 @@ def main() -> None:
 
         result = rollback_completion_promotion(args.audit, CsvStore(args.data_dir))
         print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "fetch-football-data-history":
+        from .football_data_history import fetch_football_data_history
+
+        print(json.dumps(fetch_football_data_history(args.output, days=args.days), sort_keys=True))
     elif args.command == "extract-football-data-observations":
         from .football_data_observations import write_football_data_observations
 
