@@ -339,6 +339,31 @@ def main() -> None:
         help="Reviewed provider team-name alias register (defaults to the committed register)",
     )
 
+    bootstrap_fixtures_parser = subparsers.add_parser(
+        "bootstrap-official-fixtures",
+        help=(
+            "Bootstrap canonical fixtures for identity-qualified competitions "
+            "that have no canonical fixtures yet; dry-run unless --apply is set"
+        ),
+    )
+    bootstrap_fixtures_parser.add_argument("--data-dir", default="data/processed")
+    bootstrap_fixtures_parser.add_argument("--output-dir", default="data/processed")
+    bootstrap_fixtures_parser.add_argument(
+        "--profiles", default="config/federation_source_profiles.json"
+    )
+    bootstrap_fixtures_parser.add_argument(
+        "--source-id", action="append", default=[],
+        help="Limit to a qualified source ID; repeat for multiple sources",
+    )
+    bootstrap_fixtures_parser.add_argument(
+        "--competition-id", action="append", default=[],
+        help="Limit to a competition ID; repeat for multiple competitions",
+    )
+    bootstrap_fixtures_parser.add_argument(
+        "--apply", action="store_true",
+        help="Write canonical fixtures, teams, competitions, seasons and results",
+    )
+
     discover_evidence_parser = subparsers.add_parser(
         "discover-evidence",
         help="Find registered public pages and attach verified quotable evidence to queue items",
@@ -1335,6 +1360,27 @@ def main() -> None:
             "queue": str(path),
             "queue_sha256": queue["queue_sha256"],
             "summary": queue["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "bootstrap-official-fixtures":
+        from .csv_store import CsvStore
+        from .official_fixture_bootstrap import (
+            build_official_fixture_bootstrap,
+            write_bootstrap_report,
+        )
+
+        report = build_official_fixture_bootstrap(
+            CsvStore(args.data_dir),
+            profile_path=args.profiles,
+            source_ids=args.source_id,
+            competition_ids=args.competition_id,
+            apply=args.apply,
+        )
+        json_path, markdown_path = write_bootstrap_report(report, args.output_dir)
+        print(json.dumps({
+            "status": "APPLIED" if args.apply else "DRY_RUN",
+            "report": str(json_path),
+            "markdown": str(markdown_path),
+            "summary": report["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "discover-evidence":
         from .evidence_discovery import discover_queue_paths

@@ -57,11 +57,18 @@ def audit_collection(
         item["competition_id"] for item in catalogue["competitions"]
     }
     actual_competition_ids = {row["competition_id"] for row in competitions}
-    if expected_competition_ids != actual_competition_ids:
+    missing_competition_ids = expected_competition_ids - actual_competition_ids
+    if missing_competition_ids:
         errors.append(
             "Competition coverage mismatch: "
             f"expected={sorted(expected_competition_ids)}, "
             f"actual={sorted(actual_competition_ids)}"
+        )
+    extra_competition_ids = actual_competition_ids - expected_competition_ids
+    if extra_competition_ids:
+        warnings.append(
+            "Canonical competitions outside the catalogue: "
+            + ", ".join(sorted(extra_competition_ids))
         )
 
     def duplicates(rows: list[dict[str, str]], key: str) -> list[str]:

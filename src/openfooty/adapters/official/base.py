@@ -80,6 +80,8 @@ class OfficialFixture:
     away_score: str = ""
     publication_state: str = OFFICIAL_KICKOFF_PUBLISHED
     payload_sha256: str = ""
+    home_team_id: str = ""
+    away_team_id: str = ""
 
     def to_record(self) -> dict[str, Any]:
         record = {
@@ -102,6 +104,10 @@ class OfficialFixture:
         }
         if self.kickoff_time_local:
             record["kickoff_time_local"] = self.kickoff_time_local
+        if self.home_team_id:
+            record["home_team_id"] = self.home_team_id
+        if self.away_team_id:
+            record["away_team_id"] = self.away_team_id
         if self.publication_state == OFFICIAL_DATE_ONLY:
             record["kickoff_date"] = self.kickoff_utc[:10]
             record["kickoff_utc"] = ""

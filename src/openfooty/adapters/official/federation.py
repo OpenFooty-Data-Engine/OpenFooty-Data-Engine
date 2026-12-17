@@ -805,6 +805,7 @@ class FederationProfile:
     request_budget: dict[str, Any] = field(default_factory=dict)
     qualification_status: str = PROFILE_DEFINED
     collection_enabled: bool = False
+    bootstrap_enabled: bool = False
     supported_fields: list[str] = field(default_factory=list)
     parser_version: str = "federation-parser-v1"
     notes: list[str] = field(default_factory=list)
@@ -822,6 +823,7 @@ class FederationProfile:
             request_budget=dict(payload.get("request_budget") or {}),
             qualification_status=_text(payload.get("qualification_status")) or PROFILE_DEFINED,
             collection_enabled=payload.get("collection_enabled") is True,
+            bootstrap_enabled=payload.get("bootstrap_enabled") is True,
             supported_fields=[_text(item) for item in payload.get("supported_fields", [])],
             parser_version=_text(payload.get("parser_version")) or "federation-parser-v1",
             notes=[_text(item) for item in payload.get("notes", [])],
@@ -839,6 +841,7 @@ class FederationProfile:
             "request_budget": self.request_budget,
             "qualification_status": self.qualification_status,
             "collection_enabled": self.collection_enabled,
+            "bootstrap_enabled": self.bootstrap_enabled,
             "supported_fields": self.supported_fields,
             "parser_version": self.parser_version,
             "notes": self.notes,
@@ -1345,6 +1348,8 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
             _lookup(item, self._paths(mapping.get("away_team")))
             or _extract_team(item, _AWAY_HINTS)
         )
+        home_team_id = _text(_lookup(item, self._paths(mapping.get("home_team_id"))))
+        away_team_id = _text(_lookup(item, self._paths(mapping.get("away_team_id"))))
         if not (source_record_id and home and away):
             if len(self.health["failures"]) < 20:
                 self.health["failures"].append({
@@ -1385,6 +1390,8 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
             source_record_id=source_record_id,
             home_team=home,
             away_team=away,
+            home_team_id=home_team_id,
+            away_team_id=away_team_id,
             kickoff_utc=kickoff_utc,
             kickoff_timezone=self.timezone,
             kickoff_time_local=local_clock,

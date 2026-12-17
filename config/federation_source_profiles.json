@@ -215,7 +215,8 @@
       "parser_version": "federation-parser-v1",
       "notes": [
         "Parser qualified on 10 fixtures from the official calendar. Collection enabled for the observation ledger only; canonical promotion remains a separate gate."
-      ]
+      ],
+      "bootstrap_enabled": true
     },
     {
       "source_id": "ligue2-official-candidate",
@@ -285,7 +286,9 @@
         "round": [
           "round.translations.name.EN",
           "matchday.translations.longName.EN"
-        ]
+        ],
+        "home_team_id": "homeTeam.id",
+        "away_team_id": "awayTeam.id"
       },
       "request_budget": {
         "max_requests": 4,
@@ -301,12 +304,15 @@
         "home_score",
         "away_score",
         "venue",
-        "round"
+        "round",
+        "home_team_id",
+        "away_team_id"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
         "Public UEFA match API qualified on 234 fixtures. Collection enabled for the observation ledger only; canonical promotion remains a separate gate."
-      ]
+      ],
+      "bootstrap_enabled": true
     },
     {
       "source_id": "uefa-europa-official",
@@ -341,7 +347,9 @@
         "round": [
           "round.translations.name.EN",
           "matchday.translations.longName.EN"
-        ]
+        ],
+        "home_team_id": "homeTeam.id",
+        "away_team_id": "awayTeam.id"
       },
       "request_budget": {
         "max_requests": 4,
@@ -357,12 +365,15 @@
         "home_score",
         "away_score",
         "venue",
-        "round"
+        "round",
+        "home_team_id",
+        "away_team_id"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
         "Public UEFA match API qualified on 224 fixtures. Collection enabled for the observation ledger only; canonical promotion remains a separate gate."
-      ]
+      ],
+      "bootstrap_enabled": true
     },
     {
       "source_id": "uefa-conference-official",
@@ -397,7 +408,9 @@
         "round": [
           "round.translations.name.EN",
           "matchday.translations.longName.EN"
-        ]
+        ],
+        "home_team_id": "homeTeam.id",
+        "away_team_id": "awayTeam.id"
       },
       "request_budget": {
         "max_requests": 4,
@@ -413,12 +426,15 @@
         "home_score",
         "away_score",
         "venue",
-        "round"
+        "round",
+        "home_team_id",
+        "away_team_id"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
         "Public UEFA match API qualified on 366 fixtures. Collection enabled for the observation ledger only; canonical promotion remains a separate gate."
-      ]
+      ],
+      "bootstrap_enabled": true
     },
     {
       "source_id": "eredivisie-official",

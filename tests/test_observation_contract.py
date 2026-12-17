@@ -273,3 +273,13 @@ def test_load_observation_records_reads_espn_fixture_report(tmp_path):
     assert observation["status"] == "scheduled"
     assert observation["kickoff_utc"] == "2026-12-20T15:00:00Z"
     assert observation["source_url"].startswith("https://site.api.espn.com/")
+
+
+def test_normalize_observation_maps_upcoming_and_prematch_to_scheduled():
+    for raw in ("UPCOMING", "PreMatch"):
+        observation = normalize_observation(
+            _record(lifecycle_raw=raw, home_score=None, away_score=None),
+            retrieved_at_utc="2026-11-28T00:00:00Z",
+            source_url="https://example.test/fixtures",
+        )
+        assert observation["status"] == "scheduled"
