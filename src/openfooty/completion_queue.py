@@ -528,8 +528,8 @@ def _investigation_order(
     )
     return (
         future_rank,
-        priority,
         field_priority,
+        priority,
         _clean(item.get("dataset")),
         kickoff_date or "9999-12-31",
         _clean(item.get("entity_key")),
@@ -735,8 +735,8 @@ def build_completion_queue(
 
     items.extend(conflict_items)
 
-    # Deduplicate exact repeats while keeping deterministic ordering. Items
-    # with provider evidence are investigated before plain missing values.
+    # Deduplicate exact repeats while keeping deterministic ordering. Within a
+    # field class, items with provider evidence precede plain missing values.
     unique: dict[tuple[str, str, str, str], dict[str, Any]] = {}
     for item in items:
         key = (item["dataset"], item["entity_key"], item["field_name"], item["state"])

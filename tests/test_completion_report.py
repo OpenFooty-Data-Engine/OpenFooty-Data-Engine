@@ -53,6 +53,18 @@ def test_report_counts_outcomes_by_competition_field_and_provider():
     assert spanish["abstain_reasons"] == {"NO_PUBLISHED_KICKOFF_TIME": 1}
 
 
+def test_report_uses_explicit_investigated_count():
+    report = build_completion_report(
+        _queue(), _candidates(), investigated_items=2
+    )
+    assert report["coverage"] == {
+        "queue_items_total": 3,
+        "investigated_items": 2,
+        "deferred_items": 1,
+        "investigated_share": 0.6667,
+    }
+
+
 def test_report_joins_candidate_rows_to_the_queue_group():
     queue = {
         "current_season": "2026-27",

@@ -87,6 +87,28 @@ def test_prediction_critical_fields_are_investigated_before_optional_fields(tmp_
     assert fields.index("kickoff_time_local") < fields.index("venue")
 
 
+def test_missing_kickoff_precedes_conflicting_optional_field(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["kickoff_time_local"] = ""
+    store.write("fixtures", fixtures)
+    store.write("source_observations", [
+        {
+            "observation_id": "o1", "dataset": "fixtures", "entity_key": "f1",
+            "field_name": "round", "observed_value": "2", "source_id": "srcA",
+        },
+        {
+            "observation_id": "o2", "dataset": "fixtures", "entity_key": "f1",
+            "field_name": "round", "observed_value": "3", "source_id": "srcB",
+        },
+    ])
+
+    queue = build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z")
+    fields = [item["field_name"] for item in queue["items"] if item["entity_key"] == "f1"]
+
+    assert fields.index("kickoff_time_local") < fields.index("round")
+
+
 def test_conflicting_field_is_not_also_queued_as_unverified(tmp_path):
     store = _store(tmp_path)
     store.write("source_observations", [
