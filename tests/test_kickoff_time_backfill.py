@@ -289,6 +289,29 @@ def test_backfill_allows_football_data_single_provider_date_correction(tmp_path)
     assert report["filled"][0]["date_correction_basis"] == "single_provider"
 
 
+def test_backfill_allows_official_single_provider_date_correction(tmp_path):
+    store = _store(tmp_path)
+    _observation(
+        store,
+        source_id="bundesliga-official",
+        kickoff_utc="2026-12-18T19:00:00Z",
+        kickoff_date="2026-12-18",
+        source_url="https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/15",
+    )
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+        allow_single_provider_date_correction=True,
+    )
+
+    fixture = store.read("fixtures")[0]
+    assert report["summary"]["date_corrected_by_single_provider"] == 1
+    assert fixture["kickoff_date"] == "2026-12-18"
+    assert report["filled"][0]["date_correction_basis"] == "single_provider"
+
+
 def test_backfill_does_not_correct_date_for_finished_fixture(tmp_path):
     store = _store(tmp_path)
     fixture = store.read("fixtures")[0]
