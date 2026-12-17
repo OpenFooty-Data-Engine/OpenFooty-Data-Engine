@@ -90,6 +90,7 @@ def extract_football_data_observations(
                     },
                     "kickoff_utc": normalized["kickoff_utc"],
                     "kickoff_date": str(normalized["kickoff_utc"])[:10],
+                    "venue": str(row.get("venue") or "").strip(),
                     "source_url": source_url,
                     "retrieved_at_utc": retrieved,
                 }

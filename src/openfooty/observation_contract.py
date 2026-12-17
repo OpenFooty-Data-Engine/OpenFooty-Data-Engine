@@ -17,6 +17,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
@@ -157,6 +158,55 @@ def name_key(value: Any) -> str:
     text = unicodedata.normalize("NFKD", _text(value))
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.casefold()).split())
+
+
+LEDGER_WIDE_FIELDS = frozenset((
+    *FIXTURE_FIELDS,
+    *RESULT_FIELDS,
+    "home_team",
+    "away_team",
+    "competition_id",
+))
+
+
+def observations_from_ledger(
+    rows: Iterable[Mapping[str, Any]],
+) -> list[dict[str, str]]:
+    """Pivot long-form fixture and result rows into one wide record per source entity.
+
+    A field with multiple values for the same source entity is left blank: the
+    provider supplied contradictory values, so it is not safe to map either one.
+    """
+    grouped: dict[tuple[str, str], dict[str, set[str]]] = defaultdict(
+        lambda: defaultdict(set)
+    )
+    metadata: dict[tuple[str, str], dict[str, str]] = {}
+    for row in rows:
+        if _text(row.get("dataset")) not in {"fixtures", "results"}:
+            continue
+        source_id = _text(row.get("source_id"))
+        entity_key = _text(row.get("entity_key"))
+        field_name = _text(row.get("field_name"))
+        if not (source_id and entity_key and field_name in LEDGER_WIDE_FIELDS):
+            continue
+        key = (source_id, entity_key)
+        grouped[key][field_name].add(_text(row.get("observed_value")))
+        meta = metadata.setdefault(key, {})
+        for name in ("source_url", "retrieved_at_utc"):
+            value = _text(row.get(name))
+            if value and name not in meta:
+                meta[name] = value
+    records: list[dict[str, str]] = []
+    for key, fields in grouped.items():
+        wide = {
+            name: (next(iter(values)) if len(values) == 1 else "")
+            for name, values in fields.items()
+        }
+        wide["source_id"] = key[0]
+        wide["entity_key"] = key[1]
+        wide.update(metadata[key])
+        records.append(wide)
+    return records
 
 
 def source_id_for(value: Any, fallback: str = "") -> str:
