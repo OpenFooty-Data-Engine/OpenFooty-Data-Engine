@@ -579,6 +579,15 @@ class EvidenceDiscovery:
             kickoff_date = _entity_value(item, "kickoff_date")
             return bool(kickoff_date) and kickoff_date >= today
 
+        def _state_priority(item: Mapping[str, Any]) -> int:
+            if str(item.get("state") or "") == "CONFLICTING":
+                return 0
+            if item.get("observations"):
+                return 1
+            if str(item.get("state") or "") == "UNVERIFIED":
+                return 2
+            return 3
+
         ordered = sorted(
             queue["items"],
             key=lambda item: (
@@ -588,6 +597,7 @@ class EvidenceDiscovery:
                     and str(item.get("field_name") or "") in feed_fields
                 ) else 1,
                 0 if isinstance(item, Mapping) and _is_future(item) else 1,
+                _state_priority(item) if isinstance(item, Mapping) else 3,
                 _entity_value(item, "kickoff_date") or "9999-12-31"
                 if isinstance(item, Mapping) else "9999-12-31",
                 field_order.get(str(item.get("field_name") or ""), 9)

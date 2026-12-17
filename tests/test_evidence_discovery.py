@@ -296,6 +296,35 @@ def test_discovery_investigates_future_fixtures_before_past_ones(tmp_path):
     assert result["items"][0]["entity_key"] == "future"
 
 
+def test_discovery_investigates_conflicts_before_missing_fields(tmp_path):
+    from datetime import datetime, timezone
+
+    queue = {
+        "queue_version": "completion-queue-v1",
+        "current_season": "2026-27",
+        "items": [
+            {
+                **_item(), "entity_key": "missing",
+                "field_name": "kickoff_time_local", "kickoff_date": "2026-12-19",
+                "state": "MISSING",
+            },
+            {
+                **_item(), "entity_key": "conflict",
+                "field_name": "kickoff_utc", "kickoff_date": "2027-01-01",
+                "state": "CONFLICTING", "observations": [{"source_id": "a"}],
+                "observed_values": ["2027-01-01T15:00:00Z", "2027-01-02T15:00:00Z"],
+            },
+        ],
+    }
+    discovery = EvidenceDiscovery(
+        [_source()], tmp_path / "evidence",
+        opener=_opener({}), robots_checker=lambda _url, _agent: True,
+        now=datetime(2026, 12, 16, tzinfo=timezone.utc),
+    )
+    result = discovery.discover_queue(queue, max_items=1)
+    assert result["items"][0]["entity_key"] == "conflict"
+
+
 def test_discovery_reads_openfootball_feed_by_competition(tmp_path):
     feed = "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json"
     payload = json.dumps({
