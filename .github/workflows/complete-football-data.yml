@@ -512,9 +512,17 @@ jobs:
           if [ -z "$CANDIDATES" ]; then
             CANDIDATES="data/processed/completion_candidates.json"
           fi
+          INVESTIGATED_ITEMS="$(python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/processed/completion_worker_errors.json")
+          print(json.loads(path.read_text()).get("processed", 0) if path.exists() else 0)
+          PY
+          )"
           openfooty completion-report \
             --queue "${{ steps.evidence.outputs.path }}" \
             --candidates "$CANDIDATES" \
+            --investigated-items "$INVESTIGATED_ITEMS" \
             --output data/processed
 
       - name: Build field-level completeness report

@@ -37,6 +37,7 @@ def build_completion_report(
     candidates: Iterable[Mapping[str, Any]],
     *,
     generated_at_utc: str | None = None,
+    investigated_items: int | None = None,
 ) -> dict[str, Any]:
     """Group the queue and candidate verdicts by competition, field and provider."""
     queue_items = [
@@ -117,7 +118,10 @@ def build_completion_report(
     totals["reject_reasons"] = dict(sorted(total_reject_reasons.items()))
     queue_summary = queue.get("summary") if isinstance(queue.get("summary"), Mapping) else {}
     total_queued = int(queue_summary.get("total_items") or len(queue_items))
-    investigated = len(queue_items)
+    investigated = (
+        len(queue_items) if investigated_items is None else int(investigated_items)
+    )
+    investigated = max(0, min(investigated, total_queued))
     coverage = {
         "queue_items_total": total_queued,
         "investigated_items": investigated,

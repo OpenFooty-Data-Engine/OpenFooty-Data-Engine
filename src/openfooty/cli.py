@@ -389,6 +389,11 @@ def main() -> None:
     )
     completion_report_parser.add_argument("--queue")
     completion_report_parser.add_argument("--candidates")
+    completion_report_parser.add_argument(
+        "--investigated-items",
+        type=int,
+        help="Items actually investigated; defaults to the queue length",
+    )
     completion_report_parser.add_argument("--output", default="data/processed")
 
     provider_state_parser = subparsers.add_parser(
@@ -1494,7 +1499,11 @@ def main() -> None:
             candidate_payload.get("candidates", [])
             if isinstance(candidate_payload, dict) else candidate_payload
         )
-        report = build_completion_report(queue, candidates)
+        report = build_completion_report(
+            queue,
+            candidates,
+            investigated_items=args.investigated_items,
+        )
         path = write_completion_report(report, args.output)
         markdown_path = write_completion_report_markdown(report, args.output)
         print(json.dumps({
