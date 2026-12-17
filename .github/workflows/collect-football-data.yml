@@ -153,6 +153,28 @@ jobs:
         if: hashFiles('quarantine-inputs/football-data-history/*.raw') != ''
         run: |
           openfooty ingest-observations             --input quarantine-inputs/football-data-history-observations.json             --source-id football-data-org             --data-dir data/processed             --output data/processed
+      - name: Collect official competition schedules
+        if: always()
+        run: |
+          openfooty collect-official-schedules \
+            --config config/official_competition_sources.json \
+            --data-dir data/processed \
+            --raw-dir data/raw/official_schedules \
+            --output data/processed \
+            --require-all-sources
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/official_schedule_collection.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              print("### Official competition schedules")
+              print(f"- Sources available: {report['summary']['sources_available']}")
+              print(f"- Fixtures seen: {report['summary']['fixtures_seen']}")
+              print(f"- Accepted observations: {report['summary']['accepted_observations']}")
+              print(f"- Canonical writes: {report['summary']['canonical_writes']}")
+          PY
+
       - name: Backfill local kickoff clocks from provider UTC
         if: always()
         run: |
@@ -203,6 +225,26 @@ jobs:
         id: reconcile_fixture_status
         if: always()
         run: openfooty reconcile-fixture-status --data-dir data/processed --output data/processed
+      - name: Report fixture recovery and prediction readiness
+        if: always()
+        continue-on-error: true
+        run: |
+          openfooty recovery-diagnostics \
+            --data-dir data/processed \
+            --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/prediction_readiness_diagnostics.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              print("### Prediction readiness")
+              print(f"- Ready: {report['summary']['prediction_ready']}")
+              print(f"- Blocked: {report['summary']['blocked']}")
+              for blocker, count in report["summary"]["primary_blockers"].items():
+                  print(f"- {blocker}: {count}")
+          PY
+
       - name: Rebuild derived standings and team performance
         id: derive_performance
         if: always() && steps.reconcile_fixture_status.outcome == 'success'
@@ -298,5 +340,6 @@ jobs:
           path: |
             data/processed/*
             data/quarantine/openfootball/
+            data/raw/official_schedules/
           if-no-files-found: warn
           retention-days: 90

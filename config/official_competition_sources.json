@@ -1,0 +1,145 @@
+{
+  "schema_version": "official-competition-sources-v1",
+  "description": "Official competition publications used for fixture schedule evidence. A registered source is not a published kickoff: each fixture carries its own publication state.",
+  "sources": [
+    {
+      "source_id": "efl-official",
+      "name": "English Football League",
+      "competition_id": "eng-championship",
+      "season_id": "eng-championship:2026-27",
+      "publisher": "English Football League",
+      "timezone": "Europe/London",
+      "adapter": "efl",
+      "supported_fields": ["fixtures", "kickoff", "status", "results"],
+      "retrieval": {
+        "method": "json_api",
+        "url": "https://multi-club-matches.webapi.gc.eflservices.co.uk/v2/matches",
+        "season_param": "2026",
+        "competition_param": "10",
+        "page_size": 500,
+        "days_back": 1,
+        "days_ahead": 365
+      },
+      "source_url_patterns": ["https://multi-club-matches.webapi.gc.eflservices.co.uk/v2/matches/*"],
+      "publication_lag_days": 14,
+      "freshness_hours": 12,
+      "update_frequency": "daily",
+      "qualification_status": "QUALIFIED",
+      "provenance_requirements": {
+        "source_url": true,
+        "retrieved_at_utc": true,
+        "raw_payload_sha256": true,
+        "provider_record_id": true
+      }
+    },
+    {
+      "source_id": "laliga-official",
+      "name": "LALIGA",
+      "competition_id": "es-laliga",
+      "season_id": "es-laliga:2026-27",
+      "publisher": "LALIGA",
+      "timezone": "Europe/Madrid",
+      "adapter": "laliga",
+      "supported_fields": ["fixtures", "kickoff", "venue", "round", "status"],
+      "retrieval": {
+        "method": "html_embedded_json",
+        "url": "https://www.laliga.com/en-GB/laliga-easports/results",
+        "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38]
+      },
+      "source_url_patterns": ["https://www.laliga.com/en-GB/laliga-easports/results?week=*"],
+      "publication_lag_days": 14,
+      "freshness_hours": 12,
+      "update_frequency": "daily",
+      "qualification_status": "QUALIFIED",
+      "provenance_requirements": {
+        "source_url": true,
+        "retrieved_at_utc": true,
+        "raw_payload_sha256": true,
+        "provider_record_id": true
+      }
+    },
+    {
+      "source_id": "lfp-official",
+      "name": "Ligue de Football Professionnel",
+      "competition_id": "fr-ligue-1",
+      "season_id": "fr-ligue-1:2026-27",
+      "publisher": "Ligue de Football Professionnel",
+      "timezone": "Europe/Paris",
+      "adapter": "ligue1",
+      "supported_fields": ["fixtures", "kickoff", "round", "status"],
+      "retrieval": {
+        "method": "json_api",
+        "url": "https://ma-api.ligue1.fr/championship-matches/championship/1/game-week/{week}?season=2026",
+        "weeks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+      },
+      "source_url_patterns": ["https://ma-api.ligue1.fr/championship-matches/championship/1/game-week/*"],
+      "publication_lag_days": 14,
+      "freshness_hours": 12,
+      "update_frequency": "daily",
+      "qualification_status": "QUALIFIED",
+      "provenance_requirements": {
+        "source_url": true,
+        "retrieved_at_utc": true,
+        "raw_payload_sha256": true,
+        "provider_record_id": true
+      }
+    },
+    {
+      "source_id": "lega-serie-a-official",
+      "name": "Lega Serie A",
+      "competition_id": "it-serie-a",
+      "season_id": "it-serie-a:2026-27",
+      "publisher": "Lega Serie A",
+      "timezone": "Europe/Rome",
+      "adapter": "serie_a",
+      "supported_fields": ["fixtures", "kickoff", "venue", "round", "status", "results"],
+      "retrieval": {
+        "method": "json_api",
+        "seasons_url": "https://api-sdp.legaseriea.it/v1/serie-a/football/competitions/serie-a%3A%3AFootball_Competition%3A%3Aec93b94f74294dc98ab5bcfd67fc0d88/seasons?locale=it-IT",
+        "matches_url": "https://api-sdp.legaseriea.it/v1/serie-a/football/seasons/{season_id}/matches?matchDayId=&locale=it-IT",
+        "season_name": "2026/2027"
+      },
+      "source_url_patterns": ["https://api-sdp.legaseriea.it/v1/serie-a/football/seasons/*/matches*"],
+      "publication_lag_days": 14,
+      "freshness_hours": 12,
+      "update_frequency": "daily",
+      "qualification_status": "QUALIFIED",
+      "provenance_requirements": {
+        "source_url": true,
+        "retrieved_at_utc": true,
+        "raw_payload_sha256": true,
+        "provider_record_id": true
+      }
+    },
+    {
+      "source_id": "liga-portugal-official",
+      "name": "Liga Portugal",
+      "competition_id": "pt-primeira-liga",
+      "season_id": "pt-primeira-liga:2026-27",
+      "publisher": "Liga Portugal",
+      "timezone": "Europe/Lisbon",
+      "adapter": "liga_portugal",
+      "supported_fields": ["fixtures", "kickoff", "venue", "round", "status"],
+      "retrieval": {
+        "method": "ical",
+        "calendar_ids": [
+          "7k5futbe5s0hl6kj2450gk6oviagmfvn%40import.calendar.google.com",
+          "8jg969l00ipf4g5850r9u9md0mg8r13d%40import.calendar.google.com",
+          "o1igg772pale6g6b63rmcqolvlhqmdhr%40import.calendar.google.com"
+        ],
+        "calendar_name_contains": "Liga Portugal Betclic"
+      },
+      "source_url_patterns": ["https://calendar.google.com/calendar/ical/*/public/basic.ics", "https://www.ligaportugal.pt/match/*"],
+      "publication_lag_days": 30,
+      "freshness_hours": 12,
+      "update_frequency": "daily",
+      "qualification_status": "QUALIFIED",
+      "provenance_requirements": {
+        "source_url": true,
+        "retrieved_at_utc": true,
+        "raw_payload_sha256": true,
+        "provider_record_id": true
+      }
+    }
+  ]
+}
