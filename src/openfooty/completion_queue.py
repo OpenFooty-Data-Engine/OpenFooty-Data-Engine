@@ -508,17 +508,16 @@ _FIELD_INVESTIGATION_PRIORITY = {
 }
 
 
-def _investigation_order(
-    item: Mapping[str, Any], today: str
-) -> tuple[int, int, int, str, str, str, str, str]:
+def investigation_priority(item: Mapping[str, Any], today: str) -> tuple[int, int, int]:
+    """Rank a queue item by prediction impact before provider evidence."""
     if item.get("state") == "CONFLICTING":
-        priority = 0
+        state_priority = 0
     elif item.get("observations"):
-        priority = 1
+        state_priority = 1
     elif item.get("state") == "UNVERIFIED":
-        priority = 2
+        state_priority = 2
     else:
-        priority = 3
+        state_priority = 3
     kickoff_date = _clean((item.get("entity") or {}).get("kickoff_date"))[:10]
     # Future fixtures are the only ones whose completion can still be used for
     # a pre-kickoff prediction; past fixtures follow for historical backfill.
@@ -526,10 +525,15 @@ def _investigation_order(
     field_priority = _FIELD_INVESTIGATION_PRIORITY.get(
         _clean(item.get("field_name")), 2
     )
+    return (future_rank, field_priority, state_priority)
+
+
+def _investigation_order(
+    item: Mapping[str, Any], today: str
+) -> tuple[int, int, int, str, str, str, str, str]:
+    kickoff_date = _clean((item.get("entity") or {}).get("kickoff_date"))[:10]
     return (
-        future_rank,
-        field_priority,
-        priority,
+        *investigation_priority(item, today),
         _clean(item.get("dataset")),
         kickoff_date or "9999-12-31",
         _clean(item.get("entity_key")),

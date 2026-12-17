@@ -24,7 +24,7 @@ from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
-from .completion_queue import canonical_sha256
+from .completion_queue import canonical_sha256, investigation_priority
 from .evidence_retrieval import _visible_text
 from .evidence_sources import EvidenceSource, load_evidence_sources, sources_for_field
 from .sitemap_discovery import (
@@ -40,6 +40,21 @@ from .website_extraction import (
 )
 
 DISCOVERY_VERSION = "evidence-discovery-v2"
+
+
+def _discovered_order(item: Mapping[str, Any], today: str) -> tuple[Any, ...]:
+    kickoff_date = _entity_value(item, "kickoff_date") or "9999-12-31"
+    return (
+        investigation_priority(item, today),
+        0 if item.get("evidence") else 1,
+        str(item.get("dataset") or ""),
+        kickoff_date,
+        str(item.get("entity_key") or ""),
+        str(item.get("field_name") or ""),
+        str(item.get("state") or ""),
+    )
+
+
 _LOC = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.IGNORECASE | re.DOTALL)
 _RSS_LINK = re.compile(r"<link>\s*(https://[^<\s]+)\s*</link>", re.IGNORECASE)
 _RSS_HREF = re.compile(r"<link[^>]+href=[\"'](https://[^\"']+)[\"']", re.IGNORECASE)
@@ -1127,7 +1142,7 @@ class EvidenceDiscovery:
         index_summary = self.build_source_index(ordered)
         items = ordered[:max_items] if max_items is not None else ordered
         discovered = [self._discover_item_from_index(item) for item in items]
-        discovered.sort(key=lambda item: 0 if item.get("evidence") else 1)
+        discovered.sort(key=lambda item: _discovered_order(item, today))
         result = dict(queue)
         result["items"] = discovered
         per_source_failures = Counter(row["source_id"] for row in self._failures)
