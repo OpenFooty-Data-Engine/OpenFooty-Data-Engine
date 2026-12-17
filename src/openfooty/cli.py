@@ -242,6 +242,18 @@ def main() -> None:
     )
     reconcile_status_parser.add_argument("--output", default="data/processed")
 
+    kickoff_reconciliation_parser = subparsers.add_parser(
+        "reconcile-kickoff-readiness",
+        help="Explain differences between kickoff backfill outcomes and readiness blockers",
+    )
+    kickoff_reconciliation_parser.add_argument(
+        "--backfill", default="data/processed/kickoff_time_backfill_report.json"
+    )
+    kickoff_reconciliation_parser.add_argument(
+        "--readiness", default="data/processed/prediction_readiness_diagnostics.json"
+    )
+    kickoff_reconciliation_parser.add_argument("--output", default="data/processed")
+
     api_parser = subparsers.add_parser(
         "collect-openligadb",
         help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
@@ -997,6 +1009,15 @@ def main() -> None:
         )
         report_path = write_backfill_report(report, args.output)
         print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
+    elif args.command == "reconcile-kickoff-readiness":
+        from .kickoff_reconciliation import (
+            reconcile_kickoff_files,
+            write_kickoff_reconciliation,
+        )
+
+        report = reconcile_kickoff_files(args.backfill, args.readiness)
+        report_path = write_kickoff_reconciliation(report, args.output)
+        print(json.dumps({**report["counts"], "status": report["status"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "derive-performance":
         from .csv_store import CsvStore
         catalogue = _load_catalogue()

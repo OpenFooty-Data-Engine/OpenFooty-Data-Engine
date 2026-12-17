@@ -316,6 +316,31 @@ jobs:
                           print(f"- {key}: {value}")
           PY
 
+      - name: Reconcile kickoff backfill and readiness counts
+        if: always()
+        continue-on-error: true
+        run: |
+          openfooty reconcile-kickoff-readiness \
+            --backfill data/processed/kickoff_time_backfill_report.json \
+            --readiness data/processed/prediction_readiness_diagnostics.json \
+            --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/kickoff_reconciliation.json")
+          if not path.exists():
+              print("### Kickoff reconciliation")
+              print("- Report not produced.")
+              raise SystemExit(0)
+          report = json.loads(path.read_text())
+          print("### Kickoff reconciliation")
+          print(f"- Status: {report['status']}")
+          for key, value in report["counts"].items():
+              print(f"- {key}: {value}")
+          for blocker, count in report["by_other_primary_blocker"].items():
+              print(f"- skipped with primary blocker {blocker}: {count}")
+          PY
+
       - name: Rebuild derived standings and team performance
         id: derive_performance
         if: always() && steps.reconcile_fixture_status.outcome == 'success'
