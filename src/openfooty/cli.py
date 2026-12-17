@@ -1573,6 +1573,7 @@ def main() -> None:
                 identity_events=identity["events"],
                 observations=official_observations,
                 teams=store.read("teams"),
+                official_source_ids=official_source_ids,
                 source_statuses=statuses,
                 covered_competitions=covered,
                 publication_windows=windows,

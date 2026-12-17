@@ -78,6 +78,7 @@ def build_kickoff_publication_audit(
     identity_events: Iterable[Mapping[str, Any]] = (),
     observations: Iterable[Mapping[str, Any]] = (),
     teams: Iterable[Mapping[str, Any]] = (),
+    official_source_ids: Iterable[str] = (),
     source_statuses: Mapping[str, str] | None = None,
     covered_competitions: Iterable[str] = (),
     publication_windows: Mapping[str, int] | None = None,
@@ -88,7 +89,12 @@ def build_kickoff_publication_audit(
     statuses = source_statuses or {}
     windows = publication_windows or {}
     covered = set(covered_competitions)
-    events = list(identity_events)
+    official_ids = set(official_source_ids)
+    events = [
+        event
+        for event in identity_events
+        if not official_ids or _text(event.get("source_id")) in official_ids
+    ]
     for observation in observations:
         events.append({
             "source_id": _text(observation.get("source_id")),
