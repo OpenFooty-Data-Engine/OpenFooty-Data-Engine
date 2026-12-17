@@ -254,6 +254,19 @@ def main() -> None:
     )
     kickoff_reconciliation_parser.add_argument("--output", default="data/processed")
 
+    kickoff_recovery_parser = subparsers.add_parser(
+        "kickoff-recovery-queue",
+        help="Create a fixture-level queue for unresolved kickoff clocks",
+    )
+    kickoff_recovery_parser.add_argument("--data-dir", default="data/processed")
+    kickoff_recovery_parser.add_argument(
+        "--backfill", default="data/processed/kickoff_time_backfill_report.json"
+    )
+    kickoff_recovery_parser.add_argument(
+        "--readiness", default="data/processed/prediction_readiness_diagnostics.json"
+    )
+    kickoff_recovery_parser.add_argument("--output", default="data/processed")
+
     api_parser = subparsers.add_parser(
         "collect-openligadb",
         help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
@@ -1018,6 +1031,25 @@ def main() -> None:
         report = reconcile_kickoff_files(args.backfill, args.readiness)
         report_path = write_kickoff_reconciliation(report, args.output)
         print(json.dumps({**report["counts"], "status": report["status"], "report": str(report_path)}, sort_keys=True))
+    elif args.command == "kickoff-recovery-queue":
+        from .csv_store import CsvStore
+        from .kickoff_recovery_queue import (
+            build_kickoff_recovery_queue,
+            write_kickoff_recovery_queue,
+        )
+
+        store = CsvStore(args.data_dir)
+        report = build_kickoff_recovery_queue(
+            store,
+            json.loads(Path(args.backfill).read_text(encoding="utf-8"))
+            if Path(args.backfill).is_file()
+            else {},
+            json.loads(Path(args.readiness).read_text(encoding="utf-8"))
+            if Path(args.readiness).is_file()
+            else {},
+        )
+        report_path = write_kickoff_recovery_queue(report, args.output)
+        print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "derive-performance":
         from .csv_store import CsvStore
         catalogue = _load_catalogue()
