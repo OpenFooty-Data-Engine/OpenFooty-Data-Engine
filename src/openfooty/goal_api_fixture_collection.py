@@ -84,7 +84,15 @@ def _team(value: Any, fallback_id: Any = None, fallback_name: Any = None) -> tup
         team_id, name = fallback_id, fallback_name if value is None else value
     return (str(team_id) if team_id is not None else None, str(name) if name is not None else None)
 
-def normalize_fixture(row: dict[str, Any], target: dict[str, str], league_id: str, query_date: str) -> dict[str, Any]:
+def normalize_fixture(
+    row: dict[str, Any],
+    target: dict[str, str],
+    league_id: str,
+    query_date: str,
+    *,
+    source_url: str = "",
+    retrieved_at_utc: str = "",
+) -> dict[str, Any]:
     home_id, home_name = _team(row.get("homeTeam") or row.get("home_team"), row.get("homeTeamId"), row.get("homeTeamName"))
     away_id, away_name = _team(row.get("awayTeam") or row.get("away_team"), row.get("awayTeamId"), row.get("awayTeamName"))
     kickoff_raw = row.get("kickoffUtc") or row.get("kickoff_utc")
@@ -106,7 +114,8 @@ def normalize_fixture(row: dict[str, Any], target: dict[str, str], league_id: st
         "query_date_matches_kickoff_utc": bool(kickoff and kickoff.date().isoformat() == query_date),
         "status_raw": status, "active_scheduled_candidate": name_key(status) in
         {"scheduled", "not started", "notstarted", "not started yet"},
-        "missing_required_fields": missing, "provider_season_id": row.get("seasonId") or row.get("season_id")}
+        "missing_required_fields": missing, "provider_season_id": row.get("seasonId") or row.get("season_id"),
+        "source_url": source_url, "retrieved_at_utc": retrieved_at_utc}
 
 class GoalClient:
     def __init__(self, api_key: str, output: Path, cap: int, opener: Callable[..., Any] | None = None,
@@ -231,7 +240,17 @@ def collect(api_key: str | None, output_dir: str | Path, *, start_date: date | N
                 for row in rows:
                     if not isinstance(row, dict):
                         continue
-                    item = normalize_fixture(row, target, league_id, day)
+                    item = normalize_fixture(
+                        row,
+                        target,
+                        league_id,
+                        day,
+                        source_url=(
+                            f"{BASE_URL}/fixtures/date/{day}?leagueId={league_id}"
+                            f"&limit={PAGE_SIZE}&offset={page_offset}"
+                        ),
+                        retrieved_at_utc=str(client.manifest[-1].get("retrieved_at_utc") or ""),
+                    )
                     fid = item["provider_fixture_id"]
                     item["duplicate_provider_fixture_id"] = bool(fid and fid in seen_ids)
                     if fid:
