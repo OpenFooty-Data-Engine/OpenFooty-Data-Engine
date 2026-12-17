@@ -25,9 +25,7 @@ REQUEST_GAP_SECONDS = 6.1
 HISTORY_VERSION = "football-data-history-v1"
 
 
-def date_windows(days: int, *, today: date | None = None) -> list[tuple[date, date]]:
-    end = today or date.today()
-    start = end - timedelta(days=days)
+def _bounded_windows(start: date, end: date) -> list[tuple[date, date]]:
     windows = []
     cursor = start
     while cursor <= end:
@@ -35,6 +33,18 @@ def date_windows(days: int, *, today: date | None = None) -> list[tuple[date, da
         windows.append((cursor, window_end))
         cursor = window_end + timedelta(days=1)
     return windows
+
+
+def date_windows(days: int, *, today: date | None = None) -> list[tuple[date, date]]:
+    end = today or date.today()
+    return _bounded_windows(end - timedelta(days=days), end)
+
+
+def future_date_windows(
+    days_ahead: int, *, today: date | None = None
+) -> list[tuple[date, date]]:
+    start = today or date.today()
+    return _bounded_windows(start, start + timedelta(days=days_ahead))
 
 
 def _request(
@@ -60,6 +70,8 @@ def fetch_football_data_history(
     output_dir: str | Path,
     *,
     days: int = 60,
+    days_ahead: int = 0,
+    today: date | None = None,
     token: str | None = None,
     opener: Callable[..., Any] = urlopen,
     sleep: Callable[[float], None] = time.sleep,
@@ -68,10 +80,13 @@ def fetch_football_data_history(
     report: dict[str, Any] = {
         "history_version": HISTORY_VERSION,
         "days": days,
+        "days_ahead": days_ahead,
         "status": "FETCHED",
         "windows": 0,
+        "future_windows": 0,
         "requests": 0,
         "matches": 0,
+        "future_matches": 0,
         "errors": [],
         "files": [],
     }
@@ -81,7 +96,10 @@ def fetch_football_data_history(
 
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
-    windows = date_windows(days)
+    past_windows = date_windows(days, today=today)
+    windows = [*past_windows]
+    if days_ahead:
+        windows.extend(future_date_windows(days_ahead, today=today))
     for index, (start, end) in enumerate(windows):
         if index:
             sleep(REQUEST_GAP_SECONDS)
@@ -107,6 +125,9 @@ def fetch_football_data_history(
         )
         report["windows"] += 1
         report["matches"] += len(matches)
+        if index >= len(past_windows):
+            report["future_windows"] += 1
+            report["future_matches"] += len(matches)
         report["files"].append(str(path))
     if not report["windows"]:
         report["status"] = "NO_WINDOWS_FETCHED"
