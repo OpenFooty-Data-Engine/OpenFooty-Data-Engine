@@ -424,3 +424,119 @@ def test_implausible_or_opaque_fixtures_are_rejected():
     assert result.fixtures == []
     assert result.source_status == "PARSER_OUTPUT_UNUSABLE"
     assert adapter.health["failures"]
+
+
+def test_html_cards_parses_spfl_fixture_cards():
+    html = """
+    <div class="fixtures-list__group" data-fixture="g2643873" data-state="PreMatch">
+      <p class="fixtures-list__group__title">William Hill Premiership</p>
+      <p class="fixtures-list__group__day">Saturday 19th December 2026</p>
+      <dl class="fixtures-list__group__fixtures">
+        <dt>15:00</dt>
+        <dd><span><a href="/clubs/dundee-united/fixtures">Dundee United</a> v
+        <a href="/clubs/kilmarnock/fixtures">Kilmarnock</a></span></dd>
+      </dl>
+    </div>
+    """
+    adapter = FederationScheduleAdapter(
+        _profile("html_cards"), now_utc=NOW, client=StaticClient(html, "text/html")
+    )
+
+    result = adapter.collect()
+
+    assert len(result.fixtures) == 1
+    fixture = result.fixtures[0]
+    assert fixture.source_record_id == "g2643873"
+    assert fixture.home_team == "Dundee United"
+    assert fixture.away_team == "Kilmarnock"
+    assert fixture.kickoff_time_local == "15:00"
+    assert fixture.status == "scheduled"
+
+
+def test_html_cards_parses_tff_match_rows_and_round():
+    html = """
+    <div>16.Hafta</div>
+    <table>
+      <tr class="haftaninMaclariTr">
+        <td class="haftaninMaclariTarih"><b>
+          <span id="ctl00_MPane_lblTarih">18.12.2026</span>
+          <span id="ctl00_MPane_lblSaat">20:00</span>
+        </b></td>
+        <td class="haftaninMaclariEv"><a href="Default.aspx?pageId=28&kulupID=39">
+          <span>KASIMPAŞA A.Ş.</span></a></td>
+        <td class="haftaninMaclariSkor"><b>
+          <a href="Default.aspx?pageId=29&macId=317920">-</a></b></td>
+        <td class="haftaninMaclariDeplasman"><a href="Default.aspx?pageId=28&kulupID=3592">
+          <span>FENERBAHÇE A.Ş.</span></a></td>
+      </tr>
+    </table>
+    """
+    profile = _profile("html_cards")
+    profile["timezone"] = "Europe/Istanbul"
+    adapter = FederationScheduleAdapter(
+        profile, now_utc=NOW, client=StaticClient(html, "text/html")
+    )
+
+    result = adapter.collect()
+
+    assert len(result.fixtures) == 1
+    fixture = result.fixtures[0]
+    assert fixture.source_record_id == "317920"
+    assert fixture.home_team == "KASIMPAŞA A.Ş."
+    assert fixture.away_team == "FENERBAHÇE A.Ş."
+    assert fixture.kickoff_utc == "2026-12-18T17:00:00Z"
+    assert fixture.kickoff_time_local == "20:00"
+    assert fixture.round == "16"
+
+
+def test_raw_payload_honors_declared_charset():
+    body = "<html><body>FENERBAHÇE A.Ş.</body></html>".encode("windows-1254")
+    payload = RawPayload(
+        url="https://example.test/tff",
+        body=body,
+        content_type="text/html; charset=windows-1254",
+    )
+
+    assert "FENERBAHÇE A.Ş." in payload.text()
+
+
+def test_json_field_map_supports_list_indexes_and_zero_scores():
+    body = json.dumps({"content": [{
+        "altIds": {"opta": "g2645195"},
+        "teams": [
+            {"team": {"name": "Arsenal"}, "score": 3},
+            {"team": {"name": "Coventry City"}, "score": 0},
+        ],
+        "kickoff": {"millis": 1787338800000},
+        "status": "C",
+        "ground": {"name": "Emirates Stadium"},
+        "gameweek": {"gameweek": 1},
+    }]})
+    field_map = {
+        "source_record_id": "altIds.opta",
+        "home_team": "teams[0].team.name",
+        "away_team": "teams[1].team.name",
+        "kickoff": "kickoff.millis",
+        "status": "status",
+        "venue": "ground.name",
+        "round": "gameweek.gameweek",
+        "home_score": "teams[0].score",
+        "away_score": "teams[1].score",
+    }
+    adapter = FederationScheduleAdapter(
+        _profile("json", page_config={"items_path": "content"}, field_map=field_map),
+        now_utc=NOW,
+        client=StaticClient(body),
+    )
+
+    result = adapter.collect()
+
+    assert len(result.fixtures) == 1
+    fixture = result.fixtures[0]
+    assert fixture.source_record_id == "g2645195"
+    assert fixture.home_team == "Arsenal"
+    assert fixture.away_team == "Coventry City"
+    assert fixture.home_score == "3"
+    assert fixture.away_score == "0"
+    assert fixture.venue == "Emirates Stadium"
+    assert fixture.status == "completed"

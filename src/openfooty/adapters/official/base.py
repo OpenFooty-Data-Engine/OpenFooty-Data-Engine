@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -41,6 +42,20 @@ class RawPayload:
         return hashlib.sha256(self.body).hexdigest()
 
     def text(self) -> str:
+        charset = ""
+        match = re.search(r"charset=[\"']?([\w.-]+)", self.content_type or "", re.I)
+        if match:
+            charset = match.group(1)
+        if not charset:
+            head = self.body[:4096].decode("ascii", "ignore")
+            match = re.search(r"<meta[^>]+charset=[\"']?([\w.-]+)", head, re.I)
+            if match:
+                charset = match.group(1)
+        if charset:
+            try:
+                return self.body.decode(charset)
+            except (LookupError, UnicodeDecodeError):
+                pass
         return self.body.decode("utf-8", "replace")
 
 

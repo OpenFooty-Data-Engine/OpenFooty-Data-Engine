@@ -12,12 +12,24 @@
       "collection_enabled": false,
       "pages": [
         {
-          "url": "https://www.premierleague.com/fixtures",
-          "parser": "embedded_json",
-          "parser_config": {}
+          "url": "https://footballapi.pulselive.com/football/fixtures?comps=1&compSeasons=841&page=0&pageSize=1000&sort=asc&statuses=U,L,C&altIds=true",
+          "parser": "json",
+          "parser_config": {
+            "items_path": "content"
+          }
         }
       ],
-      "field_map": {},
+      "field_map": {
+        "source_record_id": "altIds.opta",
+        "home_team": "teams[0].team.name",
+        "away_team": "teams[1].team.name",
+        "kickoff": "kickoff.millis",
+        "status": "status",
+        "venue": "ground.name",
+        "round": "gameweek.gameweek",
+        "home_score": "teams[0].score",
+        "away_score": "teams[1].score"
+      },
       "request_budget": {
         "max_requests": 8,
         "max_bytes": 8000000,
@@ -30,11 +42,13 @@
         "kickoff",
         "status",
         "venue",
-        "round"
+        "round",
+        "home_score",
+        "away_score"
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "Premier League public fixtures API for the 2026/27 competition season. Collection remains disabled until the full-season sample is reviewed."
       ]
     },
     {
@@ -379,7 +393,7 @@
       "pages": [
         {
           "url": "https://spfl.co.uk/league/premiership/fixtures",
-          "parser": "html_table",
+          "parser": "html_cards",
           "parser_config": {}
         }
       ],
@@ -414,7 +428,7 @@
       "pages": [
         {
           "url": "https://www.tff.org/default.aspx?pageID=198",
-          "parser": "html_table",
+          "parser": "html_cards",
           "parser_config": {}
         }
       ],

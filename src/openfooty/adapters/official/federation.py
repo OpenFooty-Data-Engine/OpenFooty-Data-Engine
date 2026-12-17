@@ -51,6 +51,7 @@ PARSER_STRATEGIES = {
     "embedded_json",
     "json_ld",
     "html_table",
+    "html_cards",
     "linked_pages",
     "xml",
     "ics",
@@ -72,6 +73,11 @@ STATUS_MAP = {
     "cancelled": "cancelled",
     "canceled": "cancelled",
     "abandoned": "abandoned",
+    "u": "scheduled",
+    "l": "live",
+    "c": "completed",
+    "p": "postponed",
+    "a": "abandoned",
 }
 
 _HOME_HINTS = ("home", "local", "hometeam")
@@ -84,7 +90,7 @@ _ID_HINTS = ("matchid", "fixtureid", "eventid", "gameid", "uid", "id")
 
 
 def _text(value: object) -> str:
-    return str(value or "").strip()
+    return "" if value is None else str(value).strip()
 
 
 def _name(value: object) -> str:
@@ -123,8 +129,20 @@ def _lookup(item: Mapping[str, Any], paths: Iterable[str]) -> Any:
         current: Any = item
         found = True
         for part in str(path).split("."):
-            if isinstance(current, Mapping) and part in current:
+            index = re.fullmatch(r"\[?(\d+)\]?", part)
+            bracketed = re.fullmatch(r"([^\[\]]+)\[(\d+)\]", part)
+            if bracketed and isinstance(current, Mapping) and bracketed.group(1) in current:
+                current = current[bracketed.group(1)]
+                position = int(bracketed.group(2))
+                if isinstance(current, list) and position < len(current):
+                    current = current[position]
+                else:
+                    found = False
+                    break
+            elif isinstance(current, Mapping) and part in current:
                 current = current[part]
+            elif isinstance(current, list) and index and int(index.group(1)) < len(current):
+                current = current[int(index.group(1))]
             else:
                 found = False
                 break
@@ -346,6 +364,182 @@ class _TableParser(HTMLParser):
         elif tag == "table" and self._table is not None:
             self.tables.append(self._table)
             self._table = None
+
+
+def _card_date(value: str) -> str:
+    text = _text(value)
+    match = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    if match:
+        day, month, year = match.groups()
+        return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+    cleaned = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", text, flags=re.I)
+    for fmt in ("%A %d %B %Y", "%d %B %Y", "%Y-%m-%d", "%d/%m/%Y"):
+        try:
+            return datetime.strptime(cleaned, fmt).date().isoformat()
+        except ValueError:
+            continue
+    match = re.search(r"\b(20\d{2})-(\d{2})-(\d{2})\b", text)
+    return match.group(0) if match else ""
+
+
+def _card_time(value: str) -> str:
+    match = re.search(r"\b(\d{1,2}:\d{2})\b", _text(value))
+    return match.group(1) if match else ""
+
+
+def _card_status(value: str) -> str:
+    key = re.sub(r"[^a-z]", "", _text(value).casefold())
+    if "postpon" in key:
+        return "postponed"
+    if "cancel" in key:
+        return "cancelled"
+    if "abandon" in key:
+        return "abandoned"
+    if "live" in key or "inplay" in key:
+        return "live"
+    if "post" in key or "full" in key or "finished" in key or key == "ft":
+        return "completed"
+    return "scheduled"
+
+
+class _FixtureCardParser(HTMLParser):
+    """Extract fixture cards and match rows from federation fixture pages."""
+
+    def __init__(self, round_name: str = "") -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: list[dict[str, Any]] = []
+        self.round = round_name
+        self._stack: list[str] = []
+        self._card: dict[str, Any] | None = None
+        self._card_level = 0
+        self._capture: dict[str, Any] | None = None
+        self._capture_level = 0
+        self._capture_text: list[str] = []
+        self._td_class = ""
+        self._td_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.casefold()
+        values = {key.casefold(): str(value or "") for key, value in attrs}
+        classes = values.get("class", "").casefold()
+        self._stack.append(tag)
+        if self._card is None:
+            if values.get("data-fixture"):
+                self._start_card(values["data-fixture"], values.get("data-state", ""))
+            elif tag == "tr" and "haftaninmaclaritr" in classes:
+                self._start_card("", "")
+            return
+        if tag == "td":
+            self._td_class = classes
+            self._td_text = []
+        elif tag == "a":
+            href = values.get("href", "")
+            match = re.search(r"macid=(\d+)", href, re.I)
+            if match and not self._card.get("source_record_id"):
+                self._card["source_record_id"] = match.group(1)
+            if "haftaninmaclari" not in self._td_class:
+                self._start_capture(tag, "team")
+        elif tag == "p" and "group__day" in classes:
+            self._start_capture(tag, "date")
+        elif tag == "dt":
+            self._start_capture(tag, "time")
+        elif tag == "span":
+            identifier = values.get("id", "").casefold()
+            if "lbltarih" in identifier:
+                self._start_capture(tag, "date")
+            elif "lblsaat" in identifier:
+                self._start_capture(tag, "time")
+
+    def handle_data(self, data: str) -> None:
+        if self._capture is not None:
+            self._capture_text.append(data)
+        if self._card is not None and self._td_class:
+            self._td_text.append(data)
+        if self._card is None and not self.round:
+            match = re.search(r"(\d+)\.\s*Hafta", data, re.I)
+            if match:
+                self.round = match.group(1)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.casefold()
+        if self._card is not None:
+            if tag == "td" and self._td_class:
+                text = _text(" ".join(self._td_text))
+                if "haftaninmaclaritarih" in self._td_class:
+                    self._card["_date_time"] = text
+                elif "haftaninmaclariev" in self._td_class or "haftaninmaclarideplasman" in self._td_class:
+                    self._card["teams"].append(text)
+                self._td_class = ""
+                self._td_text = []
+            if self._capture is not None and tag == self._capture["tag"] and len(self._stack) == self._capture_level:
+                self._apply_capture(_text(" ".join(self._capture_text)))
+                self._capture = None
+                self._capture_text = []
+            if len(self._stack) == self._card_level:
+                self._finish_card()
+        if self._stack and self._stack[-1] == tag:
+            self._stack.pop()
+        else:
+            for index in range(len(self._stack) - 1, -1, -1):
+                if self._stack[index] == tag:
+                    del self._stack[index:]
+                    break
+
+    def _start_card(self, source_record_id: str, state: str) -> None:
+        self._card = {
+            "source_record_id": source_record_id,
+            "status": _card_status(state),
+            "teams": [],
+            "date": "",
+            "time": "",
+            "_date_time": "",
+        }
+        self._card_level = len(self._stack)
+
+    def _start_capture(self, tag: str, kind: str) -> None:
+        self._capture = {"tag": tag, "kind": kind}
+        self._capture_level = len(self._stack)
+        self._capture_text = []
+
+    def _apply_capture(self, text: str) -> None:
+        if self._card is None or not text:
+            return
+        kind = self._capture["kind"]
+        if kind == "date":
+            self._card["date"] = text
+        elif kind == "time":
+            self._card["time"] = text
+        elif kind == "team":
+            self._card["teams"].append(text)
+
+    def _finish_card(self) -> None:
+        card = self._card
+        self._card = None
+        if card is None:
+            return
+        teams = [team for team in (_text(value) for value in card["teams"]) if team]
+        if len(teams) < 2:
+            return
+        date_value = _card_date(card.get("date", ""))
+        time_value = _card_time(card.get("time", ""))
+        if card.get("_date_time"):
+            date_value = _card_date(card["_date_time"]) or date_value
+            time_value = _card_time(card["_date_time"]) or time_value
+        if not date_value:
+            return
+        kickoff = f"{date_value}T{time_value}" if time_value else date_value
+        source_record_id = _text(card.get("source_record_id")) or hashlib.sha256(
+            f"{teams[0]}|{teams[1]}|{kickoff}".encode("utf-8")
+        ).hexdigest()
+        self.items.append({
+            "source_record_id": source_record_id,
+            "home_team": teams[0],
+            "away_team": teams[1],
+            "kickoff": kickoff,
+            "status": card.get("status") or "scheduled",
+            "round": self.round,
+        })
+
 
 
 class _LinkParser(HTMLParser):
@@ -722,6 +916,8 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
             return self._json_ld(payload.text())
         if parser_name == "html_table":
             return self._html_table(payload.text(), config)
+        if parser_name == "html_cards":
+            return self._html_cards(payload.text(), config)
         if parser_name == "xml":
             return self._xml(payload.text(), config)
         if parser_name == "ics":
@@ -834,6 +1030,11 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
             else:
                 rows.append({str(index): value for index, value in enumerate(row)})
         return rows
+
+    def _html_cards(self, html: str, config: Mapping[str, Any]) -> list[dict[str, Any]]:
+        parser = _FixtureCardParser(_text(config.get("round")))
+        parser.feed(html)
+        return parser.items
 
     @staticmethod
     def _xml(text: str, config: Mapping[str, Any]) -> list[dict[str, Any]]:
