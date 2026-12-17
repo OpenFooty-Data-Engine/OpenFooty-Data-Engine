@@ -473,3 +473,30 @@ def test_all_public_sources_inherit_project_owner_redistribution_and_commercial_
         assert snapshot["project_owner_public_use_authorization"]["authorized"] is True, source_id
         assert snapshot["activity_permissions"]["redistribution"] is True, source_id
         assert snapshot["activity_permissions"]["commercial_use"] is True, source_id
+
+
+def test_adp08_restrictive_publisher_notice_does_not_block_publicly_accessible_source(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="HELD",
+        activity_permissions=permissions(),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["project_owner_public_use_authorization"] = {
+        "authorized": True,
+        "authorization_date": "2026-11-30",
+        "scope": "ADP-08 project-wide public-access authorization.",
+    }
+    payload["sources"]["example"]["rights_status"] = "PUBLISHER_TERMS_PROHIBIT_AUTOMATED_USE"
+    payload["sources"]["example"]["terms_status"] = "RESTRICTIVE_NOTICE_RECORDED_AS_PROVENANCE"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    for operation in (
+        "collection", "quarantine_collection", "canonical_ingestion",
+        "training", "prediction", "redistribution", "commercial_use",
+    ):
+        assert operation_is_allowed("example", operation, path=path), operation
+    snapshot = source_permission_snapshot("example", path=path)
+    assert snapshot["rights_status"] == "PUBLISHER_TERMS_PROHIBIT_AUTOMATED_USE"
+    assert snapshot["activity_permissions"]["commercial_use"] is True

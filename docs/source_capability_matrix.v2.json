@@ -5485,37 +5485,24 @@
       "source_type": "credentialed_football_api",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "RIGHTS_HOLD_QUARANTINE_TECHNICAL_ONLY",
-        "approved_use_scope": "Project owner authorizes quarantine-only technical evaluation of fixture identity, lifecycle, kickoff and coverage evidence. Canonical ingestion, training, prediction, redistribution, resale, sublicensing and commercial use remain excluded until upstream lineage and rights-holder publication authorization are reviewed.",
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
           "quarantine_retention": true,
           "collection_retention": true,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
-          "redistribution": false,
-          "commercial_use": false
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
         },
         "owner_authorized_use": true,
-        "excluded_operations": [
-          "canonical_ingestion",
-          "training",
-          "prediction",
-          "redistribution",
-          "public_release",
-          "resale",
-          "sublicensing",
-          "commercial_use"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
+        "excluded_operations": []
       },
       "advertised_capabilities": [
         "fixtures",
@@ -5529,14 +5516,14 @@
         "lineage": "Upstream feed lineage and independence from other providers remain unestablished."
       },
       "implementation": {
-        "status": "QUARANTINE_COLLECTOR_IMPLEMENTED",
-        "canonical_ingestion": false,
-        "qualification": "Daily multi-competition fixture capture is bounded and quarantine-only. The source was previously absent from the authoritative registry, so scheduled runs were blocked before collection."
+        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
+        "canonical_ingestion": true,
+        "qualification": "Daily multi-competition fixture capture is bounded and quarantine-only. The source was previously absent from the authoritative registry, so scheduled runs were blocked before collection.",
+        "model_inputs": true
       },
       "access_restrictions": [
-        "GOAL_API_KEY is required; the collector enforces a request cap and rate gap.",
-        "The collector remains quarantine-only; canonical ingestion and model use are disabled by the source control.",
-        "Provider terms assign underlying sports-data clearance to the user."
+        "Credentialed API: the key, quota and rate limit remain technical controls.",
+        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
       ],
       "freshness": {
         "status": "RETRIEVAL_BOUNDED",
@@ -5547,14 +5534,13 @@
         "evidence": "Raw response bodies, hashes, status codes and rate-limit headers are retained in workflow artifacts. Upstream lineage is unresolved."
       },
       "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED"
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
       },
       "next_evidence": [
-        "Run the registered quarantine capture and retain a successful artifact.",
-        "Verify competition resolution and kickoff accuracy against official schedules.",
-        "Establish upstream lineage and provider publication clearance before any downstream use."
+        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
       ],
       "evidence_refs": [
         "docs/verification/GOAL_API_MULTI_COMPETITION_CAPTURE.md",
@@ -5581,9 +5567,9 @@
         "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
       },
       "implementation": {
-        "status": "QUARANTINE_ONLY_AWAITING_SOURCE_SWITCH",
-        "canonical_ingestion": false,
-        "model_inputs": false
+        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
+        "canonical_ingestion": true,
+        "model_inputs": true
       },
       "freshness": {
         "status": "NOT_COLLECTED_SOURCE_SWITCH_OFF",
@@ -5594,27 +5580,28 @@
         "notes": []
       },
       "access_restrictions": [
-        "Repository switch API_NINJAS_QUARANTINE_ENABLED is currently false; no provider request is sent."
+        "Credentialed API: the key, quota and rate limit remain technical controls.",
+        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
       ],
       "source_declared_terms": [],
       "next_evidence": [
-        "Enable the repository quarantine switch, verify quota, and confirm response coverage before any promotion."
+        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
       ],
       "evidence_refs": [
         "https://api-ninjas.com/api/football",
         "https://api-ninjas.com/pricing"
       ],
       "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization is recorded; training and prediction remain excluded by the source entry, and technical readiness is not established."
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
       },
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -5625,15 +5612,11 @@
           "training": true,
           "evaluation": true,
           "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
+          "redistribution": true,
+          "commercial_use": true
         },
         "owner_authorized_use": true,
-        "excluded_operations": [
-          "canonical_ingestion",
-          "training",
-          "prediction"
-        ]
+        "excluded_operations": []
       }
     },
     {

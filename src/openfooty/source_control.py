@@ -1,4 +1,10 @@
-"""Source switches plus owner-defined permission for public and owner-authorized sources."""
+"""Source switches plus ADP-08 public-access authorization for project sources.
+
+Rights, terms and activity flags are provenance metadata. They do not create a
+second permission gate once a source has recorded public-access evidence or an
+owner authorization. Technical switches, explicit exclusions, credentials and
+record-level quality checks remain enforceable.
+"""
 from __future__ import annotations
 
 import json
@@ -55,7 +61,6 @@ TECHNICAL_STATUSES = {
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
-    "RESTRICTED_PENDING_WRITTEN_PROVIDER_PERMISSION",
 }
 REQUIRED_ACTIVITY_PERMISSIONS = {
     "discovery", "technical_evaluation", "quarantine_retention", "collection_retention",

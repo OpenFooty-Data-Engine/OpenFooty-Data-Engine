@@ -175,6 +175,32 @@ jobs:
               print(f"- Canonical writes: {report['summary']['canonical_writes']}")
           PY
 
+      - name: Inventory official source coverage
+        if: always()
+        continue-on-error: true
+        run: |
+          openfooty official-source-discovery \
+            --data-dir data/processed \
+            --output data/processed \
+            --targets config/target_competitions.toml \
+            --official-sources config/official_competition_sources.json \
+            --candidates config/official_source_candidates.json \
+            --probe
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/official_source_discovery_catalogue.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              print("### Official source discovery")
+              print(f"- Target competitions: {report['summary']['target_competitions']}")
+              print(f"- Registered official sources: {report['summary']['registered_official_sources']}")
+              print(f"- Candidate sources: {report['summary']['candidate_sources']}")
+              print(f"- Missing kickoff clocks: {report['summary']['fixtures_missing_kickoff_clock']}")
+              for state, count in report['summary']['by_state'].items():
+                  print(f"- {state}: {count}")
+          PY
+
       - name: Backfill local kickoff clocks from provider UTC
         if: always()
         run: |
@@ -238,6 +264,14 @@ jobs:
           openfooty kickoff-publication-audit \
             --data-dir data/processed \
             --output data/processed || true
+          openfooty date-conflict-investigation \
+            --data-dir data/processed \
+            --output data/processed || true
+          openfooty kickoff-promotion-trace \
+            --data-dir data/processed \
+            --output data/processed || true
+          openfooty kickoff-publication-watch \
+            --output data/processed || true
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           from pathlib import Path
@@ -263,6 +297,22 @@ jobs:
               for classification, count in publication["summary"].items():
                   if classification != "fixtures_missing_clock":
                       print(f"- {classification}: {count}")
+          for name, title in (
+              ("date_conflict_investigation.json", "Date conflict investigation"),
+              ("kickoff_promotion_trace.json", "Kickoff promotion trace"),
+              ("kickoff_publication_watch.json", "Kickoff publication watch"),
+              ("identity_review_queue.json", "Identity review queue"),
+          ):
+              path = Path("data/processed") / name
+              if path.exists():
+                  report = json.loads(path.read_text())
+                  print(f"### {title}")
+                  for key, value in report.get("summary", {}).items():
+                      if isinstance(value, dict):
+                          for nested_key, nested_value in value.items():
+                              print(f"- {nested_key}: {nested_value}")
+                      else:
+                          print(f"- {key}: {value}")
           PY
 
       - name: Rebuild derived standings and team performance

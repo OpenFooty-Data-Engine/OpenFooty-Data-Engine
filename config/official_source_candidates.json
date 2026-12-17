@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "description": "Candidate official schedule sources for the 20 target competitions. Public accessibility is authorization under ADP-08; candidate URLs are discovery metadata, not proof of parser compatibility. Technical probes must use normal public access and must not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.",
+  "candidates": [
+    {
+      "source_id": "premierleague-official",
+      "name": "Premier League",
+      "competition_ids": [
+        "eng-pl",
+        "eng-premier-league"
+      ],
+      "url": "https://www.premierleague.com/fixtures",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture calendar; embedded JSON/HTML schedule data.",
+      "public_access_evidence": [
+        "https://www.premierleague.com/fixtures"
+      ]
+    },
+    {
+      "source_id": "efl-official-candidate",
+      "name": "English Football League",
+      "competition_ids": [
+        "eng-championship"
+      ],
+      "url": "https://www.efl.com/clubs-and-competitions/sky-bet-championship/fixtures-and-results/",
+      "collector_type": "html_table",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture tables for Championship.",
+      "public_access_evidence": [
+        "https://www.efl.com/clubs-and-competitions/sky-bet-championship/fixtures-and-results/"
+      ]
+    },
+    {
+      "source_id": "laliga-official-candidate",
+      "name": "LALIGA",
+      "competition_ids": [
+        "es-laliga",
+        "esp-la-liga"
+      ],
+      "url": "https://www.laliga.com/en-GB/laliga-easports/calendar",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public matchday calendar with embedded schedule data.",
+      "public_access_evidence": [
+        "https://www.laliga.com/en-GB/laliga-easports/calendar"
+      ]
+    },
+    {
+      "source_id": "laliga-hypermotion-official",
+      "name": "LALIGA Hypermotion",
+      "competition_ids": [
+        "esp-segunda-division"
+      ],
+      "url": "https://www.laliga.com/en-GB/laliga-hypermotion/calendar",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public second-division calendar.",
+      "public_access_evidence": [
+        "https://www.laliga.com/en-GB/laliga-hypermotion/calendar"
+      ]
+    },
+    {
+      "source_id": "bundesliga-official",
+      "name": "Bundesliga / DFL",
+      "competition_ids": [
+        "de-bundesliga"
+      ],
+      "url": "https://www.bundesliga.com/en/bundesliga/matchday",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public matchday pages; verify robots and request budget before collection.",
+      "public_access_evidence": [
+        "https://www.bundesliga.com/en/bundesliga/matchday"
+      ]
+    },
+    {
+      "source_id": "bundesliga-2-official",
+      "name": "2. Bundesliga / DFL",
+      "competition_ids": [
+        "de-2-bundesliga"
+      ],
+      "url": "https://www.bundesliga.com/en/2bundesliga/matchday",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public matchday pages; verify robots and request budget before collection.",
+      "public_access_evidence": [
+        "https://www.bundesliga.com/en/2bundesliga/matchday"
+      ]
+    },
+    {
+      "source_id": "serie-a-official-candidate",
+      "name": "Lega Serie A",
+      "competition_ids": [
+        "it-serie-a"
+      ],
+      "url": "https://www.legaseriea.it/en/serie-a/fixtures",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixtures and results pages.",
+      "public_access_evidence": [
+        "https://www.legaseriea.it/en/serie-a/fixtures"
+      ]
+    },
+    {
+      "source_id": "lega-b-official",
+      "name": "Lega B",
+      "competition_ids": [
+        "it-serie-b"
+      ],
+      "url": "https://www.legab.it/",
+      "collector_type": "html_table",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture tables.",
+      "public_access_evidence": [
+        "https://www.legab.it/"
+      ]
+    },
+    {
+      "source_id": "ligue1-official-candidate",
+      "name": "Ligue 1",
+      "competition_ids": [
+        "fr-ligue-1"
+      ],
+      "url": "https://ligue1.com/en",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture calendar.",
+      "public_access_evidence": [
+        "https://ligue1.com/en"
+      ]
+    },
+    {
+      "source_id": "ligue2-official-candidate",
+      "name": "Ligue 2",
+      "competition_ids": [
+        "fr-ligue-2"
+      ],
+      "url": "https://ligue1.com/en",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture calendar; verify competition filter.",
+      "public_access_evidence": [
+        "https://ligue1.com/en"
+      ]
+    },
+    {
+      "source_id": "uefa-champions-official",
+      "name": "UEFA Champions League",
+      "competition_ids": [
+        "uefa-champions-league"
+      ],
+      "url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public UEFA fixture/results pages.",
+      "public_access_evidence": [
+        "https://www.uefa.com/uefachampionsleague/fixtures-results/"
+      ]
+    },
+    {
+      "source_id": "uefa-europa-official",
+      "name": "UEFA Europa League",
+      "competition_ids": [
+        "uefa-europa-league"
+      ],
+      "url": "https://www.uefa.com/uefaeuropaleague/fixtures-results/",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public UEFA fixture/results pages.",
+      "public_access_evidence": [
+        "https://www.uefa.com/uefaeuropaleague/fixtures-results/"
+      ]
+    },
+    {
+      "source_id": "uefa-conference-official",
+      "name": "UEFA Conference League",
+      "competition_ids": [
+        "uefa-conference-league"
+      ],
+      "url": "https://www.uefa.com/uefaconferenceleague/fixtures-results/",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public UEFA fixture/results pages.",
+      "public_access_evidence": [
+        "https://www.uefa.com/uefaconferenceleague/fixtures-results/"
+      ]
+    },
+    {
+      "source_id": "eredivisie-official",
+      "name": "Eredivisie",
+      "competition_ids": [
+        "nl-eredivisie"
+      ],
+      "url": "https://eredivisie.nl/",
+      "collector_type": "html_table",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture tables.",
+      "public_access_evidence": [
+        "https://eredivisie.nl/"
+      ]
+    },
+    {
+      "source_id": "liga-portugal-official-candidate",
+      "name": "Liga Portugal",
+      "competition_ids": [
+        "pt-primeira-liga"
+      ],
+      "url": "https://www.ligaportugal.pt/",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public calendar; an adapter is already registered.",
+      "public_access_evidence": [
+        "https://www.ligaportugal.pt/"
+      ]
+    },
+    {
+      "source_id": "spfl-official",
+      "name": "Scottish Professional Football League",
+      "competition_ids": [
+        "sco-premiership"
+      ],
+      "url": "https://spfl.co.uk/league/premiership/fixtures",
+      "collector_type": "html_table",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public Premiership fixture tables.",
+      "public_access_evidence": [
+        "https://spfl.co.uk/league/premiership/fixtures"
+      ]
+    },
+    {
+      "source_id": "tff-official",
+      "name": "Turkish Football Federation",
+      "competition_ids": [
+        "tr-super-lig"
+      ],
+      "url": "https://www.tff.org/default.aspx?pageID=198",
+      "collector_type": "html_table",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public federation fixture pages.",
+      "public_access_evidence": [
+        "https://www.tff.org/default.aspx?pageID=198"
+      ]
+    },
+    {
+      "source_id": "spl-official",
+      "name": "Saudi Pro League",
+      "competition_ids": [
+        "saudi-pro-league"
+      ],
+      "url": "https://www.spl.com.sa/en/fixtures",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public fixture pages.",
+      "public_access_evidence": [
+        "https://www.spl.com.sa/en/fixtures"
+      ]
+    },
+    {
+      "source_id": "fifa-world-cup-official",
+      "name": "FIFA World Cup",
+      "competition_ids": [
+        "fifa-world-cup"
+      ],
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026",
+      "collector_type": "embedded_data",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public tournament schedule; 2026 tournament is complete.",
+      "public_access_evidence": [
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026"
+      ]
+    },
+    {
+      "source_id": "caf-official",
+      "name": "CAF Africa Cup of Nations",
+      "competition_ids": [
+        "afcon"
+      ],
+      "url": "https://www.cafonline.com/",
+      "collector_type": "federation",
+      "candidate_state": "FEDERATION_SOURCE_AVAILABLE",
+      "technical_status": "CANDIDATE_UNPROBED",
+      "notes": "Public federation announcements; finals schedule not yet published.",
+      "public_access_evidence": [
+        "https://www.cafonline.com/"
+      ]
+    }
+  ]
+}

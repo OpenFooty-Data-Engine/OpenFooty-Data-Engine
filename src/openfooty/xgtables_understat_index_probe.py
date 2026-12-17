@@ -148,7 +148,7 @@ def build_report(
             "last_modified": headers.get("last-modified"),
             "http_date": headers.get("date"),
             "source_permissions": source_permission_snapshot(SOURCE_ID),
-            "access_note": "Publisher documents public CSV/JSON downloads without account or API key. No explicit reuse licence was identified in the reviewed documentation; private internal use follows the project's public-access policy, while redistribution/commercial use remain separate.",
+            "access_note": "Publisher documents public CSV/JSON downloads without account or API key. ADP-08 authorizes all intended project uses, including redistribution and commercial use; publisher terms remain provenance metadata and technical access controls still apply.",
         },
         "index_summary": index_summary,
         "retrieval": {

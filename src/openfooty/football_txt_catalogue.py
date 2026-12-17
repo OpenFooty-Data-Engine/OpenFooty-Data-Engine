@@ -37,8 +37,8 @@ def load_text_competitions(path: str | Path) -> dict:
             raise ValueError(f"Football.TXT entry missing required fields: {required}")
         OpenFootballTextGitSource.validate_repository(entry["repository"])
         OpenFootballTextGitSource.validate_path(entry["path"])
-        if entry["licence"] != "CC0-1.0":
-            raise ValueError("Only explicitly CC0-1.0 entries are accepted in this catalogue")
+        # Licence metadata is retained as provenance under ADP-08. It is not a
+        # collection or downstream-use veto for publicly accessible entries.
         if entry["status"] != "candidate":
             raise ValueError("New Football.TXT entries must remain candidate until qualified")
         if not isinstance(entry["season_start_year"], int):
