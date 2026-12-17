@@ -56,6 +56,8 @@ STATUS_MAP = {
     "scheduled": "scheduled",
     "not started": "scheduled",
     "notstarted": "scheduled",
+    "upcoming": "scheduled",
+    "prematch": "scheduled",
     "timed": "scheduled",
     "ns": "scheduled",
     "live": "live",

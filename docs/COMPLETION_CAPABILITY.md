@@ -37,6 +37,35 @@ Fields are limited to the completion allowlist: `kickoff_utc`,
 `home_score`, `away_score`, `half_time_home_score`, `half_time_away_score`, and
 `round`. The queue never asks for a value it cannot validate.
 
+## Official fixture bootstrap
+
+Newly qualified competitions can have complete official observations and still
+have zero canonical fixtures. `openfooty bootstrap-official-fixtures` closes that
+specific gap without opening a general canonical writer.
+
+The bootstrap is opt-in per source profile (`bootstrap_enabled: true`), only runs
+for profiles that are `IDENTITY_QUALIFIED` and collection-enabled, and refuses
+any competition that already has a canonical fixture. It requires a provider
+record ID, both team names, a resolvable kickoff clock and timezone, and a known
+lifecycle status. It writes deterministic `official:fixture:*` and
+`official:team:*` IDs, records provider team IDs in `team_aliases`, and writes
+`OFFICIAL` field-level provenance for every fixture field it creates. It never
+imputes a missing value.
+
+```bash
+# Report only; writes nothing.
+openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir data/processed
+
+# Apply the same deterministic records after reviewing the report.
+openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir data/processed --apply
+```
+
+The nightly collection workflow always runs the dry-run report after official
+schedule collection. It writes canonical records only when the repository
+variable `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true` is set; the report then shows
+the applied counts. Set `BOOTSTRAP_OFFICIAL_FIXTURES=false` to disable both
+steps. Gemini completion remains a separate gate and is not used here.
+
 ## Evidence contract
 
 A candidate is accepted only when all of these hold:

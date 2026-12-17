@@ -176,6 +176,51 @@ jobs:
               print(f"- Canonical writes: {report['summary']['canonical_writes']}")
           PY
 
+      - name: Report official fixture bootstrap candidates
+        if: vars.BOOTSTRAP_OFFICIAL_FIXTURES != 'false'
+        run: |
+          openfooty bootstrap-official-fixtures \
+            --data-dir data/processed \
+            --output-dir data/processed \
+            --profiles config/federation_source_profiles.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/official_fixture_bootstrap.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              summary = report["summary"]
+              print("### Official fixture bootstrap (dry run)")
+              print(f"- Competitions ready: {summary['competitions_ready']}")
+              print(f"- Fixtures ready: {summary['fixtures_ready']}")
+              print(f"- Results ready: {summary['results_ready']}")
+              print(f"- Rejected records: {summary['rejected_records']}")
+              print("- Set repository variable BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true to write them.")
+          PY
+
+      - name: Apply official fixture bootstrap
+        if: vars.BOOTSTRAP_OFFICIAL_FIXTURES != 'false' && vars.BOOTSTRAP_OFFICIAL_FIXTURES_APPLY == 'true'
+        run: |
+          openfooty bootstrap-official-fixtures \
+            --data-dir data/processed \
+            --output-dir data/processed \
+            --profiles config/federation_source_profiles.json \
+            --apply
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/official_fixture_bootstrap.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              summary = report["summary"]
+              print("### Official fixture bootstrap (applied)")
+              print(f"- Competitions bootstrapped: {summary['competitions_bootstrapped']}")
+              print(f"- Fixtures written: {summary['fixtures_written']}")
+              print(f"- Results written: {summary['results_written']}")
+              print(f"- Teams written: {summary['teams_written']}")
+              print(f"- Rejected records: {summary['rejected_records']}")
+          PY
+
       - name: Inventory official source coverage
         if: always()
         continue-on-error: true

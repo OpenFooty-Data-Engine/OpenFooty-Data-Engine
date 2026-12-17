@@ -614,8 +614,8 @@ def test_html_match_cards_parses_lega_b_cards():
 def test_json_field_map_parses_uefa_match_api_shape():
     body = json.dumps([{
         "id": "2049696",
-        "homeTeam": {"translations": {"displayName": {"EN": "LASK"}}},
-        "awayTeam": {"translations": {"displayName": {"EN": "Porto"}}},
+        "homeTeam": {"id": 123, "translations": {"displayName": {"EN": "LASK"}}},
+        "awayTeam": {"id": 456, "translations": {"displayName": {"EN": "Porto"}}},
         "kickOffTime": {"dateTime": "2027-01-27T20:00:00Z"},
         "status": "UPCOMING",
         "score": {"total": {"home": None, "away": None}},
@@ -628,6 +628,8 @@ def test_json_field_map_parses_uefa_match_api_shape():
             "source_record_id": "id",
             "home_team": "homeTeam.translations.displayName.EN",
             "away_team": "awayTeam.translations.displayName.EN",
+            "home_team_id": "homeTeam.id",
+            "away_team_id": "awayTeam.id",
             "kickoff": "kickOffTime.dateTime",
             "status": "status",
             "home_score": "score.total.home",
@@ -648,6 +650,8 @@ def test_json_field_map_parses_uefa_match_api_shape():
     assert fixture.source_record_id == "2049696"
     assert fixture.home_team == "LASK"
     assert fixture.away_team == "Porto"
+    assert fixture.home_team_id == "123"
+    assert fixture.away_team_id == "456"
     assert fixture.kickoff_utc == "2027-01-27T20:00:00Z"
     assert fixture.kickoff_time_local == "21:00"
     assert fixture.status == "scheduled"

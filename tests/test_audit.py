@@ -129,3 +129,19 @@ def test_audit_checks_derived_standings_and_team_performance(tmp_path):
     )
     assert report["summary"]["passed"] is False
     assert any("points do not match" in error for error in report["errors"])
+
+
+def test_audit_allows_canonical_competitions_outside_the_catalogue(tmp_path):
+    store = _base_store(tmp_path)
+    store.write("competitions", store.read("competitions") + [{
+        **_provenance(), "competition_id": "official-cup", "name": "Official Cup",
+    }])
+
+    report = audit_collection(
+        store, _catalogue(), retrieved_at_utc="2026-11-17T07:00:00Z"
+    )
+
+    assert report["summary"]["passed"] is True
+    assert any(
+        "outside the catalogue" in warning for warning in report["warnings"]
+    )

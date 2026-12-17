@@ -18,7 +18,7 @@ Schema v7 adds the append-only `completion_candidates` overlay. Every existing d
 
 ## AI data completion
 
-The engine can build an offline, field-level queue of missing, unverified, or conflicting fixtures/results, validate model-proposed completion candidates against a strict evidence contract, and write accepted/rejected/abstained candidates to the separate `completion_candidates` dataset. Missing values are never imputed: a missing timezone or status stays missing, and every accepted candidate must cite an allowlisted HTTPS source with a verbatim quote. The offline validator checks the URL's scheme and host and the quote's content; it does not fetch the page. Promotion into canonical data is a separate, explicitly approved step. See [the completion capability](docs/COMPLETION_CAPABILITY.md) for the field contract, abstention rules, and the operator-only Live runbook.
+The engine can build an offline, field-level queue of missing, unverified, or conflicting fixtures/results, validate model-proposed completion candidates against a strict evidence contract, and write accepted/rejected/abstained candidates to the separate `completion_candidates` dataset. Missing values are never imputed: a missing timezone or status stays missing, and every accepted candidate must cite an allowlisted HTTPS source with a verbatim quote. The offline validator checks the URL's scheme and host and the quote's content; it does not fetch the page. Gemini candidate promotion into canonical data is a separate, explicitly approved step. See [the completion capability](docs/COMPLETION_CAPABILITY.md) for the field contract, abstention rules, and the operator-only Live runbook.
 
 ```bash
 openfooty completion-queue --data-dir data/processed --output data/processed
@@ -26,9 +26,10 @@ openfooty completion-validate candidates.json \
   --queue data/processed/completion_queue_*.json --output data/processed
 openfooty completion-report --queue data/processed/completion_queue_*.json \
   --candidates data/processed/completion_candidates_*.json --output data/processed
+openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir data/processed
 ```
 
-All three commands are offline; they make no provider requests and do not write canonical datasets. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
+The three completion commands are offline; they make no provider requests and do not write canonical datasets. `bootstrap-official-fixtures` is dry-run unless `--apply` is set; the nightly workflow reports candidates and only writes when `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true`. It only bootstraps competitions that are explicitly enabled and have no canonical fixtures. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
 
 ## Operating principles
 
