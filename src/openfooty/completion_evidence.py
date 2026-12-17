@@ -298,7 +298,9 @@ def _quoted_kickoff_utc(quote: str) -> datetime | None:
                 continue
             millis = block.get("millis")
             if isinstance(millis, (int, float)) and not isinstance(millis, bool):
-                return datetime.fromtimestamp(millis / 1000, tz=timezone.utc)
+                if isinstance(millis, float) and not millis.is_integer():
+                    return None
+                return datetime.fromtimestamp(int(millis) / 1000, tz=timezone.utc)
         explicit = _clean(payload.get("matchDateTimeUTC"))
         if explicit:
             try:
