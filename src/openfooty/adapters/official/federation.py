@@ -52,6 +52,7 @@ PARSER_STRATEGIES = {
     "json_ld",
     "html_table",
     "html_cards",
+    "html_match_cards",
     "linked_pages",
     "xml",
     "ics",
@@ -545,6 +546,239 @@ class _FixtureCardParser(HTMLParser):
 
 
 
+_MONTHS = {
+    "it": {
+        "gennaio": 1,
+        "febbraio": 2,
+        "marzo": 3,
+        "aprile": 4,
+        "maggio": 5,
+        "giugno": 6,
+        "luglio": 7,
+        "agosto": 8,
+        "settembre": 9,
+        "ottobre": 10,
+        "novembre": 11,
+        "dicembre": 12,
+    },
+    "fr": {
+        "janvier": 1,
+        "février": 2,
+        "fevrier": 2,
+        "mars": 3,
+        "avril": 4,
+        "mai": 5,
+        "juin": 6,
+        "juillet": 7,
+        "août": 8,
+        "aout": 8,
+        "septembre": 9,
+        "octobre": 10,
+        "novembre": 11,
+        "décembre": 12,
+        "decembre": 12,
+    },
+    "es": {
+        "enero": 1,
+        "febrero": 2,
+        "marzo": 3,
+        "abril": 4,
+        "mayo": 5,
+        "junio": 6,
+        "julio": 7,
+        "agosto": 8,
+        "septiembre": 9,
+        "octubre": 10,
+        "noviembre": 11,
+        "diciembre": 12,
+    },
+    "de": {
+        "januar": 1,
+        "februar": 2,
+        "märz": 3,
+        "maerz": 3,
+        "april": 4,
+        "mai": 5,
+        "juni": 6,
+        "juli": 7,
+        "august": 8,
+        "september": 9,
+        "oktober": 10,
+        "november": 11,
+        "dezember": 12,
+    },
+    "en": {
+        "january": 1,
+        "february": 2,
+        "march": 3,
+        "april": 4,
+        "may": 5,
+        "june": 6,
+        "july": 7,
+        "august": 8,
+        "september": 9,
+        "october": 10,
+        "november": 11,
+        "december": 12,
+    },
+}
+
+
+def _class_tokens(value: object) -> list[str]:
+    return [token for token in _text(value).casefold().split() if token]
+
+
+def _has_classes(classes: str, required: object) -> bool:
+    wanted = _class_tokens(required)
+    return bool(wanted) and all(token in _class_tokens(classes) for token in wanted)
+
+
+def _parse_card_datetime(value: str, locale: str) -> tuple[str, str]:
+    text = _text(value)
+    months = _MONTHS.get(locale.casefold() or "en", _MONTHS["en"])
+    date_value = ""
+    match = re.search(r"(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})", text, re.UNICODE)
+    if match:
+        month = months.get(match.group(2).casefold())
+        if month:
+            date_value = f"{int(match.group(3)):04d}-{month:02d}-{int(match.group(1)):02d}"
+    if not date_value:
+        date_value = _card_date(text)
+    return date_value, _card_time(text)
+
+
+class _MatchCardParser(HTMLParser):
+    """Extract configurable match cards with stable IDs, sides and date text."""
+
+    def __init__(self, config: Mapping[str, Any]) -> None:
+        super().__init__(convert_charrefs=True)
+        self.config = dict(config)
+        self.items: list[dict[str, Any]] = []
+        self.round = _text(config.get("round"))
+        self.locale = _text(config.get("month_locale")) or "en"
+        self._stack: list[str] = []
+        self._card: dict[str, Any] | None = None
+        self._card_depth = 0
+        self._side = ""
+        self._side_depth = 0
+        self._capture: dict[str, Any] | None = None
+        self._capture_level = 0
+        self._capture_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.casefold()
+        values = {key.casefold(): str(value or "") for key, value in attrs}
+        classes = values.get("class", "")
+        self._stack.append(tag)
+        if self._card is None:
+            if tag in {"div", "li", "article", "tr"} and _has_classes(
+                classes, self.config.get("card_class")
+            ):
+                self._start_card()
+            return
+        record_attr = _text(self.config.get("record_id_attr")).casefold()
+        if record_attr and values.get(record_attr) and not self._card["source_record_id"]:
+            self._card["source_record_id"] = values[record_attr]
+        if _has_classes(classes, self.config.get("home_class")):
+            self._side = "home"
+            self._side_depth = len(self._stack)
+        elif _has_classes(classes, self.config.get("away_class")):
+            self._side = "away"
+            self._side_depth = len(self._stack)
+        if self._side and tag in {"span", "div", "a", "strong", "b"} and _has_classes(
+            classes, self.config.get("team_class")
+        ):
+            self._start_capture(tag, f"team_{self._side}")
+        if _has_classes(classes, self.config.get("datetime_class")):
+            self._start_capture(tag, "datetime")
+        if _has_classes(classes, self.config.get("score_class")):
+            self._start_capture(tag, "score")
+
+    def handle_data(self, data: str) -> None:
+        if self._capture is not None:
+            self._capture_text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.casefold()
+        if (
+            self._capture is not None
+            and tag == self._capture["tag"]
+            and len(self._stack) == self._capture_level
+        ):
+            self._apply_capture(_text(" ".join(self._capture_text)))
+            self._capture = None
+            self._capture_text = []
+        if self._card is not None:
+            if self._side and len(self._stack) == self._side_depth:
+                self._side = ""
+            if len(self._stack) == self._card_depth:
+                self._finish_card()
+        if self._stack and self._stack[-1] == tag:
+            self._stack.pop()
+        else:
+            for index in range(len(self._stack) - 1, -1, -1):
+                if self._stack[index] == tag:
+                    del self._stack[index:]
+                    break
+
+    def _start_card(self) -> None:
+        self._card = {
+            "source_record_id": "",
+            "home_team": "",
+            "away_team": "",
+            "datetime_text": "",
+            "score_text": "",
+        }
+        self._card_depth = len(self._stack)
+
+    def _start_capture(self, tag: str, kind: str) -> None:
+        self._capture = {"tag": tag, "kind": kind}
+        self._capture_level = len(self._stack)
+        self._capture_text = []
+
+    def _apply_capture(self, text: str) -> None:
+        if self._card is None or not text:
+            return
+        kind = self._capture["kind"]
+        if kind in {"team_home", "team_away"}:
+            key = "home_team" if kind == "team_home" else "away_team"
+            if not self._card[key]:
+                self._card[key] = text
+        elif kind == "datetime":
+            self._card["datetime_text"] = text
+        elif kind == "score":
+            self._card["score_text"] = text
+
+    def _finish_card(self) -> None:
+        card = self._card
+        self._card = None
+        self._side = ""
+        if card is None:
+            return
+        home = _text(card["home_team"])
+        away = _text(card["away_team"])
+        if not home or not away:
+            return
+        date_value, time_value = _parse_card_datetime(card["datetime_text"], self.locale)
+        if not date_value:
+            return
+        kickoff = f"{date_value}T{time_value}" if time_value else date_value
+        score = re.search(r"(\d+)\s*[-–]\s*(\d+)", _text(card["score_text"]))
+        source_record_id = _text(card["source_record_id"]) or hashlib.sha256(
+            f"{home}|{away}|{kickoff}".encode("utf-8")
+        ).hexdigest()
+        self.items.append({
+            "source_record_id": source_record_id,
+            "home_team": home,
+            "away_team": away,
+            "kickoff": kickoff,
+            "status": "completed" if score else "scheduled",
+            "home_score": score.group(1) if score else "",
+            "away_score": score.group(2) if score else "",
+            "round": self.round,
+        })
+
+
 class _LinkParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -921,6 +1155,8 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
             return self._html_table(payload.text(), config)
         if parser_name == "html_cards":
             return self._html_cards(payload.text(), config)
+        if parser_name == "html_match_cards":
+            return self._html_match_cards(payload.text(), config)
         if parser_name == "xml":
             return self._xml(payload.text(), config)
         if parser_name == "ics":
@@ -1036,6 +1272,12 @@ class FederationScheduleAdapter(OfficialScheduleAdapter):
 
     def _html_cards(self, html: str, config: Mapping[str, Any]) -> list[dict[str, Any]]:
         parser = _FixtureCardParser(_text(config.get("round")))
+        parser.feed(html)
+        return parser.items
+
+    @staticmethod
+    def _html_match_cards(html: str, config: Mapping[str, Any]) -> list[dict[str, Any]]:
+        parser = _MatchCardParser(config)
         parser.feed(html)
         return parser.items
 
