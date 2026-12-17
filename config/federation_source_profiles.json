@@ -178,13 +178,23 @@
       "competition_id": "it-serie-b",
       "season_id": "it-serie-b:2026-27",
       "timezone": "Europe/Rome",
-      "qualification_status": "PROFILE_DEFINED",
+      "qualification_status": "IDENTITY_QUALIFIED",
       "collection_enabled": false,
       "pages": [
         {
           "url": "https://www.legab.it/seriebkt/calendario",
-          "parser": "html_table",
-          "parser_config": {}
+          "parser": "html_match_cards",
+          "parser_config": {
+            "card_class": "card matchday matchday-list",
+            "home_class": "club club-home",
+            "away_class": "club club-away",
+            "team_class": "d-none d-xl-flex",
+            "datetime_class": "visually-hidden",
+            "score_class": "gol",
+            "record_id_attr": "data-match-id",
+            "month_locale": "it",
+            "round": "Regular season"
+          }
         }
       ],
       "field_map": {},
@@ -204,7 +214,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "Parser qualified on 10 fixtures from the official calendar. Collection remains disabled pending canonical ingestion review."
       ]
     },
     {

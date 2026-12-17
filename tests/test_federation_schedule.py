@@ -547,3 +547,61 @@ def test_json_field_map_supports_list_indexes_and_zero_scores():
     assert fixture.away_score == "0"
     assert fixture.venue == "Emirates Stadium"
     assert fixture.status == "completed"
+
+
+def test_html_match_cards_parses_lega_b_cards():
+    html = """
+    <div class="card matchday matchday-list mb-4">
+      <div class="club club-home">
+        <div class="club-label">
+          <span class="d-none d-xl-flex text-end">Hellas Verona</span>
+          <span class="d-xl-none">VER</span>
+        </div>
+      </div>
+      <div class="stato">
+        <div class="stato-label">Ore</div>
+        <span class="visually-hidden">
+          venerdì, 18 dicembre 2026, Hellas Verona - Cremonese, ore: 20:30
+        </span>
+        <div class="risultato"><div class="gol"> 20:30</div></div>
+      </div>
+      <div class="club club-away">
+        <div class="club-label">
+          <span class="d-none d-xl-flex">Cremonese</span>
+          <span class="d-xl-none">CRE</span>
+        </div>
+      </div>
+      <a href="/seriebkt/partita/2026-2027/stagione-regolare/hellas-verona-vs-cremonese"
+         class="overlay-link" data-match-id="en5nurfkfbjojnebis0d60xzo"></a>
+    </div>
+    """
+    profile = _profile(
+        "html_match_cards",
+        page_config={
+            "card_class": "card matchday matchday-list",
+            "home_class": "club club-home",
+            "away_class": "club club-away",
+            "team_class": "d-none d-xl-flex",
+            "datetime_class": "visually-hidden",
+            "score_class": "gol",
+            "record_id_attr": "data-match-id",
+            "month_locale": "it",
+            "round": "Regular season",
+        },
+    )
+    profile["timezone"] = "Europe/Rome"
+    adapter = FederationScheduleAdapter(
+        profile, now_utc=NOW, client=StaticClient(html, "text/html")
+    )
+
+    result = adapter.collect()
+
+    assert len(result.fixtures) == 1
+    fixture = result.fixtures[0]
+    assert fixture.source_record_id == "en5nurfkfbjojnebis0d60xzo"
+    assert fixture.home_team == "Hellas Verona"
+    assert fixture.away_team == "Cremonese"
+    assert fixture.kickoff_utc == "2026-12-18T19:30:00Z"
+    assert fixture.kickoff_time_local == "20:30"
+    assert fixture.status == "scheduled"
+    assert fixture.round == "Regular season"

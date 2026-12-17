@@ -476,10 +476,7 @@ def discover_profile(
         "candidate_urls": [],
         "failure": "",
     }
-    if (
-        _text(profile.get("qualification_status")) == "IDENTITY_QUALIFIED"
-        and bool(profile.get("collection_enabled"))
-    ):
+    if _text(profile.get("qualification_status")) == "IDENTITY_QUALIFIED":
         report["state"] = ALREADY_QUALIFIED
         report["failure"] = "SKIPPED_ALREADY_QUALIFIED"
         return report
