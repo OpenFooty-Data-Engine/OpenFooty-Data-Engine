@@ -359,8 +359,6 @@ def test_derived_utc_conflict_is_still_reported(tmp_path):
         (item["dataset"], item["entity_key"], item["field_name"]): item
         for item in queue["items"]
     }
-    conflict = items[("fixtures", "f1", "kickoff_utc")]
+    conflict = items[("fixtures", "f1", "kickoff_time_local")]
     assert conflict["state"] == "CONFLICTING"
-    assert conflict["observed_values"] == [
-        "2026-11-27T20:00:00Z", "2026-11-27T21:00:00Z",
-    ]
+    assert conflict["observed_values"] == ["20:00", "21:00"]

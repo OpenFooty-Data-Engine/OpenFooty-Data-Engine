@@ -107,6 +107,25 @@ def test_queue_marks_present_values_without_provenance_as_unverified(tmp_path):
     assert items[("fixtures", "f1", "venue")]["state"] == "MISSING"
 
 
+def test_provider_utc_conflict_is_queued_as_the_canonical_local_clock(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures[0]["kickoff_timezone"] = "Europe/London"
+    store.write("fixtures", fixtures)
+    store.write("source_observations", [{
+        "observation_id": "o1", "dataset": "fixtures", "entity_key": "f1",
+        "field_name": "kickoff_utc", "observed_value": "2026-12-20T14:00:00Z",
+        "source_id": "srcA",
+    }])
+
+    items = _items(build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z"))
+    conflict = items[("fixtures", "f1", "kickoff_time_local")]
+    assert conflict["state"] == "CONFLICTING"
+    assert conflict["observed_values"] == ["14:00", "15:00"]
+    assert conflict["source_id"] == "canonical,srcA"
+    assert ("fixtures", "f1", "kickoff_utc") not in items
+
+
 def test_queue_skips_present_values_with_provenance(tmp_path):
     store = _store(tmp_path)
     fixtures = store.read("fixtures")
