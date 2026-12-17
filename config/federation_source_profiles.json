@@ -8,8 +8,8 @@
       "competition_id": "eng-pl",
       "season_id": "eng-pl:2026-27",
       "timezone": "Europe/London",
-      "qualification_status": "PROFILE_DEFINED",
-      "collection_enabled": false,
+      "qualification_status": "IDENTITY_QUALIFIED",
+      "collection_enabled": true,
       "pages": [
         {
           "url": "https://footballapi.pulselive.com/football/fixtures?comps=1&compSeasons=841&page=0&pageSize=1000&sort=asc&statuses=U,L,C&altIds=true",
@@ -48,7 +48,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Premier League public fixtures API for the 2026/27 competition season. Collection remains disabled until the full-season sample is reviewed."
+        "Premier League public fixtures API for the 2026/27 competition season. Identity-qualified on 380 fixtures; collection writes observations only."
       ]
     },
     {
@@ -92,8 +92,8 @@
       "competition_id": "de-bundesliga",
       "season_id": "de-bundesliga:2026-27",
       "timezone": "Europe/Berlin",
-      "qualification_status": "PROFILE_DEFINED",
-      "collection_enabled": false,
+      "qualification_status": "IDENTITY_QUALIFIED",
+      "collection_enabled": true,
       "pages": [
         {
           "url": "https://www.bundesliga.com/en/bundesliga/matchday",
@@ -126,7 +126,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Collection remains disabled until full-season coverage is reviewed."
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday; collection writes observations only until full-season coverage is reviewed."
       ]
     },
     {
@@ -135,8 +135,8 @@
       "competition_id": "de-2-bundesliga",
       "season_id": "de-2-bundesliga:2026-27",
       "timezone": "Europe/Berlin",
-      "qualification_status": "PROFILE_DEFINED",
-      "collection_enabled": false,
+      "qualification_status": "IDENTITY_QUALIFIED",
+      "collection_enabled": true,
       "pages": [
         {
           "url": "https://www.bundesliga.com/en/2bundesliga/matchday",
@@ -169,7 +169,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Collection remains disabled until full-season coverage is reviewed."
+        "DFL embedded matchday payload; kickoff uses plannedKickOff and teams use nameFull. Identity-qualified on the active matchday; collection writes observations only until full-season coverage is reviewed."
       ]
     },
     {
@@ -388,8 +388,8 @@
       "competition_id": "sco-premiership",
       "season_id": "sco-premiership:2026-27",
       "timezone": "Europe/London",
-      "qualification_status": "PROFILE_DEFINED",
-      "collection_enabled": false,
+      "qualification_status": "IDENTITY_QUALIFIED",
+      "collection_enabled": true,
       "pages": [
         {
           "url": "https://spfl.co.uk/league/premiership/fixtures",
@@ -414,7 +414,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "SPFL fixture cards parsed with html_cards. Identity-qualified on three retained fixtures; collection writes observations only."
       ]
     },
     {
@@ -423,8 +423,8 @@
       "competition_id": "tr-super-lig",
       "season_id": "tr-super-lig:2026-27",
       "timezone": "Europe/Istanbul",
-      "qualification_status": "PROFILE_DEFINED",
-      "collection_enabled": false,
+      "qualification_status": "IDENTITY_QUALIFIED",
+      "collection_enabled": true,
       "pages": [
         {
           "url": "https://www.tff.org/default.aspx?pageID=198",
@@ -449,7 +449,7 @@
       ],
       "parser_version": "federation-parser-v1",
       "notes": [
-        "Auto-detection is used until a retained sample is qualified. No canonical write is permitted from this profile."
+        "TFF match rows parsed with html_cards. Identity-qualified on nine retained fixtures; collection writes observations only."
       ]
     },
     {
