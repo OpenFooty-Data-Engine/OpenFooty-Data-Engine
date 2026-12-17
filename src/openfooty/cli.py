@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 
@@ -304,6 +305,28 @@ def main() -> None:
     fetch_football_data_history_parser.add_argument("--days", type=int, default=60)
     fetch_football_data_history_parser.add_argument("--days-ahead", type=int, default=0)
     fetch_football_data_history_parser.add_argument("--output", required=True)
+
+    recovery_diagnostics_parser = subparsers.add_parser(
+        "recovery-diagnostics",
+        help="Report kickoff, past-fixture, lifecycle and readiness recovery states",
+    )
+    recovery_diagnostics_parser.add_argument("--data-dir", default="data/processed")
+    recovery_diagnostics_parser.add_argument("--output", default="data/processed")
+    recovery_diagnostics_parser.add_argument("--require-venue", action="store_true")
+
+    collect_official_schedules_parser = subparsers.add_parser(
+        "collect-official-schedules",
+        help="Collect official competition schedules into the observation ledger",
+    )
+    collect_official_schedules_parser.add_argument(
+        "--config", default="config/official_competition_sources.json"
+    )
+    collect_official_schedules_parser.add_argument("--data-dir", default="data/processed")
+    collect_official_schedules_parser.add_argument("--raw-dir", default="data/raw/official_schedules")
+    collect_official_schedules_parser.add_argument("--output", default="data/processed")
+    collect_official_schedules_parser.add_argument("--source", action="append", default=[])
+    collect_official_schedules_parser.add_argument("--dry-run", action="store_true")
+    collect_official_schedules_parser.add_argument("--require-all-sources", action="store_true")
 
     backfill_field_provenance_parser = subparsers.add_parser(
         "backfill-field-provenance",
@@ -1316,6 +1339,60 @@ def main() -> None:
             ),
             sort_keys=True,
         ))
+    elif args.command == "recovery-diagnostics":
+        from .csv_store import CsvStore
+        from .fixture_status_reconciliation import reconcile_lifecycle_statuses
+        from .kickoff_clock_recovery import recover_kickoff_clocks
+        from .past_fixture_reconciliation import reconcile_past_fixtures
+        from .prediction_readiness_diagnostics import diagnose_prediction_readiness
+
+        store = CsvStore(args.data_dir)
+        fixtures = store.read("fixtures")
+        results = store.read("results")
+        clock = recover_kickoff_clocks(fixtures)
+        past = reconcile_past_fixtures(fixtures, results)
+        lifecycle = reconcile_lifecycle_statuses(fixtures, [])
+        readiness = diagnose_prediction_readiness(
+            fixtures,
+            provenance_rows=store.read("fixture_field_provenance"),
+            require_venue=args.require_venue,
+        )
+        output = Path(args.output)
+        output.mkdir(parents=True, exist_ok=True)
+        payloads = {
+            "kickoff_clock_recovery.json": clock,
+            "past_fixture_reconciliation.json": past,
+            "fixture_status_reconciliation.json": lifecycle,
+            "prediction_readiness_diagnostics.json": readiness,
+        }
+        for name, payload in payloads.items():
+            (output / name).write_text(
+                json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+        print(json.dumps({
+            "kickoff": clock["summary"],
+            "past": past["summary"],
+            "lifecycle": lifecycle["summary"],
+            "readiness": readiness["summary"],
+        }, sort_keys=True))
+    elif args.command == "collect-official-schedules":
+        from .csv_store import CsvStore
+        from .official_schedule_collection import collect_official_schedules
+
+        report = collect_official_schedules(
+            args.config,
+            CsvStore(args.data_dir),
+            raw_dir=args.raw_dir,
+            output_dir=args.output,
+            source_ids=args.source,
+            dry_run=args.dry_run,
+        )
+        print(json.dumps(report, sort_keys=True))
+        if args.require_all_sources and (
+            report["summary"]["sources_unavailable"]
+            or report["summary"]["fixtures_seen"] == 0
+        ):
+            sys.exit(1)
     elif args.command == "backfill-field-provenance":
         from .csv_store import CsvStore
         from .field_provenance import backfill_field_provenance

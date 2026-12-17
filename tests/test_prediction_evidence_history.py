@@ -114,6 +114,11 @@ def test_readiness_marks_six_to_nine_rated_opponents_as_limited():
         "lifecycle_status": "scheduled",
         "selection_ready": True,
         "kickoff_may_move": False,
+        "kickoff_at_utc": "2026-12-20T15:00:00Z",
+        "source": {
+            "source_url": "https://example.test/fixture",
+            "retrieved_at_utc": "2026-12-16T10:00:00Z",
+        },
     }
 
     readiness = _readiness(fixture, coverage, policy=load_policy())

@@ -92,3 +92,201 @@ def reconcile_fixture_statuses(
             "fixtures_already_completed": len(seen) - len(changes),
         },
     }
+
+
+STATUS_MODEL = (
+    "SCHEDULED",
+    "LIVE",
+    "HALFTIME",
+    "COMPLETED",
+    "POSTPONED",
+    "CANCELLED",
+    "ABANDONED",
+    "SUSPENDED",
+    "DELAYED",
+    "UNKNOWN",
+)
+
+NORMALIZED_STATUS = {
+    "scheduled": "SCHEDULED",
+    "not started": "SCHEDULED",
+    "timed": "SCHEDULED",
+    "prematch": "SCHEDULED",
+    "live": "LIVE",
+    "in play": "LIVE",
+    "inprogress": "LIVE",
+    "halftime": "HALFTIME",
+    "ht": "HALFTIME",
+    "completed": "COMPLETED",
+    "finished": "COMPLETED",
+    "fulltime": "COMPLETED",
+    "final": "COMPLETED",
+    "postponed": "POSTPONED",
+    "cancelled": "CANCELLED",
+    "canceled": "CANCELLED",
+    "abandoned": "ABANDONED",
+    "suspended": "SUSPENDED",
+    "delayed": "DELAYED",
+    "unknown": "UNKNOWN",
+}
+
+VALID_TRANSITIONS = {
+    ("SCHEDULED", "LIVE"),
+    ("SCHEDULED", "POSTPONED"),
+    ("SCHEDULED", "CANCELLED"),
+    ("SCHEDULED", "DELAYED"),
+    ("LIVE", "HALFTIME"),
+    ("LIVE", "COMPLETED"),
+    ("LIVE", "ABANDONED"),
+    ("LIVE", "SUSPENDED"),
+    ("HALFTIME", "LIVE"),
+    ("HALFTIME", "COMPLETED"),
+    ("DELAYED", "LIVE"),
+    ("DELAYED", "POSTPONED"),
+    ("POSTPONED", "SCHEDULED"),
+    ("POSTPONED", "CANCELLED"),
+    ("SUSPENDED", "LIVE"),
+    ("SUSPENDED", "ABANDONED"),
+}
+
+EXCEPTIONAL_TRANSITIONS = {
+    ("COMPLETED", "SCHEDULED"),
+    ("COMPLETED", "LIVE"),
+    ("CANCELLED", "LIVE"),
+    ("CANCELLED", "COMPLETED"),
+    ("ABANDONED", "LIVE"),
+}
+
+
+def normalize_lifecycle_status(value: object) -> str:
+    text = _clean(value).casefold().replace("_", " ").replace("-", " ")
+    return NORMALIZED_STATUS.get(text, "UNKNOWN" if text else "UNKNOWN")
+
+
+def validate_status_transition(
+    previous: object,
+    new: object,
+    *,
+    has_evidence: bool = False,
+) -> dict[str, object]:
+    """Return a deterministic transition decision.
+
+    A valid transition still needs evidence when it changes a terminal state.
+    Exceptional transitions never apply automatically.
+    """
+    before = normalize_lifecycle_status(previous)
+    after = normalize_lifecycle_status(new)
+    if before == after:
+        return {"valid": True, "exceptional": False, "reason": "NO_CHANGE"}
+    if before == "UNKNOWN" and after != "UNKNOWN":
+        return {
+            "valid": has_evidence,
+            "exceptional": False,
+            "reason": "ALLOWED" if has_evidence else "LIFECYCLE_EVIDENCE_REQUIRED",
+        }
+    if (before, after) in VALID_TRANSITIONS:
+        if before in {"POSTPONED", "SUSPENDED"} and not has_evidence:
+            return {
+                "valid": False,
+                "exceptional": False,
+                "reason": "REVISED_SCHEDULE_EVIDENCE_REQUIRED",
+            }
+        return {"valid": True, "exceptional": False, "reason": "ALLOWED"}
+    if (before, after) in EXCEPTIONAL_TRANSITIONS:
+        return {
+            "valid": False,
+            "exceptional": True,
+            "reason": "AUTHORITATIVE_CORRECTION_REQUIRED",
+        }
+    return {"valid": False, "exceptional": False, "reason": "INVALID_TRANSITION"}
+
+
+def reconcile_lifecycle_statuses(
+    fixtures: Iterable[Mapping[str, Any]],
+    status_observations: Iterable[Mapping[str, Any]],
+    results: Iterable[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Apply only supported lifecycle transitions; conflicts stay unresolved."""
+    final_results = {
+        _clean(result.get("fixture_id"))
+        for result in results
+        if _final_score(result)
+    }
+    observed: dict[str, list[dict[str, str]]] = {}
+    for row in status_observations:
+        fixture_id = _clean(row.get("fixture_id") or row.get("entity_key"))
+        value = _clean(row.get("observed_value") or row.get("status"))
+        if fixture_id and value:
+            observed.setdefault(fixture_id, []).append({
+                "status": value,
+                "source_id": _clean(row.get("source_id")),
+                "source_url": _clean(row.get("source_url")),
+                "retrieved_at_utc": _clean(row.get("retrieved_at_utc")),
+            })
+    updated: list[dict[str, str]] = []
+    changes: list[dict[str, str]] = []
+    unresolved: list[dict[str, str]] = []
+    for fixture in fixtures:
+        row = {str(key): str(value or "") for key, value in fixture.items()}
+        fixture_id = _clean(row.get("fixture_id"))
+        if fixture_id in final_results and _clean(row.get("status")).casefold() != "completed":
+            decision = validate_status_transition(row.get("status"), "completed")
+            if decision["valid"]:
+                changes.append({
+                    "fixture_id": fixture_id,
+                    "previous_status": row.get("status", ""),
+                    "new_status": "completed",
+                    "reason": "FINAL_RESULT",
+                })
+                row["status"] = "completed"
+                row["record_hash"] = ""
+                updated.append(row)
+                continue
+        candidates = observed.get(fixture_id, [])
+        grounded = [
+            item for item in candidates
+            if item["source_url"] and item["retrieved_at_utc"]
+        ]
+        if not grounded:
+            updated.append(row)
+            continue
+        distinct = {normalize_lifecycle_status(item["status"]) for item in grounded}
+        if len(distinct) > 1:
+            unresolved.append({
+                "fixture_id": fixture_id,
+                "reason": "CONFLICTING_LIFECYCLE_OBSERVATIONS",
+                "observed": ",".join(sorted(distinct)),
+            })
+            updated.append(row)
+            continue
+        candidate = grounded[0]
+        decision = validate_status_transition(
+            row.get("status"), candidate["status"], has_evidence=True
+        )
+        if decision["valid"]:
+            changes.append({
+                "fixture_id": fixture_id,
+                "previous_status": row.get("status", ""),
+                "new_status": normalize_lifecycle_status(candidate["status"]),
+                "reason": "GROUNDED_OBSERVATION",
+            })
+            row["status"] = normalize_lifecycle_status(candidate["status"])
+            row["record_hash"] = ""
+        elif decision["exceptional"]:
+            unresolved.append({
+                "fixture_id": fixture_id,
+                "reason": str(decision["reason"]),
+                "observed": candidate["status"],
+            })
+        updated.append(row)
+    return {
+        "fixtures": updated,
+        "changes": changes,
+        "unresolved": unresolved,
+        "summary": {
+            "fixtures_seen": len(updated),
+            "fixtures_updated": len(changes),
+            "unresolved": len(unresolved),
+            "status_model": list(STATUS_MODEL),
+        },
+    }

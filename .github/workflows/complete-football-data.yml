@@ -541,6 +541,14 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Backfill field provenance from promotion audits
+        if: always()
+        run: |
+          openfooty backfill-field-provenance \
+            --data-dir data/processed \
+            --promotions data/processed \
+            --output data/processed
+
       - name: Upload promoted canonical snapshot
         if: steps.canonical_data.outputs.data_dir != ''
         uses: actions/upload-artifact@v4

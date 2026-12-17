@@ -452,6 +452,11 @@ def _readiness(
         blockers.append("fixture_unconfirmed")
     if not fixture.get("selection_ready"):
         blockers.append("fixture_selection_not_ready")
+    if not fixture.get("kickoff_at_utc"):
+        blockers.append("fixture_kickoff_clock_missing")
+    source = fixture.get("source") or {}
+    if not source.get("source_url") or not source.get("retrieved_at_utc"):
+        blockers.append("fixture_provenance_missing")
     if fixture.get("kickoff_may_move"):
         flags.append("kickoff_may_move")
     for side in ("home", "away"):
