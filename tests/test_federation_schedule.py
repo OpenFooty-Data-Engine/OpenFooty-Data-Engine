@@ -198,6 +198,10 @@ def test_profile_registry_contains_all_fifteen_unadapted_sources():
         "premierleague-official",
         "bundesliga-official",
         "bundesliga-2-official",
+        "lega-b-official",
+        "uefa-champions-official",
+        "uefa-europa-official",
+        "uefa-conference-official",
         "spfl-official",
         "tff-official",
     }
