@@ -136,6 +136,20 @@ jobs:
         if: steps.free_tier_artifact.outputs.downloaded == 'true'
         run: |
           openfooty ingest-observations             --input quarantine-inputs/football-data-observations.json             --source-id football-data-org             --data-dir data/processed             --output data/processed
+      - name: Fetch football-data.org historical matches
+        continue-on-error: true
+        env:
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+        run: |
+          openfooty fetch-football-data-history --days 60 --output quarantine-inputs/football-data-history
+      - name: Extract football-data.org historical observations
+        if: hashFiles('quarantine-inputs/football-data-history/*.raw') != ''
+        run: |
+          openfooty extract-football-data-observations             --artifact quarantine-inputs/football-data-history             --output quarantine-inputs/football-data-history-observations.json
+      - name: Ingest football-data.org historical observations
+        if: hashFiles('quarantine-inputs/football-data-history/*.raw') != ''
+        run: |
+          openfooty ingest-observations             --input quarantine-inputs/football-data-history-observations.json             --source-id football-data-org             --data-dir data/processed             --output data/processed
       - name: Backfill local kickoff clocks from provider UTC
         if: always()
         run: |

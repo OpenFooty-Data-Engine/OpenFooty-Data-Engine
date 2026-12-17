@@ -239,6 +239,15 @@ def test_canonical_collector_ingests_goal_before_backfilling():
     assert workflow.index("Ingest football-data.org observations") < workflow.index(
         "Backfill local kickoff clocks from provider UTC"
     )
+    assert workflow.index("Fetch football-data.org historical matches") < workflow.index(
+        "Extract football-data.org historical observations"
+    )
+    assert workflow.index("Extract football-data.org historical observations") < workflow.index(
+        "Ingest football-data.org historical observations"
+    )
+    assert workflow.index("Ingest football-data.org historical observations") < workflow.index(
+        "Backfill local kickoff clocks from provider UTC"
+    )
     assert "openfooty backfill-kickoff-time" in workflow
     assert "--adjudicate-date-conflicts" in workflow
     assert "--allow-single-provider-date-correction" in workflow
