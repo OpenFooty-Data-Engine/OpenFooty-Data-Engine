@@ -41,6 +41,7 @@ _RSS_HREF = re.compile(r"<link[^>]+href=[\"'](https://[^\"']+)[\"']", re.IGNOREC
 _SENTENCE = re.compile(r"(?<=[.!?])\s+|\n+")
 _SPACE = re.compile(r"\s+")
 _DATE_TOKEN = re.compile(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b")
+_COMPACT_DATE_TOKEN = re.compile(r"(?<!\d)(20\d{2})(\d{2})(\d{2})(?!\d)")
 
 _FIELD_KEYWORDS = {
     "kickoff_utc": ("kick-off", "kickoff", "kick off", "start", "starts", "utc", "gmt"),
@@ -67,6 +68,18 @@ def _clean(value: object) -> str:
 
 def _slug(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", "-", _clean(value).casefold()).strip("-")
+
+
+def _url_dates(url: str) -> set[str]:
+    dates = {
+        f"{year}-{int(month):02d}-{int(day):02d}"
+        for year, month, day in _DATE_TOKEN.findall(url)
+    }
+    dates.update(
+        f"{year}-{month}-{day}"
+        for year, month, day in _COMPACT_DATE_TOKEN.findall(url)
+    )
+    return dates
 
 
 def _utc_now(value: datetime | None = None) -> str:
@@ -353,6 +366,9 @@ class EvidenceDiscovery:
         candidates: list[str] = []
         for url in cached["urls"]:
             lowered = url.casefold()
+            url_dates = _url_dates(lowered)
+            if date and url_dates and date not in url_dates:
+                continue
             has_home = bool(home) and home in lowered
             has_away = bool(away) and away in lowered
             has_date = bool(date) and (date in lowered or date_compact in lowered)
