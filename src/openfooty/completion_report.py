@@ -115,6 +115,15 @@ def build_completion_report(
         total_reject_reasons.update(row["reject_reasons"])
     totals["abstain_reasons"] = dict(sorted(total_abstain_reasons.items()))
     totals["reject_reasons"] = dict(sorted(total_reject_reasons.items()))
+    queue_summary = queue.get("summary") if isinstance(queue.get("summary"), Mapping) else {}
+    total_queued = int(queue_summary.get("total_items") or len(queue_items))
+    investigated = len(queue_items)
+    coverage = {
+        "queue_items_total": total_queued,
+        "investigated_items": investigated,
+        "deferred_items": max(total_queued - investigated, 0),
+        "investigated_share": round(investigated / total_queued, 4) if total_queued else 0.0,
+    }
     generated = (generated_at_utc or datetime.now(timezone.utc).isoformat()).replace("+00:00", "Z")
     payload = {
         "report_version": REPORT_VERSION,
@@ -129,12 +138,16 @@ def build_completion_report(
                 "and results are unchanged."
             ),
         },
+        "coverage": coverage,
+        "queue_summary": dict(queue_summary),
         "groups": rows,
     }
     payload["report_sha256"] = canonical_sha256({
         "report_version": REPORT_VERSION,
         "current_season": payload["current_season"],
         "queue_sha256": payload["queue_sha256"],
+        "coverage": coverage,
+        "queue_summary": dict(queue_summary),
         "groups": rows,
     })
     return payload
@@ -143,11 +156,15 @@ def build_completion_report(
 def render_completion_report_markdown(report: Mapping[str, Any]) -> str:
     """Render a compact operator summary; it never claims a promotion."""
     summary = report.get("summary", {})
+    coverage = report.get("coverage", {})
     lines = [
         "# AI data completion report",
         "",
         f"- Queue: `{report.get('queue_sha256', '')}`",
         f"- Season: `{report.get('current_season', '')}`",
+        f"- Queue items total: {coverage.get('queue_items_total', 0)}",
+        f"- Investigated this run: {coverage.get('investigated_items', 0)}",
+        f"- Deferred to later runs: {coverage.get('deferred_items', 0)}",
         f"- Queued incomplete: {summary.get('queued_incomplete', 0)}",
         f"- Proposed: {summary.get('proposed', 0)}",
         f"- Accepted: {summary.get('accepted', 0)}",

@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from openfooty.completion_report import (
-    build_completion_report, write_completion_report, write_completion_report_markdown,
+    build_completion_report, render_completion_report_markdown,
+    write_completion_report, write_completion_report_markdown,
 )
 
 
@@ -118,3 +119,26 @@ def test_report_markdown_summary_is_written_and_never_claims_promotion(tmp_path)
     assert "Reject reasons: `QUOTE_DOES_NOT_CONTAIN_VALUE` 1" in text
     assert "No candidate is promoted" in text
     assert path.name == f"completion_report_{report['report_sha256'][:16]}.md"
+
+
+def test_report_records_deferred_queue_items():
+    queue = {
+        "current_season": "2026-27",
+        "queue_sha256": "a" * 64,
+        "summary": {"total_items": 5091, "by_field": {"fixtures.venue": 2916}},
+        "items": [{
+            "competition_id": "eng-pl", "dataset": "fixtures", "entity_key": "f1",
+            "field_name": "venue", "source_id": "", "state": "MISSING",
+        }],
+    }
+    report = build_completion_report(queue, [])
+    assert report["coverage"] == {
+        "queue_items_total": 5091,
+        "investigated_items": 1,
+        "deferred_items": 5090,
+        "investigated_share": 0.0002,
+    }
+    assert report["queue_summary"]["by_field"] == {"fixtures.venue": 2916}
+    markdown = render_completion_report_markdown(report)
+    assert "Queue items total: 5091" in markdown
+    assert "Deferred to later runs: 5090" in markdown
