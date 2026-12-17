@@ -239,3 +239,16 @@ def test_json_ld_sports_event_is_fixture_evidence():
 
     assert report["initial_page"]["fixture_records"] == 1
     assert report["state"] == EMBEDDED_SCHEDULE_DATA_FOUND
+
+
+def test_skips_profiles_that_are_already_qualified_and_enabled():
+    profile = _profile()
+    profile["qualification_status"] = "IDENTITY_QUALIFIED"
+    profile["collection_enabled"] = True
+    opener = _opener({})
+
+    report = discover_profile(profile, opener=opener)
+
+    assert report["state"] == "ALREADY_QUALIFIED"
+    assert report["requests_attempted"] == 0
+    assert opener.calls == []

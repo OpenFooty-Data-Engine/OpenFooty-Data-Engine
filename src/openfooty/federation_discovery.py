@@ -33,6 +33,7 @@ PUBLIC_ENDPOINT_DISCOVERED = "PUBLIC_ENDPOINT_DISCOVERED"
 ENDPOINT_CANDIDATES_UNVERIFIED = "ENDPOINT_CANDIDATES_UNVERIFIED"
 HTML_SCHEDULE_CANDIDATE = "HTML_SCHEDULE_CANDIDATE"
 TECHNICALLY_BLOCKED = "TECHNICALLY_BLOCKED"
+ALREADY_QUALIFIED = "ALREADY_QUALIFIED"
 
 _ENDPOINT_HINTS = (
     "fixture",
@@ -475,6 +476,13 @@ def discover_profile(
         "candidate_urls": [],
         "failure": "",
     }
+    if (
+        _text(profile.get("qualification_status")) == "IDENTITY_QUALIFIED"
+        and bool(profile.get("collection_enabled"))
+    ):
+        report["state"] = ALREADY_QUALIFIED
+        report["failure"] = "SKIPPED_ALREADY_QUALIFIED"
+        return report
     if not start_url.startswith(("http://", "https://")):
         report["failure"] = "PROFILE_HAS_NO_HTTP_START_URL"
         return report
