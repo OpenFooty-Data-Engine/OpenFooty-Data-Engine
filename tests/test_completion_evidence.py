@@ -334,3 +334,6 @@ def test_official_host_is_limited_to_the_fixture_path():
         "https://footballapi.pulselive.com/football/fixtures?compSeasons=841"
     )
     assert not is_allowlisted_host("https://footballapi.pulselive.com/admin/keys")
+    assert not is_allowlisted_host(
+        "https://footballapi.pulselive.com/football/../../admin/keys"
+    )

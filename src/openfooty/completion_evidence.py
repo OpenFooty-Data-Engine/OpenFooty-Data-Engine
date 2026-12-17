@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -155,7 +156,10 @@ def is_allowlisted_host(url: str) -> bool:
     prefixes = _HOST_PATH_PREFIXES.get(host)
     if prefixes is None:
         return True
-    path = urlparse(url).path
+    raw_path = urlparse(url).path or "/"
+    if ".." in raw_path.split("/"):
+        return False
+    path = posixpath.normpath(raw_path)
     return any(path.startswith(prefix) for prefix in prefixes)
 
 
@@ -326,7 +330,10 @@ def _quoted_kickoff_utc(quote: str) -> datetime | None:
             if isinstance(millis, (int, float)) and not isinstance(millis, bool):
                 if isinstance(millis, float) and not millis.is_integer():
                     return None
-                resolved = datetime.fromtimestamp(int(millis) / 1000, tz=timezone.utc)
+                seconds, remainder = divmod(int(millis), 1000)
+                if remainder:
+                    return None
+                resolved = datetime.fromtimestamp(seconds, tz=timezone.utc)
                 label = str(block.get("label") or "").strip()
                 if label:
                     labelled = _label_kickoff_utc(label)
