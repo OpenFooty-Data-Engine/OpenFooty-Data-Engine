@@ -411,6 +411,7 @@ def _map_external_observations(
     *,
     aliases: Mapping[str, str],
     max_date_shift_days: int = 1,
+    unmatched_out: list[dict[str, str]] | None = None,
 ) -> tuple[list[dict[str, str]], dict[tuple[str, str, str], dict[str, set[str]]], dict[str, int]]:
     """Map provider observations onto canonical fixtures for investigation only.
 
@@ -448,6 +449,8 @@ def _map_external_observations(
             date_value = _clean(observation.get("kickoff_utc"))[:10]
         if not (home and away and date_value):
             stats["missing_identity"] += 1
+            if unmatched_out is not None:
+                unmatched_out.append(dict(observation))
             continue
         competition = name_key(observation.get("competition_id"))
         fixture_id = with_competition.get((competition, date_value, home, away))
@@ -461,6 +464,8 @@ def _map_external_observations(
                 stats["date_shifted"] += 1
         if fixture_id is None:
             stats["unmatched"] += 1
+            if unmatched_out is not None:
+                unmatched_out.append(dict(observation))
             continue
         stats["matched"] += 1
         fixture = fixtures_by_id.get(fixture_id, {})
@@ -783,3 +788,28 @@ def write_completion_queue(queue: Mapping[str, Any], output_dir: str | Path) -> 
         return path
     path.write_text(payload, encoding="utf-8")
     return path
+
+
+def load_team_aliases(path: str | Path | None = None) -> dict[str, str]:
+    """Public alias loader for read-only recovery and audit commands."""
+    return _load_team_aliases(path)
+
+
+def map_external_observations(
+    store: CsvStore,
+    fixtures: list[Mapping[str, str]],
+    observations: Iterable[Mapping[str, Any]],
+    *,
+    aliases: Mapping[str, str],
+    max_date_shift_days: int = 1,
+    unmatched_out: list[dict[str, str]] | None = None,
+) -> tuple[list[dict[str, str]], dict[tuple[str, str, str], dict[str, set[str]]], dict[str, int]]:
+    """Public read-only wrapper; mapping is never a canonical promotion."""
+    return _map_external_observations(
+        store,
+        fixtures,
+        observations,
+        aliases=aliases,
+        max_date_shift_days=max_date_shift_days,
+        unmatched_out=unmatched_out,
+    )
