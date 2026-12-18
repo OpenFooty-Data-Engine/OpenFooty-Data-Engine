@@ -507,3 +507,50 @@ def test_highlightly_competition_rotation_is_deterministic_and_bounded():
     assert [item["competition_id"] for item in first] != [
         item["competition_id"] for item in next_day
     ]
+
+
+def test_highlightly_ingestion_promotes_unique_team_pair_and_reports_kickoff_conflict(tmp_path):
+    store = _store(tmp_path)
+    fixture = store.read("fixtures")[0]
+    fixture["kickoff_date"] = "2026-12-16"
+    fixture["record_hash"] = ""
+    store.write("fixtures", [fixture])
+
+    report = ingest_highlightly(
+        store,
+        _artifact(tmp_path),
+        output_dir=tmp_path / "data",
+        control_path=_control_path(tmp_path),
+    )
+
+    assert report["statistics_rows_written"] == 4
+    assert report["statistics_unmatched"] == []
+    assert report["statistics_kickoff_conflicts"] == [{
+        "provider_event_id": "100",
+        "fixture_id": "f1",
+        "provider_kickoff_utc": "2026-12-17T20:00:00Z",
+        "canonical_kickoff_date": "2026-12-16",
+    }]
+
+
+def test_highlightly_ingestion_refuses_ambiguous_team_pair_across_dates(tmp_path):
+    store = _store(tmp_path)
+    original = store.read("fixtures")[0]
+    original["kickoff_date"] = "2026-12-16"
+    original["record_hash"] = ""
+    store.write("fixtures", [original])
+    duplicate = dict(original)
+    duplicate["fixture_id"] = "f2"
+    duplicate["kickoff_date"] = "2026-12-18"
+    duplicate["record_hash"] = ""
+    store.append("fixtures", [duplicate])
+
+    report = ingest_highlightly(
+        store,
+        _artifact(tmp_path),
+        output_dir=tmp_path / "data",
+        control_path=_control_path(tmp_path),
+    )
+
+    assert report["statistics_rows_written"] == 0
+    assert report["statistics_unmatched"][0]["reason"] == "ambiguous_team_pair"
