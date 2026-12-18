@@ -71,15 +71,24 @@ def audit_field_lineage(
 
     findings: list[dict[str, str]] = []
     coverage: dict[str, dict[str, int]] = {
-        field: {"present": 0, "traced": 0, "missing": 0, "stale": 0, "duplicate": 0}
+        field: {
+            "present": 0,
+            "traced": 0,
+            "legacy": 0,
+            "missing": 0,
+            "stale": 0,
+            "duplicate": 0,
+        }
         for field in fields
     }
     fully_traced = 0
+    fully_verified = 0
     for fixture in fixtures:
         fixture_id = _clean(fixture.get("fixture_id"))
         if not fixture_id:
             continue
         fixture_complete = True
+        fixture_verified = True
         for field in fields:
             value = _clean(fixture.get(field))
             if not value:
@@ -165,8 +174,13 @@ def audit_field_lineage(
                 )
                 continue
             coverage[field]["traced"] += 1
+            if _clean(row.get("authority_class")) == "LEGACY":
+                coverage[field]["legacy"] += 1
+                fixture_verified = False
         if fixture_complete:
             fully_traced += 1
+            if fixture_verified:
+                fully_verified += 1
 
     for (fixture_id, field_name), rows in current.items():
         fixture = fixtures_by_id.get(fixture_id)
@@ -191,16 +205,24 @@ def audit_field_lineage(
             )
 
     reason_counts = Counter(item["reason"] for item in findings)
+    authority_counts = Counter(
+        _clean(row.get("authority_class")) or "UNKNOWN"
+        for rows in current.values()
+        for row in rows
+    )
     return {
         "schema_version": AUDIT_VERSION,
         "generated_at_utc": _now(generated_at_utc),
         "summary": {
             "fixtures": len(fixtures),
             "fixtures_fully_traced": fully_traced,
+            "fixtures_fully_verified": fully_verified,
             "provenance_rows": len(provenance),
             "current_provenance_rows": sum(len(rows) for rows in current.values()),
+            "legacy_fields": sum(counts["legacy"] for counts in coverage.values()),
             "findings": len(findings),
             "by_reason": dict(sorted(reason_counts.items())),
+            "by_authority": dict(sorted(authority_counts.items())),
             "coverage": coverage,
         },
         "findings": findings,
@@ -227,15 +249,18 @@ def render_lineage_report(report: Mapping[str, Any]) -> str:
         "",
         f"- Fixtures: {summary['fixtures']}",
         f"- Fully traced fixtures: {summary['fixtures_fully_traced']}",
+        f"- Fully verified fixtures: {summary.get('fixtures_fully_verified', 0)}",
+        f"- Legacy-only fields: {summary.get('legacy_fields', 0)}",
         f"- Findings: {summary['findings']}",
         "",
-        "| Field | Present | Traced | Missing | Stale | Duplicate |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Field | Present | Traced | Legacy | Missing | Stale | Duplicate |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for field, counts in summary["coverage"].items():
         lines.append(
             f"| {field} | {counts['present']} | {counts['traced']} | "
-            f"{counts['missing']} | {counts['stale']} | {counts['duplicate']} |"
+            f"{counts.get('legacy', 0)} | {counts['missing']} | {counts['stale']} | "
+            f"{counts['duplicate']} |"
         )
     if summary["by_reason"]:
         lines.extend(["", "## Findings by reason", ""])

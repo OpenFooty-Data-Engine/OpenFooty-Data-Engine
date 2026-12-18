@@ -97,3 +97,92 @@ def test_backfill_uses_promotion_audits_and_reports_unresolved_fields(tmp_path):
     assert report["current_fields"] == 1
     assert report["legacy_unresolved_fields"] == 2
     assert (tmp_path / "reports" / "field_provenance_report.json").is_file()
+
+
+def test_legacy_backfill_records_row_source_and_is_idempotent(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write(
+        "fixtures",
+        [
+            _row(
+                kickoff_date="2026-12-20",
+                venue="Stadium",
+                round="16",
+                retrieved_at_utc="2026-12-16T00:00:00Z",
+                source_record_id="source-record-1",
+            )
+        ],
+    )
+
+    report = backfill_field_provenance(
+        store,
+        promotion_dir=tmp_path / "promotions",
+        write_legacy=True,
+    )
+
+    rows = store.read("fixture_field_provenance")
+    assert len(rows) == 6
+    assert report["legacy_rows_written"] == 6
+    assert report["legacy_unresolved_fields"] == 0
+    assert {row["field_name"] for row in rows} == {
+        "kickoff_date",
+        "kickoff_time_local",
+        "kickoff_timezone",
+        "status",
+        "venue",
+        "round",
+    }
+    assert all(row["authority_class"] == "LEGACY" for row in rows)
+    assert all(row["provenance_status"] == VERIFIED for row in rows)
+    assert all(row["source_id"] == "openfootball" for row in rows)
+
+    second = backfill_field_provenance(
+        store,
+        promotion_dir=tmp_path / "promotions",
+        write_legacy=True,
+    )
+
+    assert second["legacy_rows_written"] == 0
+    assert second["legacy_skipped_existing"] == 6
+    assert store.read("fixture_field_provenance") == rows
+
+
+def test_real_evidence_supersedes_legacy_lineage(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write(
+        "fixtures",
+        [
+            _row(
+                kickoff_date="2026-12-20",
+                venue="Stadium",
+                round="16",
+                retrieved_at_utc="2026-12-16T00:00:00Z",
+                source_record_id="source-record-1",
+            )
+        ],
+    )
+    backfill_field_provenance(
+        store,
+        promotion_dir=tmp_path / "promotions",
+        write_legacy=True,
+    )
+    rows = store.read("fixture_field_provenance")
+
+    rows = record_promotion_provenance(
+        rows,
+        fixture_id="fixture-1",
+        field_name="kickoff_time_local",
+        value="15:00",
+        source_id="premierleague-official",
+        source_url="https://example.test/official",
+        source_record_id="official-1",
+        evidence_observation_id="observation-1",
+        promotion_id="promotion-official-1",
+        authority_class="OFFICIAL",
+        verified_at_utc="2026-12-17T00:00:00Z",
+    )
+
+    legacy = next(row for row in rows if row["authority_class"] == "LEGACY" and row["field_name"] == "kickoff_time_local")
+    official = next(row for row in rows if row["promotion_id"] == "promotion-official-1")
+    assert legacy["provenance_status"] == SUPERSEDED
+    assert official["provenance_status"] == VERIFIED
