@@ -235,6 +235,7 @@ def backfill_kickoff_times(
             "date_corrected": 0,
             "date_corrected_by_two_sources": 0,
             "date_corrected_by_single_provider": 0,
+            "local_corrected": 0,
             "provenance_rows_written": 0,
             "provenance_backfilled_existing": 0,
             "provenance_skipped_existing_no_match": 0,
@@ -247,23 +248,27 @@ def backfill_kickoff_times(
     }
 
     for fixture in fixtures:
-        if _clean(fixture.get("kickoff_time_local")):
-            continue
-        report["summary"]["missing_local"] += 1
+        previous_local = _clean(fixture.get("kickoff_time_local"))
+        has_local = bool(previous_local)
+        if not has_local:
+            report["summary"]["missing_local"] += 1
         timezone_name = _clean(fixture.get("kickoff_timezone"))
         if not timezone_name:
-            _skip(report, fixture, "skipped_missing_timezone")
+            if not has_local:
+                _skip(report, fixture, "skipped_missing_timezone")
             continue
         try:
             zone = ZoneInfo(timezone_name)
         except (ZoneInfoNotFoundError, ValueError):
-            _skip(report, fixture, "skipped_invalid_timezone")
+            if not has_local:
+                _skip(report, fixture, "skipped_invalid_timezone")
             continue
         fixture_date = _clean(fixture.get("kickoff_date"))[:10]
         try:
             date.fromisoformat(fixture_date)
         except ValueError:
-            _skip(report, fixture, "skipped_date_mismatch")
+            if not has_local:
+                _skip(report, fixture, "skipped_date_mismatch")
             continue
 
         entries = by_fixture.get(_clean(fixture.get("fixture_id")), [])
@@ -281,20 +286,23 @@ def backfill_kickoff_times(
                 continue
             parsed[instant].append(entry)
         if not parsed:
-            _skip(
-                report,
-                fixture,
-                "skipped_date_only_utc" if date_only else "skipped_no_utc",
-            )
+            if not has_local:
+                _skip(
+                    report,
+                    fixture,
+                    "skipped_date_only_utc" if date_only else "skipped_no_utc",
+                )
             continue
         if len(parsed) > 1:
-            _skip(report, fixture, "skipped_conflicting_utc")
+            if not has_local:
+                _skip(report, fixture, "skipped_conflicting_utc")
             continue
 
         instant, supporting = next(iter(parsed.items()))
         local = instant.astimezone(zone)
         corrected_from = ""
         basis = ""
+        date_corrected_here = False
         if local.date().isoformat() != fixture_date:
             sources = {_clean(entry.get("source_id")) for entry in supporting} - {""}
             grounded = all(
@@ -325,6 +333,7 @@ def backfill_kickoff_times(
                 _skip(report, fixture, "skipped_date_correction_unsafe")
                 continue
             basis = "two_sources" if two_sources else "single_provider"
+            date_corrected_here = True
             corrected_from = fixture_date
             fixture_date = local.date().isoformat()
             fixture["kickoff_date"] = fixture_date
@@ -358,6 +367,29 @@ def backfill_kickoff_times(
                     "sources": sorted(sources),
                 }
             )
+        if has_local and not date_corrected_here:
+            continue
+        if has_local:
+            value = local.strftime("%H:%M")
+            if value == previous_local:
+                continue
+            existing_provenance = active_provenance.get(
+                (_clean(fixture.get("fixture_id")), "kickoff_time_local")
+            )
+            if (
+                existing_provenance
+                and _clean(existing_provenance.get("provenance_status")) == VERIFIED
+            ):
+                existing_rank = _authority_rank(
+                    existing_provenance.get("authority_class")
+                )
+                new_rank = _authority_rank(
+                    AUTHORITY_OFFICIAL
+                    if any(_single_provider_date_source(source) for source in sources)
+                    else AUTHORITY_QUALIFIED_PROVIDER
+                )
+                if existing_rank >= new_rank:
+                    continue
         fold_zero = local.replace(tzinfo=zone, fold=0)
         fold_one = local.replace(tzinfo=zone, fold=1)
         if fold_zero.utcoffset() != fold_one.utcoffset():
@@ -409,6 +441,8 @@ def backfill_kickoff_times(
             report["summary"]["provenance_rows_written"] += max(
                 0, len(provenance) - before
             )
+        if previous_local and value != previous_local:
+            report["summary"]["local_corrected"] += 1
         report["summary"]["filled"] += 1
         report["filled"].append(
             {
@@ -417,6 +451,7 @@ def backfill_kickoff_times(
                 "kickoff_date": fixture_date,
                 "kickoff_utc": instant.isoformat(timespec="seconds").replace("+00:00", "Z"),
                 "kickoff_time_local": value,
+                "previous_kickoff_time_local": previous_local,
                 "kickoff_timezone": timezone_name,
                 "sources": sorted({_clean(entry.get("source_id")) for entry in supporting} - {""}),
                 "source_urls": sorted(
