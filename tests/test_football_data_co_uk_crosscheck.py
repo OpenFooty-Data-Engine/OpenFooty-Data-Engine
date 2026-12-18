@@ -76,7 +76,7 @@ def test_crosscheck_compares_scores_without_writing_canonical_data(tmp_path):
     assert report["summary"]["score_mismatches"] == 1
     assert report["summary"]["unmatched_rows"] == 1
     assert report["canonical_writes"] is False
-    assert report["summary"]["result_observations"] == 2
+    assert report["summary"]["result_observations"] == 3
     observations = json.loads(
         (tmp_path / "crosscheck" / "observations" / "football_data_co_uk_observations.json")
         .read_text(encoding="utf-8")
@@ -84,6 +84,7 @@ def test_crosscheck_compares_scores_without_writing_canonical_data(tmp_path):
     assert {(row["home_team"], row["away_team"]) for row in observations} == {
         ("Arsenal", "Chelsea"),
         ("Liverpool", "Everton"),
+        ("Unknown", "United"),
     }
     liverpool = next(row for row in observations if row["home_team"] == "Liverpool")
     assert liverpool["home_score"] == "2"

@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter, defaultdict
-from datetime import date, datetime, time as dt_time, timezone
+from datetime import date, datetime, time as dt_time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -384,6 +384,60 @@ def _name_resolver(aliases: Mapping[str, str]):
     return resolve
 
 
+def _fuzzy_name_match(provider: str, canonical: str) -> bool:
+    left = provider.split()
+    right = canonical.split()
+    if not left or not right:
+        return False
+    if left == right:
+        return True
+    if set(left).issubset(right) or set(right).issubset(left):
+        return True
+    if len(left) != len(right):
+        return False
+    return all(
+        first == second or first.startswith(second) or second.startswith(first)
+        for first, second in zip(left, right)
+    )
+
+
+def _fuzzy_fixture_match(
+    by_date: Mapping[str, list[tuple[str, str, str, str]]],
+    competition: str,
+    date_value: str,
+    home: str,
+    away: str,
+    *,
+    max_days: int = 1,
+) -> str | None:
+    if not (date_value and home and away):
+        return None
+    try:
+        base_date = date.fromisoformat(date_value)
+    except ValueError:
+        return None
+    offsets = [0]
+    for delta in range(1, max_days + 1):
+        offsets.extend((-delta, delta))
+    competition_filters = (competition, "") if competition else ("",)
+    for competition_filter in competition_filters:
+        for offset in offsets:
+            candidate_date = (base_date + timedelta(days=offset)).isoformat()
+            matches = [
+                fixture_id
+                for fixture_id, fixture_competition, fixture_home, fixture_away
+                in by_date.get(candidate_date, [])
+                if (not competition_filter or fixture_competition == competition_filter)
+                and _fuzzy_name_match(home, fixture_home)
+                and _fuzzy_name_match(away, fixture_away)
+            ]
+            if len(matches) == 1:
+                return matches[0]
+            if len(matches) > 1:
+                return None
+    return None
+
+
 def _fixture_match_index(
     store: CsvStore,
     fixtures: Iterable[Mapping[str, str]],
@@ -392,6 +446,7 @@ def _fixture_match_index(
     dict[tuple[str, str, str, str], str],
     dict[tuple[str, str, str], str | None],
     dict[tuple[str, str], list[tuple[str, str]]],
+    dict[str, list[tuple[str, str, str, str]]],
 ]:
     teams = {
         _clean(row.get("team_id")): _clean(row.get("name"))
@@ -402,6 +457,7 @@ def _fixture_match_index(
     with_competition: dict[tuple[str, str, str, str], str] = {}
     without_competition: dict[tuple[str, str, str], str | None] = {}
     by_teams: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
+    by_date: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
     for fixture in fixtures:
         fixture_id = _clean(fixture.get("fixture_id"))
         if not fixture_id:
@@ -421,7 +477,8 @@ def _fixture_match_index(
         else:
             without_competition[key] = fixture_id
         by_teams[(home, away)].append((date_value, fixture_id))
-    return with_competition, without_competition, by_teams
+        by_date[date_value].append((fixture_id, competition, home, away))
+    return with_competition, without_competition, by_teams, by_date
 
 
 def _adjacent_fixture_match(
@@ -484,7 +541,7 @@ def _map_external_observations(
     kickoff date and normalized team names. It is a reconciliation aid, not an
     approved canonical identity and never a promotion decision.
     """
-    with_competition, without_competition, by_teams = _fixture_match_index(
+    with_competition, without_competition, by_teams, by_date = _fixture_match_index(
         store, fixtures, aliases
     )
     resolve = _name_resolver(aliases)
@@ -501,6 +558,7 @@ def _map_external_observations(
         "missing_source_url": 0,
         "missing_retrieved_at_utc": 0,
         "date_shifted": 0,
+        "fuzzy_matched": 0,
     }
     for observation in observations:
         stats["external_observations"] += 1
@@ -528,6 +586,13 @@ def _map_external_observations(
             )
             if fixture_id is not None:
                 stats["date_shifted"] += 1
+        if fixture_id is None:
+            fixture_id = _fuzzy_fixture_match(
+                by_date, competition, date_value, home, away,
+                max_days=max_date_shift_days,
+            )
+            if fixture_id is not None:
+                stats["fuzzy_matched"] += 1
         if fixture_id is None:
             stats["unmatched"] += 1
             if unmatched_out is not None:

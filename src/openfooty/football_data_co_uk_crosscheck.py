@@ -210,21 +210,14 @@ def crosscheck(
             if any(_clean(row.get(column)) for column in STAT_COLUMNS):
                 statistics_rows += 1
             canonical = index.get((date, _name_key(home), _name_key(away)))
-            if canonical is None:
-                if len(unmatched) < 10:
-                    unmatched.append({"date": date, "home": home, "away": away})
-                continue
-            matched += 1
-            result = canonical.get("result") or {}
-            if not (_clean(result.get("home_score")) and _clean(result.get("away_score"))):
-                canonical_missing_result += 1
             if _clean(row.get("FTHG")) and _clean(row.get("FTAG")):
+                fixture = (canonical or {}).get("fixture") or {}
                 observations.append(normalize_observation(
                     {
                         "provider": SOURCE_ID,
                         "provider_event_id": f"{code}:{date}:{_name_key(home)}:{_name_key(away)}",
                         "competition_id": competition_id,
-                        "season_id": _clean(canonical["fixture"].get("season_id")),
+                        "season_id": _clean(fixture.get("season_id")),
                         "home_team": home,
                         "away_team": away,
                         "kickoff_date": date,
@@ -238,7 +231,14 @@ def crosscheck(
                     retrieved_at_utc=retrieved_at_utc,
                     source_url=url,
                 ))
+            if canonical is None:
+                if len(unmatched) < 10:
+                    unmatched.append({"date": date, "home": home, "away": away})
+                continue
+            matched += 1
+            result = canonical.get("result") or {}
             if not (_clean(result.get("home_score")) and _clean(result.get("away_score"))):
+                canonical_missing_result += 1
                 continue
             if (
                 _clean(result.get("home_score")) == _clean(row.get("FTHG"))
