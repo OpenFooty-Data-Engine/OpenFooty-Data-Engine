@@ -125,6 +125,7 @@ def _record_backfill_provenance(
     field_name: str,
     value: str,
     supporting: list[Mapping[str, str]],
+    promotion_prefix: str = "kickoff-backfill",
 ) -> tuple[list[dict[str, str]], bool]:
     evidence = _primary_evidence(supporting)
     if evidence is None:
@@ -136,7 +137,7 @@ def _record_backfill_provenance(
         if source_id.endswith("-official")
         else AUTHORITY_QUALIFIED_PROVIDER
     )
-    promotion_id = "kickoff-backfill:" + hashlib.sha256(
+    promotion_id = f"{promotion_prefix}:" + hashlib.sha256(
         f"{fixture_id}|{field_name}|{value}|{source_id}|{source_record_id}".encode("utf-8")
     ).hexdigest()[:16]
     current = active.get((fixture_id, field_name))

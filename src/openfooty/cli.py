@@ -245,6 +245,13 @@ def main() -> None:
         action="store_true",
         help="Allow a small correction from football-data.org alone when no second provider maps.",
     )
+    backfill_venue_parser = subparsers.add_parser(
+        "backfill-venue",
+        help="Fill missing venues from unique grounded official observations",
+    )
+    backfill_venue_parser.add_argument("--data-dir", default="data/processed")
+    backfill_venue_parser.add_argument("--output", default="data/processed")
+    backfill_venue_parser.add_argument("--dry-run", action="store_true")
     reconcile_status_parser.add_argument("--output", default="data/processed")
 
     kickoff_reconciliation_parser = subparsers.add_parser(
@@ -1088,6 +1095,14 @@ def main() -> None:
             allow_single_provider_date_correction=args.allow_single_provider_date_correction,
         )
         report_path = write_backfill_report(report, args.output)
+        print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
+    elif args.command == "backfill-venue":
+        from .csv_store import CsvStore
+        from .venue_backfill import backfill_official_venues, write_venue_backfill_report
+
+        store = CsvStore(args.data_dir)
+        report = backfill_official_venues(store, dry_run=args.dry_run)
+        report_path = write_venue_backfill_report(report, args.output)
         print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
     elif args.command == "reconcile-kickoff-readiness":
         from .kickoff_reconciliation import (
