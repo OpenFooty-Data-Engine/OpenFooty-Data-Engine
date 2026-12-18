@@ -1,6 +1,10 @@
 name: Highlightly match-statistics probe
 
 on:
+  push:
+    paths:
+      - .github/workflows/highlightly-statistics-probe.yml
+      - scripts/probe_highlightly_statistics.py
   workflow_dispatch:
     inputs:
       match_ids:
