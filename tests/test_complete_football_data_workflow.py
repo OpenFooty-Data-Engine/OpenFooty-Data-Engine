@@ -10,7 +10,7 @@ def test_completion_workflow_selects_a_preferred_model_and_bounds_items():
     assert "COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '120' }}" in text
     assert "COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '400' }}" in text
     assert "COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '400000' }}" in text
-    assert 'default: "50"' in text
+    assert 'default: "120"' in text
 
 
 def test_completion_workflow_records_and_fails_on_provider_wide_errors():
