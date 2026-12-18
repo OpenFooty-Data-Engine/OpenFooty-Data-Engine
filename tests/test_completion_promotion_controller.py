@@ -254,3 +254,123 @@ def test_batch_runner_uses_fixture_kickoff_as_the_evidence_cutoff(tmp_path):
     assert report["results"][0]["cutoff_utc"] == "2026-12-15T23:59:59Z"
     assert report["results"][0]["status"] == "BLOCKED"
     assert "evidence_before_cutoff" in report["results"][0]["blockers"]
+
+
+def test_result_fields_are_promotable_with_verified_evidence(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(status="completed")])
+    candidate = _candidate(
+        field_name="home_score",
+        current_state="MISSING",
+        proposed_value="2",
+        quoted_evidence="Full-time: Arsenal 2-1 Chelsea",
+        confidence=0.9,
+        corroboration_count=2,
+    )
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["counts"]["PROMOTABLE"] == 1
+    assert report["results"][0]["blockers"] == []
+
+
+def test_result_fields_still_require_independent_corroboration(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(status="completed")])
+    candidate = _candidate(
+        field_name="home_score",
+        current_state="MISSING",
+        proposed_value="2",
+        quoted_evidence="Full-time: Arsenal 2-1 Chelsea",
+        confidence=0.9,
+        corroboration_count=1,
+    )
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["counts"]["BLOCKED"] == 1
+    assert "INDEPENDENT_CORROBORATION_REQUIRED" in report["results"][0]["blockers"]
+
+
+def test_result_evidence_uses_the_run_cutoff_not_fixture_kickoff(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(status="completed")])
+    candidate = _candidate(
+        field_name="home_score",
+        current_state="MISSING",
+        proposed_value="2",
+        quoted_evidence="Full-time: Arsenal 2-1 Chelsea",
+        confidence=0.9,
+        corroboration_count=2,
+        retrieved_at_utc="2026-12-16T08:00:00Z",
+    )
+    queue = {"items": [{
+        "dataset": "fixtures",
+        "entity_key": candidate["entity_key"],
+        "field_name": candidate["field_name"],
+        "entity": {"kickoff_date": "2026-12-15"},
+    }]}
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        queue=queue,
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["results"][0]["cutoff_utc"] == "2026-12-20T00:00:00Z"
+    assert report["counts"]["PROMOTABLE"] == 1
+
+
+def test_unsupported_field_is_reported_without_crashing(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate(field_name="unsupported_field")
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": []},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["counts"]["BLOCKED"] == 1
+    assert report["results"][0]["field_name"] == "unsupported_field"
+    assert report["results"][0]["blockers"]
+    assert (tmp_path / "out" / f"completion_promotion_run_{report['report_sha256'][:16]}.md").exists()

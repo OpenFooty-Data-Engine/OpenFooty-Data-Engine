@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
-from .completion_promotion import assess_completion_promotion
+from .completion_promotion import RESULT_FIELDS, assess_completion_promotion
 from .csv_store import CsvStore
 from .schemas import SCHEMAS
 
@@ -453,6 +453,10 @@ def rollback_completion_promotion(
 
 
 def _candidate_cutoff(candidate: Mapping[str, Any], queue_item: Mapping[str, Any] | None, default: str) -> str:
+    if str(candidate.get("field_name") or "") in RESULT_FIELDS:
+        # Result evidence is necessarily published after kickoff, so the
+        # fixture kickoff is not a valid evidence cutoff for these fields.
+        return default
     if not isinstance(queue_item, Mapping):
         return default
     entity = queue_item.get("entity") if isinstance(queue_item.get("entity"), Mapping) else {}
@@ -523,9 +527,13 @@ def run_completion_promotions(
         except (PromotionControllerError, ValueError) as exc:
             results.append({
                 "candidate_id": candidate_id,
+                "entity_key": str(candidate.get("entity_key") or ""),
+                "field_name": str(candidate.get("field_name") or ""),
                 "status": "BLOCKED",
                 "stage": REJECTED,
+                "blockers": [str(exc)],
                 "reason": str(exc),
+                "applied": False,
             })
             continue
         decision_path = record_promotion_decision(decision, decision_dir)
@@ -598,8 +606,9 @@ def run_completion_promotions(
     ]
     for row in results:
         lines.append(
-            f"| {row['candidate_id'][:12]} | {row['field_name']} | {row['status']} | "
-            f"{', '.join(row['blockers']) or '-'} | {row['applied']} |"
+            f"| {str(row.get('candidate_id') or '')[:12]} | {row.get('field_name') or ''} | "
+            f"{row.get('status') or ''} | {', '.join(row.get('blockers') or []) or '-'} | "
+            f"{row.get('applied', False)} |"
         )
     (directory / f"completion_promotion_run_{digest[:16]}.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8"
