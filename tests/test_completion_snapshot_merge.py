@@ -64,9 +64,10 @@ def test_merge_fills_empty_field_with_verified_provenance(tmp_path: Path) -> Non
     fixture = canonical.read("fixtures")[0]
     assert fixture["kickoff_time_local"] == "20:00"
     provenance = canonical.read("fixture_field_provenance")
-    assert len(provenance) == 1
-    assert provenance[0]["source_id"] == "completion-evidence"
-    assert provenance[0]["promotion_id"] == "promotion-1"
+    by_field = {row["field_name"]: row for row in provenance}
+    assert by_field["kickoff_time_local"]["source_id"] == "completion-evidence"
+    assert by_field["kickoff_time_local"]["promotion_id"] == "promotion-1"
+    assert by_field["status"]["source_id"] == "openfootball"
     assert report["summary"]["fields_filled"] == 1
 
 
