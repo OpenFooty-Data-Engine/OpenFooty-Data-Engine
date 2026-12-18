@@ -9,7 +9,7 @@ on:
       max_items:
         description: Maximum queue items to investigate in this run
         required: false
-        default: "120"
+        default: "600"
       discovery_max_items:
         description: Maximum queue items to match against the source index (0 = all)
         required: false
@@ -17,11 +17,11 @@ on:
       max_requests:
         description: Maximum investigation requests in this run
         required: false
-        default: "400"
+        default: "1200"
       max_tokens:
         description: Maximum investigation tokens in this run
         required: false
-        default: "400000"
+        default: "2000000"
       season:
         description: Season used to build the completion queue
         required: false
@@ -54,13 +54,13 @@ env:
   OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
   OPENROUTER_FREE_MODELS: ${{ vars.OPENROUTER_FREE_MODELS }}
   OPENROUTER_ZERO_COST_CONFIRMED: ${{ vars.OPENROUTER_ZERO_COST_CONFIRMED || 'false' }}
-  COMPLETION_MAX_REQUESTS: "400"
-  COMPLETION_MAX_TOKENS: "400000"
+  COMPLETION_MAX_REQUESTS: "1200"
+  COMPLETION_MAX_TOKENS: "2000000"
 
 jobs:
   investigate:
     runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
@@ -383,9 +383,9 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
-          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '120' }}
-          COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '400' }}
-          COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '400000' }}
+          COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}
+          COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '1200' }}
+          COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '2000000' }}
         run: |
           python - <<'PY'
           import json, os
@@ -400,13 +400,13 @@ jobs:
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
 
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
-          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "120"))
+          limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "600"))
           items = list(queue.get("items", []))[:limit]
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
           budget = InvestigationBudget(
-              max_requests=int(os.environ.get("COMPLETION_MAX_REQUESTS", "400")),
-              max_tokens=int(os.environ.get("COMPLETION_MAX_TOKENS", "400000")),
+              max_requests=int(os.environ.get("COMPLETION_MAX_REQUESTS", "1200")),
+              max_tokens=int(os.environ.get("COMPLETION_MAX_TOKENS", "2000000")),
           )
           # A local cooldown ledger keeps the engine workflow independent of the
           # autonomous repository's durable ledger credentials.
