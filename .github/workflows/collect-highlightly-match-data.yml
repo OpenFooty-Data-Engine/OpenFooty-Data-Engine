@@ -11,17 +11,25 @@ on:
         required: false
         default: ""
       max_requests:
-        description: Request cap (1-45)
+        description: Request cap (1-45); the Basic plan has a small daily quota
         required: false
-        default: "45"
+        default: "10"
       max_matches:
         description: Maximum completed matches to enrich (1-12)
         required: false
-        default: "12"
+        default: "2"
       max_standings:
         description: Maximum league tables to fetch (0-5)
         required: false
+        default: "1"
+      max_competitions:
+        description: Target competitions per run (0-20); rotated by date
+        required: false
         default: "5"
+      competitions:
+        description: Optional comma-separated target competition IDs
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -51,16 +59,22 @@ jobs:
         env:
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
           INPUT_DATES: ${{ inputs.dates }}
-          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '45' }}
-          INPUT_MAX_MATCHES: ${{ inputs.max_matches || '12' }}
-          INPUT_MAX_STANDINGS: ${{ inputs.max_standings || '5' }}
+          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '10' }}
+          INPUT_MAX_MATCHES: ${{ inputs.max_matches || '2' }}
+          INPUT_MAX_STANDINGS: ${{ inputs.max_standings || '1' }}
+          INPUT_MAX_COMPETITIONS: ${{ inputs.max_competitions || '5' }}
+          INPUT_COMPETITIONS: ${{ inputs.competitions }}
         run: |
           args=(
             --output-dir data/quarantine/highlightly
             --max-requests "$INPUT_MAX_REQUESTS"
             --max-matches "$INPUT_MAX_MATCHES"
             --max-standings "$INPUT_MAX_STANDINGS"
+            --max-competitions "$INPUT_MAX_COMPETITIONS"
           )
+          if [ -n "$INPUT_COMPETITIONS" ]; then
+            args+=(--competitions "$INPUT_COMPETITIONS")
+          fi
           if [ -n "$INPUT_DATES" ]; then
             args+=(--dates "$INPUT_DATES")
           fi
