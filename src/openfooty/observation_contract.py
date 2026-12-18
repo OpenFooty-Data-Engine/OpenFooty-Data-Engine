@@ -194,7 +194,7 @@ def observations_from_ledger(
         key = (source_id, entity_key)
         grouped[key][field_name].add(_text(row.get("observed_value")))
         meta = metadata.setdefault(key, {})
-        for name in ("source_url", "retrieved_at_utc"):
+        for name in ("source_url", "retrieved_at_utc", "source_record_id"):
             value = _text(row.get(name))
             if value and name not in meta:
                 meta[name] = value
@@ -599,6 +599,18 @@ def validate_observation(observation: Mapping[str, Any]) -> list[str]:
     return reasons
 
 
+def observation_id_for(
+    source_id: str,
+    source_record_id: str,
+    field_name: str,
+    value: str,
+    retrieved_at_utc: str,
+) -> str:
+    """Return the deterministic ledger ID for one observed field value."""
+    identity = f"{source_id}|{source_record_id}|{field_name}|{value}|{retrieved_at_utc}"
+    return hashlib.sha256(identity.encode("utf-8")).hexdigest()
+
+
 def observation_rows(observation: Mapping[str, Any]) -> list[dict[str, str]]:
     """Flatten one observation envelope into shared source-observation rows."""
     reasons = validate_observation(observation)
@@ -615,9 +627,10 @@ def observation_rows(observation: Mapping[str, Any]) -> list[dict[str, str]]:
         if not value:
             continue
         dataset = "results" if field in RESULT_FIELDS else "fixtures"
-        identity = f"{source_id}|{source_record_id}|{field}|{value}|{retrieved}"
         rows.append({
-            "observation_id": hashlib.sha256(identity.encode("utf-8")).hexdigest(),
+            "observation_id": observation_id_for(
+                source_id, source_record_id, field, value, retrieved
+            ),
             "dataset": dataset,
             "entity_key": entity_key,
             "field_name": field,

@@ -19,6 +19,7 @@ from .csv_store import CsvStore
 from .observation_contract import (
     load_observation_records,
     name_key,
+    observation_id_for,
     observations_from_ledger,
 )
 
@@ -521,6 +522,8 @@ def _map_external_observations(
             values[(fixture_id, dataset, field_name)]["values"].add(value)
             if source_id:
                 values[(fixture_id, dataset, field_name)]["sources"].add(source_id)
+            source_record_id = _clean(observation.get("source_record_id"))
+            retrieved_at_utc = _clean(observation.get("retrieved_at_utc"))
             mapped.append({
                 "dataset": dataset,
                 "entity_key": fixture_id,
@@ -528,7 +531,12 @@ def _map_external_observations(
                 "observed_value": value,
                 "source_id": source_id,
                 "source_url": _clean(observation.get("source_url")),
-                "retrieved_at_utc": _clean(observation.get("retrieved_at_utc")),
+                "retrieved_at_utc": retrieved_at_utc,
+                "source_record_id": source_record_id,
+                "source_entity_key": _clean(observation.get("entity_key")),
+                "evidence_observation_id": observation_id_for(
+                    source_id, source_record_id, field_name, value, retrieved_at_utc
+                ),
                 "season_id": _clean(fixture.get("season_id")),
                 "competition_id": _clean(fixture.get("competition_id")),
             })
