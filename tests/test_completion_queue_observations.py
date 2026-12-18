@@ -362,3 +362,24 @@ def test_derived_utc_conflict_is_still_reported(tmp_path):
     conflict = items[("fixtures", "f1", "kickoff_time_local")]
     assert conflict["state"] == "CONFLICTING"
     assert conflict["observed_values"] == ["20:00", "21:00"]
+
+
+def test_missing_result_row_is_queued_from_provider_observation(tmp_path):
+    store = _store(tmp_path)
+    store.write("results", [])
+
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation()],
+    )
+    items = {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+
+    score = items[("results", "f1", "home_score")]
+    assert score["state"] == "MISSING"
+    assert score["observed_values"] == ["2"]
+    assert score["source_id"] == "datasportsapi"
+    assert queue["summary"]["current_season_results"] == 0

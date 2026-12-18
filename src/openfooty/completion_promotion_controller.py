@@ -277,7 +277,11 @@ def apply_completion_promotion(
     rows = store.read(dataset)
     row = next((item for item in rows if str(item.get(key_field) or "") == entity_key), None)
     if row is None:
-        return {"status": "NOT_APPLIED", "reason": "CANONICAL_ROW_NOT_FOUND"}
+        if dataset != "results":
+            return {"status": "NOT_APPLIED", "reason": "CANONICAL_ROW_NOT_FOUND"}
+        row = {column: "" for column in SCHEMAS[dataset]}
+        row[key_field] = entity_key
+        rows = [*rows, row]
     current = str(row.get(column) or "")
     if current != str(expected_previous):
         return {

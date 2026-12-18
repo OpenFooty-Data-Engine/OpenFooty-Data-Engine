@@ -374,3 +374,40 @@ def test_unsupported_field_is_reported_without_crashing(tmp_path):
     assert report["results"][0]["field_name"] == "unsupported_field"
     assert report["results"][0]["blockers"]
     assert (tmp_path / "out" / f"completion_promotion_run_{report['report_sha256'][:16]}.md").exists()
+
+
+def test_promotion_creates_missing_result_row_from_verified_candidate(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    candidate = _candidate(
+        dataset="results",
+        field_name="home_score",
+        proposed_value="2",
+        current_state="MISSING",
+        current_value="",
+        confidence=0.9,
+        quoted_evidence="Final score: 2-0",
+    )
+    decision = evaluate_completion_promotion(
+        candidate,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        evidence_verification={"status": "VERIFIED", "quote_found": True},
+        corroboration_count=2,
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert decision["status"] == "PROMOTABLE"
+
+    result = apply_completion_promotion(
+        decision,
+        candidate,
+        store,
+        promotion_dir=tmp_path / "promotions",
+        expected_previous="",
+        now_utc="2026-12-16T09:05:00Z",
+    )
+
+    assert result["status"] == PROMOTED
+    rows = store.read("results")
+    assert len(rows) == 1
+    assert rows[0]["fixture_id"] == "openfootball:fixture:1"
+    assert rows[0]["home_score"] == "2"
