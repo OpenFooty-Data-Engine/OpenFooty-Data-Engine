@@ -7,9 +7,9 @@ WORKFLOW = ROOT / ".github" / "workflows" / "complete-football-data.yml"
 def test_completion_workflow_selects_a_preferred_model_and_bounds_items():
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}" in text
-    assert "COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '50' }}" in text
-    assert "COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '200' }}" in text
-    assert "COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '200000' }}" in text
+    assert "COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '120' }}" in text
+    assert "COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '400' }}" in text
+    assert "COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '400000' }}" in text
     assert 'default: "50"' in text
 
 
