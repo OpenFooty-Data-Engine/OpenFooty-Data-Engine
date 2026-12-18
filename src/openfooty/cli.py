@@ -596,6 +596,13 @@ def main() -> None:
     backfill_field_provenance_parser.add_argument("--data-dir", default="data/processed")
     backfill_field_provenance_parser.add_argument("--promotions", default="data/processed")
     backfill_field_provenance_parser.add_argument("--output", default="data/processed")
+    field_lineage_parser = subparsers.add_parser(
+        "field-lineage-audit",
+        help="Audit current field provenance and report missing, stale or orphaned lineage",
+    )
+    field_lineage_parser.add_argument("--data-dir", default="data/processed")
+    field_lineage_parser.add_argument("--output", default="data/processed")
+    field_lineage_parser.add_argument("--fail-on-findings", action="store_true")
 
     extract_football_data_parser = subparsers.add_parser(
         "extract-football-data-observations",
@@ -2069,6 +2076,19 @@ def main() -> None:
             ),
             sort_keys=True,
         ))
+    elif args.command == "field-lineage-audit":
+        from .csv_store import CsvStore
+        from .field_lineage_audit import audit_field_lineage, write_lineage_report
+
+        report = audit_field_lineage(CsvStore(args.data_dir))
+        path = write_lineage_report(report, args.output)
+        print(json.dumps({
+            "status": "FINDINGS" if report["summary"]["findings"] else "COMPLETE",
+            "report": str(path),
+            "summary": report["summary"],
+        }, sort_keys=True))
+        if args.fail_on_findings and report["summary"]["findings"]:
+            raise SystemExit(2)
     elif args.command == "extract-football-data-observations":
         from .football_data_observations import write_football_data_observations
 

@@ -59,6 +59,39 @@ def _row_key(row: Mapping[str, Any]) -> tuple[str, str, str]:
     )
 
 
+def promotion_provenance_row(
+    *,
+    fixture_id: str,
+    field_name: str,
+    value: str,
+    source_id: str,
+    source_url: str,
+    source_record_id: str,
+    evidence_observation_id: str,
+    promotion_id: str,
+    authority_class: str,
+    verified_at_utc: str,
+) -> dict[str, str]:
+    """Build one current provenance row without touching the ledger."""
+    now = _iso(_utc(verified_at_utc))
+    return {
+        "fixture_id": fixture_id,
+        "field_name": field_name,
+        "field_value_hash": field_value_hash(value),
+        "source_id": source_id,
+        "source_url": source_url,
+        "source_record_id": source_record_id,
+        "evidence_observation_id": evidence_observation_id,
+        "promotion_id": promotion_id,
+        "authority_class": authority_class,
+        "verified_at_utc": now,
+        "valid_from_utc": now,
+        "valid_to_utc": "",
+        "provenance_status": VERIFIED,
+        "record_hash": "",
+    }
+
+
 def record_promotion_provenance(
     rows: Iterable[Mapping[str, Any]],
     *,
@@ -74,7 +107,19 @@ def record_promotion_provenance(
     verified_at_utc: str,
 ) -> list[dict[str, str]]:
     """Return the ledger with the new value current and older values superseded."""
-    now = _iso(_utc(verified_at_utc))
+    new_row = promotion_provenance_row(
+        fixture_id=fixture_id,
+        field_name=field_name,
+        value=value,
+        source_id=source_id,
+        source_url=source_url,
+        source_record_id=source_record_id,
+        evidence_observation_id=evidence_observation_id,
+        promotion_id=promotion_id,
+        authority_class=authority_class,
+        verified_at_utc=verified_at_utc,
+    )
+    now = new_row["verified_at_utc"]
     updated: list[dict[str, str]] = []
     for row in rows:
         item = {column: str(row.get(column, "") or "") for column in SCHEMAS["fixture_field_provenance"]}
@@ -88,23 +133,7 @@ def record_promotion_provenance(
             item["valid_to_utc"] = now
             item["record_hash"] = ""
         updated.append(item)
-
-    updated.append({
-        "fixture_id": fixture_id,
-        "field_name": field_name,
-        "field_value_hash": field_value_hash(value),
-        "source_id": source_id,
-        "source_url": source_url,
-        "source_record_id": source_record_id,
-        "evidence_observation_id": evidence_observation_id,
-        "promotion_id": promotion_id,
-        "authority_class": authority_class,
-        "verified_at_utc": now,
-        "valid_from_utc": now,
-        "valid_to_utc": "",
-        "provenance_status": VERIFIED,
-        "record_hash": "",
-    })
+    updated.append(new_row)
     return updated
 
 

@@ -8,6 +8,7 @@ is unique, the date agrees and the local clock is unambiguous across DST.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import defaultdict
 from datetime import date, datetime, time, timezone
@@ -21,6 +22,17 @@ from .completion_queue import (
     _map_external_observations,
 )
 from .csv_store import CsvStore
+from .field_provenance import (
+    AUTHORITY_COMPLETION_EVIDENCE,
+    AUTHORITY_LEGACY,
+    AUTHORITY_OFFICIAL,
+    AUTHORITY_QUALIFIED_PROVIDER,
+    PROVISIONAL,
+    SUPERSEDED,
+    VERIFIED,
+    field_value_hash,
+    promotion_provenance_row,
+)
 from .observation_contract import name_key, observations_from_ledger
 
 BACKFILL_VERSION = "kickoff-time-backfill-v1"
@@ -76,6 +88,89 @@ def _safe_to_correct_date(fixture: Mapping[str, str]) -> bool:
     }
 
 
+def _primary_evidence(supporting: list[Mapping[str, str]]) -> Mapping[str, str] | None:
+    grounded = [
+        entry
+        for entry in supporting
+        if _clean(entry.get("source_id"))
+        and _clean(entry.get("source_url"))
+        and _clean(entry.get("retrieved_at_utc"))
+    ]
+    if not grounded:
+        return None
+    return min(
+        grounded,
+        key=lambda entry: (
+            0 if _clean(entry.get("source_id")).endswith("-official") else 1,
+            _clean(entry.get("source_id")),
+            _clean(entry.get("source_url")),
+        ),
+    )
+
+
+def _authority_rank(value: object) -> int:
+    return {
+        AUTHORITY_OFFICIAL: 3,
+        AUTHORITY_QUALIFIED_PROVIDER: 2,
+        AUTHORITY_COMPLETION_EVIDENCE: 1,
+        AUTHORITY_LEGACY: 0,
+    }.get(_clean(value), 0)
+
+
+def _record_backfill_provenance(
+    ledger: list[dict[str, str]],
+    active: dict[tuple[str, str], dict[str, str]],
+    *,
+    fixture_id: str,
+    field_name: str,
+    value: str,
+    supporting: list[Mapping[str, str]],
+) -> tuple[list[dict[str, str]], bool]:
+    evidence = _primary_evidence(supporting)
+    if evidence is None:
+        return ledger, False
+    source_id = _clean(evidence.get("source_id"))
+    source_record_id = _clean(evidence.get("source_record_id"))
+    authority_class = (
+        AUTHORITY_OFFICIAL
+        if source_id.endswith("-official")
+        else AUTHORITY_QUALIFIED_PROVIDER
+    )
+    promotion_id = "kickoff-backfill:" + hashlib.sha256(
+        f"{fixture_id}|{field_name}|{value}|{source_id}|{source_record_id}".encode("utf-8")
+    ).hexdigest()[:16]
+    current = active.get((fixture_id, field_name))
+    if current is not None and _clean(current.get("field_value_hash")) == field_value_hash(value):
+        if _clean(current.get("promotion_id")) == promotion_id:
+            return ledger, False
+        if _clean(current.get("source_id")) == source_id:
+            return ledger, False
+        if _authority_rank(current.get("authority_class")) >= _authority_rank(authority_class):
+            return ledger, False
+    verified_at = max(
+        (_clean(entry.get("retrieved_at_utc")) for entry in supporting), default=""
+    )
+    new_row = promotion_provenance_row(
+        fixture_id=fixture_id,
+        field_name=field_name,
+        value=value,
+        source_id=source_id,
+        source_url=_clean(evidence.get("source_url")),
+        source_record_id=source_record_id,
+        evidence_observation_id=_clean(evidence.get("evidence_observation_id")),
+        promotion_id=promotion_id,
+        authority_class=authority_class,
+        verified_at_utc=verified_at,
+    )
+    if current is not None:
+        current["provenance_status"] = SUPERSEDED
+        current["valid_to_utc"] = new_row["valid_from_utc"]
+        current["record_hash"] = ""
+    ledger.append(new_row)
+    active[(fixture_id, field_name)] = new_row
+    return ledger, True
+
+
 def backfill_kickoff_times(
     store: CsvStore,
     *,
@@ -88,6 +183,15 @@ def backfill_kickoff_times(
 ) -> dict[str, Any]:
     """Fill missing ``kickoff_time_local`` values from unique UTC observations."""
     fixtures = list(store.read("fixtures"))
+    provenance = [dict(row) for row in store.read("fixture_field_provenance")]
+    active_provenance = {
+        (_clean(row.get("fixture_id")), _clean(row.get("field_name"))): row
+        for row in provenance
+        if _clean(row.get("provenance_status")) in {VERIFIED, PROVISIONAL}
+        and not _clean(row.get("valid_to_utc"))
+    }
+    provenance_changed = False
+    filled_fixture_ids: set[str] = set()
     ledger_rows = (
         list(observations) if observations is not None else list(store.read("source_observations"))
     )
@@ -130,6 +234,11 @@ def backfill_kickoff_times(
             "date_corrected": 0,
             "date_corrected_by_two_sources": 0,
             "date_corrected_by_single_provider": 0,
+            "provenance_rows_written": 0,
+            "provenance_backfilled_existing": 0,
+            "provenance_skipped_existing_no_match": 0,
+            "provenance_skipped_existing_conflict": 0,
+            "provenance_skipped_missing_evidence": 0,
         },
         "filled": [],
         "date_corrections": [],
@@ -219,6 +328,22 @@ def backfill_kickoff_times(
             fixture_date = local.date().isoformat()
             fixture["kickoff_date"] = fixture_date
             fixture["record_hash"] = ""
+            if _primary_evidence(supporting) is None:
+                report["summary"]["provenance_skipped_missing_evidence"] += 1
+            else:
+                before = len(provenance)
+                provenance, changed = _record_backfill_provenance(
+                    provenance,
+                    active_provenance,
+                    fixture_id=_clean(fixture.get("fixture_id")),
+                    field_name="kickoff_date",
+                    value=fixture_date,
+                    supporting=supporting,
+                )
+                provenance_changed = provenance_changed or changed
+                report["summary"]["provenance_rows_written"] += max(
+                    0, len(provenance) - before
+                )
             report["summary"]["date_corrected"] += 1
             report["summary"][f"date_corrected_by_{basis}"] += 1
             report["date_corrections"].append(
@@ -245,8 +370,26 @@ def backfill_kickoff_times(
             _skip(report, fixture, "skipped_invalid_utc")
             continue
         value = local.strftime("%H:%M")
+        filled_fixture_ids.add(_clean(fixture.get("fixture_id")))
         fixture["kickoff_time_local"] = value
         fixture["record_hash"] = ""
+        evidence = _primary_evidence(supporting)
+        if evidence is None:
+            report["summary"]["provenance_skipped_missing_evidence"] += 1
+        else:
+            before = len(provenance)
+            provenance, changed = _record_backfill_provenance(
+                provenance,
+                active_provenance,
+                fixture_id=_clean(fixture.get("fixture_id")),
+                field_name="kickoff_time_local",
+                value=value,
+                supporting=supporting,
+            )
+            provenance_changed = provenance_changed or changed
+            report["summary"]["provenance_rows_written"] += max(
+                0, len(provenance) - before
+            )
         report["summary"]["filled"] += 1
         report["filled"].append(
             {
@@ -267,11 +410,97 @@ def backfill_kickoff_times(
                 "date_corrected": bool(corrected_from),
                 "date_correction_basis": basis if corrected_from else "",
                 "previous_kickoff_date": corrected_from,
+                "provenance_source_id": _clean((evidence or {}).get("source_id")),
+                "provenance_observation_id": _clean(
+                    (evidence or {}).get("evidence_observation_id")
+                ),
             }
         )
 
-    if report["summary"]["filled"] and not dry_run:
-        store.write_many_atomic({"fixtures": fixtures})
+    # Existing clocks may predate provenance recording. Attach lineage only
+    # when one grounded UTC instant reproduces the stored local clock.
+    for fixture in fixtures:
+        local_value = _clean(fixture.get("kickoff_time_local"))
+        if not local_value:
+            continue
+        fixture_id = _clean(fixture.get("fixture_id"))
+        if fixture_id in filled_fixture_ids:
+            continue
+        if (fixture_id, "kickoff_time_local") in active_provenance:
+            continue
+        zone_name = _clean(fixture.get("kickoff_timezone"))
+        try:
+            zone = ZoneInfo(zone_name)
+        except (ZoneInfoNotFoundError, ValueError):
+            report["summary"]["provenance_skipped_existing_no_match"] += 1
+            continue
+        entries = by_fixture.get(fixture_id, [])
+        parsed: dict[datetime, list[dict[str, str]]] = defaultdict(list)
+        for entry in entries:
+            instant = _utc(entry.get("observed_value"))
+            if instant is None:
+                continue
+            if (
+                _clean(entry.get("source_id")) in _DATE_ONLY_UTC_SOURCES
+                and instant.time() == time(0, 0)
+            ):
+                continue
+            parsed[instant].append(entry)
+        if not parsed:
+            report["summary"]["provenance_skipped_existing_no_match"] += 1
+            continue
+        if len(parsed) > 1:
+            report["summary"]["provenance_skipped_existing_conflict"] += 1
+            continue
+        instant, supporting = next(iter(parsed.items()))
+        local = instant.astimezone(zone)
+        if local.strftime("%H:%M") != local_value:
+            report["summary"]["provenance_skipped_existing_conflict"] += 1
+            continue
+        if _primary_evidence(supporting) is None:
+            report["summary"]["provenance_skipped_missing_evidence"] += 1
+            continue
+        before = len(provenance)
+        provenance, changed = _record_backfill_provenance(
+            provenance,
+            active_provenance,
+            fixture_id=fixture_id,
+            field_name="kickoff_time_local",
+            value=local_value,
+            supporting=supporting,
+        )
+        if changed:
+            provenance_changed = True
+            report["summary"]["provenance_backfilled_existing"] += 1
+        report["summary"]["provenance_rows_written"] += max(0, len(provenance) - before)
+        if (
+            _clean(fixture.get("kickoff_date")) == local.date().isoformat()
+            and (fixture_id, "kickoff_date") not in active_provenance
+        ):
+            before = len(provenance)
+            provenance, changed = _record_backfill_provenance(
+                provenance,
+                active_provenance,
+                fixture_id=fixture_id,
+                field_name="kickoff_date",
+                value=_clean(fixture.get("kickoff_date")),
+                supporting=supporting,
+            )
+            if changed:
+                provenance_changed = True
+            report["summary"]["provenance_rows_written"] += max(
+                0, len(provenance) - before
+            )
+
+    if (
+        report["summary"]["filled"]
+        or report["summary"]["date_corrected"]
+        or report["summary"]["provenance_backfilled_existing"]
+    ) and not dry_run:
+        datasets: dict[str, Any] = {"fixtures": fixtures}
+        if provenance_changed:
+            datasets["fixture_field_provenance"] = provenance
+        store.write_many_atomic(datasets)
     report["summary"]["skipped"] = sum(
         count for key, count in report["summary"].items() if key.startswith("skipped_")
     )

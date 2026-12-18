@@ -331,6 +331,25 @@ jobs:
             --data-dir data/processed \
             --snapshot-dir "${{ steps.completion_seed.outputs.data_dir }}" \
             --output data/processed
+      - name: Audit field lineage
+        if: always()
+        continue-on-error: true
+        run: |
+          openfooty field-lineage-audit \
+            --data-dir data/processed \
+            --output data/processed || true
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/field_lineage_audit.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              print("### Field lineage audit")
+              print(f"- Fixtures fully traced: {report['summary']['fixtures_fully_traced']}")
+              print(f"- Findings: {report['summary']['findings']}")
+              for reason, count in report["summary"]["by_reason"].items():
+                  print(f"- {reason}: {count}")
+          PY
       - name: Report fixture recovery and prediction readiness
         if: always()
         continue-on-error: true
