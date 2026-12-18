@@ -45,6 +45,52 @@ def _verified_provenance(
     return current
 
 
+def _ensure_status_provenance(
+    ledger: list[dict[str, str]],
+    fixture: Mapping[str, Any],
+    fixture_id: str,
+    provenance: Mapping[tuple[str, str], Mapping[str, str]],
+    canonical_provenance: dict[tuple[str, str], Mapping[str, str]],
+) -> list[dict[str, str]]:
+    status_value = _clean(fixture.get("status"))
+    if not status_value or (fixture_id, "status") in canonical_provenance:
+        return ledger
+    status_evidence = provenance.get((fixture_id, "status"))
+    if (
+        status_evidence is not None
+        and _clean(status_evidence.get("field_value_hash")) == field_value_hash(status_value)
+    ):
+        ledger = record_promotion_provenance(
+            ledger,
+            fixture_id=fixture_id,
+            field_name="status",
+            value=status_value,
+            source_id=_clean(status_evidence.get("source_id")),
+            source_url=_clean(status_evidence.get("source_url")),
+            source_record_id=_clean(status_evidence.get("source_record_id")),
+            evidence_observation_id=_clean(status_evidence.get("evidence_observation_id")),
+            promotion_id=_clean(status_evidence.get("promotion_id")),
+            authority_class=_clean(status_evidence.get("authority_class")),
+            verified_at_utc=_clean(status_evidence.get("verified_at_utc")),
+        )
+    else:
+        ledger = record_promotion_provenance(
+            ledger,
+            fixture_id=fixture_id,
+            field_name="status",
+            value=status_value,
+            source_id=_clean(fixture.get("source_id")),
+            source_url=_clean(fixture.get("source_url")),
+            source_record_id=_clean(fixture.get("source_record_id")),
+            evidence_observation_id="",
+            promotion_id=f"row-level:{_clean(fixture.get('source_id'))}",
+            authority_class="LEGACY",
+            verified_at_utc=_clean(fixture.get("retrieved_at_utc")),
+        )
+    canonical_provenance[(fixture_id, "status")] = ledger[-1]
+    return ledger
+
+
 def merge_completion_snapshot(
     data_dir: str | Path,
     snapshot_dir: str | Path,
@@ -61,7 +107,10 @@ def merge_completion_snapshot(
     provenance = _verified_provenance(snapshot.read("fixture_field_provenance"))
     ledger = [dict(row) for row in store.read("fixture_field_provenance")]
     canonical_provenance = _verified_provenance(ledger)
+    provenanced_fixtures = {key[0] for key in canonical_provenance}
+    initial_ledger_size = len(ledger)
 
+    metadata_changed = False
     filled: list[dict[str, str]] = []
     corrected: list[dict[str, str]] = []
     skipped_without_provenance: list[dict[str, str]] = []
@@ -73,6 +122,13 @@ def merge_completion_snapshot(
         seed = seed_fixtures.get(fixture_id)
         if not fixture_id or seed is None:
             continue
+        if (
+            not _clean(fixture.get("parser_version"))
+            and _clean(seed.get("parser_version"))
+            and _clean(fixture.get("source_id")) == _clean(seed.get("source_id"))
+        ):
+            fixture["parser_version"] = _clean(seed.get("parser_version"))
+            metadata_changed = True
         for field_name in MERGEABLE_FIXTURE_FIELDS:
             canonical_value = _clean(fixture.get(field_name))
             value = _clean(seed.get(field_name))
@@ -102,25 +158,9 @@ def merge_completion_snapshot(
                     }
                 )
             fixture[field_name] = value
-            if (
-                _clean(fixture.get("status"))
-                and (fixture_id, "status") not in canonical_provenance
-                and (fixture_id, "status") not in provenance
-            ):
-                ledger = record_promotion_provenance(
-                    ledger,
-                    fixture_id=fixture_id,
-                    field_name="status",
-                    value=_clean(fixture.get("status")),
-                    source_id=_clean(fixture.get("source_id")),
-                    source_url=_clean(fixture.get("source_url")),
-                    source_record_id=_clean(fixture.get("source_record_id")),
-                    evidence_observation_id="",
-                    promotion_id=f"row-level:{_clean(fixture.get('source_id'))}",
-                    authority_class="LEGACY",
-                    verified_at_utc=_clean(fixture.get("retrieved_at_utc")),
-                )
-                canonical_provenance[(fixture_id, "status")] = ledger[-1]
+            ledger = _ensure_status_provenance(
+                ledger, fixture, fixture_id, provenance, canonical_provenance
+            )
             ledger = record_promotion_provenance(
                 ledger,
                 fixture_id=fixture_id,
@@ -135,6 +175,7 @@ def merge_completion_snapshot(
                 verified_at_utc=_clean(evidence.get("verified_at_utc")),
             )
             changed_fixtures.add(fixture_id)
+            provenanced_fixtures.add(fixture_id)
             filled.append(
                 {
                     "fixture_id": fixture_id,
@@ -145,7 +186,16 @@ def merge_completion_snapshot(
                 }
             )
 
-    if filled:
+    for fixture in fixtures:
+        fixture_id = _clean(fixture.get("fixture_id"))
+        if fixture_id and (
+            _clean(fixture.get("source_url")) or _clean(fixture.get("source_id"))
+        ):
+            ledger = _ensure_status_provenance(
+                ledger, fixture, fixture_id, provenance, canonical_provenance
+            )
+
+    if filled or metadata_changed or len(ledger) != initial_ledger_size:
         store.write_many_atomic(
             {
                 "fixtures": fixtures,
