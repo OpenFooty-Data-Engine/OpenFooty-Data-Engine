@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-18T09:31:30.479414Z",
+  "provider": "datasportsapi",
+  "status": "SKIPPED_PROVIDER_POLICY_BLOCKED",
+  "request_budget": {
+    "max_requests": 12,
+    "rate_gap_seconds": 6.1,
+    "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
+    "fixture_qualification_local_cap": 45,
+    "standings_and_squad_snapshot_local_cap": 40,
+    "fixture_statistics_local_cap": 12,
+    "combined_conservative_daily_budget": 97,
+    "conservative_prior_daily_quota_reference": 100,
+    "current_documented_free_daily_quota": 1000
+  },
+  "source_permission": {},
+  "qualification_provenance": {
+    "run_id": "50024975289",
+    "artifact_id": "17101766537",
+    "report_sha256": "13b9025e6f36e901b4c6a9b86410d23bb0b8130ce19d8ab382f3f398cc9c0d7b",
+    "generated_at_utc": "2026-12-17T09:52:13.278479Z"
+  },
+  "requests_attempted": 0,
+  "stop_reason": "ENTITLEMENT_BLOCKED: free_trial_ended_http_402",
+  "selected_fixtures": [],
+  "fixture_statistics": [],
+  "raw_response_manifest": [],
+  "limitations": [
+    "One latest finished fixture per competition is sampled from the qualification report's recent seven-day window.",
+    "Provider statistics are not official validation; field definitions and source provenance remain separate.",
+    "Provider-native metric names, kinds, periods, home/away values and display strings are preserved; no official metric-definition validation is implied.",
+    "No canonical ingestion, feature scoring, model activation, training or prediction is performed."
+  ],
+  "target_selection": {
+    "provider_records": 0,
+    "missing_competition_or_event": 0,
+    "lifecycle_not_finished": 0,
+    "missing_scores": 0,
+    "missing_kickoff": 0,
+    "invalid_kickoff": 0,
+    "outside_seven_day_window": 0,
+    "eligible": 0,
+    "selected": 0,
+    "eligible_by_competition": {}
+  },
+  "provider_policy": {
+    "schema_version": "provider-decision-v1",
+    "provider": "datasportsapi",
+    "source_id": "datasportsapi",
+    "source_registered": true,
+    "source_enabled": true,
+    "source_status": "QUARANTINE_ONLY",
+    "state": "ENTITLEMENT_BLOCKED",
+    "collection_state": "ENTITLEMENT_BLOCKED",
+    "collection_allowed": false,
+    "quarantine_allowed": false,
+    "canonical_use_allowed": false,
+    "training_allowed": false,
+    "prediction_allowed": false,
+    "reason": "free_trial_ended_http_402",
+    "next_action": "",
+    "static_policy": {
+      "collection_enabled": false,
+      "state": "ENTITLEMENT_BLOCKED",
+      "reason": "free_trial_ended_http_402",
+      "historical_data_retained": true,
+      "replacement_status": "FIELD_LEVEL_REPLACEMENT_REQUIRED"
+    }
+  }
+}
