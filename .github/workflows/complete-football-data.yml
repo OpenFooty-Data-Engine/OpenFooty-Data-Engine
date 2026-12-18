@@ -233,6 +233,7 @@ jobs:
           download collect-highlightly-match-data.yml highlightly-match-data- quarantine-inputs/highlightly
           download collect-premier-league-stats.yml premier-league-stats- quarantine-inputs/premier-league-pulselive
           download free-tier-provider-qualification.yml free-tier-provider-qualification- quarantine-inputs/free-tier
+          download crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck- quarantine-inputs/football-data-co-uk
       - name: Ingest quarantine observations into the shared ledger
         run: |
           set -euo pipefail
@@ -264,6 +265,13 @@ jobs:
           if [ -d "quarantine-inputs/highlightly" ]; then
             python -m openfooty.highlightly_ingestion \
               --artifact quarantine-inputs/highlightly \
+              --data-dir "$DATA_DIR" \
+              --output "$DATA_DIR"
+          fi
+          if [ -d "quarantine-inputs/football-data-co-uk/observations" ]; then
+            openfooty ingest-observations \
+              --input "quarantine-inputs/football-data-co-uk/observations" \
+              --source-id football-data-co-uk \
               --data-dir "$DATA_DIR" \
               --output "$DATA_DIR"
           fi

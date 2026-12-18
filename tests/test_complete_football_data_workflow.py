@@ -54,3 +54,13 @@ def test_completion_workflow_ingests_highlightly_and_football_data_org_quarantin
     assert "extract-football-data-observations" in text
     assert "openfooty completeness-report" in text
     assert "openfooty prediction-readiness" in text
+
+
+def test_completion_workflow_ingests_football_data_co_uk_result_observations():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert (
+        "download crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck- "
+        "quarantine-inputs/football-data-co-uk" in text
+    )
+    assert "quarantine-inputs/football-data-co-uk/observations" in text
+    assert "--source-id football-data-co-uk" in text

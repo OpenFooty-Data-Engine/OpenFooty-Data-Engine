@@ -24,6 +24,7 @@ from typing import Any, Callable
 
 from . import source_control
 from .csv_store import CsvStore
+from .observation_contract import normalize_observation
 from .provider_policy import require_collection_allowed
 
 SOURCE_ID = "football-data-co-uk"
@@ -182,6 +183,8 @@ def crosscheck(
     index = _canonical_index(CsvStore(data_dir))
     leagues = list(LEAGUES.items())[:max_leagues]
     results: list[dict[str, Any]] = []
+    observations: list[dict[str, Any]] = []
+    retrieved_at_utc = utc_now()
     errors: list[dict[str, str]] = []
     for code, (competition_id, competition_name) in leagues:
         try:
@@ -215,6 +218,27 @@ def crosscheck(
             result = canonical.get("result") or {}
             if not (_clean(result.get("home_score")) and _clean(result.get("away_score"))):
                 canonical_missing_result += 1
+            if _clean(row.get("FTHG")) and _clean(row.get("FTAG")):
+                observations.append(normalize_observation(
+                    {
+                        "provider": SOURCE_ID,
+                        "provider_event_id": f"{code}:{date}:{_name_key(home)}:{_name_key(away)}",
+                        "competition_id": competition_id,
+                        "season_id": _clean(canonical["fixture"].get("season_id")),
+                        "home_team": home,
+                        "away_team": away,
+                        "kickoff_date": date,
+                        "home_score": _clean(row.get("FTHG")),
+                        "away_score": _clean(row.get("FTAG")),
+                        "half_time_home_score": _clean(row.get("HTHG")),
+                        "half_time_away_score": _clean(row.get("HTAG")),
+                        "result_status": "completed",
+                        "source_url": url,
+                    },
+                    retrieved_at_utc=retrieved_at_utc,
+                    source_url=url,
+                ))
+            if not (_clean(result.get("home_score")) and _clean(result.get("away_score"))):
                 continue
             if (
                 _clean(result.get("home_score")) == _clean(row.get("FTHG"))
@@ -253,6 +277,11 @@ def crosscheck(
             "unmatched_examples": unmatched,
         })
 
+    observations_dir = output / "observations"
+    observations_dir.mkdir(parents=True, exist_ok=True)
+    observations_path = observations_dir / "football_data_co_uk_observations.json"
+    _json_write(observations_path, observations)
+
     total_rows = sum(row["rows"] for row in results)
     total_matched = sum(row["matched_canonical_fixtures"] for row in results)
     total_agreement = sum(row["score_agreement"] for row in results)
@@ -264,6 +293,7 @@ def crosscheck(
         "status": "COMPLETED" if not errors else "COMPLETED_WITH_GAPS",
         "leagues": results,
         "errors": errors,
+        "observations_path": str(observations_path),
         "summary": {
             "leagues_requested": len(leagues),
             "leagues_completed": len(results),
@@ -274,6 +304,7 @@ def crosscheck(
             "score_mismatches": sum(row["score_mismatches"] for row in results),
             "unmatched_rows": sum(row["unmatched_rows"] for row in results),
             "statistics_rows": sum(row["statistics_rows"] for row in results),
+            "result_observations": len(observations),
         },
         "canonical_writes": False,
         "prediction_use": False,

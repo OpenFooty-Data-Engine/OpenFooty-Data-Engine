@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from openfooty.csv_store import CsvStore
 from openfooty.football_data_co_uk_crosscheck import crosscheck
 
@@ -74,4 +76,18 @@ def test_crosscheck_compares_scores_without_writing_canonical_data(tmp_path):
     assert report["summary"]["score_mismatches"] == 1
     assert report["summary"]["unmatched_rows"] == 1
     assert report["canonical_writes"] is False
+    assert report["summary"]["result_observations"] == 2
+    observations = json.loads(
+        (tmp_path / "crosscheck" / "observations" / "football_data_co_uk_observations.json")
+        .read_text(encoding="utf-8")
+    )
+    assert {(row["home_team"], row["away_team"]) for row in observations} == {
+        ("Arsenal", "Chelsea"),
+        ("Liverpool", "Everton"),
+    }
+    liverpool = next(row for row in observations if row["home_team"] == "Liverpool")
+    assert liverpool["home_score"] == "2"
+    assert liverpool["away_score"] == "0"
+    assert liverpool["source_id"] == "football-data-co-uk"
+    assert liverpool["kickoff_date"] == "2026-12-18"
     assert (tmp_path / "crosscheck" / "raw").is_dir()
