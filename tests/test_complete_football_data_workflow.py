@@ -42,3 +42,15 @@ def test_completion_workflow_ingests_retained_espn_quarantine_fixtures():
     assert "download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn" in text
     assert "ingest espn espn" in text
     assert "--observation-dir espn=quarantine-inputs/espn" in text
+
+
+def test_completion_workflow_ingests_highlightly_and_football_data_org_quarantine():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "download collect-highlightly-match-data.yml highlightly-match-data- quarantine-inputs/highlightly" in text
+    assert "download free-tier-provider-qualification.yml free-tier-provider-qualification- quarantine-inputs/free-tier" in text
+    assert "python -m openfooty.highlightly_ingestion" in text
+    assert "--observation-dir highlightly=quarantine-inputs/highlightly/fixtures.json" in text
+    assert "--observation-dir football-data-org=quarantine-inputs/football-data-org" in text
+    assert "extract-football-data-observations" in text
+    assert "openfooty completeness-report" in text
+    assert "openfooty prediction-readiness" in text

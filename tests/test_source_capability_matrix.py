@@ -233,7 +233,9 @@ def test_sportsapipro_status_does_not_block_public_source_use():
     assert source["source_register"]["public_access_evidence"]
     assert source["activity_permissions"]["redistribution"] is False
     assert source["activity_permissions"]["commercial_use"] is False
-    assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
+    assert not operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "quarantine_retention", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "canonical_ingestion", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)

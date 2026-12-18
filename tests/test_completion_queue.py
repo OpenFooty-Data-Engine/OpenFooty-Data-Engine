@@ -336,3 +336,26 @@ def test_unresolved_identity_is_explicitly_blocked_from_model_investigation(tmp_
     venue = items[("fixtures", "f1", "venue")]
     assert venue["abstain_reason"] == "BLOCKED_IDENTITY_UNRESOLVED"
     assert queue["summary"]["by_abstain_reason"] == {"BLOCKED_IDENTITY_UNRESOLVED": len(queue["items"])}
+
+
+def test_provider_team_suffix_variants_map_to_canonical_fixture(tmp_path):
+    store = _store(tmp_path)
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-12-13T00:00:00Z",
+        observations=[{
+            "source_id": "highlightly",
+            "source_record_id": "provider-1",
+            "competition_id": "eng-pl",
+            "home_team": "Home",
+            "away_team": "Away",
+            "kickoff_date": "2026-12-20",
+            "venue": "Provider Stadium",
+            "source_url": "https://example.test/match/1",
+            "retrieved_at_utc": "2026-12-13T00:00:00Z",
+        }],
+    )
+    venue = _items(queue)[("fixtures", "f1", "venue")]
+    assert venue["state"] == "MISSING"
+    assert venue["observed_values"] == ["Provider Stadium"]
+    assert venue["observations"][0]["source_id"] == "highlightly"

@@ -88,6 +88,19 @@ def _clean(value: object) -> str:
     return str(value or "").strip()
 
 
+def _team_key(value: object) -> str:
+    tokens = name_key(value).split()
+    if not tokens:
+        return ""
+    prefixes = {"fc", "afc", "cf", "sc", "ac", "club"}
+    suffixes = {"fc", "afc", "cf", "sc", "ac", "club", "kv"}
+    while len(tokens) > 1 and tokens[0] in prefixes:
+        tokens.pop(0)
+    while len(tokens) > 1 and tokens[-1] in suffixes:
+        tokens.pop()
+    return " ".join(tokens)
+
+
 def _derived_kickoff_utc(row: Mapping[str, Any]) -> str:
     """Return UTC only from an unambiguous local clock and IANA timezone."""
     source_date = _clean(row.get("kickoff_date"))[:10]
@@ -381,7 +394,7 @@ def _fixture_match_index(
     dict[tuple[str, str], list[tuple[str, str]]],
 ]:
     teams = {
-        _clean(row.get("team_id")): name_key(row.get("name"))
+        _clean(row.get("team_id")): _clean(row.get("name"))
         for row in store.read("teams")
         if _clean(row.get("team_id"))
     }
@@ -395,8 +408,8 @@ def _fixture_match_index(
             continue
         home = teams.get(_clean(fixture.get("home_team_id")), "")
         away = teams.get(_clean(fixture.get("away_team_id")), "")
-        home = resolve(home)
-        away = resolve(away)
+        home = _team_key(resolve(home))
+        away = _team_key(resolve(away))
         date_value = _clean(fixture.get("kickoff_date"))[:10]
         if not (home and away and date_value):
             continue
@@ -495,8 +508,8 @@ def _map_external_observations(
             stats["missing_source_url"] += 1
         if not _clean(observation.get("retrieved_at_utc")):
             stats["missing_retrieved_at_utc"] += 1
-        home = resolve(observation.get("home_team"))
-        away = resolve(observation.get("away_team"))
+        home = _team_key(resolve(observation.get("home_team")))
+        away = _team_key(resolve(observation.get("away_team")))
         date_value = _clean(observation.get("kickoff_date"))[:10]
         if not date_value:
             date_value = _clean(observation.get("kickoff_utc"))[:10]

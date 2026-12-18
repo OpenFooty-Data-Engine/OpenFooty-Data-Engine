@@ -15,6 +15,24 @@
       "reason": "",
       "historical_data_retained": true,
       "replacement_status": "NOT_REQUIRED"
+    },
+    "strikerapi": {
+      "collection_enabled": false,
+      "state": "ENTITLEMENT_BLOCKED",
+      "reason": "http_402_payment_required_observed_2026-12-18",
+      "next_action": "Do not schedule or retry until the owner restores the StrikerAPI entitlement."
+    },
+    "api_football": {
+      "collection_enabled": false,
+      "state": "ACCOUNT_SUSPENDED",
+      "reason": "provider_status_reported_account_suspended_2026-12-18",
+      "next_action": "Do not request fixtures or statistics until the API-Football account is restored."
+    },
+    "sportsapipro": {
+      "collection_enabled": false,
+      "state": "DISABLED_BY_OWNER_INSTRUCTION",
+      "reason": "owner_instructed_no_external_contact",
+      "next_action": "Keep the source switch OFF; do not send requests."
     }
   }
 }

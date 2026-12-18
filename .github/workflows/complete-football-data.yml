@@ -2,8 +2,9 @@ name: Complete Football Data (Evidence-Gated Candidates)
 
 on:
   schedule:
-    # Daily investigation after the nightly collection has settled.
-    - cron: "0 3 * * *"
+    # Daily after the nightly canonical collection and the morning provider
+    # collectors have settled, so the queue sees the same day's observations.
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       max_items:
@@ -218,13 +219,20 @@ jobs:
               return 0
             fi
             mkdir -p "$dest"
-            gh run download "$run_id" --name "$artifact" --dir "$dest" || true
+            if ! gh run download "$run_id" --name "$artifact" --dir "$dest"; then
+              rm -rf "$dest"
+              echo "Failed to download $artifact from $wf run $run_id."
+              return 0
+            fi
             echo "Downloaded $artifact from $wf run $run_id"
           }
           download football_charts_fixture_quarantine.yml football-charts-daily- quarantine-inputs/football-charts
           download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
           download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
           download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn
+          download collect-highlightly-match-data.yml highlightly-match-data- quarantine-inputs/highlightly
+          download collect-premier-league-stats.yml premier-league-stats- quarantine-inputs/premier-league-pulselive
+          download free-tier-provider-qualification.yml free-tier-provider-qualification- quarantine-inputs/free-tier
       - name: Ingest quarantine observations into the shared ledger
         run: |
           set -euo pipefail
@@ -243,6 +251,30 @@ jobs:
           ingest goal-api goal-api
           ingest api-ninjas api-ninjas
           ingest espn espn
+          if [ -d "quarantine-inputs/free-tier" ]; then
+            openfooty extract-football-data-observations \
+              --artifact quarantine-inputs/free-tier \
+              --output quarantine-inputs/football-data-org/football_data_observations.json
+            openfooty ingest-observations \
+              --input quarantine-inputs/football-data-org \
+              --source-id football-data-org \
+              --data-dir "$DATA_DIR" \
+              --output "$DATA_DIR"
+          fi
+          if [ -d "quarantine-inputs/highlightly" ]; then
+            python -m openfooty.highlightly_ingestion \
+              --artifact quarantine-inputs/highlightly \
+              --data-dir "$DATA_DIR" \
+              --output "$DATA_DIR"
+          fi
+          if [ -d "quarantine-inputs/premier-league-pulselive" ]; then
+            python -m openfooty.highlightly_ingestion \
+              --artifact quarantine-inputs/premier-league-pulselive \
+              --source-id premier-league-pulselive \
+              --parser-version premier-league-pulselive-canonical-v1 \
+              --data-dir "$DATA_DIR" \
+              --output "$DATA_DIR"
+          fi
       - name: Build the field-level completion queue
         id: queue
         env:
@@ -255,6 +287,9 @@ jobs:
             --observation-dir goal-api=quarantine-inputs/goal-api \
             --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
             --observation-dir espn=quarantine-inputs/espn \
+            --observation-dir football-data-org=quarantine-inputs/football-data-org \
+            --observation-dir highlightly=quarantine-inputs/highlightly/fixtures.json \
+            --observation-dir premier-league-pulselive=quarantine-inputs/premier-league-pulselive/fixtures.json \
             --season "$COMPLETION_SEASON" \
             --output data/processed
           QUEUE_PATH="$(ls -t data/processed/completion_queue_*.json | head -1)"
@@ -622,6 +657,13 @@ jobs:
             data/processed/canonical_snapshot_validation.json
             data/processed/observation_ingestion_*.json
             data/processed/observation_ingestion_*.md
+            data/processed/*_ingestion_report.json
+            data/processed/*_ingestion_report.md
+            data/processed/*_lineups_quarantine.json
+            data/processed/availability.csv
+            ${{ steps.canonical_data.outputs.data_dir }}/*_ingestion_report.json
+            ${{ steps.canonical_data.outputs.data_dir }}/*_ingestion_report.md
+            ${{ steps.canonical_data.outputs.data_dir }}/*_lineups_quarantine.json
             data/processed/field_completeness_*.json
             data/processed/field_completeness_*.md
             data/processed/prediction_readiness_*.json

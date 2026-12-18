@@ -89,6 +89,7 @@ SOURCE_URL_FALLBACKS = {
     "api-ninjas": "https://api-ninjas.com/api/football",
     "football-charts-free-api": "https://www.football-charts.com/",
     "highlightly": "https://soccer.highlightly.net/",
+    "premier-league-pulselive": "https://www.premierleague.com/",
     "football-data-org": "https://www.football-data.org/",
     "openfootball": "https://github.com/openfootball",
 }
@@ -111,6 +112,8 @@ SOURCE_ID_ALIASES = {
     "datasportsapi": "datasportsapi",
     "data sports api": "datasportsapi",
     "highlightly": "highlightly",
+    "premier league pulselive": "premier-league-pulselive",
+    "premier-league-pulselive": "premier-league-pulselive",
     "openfootball": "openfootball",
 }
 
