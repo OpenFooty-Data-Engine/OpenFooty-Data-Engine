@@ -285,6 +285,18 @@ jobs:
           for key in ("missing_local", "filled", "date_corrected", "date_corrected_by_two_sources", "date_corrected_by_single_provider", "skipped_no_utc", "skipped_date_only_utc", "skipped_conflicting_utc", "skipped_date_correction_insufficient_sources", "skipped_ambiguous_local_time"):
               print(f"- {key}: {report['summary'][key]}")
           PY
+      - name: Backfill venues from official observations
+        if: always()
+        run: |
+          openfooty backfill-venue             --data-dir data/processed             --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/processed/venue_backfill_report.json").read_text())
+          print("### Official venue backfill")
+          for key in ("missing_venue", "filled", "skipped_no_observation", "skipped_conflicting_venue", "skipped_no_official_source"):
+              print(f"- {key}: {report['summary'][key]}")
+          PY
       - name: Compare retained OpenFootball fixture snapshot
         id: openfootball_diff
         if: steps.openfootball_gate.outputs.enabled == 'true' && steps.collect_openfootball.outcome == 'success'
