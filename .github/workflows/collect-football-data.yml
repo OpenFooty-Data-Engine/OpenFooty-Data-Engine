@@ -58,6 +58,32 @@ jobs:
             openfootball-fixture-state-
       - name: Install engine
         run: python -m pip install -e .
+      - name: Download latest evidence-gated completion snapshot
+        id: completion_seed
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          run_id="$(gh run list --workflow complete-football-data.yml --branch main --status success --limit 10 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful completion run is available; starting from the source snapshot."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("openfooty-csv-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No openfooty-csv artifact on completion run $run_id."
+            exit 0
+          fi
+          mkdir -p completion-seed
+          gh run download "$run_id" --name "$artifact" --dir completion-seed
+          DATA_DIR="$(find completion-seed -name fixtures.csv -printf '%h\n' 2>/dev/null | head -1)"
+          if [ -z "$DATA_DIR" ]; then
+            echo "Completion artifact has no canonical fixtures.csv."
+            exit 0
+          fi
+          echo "data_dir=$DATA_DIR" >> "$GITHUB_OUTPUT"
+          echo "Downloaded $artifact from completion run $run_id for gap merge."
       - name: Enforce OpenFootball source switch
         id: openfootball_gate
         run: |
@@ -297,6 +323,14 @@ jobs:
         id: reconcile_fixture_status
         if: always()
         run: openfooty reconcile-fixture-status --data-dir data/processed --output data/processed
+      - name: Merge evidence-gated completion fields into canonical gaps
+        id: completion_merge
+        if: always() && steps.completion_seed.outputs.data_dir != ''
+        run: |
+          openfooty merge-completion-snapshot \
+            --data-dir data/processed \
+            --snapshot-dir "${{ steps.completion_seed.outputs.data_dir }}" \
+            --output data/processed
       - name: Report fixture recovery and prediction readiness
         if: always()
         continue-on-error: true
