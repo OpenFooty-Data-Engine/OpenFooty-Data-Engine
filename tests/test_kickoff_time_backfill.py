@@ -380,12 +380,11 @@ def test_backfill_records_official_kickoff_provenance(tmp_path):
 
     report = backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
 
-    assert report["summary"]["provenance_rows_written"] == 1
+    assert report["summary"]["provenance_rows_written"] == 2
     provenance = store.read("fixture_field_provenance")
-    assert len(provenance) == 1
-    row = provenance[0]
+    assert len(provenance) == 2
+    row = next(item for item in provenance if item["field_name"] == "kickoff_time_local")
     assert row["fixture_id"] == "f1"
-    assert row["field_name"] == "kickoff_time_local"
     assert row["source_id"] == "laliga-official"
     assert row["source_record_id"] == "laliga-official-record-1"
     assert row["authority_class"] == "OFFICIAL"
@@ -403,7 +402,7 @@ def test_backfill_provenance_is_idempotent(tmp_path):
     backfill_kickoff_times(store, aliases_path=_aliases(tmp_path))
     second = store.read("fixture_field_provenance")
 
-    assert len(first) == 1
+    assert len(first) == 2
     assert second == first
 
 
