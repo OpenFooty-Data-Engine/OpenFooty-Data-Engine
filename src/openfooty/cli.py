@@ -32,22 +32,20 @@ def _recovery_observations(store, fixtures):
         aliases=load_team_aliases(),
         max_date_shift_days=0,
     )
-    publication_states: dict[str, str] = {}
+    from .kickoff_publication_audit import publication_states_from_observations
+
+    date_only_keys = {
+        (str(row.get("source_id") or "").strip(), str(row.get("source_record_id") or "").strip())
+        for row in ledger
+        if str(row.get("field_name") or "").strip() == "kickoff_date"
+    }
+    publication_states = publication_states_from_observations(
+        mapped, date_only_keys=date_only_keys
+    )
     lifecycle_observations: list[dict[str, str]] = []
     for row in mapped:
         fixture_id = row.get("entity_key", "")
-        field = row.get("field_name", "")
-        if not fixture_id:
-            continue
-        if field == "kickoff_utc":
-            publication_states[fixture_id] = "OFFICIAL_TIME_PUBLISHED_UNPROMOTED"
-        elif field == "kickoff_time_local":
-            publication_states.setdefault(
-                fixture_id, "OFFICIAL_TIME_PUBLISHED_UNPROMOTED"
-            )
-        elif field == "kickoff_date":
-            publication_states.setdefault(fixture_id, "OFFICIAL_DATE_ONLY")
-        elif field == "status":
+        if fixture_id and row.get("field_name") == "status":
             lifecycle_observations.append({
                 "fixture_id": fixture_id,
                 "observed_value": row.get("observed_value", ""),

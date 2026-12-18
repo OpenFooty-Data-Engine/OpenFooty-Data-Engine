@@ -12,6 +12,7 @@ from .kickoff_clock_recovery import classify_clock_state
 
 OFFICIAL_TIME_PUBLISHED_UNMATCHED = "OFFICIAL_TIME_PUBLISHED_UNMATCHED"
 OFFICIAL_TIME_PUBLISHED_UNPROMOTED = "OFFICIAL_TIME_PUBLISHED_UNPROMOTED"
+OFFICIAL_DATE_ONLY = "OFFICIAL_DATE_ONLY"
 OFFICIAL_DATE_ONLY_PENDING = "OFFICIAL_DATE_ONLY_PENDING"
 NOT_YET_EXPECTED_TO_BE_PUBLISHED = "NOT_YET_EXPECTED_TO_BE_PUBLISHED"
 OFFICIAL_SOURCE_UNAVAILABLE = "OFFICIAL_SOURCE_UNAVAILABLE"
@@ -76,6 +77,61 @@ def _event_for_fixture(
 ) -> Mapping[str, Any] | None:
     matched = _events_for_fixture(fixture_id, events)
     return matched[0] if len(matched) == 1 else None
+
+
+def _is_midnight_utc(value: object) -> bool:
+    text = _text(value)
+    return text.endswith("T00:00:00Z") or text.endswith("T00:00:00+00:00")
+
+
+def publication_states_from_observations(
+    observations: Iterable[Mapping[str, Any]],
+    *,
+    date_only_keys: Iterable[tuple[str, str]] = (),
+) -> dict[str, str]:
+    """Classify mapped kickoff observations without treating date-only UTC as a time.
+
+    Some providers emit ``T00:00:00Z`` for a fixture whose kickoff time has not
+    been published. If the same source record also carries a ``kickoff_date``
+    observation, the UTC value is a date placeholder, not a published clock.
+    """
+    rows = list(observations)
+    date_only_utc_keys = set(date_only_keys)
+    date_only_utc_keys.update({
+        (_text(row.get("source_id")), _text(row.get("source_record_id")))
+        for row in rows
+        if _text(row.get("field_name")) == "kickoff_date"
+    })
+    time_fixtures: set[str] = set()
+    date_fixtures: set[str] = set()
+    for row in rows:
+        fixture_id = _text(row.get("entity_key"))
+        if not fixture_id:
+            continue
+        field_name = _text(row.get("field_name"))
+        if field_name == "kickoff_utc":
+            key = (_text(row.get("source_id")), _text(row.get("source_record_id")))
+            if (
+                _is_midnight_utc(row.get("observed_value"))
+                and key[0]
+                and key[1]
+                and key in date_only_utc_keys
+            ):
+                date_fixtures.add(fixture_id)
+            else:
+                time_fixtures.add(fixture_id)
+        elif field_name == "kickoff_time_local":
+            time_fixtures.add(fixture_id)
+        elif field_name == "kickoff_date":
+            date_fixtures.add(fixture_id)
+    states = {
+        fixture_id: OFFICIAL_DATE_ONLY
+        for fixture_id in date_fixtures - time_fixtures
+    }
+    states.update(
+        {fixture_id: OFFICIAL_TIME_PUBLISHED_UNPROMOTED for fixture_id in time_fixtures}
+    )
+    return states
 
 
 def build_kickoff_publication_audit(

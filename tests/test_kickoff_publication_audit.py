@@ -100,3 +100,62 @@ def test_missing_timezone_is_not_treated_as_missing_kickoff_time():
 def test_no_official_data_anywhere_is_genuinely_unpublished():
     report = _audit([_fixture(kickoff_date="2028-12-19")], [])
     assert report["fixtures"][0]["classification"] == GENUINELY_UNPUBLISHED
+
+
+def test_date_only_utc_is_not_classified_as_a_published_kickoff_time():
+    from openfooty.kickoff_publication_audit import (
+        OFFICIAL_DATE_ONLY,
+        publication_states_from_observations,
+    )
+
+    states = publication_states_from_observations([
+        {
+            "entity_key": "f1",
+            "source_id": "football-data-org",
+            "source_record_id": "558419",
+            "field_name": "kickoff_utc",
+            "observed_value": "2027-01-31T00:00:00Z",
+        },
+        {
+            "entity_key": "f1",
+            "source_id": "football-data-org",
+            "source_record_id": "558419",
+            "field_name": "kickoff_date",
+            "observed_value": "2027-01-31",
+        },
+    ])
+
+    assert states == {"f1": OFFICIAL_DATE_ONLY}
+
+
+def test_real_local_time_wins_over_date_only_utc():
+    from openfooty.kickoff_publication_audit import (
+        OFFICIAL_TIME_PUBLISHED_UNPROMOTED,
+        publication_states_from_observations,
+    )
+
+    states = publication_states_from_observations([
+        {
+            "entity_key": "f1",
+            "source_id": "football-data-org",
+            "source_record_id": "558419",
+            "field_name": "kickoff_utc",
+            "observed_value": "2027-01-31T00:00:00Z",
+        },
+        {
+            "entity_key": "f1",
+            "source_id": "football-data-org",
+            "source_record_id": "558419",
+            "field_name": "kickoff_date",
+            "observed_value": "2027-01-31",
+        },
+        {
+            "entity_key": "f1",
+            "source_id": "lega-serie-a-official",
+            "source_record_id": "serie-a::Football_Match::1",
+            "field_name": "kickoff_time_local",
+            "observed_value": "20:45",
+        },
+    ])
+
+    assert states == {"f1": OFFICIAL_TIME_PUBLISHED_UNPROMOTED}
