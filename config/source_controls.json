@@ -1818,7 +1818,7 @@
     "datasportsapi": {
       "enabled": true,
       "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
-      "notes": "Free-tier fixture qualification plus bounded feature snapshots. The fixture collector remains capped at 45 requests/day; the feature snapshot pilot is capped at 40, for a combined conservative local budget of 85/day. Current first-party limits documentation states 1,000 requests/day on Free; earlier internal notes cited 100/day, so retain the conservative 85/day budget until response headers confirm the account quota. Maximum 10 requests/minute with 6.1-second spacing; no retries on 401/403/429.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.",
+      "notes": "Free-tier fixture qualification plus bounded feature snapshots. The fixture collector remains capped at 45 requests/day; the feature snapshot pilot is capped at 40, for a combined conservative local budget of 85/day. Current first-party limits documentation states 1,000 requests/day on Free; earlier internal notes cited 100/day, so retain the conservative 85/day budget until response headers confirm the account quota. Maximum 10 requests/minute with 6.1-second spacing; no retries on 401/403/429.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.\nRetired from scheduled collection on 18 December 2026 after the free trial ended with HTTP 402 ENTITLEMENT_BLOCKED. Historical observations remain retained for audit; no new request is permitted unless the provider entitlement is restored and the provider policy is explicitly changed.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
@@ -2176,7 +2176,7 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "GOAL API was previously absent from the authoritative registry, so the scheduled capture could not run and produced no artifact. Registered for quarantine-only technical capture on 16 December 2026. The provider terms place underlying sports-data rights clearance on the user; no canonical or public use is approved."
+      "notes": "Registered for quarantine-only technical capture on 16 December 2026. The provider terms place underlying sports-data rights clearance on the user. Under ADP-08 the project owner authorizes canonical ingestion and downstream use of publicly accessible material; technical access controls, credentials, quotas, rate limits, provenance and record-level quality gates remain enforced. Canonical promotion remains a separate evidence-gated step."
     },
     "api-ninjas": {
       "enabled": true,
@@ -2237,7 +2237,7 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial.",
+      "notes": "Credentialed API provider. Fixture snapshot collector is implemented and runs a bounded daily 20-request snapshot. Field-level qualification remains pending: some response fields are premium-only and must be recorded as unavailable rather than inferred. Canonical promotion remains a separate evidence-gated step.",
       "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false

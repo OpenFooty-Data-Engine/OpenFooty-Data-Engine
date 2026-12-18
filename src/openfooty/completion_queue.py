@@ -24,6 +24,7 @@ from .observation_contract import (
 )
 
 QUEUE_VERSION = "completion-queue-v1"
+BLOCKED_IDENTITY_UNRESOLVED = "BLOCKED_IDENTITY_UNRESOLVED"
 
 CURRENT_SEASON_ALIASES = {"2026-27", "2026/27", "2026", "2627"}
 
@@ -173,6 +174,13 @@ def _fixture_context(
     }
 
 
+def _identity_resolved(entity: Mapping[str, str]) -> bool:
+    return all(
+        _clean(entity.get(key))
+        for key in ("home_team_id", "away_team_id", "home_team", "away_team")
+    )
+
+
 def _item(
     dataset: str,
     entity_key: str,
@@ -195,6 +203,9 @@ def _item(
         "field_name": field_name,
         "state": state,
     }
+    context = dict(entity or {})
+    if not abstain_reason and context and not _identity_resolved(context):
+        abstain_reason = BLOCKED_IDENTITY_UNRESOLVED
     return {
         "item_id": canonical_sha256(identity),
         **identity,
@@ -206,7 +217,7 @@ def _item(
         "observations": list(observations),
         "abstain_reason": abstain_reason,
         "inference_warning": inference_warning,
-        "entity": dict(entity or {}),
+        "entity": context,
     }
 
 
@@ -804,6 +815,9 @@ def build_completion_queue(
     inference_warnings = Counter(
         item["inference_warning"] for item in ordered if item.get("inference_warning")
     )
+    abstain_reasons = Counter(
+        item["abstain_reason"] for item in ordered if item.get("abstain_reason")
+    )
     queue_sha256 = canonical_sha256({
         "queue_version": QUEUE_VERSION,
         "current_season": current_season,
@@ -818,6 +832,7 @@ def build_completion_queue(
             "by_state": dict(sorted(state_counts.items())),
             "by_dataset": dict(sorted(dataset_counts.items())),
             "by_field": dict(sorted(field_counts.items())),
+            "by_abstain_reason": dict(sorted(abstain_reasons.items())),
             "by_inference_warning": dict(sorted(inference_warnings.items())),
             "current_season_fixtures": len(fixtures),
             "current_season_results": len(results),

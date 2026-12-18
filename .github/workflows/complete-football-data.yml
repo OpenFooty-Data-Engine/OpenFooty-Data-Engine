@@ -224,7 +224,6 @@ jobs:
           download football_charts_fixture_quarantine.yml football-charts-daily- quarantine-inputs/football-charts
           download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
           download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
-          download collect-datasportsapi-fixture-statistics.yml datasportsapi-fixture-statistics- quarantine-inputs/datasportsapi
           download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn
       - name: Ingest quarantine observations into the shared ledger
         run: |
@@ -243,7 +242,6 @@ jobs:
           ingest football-charts football-charts-free-api
           ingest goal-api goal-api
           ingest api-ninjas api-ninjas
-          ingest datasportsapi datasportsapi
           ingest espn espn
       - name: Build the field-level completion queue
         id: queue
@@ -256,7 +254,6 @@ jobs:
             --observation-dir football-charts-free-api=quarantine-inputs/football-charts \
             --observation-dir goal-api=quarantine-inputs/goal-api \
             --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
-            --observation-dir datasportsapi=quarantine-inputs/datasportsapi \
             --observation-dir espn=quarantine-inputs/espn \
             --season "$COMPLETION_SEASON" \
             --output data/processed
@@ -389,6 +386,7 @@ jobs:
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
           COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}
           COMPLETION_MAX_PER_FIELD: ${{ github.event.inputs.max_per_field || '100' }}
+          COMPLETION_QUEUE_OFFSET: ${{ github.run_number }}
           COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '1200' }}
           COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '2000000' }}
         run: |
@@ -408,8 +406,12 @@ jobs:
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
           limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "600"))
           per_field = int(os.environ.get("COMPLETION_MAX_PER_FIELD", "100"))
+          run_number = int(os.environ.get("COMPLETION_QUEUE_OFFSET", "0"))
           items = select_queue_items(
-              queue.get("items", []), limit=limit, max_per_field=per_field
+              queue.get("items", []),
+              limit=limit,
+              max_per_field=per_field,
+              offset=max(0, run_number - 1) * limit,
           )
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
