@@ -390,6 +390,24 @@ def backfill_kickoff_times(
             report["summary"]["provenance_rows_written"] += max(
                 0, len(provenance) - before
             )
+        fixture_id = _clean(fixture.get("fixture_id"))
+        if (
+            fixture_date == local.date().isoformat()
+            and (fixture_id, "kickoff_date") not in active_provenance
+        ):
+            before = len(provenance)
+            provenance, changed = _record_backfill_provenance(
+                provenance,
+                active_provenance,
+                fixture_id=fixture_id,
+                field_name="kickoff_date",
+                value=fixture_date,
+                supporting=supporting,
+            )
+            provenance_changed = provenance_changed or changed
+            report["summary"]["provenance_rows_written"] += max(
+                0, len(provenance) - before
+            )
         report["summary"]["filled"] += 1
         report["filled"].append(
             {
