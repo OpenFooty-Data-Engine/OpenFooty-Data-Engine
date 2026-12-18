@@ -102,6 +102,25 @@ def merge_completion_snapshot(
                     }
                 )
             fixture[field_name] = value
+            if (
+                _clean(fixture.get("status"))
+                and (fixture_id, "status") not in canonical_provenance
+                and (fixture_id, "status") not in provenance
+            ):
+                ledger = record_promotion_provenance(
+                    ledger,
+                    fixture_id=fixture_id,
+                    field_name="status",
+                    value=_clean(fixture.get("status")),
+                    source_id=_clean(fixture.get("source_id")),
+                    source_url=_clean(fixture.get("source_url")),
+                    source_record_id=_clean(fixture.get("source_record_id")),
+                    evidence_observation_id="",
+                    promotion_id=f"row-level:{_clean(fixture.get('source_id'))}",
+                    authority_class="LEGACY",
+                    verified_at_utc=_clean(fixture.get("retrieved_at_utc")),
+                )
+                canonical_provenance[(fixture_id, "status")] = ledger[-1]
             ledger = record_promotion_provenance(
                 ledger,
                 fixture_id=fixture_id,
