@@ -1,0 +1,44 @@
+name: Highlightly match-statistics probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      match_ids:
+        description: Comma-separated Highlightly match ids (maximum 10)
+        required: true
+        default: "1336484370,1319251620,1340541087,1340804897,1330389508"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe match statistics
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+          MATCH_IDS: ${{ inputs.match_ids }}
+        run: |
+          python scripts/probe_highlightly_statistics.py \
+            --match-ids "$MATCH_IDS" \
+            --output-dir artifacts/highlightly-statistics
+
+      - name: Upload sanitized probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: highlightly-statistics-probe-${{ github.run_id }}
+          path: artifacts/highlightly-statistics/
+          if-no-files-found: warn
+          retention-days: 30
