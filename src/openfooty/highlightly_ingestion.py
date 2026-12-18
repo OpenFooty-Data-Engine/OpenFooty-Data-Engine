@@ -88,22 +88,39 @@ def _hash(value: Mapping[str, Any]) -> str:
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
-def _canonical_context(store: CsvStore) -> tuple[dict[str, dict[str, str]], dict[tuple[str, str, str], list[dict[str, str]]]]:
+def _canonical_context(
+    store: CsvStore,
+) -> tuple[
+    dict[str, dict[str, str]],
+    dict[tuple[str, str, str], list[dict[str, str]]],
+    dict[tuple[str, str, str, str], list[dict[str, str]]],
+]:
     teams = {
         _clean(row.get("team_id")): row
         for row in store.read("teams")
         if _clean(row.get("team_id"))
     }
     index: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    pair_index: dict[tuple[str, str, str, str], list[dict[str, str]]] = defaultdict(list)
     for fixture in store.read("fixtures"):
         home = teams.get(_clean(fixture.get("home_team_id")), {})
         away = teams.get(_clean(fixture.get("away_team_id")), {})
         date_value = _clean(fixture.get("kickoff_date"))[:10]
         home_name = _clean(home.get("name"))
         away_name = _clean(away.get("name"))
-        if date_value and home_name and away_name:
-            index[(date_value, _name_key(home_name), _name_key(away_name))].append(fixture)
-    return teams, index
+        if not (home_name and away_name):
+            continue
+        home_key = _name_key(home_name)
+        away_key = _name_key(away_name)
+        if date_value:
+            index[(date_value, home_key, away_key)].append(fixture)
+        pair_index[(
+            _clean(fixture.get("competition_id")),
+            _clean(fixture.get("season_id")),
+            home_key,
+            away_key,
+        )].append(fixture)
+    return teams, index, pair_index
 
 
 def _load_target_coverage_ids() -> dict[str, list[str]]:
@@ -163,6 +180,7 @@ def _canonical_identity_resolver(store: CsvStore):
 def _fixture_for_record(
     record: Mapping[str, Any],
     index: Mapping[tuple[str, str, str], list[dict[str, str]]],
+    pair_index: Mapping[tuple[str, str, str, str], list[dict[str, str]]] | None = None,
 ) -> tuple[dict[str, str] | None, str]:
     kickoff = _clean(record.get("kickoff_utc"))
     home = record.get("home_team") if isinstance(record.get("home_team"), dict) else {}
@@ -172,11 +190,24 @@ def _fixture_for_record(
     away_name = _clean(away.get("name"))
     if not (date_value and home_name and away_name):
         return None, "missing_fixture_identity"
-    candidates = index.get((date_value, _name_key(home_name), _name_key(away_name)), [])
+    home_key = _name_key(home_name)
+    away_key = _name_key(away_name)
+    candidates = index.get((date_value, home_key, away_key), [])
     if len(candidates) == 1:
         return candidates[0], "matched"
     if len(candidates) > 1:
         return None, "ambiguous_fixture"
+    if pair_index:
+        pair = pair_index.get((
+            _clean(record.get("competition_id")),
+            _clean(record.get("season_id")),
+            home_key,
+            away_key,
+        ), [])
+        if len(pair) == 1:
+            return pair[0], "matched_team_pair_kickoff_conflict"
+        if len(pair) > 1:
+            return None, "ambiguous_team_pair"
     return None, "no_exact_fixture_match"
 
 
@@ -430,7 +461,7 @@ def ingest_highlightly(
     artifact = Path(artifact_dir)
     output = Path(output_dir)
     canonical_competition_id, canonical_season_id = _canonical_identity_resolver(store)
-    teams, fixture_index = _canonical_context(store)
+    teams, fixture_index, fixture_pair_index = _canonical_context(store)
     existing_statistics = _existing_statistics(store)
     existing_standings = {
         (
@@ -469,8 +500,22 @@ def ingest_highlightly(
     statistics_rows: list[dict[str, str]] = []
     statistics_conflicts: list[dict[str, str]] = []
     statistics_unmatched: list[dict[str, str]] = []
+    statistics_kickoff_conflicts: list[dict[str, str]] = []
     for record in statistics_records if isinstance(statistics_records, list) else []:
-        fixture, status = _fixture_for_record(record, fixture_index)
+        competition = canonical_competition_id(record.get("competition_id"))
+        record = {
+            **record,
+            "competition_id": competition,
+            "season_id": canonical_season_id(record.get("season_id"), competition),
+        }
+        fixture, status = _fixture_for_record(record, fixture_index, fixture_pair_index)
+        if fixture is not None and status == "matched_team_pair_kickoff_conflict":
+            statistics_kickoff_conflicts.append({
+                "provider_event_id": _clean(record.get("provider_event_id")),
+                "fixture_id": _clean(fixture.get("fixture_id")),
+                "provider_kickoff_utc": _clean(record.get("kickoff_utc")),
+                "canonical_kickoff_date": _clean(fixture.get("kickoff_date")),
+            })
         if fixture is None:
             statistics_unmatched.append({
                 "provider_event_id": _clean(record.get("provider_event_id")),
@@ -515,9 +560,23 @@ def ingest_highlightly(
     availability_rows: list[dict[str, str]] = []
     availability_conflicts: list[dict[str, str]] = []
     lineup_unmatched: list[dict[str, str]] = []
+    lineup_kickoff_conflicts: list[dict[str, str]] = []
     lineup_quarantine: list[dict[str, Any]] = []
     for record in lineup_records if isinstance(lineup_records, list) else []:
-        fixture, status = _fixture_for_record(record, fixture_index)
+        competition = canonical_competition_id(record.get("competition_id"))
+        record = {
+            **record,
+            "competition_id": competition,
+            "season_id": canonical_season_id(record.get("season_id"), competition),
+        }
+        fixture, status = _fixture_for_record(record, fixture_index, fixture_pair_index)
+        if fixture is not None and status == "matched_team_pair_kickoff_conflict":
+            lineup_kickoff_conflicts.append({
+                "provider_event_id": _clean(record.get("provider_event_id")),
+                "fixture_id": _clean(fixture.get("fixture_id")),
+                "provider_kickoff_utc": _clean(record.get("kickoff_utc")),
+                "canonical_kickoff_date": _clean(fixture.get("kickoff_date")),
+            })
         if fixture is None:
             lineup_unmatched.append({
                 "provider_event_id": _clean(record.get("provider_event_id")),
@@ -562,6 +621,7 @@ def ingest_highlightly(
         "statistics_records_seen": len(statistics_records) if isinstance(statistics_records, list) else 0,
         "statistics_rows_written": len(statistics_rows),
         "statistics_unmatched": statistics_unmatched,
+        "statistics_kickoff_conflicts": statistics_kickoff_conflicts,
         "statistics_conflicts": statistics_conflicts,
         "standings_records_seen": len(standings_records) if isinstance(standings_records, list) else 0,
         "standings_rows_written": len(standings_rows),
@@ -569,6 +629,7 @@ def ingest_highlightly(
         "lineup_records_seen": len(lineup_records) if isinstance(lineup_records, list) else 0,
         "availability_rows_written": len(availability_rows),
         "availability_unmatched": lineup_unmatched,
+        "availability_kickoff_conflicts": lineup_kickoff_conflicts,
         "availability_conflicts": availability_conflicts,
         "lineup_quarantine_count": len(lineup_quarantine),
         "canonical_writes": not dry_run and bool(
@@ -585,11 +646,13 @@ def ingest_highlightly(
         f"- Observation rows: {report['fixture_observation_rows']}",
         f"- Statistics rows written: {report['statistics_rows_written']}",
         f"- Statistics unmatched: {len(report['statistics_unmatched'])}",
+        f"- Statistics team-pair kickoff conflicts: {len(report['statistics_kickoff_conflicts'])}",
         f"- Statistics conflicts: {len(report['statistics_conflicts'])}",
         f"- Standings rows written: {report['standings_rows_written']}",
         f"- Standings skipped: {len(report['standings_skipped'])}",
         f"- Availability rows written: {report['availability_rows_written']}",
         f"- Availability unmatched: {len(report['availability_unmatched'])}",
+        f"- Availability team-pair kickoff conflicts: {len(report['availability_kickoff_conflicts'])}",
         f"- Lineup quarantine records: {report['lineup_quarantine_count']}",
         "",
         "Only exact canonical fixture and team matches were promoted. Ambiguous or conflicting records remain quarantined.",
