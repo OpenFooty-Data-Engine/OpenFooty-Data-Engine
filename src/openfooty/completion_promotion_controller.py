@@ -473,6 +473,34 @@ def _candidate_cutoff(candidate: Mapping[str, Any], queue_item: Mapping[str, Any
     return default
 
 
+def _queue_corroboration(
+    candidate: Mapping[str, Any],
+    queue_item: Mapping[str, Any] | None,
+) -> int:
+    explicit = int(candidate.get("corroboration_count") or 0)
+    if explicit >= 2 or not isinstance(queue_item, Mapping):
+        return explicit
+    value = str(candidate.get("proposed_value") or "").strip()
+    if not value:
+        return explicit
+    evidence_sources = {
+        str(row.get(key) or "").strip()
+        for row in queue_item.get("evidence") or []
+        if isinstance(row, Mapping)
+        for key in ("source_id", "independence_group")
+        if str(row.get(key) or "").strip()
+    }
+    sources = {
+        str(observation.get("source_id") or "").strip()
+        for observation in queue_item.get("observations") or []
+        if isinstance(observation, Mapping)
+        and str(observation.get("observed_value") or "").strip() == value
+        and str(observation.get("source_id") or "").strip()
+        and str(observation.get("source_id") or "").strip() not in evidence_sources
+    }
+    return max(explicit, 1 + len(sources)) if sources else explicit
+
+
 def run_completion_promotions(
     candidates: list[Mapping[str, Any]],
     evidence_verification: Mapping[str, Any] | None,
@@ -520,12 +548,13 @@ def run_completion_promotions(
             str(candidate.get("field_name") or ""),
         ))
         candidate_cutoff = _candidate_cutoff(candidate, queue_item, cutoff_utc)
+        corroboration = _queue_corroboration(candidate, queue_item)
         try:
             decision = evaluate_completion_promotion(
                 candidate,
                 cutoff_utc=candidate_cutoff,
                 evidence_verification=verification,
-                corroboration_count=int(candidate.get("corroboration_count") or 0),
+                corroboration_count=corroboration,
                 now_utc=now_utc,
             )
         except (PromotionControllerError, ValueError) as exc:

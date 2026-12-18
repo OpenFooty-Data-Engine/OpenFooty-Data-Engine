@@ -411,3 +411,84 @@ def test_promotion_creates_missing_result_row_from_verified_candidate(tmp_path):
     assert len(rows) == 1
     assert rows[0]["fixture_id"] == "openfootball:fixture:1"
     assert rows[0]["home_score"] == "2"
+
+
+def test_matching_queue_observation_supplies_corroboration(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(status="completed")])
+    candidate = _candidate(
+        field_name="home_score",
+        current_state="MISSING",
+        proposed_value="2",
+        quoted_evidence="Full-time: Arsenal 2-1 Chelsea",
+        confidence=0.9,
+        corroboration_count=1,
+    )
+    queue = {"items": [{
+        "dataset": "fixtures",
+        "entity_key": candidate["entity_key"],
+        "field_name": candidate["field_name"],
+        "evidence": [{"source_id": "openfootball", "quote": "2-1"}],
+        "observations": [{
+            "source_id": "football-data-co-uk",
+            "observed_value": "2",
+        }],
+    }]}
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        queue=queue,
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert report["results"][0]["blockers"] == []
+    assert report["counts"]["PROMOTABLE"] == 1
+
+
+def test_disagreeing_queue_observation_does_not_supply_corroboration(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(status="completed")])
+    candidate = _candidate(
+        field_name="home_score",
+        current_state="MISSING",
+        proposed_value="2",
+        quoted_evidence="Full-time: Arsenal 2-1 Chelsea",
+        confidence=0.9,
+        corroboration_count=1,
+    )
+    queue = {"items": [{
+        "dataset": "fixtures",
+        "entity_key": candidate["entity_key"],
+        "field_name": candidate["field_name"],
+        "evidence": [{"source_id": "openfootball", "quote": "2-1"}],
+        "observations": [{
+            "source_id": "football-data-co-uk",
+            "observed_value": "3",
+        }],
+    }]}
+    report = run_completion_promotions(
+        [candidate],
+        {"verifications": [{
+            "candidate_id": candidate["candidate_id"],
+            "verification": {"status": "VERIFIED", "quote_found": True},
+        }]},
+        store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        queue=queue,
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:00:00Z",
+    )
+    assert "INDEPENDENT_CORROBORATION_REQUIRED" in report["results"][0]["blockers"]
