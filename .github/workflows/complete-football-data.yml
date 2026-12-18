@@ -19,6 +19,10 @@ on:
         description: Maximum queue items from any one field in this run (0 = no cap)
         required: false
         default: "100"
+      max_per_competition:
+        description: Maximum queue items from one field in one competition (0 = no cap)
+        required: false
+        default: "20"
       max_requests:
         description: Maximum investigation requests in this run
         required: false
@@ -429,6 +433,7 @@ jobs:
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
           COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}
           COMPLETION_MAX_PER_FIELD: ${{ github.event.inputs.max_per_field || '100' }}
+          COMPLETION_MAX_PER_COMPETITION: ${{ github.event.inputs.max_per_competition || '20' }}
           COMPLETION_QUEUE_OFFSET: ${{ github.run_number }}
           COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '1200' }}
           COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '2000000' }}
@@ -445,17 +450,43 @@ jobs:
           from openfooty_agents.providers.gemini_model_router import QuotaLedger
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
           from openfooty.completion_queue_selection import select_queue_items
+          from openfooty_agents.execution.evidence_extraction import extract_supplied_value
 
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
           limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "600"))
           per_field = int(os.environ.get("COMPLETION_MAX_PER_FIELD", "100"))
+          per_competition = int(os.environ.get("COMPLETION_MAX_PER_COMPETITION", "20"))
           run_number = int(os.environ.get("COMPLETION_QUEUE_OFFSET", "0"))
+          offset = max(0, run_number - 1) * limit
+          queue_items = queue.get("items", [])
+          # Resolve evidence-backed values without a model first. The free model
+          # quota is the scarce resource, so a batch must not spend it while
+          # deterministic candidates remain unprocessed.
+          deterministic_items = [
+              item for item in queue_items
+              if extract_supplied_value(item) is not None
+          ]
+          deterministic_ids = {
+              str(item.get("item_id") or "") for item in deterministic_items
+          }
+          model_items = [
+              item for item in queue_items
+              if str(item.get("item_id") or "") not in deterministic_ids
+          ]
           items = select_queue_items(
-              queue.get("items", []),
+              deterministic_items,
               limit=limit,
               max_per_field=per_field,
-              offset=max(0, run_number - 1) * limit,
+              offset=offset,
           )
+          if len(items) < limit:
+              items += select_queue_items(
+                  model_items,
+                  limit=limit - len(items),
+                  max_per_field=per_field,
+                  max_per_competition=per_competition,
+                  offset=offset,
+              )
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
           budget = InvestigationBudget(
