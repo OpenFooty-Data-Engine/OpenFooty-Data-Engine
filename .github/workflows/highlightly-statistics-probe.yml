@@ -32,7 +32,7 @@ jobs:
       - name: Probe match statistics
         env:
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
-          MATCH_IDS: ${{ inputs.match_ids }}
+          MATCH_IDS: ${{ inputs.match_ids || '1336484370,1319251620,1340541087,1340804897,1330389508' }}
         run: |
           python scripts/probe_highlightly_statistics.py \
             --match-ids "$MATCH_IDS" \
