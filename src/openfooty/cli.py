@@ -223,6 +223,13 @@ def main() -> None:
     )
     reconcile_status_parser.add_argument("--data-dir", default="data/processed")
 
+    merge_completion_parser = subparsers.add_parser(
+        "merge-completion-snapshot",
+        help="Fill empty canonical fixture fields from a verified completion snapshot",
+    )
+    merge_completion_parser.add_argument("--data-dir", default="data/processed")
+    merge_completion_parser.add_argument("--snapshot-dir", required=True)
+    merge_completion_parser.add_argument("--output", default="data/processed")
     backfill_kickoff_parser = subparsers.add_parser(
         "backfill-kickoff-time",
         help="Fill missing local kickoff clocks from unique provider UTC observations",
@@ -1052,6 +1059,13 @@ def main() -> None:
             json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         print(json.dumps({**report["summary"], "report": str(report_path)}, sort_keys=True))
+    elif args.command == "merge-completion-snapshot":
+        from .completion_snapshot_merge import merge_completion_snapshot
+
+        report = merge_completion_snapshot(
+            args.data_dir, args.snapshot_dir, output_dir=args.output
+        )
+        print(json.dumps(report["summary"], sort_keys=True))
     elif args.command == "backfill-kickoff-time":
         from .csv_store import CsvStore
         from .kickoff_time_backfill import backfill_kickoff_times, write_backfill_report
