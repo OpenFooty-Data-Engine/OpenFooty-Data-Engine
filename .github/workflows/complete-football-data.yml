@@ -14,6 +14,10 @@ on:
         description: Maximum queue items to match against the source index (0 = all)
         required: false
         default: "0"
+      max_per_field:
+        description: Maximum queue items from any one field in this run (0 = no cap)
+        required: false
+        default: "100"
       max_requests:
         description: Maximum investigation requests in this run
         required: false
@@ -384,6 +388,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
           COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}
+          COMPLETION_MAX_PER_FIELD: ${{ github.event.inputs.max_per_field || '100' }}
           COMPLETION_MAX_REQUESTS: ${{ github.event.inputs.max_requests || '1200' }}
           COMPLETION_MAX_TOKENS: ${{ github.event.inputs.max_tokens || '2000000' }}
         run: |
@@ -398,10 +403,14 @@ jobs:
           from openfooty_agents.providers.completion_route import build_evidence_investigator
           from openfooty_agents.providers.gemini_model_router import QuotaLedger
           from openfooty_agents.providers.investigation_budget import InvestigationBudget
+          from openfooty.completion_queue_selection import select_queue_items
 
           queue = json.loads(Path(os.environ["QUEUE_PATH"]).read_text(encoding="utf-8"))
           limit = int(os.environ.get("COMPLETION_MAX_ITEMS", "600"))
-          items = list(queue.get("items", []))[:limit]
+          per_field = int(os.environ.get("COMPLETION_MAX_PER_FIELD", "100"))
+          items = select_queue_items(
+              queue.get("items", []), limit=limit, max_per_field=per_field
+          )
           config_path = Path("config/completion_evidence_hosts.json")
           config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
           budget = InvestigationBudget(
