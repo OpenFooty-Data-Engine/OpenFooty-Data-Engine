@@ -1,0 +1,51 @@
+name: API-Football technical probe
+
+on:
+  push:
+    paths:
+      - .github/workflows/api-football-technical-probe.yml
+      - scripts/probe_api_football.py
+  workflow_dispatch:
+    inputs:
+      probe_date:
+        description: UTC date of completed fixtures to inspect
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe account, fixtures, statistics and lineups
+        env:
+          PYTHONPATH: src
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
+          PROBE_DATE: ${{ inputs.probe_date }}
+        run: |
+          args=()
+          if [ -n "$PROBE_DATE" ]; then
+            args+=(--date "$PROBE_DATE")
+          fi
+          python scripts/probe_api_football.py "${args[@]}" \
+            --output-dir artifacts/api-football-probe
+
+      - name: Upload sanitized probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-football-technical-probe-${{ github.run_id }}
+          path: artifacts/api-football-probe/
+          if-no-files-found: warn
+          retention-days: 30
