@@ -1,0 +1,85 @@
+name: Collect Highlightly match data
+
+on:
+  schedule:
+    # Daily after the previous UTC match day has settled.
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: Comma-separated UTC dates; empty means yesterday
+        required: false
+        default: ""
+      max_requests:
+        description: Request cap (1-45)
+        required: false
+        default: "45"
+      max_matches:
+        description: Maximum completed matches to enrich (1-12)
+        required: false
+        default: "12"
+      max_standings:
+        description: Maximum league tables to fetch (0-5)
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: highlightly-match-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install engine
+        run: python -m pip install -e .
+
+      - name: Collect bounded Highlightly fixtures, statistics, lineups and standings
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+          INPUT_DATES: ${{ inputs.dates }}
+          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '45' }}
+          INPUT_MAX_MATCHES: ${{ inputs.max_matches || '12' }}
+          INPUT_MAX_STANDINGS: ${{ inputs.max_standings || '5' }}
+        run: |
+          args=(
+            --output-dir data/quarantine/highlightly
+            --max-requests "$INPUT_MAX_REQUESTS"
+            --max-matches "$INPUT_MAX_MATCHES"
+            --max-standings "$INPUT_MAX_STANDINGS"
+          )
+          if [ -n "$INPUT_DATES" ]; then
+            args+=(--dates "$INPUT_DATES")
+          fi
+          python -m openfooty.adapters.highlightly "${args[@]}"
+
+      - name: Publish collection summary
+        if: always()
+        run: |
+          if [ -s data/quarantine/highlightly/report.md ]; then
+            cat data/quarantine/highlightly/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No Highlightly report was produced; inspect the collection logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload normalized records and raw response hashes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: highlightly-match-data-${{ github.run_id }}
+          path: data/quarantine/highlightly/
+          if-no-files-found: warn
+          retention-days: 90

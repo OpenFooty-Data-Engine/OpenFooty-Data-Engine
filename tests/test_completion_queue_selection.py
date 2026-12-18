@@ -32,3 +32,9 @@ def test_selection_keeps_field_priority_order():
     assert [item["field_name"] for item in selected] == [
         "kickoff_time_local", "kickoff_time_local", "status", "status", "venue", "venue"
     ]
+
+
+def test_offset_rotates_the_starting_point():
+    items = [{"entity_key": str(index), "field_name": "venue"} for index in range(6)]
+    selected = select_queue_items(items, limit=3, offset=4)
+    assert [item["entity_key"] for item in selected] == ["4", "5", "0"]

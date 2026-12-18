@@ -16,10 +16,16 @@ def _store(tmp_path) -> CsvStore:
         "season_name": "2026-27",
         "is_current": "true",
     }])
+    store.write("teams", [
+        {"team_id": "home", "name": "Home FC"},
+        {"team_id": "away", "name": "Away FC"},
+    ])
     store.write("fixtures", [{
         "fixture_id": "f1",
         "competition_id": "eng-pl",
         "season_id": "eng-pl:2026-27",
+        "home_team_id": "home",
+        "away_team_id": "away",
         "kickoff_date": "2026-12-20",
         "kickoff_time_local": "15:00",
         "kickoff_timezone": "",
@@ -317,3 +323,39 @@ def test_future_fixtures_are_ordered_before_past_fixtures(tmp_path):
         item["entity_key"] for item in queue["items"] if item["dataset"] == "fixtures"
     ]
     assert fixture_order.index("future") < fixture_order.index("past")
+
+
+def test_unresolved_identity_is_explicitly_blocked_from_model_investigation(tmp_path):
+    store = _store(tmp_path)
+    teams = store.read("teams")
+    teams[0]["name"] = ""
+    store.write("teams", teams)
+
+    queue = build_completion_queue(store, generated_at_utc="2026-12-13T00:00:00Z")
+    items = _items(queue)
+    venue = items[("fixtures", "f1", "venue")]
+    assert venue["abstain_reason"] == "BLOCKED_IDENTITY_UNRESOLVED"
+    assert queue["summary"]["by_abstain_reason"] == {"BLOCKED_IDENTITY_UNRESOLVED": len(queue["items"])}
+
+
+def test_provider_team_suffix_variants_map_to_canonical_fixture(tmp_path):
+    store = _store(tmp_path)
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-12-13T00:00:00Z",
+        observations=[{
+            "source_id": "highlightly",
+            "source_record_id": "provider-1",
+            "competition_id": "eng-pl",
+            "home_team": "Home",
+            "away_team": "Away",
+            "kickoff_date": "2026-12-20",
+            "venue": "Provider Stadium",
+            "source_url": "https://example.test/match/1",
+            "retrieved_at_utc": "2026-12-13T00:00:00Z",
+        }],
+    )
+    venue = _items(queue)[("fixtures", "f1", "venue")]
+    assert venue["state"] == "MISSING"
+    assert venue["observed_values"] == ["Provider Stadium"]
+    assert venue["observations"][0]["source_id"] == "highlightly"

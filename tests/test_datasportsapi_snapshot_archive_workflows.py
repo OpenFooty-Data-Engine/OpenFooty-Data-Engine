@@ -7,7 +7,8 @@ def test_datasportsapi_snapshot_workflows_archive_append_only_without_push_trigg
     statistics = (root / ".github/workflows/collect-datasportsapi-fixture-statistics.yml").read_text()
     for workflow in (feature, statistics):
         assert "workflow_dispatch:" in workflow
-        assert "schedule:" in workflow
+        assert "schedule:" not in workflow
+        assert "Retired: DataSportsAPI free trial ended with HTTP 402" in workflow
         assert "contents: write" in workflow
         assert "datasportsapi-feature-snapshot-archive" in workflow
         assert "git worktree add" in workflow

@@ -24,7 +24,7 @@ jobs:
       - name: Archive today's fixtures and injury/suspension entries
         env:
           PYTHONPATH: src
-          APISPORTS_API_KEY: ${{ secrets.APISPORTS_API_KEY || secrets.APIFOOTBALL_KEY }}
+          APISPORTS_API_KEY: ${{ secrets.APISPORTS_API_KEY || secrets.API_FOOTBALL_API_KEY }}
         run: |
           python scripts/archive_team_news.py \
             --output-dir artifacts/team-news \

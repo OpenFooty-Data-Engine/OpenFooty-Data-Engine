@@ -1,8 +1,7 @@
 name: Collect DataSportsAPI fixture statistics snapshots
 
 on:
-  schedule:
-    - cron: "30 4 * * *"
+  # Retired: DataSportsAPI free trial ended with HTTP 402. Manual only.
   workflow_dispatch:
 
 permissions:
@@ -121,6 +120,9 @@ jobs:
           report = json.loads(path.read_text(encoding="utf-8"))
           status = str(report.get("status") or "")
           stop_reason = str(report.get("stop_reason") or "")
+          if status in {"SKIPPED_PROVIDER_POLICY_BLOCKED", "SKIPPED_PROVIDER_RETIRED"}:
+              print(f"::notice::{status}: {stop_reason}; provider is retired and no request was made.")
+              raise SystemExit(0)
           blocked = (
               status.startswith("SKIPPED_PROVIDER")
               or status.startswith("SKIPPED_SECRET")

@@ -11,11 +11,21 @@ def select_queue_items(
     *,
     limit: int,
     max_per_field: int = 0,
+    offset: int = 0,
 ) -> list[Mapping[str, Any]]:
-    """Keep queue priority order while capping how many items one field consumes."""
+    """Keep queue priority order while capping how many items one field consumes.
+
+    ``offset`` rotates the starting point so a provider quota that stops a batch
+    early does not starve later queue regions across runs.
+    """
     if limit < 1:
         raise ValueError("limit must be positive")
+    if offset < 0:
+        raise ValueError("offset must be non-negative")
     ordered = list(items)
+    if ordered and offset:
+        start = offset % len(ordered)
+        ordered = ordered[start:] + ordered[:start]
     if max_per_field < 1:
         return ordered[:limit]
 

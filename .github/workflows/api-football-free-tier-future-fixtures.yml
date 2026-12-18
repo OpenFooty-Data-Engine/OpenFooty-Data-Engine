@@ -22,7 +22,7 @@ jobs:
       - name: Collect seven-day UTC fixture window
         env:
           PYTHONPATH: src
-          APISPORTS_API_KEY: ${{ secrets.APISPORTS_API_KEY }}
+          APISPORTS_API_KEY: ${{ secrets.APISPORTS_API_KEY || secrets.API_FOOTBALL_API_KEY }}
         run: |
           python scripts/collect_api_football_future_fixtures.py \
             --days 7 \

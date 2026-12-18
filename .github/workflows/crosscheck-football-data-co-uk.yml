@@ -1,0 +1,88 @@
+name: Cross-check football-data.co.uk results
+
+on:
+  schedule:
+    - cron: "15 8 * * 0"
+  workflow_dispatch:
+    inputs:
+      max_leagues:
+        description: Maximum leagues to cross-check (1-8)
+        required: false
+        default: "8"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: football-data-co-uk-crosscheck
+  cancel-in-progress: false
+
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install engine
+        run: python -m pip install -e .
+
+      - name: Download the latest canonical snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          run_id="$(gh run list --workflow complete-football-data.yml --branch main --status success --limit 10 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "::error::No successful completion run is available for the cross-check."
+            exit 1
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("openfooty-csv-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "::error::Completion run $run_id has no openfooty-csv artifact."
+            exit 1
+          fi
+          mkdir -p canonical-input
+          gh run download "$run_id" --name "$artifact" --dir canonical-input
+          DATA_DIR="$(find canonical-input -name fixtures.csv -printf '%h\n' 2>/dev/null | head -1)"
+          if [ -z "$DATA_DIR" ]; then
+            echo "::error::Downloaded artifact has no fixtures.csv."
+            exit 1
+          fi
+          echo "Canonical data directory: $DATA_DIR"
+
+      - name: Run bounded result cross-check
+        env:
+          INPUT_MAX_LEAGUES: ${{ inputs.max_leagues || '8' }}
+        run: |
+          DATA_DIR="$(find canonical-input -name fixtures.csv -printf '%h\n' 2>/dev/null | head -1)"
+          python -m openfooty.football_data_co_uk_crosscheck \
+            --data-dir "$DATA_DIR" \
+            --output-dir data/crosscheck/football-data-co-uk \
+            --max-leagues "$INPUT_MAX_LEAGUES"
+
+      - name: Publish cross-check summary
+        if: always()
+        run: |
+          if [ -s data/crosscheck/football-data-co-uk/football_data_co_uk_crosscheck.md ]; then
+            cat data/crosscheck/football-data-co-uk/football_data_co_uk_crosscheck.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No cross-check report was produced; inspect the logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload cross-check evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-data-co-uk-crosscheck-${{ github.run_id }}
+          path: data/crosscheck/football-data-co-uk/
+          if-no-files-found: warn
+          retention-days: 90
