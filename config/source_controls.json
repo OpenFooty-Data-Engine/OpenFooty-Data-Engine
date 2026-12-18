@@ -2047,7 +2047,7 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
-      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures APISPORTS_API_KEY in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests.",
+      "notes": "Engine API-Football v3 adapter and seven-day quarantine collector implemented. Live calls remain disabled until the owner enables the source switch and configures API_FOOTBALL_API_KEY (or APISPORTS_API_KEY) in GitHub Actions. Free plan only: 100 requests/day and 10 requests/minute; each future-fixture run is capped at seven date requests.",
       "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false
