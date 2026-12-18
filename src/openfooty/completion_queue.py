@@ -691,6 +691,19 @@ def build_completion_queue(
     )
     mapped_external = _dedupe_mapped_observations(mapped_external)
 
+    canonical_result_count = len(results)
+    result_fixture_ids = {_clean(row.get("fixture_id")) for row in results}
+    observed_result_fixture_ids = {
+        fixture_id
+        for (fixture_id, dataset, field_name) in external_values
+        if dataset == "results" and field_name in RESULT_FIELDS
+    } - result_fixture_ids
+    if observed_result_fixture_ids:
+        results.extend(
+            {"fixture_id": fixture_id}
+            for fixture_id in sorted(observed_result_fixture_ids)
+        )
+
     canonical_observations: list[dict[str, str]] = []
     for dataset, rows, fields in (
         ("fixtures", fixtures, FIXTURE_FIELDS),
@@ -848,7 +861,7 @@ def build_completion_queue(
             "by_abstain_reason": dict(sorted(abstain_reasons.items())),
             "by_inference_warning": dict(sorted(inference_warnings.items())),
             "current_season_fixtures": len(fixtures),
-            "current_season_results": len(results),
+            "current_season_results": canonical_result_count,
             "ledger_observation_inputs": len(ledger_observations),
             "external_observation_inputs": len(external_observations),
             "external_observation_match": dict(sorted(external_stats.items())),
