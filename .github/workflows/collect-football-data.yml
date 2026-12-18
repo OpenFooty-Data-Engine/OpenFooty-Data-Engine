@@ -58,6 +58,34 @@ jobs:
             openfootball-fixture-state-
       - name: Install engine
         run: python -m pip install -e .
+      - name: Restore latest evidence-gated completion snapshot
+        id: completion_seed
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          run_id="$(gh run list --workflow complete-football-data.yml --branch main --status success --limit 10 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful completion run is available; starting from the source snapshot."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("openfooty-csv-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No openfooty-csv artifact on completion run $run_id."
+            exit 0
+          fi
+          mkdir -p completion-seed
+          gh run download "$run_id" --name "$artifact" --dir completion-seed
+          DATA_DIR="$(find completion-seed -name fixtures.csv -printf '%h\n' 2>/dev/null | head -1)"
+          if [ -z "$DATA_DIR" ]; then
+            echo "Completion artifact has no canonical fixtures.csv."
+            exit 0
+          fi
+          mkdir -p data/processed
+          cp "$DATA_DIR"/*.csv data/processed/
+          echo "seeded=true" >> "$GITHUB_OUTPUT"
+          echo "Restored $artifact from completion run $run_id as the collection base."
       - name: Enforce OpenFootball source switch
         id: openfootball_gate
         run: |
