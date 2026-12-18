@@ -64,6 +64,13 @@ STATISTICS_FIELDS = {
     "match_statistics",
 }
 AVAILABILITY_FIELDS = {"availability_status", "player_status", "lineup", "injury", "suspension"}
+RESULT_FIELDS = {
+    "home_score",
+    "away_score",
+    "half_time_home_score",
+    "half_time_away_score",
+    "result_status",
+}
 TACTICAL_FIELDS = {
     "tactical_assessment",
     "playing_style",
@@ -104,6 +111,8 @@ def category_for(field_name: str) -> str:
         return "identity"
     if field_name in SCHEDULE_FIELDS:
         return "schedule"
+    if field_name in RESULT_FIELDS:
+        return "result"
     if field_name in STANDINGS_FIELDS:
         return "standings"
     if field_name in STATISTICS_FIELDS:
@@ -169,6 +178,8 @@ def assess_completion_promotion(
     elif category == "schedule":
         if field_name in TIMEZONE_FIELDS:
             checks["timezone_source"] = bool(_text(candidate.get("timezone_source")))
+    elif category == "result":
+        checks["result_evidence"] = bool(_text(candidate.get("quoted_evidence")))
     elif category == "standings":
         checks["as_of_lineage"] = bool(_text(candidate.get("as_of_utc"))) and _before(
             candidate.get("as_of_utc"), cutoff, "as_of_utc"
