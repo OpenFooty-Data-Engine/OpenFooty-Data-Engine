@@ -253,6 +253,34 @@ def test_backfill_corrects_date_when_two_grounded_sources_agree(tmp_path):
     assert report["filled"][0]["date_correction_basis"] == "two_sources"
 
 
+def test_backfill_corrects_date_even_when_local_clock_already_exists(tmp_path):
+    store = _store(tmp_path, local="15:00")
+    _observation(
+        store, source_id="goal-api", kickoff_utc="2026-12-19T19:00:00Z", kickoff_date="2026-12-19"
+    )
+    _observation(
+        store,
+        source_id="football-data-org",
+        kickoff_utc="2026-12-19T19:00:00Z",
+        kickoff_date="2026-12-19",
+        source_url="https://api.football-data.org/v4/matches",
+    )
+
+    report = backfill_kickoff_times(
+        store,
+        aliases_path=_aliases(tmp_path),
+        adjudicate_date_conflicts=True,
+    )
+
+    fixture = store.read("fixtures")[0]
+    assert report["summary"]["date_corrected"] == 1
+    assert report["summary"]["filled"] == 1
+    assert report["summary"]["local_corrected"] == 1
+    assert fixture["kickoff_date"] == "2026-12-19"
+    assert fixture["kickoff_time_local"] == "20:00"
+    assert report["filled"][0]["previous_kickoff_time_local"] == "15:00"
+
+
 def test_backfill_rejects_single_source_date_correction_by_default(tmp_path):
     store = _store(tmp_path)
     _observation(store, kickoff_utc="2026-12-19T19:00:00Z", kickoff_date="2026-12-19")
