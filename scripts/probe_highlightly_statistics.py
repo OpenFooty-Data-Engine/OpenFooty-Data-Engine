@@ -45,26 +45,51 @@ def _json(body: bytes) -> Any:
         return None
 
 
+def _team_summary(team: dict[str, Any]) -> dict[str, Any]:
+    statistics = team.get("statistics")
+    rows = statistics if isinstance(statistics, list) else []
+    return {
+        "team_id": (team.get("team") or {}).get("id"),
+        "team_name": (team.get("team") or {}).get("name"),
+        "statistic_count": len(rows),
+        "statistic_names": sorted({
+            str(row.get("displayName") or "")
+            for row in rows
+            if isinstance(row, dict) and row.get("displayName")
+        }),
+    }
+
+
+def _lineup_summary(team: dict[str, Any]) -> dict[str, Any]:
+    initial = team.get("initialLineup")
+    substitutes = team.get("substitutes")
+    return {
+        "team_id": team.get("id"),
+        "team_name": team.get("name"),
+        "formation": team.get("formation"),
+        "initial_lineup_count": sum(len(row) for row in initial if isinstance(row, list)) if isinstance(initial, list) else 0,
+        "substitute_count": len(substitutes) if isinstance(substitutes, list) else 0,
+        "player_fields": sorted({key for row in (substitutes or []) if isinstance(row, dict) for key in row}),
+    }
+
+
 def probe_match(match_id: str, api_key: str) -> dict[str, Any]:
     status, body = _get(f"/statistics/{match_id}", api_key)
     payload = _json(body) if status == 200 else None
     teams: list[dict[str, Any]] = []
     if isinstance(payload, list):
-        for team in payload:
-            if not isinstance(team, dict):
-                continue
-            statistics = team.get("statistics")
-            rows = statistics if isinstance(statistics, list) else []
-            teams.append({
-                "team_id": (team.get("team") or {}).get("id"),
-                "team_name": (team.get("team") or {}).get("name"),
-                "statistic_count": len(rows),
-                "statistic_names": sorted({
-                    str(row.get("displayName") or "")
-                    for row in rows
-                    if isinstance(row, dict) and row.get("displayName")
-                }),
-            })
+        teams = [_team_summary(team) for team in payload if isinstance(team, dict)]
+
+    lineup_status, lineup_body = _get(f"/lineups/{match_id}", api_key)
+    lineup_payload = _json(lineup_body) if lineup_status == 200 else None
+    lineups: dict[str, Any] = {}
+    if isinstance(lineup_payload, dict):
+        lineups = {
+            side: _lineup_summary(lineup_payload[side])
+            for side in ("homeTeam", "awayTeam")
+            if isinstance(lineup_payload.get(side), dict)
+        }
+
     return {
         "match_id": match_id,
         "http_status": status,
@@ -73,6 +98,11 @@ def probe_match(match_id: str, api_key: str) -> dict[str, Any]:
         "team_count": len(teams),
         "teams": teams,
         "plan_message": payload if status != 200 else None,
+        "lineups_http_status": lineup_status,
+        "lineups_bytes": len(lineup_body),
+        "lineups_sha256": hashlib.sha256(lineup_body).hexdigest(),
+        "lineups": lineups,
+        "lineups_message": lineup_payload if lineup_status != 200 else None,
     }
 
 
@@ -116,6 +146,15 @@ def main() -> int:
                 "bytes": row["bytes"],
                 "team_count": row["team_count"],
                 "statistic_counts": [team["statistic_count"] for team in row["teams"]],
+                "lineups_http_status": row["lineups_http_status"],
+                "lineups": {
+                    side: {
+                        "formation": value["formation"],
+                        "initial_lineup_count": value["initial_lineup_count"],
+                        "substitute_count": value["substitute_count"],
+                    }
+                    for side, value in row["lineups"].items()
+                },
             }
             for row in report["results"]
         ],
