@@ -385,6 +385,7 @@ def test_highlightly_collector_uses_bounded_target_requests(tmp_path):
         max_requests=10,
         max_matches=2,
         max_standings=2,
+        competitions=["eng-premier-league"],
         api_key="test-key",
         opener=opener,
         sleeper=lambda _seconds: None,
@@ -399,3 +400,110 @@ def test_highlightly_collector_uses_bounded_target_requests(tmp_path):
     assert report["fixtures_by_competition"] == {COMPETITION_ID: 1}
     assert (tmp_path / "quarantine" / "fixtures.json").is_file()
     assert (tmp_path / "quarantine" / "raw").is_dir()
+
+
+class _FakeResponse:
+    def __init__(self, payload: dict):
+        self.status = 200
+        self.headers = {}
+        self._body = json.dumps(payload).encode("utf-8")
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def test_highlightly_collector_filters_by_league_id_and_stays_within_budget(tmp_path):
+    from urllib.parse import parse_qs, urlparse
+
+    from openfooty.adapters.highlightly import collect_highlightly
+
+    calls: list[str] = []
+
+    def opener(request, timeout):
+        url = request.full_url
+        calls.append(url)
+        query = parse_qs(urlparse(url).query)
+        if url.startswith("https://soccer.highlightly.net/matches"):
+            assert query["leagueId"] == ["33973"]
+            return _FakeResponse({
+                "data": [{
+                    "id": 100,
+                    "date": "2026-12-12T15:00:00.000Z",
+                    "country": {"name": "England"},
+                    "state": {"description": "Finished", "score": {"current": "2 - 1"}},
+                    "homeTeam": {"id": 10, "name": "Arsenal"},
+                    "awayTeam": {"id": 20, "name": "Chelsea"},
+                    "league": {"id": 33973, "name": "Premier League", "season": 2026},
+                }],
+                "pagination": {"totalCount": 1, "limit": 100, "offset": 0},
+            })
+        if url.endswith("/statistics/100"):
+            return _FakeResponse([
+                {"team": {"id": 10, "name": "Arsenal"}, "statistics": [
+                    {"displayName": "Possession", "value": "55%"},
+                ]},
+                {"team": {"id": 20, "name": "Chelsea"}, "statistics": [
+                    {"displayName": "Possession", "value": "45%"},
+                ]},
+            ])
+        if url.endswith("/lineups/100"):
+            starters = [
+                {"id": f"p{index}", "name": f"Player {index}", "number": index, "position": "D"}
+                for index in range(11)
+            ]
+            return _FakeResponse({
+                "homeTeam": {"id": 10, "name": "Arsenal", "initialLineup": [starters], "substitutes": []},
+                "awayTeam": {"id": 20, "name": "Chelsea", "initialLineup": [starters], "substitutes": []},
+            })
+        raise AssertionError(f"unexpected URL: {url}")
+
+    report = collect_highlightly(
+        tmp_path / "highlightly",
+        dates=["2026-12-12"],
+        max_requests=3,
+        max_matches=1,
+        max_standings=0,
+        competitions=["eng-premier-league"],
+        api_key="test-key",
+        opener=opener,
+        sleeper=lambda _: None,
+    )
+
+    assert report["status"] == "COMPLETED"
+    assert report["competition_selection"] == "REQUESTED"
+    assert report["competitions_requested"] == ["eng-premier-league"]
+    assert report["fixture_observation_count"] == 1
+    assert report["statistics_responses"] == 1
+    assert report["lineup_responses"] == 1
+    assert report["requests_attempted"] == 3
+    assert all("leagueId=33973" in call for call in calls if "/matches?" in call)
+
+
+def test_highlightly_competition_rotation_is_deterministic_and_bounded():
+    from openfooty.adapters.highlightly import _select_competitions
+    from openfooty.free_tier_provider_qualification import load_target_definitions
+
+    targets = load_target_definitions()
+    first = _select_competitions(
+        targets, requested=None, run_date="2026-12-18", max_competitions=5
+    )
+    second = _select_competitions(
+        targets, requested=None, run_date="2026-12-18", max_competitions=5
+    )
+    next_day = _select_competitions(
+        targets, requested=None, run_date="2026-12-19", max_competitions=5
+    )
+
+    assert [item["competition_id"] for item in first] == [
+        item["competition_id"] for item in second
+    ]
+    assert len(first) == 5
+    assert [item["competition_id"] for item in first] != [
+        item["competition_id"] for item in next_day
+    ]

@@ -60,7 +60,16 @@ def load_target_definitions():
     path = Path(__file__).resolve().parents[2] / "config" / "target_competitions.toml"
     with path.open("rb") as handle:
         rows = tomllib.load(handle).get("competitions", [])
-    return [{"name": str(row["name"]), "region": str(row["region"])} for row in rows]
+    return [
+        {
+            "name": str(row["name"]),
+            "region": str(row["region"]),
+            "competition_id": str(row.get("competition_id", "")),
+            "aliases": [str(item) for item in row.get("aliases", [])],
+            "region_aliases": [str(item) for item in row.get("region_aliases", [])],
+        }
+        for row in rows
+    ]
 
 
 def load_targets():
@@ -94,8 +103,11 @@ def target_for_competition(
     if alias:
         key = name_key(alias)
     for item in definitions:
-        if (name_key(item["name"]) == key and item.get("region")
-                and name_key(item["region"]) == country_key):
+        names = {name_key(item["name"])}
+        names.update(name_key(alias) for alias in item.get("aliases", []))
+        regions = {name_key(item.get("region"))}
+        regions.update(name_key(alias) for alias in item.get("region_aliases", []))
+        if key in names and country_key in regions:
             return item["name"]
     return None
 

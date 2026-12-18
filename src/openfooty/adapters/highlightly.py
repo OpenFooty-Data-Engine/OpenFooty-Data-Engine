@@ -38,10 +38,29 @@ PARSER_VERSION = "highlightly-quarantine-v1"
 MAX_REQUESTS = 45
 MAX_MATCHES = 12
 MAX_STANDINGS = 5
+MAX_COMPETITIONS = 20
+DEFAULT_COMPETITIONS_PER_RUN = 5
 REQUEST_GAP_SECONDS = 1.0
 TIMEOUT_SECONDS = 30
 USER_AGENT = "OpenFooty-Data-Engine/0.1 Highlightly quarantine collector"
 COMPLETED_STATUSES = {"finished", "completed", "full time", "ft", "final"}
+# Verified against Highlightly match payloads. A missing ID falls back to a
+# league-name query, which costs the same one request per competition.
+HIGHLIGHTLY_LEAGUE_IDS = {
+    "eng-premier-league": "33973",
+    "eng-championship": "34824",
+    "esp-la-liga": "119924",
+    "esp-segunda-division": "120775",
+    "de-bundesliga": "67162",
+    "de-2-bundesliga": "68013",
+    "it-serie-a": "115669",
+    "it-serie-b": "116520",
+    "fr-ligue-1": "52695",
+    "fr-ligue-2": "53546",
+    "nl-eredivisie": "75672",
+    "pt-primeira-liga": "80778",
+    "sco-premiership": "153113",
+}
 
 
 class HighlightlyCollectionError(RuntimeError):
@@ -247,11 +266,16 @@ def _fixture_records(
     source_url: str,
     retrieved_at_utc: str,
     source_sha256: str,
+    competition_id_override: str = "",
+    expected_league_id: str = "",
 ) -> list[dict[str, Any]]:
     records = []
     for row in rows:
+        league = row.get("league") if isinstance(row.get("league"), dict) else {}
+        if expected_league_id and _clean(league.get("id")) != expected_league_id:
+            continue
         normalized = normalize_fixture("highlightly", row)
-        competition_id = target_competition_id(row, targets, target_ids)
+        competition_id = competition_id_override or target_competition_id(row, targets, target_ids)
         if not competition_id:
             continue
         kickoff = _clean(normalized.get("kickoff_utc"))
@@ -451,6 +475,33 @@ def _standings_record(
     }
 
 
+def _select_competitions(
+    targets: list[dict[str, Any]],
+    *,
+    requested: list[str] | None,
+    run_date: str,
+    max_competitions: int,
+) -> list[dict[str, Any]]:
+    by_id = {
+        _clean(item.get("competition_id")): item
+        for item in targets
+        if _clean(item.get("competition_id"))
+    }
+    if requested:
+        unknown = sorted(set(requested) - set(by_id))
+        if unknown:
+            raise ValueError(f"Unknown target competitions: {', '.join(unknown)}")
+        selected = [by_id[item] for item in requested]
+    else:
+        selected = sorted(
+            by_id.values(),
+            key=lambda item: hashlib.sha256(
+                f"{run_date}:{item['competition_id']}".encode("utf-8")
+            ).hexdigest(),
+        )
+    return selected[:max_competitions] if max_competitions else selected
+
+
 def collect_highlightly(
     output_dir: str | Path,
     *,
@@ -458,6 +509,8 @@ def collect_highlightly(
     max_requests: int = MAX_REQUESTS,
     max_matches: int = MAX_MATCHES,
     max_standings: int = MAX_STANDINGS,
+    max_competitions: int = DEFAULT_COMPETITIONS_PER_RUN,
+    competitions: list[str] | None = None,
     api_key: str | None = None,
     opener: Callable[..., Any] = urllib.request.urlopen,
     sleeper: Callable[[float], None] = time.sleep,
@@ -470,6 +523,8 @@ def collect_highlightly(
         raise ValueError(f"max_matches must be between 1 and {MAX_MATCHES}")
     if max_standings < 0 or max_standings > MAX_STANDINGS:
         raise ValueError(f"max_standings must be between 0 and {MAX_STANDINGS}")
+    if max_competitions < 0 or max_competitions > MAX_COMPETITIONS:
+        raise ValueError(f"max_competitions must be between 0 and {MAX_COMPETITIONS}")
     source_control.require_source_operation(
         SOURCE_ID, "quarantine_collection", path=control_path
     )
@@ -485,32 +540,53 @@ def collect_highlightly(
     client = Client(output, key, max_requests, opener=opener, sleeper=sleeper)
     targets = load_target_definitions()
     target_ids = load_target_competition_ids(target_path)
+    selected_targets = _select_competitions(
+        targets,
+        requested=competitions,
+        run_date=requested_dates[0],
+        max_competitions=max_competitions,
+    )
     fixtures: list[dict[str, Any]] = []
     errors: list[str] = []
 
     for day in requested_dates:
-        offset = 0
-        while True:
-            result = client.get("matches", "/matches", {"date": day, "limit": 100, "offset": offset})
-            if result is None:
+        for target in selected_targets:
+            if client.stop_reason:
                 break
-            payload = result["payload"]
-            rows = payload.get("data") if isinstance(payload, dict) else None
-            if not isinstance(rows, list) or not rows:
-                break
-            fixtures.extend(_fixture_records(
-                [row for row in rows if isinstance(row, dict)],
-                targets=targets,
-                target_ids=target_ids,
-                source_url=result["url"],
-                retrieved_at_utc=result["retrieved_at_utc"],
-                source_sha256=result["sha256"],
-            ))
-            pagination = payload.get("pagination") if isinstance(payload, dict) else {}
-            total = int((pagination or {}).get("totalCount") or 0)
-            offset += len(rows)
-            if offset >= total:
-                break
+            competition_id = target["competition_id"]
+            league_id = HIGHLIGHTLY_LEAGUE_IDS.get(competition_id, "")
+            params: dict[str, Any] = {"date": day, "limit": 100, "offset": 0}
+            if league_id:
+                params["leagueId"] = league_id
+            else:
+                params["leagueName"] = target["name"]
+            offset = 0
+            while True:
+                params["offset"] = offset
+                result = client.get("matches", "/matches", params)
+                if result is None:
+                    break
+                payload = result["payload"]
+                rows = payload.get("data") if isinstance(payload, dict) else None
+                if not isinstance(rows, list) or not rows:
+                    break
+                fixtures.extend(_fixture_records(
+                    [row for row in rows if isinstance(row, dict)],
+                    targets=targets,
+                    target_ids=target_ids,
+                    source_url=result["url"],
+                    retrieved_at_utc=result["retrieved_at_utc"],
+                    source_sha256=result["sha256"],
+                    competition_id_override=competition_id,
+                    expected_league_id=league_id,
+                ))
+                pagination = payload.get("pagination") if isinstance(payload, dict) else {}
+                total = int((pagination or {}).get("totalCount") or 0)
+                offset += len(rows)
+                if offset >= total:
+                    break
+        if client.stop_reason:
+            break
 
     deduped = {row["provider_event_id"]: row for row in fixtures}
     fixtures = list(deduped.values())
@@ -586,6 +662,8 @@ def collect_highlightly(
         "source_id": SOURCE_ID,
         "status": "COMPLETED" if not client.stop_reason and not errors else "COMPLETED_WITH_GAPS",
         "dates_requested": requested_dates,
+        "competition_selection": "REQUESTED" if competitions else "ROTATED",
+        "competitions_requested": [item["competition_id"] for item in selected_targets],
         "request_budget": max_requests,
         "requests_attempted": client.requests,
         "stop_reason": client.stop_reason,
@@ -642,14 +720,28 @@ def main() -> int:
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS)
     parser.add_argument("--max-matches", type=int, default=MAX_MATCHES)
     parser.add_argument("--max-standings", type=int, default=MAX_STANDINGS)
+    parser.add_argument(
+        "--max-competitions",
+        type=int,
+        default=DEFAULT_COMPETITIONS_PER_RUN,
+        help="Competitions per run (0 = all); rotated deterministically by date",
+    )
+    parser.add_argument(
+        "--competitions",
+        default="",
+        help="Comma-separated target competition IDs; overrides rotation",
+    )
     args = parser.parse_args()
     dates = [item.strip() for item in args.dates.split(",") if item.strip()]
+    competitions = [item.strip() for item in args.competitions.split(",") if item.strip()]
     report = collect_highlightly(
         args.output_dir,
         dates=dates or None,
         max_requests=args.max_requests,
         max_matches=args.max_matches,
         max_standings=args.max_standings,
+        max_competitions=args.max_competitions,
+        competitions=competitions or None,
     )
     print(json.dumps({
         "status": report["status"],

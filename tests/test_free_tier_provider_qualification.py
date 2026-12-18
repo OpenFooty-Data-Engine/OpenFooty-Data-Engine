@@ -26,6 +26,8 @@ def test_target_mapping_requires_competition_region_for_ambiguous_names():
     assert target_for_competition("Premier League", TARGETS, country="Libya") is None
     assert target_for_competition("LaLiga 2", TARGETS, country="Spain") == "Segunda División"
     assert target_for_competition("UEFA Europa Conference League", TARGETS, country="Europe") == "UEFA Conference League"
+    assert target_for_competition("UEFA Champions League", TARGETS, country="World") == "UEFA Champions League"
+    assert target_for_competition("World Cup", TARGETS, country="World") == "FIFA World Cup"
     assert target_for_competition("Premier League 2", TARGETS, country="England") is None
 
 
