@@ -106,12 +106,40 @@ def probe_match(match_id: str, api_key: str) -> dict[str, Any]:
     }
 
 
+def probe_standings(league_id: str, season: str, api_key: str) -> dict[str, Any]:
+    status, body = _get(f"/standings?leagueId={league_id}&season={season}", api_key)
+    payload = _json(body) if status == 200 else None
+    groups = payload.get("groups") if isinstance(payload, dict) else None
+    rows: list[dict[str, Any]] = []
+    if isinstance(groups, list):
+        for group in groups:
+            standings = group.get("standings") if isinstance(group, dict) else None
+            if isinstance(standings, list):
+                rows.extend(row for row in standings if isinstance(row, dict))
+    return {
+        "league_id": league_id,
+        "season": season,
+        "http_status": status,
+        "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(),
+        "group_count": len(groups) if isinstance(groups, list) else 0,
+        "row_count": len(rows),
+        "row_fields": sorted({key for row in rows for key in row}),
+        "message": payload if status != 200 else None,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--match-ids",
         default="1336484370,1319251620,1340541087,1340804897,1330389508",
         help="Comma-separated Highlightly match ids",
+    )
+    parser.add_argument(
+        "--standings-leagues",
+        default="33973:2026,119924:2026,115669:2026",
+        help="Comma-separated leagueId:season pairs for standings",
     )
     parser.add_argument("--output-dir", default="artifacts/highlightly-statistics")
     args = parser.parse_args()
@@ -124,12 +152,22 @@ def main() -> int:
     if not 1 <= len(match_ids) <= 10:
         raise SystemExit("Use between 1 and 10 match ids per probe run.")
 
+    standings_pairs: list[tuple[str, str]] = []
+    for value in args.standings_leagues.split(","):
+        league_id, _, season = value.strip().partition(":")
+        if league_id and season:
+            standings_pairs.append((league_id, season))
+
     report = {
-        "report_version": "highlightly-statistics-probe-v1",
+        "report_version": "highlightly-statistics-probe-v2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "base_url": BASE_URL,
         "requested_match_ids": match_ids,
         "results": [probe_match(match_id, api_key) for match_id in match_ids],
+        "standings": [
+            probe_standings(league_id, season, api_key)
+            for league_id, season in standings_pairs
+        ],
         "raw_payloads_persisted": False,
         "canonical_ingestion": False,
         "prediction_use": False,
@@ -157,6 +195,16 @@ def main() -> int:
                 },
             }
             for row in report["results"]
+        ],
+        "standings": [
+            {
+                "league_id": row["league_id"],
+                "season": row["season"],
+                "http_status": row["http_status"],
+                "group_count": row["group_count"],
+                "row_count": row["row_count"],
+            }
+            for row in report["standings"]
         ],
         "report": str(path),
     }, indent=2))
