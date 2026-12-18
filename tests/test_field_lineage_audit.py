@@ -2,7 +2,7 @@ from pathlib import Path
 
 from openfooty.csv_store import CsvStore
 from openfooty.field_lineage_audit import audit_field_lineage
-from openfooty.field_provenance import field_value_hash
+from openfooty.field_provenance import backfill_field_provenance, field_value_hash
 
 
 def _store(tmp_path: Path, *, with_provenance: bool = True) -> CsvStore:
@@ -129,3 +129,21 @@ def test_legacy_row_provenance_can_omit_record_and_observation_ids(tmp_path):
     report = audit_field_lineage(store)
 
     assert report["summary"]["findings"] == 0
+
+
+def test_legacy_backfill_is_reported_separately_from_verified_lineage(tmp_path):
+    store = _store(tmp_path, with_provenance=False)
+
+    backfill_field_provenance(
+        store,
+        promotion_dir=tmp_path / "promotions",
+        write_legacy=True,
+    )
+    report = audit_field_lineage(store)
+
+    assert report["summary"]["findings"] == 0
+    assert report["summary"]["legacy_fields"] == 6
+    assert report["summary"]["fixtures_fully_traced"] == 1
+    assert report["summary"]["fixtures_fully_verified"] == 0
+    assert report["summary"]["by_authority"] == {"LEGACY": 6}
+    assert all(counts["legacy"] == 1 for counts in report["summary"]["coverage"].values())

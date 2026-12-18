@@ -107,6 +107,31 @@ jobs:
           if [ -s data/feature_snapshots/datasportsapi/squad_change_audit.md ]; then
             cat data/feature_snapshots/datasportsapi/squad_change_audit.md >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Enforce provider outcome visibility
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/feature_snapshots/datasportsapi/report.json")
+          if not path.exists():
+              print("::error::Provider report is missing; collection outcome is unknown.")
+              raise SystemExit(1)
+          report = json.loads(path.read_text(encoding="utf-8"))
+          status = str(report.get("status") or "")
+          stop_reason = str(report.get("stop_reason") or "")
+          blocked = (
+              status.startswith("SKIPPED_PROVIDER")
+              or status.startswith("SKIPPED_SECRET")
+              or status.startswith("PROVIDER_ACCESS")
+              or status.startswith("PROVIDER_DISCOVERY")
+              or status == "BLOCKED_NO_ELIGIBLE_TARGETS"
+          )
+          if blocked:
+              print(f"::error::{status}: {stop_reason}")
+              raise SystemExit(1)
+          print(f"Provider outcome: {status}")
+          PY
       - name: Upload raw responses, hashes and feature snapshots
         if: always()
         uses: actions/upload-artifact@v4

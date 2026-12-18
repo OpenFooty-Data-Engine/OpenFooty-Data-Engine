@@ -193,11 +193,80 @@ def backfill_from_promotion_audits(
     return result
 
 
+LEGACY_FIELDS = ("kickoff_date", "kickoff_time_local", "kickoff_timezone", "status", "venue", "round")
+
+
+def backfill_legacy_field_provenance(
+    rows: Iterable[Mapping[str, Any]],
+    fixtures: Iterable[Mapping[str, Any]],
+    *,
+    fields: Iterable[str] = LEGACY_FIELDS,
+) -> tuple[list[dict[str, str]], dict[str, int]]:
+    """Attach row-level source lineage to fields without field-specific evidence.
+
+    The resulting rows are current but explicitly marked ``LEGACY``. They are
+    superseded normally when a stronger source arrives.
+    """
+    result = [
+        {column: str(row.get(column, "") or "") for column in SCHEMAS["fixture_field_provenance"]}
+        for row in rows
+    ]
+    current = {
+        (row["fixture_id"], row["field_name"])
+        for row in result
+        if row["provenance_status"] in {VERIFIED, PROVISIONAL} and not row["valid_to_utc"]
+    }
+    existing = {_row_key(row) for row in result}
+    stats = {"written": 0, "skipped_existing": 0, "skipped_missing_row_source": 0}
+    for fixture in fixtures:
+        fixture_id = str(fixture.get("fixture_id") or "").strip()
+        if not fixture_id:
+            continue
+        source_id = str(fixture.get("source_id") or "").strip()
+        source_url = str(fixture.get("source_url") or "").strip()
+        retrieved_at = str(fixture.get("retrieved_at_utc") or "").strip()
+        for field_name in fields:
+            value = str(fixture.get(field_name) or "").strip()
+            if not value:
+                continue
+            if (fixture_id, field_name) in current:
+                stats["skipped_existing"] += 1
+                continue
+            if not source_id or not source_url.startswith("https://") or not retrieved_at:
+                stats["skipped_missing_row_source"] += 1
+                continue
+            promotion_id = "legacy-row-source:" + _sha256(
+                f"{fixture_id}|{field_name}|{value}|{source_id}|{source_url}"
+            )[:16]
+            if (fixture_id, field_name, promotion_id) in existing:
+                stats["skipped_existing"] += 1
+                continue
+            result.append(
+                promotion_provenance_row(
+                    fixture_id=fixture_id,
+                    field_name=field_name,
+                    value=value,
+                    source_id=source_id,
+                    source_url=source_url,
+                    source_record_id=str(fixture.get("source_record_id") or ""),
+                    evidence_observation_id="",
+                    promotion_id=promotion_id,
+                    authority_class=AUTHORITY_LEGACY,
+                    verified_at_utc=retrieved_at,
+                )
+            )
+            current.add((fixture_id, field_name))
+            existing.add((fixture_id, field_name, promotion_id))
+            stats["written"] += 1
+    return result, stats
+
+
 def backfill_field_provenance(
     store: CsvStore,
     *,
     promotion_dir: str | Path,
     output_dir: str | Path | None = None,
+    write_legacy: bool = False,
 ) -> dict[str, Any]:
     """Backfill provenance from promotion audits and report unresolved fields."""
     audits = []
@@ -210,11 +279,15 @@ def backfill_field_provenance(
             continue
         if isinstance(audit, dict):
             audits.append(audit)
-    existing = store.read("fixture_field_provenance")
-    updated = backfill_from_promotion_audits(existing, audits)
+    fixtures = store.read("fixtures")
+    updated = backfill_from_promotion_audits(
+        store.read("fixture_field_provenance"), audits
+    )
+    legacy_stats = {"written": 0, "skipped_existing": 0, "skipped_missing_row_source": 0}
+    if write_legacy:
+        updated, legacy_stats = backfill_legacy_field_provenance(updated, fixtures)
     store.write("fixture_field_provenance", updated)
 
-    fixtures = store.read("fixtures")
     covered = {
         (row["fixture_id"], row["field_name"])
         for row in updated
@@ -233,6 +306,9 @@ def backfill_field_provenance(
         "provenance_rows": len(updated),
         "current_fields": len(covered),
         "legacy_unresolved_fields": len(unresolved),
+        "legacy_rows_written": legacy_stats["written"],
+        "legacy_skipped_existing": legacy_stats["skipped_existing"],
+        "legacy_skipped_missing_row_source": legacy_stats["skipped_missing_row_source"],
         "unresolved": unresolved[:500],
     }
     if output_dir is not None:

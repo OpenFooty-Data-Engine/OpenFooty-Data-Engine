@@ -331,6 +331,26 @@ jobs:
             --data-dir data/processed \
             --snapshot-dir "${{ steps.completion_seed.outputs.data_dir }}" \
             --output data/processed
+      - name: Record legacy row-source field lineage
+        if: always()
+        continue-on-error: true
+        run: |
+          openfooty backfill-field-provenance \
+            --data-dir data/processed \
+            --promotions data/processed \
+            --output data/processed \
+            --write-legacy || true
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          path = Path("data/processed/field_provenance_report.json")
+          if path.exists():
+              report = json.loads(path.read_text())
+              print("### Legacy field lineage")
+              print(f"- Legacy rows written: {report.get('legacy_rows_written', 0)}")
+              print(f"- Current fields: {report.get('current_fields', 0)}")
+              print(f"- Unresolved fields: {report.get('legacy_unresolved_fields', 0)}")
+          PY
       - name: Audit field lineage
         if: always()
         continue-on-error: true

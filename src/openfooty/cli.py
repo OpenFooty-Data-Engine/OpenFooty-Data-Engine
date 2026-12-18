@@ -596,6 +596,11 @@ def main() -> None:
     backfill_field_provenance_parser.add_argument("--data-dir", default="data/processed")
     backfill_field_provenance_parser.add_argument("--promotions", default="data/processed")
     backfill_field_provenance_parser.add_argument("--output", default="data/processed")
+    backfill_field_provenance_parser.add_argument(
+        "--write-legacy",
+        action="store_true",
+        help="Record explicit LEGACY row-source lineage for fields without stronger evidence",
+    )
     field_lineage_parser = subparsers.add_parser(
         "field-lineage-audit",
         help="Audit current field provenance and report missing, stale or orphaned lineage",
@@ -2073,6 +2078,7 @@ def main() -> None:
                 CsvStore(args.data_dir),
                 promotion_dir=args.promotions,
                 output_dir=args.output,
+                write_legacy=args.write_legacy,
             ),
             sort_keys=True,
         ))
