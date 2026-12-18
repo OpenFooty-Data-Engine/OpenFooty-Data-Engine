@@ -383,3 +383,27 @@ def test_missing_result_row_is_queued_from_provider_observation(tmp_path):
     assert score["observed_values"] == ["2"]
     assert score["source_id"] == "datasportsapi"
     assert queue["summary"]["current_season_results"] == 0
+
+
+def test_short_provider_names_match_canonical_teams_by_token_prefix(tmp_path):
+    store = _store(tmp_path)
+    teams = store.read("teams")
+    teams[0]["name"] = "Hull City AFC"
+    teams[1]["name"] = "Manchester United FC"
+    store.write("teams", teams)
+
+    queue = build_completion_queue(
+        store,
+        generated_at_utc="2026-11-29T00:00:00Z",
+        observations=[_observation(home_team="Hull", away_team="Man United")],
+    )
+    items = {
+        (item["dataset"], item["entity_key"], item["field_name"]): item
+        for item in queue["items"]
+    }
+
+    score = items[("results", "f1", "home_score")]
+    assert score["state"] == "MISSING"
+    assert score["observed_values"] == ["2"]
+    assert score["source_id"] == "datasportsapi"
+    assert queue["summary"]["external_observation_match"]["fuzzy_matched"] == 1
