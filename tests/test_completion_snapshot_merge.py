@@ -112,6 +112,58 @@ def test_merge_does_not_overwrite_provenanced_value(tmp_path: Path) -> None:
     assert report["summary"]["skipped_provenance_protected"] == 1
 
 
+def test_merge_copies_snapshot_status_provenance(tmp_path: Path) -> None:
+    canonical = _store(tmp_path / "canonical", dict(FIXTURE), None)
+    snapshot_fixture = {**FIXTURE, "kickoff_time_local": "20:00"}
+    status_provenance = {
+        **PROVENANCE,
+        "field_name": "status",
+        "field_value_hash": field_value_hash("scheduled"),
+        "record_hash": "status-provenance-hash",
+    }
+    store = CsvStore(tmp_path / "snapshot")
+    store.write("fixtures", [snapshot_fixture])
+    store.write("fixture_field_provenance", [PROVENANCE, status_provenance])
+
+    merge_completion_snapshot(tmp_path / "canonical", tmp_path / "snapshot")
+
+    provenance = canonical.read("fixture_field_provenance")
+    by_field = {row["field_name"]: row for row in provenance}
+    assert by_field["status"]["source_id"] == "completion-evidence"
+
+
+def test_merge_repairs_status_provenance_without_new_value(tmp_path: Path) -> None:
+    canonical = _store(
+        tmp_path / "canonical",
+        {**FIXTURE, "kickoff_time_local": "20:00"},
+        dict(PROVENANCE),
+    )
+    snapshot_fixture = {**FIXTURE, "kickoff_time_local": "20:00"}
+    _store(tmp_path / "snapshot", snapshot_fixture, dict(PROVENANCE))
+
+    report = merge_completion_snapshot(
+        tmp_path / "canonical", tmp_path / "snapshot"
+    )
+
+    provenance = canonical.read("fixture_field_provenance")
+    by_field = {row["field_name"]: row for row in provenance}
+    assert "status" in by_field
+    assert report["summary"]["fields_filled"] == 0
+
+
+def test_merge_copies_missing_parser_version(tmp_path: Path) -> None:
+    canonical = _store(tmp_path / "canonical", {**FIXTURE, "parser_version": ""}, None)
+    _store(tmp_path / "snapshot", dict(FIXTURE), None)
+
+    report = merge_completion_snapshot(
+        tmp_path / "canonical", tmp_path / "snapshot"
+    )
+
+    fixture = canonical.read("fixtures")[0]
+    assert fixture["parser_version"] == FIXTURE["parser_version"]
+    assert report["summary"]["fields_filled"] == 0
+
+
 def test_merge_skips_value_without_verified_provenance(tmp_path: Path) -> None:
     canonical = _store(tmp_path / "canonical", dict(FIXTURE), None)
     snapshot_fixture = {**FIXTURE, "kickoff_time_local": "20:00"}
