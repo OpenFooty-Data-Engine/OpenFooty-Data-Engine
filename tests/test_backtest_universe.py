@@ -115,3 +115,78 @@ def test_no_approved_links_is_blocked_identity_not_empty_success(tmp_path):
     )
     assert group["verdict"] == "blocked_identity"
     assert group["implied_evaluable_fixtures"] == 0
+
+
+APPROVED_REGISTRY = (
+    "data/identity/openfootball_2025_26_owner_approved_2026-12-19/"
+    "identity_registry.v1.snapshot.json"
+)
+
+
+def test_owner_approved_snapshot_validates_and_scopes_2025_26_links():
+    import json
+
+    from openfooty.identity_registry import validate_identity_registry_snapshot
+
+    payload = json.loads(open(APPROVED_REGISTRY, encoding="utf-8").read())
+    result = validate_identity_registry_snapshot(payload)
+    assert result["valid"] is True
+    assert result["canonical_team_count"] == 159
+    assert result["source_link_count"] == 312
+    assert result["identity_event_count"] == 478
+    approved = [
+        link for link in payload["source_links"]
+        if link["link_status"] == "approved"
+        and link["source_competition_id"] == "de-bundesliga"
+        and link["source_season_id"] == "de-bundesliga:2025-26"
+    ]
+    assert len(approved) == 18
+    assert len({link["canonical_team_id"] for link in approved}) == 18
+
+
+def test_2026_27_target_can_use_prior_season_history(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write("teams", [{"team_id": "t1", "name": "Team 1"}, {"team_id": "t2", "name": "Team 2"}])
+    fixtures = []
+    results = []
+    for index in range(10):
+        fixture_id = f"old{index}"
+        fixtures.append({
+            **_prov(), "fixture_id": fixture_id, "competition_id": "de-bundesliga",
+            "season_id": "de-bundesliga:2025-26", "home_team_id": "t1",
+            "away_team_id": "t2", "kickoff_date": f"2026-0{1 + index // 4}-{1 + index % 4:02d}",
+            "kickoff_time_local": "15:30", "kickoff_timezone": "Europe/Berlin",
+            "status": "completed", "venue": "Stadium", "round": str(index + 1),
+        })
+        results.append({
+            **_prov(), "fixture_id": fixture_id, "home_score": "1", "away_score": "0",
+            "half_time_home_score": "0", "half_time_away_score": "0",
+            "result_status": "completed",
+        })
+    fixtures.append({
+        **_prov(), "fixture_id": "target", "competition_id": "de-bundesliga",
+        "season_id": "de-bundesliga:2026-27", "home_team_id": "t1",
+        "away_team_id": "t2", "kickoff_date": "2026-08-15",
+        "kickoff_time_local": "15:30", "kickoff_timezone": "Europe/Berlin",
+        "status": "completed", "venue": "Stadium", "round": "1",
+    })
+    results.append({
+        **_prov(), "fixture_id": "target", "home_score": "2", "away_score": "1",
+        "half_time_home_score": "1", "half_time_away_score": "0",
+        "result_status": "completed",
+    })
+    store.write("fixtures", fixtures)
+    store.write("results", results)
+    store.write("seasons", [
+        {**_prov(), "season_id": "de-bundesliga:2025-26", "competition_id": "de-bundesliga",
+         "season_name": "2025-26", "is_current": "false"},
+        {**_prov(), "season_id": "de-bundesliga:2026-27", "competition_id": "de-bundesliga",
+         "season_name": "2026-27", "is_current": "true"},
+    ])
+    report = build_backtest_universe(store, identity_registry_path=APPROVED_REGISTRY)
+    pilot = report["pilot"]
+    assert pilot["season_id"] == "de-bundesliga:2026-27"
+    assert pilot["implied_evaluable_fixtures"] == 1
+    assert pilot["verdict"] == "evaluable"
+    old = next(group for group in report["groups"] if group["season_id"].endswith("2025-26"))
+    assert old["previous_season_out_of_scope"] == 10

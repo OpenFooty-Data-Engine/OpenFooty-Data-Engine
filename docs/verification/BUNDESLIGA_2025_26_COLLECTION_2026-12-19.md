@@ -71,24 +71,29 @@ A different score fails closed.
 - 306 canonical fixtures;
 - 306 provenanced results;
 - 216 fixtures whose two teams each have at least ten prior results;
-- 0 approved 2025/26 identity links;
-- verdict: `blocked_identity`.
+- 18 approved 2025/26 identity links;
+- verdict: `evaluable`.
 
-The remaining blocker is identity approval, not missing data. Fifteen of the
-18 clubs already have approved 2026/27 OpenFootball links. Three clubs
-(`1. FC Heidenheim 1846`, `VfL Wolfsburg`, `FC St. Pauli 1910`) have no
-canonical team record in the current registry.
+The 2026/27 pilot also becomes evaluable because it now uses 2025/26 history:
+25 of its 33 completed fixtures have ten prior results for both teams.
 
-A proposal is recorded at
-`diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json`.
-It contains 18 proposed decisions and does not modify the registry:
+The owner approved the 18-decision proposal on 2026-12-19. The approval is
+recorded in
+`diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_DECISION_2026-12-19.json` and in
+the versioned snapshot
+`data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json`.
 
-- 15 `LINK_EXISTING_CANONICAL_TEAM`;
-- 3 `CREATE_CANONICAL_TEAM_AND_LINK`;
-- decision `HOLD_FOR_OWNER_APPROVAL`.
+The approved snapshot contains:
 
-No identity link is approved, no canonical UUID is allocated, and no backtest
-corpus is built by this work.
+- 15 links to existing canonical teams already approved for 2026/27;
+- 3 new canonical teams with UUIDv4 allocations:
+  - `1. FC Heidenheim 1846`
+  - `FC St. Pauli 1910`
+  - `VfL Wolfsburg`;
+- 18 approved 2025/26 Bundesliga source links.
+
+The base 2026/27 seed snapshot is unchanged. No membership, alias, source
+control or statistics scope was changed.
 
 ## Completeness snapshot
 
@@ -115,8 +120,9 @@ scope remains `SCOPE_EMPTY`, so no statistics coverage is claimed.
 
 ## What is not claimed
 
-- No 2025/26 identity link is approved.
 - No 2025/26 backtest or model-skill result is claimed.
+- The 2025/26 identity approval is limited to the 18 Bundesliga team links; it
+  does not approve any other competition.
 - No half-time score is invented for the 12 source rows that provide only full
   time.
 - No venue is invented.

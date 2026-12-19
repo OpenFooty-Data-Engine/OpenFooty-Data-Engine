@@ -723,7 +723,7 @@ def main() -> None:
     backtest_universe_parser.add_argument("--output", default="diagnostics")
     backtest_universe_parser.add_argument(
         "--identity-registry",
-        default="data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+        default="data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
     )
     backtest_universe_parser.add_argument(
         "--target-competitions", default="config/target_competitions.toml"

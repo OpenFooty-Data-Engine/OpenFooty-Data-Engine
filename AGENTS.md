@@ -40,6 +40,10 @@
 - `promote-staged-openfootball --datasets results --reuse-existing-entities`
   keeps an existing result only when its content matches and fails closed on a
   different score. It never rewrites competition metadata.
-- The 2025/26 identity proposal is a proposal only:
-  `diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json`.
-  Do not write it into the registry without explicit approval.
+- The 2025/26 identity proposal was approved on 2026-12-19:
+  `diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_DECISION_2026-12-19.json`.
+  The approved snapshot is
+  `data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json`.
+  The base 2026/27 seed snapshot is unchanged.
+- `backtest-universe` defaults to the approved 2025/26 snapshot. A 2026/27
+  target may use 2025/26 history; a 2025/26 target uses in-season history only.

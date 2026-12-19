@@ -19,7 +19,7 @@ from .csv_store import CsvStore
 from .identity_registry import validate_identity_registry_snapshot
 
 DEFAULT_IDENTITY_REGISTRY_PATH = (
-    "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json"
+    "data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json"
 )
 DEFAULT_TARGET_COMPETITIONS_PATH = "config/target_competitions.toml"
 IN_SCOPE_SEASONS = ("2026-27", "2025-26")
@@ -82,11 +82,13 @@ def _fixture_sort_key(row: Mapping[str, str]) -> tuple[str, str]:
 def _prior_result_count(
     team_id: str,
     target: Mapping[str, str],
-    completed_results_by_team: Mapping[str, list[tuple[str, str]]],
+    *histories: Mapping[str, list[tuple[str, str]]],
 ) -> int:
     kickoff = _clean(target.get("kickoff_date"))
     return sum(
-        1 for date, _fixture_id in completed_results_by_team.get(team_id, [])
+        1
+        for history in histories
+        for date, _fixture_id in history.get(team_id, [])
         if date and kickoff and date < kickoff
     )
 
@@ -118,6 +120,21 @@ def build_backtest_universe(
             continue
         fixtures_by_group[(_clean(fixture.get("competition_id")), season_id)].append(fixture)
 
+    history_by_group: dict[tuple[str, str], dict[str, list[tuple[str, str]]]] = {}
+    for group_key, group_fixtures in fixtures_by_group.items():
+        history: dict[str, list[tuple[str, str]]] = defaultdict(list)
+        for fixture in group_fixtures:
+            if _clean(fixture.get("status")) != "completed":
+                continue
+            if not _result_provenance(results.get(_clean(fixture.get("fixture_id")), {})):
+                continue
+            date = _clean(fixture.get("kickoff_date"))
+            for team_key in ("home_team_id", "away_team_id"):
+                team_id = _clean(fixture.get(team_key))
+                if team_id:
+                    history[team_id].append((date, _clean(fixture.get("fixture_id"))))
+        history_by_group[group_key] = history
+
     groups: list[dict[str, Any]] = []
     for (competition_id, season_id), group_fixtures in sorted(fixtures_by_group.items()):
         completed = [
@@ -128,13 +145,12 @@ def build_backtest_universe(
             fixture for fixture in completed
             if _result_provenance(results.get(_clean(fixture.get("fixture_id")), {}))
         ]
-        completed_results_by_team: dict[str, list[tuple[str, str]]] = defaultdict(list)
-        for fixture in completed_results:
-            date = _clean(fixture.get("kickoff_date"))
-            for team_key in ("home_team_id", "away_team_id"):
-                team_id = _clean(fixture.get(team_key))
-                if team_id:
-                    completed_results_by_team[team_id].append((date, _clean(fixture.get("fixture_id"))))
+        completed_results_by_team = history_by_group[(competition_id, season_id)]
+        previous_season_history: Mapping[str, list[tuple[str, str]]] = {}
+        if season_id.endswith(":2026-27"):
+            previous_season_history = history_by_group.get(
+                (competition_id, f"{competition_id}:2025-26"), {}
+            )
 
         identity_ok = [
             fixture for fixture in completed
@@ -161,8 +177,12 @@ def build_backtest_universe(
                 continue
             home_id = _clean(fixture.get("home_team_id"))
             away_id = _clean(fixture.get("away_team_id"))
-            home_prior = _prior_result_count(home_id, fixture, completed_results_by_team)
-            away_prior = _prior_result_count(away_id, fixture, completed_results_by_team)
+            home_prior = _prior_result_count(
+                home_id, fixture, completed_results_by_team, previous_season_history
+            )
+            away_prior = _prior_result_count(
+                away_id, fixture, completed_results_by_team, previous_season_history
+            )
             if min(home_prior, away_prior) < min_history_matches:
                 exclusions.append({
                     "fixture_id": fixture_id,

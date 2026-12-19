@@ -1,6 +1,6 @@
 # Backtest universe measurement (BT-01)
 
-- Status: `BLOCKED_INSUFFICIENT_HISTORY`
+- Status: `PILOT_EVALUABLE` (superseded the initial blocked measurement)
 - Pilot: `de-bundesliga:2026-27`
 - Minimum history: 10 matches per team
 
@@ -50,3 +50,28 @@ identity link is approved. A proposal for 18 decisions is recorded in
 `diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json`; it
 does not modify the registry. See
 `docs/verification/BUNDESLIGA_2025_26_COLLECTION_2026-12-19.md`.
+
+
+## Final update after owner approval
+
+The owner approved the 18-decision 2025/26 Bundesliga identity proposal on
+2026-12-19. The approval is recorded in
+`diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_DECISION_2026-12-19.json` and in
+the versioned snapshot
+`data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json`.
+
+The final measurement is `diagnostics/backtest_universe_cdfa1ca50d07cb61.json`.
+
+| Competition | Season | Completed | Provenanced results | Approved links | Evaluable | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| de-bundesliga | de-bundesliga:2025-26 | 306 | 306 | 18 | 216 | evaluable |
+| de-bundesliga | de-bundesliga:2026-27 | 33 | 33 | 18 | 25 | evaluable |
+
+- Overall status: `PILOT_EVALUABLE`.
+- The 2026/27 targets now use 2025/26 history, as BT-01 requires.
+- The 2025/26 targets use in-season history only; 90 early-season fixtures are
+  excluded as `insufficient_history`.
+- No other competition is promoted by this report. UEFA competitions and
+  Serie B remain `blocked_identity`; the domestic leagues remain
+  `insufficient_history`.
+- This is a universe measurement, not a corpus, model fit or model-skill claim.
