@@ -1,0 +1,461 @@
+{
+  "coverage": {
+    "by_competition": {
+      "de-2-bundesliga": {
+        "competition_name": "2. Bundesliga",
+        "metrics_present": {
+          "corners": 2,
+          "fouls": 2,
+          "possession": 2,
+          "shots": 2,
+          "shots_on_target": 2
+        },
+        "observations": 2
+      },
+      "de-bundesliga": {
+        "competition_name": "Bundesliga",
+        "metrics_present": {
+          "corners": 1,
+          "fouls": 1,
+          "possession": 1,
+          "shots": 1,
+          "shots_on_target": 1
+        },
+        "observations": 1
+      },
+      "eng-championship": {
+        "competition_name": "Championship",
+        "metrics_present": {
+          "corners": 1,
+          "fouls": 1,
+          "possession": 1,
+          "shots": 1,
+          "shots_on_target": 1
+        },
+        "observations": 1
+      },
+      "it-serie-a": {
+        "competition_name": "Serie A",
+        "metrics_present": {
+          "corners": 2,
+          "fouls": 2,
+          "possession": 2,
+          "shots": 2,
+          "shots_on_target": 2
+        },
+        "observations": 2
+      },
+      "it-serie-b": {
+        "competition_name": "Serie B",
+        "metrics_present": {
+          "corners": 1,
+          "fouls": 1,
+          "possession": 1,
+          "shots": 1,
+          "shots_on_target": 1
+        },
+        "observations": 1
+      },
+      "nl-eredivisie": {
+        "competition_name": "Eredivisie",
+        "metrics_present": {
+          "corners": 1,
+          "fouls": 1,
+          "possession": 1,
+          "shots": 1,
+          "shots_on_target": 1
+        },
+        "observations": 1
+      }
+    },
+    "metric_families": {
+      "Attack": 43,
+      "Defending": 39,
+      "Duels": 40,
+      "Goalkeeping": 28,
+      "Match overview": 96,
+      "Passes": 48,
+      "Physical": 3,
+      "Shots": 51
+    },
+    "missing_requested_metrics": [],
+    "observations": 8,
+    "observations_with_all_requested_metrics": 8,
+    "requested_metrics": {
+      "corners": {
+        "key": "cornerKicks",
+        "observations_with_metric": 8
+      },
+      "fouls": {
+        "key": "fouls",
+        "observations_with_metric": 8
+      },
+      "possession": {
+        "key": "ballPossession",
+        "observations_with_metric": 8
+      },
+      "shots": {
+        "key": "totalShotsOnGoal",
+        "observations_with_metric": 8
+      },
+      "shots_on_target": {
+        "key": "shotsOnGoal",
+        "observations_with_metric": 8
+      }
+    },
+    "status": "QUALIFIED_ALL_REQUESTED_METRICS"
+  },
+  "covered_fixtures_skipped": 0,
+  "dates_checked": [
+    "2026-12-19",
+    "2026-12-18"
+  ],
+  "errors": [],
+  "generated_at_utc": "2026-12-19T08:43:25.085336Z",
+  "lookback_days": 2,
+  "observations_collected": 8,
+  "parser_version": "sportsapipro-statistics-quarantine-v1",
+  "provenance": {
+    "aggregator_disclosure": "SportsAPI Pro terms describe aggregation of public information, original processing and licensed third-party data. Per-record upstream lineage is not exposed in the reviewed documentation.",
+    "independent_from_pitchapi": "NOT_ESTABLISHED",
+    "pitchapi_comparison": {
+      "assessment": "PARTIAL_VALUE_OVERLAP",
+      "compared_fixtures": 7,
+      "conclusion": "SportsAPI Pro documents itself as an aggregator. Upstream independence is not established by API access or score agreement. This comparison measures value overlap only; it cannot prove independence.",
+      "different": 19,
+      "exact": 181,
+      "exact_ratio": 0.8227272727272728,
+      "matches": [
+        {
+          "away_team": "Sheffield United",
+          "competition_id": "eng-championship",
+          "different": 5,
+          "exact": 21,
+          "examples": [
+            {
+              "pitchapi": 6.0,
+              "side": "home",
+              "sportsapipro": 7.0,
+              "statistic": "bigChanceCreated"
+            },
+            {
+              "pitchapi": 12.0,
+              "side": "home",
+              "sportsapipro": 11.0,
+              "statistic": "totalTackle"
+            },
+            {
+              "pitchapi": 13.0,
+              "side": "away",
+              "sportsapipro": 14.0,
+              "statistic": "interceptionWon"
+            },
+            {
+              "pitchapi": 8.0,
+              "side": "home",
+              "sportsapipro": 9.0,
+              "statistic": "totalClearance"
+            },
+            {
+              "pitchapi": 17.0,
+              "side": "away",
+              "sportsapipro": 18.0,
+              "statistic": "totalClearance"
+            }
+          ],
+          "home_team": "West Bromwich Albion",
+          "kickoff_utc": "2026-12-18T20:00:00Z",
+          "metrics_compared": 32,
+          "missing": 0,
+          "near": 6,
+          "pitchapi_event_id": "m_4PK2vb",
+          "sportsapipro_event_id": "16391426"
+        },
+        {
+          "away_team": "Inter",
+          "competition_id": "it-serie-a",
+          "different": 2,
+          "exact": 24,
+          "examples": [
+            {
+              "pitchapi": 14.0,
+              "side": "home",
+              "sportsapipro": 13.0,
+              "statistic": "totalTackle"
+            },
+            {
+              "pitchapi": 12.0,
+              "side": "home",
+              "sportsapipro": 14.0,
+              "statistic": "totalClearance"
+            }
+          ],
+          "home_team": "Lecce",
+          "kickoff_utc": "2026-12-18T19:45:00Z",
+          "metrics_compared": 30,
+          "missing": 0,
+          "near": 4,
+          "pitchapi_event_id": "m_16Pqtw",
+          "sportsapipro_event_id": "16285135"
+        },
+        {
+          "away_team": "SV Werder Bremen",
+          "competition_id": "de-bundesliga",
+          "different": 5,
+          "exact": 20,
+          "examples": [
+            {
+              "pitchapi": 2.0,
+              "side": "home",
+              "sportsapipro": 3.0,
+              "statistic": "bigChanceCreated"
+            },
+            {
+              "pitchapi": 1.23,
+              "side": "home",
+              "sportsapipro": 2.04,
+              "statistic": "expectedGoalsOnTarget"
+            },
+            {
+              "pitchapi": 14.0,
+              "side": "home",
+              "sportsapipro": 13.0,
+              "statistic": "interceptionWon"
+            },
+            {
+              "pitchapi": 17.0,
+              "side": "away",
+              "sportsapipro": 16.0,
+              "statistic": "interceptionWon"
+            },
+            {
+              "pitchapi": 6.0,
+              "side": "home",
+              "sportsapipro": 7.0,
+              "statistic": "totalClearance"
+            }
+          ],
+          "home_team": "FC Bayern M\u00fcnchen",
+          "kickoff_utc": "2026-12-18T19:30:00Z",
+          "metrics_compared": 30,
+          "missing": 0,
+          "near": 5,
+          "pitchapi_event_id": "m_2MOmPS",
+          "sportsapipro_event_id": "16434133"
+        },
+        {
+          "away_team": "Cremonese",
+          "competition_id": "it-serie-b",
+          "different": 0,
+          "exact": 32,
+          "examples": [],
+          "home_team": "Hellas Verona",
+          "kickoff_utc": "2026-12-18T19:30:00Z",
+          "metrics_compared": 32,
+          "missing": 0,
+          "near": 0,
+          "pitchapi_event_id": "m_0CEmrq",
+          "sportsapipro_event_id": "16607723"
+        },
+        {
+          "away_team": "Lazio",
+          "competition_id": "it-serie-a",
+          "different": 7,
+          "exact": 20,
+          "examples": [
+            {
+              "pitchapi": 5.0,
+              "side": "away",
+              "sportsapipro": 6.0,
+              "statistic": "bigChanceCreated"
+            },
+            {
+              "pitchapi": 15.0,
+              "side": "home",
+              "sportsapipro": 13.0,
+              "statistic": "totalTackle"
+            },
+            {
+              "pitchapi": 17.0,
+              "side": "away",
+              "sportsapipro": 16.0,
+              "statistic": "totalTackle"
+            },
+            {
+              "pitchapi": 10.0,
+              "side": "away",
+              "sportsapipro": 9.0,
+              "statistic": "shotsOnGoal"
+            },
+            {
+              "pitchapi": 9.0,
+              "side": "home",
+              "sportsapipro": 8.0,
+              "statistic": "interceptionWon"
+            }
+          ],
+          "home_team": "Frosinone",
+          "kickoff_utc": "2026-12-18T17:30:00Z",
+          "metrics_compared": 32,
+          "missing": 0,
+          "near": 5,
+          "pitchapi_event_id": "m_3g9kon",
+          "sportsapipro_event_id": "16285129"
+        },
+        {
+          "away_team": "VfL Osnabr\u00fcck",
+          "competition_id": "de-2-bundesliga",
+          "different": 0,
+          "exact": 32,
+          "examples": [],
+          "home_team": "1. FC N\u00fcrnberg",
+          "kickoff_utc": "2026-12-18T17:30:00Z",
+          "metrics_compared": 32,
+          "missing": 0,
+          "near": 0,
+          "pitchapi_event_id": "m_4DTfLm",
+          "sportsapipro_event_id": "16429277"
+        },
+        {
+          "away_team": "Holstein Kiel",
+          "competition_id": "de-2-bundesliga",
+          "different": 0,
+          "exact": 32,
+          "examples": [],
+          "home_team": "Energie Cottbus",
+          "kickoff_utc": "2026-12-18T17:30:00Z",
+          "metrics_compared": 32,
+          "missing": 0,
+          "near": 0,
+          "pitchapi_event_id": "m_1vOUmX",
+          "sportsapipro_event_id": "16429324"
+        }
+      ],
+      "metrics_compared": 220,
+      "missing_in_pitchapi": 0,
+      "near": 20
+    },
+    "primary_source": "pitchapi",
+    "provider_role": "secondary_quarantine_qualification",
+    "source_id": "sportsapipro",
+    "upstream_lineage": "NOT_ESTABLISHED"
+  },
+  "raw_files": [
+    {
+      "bytes": 1442848,
+      "name": "sportsapipro_schedule_2026-12-19_p1.raw",
+      "sha256": "9d2389bf963c1e8833807c837f10f1eedf8f210bd96e75f0701fd476af892d47",
+      "url": "https://v2.football.sportsapipro.com/api/schedule/2026-12-19"
+    },
+    {
+      "bytes": 742280,
+      "name": "sportsapipro_schedule_2026-12-18_p1.raw",
+      "sha256": "bfad6d015f34bcc6d2821d3891d0359493e41ec3e86b4f48aeda7d9501dec6f5",
+      "url": "https://v2.football.sportsapipro.com/api/schedule/2026-12-18"
+    },
+    {
+      "bytes": 24447,
+      "name": "sportsapipro_match_16391426_statistics.raw",
+      "sha256": "648ba6a48bca6659de72a06422d54eda3600c97e5b092e3ff0838bd455f79d3d",
+      "url": "https://v2.football.sportsapipro.com/api/match/16391426/statistics"
+    },
+    {
+      "bytes": 25409,
+      "name": "sportsapipro_match_16285135_statistics.raw",
+      "sha256": "55315faae34034921c3b48562e6d40117470ff6754a7cb9bc34b38dfc4e0c1b0",
+      "url": "https://v2.football.sportsapipro.com/api/match/16285135/statistics"
+    },
+    {
+      "bytes": 24279,
+      "name": "sportsapipro_match_16434133_statistics.raw",
+      "sha256": "10757edad0be6539b3bb32643807c33946ce7a462b97ab4c3d7188e2f88a593d",
+      "url": "https://v2.football.sportsapipro.com/api/match/16434133/statistics"
+    },
+    {
+      "bytes": 25405,
+      "name": "sportsapipro_match_16607723_statistics.raw",
+      "sha256": "7b0134d86ccdf4fb26fec7653ea73ea85c89aee2b479a5e91589bdd7d6b44405",
+      "url": "https://v2.football.sportsapipro.com/api/match/16607723/statistics"
+    },
+    {
+      "bytes": 25576,
+      "name": "sportsapipro_match_16312150_statistics.raw",
+      "sha256": "645d588aefbd18123cec998eebb03be185d9911b12337b921fc875ba7cf308da",
+      "url": "https://v2.football.sportsapipro.com/api/match/16312150/statistics"
+    },
+    {
+      "bytes": 26915,
+      "name": "sportsapipro_match_16285129_statistics.raw",
+      "sha256": "6237cf8b2e7b0f512bfeca677a58b8ed8f2a54d06d44fd4862ec38c0da50b30c",
+      "url": "https://v2.football.sportsapipro.com/api/match/16285129/statistics"
+    },
+    {
+      "bytes": 24844,
+      "name": "sportsapipro_match_16429277_statistics.raw",
+      "sha256": "07887182d68a1859cfeb6910188b4c19f957e1c1d2e9b8acdd3a160f28405abc",
+      "url": "https://v2.football.sportsapipro.com/api/match/16429277/statistics"
+    },
+    {
+      "bytes": 24663,
+      "name": "sportsapipro_match_16429324_statistics.raw",
+      "sha256": "b0cbef0621c7a78a71e614af55dbdb69ab72d800f3ef741475d49a00711de83c",
+      "url": "https://v2.football.sportsapipro.com/api/match/16429324/statistics"
+    }
+  ],
+  "request_budget": {
+    "documented_daily_cap": 100,
+    "max_matches": 8,
+    "max_requests": 20,
+    "max_schedule_pages": 1
+  },
+  "requests_attempted": 10,
+  "schedule_requests": 2,
+  "schema_version": 1,
+  "season": "2026/27",
+  "source_id": "sportsapipro",
+  "source_permission": {
+    "activity_permissions": {
+      "analytics": true,
+      "canonical_ingestion": false,
+      "collection_retention": true,
+      "commercial_use": false,
+      "discovery": true,
+      "evaluation": true,
+      "prediction": false,
+      "quarantine_retention": true,
+      "redistribution": false,
+      "technical_evaluation": true,
+      "training": false
+    },
+    "approved_use_scope": "Project-owner authorization dated 2026-12-19: SportsAPI Pro is enabled as a secondary, zero-cost statistics source only. Collection is limited to bounded qualification and quarantine retention using the existing free entitlement. PitchAPI remains the primary statistics source. Canonical ingestion, model training and prediction remain excluded and require the existing ST-06 scoped approval. No paid requests, subscriptions or upgrades are authorized.",
+    "excluded_operations": [
+      "canonical_ingestion",
+      "training",
+      "prediction",
+      "redistribution",
+      "public_release",
+      "resale",
+      "sublicensing",
+      "commercial_use"
+    ],
+    "global_enabled": true,
+    "model_readiness": {
+      "prediction": false,
+      "training": false
+    },
+    "owner_authorized_use": false,
+    "project_owner_public_use_authorization": {
+      "authorization_date": "2026-11-30",
+      "authorized": true,
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "rights_status": "OWNER_AUTHORIZED_ZERO_COST_SECONDARY_QUARANTINE_UPSTREAM_LINEAGE_UNRESOLVED",
+    "source_enabled": true,
+    "source_id": "sportsapipro",
+    "status": "COLLECTION_APPROVED"
+  },
+  "statistics_requests": 8,
+  "status": "COLLECTED_QUARANTINE",
+  "target_fixtures_seen": 14
+}
