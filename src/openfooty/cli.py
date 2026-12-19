@@ -730,6 +730,23 @@ def main() -> None:
     )
     backtest_universe_parser.add_argument("--min-history", type=int, default=10)
 
+    backtest_corpus_parser = subparsers.add_parser(
+        "build-backtest-corpus",
+        help="Build a deterministic T-7 backtest corpus from completed fixtures",
+    )
+    backtest_corpus_parser.add_argument("--data-dir", default="data/processed")
+    backtest_corpus_parser.add_argument("--output", default="diagnostics")
+    backtest_corpus_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    )
+    backtest_corpus_parser.add_argument("--competition", default="de-bundesliga")
+    backtest_corpus_parser.add_argument(
+        "--seasons", default="de-bundesliga:2025-26,de-bundesliga:2026-27"
+    )
+    backtest_corpus_parser.add_argument("--horizon-days", type=int, default=7)
+    backtest_corpus_parser.add_argument("--generated-at-utc", default=None)
+
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
         help="Apply the identity, completeness, provenance, freshness and chronology gate",
@@ -2346,6 +2363,34 @@ def main() -> None:
             "status": report["status"],
             "report": str(path),
             "pilot": report["pilot"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "build-backtest-corpus":
+        from .backtest_corpus import (
+            build_backtest_corpus,
+            render_markdown,
+            write_corpus,
+        )
+
+        seasons = tuple(
+            item.strip() for item in args.seasons.split(",") if item.strip()
+        )
+        report = build_backtest_corpus(
+            data_dir=args.data_dir,
+            identity_registry_path=args.identity_registry,
+            competition_id=args.competition,
+            season_ids=seasons,
+            horizon_days=args.horizon_days,
+            generated_at_utc=args.generated_at_utc,
+        )
+        path = write_corpus(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "summary": report["summary"],
+            "corpus_sha256": report["corpus_sha256"],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore

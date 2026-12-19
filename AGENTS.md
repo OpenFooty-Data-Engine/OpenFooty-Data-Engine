@@ -59,3 +59,13 @@
 - Reconstructed rows must retain `availability_policy_version`,
   `availability_source`, `reconstructed_at_utc`, `original_retrieved_at_utc`
   and `applied_lag_hours`. Missing fields fail closed.
+
+## Backtest corpus (BT-04)
+
+- `openfooty build-backtest-corpus` builds the T-7 corpus from completed fixtures.
+- Included count must reconcile with the BT-01 evaluable universe.
+- History uses reconstructed availability. The target uses `evaluation_as_of`;
+  its raw retrieval timestamp is retained separately.
+- Exclusions are explicit and counted. A row is excluded when either team has
+  fewer than ten prior completed matches.
+- The corpus is not a model fit, probability, or model-skill claim.

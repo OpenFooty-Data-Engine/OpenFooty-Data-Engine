@@ -1,7 +1,12 @@
 # Execution report — 2026-12-19
 
 This report records what was implemented and what remains blocked. It does not
-claim that statistics, a backtest or a prediction-ready corpus were produced.
+claim that statistics or a prediction-ready corpus were produced.
+
+> Status update: the later BT-04 run built a 241-row T-7 Bundesliga corpus
+> (`docs/verification/BT04_BACKTEST_CORPUS_2026-12-19.md`). The earlier
+> zero-evaluable statements below describe the state before the 2025/26
+> Bundesliga collection and identity approval.
 
 ## What changed
 
@@ -143,7 +148,8 @@ openfooty backtest-universe \
 | ESPN canonical statistics rows | Zero |
 | Statistics completeness measurement | Implemented |
 | Cornerflick independent corroboration | Not available |
-| Bundesliga backtest universe | Blocked: zero evaluable |
-| 2025/26 canonical fixtures | Absent |
-| Prediction-ready corpus | Not built |
+| Bundesliga backtest universe | Pilot evaluable: 216 + 25 fixtures |
+| 2025/26 canonical fixtures | Present: 306 completed fixtures |
+| T-7 backtest corpus | Built: 241 rows, 98 explicit exclusions |
+| Prediction-ready corpus | Not built; statistics and tactical coverage remain incomplete |
 | Model skill claim | None |
