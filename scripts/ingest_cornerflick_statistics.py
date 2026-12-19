@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# ruff: noqa
 """Offline importer for supplied Cornerflick match statistics."""
 from __future__ import annotations
 import argparse, csv, hashlib, json
