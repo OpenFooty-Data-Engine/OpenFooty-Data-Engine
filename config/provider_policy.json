@@ -32,15 +32,6 @@
       "reason": "provider_status_reported_account_suspended_2026-12-18",
       "next_action": "Do not request fixtures or statistics until the API-Football account is restored."
     },
-    "sportsapipro": {
-      "collection_enabled": true,
-      "state": "QUALIFIED_SECONDARY_CANONICAL",
-      "reason": "owner_authorized_zero_cost_secondary_canonical_2026-12-19",
-      "next_action": "Run bounded zero-cost secondary collection and promote exact-match statistics; no paid access, training or prediction.",
-      "daily_request_cap": 100,
-      "max_requests_per_run": 80,
-      "canonical_ingestion_enabled": true
-    },
     "pitchapi": {
       "collection_enabled": true,
       "state": "QUALIFIED_PRIMARY",

@@ -36,7 +36,6 @@ REPORT_SOURCES = (
     "api-ninjas",
     "goal-api",
     "football-charts-free-api",
-    "sportsapipro",
     "fpl",
     "football-data-co-uk",
     "premier-league-pulselive",

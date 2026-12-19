@@ -238,7 +238,6 @@ jobs:
           download crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck- quarantine-inputs/football-data-co-uk
           download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
           download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
-          download collect-sportsapipro-statistics.yml sportsapipro-statistics-quarantine- quarantine-inputs/sportsapipro
           download collect-fpl-availability.yml fpl-availability-collection- quarantine-inputs/fpl
       - name: Ingest quarantine observations into the shared ledger
         run: |
@@ -299,7 +298,6 @@ jobs:
           }
           promote api-ninjas api-ninjas
           promote goal-api goal-api
-          promote sportsapipro sportsapipro
           promote fpl fpl
           promote football-data-co-uk football-data-co-uk/observations
       - name: Build the field-level completion queue

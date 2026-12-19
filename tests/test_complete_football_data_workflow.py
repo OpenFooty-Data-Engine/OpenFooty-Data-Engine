@@ -78,8 +78,8 @@ def test_completion_workflow_passes_gemini_configuration_to_probe_and_worker():
 
 def test_completion_workflow_promotes_all_approved_provider_artifacts():
     text = WORKFLOW.read_text(encoding="utf-8")
-    for provider in ("api-ninjas", "goal-api", "sportsapipro", "fpl"):
-        assert f"download " in text
+    for provider in ("api-ninjas", "goal-api", "fpl"):
+        assert "download " in text
         assert f"promote {provider} {provider}" in text
     assert "python -m openfooty.quarantine_provider_ingestion" in text
 

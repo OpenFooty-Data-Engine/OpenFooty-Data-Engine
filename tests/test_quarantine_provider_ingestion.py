@@ -107,23 +107,6 @@ def test_football_charts_only_promotes_exact_matches(tmp_path):
     assert results[0]["home_score"] == "2"
 
 
-def test_sportsapipro_statistics_are_promoted(tmp_path):
-    data = tmp_path / "data"
-    _base_store(data)
-    artifact = tmp_path / "artifact"
-    _write_json(artifact / "sportsapipro_statistics.json", {
-        "generated_at_utc": "2026-12-19T09:00:00Z", "season": "2026/27",
-        "observations": [{
-            "competition_id": "eng-premier-league", "kickoff_utc": "2026-12-19T15:00:00Z",
-            "home_team": "Arsenal", "away_team": "Chelsea", "home_team_id": "1",
-            "away_team_id": "2", "home_goals": 2, "away_goals": 1,
-            "metrics": [{"statistic": "shots", "home_value": 12, "away_value": 8, "unit": "count"}],
-        }],
-    })
-    report = ingest("sportsapipro", artifact, data, data)
-    assert report["statistics_written"] == 2
-    stats = list(csv.DictReader((data / "match_statistics.csv").open()))
-    assert {(row["team_id"], row["value"]) for row in stats} == {("t1", "12"), ("t2", "8")}
 
 
 def test_premier_league_statistics_are_promoted(tmp_path):

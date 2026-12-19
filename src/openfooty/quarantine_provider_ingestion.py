@@ -390,63 +390,6 @@ def _football_charts(artifact: Path, counts: Mapping[str, int]) -> dict[str, Any
     return _export("football-charts-free-api", observations, create_missing=False)
 
 
-def _sportsapipro(artifact: Path, counts: Mapping[str, int]) -> dict[str, Any]:
-    path = _find(artifact, "sportsapipro_statistics.json")
-    if path is None:
-        raise FileNotFoundError("SportsAPI Pro statistics export not found")
-    payload = _json(path)
-    retrieved = clean(payload.get("generated_at_utc")) or _now()
-    observations: list[dict[str, Any]] = []
-    statistics: list[dict[str, Any]] = []
-    for row in payload.get("observations") or []:
-        competition_id = _canonical_competition_id(clean(row.get("competition_id")), counts)
-        kickoff_date, kickoff_time, timezone_name = _kickoff(row.get("kickoff_utc"))
-        if not (competition_id and kickoff_date and row.get("home_team") and row.get("away_team")):
-            continue
-        source_record_id = "|".join([
-            competition_id, kickoff_date, clean(row.get("home_team_id")),
-            clean(row.get("away_team_id")),
-        ])
-        observations.append(_observation(
-            source_id="sportsapipro",
-            source_record_id=source_record_id,
-            competition_id=competition_id,
-            season_id=_season(competition_id, payload.get("season")),
-            home_team=row.get("home_team"),
-            away_team=row.get("away_team"),
-            home_team_id=row.get("home_team_id"),
-            away_team_id=row.get("away_team_id"),
-            kickoff_date=kickoff_date,
-            kickoff_time_local=kickoff_time,
-            kickoff_timezone=timezone_name,
-            status="completed",
-            home_score=row.get("home_goals"),
-            away_score=row.get("away_goals"),
-            source_url="https://v2.football.sportsapipro.com",
-            retrieved_at_utc=retrieved,
-        ))
-        for metric in row.get("metrics") or []:
-            statistic = clean(metric.get("statistic"))
-            if not statistic:
-                continue
-            for side, value_key in (("home", "home_value"), ("away", "away_value")):
-                value = metric.get(value_key)
-                if value is None:
-                    continue
-                statistics.append({
-                    "source_record_id": source_record_id,
-                    "competition_id": competition_id,
-                    "team_id": row.get(f"{side}_team_id"),
-                    "team_name": row.get(f"{side}_team"),
-                    "statistic": statistic,
-                    "value": str(value),
-                    "unit": clean(metric.get("unit")),
-                    "source_url": "https://v2.football.sportsapipro.com",
-                    "retrieved_at_utc": retrieved,
-                })
-    return _export("sportsapipro", observations, statistics=statistics)
-
-
 def _football_data_co_uk(artifact: Path, counts: Mapping[str, int]) -> dict[str, Any]:
     path = _find(artifact, "football_data_co_uk_observations.json")
     if path is None:
@@ -779,7 +722,6 @@ def ingest(provider: str, artifact: str | Path, data_dir: str | Path, output_dir
         "api-ninjas": _api_ninjas,
         "goal-api": _goal_api,
         "football-charts-free-api": _football_charts,
-        "sportsapipro": _sportsapipro,
         "football-data-co-uk": _football_data_co_uk,
         "premier-league-pulselive": _premier_league,
     }
@@ -799,7 +741,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", required=True, choices=(
         "highlightly", "api-ninjas", "goal-api", "football-charts-free-api",
-        "sportsapipro", "fpl", "football-data-co-uk", "premier-league-pulselive",
+        "fpl", "football-data-co-uk", "premier-league-pulselive",
     ))
     parser.add_argument("--artifact", required=True)
     parser.add_argument("--data-dir", default="data/processed")

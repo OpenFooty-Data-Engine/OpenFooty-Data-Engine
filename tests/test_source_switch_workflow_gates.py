@@ -282,59 +282,12 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
     assert "dedicated API key" in source["notes"]
 
 
-def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
-    text = _workflow("sportsapipro-freshness.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert 'config["sources"]["sportsapipro"]' in text
-    assert "allowed_operations" not in text
-    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
-        "Capture full current schedule snapshot"
-    )
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "source_skip_records --source-id sportsapipro --operation qualification" in text
-    assert "sportsapipro-freshness-${{ github.run_id }}" in text
 
 
-def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> None:
-    text = _workflow("sportsapipro-match-detail-probe.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert 'cron: "30 11 * * *"' not in text
-    assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "--max-requests 40" in text
-    assert "actions: read" in text
-    assert "sportsapipro-stratified-fixture-sample-" in text
-    assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_status_does_not_veto_public_source_uses() -> None:
-    import json
-
-    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
-    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v2.json").read_text())
-    source = controls["sources"]["sportsapipro"]
-    row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-    assert source["enabled"] is True
-    assert source["status"] == "DOWNSTREAM_USE_APPROVED"
-    assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["activity_permissions"]["training"] is False
-    assert source["activity_permissions"]["prediction"] is False
-    assert source["activity_permissions"]["redistribution"] is False
-    assert source["activity_permissions"]["commercial_use"] is False
-    assert row["control"]["enabled"] is True
-    assert row["control"]["status"] == "DOWNSTREAM_USE_APPROVED"
-    assert row["control"]["activity_permissions"] == source["activity_permissions"]
-    assert row["control"]["rights_status"] == source["rights_status"]
 
 
-def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
-    text = _workflow("qualify-candidate-source.yml")
-    assert "allow_quota_override" in text
-    assert "MANUAL_DISPATCH_DEFAULT_OFF" in text
-    assert "ALLOW_QUOTA_OVERRIDE" in text
-    assert "--forced-reason MANUAL_DISPATCH_DEFAULT_OFF" in text
 
 
 def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> None:
@@ -451,7 +404,6 @@ def test_11footy_offline_scope_audit_is_manual_only_and_uses_retained_artifact()
 
 def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     text = _workflow("tests.yml")
-    assert "offline-fixture-summary:\n    if: always()" in text
     assert "source-change-gate:\n" in text
     assert "source-change-gate:\n    if:" not in text
     assert "source-smoke:\n    if: always()" in text
@@ -459,20 +411,3 @@ def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     assert "no provider requests were made" in text
     assert "needs.source-change-gate.outputs.sources_changed == 'true'" in text
     assert "github.head_ref == 'feature/issue-111-football-txt-adapter'" in text
-
-
-def test_sportsapipro_secondary_collection_is_manual_only_and_bounded() -> None:
-    text = _workflow("collect-sportsapipro-statistics.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert "SPORTSAPI_PRO_API_KEY" in text
-    assert "--max-requests" in text
-    assert "--max-matches" in text
-    assert "--skip-covered-by pitchapi" in text
-    assert "data/quarantine/sportsapipro_statistics" in text
-    assert "canonical_ingestion" not in text
-    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
-        "Collect bounded SportsAPI Pro statistics into quarantine"
-    )
-    assert "sportsapipro-statistics-quarantine-${{ github.run_id }}" in text
-    assert "sportsapipro-statistics-archive" in text

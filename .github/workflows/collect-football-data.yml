@@ -570,7 +570,6 @@ jobs:
           download_provider api-ninjas api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot-
           download_provider goal-api goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures-
           download_provider football-charts-free-api football_charts_fixture_quarantine.yml football-charts-daily-
-          download_provider sportsapipro collect-sportsapipro-statistics.yml sportsapipro-statistics-quarantine-
           download_provider fpl collect-fpl-availability.yml fpl-availability-collection-
           download_provider football-data-co-uk crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck-
           download_provider premier-league-pulselive collect-premier-league-stats.yml premier-league-stats-
@@ -580,7 +579,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          for provider in highlightly api-ninjas goal-api football-charts-free-api sportsapipro fpl football-data-co-uk premier-league-pulselive; do
+          for provider in highlightly api-ninjas goal-api football-charts-free-api fpl football-data-co-uk premier-league-pulselive; do
             artifact="quarantine-inputs/$provider"
             if [ ! -d "$artifact" ]; then
               echo "No downloaded artifact for $provider; skipping."
@@ -774,7 +773,7 @@ jobs:
           if find quarantine-inputs/espn -name espn_statistics.json -print -quit 2>/dev/null | grep -q .; then
             required="$required,espn"
           fi
-          for provider in premier-league-pulselive highlightly api-ninjas goal-api football-charts-free-api sportsapipro fpl football-data-co-uk; do
+          for provider in premier-league-pulselive highlightly api-ninjas goal-api football-charts-free-api fpl football-data-co-uk; do
             if [ -d "quarantine-inputs/$provider" ]; then
               required="$required,$provider"
             fi
