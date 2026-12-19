@@ -137,10 +137,14 @@ def _write_audit(store, catalogue, data_dir: str) -> dict:
     return report
 
 
-def _load_catalogue():
+def _load_catalogue(config_path: str | Path | None = None):
     from .catalogue import load_competitions
 
-    config = Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    config = (
+        Path(config_path)
+        if config_path
+        else Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    )
     return load_competitions(config)
 
 
@@ -189,6 +193,9 @@ def main() -> None:
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/quarantine/openfootball")
     collect_parser.add_argument("--progress-file", default="data/processed/openfootball_collection_progress.json")
+    collect_parser.add_argument(
+        "--config", default="", help="Optional catalogue path; defaults to the 2026-27 catalogue"
+    )
 
     promote_parser = subparsers.add_parser(
         "promote-staged-openfootball",
@@ -196,6 +203,14 @@ def main() -> None:
     )
     promote_parser.add_argument("--staging-dir", default="data/quarantine/openfootball")
     promote_parser.add_argument("--data-dir", default="data/processed")
+    promote_parser.add_argument(
+        "--datasets", default="", help="Optional comma-separated dataset filter"
+    )
+    promote_parser.add_argument(
+        "--reuse-existing-entities",
+        action="store_true",
+        help="Keep identical existing competition/team/result rows when the historical batch repeats them",
+    )
 
     text_collect_parser = subparsers.add_parser(
         "collect-openfootball-text",
@@ -819,7 +834,7 @@ def main() -> None:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
 
-        catalogue = _load_catalogue()
+        catalogue = _load_catalogue(args.config) if args.config else _load_catalogue()
         source = OpenFootballGitSource(args.cache_dir)
         staging = QuarantineStore(args.data_dir)
         adapter = OpenFootballAdapter()
@@ -952,7 +967,13 @@ def main() -> None:
             envelopes.append(json.loads(observation_path.read_text(encoding="utf-8")))
         try:
             report = promote_staged_observations(
-                envelopes, CsvStore(args.data_dir), staging_root=staging_root
+                envelopes,
+                CsvStore(args.data_dir),
+                staging_root=staging_root,
+                datasets=[
+                    item.strip() for item in args.datasets.split(",") if item.strip()
+                ] or None,
+                reuse_existing_entities=args.reuse_existing_entities,
             )
         except (PromotionError, OSError, ValueError) as error:
             print(json.dumps({

@@ -138,3 +138,39 @@ def test_future_fixture_is_scheduled_and_competition_timezone_is_applied():
     )
     assert rows["fixtures"][0]["status"] == "scheduled"
     assert rows["fixtures"][0]["kickoff_timezone"] == "Europe/London"
+
+
+def test_legacy_bare_score_list_is_a_completed_result():
+    adapter = OpenFootballAdapter()
+    rows = adapter.parse_season(
+        {
+            "name": "Test League",
+            "matches": [{
+                "date": "2025-08-24",
+                "time": "17:30",
+                "team1": "Home FC",
+                "team2": "Away FC",
+                "score": [0, 0],
+            }],
+        },
+        competition_id="test-league",
+        season_id="test-league:2025-26",
+        country="Testland",
+        source_url="https://example.invalid/test.json",
+        retrieved_at_utc="2026-12-19T10:00:00Z",
+    )
+    assert rows["fixtures"][0]["status"] == "completed"
+    assert rows["results"] == [{
+        "fixture_id": rows["fixtures"][0]["fixture_id"],
+        "home_score": "0",
+        "away_score": "0",
+        "half_time_home_score": "",
+        "half_time_away_score": "",
+        "result_status": "final",
+        "source_id": "openfootball_football_json",
+        "source_url": "https://example.invalid/test.json",
+        "retrieved_at_utc": "2026-12-19T10:00:00Z",
+        "parser_version": "2",
+        "source_record_id": "",
+        "record_hash": "",
+    }]

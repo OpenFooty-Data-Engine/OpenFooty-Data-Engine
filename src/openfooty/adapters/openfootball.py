@@ -102,9 +102,15 @@ class OpenFootballAdapter:
                 home_name,
                 away_name,
             )
-            score = match.get("score") if isinstance(match.get("score"), dict) else {}
-            full_time = _valid_score(score.get("ft"))
-            half_time = _valid_score(score.get("ht"))
+            raw_score = match.get("score")
+            if isinstance(raw_score, dict):
+                full_time = _valid_score(raw_score.get("ft"))
+                half_time = _valid_score(raw_score.get("ht"))
+            else:
+                # Older OpenFootball season files use a bare [home, away] list
+                # for full time and do not publish a half-time score.
+                full_time = _valid_score(raw_score)
+                half_time = None
 
             fixtures.append({
                 "fixture_id": fixture_id,

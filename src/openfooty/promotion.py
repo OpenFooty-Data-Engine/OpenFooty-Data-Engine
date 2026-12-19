@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -84,6 +84,8 @@ def promote_staged_observations(
     *,
     staging_root: str | Path,
     control_path: str | None = None,
+    datasets: Iterable[str] | None = None,
+    reuse_existing_entities: bool = False,
 ) -> dict[str, Any]:
     """Promote only after raw-evidence integrity, authorization and conflict checks."""
     root = Path(staging_root).resolve()
@@ -121,7 +123,56 @@ def promote_staged_observations(
                     raise PromotionError("Normalized record is missing parser version provenance")
             records_by_dataset.setdefault(dataset, []).extend(records)
 
+    if datasets is not None:
+        allowed = set(datasets)
+        unknown = allowed - set(records_by_dataset)
+        if unknown:
+            raise PromotionError(f"Requested datasets are absent from the batch: {sorted(unknown)}")
+        records_by_dataset = {
+            dataset: records
+            for dataset, records in records_by_dataset.items()
+            if dataset in allowed
+        }
+
     existing = {dataset: store.read(dataset) for dataset in records_by_dataset}
+    if reuse_existing_entities:
+        key_fields_for_reuse = {
+            "competitions": ("competition_id",),
+            "teams": ("team_id",),
+            "results": ("fixture_id",),
+        }
+        content_fields_for_reuse = {
+            "teams": ("name", "country"),
+            "results": (
+                "home_score",
+                "away_score",
+                "half_time_home_score",
+                "half_time_away_score",
+                "result_status",
+            ),
+        }
+        for dataset, key_fields in key_fields_for_reuse.items():
+            if dataset not in records_by_dataset:
+                continue
+            current = {
+                tuple(str(row.get(field, "") or "") for field in key_fields): row
+                for row in existing[dataset]
+            }
+            kept = []
+            for record in records_by_dataset[dataset]:
+                key = tuple(str(record.get(field, "") or "") for field in key_fields)
+                previous = current.get(key)
+                if previous is None:
+                    kept.append(record)
+                    continue
+                for field in content_fields_for_reuse.get(dataset, ()):
+                    if str(previous.get(field, "") or "") != str(record.get(field, "") or ""):
+                        raise PromotionError(
+                            f"Existing {dataset} {key} disagrees on {field}; refusing reuse"
+                        )
+                kept.append(previous)
+            records_by_dataset[dataset] = kept
+
     decision = validate_promotion_batch(
         records_by_dataset, existing, control_path=control_path
     )

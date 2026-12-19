@@ -29,3 +29,17 @@
 - `tests/test_completeness.py`
 - `tests/test_backtest_universe.py`
 - `tests/test_quarantine_promotion.py`
+
+## Historical season collection
+
+- The 2025/26 Bundesliga source file uses a bare `score: [home, away]` list for
+  12 matches. `OpenFootballAdapter` accepts both that legacy form and the
+  `score: {ft, ht}` object form. Do not treat bare-list zero scores as missing.
+- Historical collection catalogue:
+  `config/openfootball_bundesliga_2025_26.toml`.
+- `promote-staged-openfootball --datasets results --reuse-existing-entities`
+  keeps an existing result only when its content matches and fails closed on a
+  different score. It never rewrites competition metadata.
+- The 2025/26 identity proposal is a proposal only:
+  `diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json`.
+  Do not write it into the registry without explicit approval.

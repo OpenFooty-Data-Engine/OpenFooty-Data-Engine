@@ -33,3 +33,20 @@ approved exact-scope links.
 BT-02 therefore stops at a proposal: `diagnostics/BT_02_identity_approval_proposal_2026-12-19.json`
 has `decision: HOLD` and zero proposed approvals. No identity link is approved,
 no BT-03 corpus is built, and no backtest or model-skill claim is made.
+
+## Update after 2025/26 collection
+
+The 2025/26 Bundesliga season was collected and promoted later on 2026-12-19.
+The refreshed measurement is
+`diagnostics/backtest_universe_c7b0cd6ba99768c8.json`.
+
+| Competition | Season | Completed | Provenanced results | Approved links | Implied evaluable | Verdict |
+|---|---|---:|---:|---:|---:|---|
+| de-bundesliga | de-bundesliga:2025-26 | 306 | 306 | 0 | 216 | blocked_identity |
+| de-bundesliga | de-bundesliga:2026-27 | 33 | 33 | 18 | 0 | insufficient_history |
+
+The 2025/26 data gap is closed. The remaining blocker is that no 2025/26
+identity link is approved. A proposal for 18 decisions is recorded in
+`diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json`; it
+does not modify the registry. See
+`docs/verification/BUNDESLIGA_2025_26_COLLECTION_2026-12-19.md`.
