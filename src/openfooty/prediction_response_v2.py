@@ -220,8 +220,22 @@ def build_prediction_response_v2(
         if name:
             team_names.setdefault(name, []).append(team)
 
-    home_matches = team_names.get(normalized["home_team"].casefold(), [])
-    away_matches = team_names.get(normalized["away_team"].casefold(), [])
+    scoped_team_ids = {
+        team_id
+        for fixture in fixtures
+        if fixture.get("competition_id") == normalized["competition_id"]
+        and fixture.get("season_id") == normalized["season_id"]
+        for team_id in (fixture.get("home_team_id"), fixture.get("away_team_id"))
+        if team_id
+    }
+    home_matches = [
+        team for team in team_names.get(normalized["home_team"].casefold(), [])
+        if team.get("team_id") in scoped_team_ids
+    ]
+    away_matches = [
+        team for team in team_names.get(normalized["away_team"].casefold(), [])
+        if team.get("team_id") in scoped_team_ids
+    ]
     if len(home_matches) != 1 or len(away_matches) != 1:
         return _base_response(
             normalized["request_id"], generated_at, status="FIXTURE_NOT_FOUND",

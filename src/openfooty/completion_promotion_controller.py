@@ -50,6 +50,11 @@ FIELD_POLICIES: dict[str, dict[str, Any]] = {
         "automated": True, "requires_reviewer": False,
         "requires_corroboration": False, "min_confidence": 0.70,
     },
+    "kickoff_date": {
+        "dataset": "fixtures", "canonical_column": "kickoff_date",
+        "automated": True, "requires_reviewer": False,
+        "requires_corroboration": False, "min_confidence": 0.80,
+    },
     "kickoff_utc": {
         "dataset": "fixtures", "canonical_column": None,
         "automated": False, "requires_reviewer": True,
@@ -501,6 +506,208 @@ def _queue_corroboration(
     return max(explicit, 1 + len(sources)) if sources else explicit
 
 
+def _apply_promotion_batch(
+    pending: list[tuple[Mapping[str, Any], Mapping[str, Any], dict[str, Any]]],
+    store: CsvStore,
+    *,
+    promotion_dir: str | Path,
+    now_utc: str | None = None,
+) -> list[dict[str, Any]]:
+    """Apply many already-decided candidates with one canonical write.
+
+    Reading and rewriting the million-row observation ledger for every field is
+    prohibitively slow. This path validates and mutates all rows in memory, then
+    commits the affected datasets once. Each candidate still gets its own
+    immutable audit record.
+    """
+    if not pending:
+        return []
+    directory = Path(promotion_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    needs_fixtures = any(policy_for(str(c.get("field_name") or ""))["dataset"] == "fixtures" for _, c, _ in pending)
+    needs_results = any(policy_for(str(c.get("field_name") or ""))["dataset"] == "results" for _, c, _ in pending)
+    fixtures = store.read("fixtures") if needs_fixtures else []
+    results = store.read("results") if needs_results else []
+    observations = store.read("source_observations")
+    provenance = store.read("fixture_field_provenance")
+    observation_index = {
+        str(row.get("observation_id") or ""): index
+        for index, row in enumerate(observations)
+    }
+    datasets = {"fixtures": fixtures, "results": results}
+    indexes = {
+        "fixtures": {str(row.get("fixture_id") or ""): index for index, row in enumerate(fixtures)},
+        "results": {str(row.get("fixture_id") or ""): index for index, row in enumerate(results)},
+    }
+    changed = {"fixtures": False, "results": False}
+    outcomes: list[dict[str, Any]] = []
+    audits: list[tuple[Path, dict[str, Any]]] = []
+
+    from .field_provenance import AUTHORITY_COMPLETION_EVIDENCE, record_promotion_provenance
+
+    for decision, candidate, _row in pending:
+        field_name = str(candidate.get("field_name") or "").strip()
+        policy = policy_for(field_name)
+        dataset = str(policy["dataset"])
+        column = policy["canonical_column"]
+        if column is None or column not in SCHEMAS[dataset]:
+            outcomes.append({"status": "NOT_APPLIED", "reason": "CANONICAL_COLUMN_NOT_AVAILABLE"})
+            continue
+        verification = decision.get("evidence_verification") or {}
+        if str(verification.get("status") or "").upper() != "VERIFIED":
+            outcomes.append({"status": "NOT_APPLIED", "reason": "EVIDENCE_NOT_VERIFIED"})
+            continue
+        if decision.get("candidate_sha256") != _sha256(dict(candidate)):
+            outcomes.append({"status": "NOT_APPLIED", "reason": "CANDIDATE_CHANGED_AFTER_DECISION"})
+            continue
+        entity_key = str(candidate.get("entity_key") or "").strip()
+        proposed = str(candidate.get("proposed_value") or "").strip()
+        expected_previous = str(candidate.get("current_value") or "")
+        if not entity_key or not proposed:
+            outcomes.append({"status": "NOT_APPLIED", "reason": "MISSING_ENTITY_OR_VALUE"})
+            continue
+        promotion_id = _sha256({
+            "candidate_id": candidate.get("candidate_id"),
+            "decision_sha256": decision.get("decision_sha256"),
+            "entity_key": entity_key,
+            "field_name": field_name,
+            "expected_previous": expected_previous,
+            "proposed_value": proposed,
+            "controller_version": PROMOTION_CONTROLLER_VERSION,
+        })
+        path = _audit_path(directory, promotion_id)
+        if path.exists():
+            existing = json.loads(path.read_text(encoding="utf-8"))
+            outcomes.append({
+                "status": "ALREADY_PROMOTED" if existing.get("status") == PROMOTED else "NOT_APPLIED",
+                "promotion_id": promotion_id,
+                "audit_path": str(path),
+                "reason": existing.get("reason", ""),
+            })
+            continue
+        key_field = DATASET_KEYS[dataset]
+        index = indexes[dataset].get(entity_key)
+        if index is None:
+            if dataset != "results":
+                outcomes.append({"status": "NOT_APPLIED", "reason": "CANONICAL_ROW_NOT_FOUND"})
+                continue
+            row = {name: "" for name in SCHEMAS[dataset]}
+            row[key_field] = entity_key
+            datasets[dataset].append(row)
+            indexes[dataset][entity_key] = len(datasets[dataset]) - 1
+            index = len(datasets[dataset]) - 1
+            changed[dataset] = True
+        row = datasets[dataset][index]
+        current = str(row.get(column) or "")
+        if current != expected_previous:
+            outcomes.append({
+                "status": "NOT_APPLIED",
+                "reason": "STALE_OR_CONFLICTING_EXPECTED_VALUE",
+                "current_value": current,
+            })
+            continue
+        updated = dict(row)
+        updated[column] = proposed
+        if not str(updated.get("source_url") or "").strip():
+            updated["source_url"] = str(candidate.get("source_url") or "")
+        if not str(updated.get("retrieved_at_utc") or "").strip():
+            updated["retrieved_at_utc"] = str(candidate.get("retrieved_at_utc") or "")
+        if not str(updated.get("source_id") or "").strip():
+            updated["source_id"] = "completion-evidence"
+        if "record_hash" in updated:
+            updated.pop("record_hash")
+        datasets[dataset][index] = updated
+        changed[dataset] = True
+
+        observation = {
+            "observation_id": _sha256({
+                "promotion_id": promotion_id,
+                "field_name": field_name,
+            }),
+            "dataset": dataset,
+            "entity_key": entity_key,
+            "field_name": field_name,
+            "observed_value": proposed,
+            "observed_at_utc": _iso(_utc(now_utc)),
+            "source_id": "completion-evidence",
+            "source_url": str(candidate.get("source_url") or ""),
+            "retrieved_at_utc": str(candidate.get("retrieved_at_utc") or ""),
+            "parser_version": PROMOTION_CONTROLLER_VERSION,
+            "source_record_id": promotion_id,
+            "record_hash": _sha256({
+                "promotion_id": promotion_id,
+                "field_name": field_name,
+                "observed_value": proposed,
+            }),
+        }
+        existing_observation = observation_index.get(observation["observation_id"])
+        if existing_observation is None:
+            observation_index[observation["observation_id"]] = len(observations)
+            observations.append(observation)
+        else:
+            observations[existing_observation] = observation
+        provenance = record_promotion_provenance(
+            provenance,
+            fixture_id=entity_key,
+            field_name=field_name,
+            value=proposed,
+            source_id=str(candidate.get("source_id") or "completion-evidence"),
+            source_url=str(candidate.get("source_url") or ""),
+            source_record_id=str(candidate.get("source_record_id") or promotion_id),
+            evidence_observation_id=observation["observation_id"],
+            promotion_id=promotion_id,
+            authority_class=str(candidate.get("authority_class") or AUTHORITY_COMPLETION_EVIDENCE),
+            verified_at_utc=_iso(_utc(now_utc)),
+        )
+        audits.append((path, {
+            "schema_version": PROMOTION_CONTROLLER_VERSION,
+            "promotion_id": promotion_id,
+            "status": PROMOTED,
+            "dataset": dataset,
+            "key_field": key_field,
+            "entity_key": entity_key,
+            "field_name": field_name,
+            "canonical_column": column,
+            "before_value": current,
+            "after_value": proposed,
+            "expected_previous": expected_previous,
+            "candidate_id": candidate.get("candidate_id"),
+            "candidate_sha256": decision.get("candidate_sha256"),
+            "decision_sha256": decision.get("decision_sha256"),
+            "policy": policy,
+            "evidence": dict(verification),
+            "applied_at_utc": _iso(_utc(now_utc)),
+            "rollback": {
+                "dataset": dataset,
+                "key_field": key_field,
+                "entity_key": entity_key,
+                "column": column,
+                "restore_value": current,
+            },
+        }))
+        outcomes.append({
+            "status": PROMOTED,
+            "promotion_id": promotion_id,
+            "audit_path": str(path),
+            "before_value": current,
+            "after_value": proposed,
+        })
+
+    payload: dict[str, Any] = {
+        "source_observations": observations,
+        "fixture_field_provenance": provenance,
+    }
+    if changed["fixtures"]:
+        payload["fixtures"] = fixtures
+    if changed["results"]:
+        payload["results"] = results
+    if len(payload) > 2:
+        store.write_many_atomic(payload)
+    for path, audit in audits:
+        _write_immutable(path, audit)
+    return outcomes
+
+
 def run_completion_promotions(
     candidates: list[Mapping[str, Any]],
     evidence_verification: Mapping[str, Any] | None,
@@ -536,6 +743,7 @@ def run_completion_promotions(
                 str(item.get("field_name") or ""),
             ), item)
     results: list[dict[str, Any]] = []
+    pending: list[tuple[Mapping[str, Any], Mapping[str, Any], dict[str, Any]]] = []
     promoted = 0
     for candidate in candidates:
         if not isinstance(candidate, Mapping):
@@ -584,16 +792,21 @@ def run_completion_promotions(
         if (
             apply
             and decision["status"] == "PROMOTABLE"
-            and (max_promotions is None or promoted < max_promotions)
+            and (max_promotions is None or len(pending) < max_promotions)
         ):
-            applied = apply_completion_promotion(
-                decision,
-                candidate,
-                store,
-                promotion_dir=promotion_dir,
-                expected_previous=str(candidate.get("current_value") or ""),
-                now_utc=now_utc,
-            )
+            pending.append((decision, candidate, row))
+        elif decision["status"] == "PROMOTABLE":
+            row["reason"] = "DRY_RUN" if not apply else "PROMOTION_LIMIT_REACHED"
+        results.append(row)
+
+    if pending:
+        outcomes = _apply_promotion_batch(
+            pending,
+            store,
+            promotion_dir=promotion_dir,
+            now_utc=now_utc,
+        )
+        for (_decision, _candidate, row), applied in zip(pending, outcomes):
             row["applied"] = applied.get("status") == PROMOTED
             row["apply_status"] = applied.get("status")
             row["promotion_id"] = applied.get("promotion_id")
@@ -601,9 +814,6 @@ def run_completion_promotions(
             row["reason"] = applied.get("reason", "")
             if row["applied"]:
                 promoted += 1
-        elif decision["status"] == "PROMOTABLE":
-            row["reason"] = "DRY_RUN" if not apply else "PROMOTION_LIMIT_REACHED"
-        results.append(row)
 
     counts = {
         status: sum(1 for row in results if row.get("status") == status)

@@ -27,7 +27,9 @@ AVAILABILITY_STATUSES = frozenset({
 })
 _INTEGER_FIELDS = frozenset({
     "position", "points", "played", "goal_difference", "goals_for", "goals_against",
-    "shots", "passes", "matches", "wins", "draws", "losses",
+    "shots", "shots_on_target", "shots_blocked", "corners", "fouls", "offsides",
+    "passes", "accurate_passes", "saves", "yellow_cards", "red_cards",
+    "penalties_taken", "penalty_goals", "matches", "wins", "draws", "losses",
 })
 _PERCENT_FIELDS = frozenset({"possession", "pass_accuracy", "importance", "score"})
 

@@ -2,6 +2,78 @@
 
 # Public Source Register
 
+## 19 December 2026 — owner approvals, canonical reconciliation and promotion gate
+
+**Owner approval.** football-data.org, StatsBomb Open Data and TheSportsDB are
+approved for collection, retention and canonical ingestion. Training and
+prediction remain explicitly excluded for all three until a separate
+model-readiness decision; their `model_readiness` flags stay false. Existing
+technical gates still apply: football-data.org's competition and call quotas,
+StatsBomb's historical-only scope and attribution metadata, and TheSportsDB's
+shared-key limits and unresolved upstream-lineage indicator.
+
+**Canonical reconciliation.** Retained PitchAPI and Cornerflick statistics
+archives were ingested into canonical storage on 19 December 2026. PitchAPI
+wrote 5,452 rows and Cornerflick wrote 366 rows from the retained artifacts;
+no existing row was overwritten. Canonical statistics now total 14,765 rows:
+ESPN 8,290, PitchAPI 5,452, Premier League Pulselive 657 and Cornerflick 366.
+The capability matrix was regenerated from source controls plus actual canonical
+rows, so `implementation.canonical_ingestion` is now observed output rather than
+an adapter claim.
+
+**Implemented adapters.** Each approved source now has a bounded collector,
+a scheduled workflow, raw-response retention and a canonical promotion path
+through `src/openfooty/provider_fixture_ingestion.py`:
+
+- `football-data.org` — `src/openfooty/adapters/football_data_org.py` and
+  `.github/workflows/collect-football-data-org.yml`; eight configured
+  competitions, 18-request cap and a 6.1-second request gap.
+- `StatsBomb Open Data` — `src/openfooty/adapters/statsbomb_open_data.py` and
+  `.github/workflows/collect-statsbomb-open-data.yml`; pinned commit
+  `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`, historical seasons only, with
+  bounded event-derived statistics.
+- `TheSportsDB` — `src/openfooty/adapters/thesportsdb.py` and
+  `.github/workflows/collect-thesportsdb.yml`; eight configured leagues and a
+  20-request cap. The old key `3` is permanently disabled; the current free
+  test key is `123`. The free tier returns only a bounded event window, so this
+  adapter may add results and standings to existing fixtures but never creates
+  a canonical season from a partial schedule.
+
+Promotion never overwrites an existing fixture, result, standing or statistic.
+A provider may create a missing historical fixture or team only when no
+nearby canonical fixture with the same competition, season and team pairing
+exists. Every created row carries source URL, retrieval time, parser version,
+source record ID and record hash.
+
+**Promotion gate.** `scripts/verify_approved_source_canonical_rows.py` runs in
+the daily collection workflow and fails the job when an approved source has
+zero canonical rows after a successful ingestion report, or when a required
+approved statistics source has no canonical rows. The gate writes
+`data/processed/canonical_source_gate.json`.
+
+**First observed canonical output.** The StatsBomb bounded run promoted 40
+fixtures, 40 results, 20 match-statistic rows and 1 team (101 canonical rows).
+TheSportsDB's bounded free-key run promoted 6 standings rows; its 60 fixture
+observations produced 11 retained conflicts and 20 unmatched observations
+because the free event window is not a complete schedule. No canonical fixture
+was created from that partial window. football-data.org remains
+`IMPLEMENTED_AWAITING_FIRST_SCHEDULED_RUN` until its first scheduled run.
+
+**Forward corpus.** The seven-day corpus was rebuilt with the expanded
+statistics set at the same 12:00 UTC baseline used by FR-06. It remains 49
+ready and 24 blocked out of 73 fixtures. The fixture-by-fixture comparison found
+no cleared, regressed or otherwise changed fixture; all 24 blockers remain
+`INSUFFICIENT_HISTORY`. Expanded statistics did not lower the ten-match history
+threshold.
+
+> **Provider code cleanup — 16 December 2026:** The source integration code for
+> DataSportsAPI, OpenLigaDB, API-Football, API Ninjas and GOAL API has been
+> removed. That includes adapters, collectors, workflows, entry-point scripts
+> and dedicated tests. Historical raw observations, provider IDs, hashes,
+> correction overlays and offline audit utilities remain for provenance review.
+> Source-control entries stay as historical policy records; no network entry
+> point for these sources remains.
+
 ## Cornerflick — scheduled statistics collection (19 December 2026)
 
 **Operational state: enabled for routine collection.** The engine now has a
@@ -11,7 +83,9 @@ files. It runs daily through
 `.github/workflows/collect-cornerflick-statistics.yml` and can be started
 manually. Default competition coverage is Premier League, La Liga, Serie A,
 Bundesliga, Ligue 1, Championship, Primeira Liga, Eredivisie and Champions
-League. The default run is bounded to 50 matches.
+League. The default run is bounded to 250 new matches, restores the previous
+archive state, and skips match URLs already collected. A run with no new matches
+is reported as `COMPLETED_NO_NEW_MATCHES`.
 
 The collector stores raw responses and an append-only normalized observation
 snapshot, including Cornerflick permanent match IDs, per-file SHA-256,
@@ -173,7 +247,7 @@ For each candidate, record:
   - La Liga (`la1`): 380 match rows; 109 finished flags and 109 rows with result objects; 261 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-02 20:00 UTC.
   - Bundesliga (`bl1`): 306 match rows; 81 finished flags and 81 rows with result objects; 225 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-08 18:30 UTC.
   - Configured Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`), and Primeira Liga (`pt1`) shortcuts were absent from that 2026 catalogue response.
-- Implementation: `openfooty collect-openligadb` polls the documented season catalogue and result-type catalogue, then checks one current-group last-change marker per available league per run. It writes provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never creates canonical team/fixture IDs or writes `fixtures.csv` or `results.csv`.
+- Historical implementation (removed 16 December 2026): `openfooty collect-openligadb` polled the documented season catalogue and result-type catalogue, then checked one current-group last-change marker per available league per run. It wrote provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never created canonical team/fixture IDs or wrote `fixtures.csv` or `results.csv`.
 - Quality limitations: records are community-entered, not editorially reviewed; accuracy, completeness and timeliness are not guaranteed. OpenLigaDB's 2026-08-10 result-semantics announcement says the per-match `resultTypeKind` is authoritative and may differ from `resultTypeID`; use `After90Minutes` for regulation-time scores, keep `AfterExtraTime` and `AfterPenalties` separate, and leave `Unknown`/missing kinds unresolved. The adapter retains raw result JSON and the global result-type catalogue, but no result is promoted to a verified score. The API does not supply the detailed match-statistics dataset required by the match-statistics milestone.
 - Historical first-ten fixture sample (2026-11-17; superseded by the full-roster audit below): the first ten sample rows per competition were compared by date and ordered home/away identity against OpenFootball's live-source artifact after common club-name alias normalization. Premier League aligned 10/10, Bundesliga 10/10, and La Liga 8/10. OpenLigaDB sample match IDs `85341` (AZ Alkmaar vs FC Malaga) and `85347` (AFC Ajax vs FC Sevilla) conflict with the official La Liga Matchday 1 and Matchday 2 schedules, which list Atlético de Madrid vs Málaga CF and Athletic Club vs Sevilla FC respectively. This confirms two fixture/team-pair discrepancies in the small sample. The OpenFootball comparison is not ground truth because that source remains only `parser_tested`; official La Liga pages independently confirm the two disputed pairings. The qualification artifact contains no sample score values, so no score reconciliation has been completed.
 - First combined collection run (Actions run `44060793385`, 2026-11-17): workflow dispatch completed both collectors and uploaded artifact `openfooty-csv-44060793385` (artifact ID `14316714630`). The artifact contains 1,066 OpenLigaDB observations (PL 380/100 result rows; La Liga 380/109; Bundesliga 306/81). All 290 result-bearing rows preserve `HalfTime` and `After90Minutes` kinds; all rows remain unverified and the report says `prediction_ready=false`. Structural inspection found no duplicate compound keys, missing required match/team/kickoff fields, or malformed result JSON.
@@ -229,7 +303,9 @@ These eight checks verify only final scores for the listed matches; they do not 
 
 ## Match-statistics milestone status
 
-No eligible, provider-cleared website source for broad current top-league match statistics has been verified yet. Keep `match_statistics.csv` empty rather than substituting restricted aggregations, undocumented endpoints, or estimated values. Continue source discovery under the same access, rights, provenance, and no-evasion rules.
+No eligible, provider-cleared website source for broad current top-league match statistics has been verified yet. The earlier instruction to keep `match_statistics.csv` empty is superseded by the scoped ESPN policy recorded in `docs/verification/ESPN_CANONICAL_STATISTICS_POLICY_2026-12-19.md`.
+
+ESPN is an undocumented endpoint. Canonical promotion is limited to explicitly approved `(competition, metric)` pairs in `config/espn_statistics_canonical_scope.v1.json`, full-match records only, with exact canonical identity, provenance, revision history and typed validation. The scope file ships empty and fails closed. DataSportsAPI is retired from active collection and remains historical evidence only. Continue source discovery under the same access, rights, provenance and no-evasion rules.
 
 ## Promotion criteria
 
@@ -500,7 +576,7 @@ The 844 fixture overlaps include scheduled fixtures and are not a coverage/compl
 
 The diagnostic uses exact competition, calendar date and ordered home/away identity with an explicit, season-scoped alias table; it excludes ambiguous duplicate keys and does not fuzzy-match unknown teams. It uses only the After90Minutes result kind, never halftime, extra-time or penalty results. The La Liga pass leaves 140 provider observation rows unmatched at the team-identity stage, corresponding to the previously identified foreign-team contamination. OpenFootball kickoff timezone is blank in this artifact, so exact kickoff instants cannot be reconciled from these files.
 
-Implementation: src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow now generates openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
+Historical implementation (removed 16 December 2026): src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow generated openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
 
 Decision: OpenLigaDB remains probe_only and quarantined. This is a repeatable cross-source diagnostic, not a source-accuracy certificate, legal approval, fixture-time verification, or permission to promote records.
 
@@ -1103,6 +1179,25 @@ These datasets are being evaluated separately from production source adapters. T
 - Qualification: [Issue #107](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107).
 
 **Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
+
+## PitchAPI free-plan evidence (2026-12-19)
+
+- Public documentation verifies the free plan at €0: 15,000 requests/day, 600
+  requests/minute sustained, 60 requests/minute on the live snapshot, reset at
+  00:00 UTC. Over-quota responses are HTTP 429 with `Retry-After`.
+- Free historical depth is the current season and the previous season
+  (2025/2026 and 2026/2027 today), plus next-season fixtures when published.
+  The archive back to 2021 requires a paid plan.
+- All 77 leagues and all 44 data endpoints are available on the free plan.
+- Upstream lineage is **not disclosed**. The About page says a match is ingested
+  from "the competition's event feed" but does not name the feed operator or
+  rights holder. PitchAPI may be used for free-tier breadth; it must not be
+  counted as independent corroboration of Cornerflick or another provider for
+  the same fixture and metric.
+- Evidence: `docs/verification/PITCHAPI_FREE_PLAN_EVIDENCE_2026-12-19.md`,
+  https://pitchapi.dev/pricing, https://pitchapi.dev/docs#rate-limits,
+  https://pitchapi.dev/about.
+- Decision record: `config/statistics_source_decisions.v1.json`.
 
 ## SportsAPI Pro — owner supersession and scoped authorization (2026-12-19)
 

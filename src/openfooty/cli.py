@@ -137,10 +137,14 @@ def _write_audit(store, catalogue, data_dir: str) -> dict:
     return report
 
 
-def _load_catalogue():
+def _load_catalogue(config_path: str | Path | None = None):
     from .catalogue import load_competitions
 
-    config = Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    config = (
+        Path(config_path)
+        if config_path
+        else Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    )
     return load_competitions(config)
 
 
@@ -169,7 +173,7 @@ def main() -> None:
     )
     qualify_parser.add_argument(
         "source_id",
-        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie", "openligadb"),
+        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie"),
     )
     qualify_parser.add_argument("--output-dir")
     qualify_parser.add_argument("--local-csv")
@@ -189,6 +193,9 @@ def main() -> None:
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/quarantine/openfootball")
     collect_parser.add_argument("--progress-file", default="data/processed/openfootball_collection_progress.json")
+    collect_parser.add_argument(
+        "--config", default="", help="Optional catalogue path; defaults to the 2026-27 catalogue"
+    )
 
     promote_parser = subparsers.add_parser(
         "promote-staged-openfootball",
@@ -196,6 +203,14 @@ def main() -> None:
     )
     promote_parser.add_argument("--staging-dir", default="data/quarantine/openfootball")
     promote_parser.add_argument("--data-dir", default="data/processed")
+    promote_parser.add_argument(
+        "--datasets", default="", help="Optional comma-separated dataset filter"
+    )
+    promote_parser.add_argument(
+        "--reuse-existing-entities",
+        action="store_true",
+        help="Keep identical existing competition/team/result rows when the historical batch repeats them",
+    )
 
     text_collect_parser = subparsers.add_parser(
         "collect-openfootball-text",
@@ -278,21 +293,6 @@ def main() -> None:
         "--readiness", default="data/processed/prediction_readiness_diagnostics.json"
     )
     kickoff_recovery_parser.add_argument("--output", default="data/processed")
-
-    api_parser = subparsers.add_parser(
-        "collect-openligadb",
-        help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
-    )
-    api_parser.add_argument("--data-dir", default="data/processed")
-    api_parser.add_argument("--state-file", default="data/cache/openligadb_state.json")
-    api_parser.add_argument("--force", action="store_true", help="Refresh all available candidate leagues")
-
-    reconcile_parser = subparsers.add_parser(
-        "audit-openligadb",
-        help="Audit OpenLigaDB provider observations against OpenFootball fixtures/results",
-    )
-    reconcile_parser.add_argument("--data-dir", default="data/processed")
-    reconcile_parser.add_argument("--output-dir", default="data/processed")
 
     coverage_parser = subparsers.add_parser(
         "coverage-report",
@@ -639,7 +639,39 @@ def main() -> None:
     espn_stats_parser.add_argument("--artifact", required=True)
     espn_stats_parser.add_argument("--data-dir", default="data/processed")
     espn_stats_parser.add_argument("--output", default="data/processed")
+    espn_stats_parser.add_argument(
+        "--scope", default="config/espn_statistics_canonical_scope.v1.json"
+    )
+    espn_stats_parser.add_argument(
+        "--approval", default="config/espn_statistics_canonical_scope.approval.v1.json"
+    )
+    espn_stats_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+    )
+    espn_stats_parser.add_argument(
+        "--metric-registry", default="config/match_statistic_metrics.v1.json"
+    )
     espn_stats_parser.add_argument("--dry-run", action="store_true")
+
+    approve_scope_parser = subparsers.add_parser(
+        "approve-espn-statistics-scope",
+        help="Record an explicit owner approval for a non-empty ESPN statistics scope",
+    )
+    approve_scope_parser.add_argument(
+        "--scope", default="config/espn_statistics_canonical_scope.v1.json"
+    )
+    approve_scope_parser.add_argument(
+        "--approval", default="config/espn_statistics_canonical_scope.approval.v1.json"
+    )
+    approve_scope_parser.add_argument("--approver", required=True)
+    approve_scope_parser.add_argument("--approved-at-utc", default="")
+    approve_scope_parser.add_argument(
+        "--metric-registry", default="config/match_statistic_metrics.v1.json"
+    )
+    approve_scope_parser.add_argument(
+        "--target-competitions", default="config/target_competitions.toml"
+    )
 
     pitchapi_stats_parser = subparsers.add_parser(
         "ingest-pitchapi-statistics",
@@ -659,6 +691,114 @@ def main() -> None:
     cornerflick_stats_parser.add_argument("--output", default="data/processed")
     cornerflick_stats_parser.add_argument("--dry-run", action="store_true")
 
+    football_data_org_parser = subparsers.add_parser(
+        "collect-football-data-org",
+        help="Collect bounded football-data.org fixtures, results and standings",
+    )
+    football_data_org_parser.add_argument("--archive-dir", default="data/quarantine/football-data-org")
+    football_data_org_parser.add_argument(
+        "--export-path",
+        default="data/quarantine/football-data-org/football_data_org_fixture_export.json",
+    )
+    football_data_org_parser.add_argument("--max-requests", type=int, default=18)
+    football_data_org_parser.add_argument("--config", default="config/football_data_org_competitions.json")
+
+    statsbomb_parser = subparsers.add_parser(
+        "collect-statsbomb-open-data",
+        help="Collect pinned StatsBomb Open Data matches and bounded event statistics",
+    )
+    statsbomb_parser.add_argument("--archive-dir", default="data/quarantine/statsbomb")
+    statsbomb_parser.add_argument(
+        "--export-path", default="data/quarantine/statsbomb/statsbomb_fixture_export.json"
+    )
+    statsbomb_parser.add_argument("--max-requests", type=int, default=80)
+    statsbomb_parser.add_argument("--max-matches", type=int, default=600)
+    statsbomb_parser.add_argument("--max-event-matches", type=int, default=20)
+    statsbomb_parser.add_argument("--config", default="config/statsbomb_open_data.json")
+
+    thesportsdb_parser = subparsers.add_parser(
+        "collect-thesportsdb",
+        help="Collect bounded TheSportsDB fixtures, results and tables",
+    )
+    thesportsdb_parser.add_argument("--archive-dir", default="data/quarantine/thesportsdb")
+    thesportsdb_parser.add_argument(
+        "--export-path", default="data/quarantine/thesportsdb/thesportsdb_fixture_export.json"
+    )
+    thesportsdb_parser.add_argument("--max-requests", type=int, default=20)
+    thesportsdb_parser.add_argument("--config", default="config/thesportsdb_competitions.json")
+
+    provider_fixture_parser = subparsers.add_parser(
+        "ingest-provider-fixtures",
+        help="Promote an approved provider fixture export into canonical datasets",
+    )
+    provider_fixture_parser.add_argument("--artifact", required=True)
+    provider_fixture_parser.add_argument("--data-dir", default="data/processed")
+    provider_fixture_parser.add_argument("--output", default="data/processed")
+    provider_fixture_parser.add_argument("--dry-run", action="store_true")
+
+    serie_b_parser = subparsers.add_parser(
+        "reconcile-serie-b-history",
+        help="Reconcile the pinned Football Charts Serie B history into a review overlay",
+    )
+    serie_b_parser.add_argument("--football-charts-csv", required=True)
+    serie_b_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_parser.add_argument("--output", default="data/processed")
+    serie_b_parser.add_argument("--competition-id", default="it-serie-b")
+    serie_b_parser.add_argument("--season-id", default="it-serie-b:2025-26")
+    serie_b_parser.add_argument("--country", default="Italy")
+    serie_b_parser.add_argument("--league", default="Serie B")
+    serie_b_parser.add_argument(
+        "--observations-dir",
+        default="data/quarantine/openfootball_2025_26_all/observations",
+    )
+    serie_b_parser.add_argument("--espn-crosscheck", action="store_true")
+    serie_b_parser.add_argument("--espn-cache-dir", default="diagnostics/espn_cache")
+
+    serie_b_identity_parser = subparsers.add_parser(
+        "repair-serie-b-identity",
+        help="Close exact-scope Serie B canonical-team, source-link and membership gaps",
+    )
+    serie_b_identity_parser.add_argument(
+        "--registry",
+        default="data/identity/forward_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    )
+    serie_b_identity_parser.add_argument(
+        "--observations-dir",
+        default="data/quarantine/openfootball_2025_26_all",
+    )
+    serie_b_identity_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_identity_parser.add_argument("--output", default="diagnostics/serie_b_identity_repair")
+    serie_b_identity_parser.add_argument("--now-utc", default=None)
+    serie_b_identity_parser.add_argument("--apply", action="store_true")
+
+    serie_b_promotion_parser = subparsers.add_parser(
+        "promote-serie-b-history",
+        help="Promote reviewed Serie B kickoff and result evidence through the completion gate",
+    )
+    serie_b_promotion_parser.add_argument("--reconciliation", required=True)
+    serie_b_promotion_parser.add_argument("--kickoff-review", required=True)
+    serie_b_promotion_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_promotion_parser.add_argument("--output", default="diagnostics/serie_b_promotion")
+    serie_b_promotion_parser.add_argument("--promotion-dir", default="data/promotions/audits")
+    serie_b_promotion_parser.add_argument("--decision-dir", default="data/promotions/decisions")
+    serie_b_promotion_parser.add_argument("--espn-cache-dir", default="diagnostics/espn_cache")
+    serie_b_promotion_parser.add_argument("--cutoff-utc", default="2026-12-19T23:59:59Z")
+    serie_b_promotion_parser.add_argument("--now-utc", default=None)
+    serie_b_promotion_parser.add_argument("--max-promotions", type=int, default=None)
+    serie_b_promotion_parser.add_argument("--apply", action="store_true")
+
+    sos_parser = subparsers.add_parser(
+        "sos-eligibility-report",
+        help="Report opponent-history shortfalls behind strength-of-schedule features",
+    )
+    sos_parser.add_argument("--data-dir", default="data/processed")
+    sos_parser.add_argument("--team-registry", required=True)
+    sos_parser.add_argument("--competition", default="it-serie-b")
+    sos_parser.add_argument("--season", default="it-serie-b:2026-27")
+    sos_parser.add_argument("--previous-season", default="it-serie-b:2025-26")
+    sos_parser.add_argument("--as-of-utc", default=None)
+    sos_parser.add_argument("--output", default="diagnostics/sos")
+
     completeness_parser = subparsers.add_parser(
         "completeness-report",
         help="Measure field-level completeness per competition, dataset, field and provider",
@@ -667,6 +807,100 @@ def main() -> None:
     completeness_parser.add_argument("--output", default="data/processed")
     completeness_parser.add_argument("--season", default="2026-27")
     completeness_parser.add_argument("--freshness-days", type=int, default=21)
+
+    backtest_universe_parser = subparsers.add_parser(
+        "backtest-universe",
+        help="Measure the leakage-safe backtest universe before building a corpus",
+    )
+    backtest_universe_parser.add_argument("--data-dir", default="data/processed")
+    backtest_universe_parser.add_argument("--output", default="diagnostics")
+    backtest_universe_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    )
+    backtest_universe_parser.add_argument(
+        "--target-competitions", default="config/target_competitions.toml"
+    )
+    backtest_universe_parser.add_argument("--min-history", type=int, default=10)
+
+    backtest_corpus_parser = subparsers.add_parser(
+        "build-backtest-corpus",
+        help="Build a deterministic T-7 backtest corpus from completed fixtures",
+    )
+    backtest_corpus_parser.add_argument("--data-dir", default="data/processed")
+    backtest_corpus_parser.add_argument("--output", default="diagnostics")
+    backtest_corpus_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    )
+    backtest_corpus_parser.add_argument("--competition", default="de-bundesliga")
+    backtest_corpus_parser.add_argument(
+        "--seasons", default="de-bundesliga:2025-26,de-bundesliga:2026-27"
+    )
+    backtest_corpus_parser.add_argument("--horizon-days", type=int, default=7)
+    backtest_corpus_parser.add_argument("--generated-at-utc", default=None)
+
+    baseline_parser = subparsers.add_parser(
+        "class-frequency-baseline",
+        help="Report the class-frequency reference point without claiming model skill",
+    )
+    baseline_parser.add_argument("--corpus", required=True)
+    baseline_parser.add_argument("--data-dir", default="data/processed")
+    baseline_parser.add_argument("--output", default="diagnostics")
+    baseline_parser.add_argument("--generated-at-utc", default=None)
+    baseline_parser.add_argument("--minimum-baseline-matches", type=int, default=30)
+
+    result_repair_parser = subparsers.add_parser(
+        "repair-results",
+        help="Repair canonical result-status gaps from explicit retained evidence",
+    )
+    result_repair_parser.add_argument("--evidence", required=True)
+    result_repair_parser.add_argument("--data-dir", default="data/processed")
+    result_repair_parser.add_argument("--output", default="diagnostics")
+    result_repair_parser.add_argument("--now", required=True)
+
+    forward_parser = subparsers.add_parser(
+        "build-forward-corpus",
+        help="Freeze a daily seven-day forward corpus with explicit block reasons",
+    )
+    forward_parser.add_argument("--data-dir", default="data/processed")
+    forward_parser.add_argument("--output", default="diagnostics")
+    forward_parser.add_argument("--now", required=True)
+    forward_parser.add_argument("--horizon-days", type=int, default=7)
+    forward_parser.add_argument("--team-registry", required=True)
+    forward_parser.add_argument("--fixture-registry", required=True)
+    forward_parser.add_argument("--schedule-evidence", required=True)
+    forward_parser.add_argument("--freshness-limit-hours", type=float, default=24)
+
+    forward_evidence_parser = subparsers.add_parser(
+        "build-forward-evidence",
+        help="Emit owner-approved fixture identity and schedule evidence registries",
+    )
+    forward_evidence_parser.add_argument("--data-dir", default="data/processed")
+    forward_evidence_parser.add_argument("--team-registry", required=True)
+    forward_evidence_parser.add_argument("--history-staging-dir", default=None)
+    forward_evidence_parser.add_argument("--now", required=True)
+    forward_evidence_parser.add_argument("--horizon-days", type=int, default=7)
+    forward_evidence_parser.add_argument("--competitions", default=None)
+    forward_evidence_parser.add_argument("--output", required=True)
+
+    readiness_report_parser = subparsers.add_parser(
+        "readiness-report",
+        help="Publish one backtest and forward readiness table",
+    )
+    readiness_report_parser.add_argument("--corpus", required=True)
+    readiness_report_parser.add_argument("--forward", required=True)
+    readiness_report_parser.add_argument("--output", default="diagnostics")
+    readiness_report_parser.add_argument("--generated-at-utc", default=None)
+
+    horizon_parser = subparsers.add_parser(
+        "horizon-sensitivity",
+        help="Compare the T-7 and T-1 corpora without merging them",
+    )
+    horizon_parser.add_argument("--t7", required=True)
+    horizon_parser.add_argument("--t1", required=True)
+    horizon_parser.add_argument("--output", default="diagnostics")
+    horizon_parser.add_argument("--generated-at-utc", default=None)
 
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
@@ -772,7 +1006,7 @@ def main() -> None:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
 
-        catalogue = _load_catalogue()
+        catalogue = _load_catalogue(args.config) if args.config else _load_catalogue()
         source = OpenFootballGitSource(args.cache_dir)
         staging = QuarantineStore(args.data_dir)
         adapter = OpenFootballAdapter()
@@ -905,7 +1139,13 @@ def main() -> None:
             envelopes.append(json.loads(observation_path.read_text(encoding="utf-8")))
         try:
             report = promote_staged_observations(
-                envelopes, CsvStore(args.data_dir), staging_root=staging_root
+                envelopes,
+                CsvStore(args.data_dir),
+                staging_root=staging_root,
+                datasets=[
+                    item.strip() for item in args.datasets.split(",") if item.strip()
+                ] or None,
+                reuse_existing_entities=args.reuse_existing_entities,
             )
         except (PromotionError, OSError, ValueError) as error:
             print(json.dumps({
@@ -1166,55 +1406,6 @@ def main() -> None:
         derived = _derive_performance(store, catalogue)
         print("Derived CSV row counts: " + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items())))
         _write_audit(store, catalogue, args.data_dir)
-    elif args.command == "collect-openligadb":
-        from .source_control import operation_is_allowed, source_status
-
-        if not operation_is_allowed("openligadb", "collection"):
-            state = source_status("openligadb")
-            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
-            print(json.dumps({
-                "source_id": "openligadb",
-                "operation": "collection",
-                "status": status,
-                "provider_requests_sent": 0,
-            }, sort_keys=True))
-            return
-        from .adapters.openligadb import OpenLigaDBAdapter
-        from .csv_store import CsvStore
-
-        store = CsvStore(args.data_dir)
-        telemetry_path = Path(args.data_dir) / "openligadb_collection_progress.json"
-        report = OpenLigaDBAdapter().collect(
-            store,
-            state_path=args.state_file,
-            force=args.force,
-            telemetry_path=telemetry_path,
-        )
-        report_path = Path(args.data_dir) / "openligadb_collection_report.json"
-        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        roster_report_path = Path(args.data_dir) / "openligadb_roster_audit.json"
-        roster_report_path.write_text(
-            json.dumps(report.get("roster_audits", []), indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        print(json.dumps(report, sort_keys=True))
-    elif args.command == "audit-openligadb":
-        from .source_control import operation_is_allowed, source_status
-
-        if not operation_is_allowed("openligadb", "reconciliation"):
-            state = source_status("openligadb")
-            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
-            print(json.dumps({
-                "source_id": "openligadb",
-                "operation": "reconciliation",
-                "status": status,
-                "provider_requests_sent": 0,
-            }, sort_keys=True))
-            return
-        from .cross_source_audit import write_audit
-
-        summary = write_audit(Path(args.data_dir), Path(args.output_dir))
-        print(json.dumps(summary, indent=2, sort_keys=True))
     elif args.command == "coverage-report":
         from .coverage import build_current_season_coverage
         from .csv_store import CsvStore
@@ -1265,7 +1456,6 @@ def main() -> None:
         controls_path = Path("config/source_controls.json")
         controls = json.loads(controls_path.read_text(encoding="utf-8"))
         openfootball_enabled = os.environ.get("OPENFOOTBALL_ENABLED", "true").lower() == "true"
-        openligadb_enabled = os.environ.get("OPENLIGADB_ENABLED", "true").lower() == "true"
 
         def step_state(enabled: bool, outcome: str) -> str:
             return outcome.lower() if enabled else "skipped"
@@ -1279,16 +1469,6 @@ def main() -> None:
             )
         except (FileNotFoundError, json.JSONDecodeError):
             openfootball_metrics = {}
-
-        openligadb_progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
-        try:
-            openligadb_metrics = (
-                json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
-                if openligadb_enabled and os.environ.get("OPENLIGADB_OUTCOME", "unknown").lower() == "success"
-                else {}
-            )
-        except (FileNotFoundError, json.JSONDecodeError):
-            openligadb_metrics = {}
 
         steps = [
             {
@@ -1313,16 +1493,6 @@ def main() -> None:
                 ),
                 "source_id": "openfootball",
                 "operation": "canonical_ingestion",
-            },
-            {
-                "step_id": "openligadb_collection",
-                "status": step_state(openligadb_enabled, os.environ.get("OPENLIGADB_OUTCOME", "unknown")),
-                "source_id": "openligadb",
-                "operation": "collection",
-                "requests_attempted": openligadb_metrics.get("endpoint_calls_attempted"),
-                "requests_succeeded": openligadb_metrics.get("endpoint_calls_succeeded"),
-                "requests_failed": openligadb_metrics.get("endpoint_calls_failed"),
-                "records_observed": openligadb_metrics.get("records_observed"),
             },
             {
                 "step_id": "current_season_coverage",
@@ -1357,12 +1527,6 @@ def main() -> None:
                     "results.csv",
                     "match_statistics.csv",
                 ])
-        if openligadb_enabled:
-            evidence.extend([
-                "openligadb_collection_report.json",
-                "openligadb_collection_progress.json",
-                "openligadb_roster_audit.json",
-            ])
         report = build_run_report(
             metadata=metadata,
             source_controls=controls,
@@ -2164,18 +2328,47 @@ def main() -> None:
             "report": str(path),
             "summary": report["summary"],
         }, indent=2, sort_keys=True))
+    elif args.command == "approve-espn-statistics-scope":
+        from .espn_statistics_scope import build_approval, load_scope, write_approval
+
+        scope = load_scope(
+            args.scope,
+            metric_registry_path=args.metric_registry,
+            target_competitions_path=args.target_competitions,
+        )
+        approval = build_approval(
+            scope,
+            approver_id=args.approver,
+            approved_at_utc=args.approved_at_utc or None,
+        )
+        path = write_approval(approval, args.approval)
+        print(json.dumps({
+            "status": "APPROVAL_WRITTEN",
+            "approval": str(path),
+            "approval_id": approval["approval_id"],
+            "scope_sha256": approval["scope_sha256"],
+            "pair_count": len(approval["pairs"]),
+        }, indent=2, sort_keys=True))
     elif args.command == "ingest-espn-statistics":
         from .csv_store import CsvStore
         from .espn_statistics_ingestion import ingest_espn_statistics, write_report
 
         report = ingest_espn_statistics(
-            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+            CsvStore(args.data_dir),
+            args.artifact,
+            dry_run=args.dry_run,
+            scope_path=args.scope,
+            approval_path=args.approval,
+            identity_registry_path=args.identity_registry,
+            metric_registry_path=args.metric_registry,
         )
         path = write_report(report, args.output)
         print(json.dumps({
-            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "status": report["status"],
             "report": str(path),
             "rows_written": report["rows_written"],
+            "identity_unresolved": report["identity_unresolved_count"],
+            "scope_unresolved": report["scope_unresolved_count"],
             "unmatched": report["unmatched_count"],
             "ambiguous": report["ambiguous_count"],
             "conflicts": report["conflict_count"],
@@ -2212,6 +2405,170 @@ def main() -> None:
             "ambiguous": report["ambiguous_count"],
             "conflicts": report["conflict_count"],
         }, indent=2, sort_keys=True))
+    elif args.command == "collect-football-data-org":
+        from .adapters.football_data_org import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL", "SKIPPED_SECRET_MISSING"}:
+            raise SystemExit(1)
+    elif args.command == "collect-statsbomb-open-data":
+        from .adapters.statsbomb_open_data import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            max_matches=args.max_matches,
+            max_event_matches=args.max_event_matches,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL"}:
+            raise SystemExit(1)
+    elif args.command == "collect-thesportsdb":
+        from .adapters.thesportsdb import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL"}:
+            raise SystemExit(1)
+    elif args.command == "ingest-provider-fixtures":
+        from .csv_store import CsvStore
+        from .provider_fixture_ingestion import ingest_provider_export, write_report
+
+        report = ingest_provider_export(
+            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "rows_written": report["rows_written"],
+            "unmatched": report["unmatched_count"],
+            "ambiguous": report["ambiguous_count"],
+            "conflicts": report["conflict_count"],
+        }, sort_keys=True))
+    elif args.command == "reconcile-serie-b-history":
+        from .csv_store import CsvStore
+        from .serie_b_history_reconciliation import (
+            crosscheck_kickoff_candidates_with_espn,
+            reconcile_serie_b_history,
+            write_report,
+        )
+
+        report = reconcile_serie_b_history(
+            CsvStore(args.data_dir),
+            args.football_charts_csv,
+            competition_id=args.competition_id,
+            season_id=args.season_id,
+            country=args.country,
+            league=args.league,
+            observations_dir=args.observations_dir,
+        )
+        if args.espn_crosscheck:
+            report = crosscheck_kickoff_candidates_with_espn(
+                report, cache_dir=args.espn_cache_dir
+            )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "repair-serie-b-identity":
+        import json as _json
+        from pathlib import Path as _Path
+        from .serie_b_identity_repair import (
+            apply_identity_repair,
+            build_serie_b_identity_repair,
+            write_repair_artifact,
+        )
+
+        registry_path = _Path(args.registry)
+        registry = _json.loads(registry_path.read_text(encoding="utf-8"))
+        result = build_serie_b_identity_repair(
+            registry,
+            observations_dir=args.observations_dir,
+            data_dir=args.data_dir,
+            now_utc=args.now_utc,
+        )
+        path = write_repair_artifact(result["report"], args.output)
+        applied = apply_identity_repair(
+            registry_path, result["registry"], output_dir=args.output
+        ) if args.apply else None
+        print(_json.dumps({
+            "status": "APPLIED" if applied else "DRY_RUN",
+            "report": str(path),
+            "summary": result["report"]["summary"],
+            "registry_sha256": result["report"]["registry_sha256"],
+            "applied": applied,
+        }, indent=2, sort_keys=True))
+    elif args.command == "promote-serie-b-history":
+        import json as _json
+        from pathlib import Path as _Path
+        from .csv_store import CsvStore
+        from .serie_b_history_promotion import (
+            apply_serie_b_promotion_batch,
+            build_serie_b_promotion_batch,
+            write_promotion_batch,
+        )
+
+        reconciliation = _json.loads(_Path(args.reconciliation).read_text(encoding="utf-8"))
+        review = _json.loads(_Path(args.kickoff_review).read_text(encoding="utf-8"))
+        store = CsvStore(args.data_dir)
+        batch = build_serie_b_promotion_batch(
+            reconciliation,
+            review,
+            store,
+            now_utc=args.now_utc,
+            cutoff_utc=args.cutoff_utc,
+            espn_cache_dir=args.espn_cache_dir,
+        )
+        path = write_promotion_batch(batch, args.output)
+        applied = apply_serie_b_promotion_batch(
+            batch,
+            store,
+            promotion_dir=args.promotion_dir,
+            decision_dir=args.decision_dir,
+            output_dir=args.output,
+            now_utc=args.now_utc,
+            max_promotions=args.max_promotions,
+        ) if args.apply else None
+        print(_json.dumps({
+            "status": applied["status"] if applied else "DRY_RUN",
+            "batch": str(path),
+            "summary": batch["summary"],
+            "applied": applied,
+        }, indent=2, sort_keys=True))
+    elif args.command == "sos-eligibility-report":
+        from .csv_store import CsvStore
+        from .sos_eligibility import build_sos_eligibility_report, write_report
+
+        report = build_sos_eligibility_report(
+            CsvStore(args.data_dir),
+            team_registry_path=args.team_registry,
+            competition_id=args.competition,
+            season_id=args.season,
+            previous_season_id=args.previous_season,
+            as_of_utc=args.as_of_utc,
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
     elif args.command == "completeness-report":
         from .completeness import (
             build_field_completeness,
@@ -2233,6 +2590,188 @@ def main() -> None:
             "status": "REPORT_WRITTEN",
             "report": str(path),
             "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "backtest-universe":
+        from .backtest_universe import build_backtest_universe, write_report
+        from .csv_store import CsvStore
+
+        report = build_backtest_universe(
+            CsvStore(args.data_dir),
+            identity_registry_path=args.identity_registry,
+            target_competitions_path=args.target_competitions,
+            min_history_matches=args.min_history,
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "pilot": report["pilot"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "build-backtest-corpus":
+        from .backtest_corpus import (
+            build_backtest_corpus,
+            render_markdown,
+            write_corpus,
+        )
+
+        seasons = tuple(
+            item.strip() for item in args.seasons.split(",") if item.strip()
+        )
+        report = build_backtest_corpus(
+            data_dir=args.data_dir,
+            identity_registry_path=args.identity_registry,
+            competition_id=args.competition,
+            season_ids=seasons,
+            horizon_days=args.horizon_days,
+            generated_at_utc=args.generated_at_utc,
+        )
+        path = write_corpus(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "summary": report["summary"],
+            "corpus_sha256": report["corpus_sha256"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "class-frequency-baseline":
+        from .class_frequency_baseline import (
+            build_class_frequency_baseline,
+            render_baseline_markdown,
+            write_baseline_report,
+        )
+
+        corpus = json.loads(Path(args.corpus).read_text(encoding="utf-8"))
+        report = build_class_frequency_baseline(
+            corpus,
+            data_dir=args.data_dir,
+            generated_at_utc=args.generated_at_utc,
+            minimum_baseline_matches=args.minimum_baseline_matches,
+        )
+        path = write_baseline_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_baseline_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "model_predictions": report["model_predictions"],
+            "model_skill_claim": report["model_skill_claim"],
+            "baselines": [
+                {
+                    "season_id": item["season_id"],
+                    "status": item["status"],
+                    "baseline_training_match_count": item["baseline_training_match_count"],
+                }
+                for item in report["baselines"]
+            ],
+        }, indent=2, sort_keys=True))
+    elif args.command == "repair-results":
+        from .csv_store import CsvStore
+        from .result_repair import repair_results
+        evidence = json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+        report = repair_results(
+            CsvStore(args.data_dir),
+            evidence,
+            now_utc=args.now,
+            output_dir=args.output,
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "updated": len(report["updated"]),
+            "inserted": len(report["inserted"]),
+            "skipped": len(report["skipped"]),
+            "conflicts": len(report["conflicts"]),
+            "report": report["report_path"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "build-forward-corpus":
+        from .forward_corpus import (
+            build_forward_corpus,
+            render_forward_markdown,
+            write_forward_corpus,
+        )
+        report = build_forward_corpus(
+            data_dir=args.data_dir,
+            team_registry_path=args.team_registry,
+            fixture_registry_path=args.fixture_registry,
+            schedule_evidence_path=args.schedule_evidence,
+            now_utc=args.now,
+            horizon_days=args.horizon_days,
+            freshness_limit_hours=args.freshness_limit_hours,
+        )
+        path = write_forward_corpus(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_forward_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "run_date_utc": report["run_date_utc"],
+            "fixtures_in_horizon": report["fixtures_in_horizon"],
+            "ready_packages": report["ready_packages"],
+            "blocked_packages": report["blocked_packages"],
+            "report": str(path),
+        }, indent=2, sort_keys=True))
+    elif args.command == "build-forward-evidence":
+        from .forward_evidence import build_forward_evidence
+        competitions = (
+            [item.strip() for item in args.competitions.split(",") if item.strip()]
+            if args.competitions else None
+        )
+        summary = build_forward_evidence(
+            data_dir=args.data_dir,
+            team_registry_path=args.team_registry,
+            history_staging_dir=args.history_staging_dir,
+            now_utc=args.now,
+            output_dir=args.output,
+            horizon_days=args.horizon_days,
+            competitions=competitions,
+        )
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    elif args.command == "readiness-report":
+        from .readiness_report import (
+            build_readiness_report,
+            render_readiness_markdown,
+            write_readiness_report,
+        )
+        corpus = json.loads(Path(args.corpus).read_text(encoding="utf-8"))
+        forward = json.loads(Path(args.forward).read_text(encoding="utf-8"))
+        report = build_readiness_report(
+            corpus,
+            forward,
+            generated_at_utc=args.generated_at_utc,
+        )
+        path = write_readiness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_readiness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "report": str(path),
+            "backtest_seasons": len(report["backtest"]["by_season"]),
+            "forward_status": report["forward"]["status"],
+            "forward_ready": report["forward"]["ready_packages"],
+            "forward_blocked": report["forward"]["blocked_packages"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "horizon-sensitivity":
+        from .horizon_sensitivity import (
+            build_horizon_sensitivity,
+            render_horizon_markdown,
+            write_horizon_report,
+        )
+        t7 = json.loads(Path(args.t7).read_text(encoding="utf-8"))
+        t1 = json.loads(Path(args.t1).read_text(encoding="utf-8"))
+        report = build_horizon_sensitivity(
+            t7, t1, generated_at_utc=args.generated_at_utc
+        )
+        path = write_horizon_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_horizon_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "report": str(path),
+            "status": report["status"],
+            "shared_fixtures": report["row_comparison"]["shared_fixtures"],
+            "changed_feature_rows": report["row_comparison"]["changed_feature_rows"],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore

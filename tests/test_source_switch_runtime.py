@@ -41,13 +41,6 @@ class _Response:
     ("module_name", "call"),
     [
         ("openfooty.openfootapi_probe", "openfootapi"),
-        ("openfooty.openligadb_probe", "openligadb"),
-        ("openfooty.openligadb_contamination_probe", "openligadb"),
-        ("openfooty.openligadb_fifa_penalty_detail_audit", "openligadb"),
-        ("openfooty.openligadb_match_detail_audit", "openligadb"),
-        ("openfooty.openligadb_stale_status_probe", "openligadb"),
-        ("openfooty.openligadb_team_id_provenance", "openligadb"),
-        ("openfooty.adapters.openligadb", "openligadb"),
     ],
 )
 def test_off_switch_prevents_provider_transport_call(
@@ -68,10 +61,6 @@ def test_off_switch_prevents_provider_transport_call(
         monkeypatch.setattr(module.urllib.request, "urlopen", transport)
         with pytest.raises(source_control.SourceControlError) as error:
             module.request_json("/v1/health", tmp_path / "out")
-    elif module_name == "openfooty.openligadb_probe":
-        monkeypatch.setattr(module, "urlopen", transport)
-        with pytest.raises(source_control.SourceControlError) as error:
-            module.fetch_json("/getavailableleagues/2026")
     else:
         with pytest.raises(source_control.SourceControlError) as error:
             module.fetch_json("/getavailableleagues/2026", opener=transport)
@@ -85,8 +74,6 @@ def test_off_switch_prevents_provider_transport_call(
     ("module_name", "call"),
     [
         ("openfooty.openfootapi_probe", "openfootapi"),
-        ("openfooty.openligadb_probe", "openligadb"),
-        ("openfooty.adapters.openligadb", "openligadb"),
     ],
 )
 def test_on_switch_reaches_mocked_provider_transport(
@@ -106,9 +93,6 @@ def test_on_switch_reaches_mocked_provider_transport(
     if module_name == "openfooty.openfootapi_probe":
         monkeypatch.setattr(module.urllib.request, "urlopen", transport)
         result = module.request_json("/v1/health", tmp_path / "out")
-    elif module_name == "openfooty.openligadb_probe":
-        monkeypatch.setattr(module, "urlopen", transport)
-        result = module.fetch_json("/getavailableleagues/2026")
     else:
         result = module.fetch_json("/getavailableleagues/2026", opener=transport)
 
@@ -133,31 +117,10 @@ def test_switches_are_independent_for_all_eight_sources(tmp_path):
             assert after[source_id]["enabled"] is enabled
 
 
-def test_openfootball_collection_is_not_conditioned_on_openligadb_switch():
-    workflow = (
-        Path(__file__).resolve().parents[1]
-        / ".github" / "workflows" / "collect-football-data.yml"
-    ).read_text(encoding="utf-8")
-    openfootball_step = workflow.index("Collect configured OpenFootball competitions")
-    openligadb_gate = workflow.index("Enforce OpenLigaDB collection manual switch")
-    assert openfootball_step > openligadb_gate
-    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in workflow
-    assert "steps.openligadb_gate.outputs.enabled" not in workflow.split(
-        "Collect configured OpenFootball competitions", 1
-    )[1].split("Poll and collect OpenLigaDB provider observations", 1)[0]
-
-
 @pytest.mark.parametrize(
     "module_name",
     [
         "openfooty.openfootapi_probe",
-        "openfooty.openligadb_probe",
-        "openfooty.openligadb_contamination_probe",
-        "openfooty.openligadb_fifa_penalty_detail_audit",
-        "openfooty.openligadb_match_detail_audit",
-        "openfooty.openligadb_stale_status_probe",
-        "openfooty.openligadb_team_id_provenance",
-        "openfooty.adapters.openligadb",
     ],
 )
 def test_global_off_blocks_every_existing_provider_transport(
@@ -185,10 +148,6 @@ def test_global_off_blocks_every_existing_provider_transport(
         monkeypatch.setattr(module.urllib.request, "urlopen", transport)
         def call():
             return module.request_json("/v1/health", tmp_path / "out")
-    elif module_name == "openfooty.openligadb_probe":
-        monkeypatch.setattr(module, "urlopen", transport)
-        def call():
-            return module.fetch_json("/getavailableleagues/2026")
     else:
         def call():
             return module.fetch_json("/getavailableleagues/2026", opener=transport)
@@ -237,13 +196,7 @@ def test_existing_provider_workflows_all_honor_global_switch():
     names = [
         "qualify-11footy-release.yml",
         "qualify-openfootapi.yml",
-        "qualify-openligadb.yml",
         "collect-football-data.yml",
-        "audit-fifa-penalty-details.yml",
-        "audit-openligadb-contamination.yml",
-        "audit-openligadb-match-85382.yml",
-        "audit-openligadb-stale-status.yml",
-        "audit-openligadb-team-id-provenance.yml",
     ]
     for name in names:
         workflow = (root / name).read_text(encoding="utf-8")
@@ -279,11 +232,8 @@ def test_openfootapi_workflow_gate_uses_switches_not_operation_allowlists():
 def test_source_workflow_gate_expressions_do_not_use_operation_allowlists():
     root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
     for name in (
-        "qualify-openfootapi.yml", "qualify-openligadb.yml",
-        "qualify-11footy-release.yml", "collect-football-data.yml",
-        "audit-fifa-penalty-details.yml", "audit-openligadb-contamination.yml",
-        "audit-openligadb-match-85382.yml", "audit-openligadb-stale-status.yml",
-        "audit-openligadb-team-id-provenance.yml",
+        "qualify-openfootapi.yml", "qualify-11footy-release.yml",
+        "collect-football-data.yml",
     ):
         assert "allowed_operations" not in (root / name).read_text(encoding="utf-8"), name
 
@@ -363,15 +313,3 @@ def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
     envelope = json.loads(staged[0].read_text(encoding="utf-8"))
     assert envelope["canonical_ingestion"] is False
     assert envelope["registry_source_id"] == "openfootball"
-
-
-def test_openligadb_cli_uses_general_collection_operation():
-    cli = (
-        Path(__file__).resolve().parents[1] / "src" / "openfooty" / "cli.py"
-    ).read_text(encoding="utf-8")
-    section = cli.split('elif args.command == "collect-openligadb":', 1)[1].split(
-        'elif args.command == "audit-openligadb":', 1
-    )[0]
-    assert 'operation_is_allowed("openligadb", "collection")' in section
-    assert '"operation": "collection"' in section
-    assert "quarantine_collection" not in section

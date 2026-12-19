@@ -27,15 +27,6 @@ def test_openfootball_json_and_text_catalogues_only_configure_2026_27():
             assert "2026-27" in competition["path"]
 
 
-def test_openligadb_and_open_matchday_targets_are_current_season():
-    adapter = (ROOT / "src" / "openfooty" / "adapters" / "openligadb.py").read_text()
-    probe = (ROOT / "src" / "openfooty" / "openligadb_probe.py").read_text()
-    candidates = (ROOT / "src" / "openfooty" / "candidate_source_probes.py").read_text()
-    assert "SEASON = 2026" in adapter
-    assert "SEASON = 2026" in probe
-    assert "fixtures_2627.csv" in candidates
-
-
 def test_statsbomb_historical_payloads_are_excluded_when_no_current_season_exists():
     scope = json.loads((ROOT / "config" / "season_scope.json").read_text())
     statsbomb = scope["provider_season_mapping"]["statsbomb"]

@@ -315,3 +315,113 @@ def test_promotion_creates_schema_only_results_and_statistics_inputs(tmp_path):
             reader = csv.DictReader(handle)
             assert reader.fieldnames == list(SCHEMAS[dataset])
             assert list(reader) == []
+
+
+def test_match_statistics_promotion_uses_fixture_team_metric_key(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    record = {
+        "fixture_id": "f1",
+        "team_id": "t1",
+        "statistic": "shots",
+        "value": "10",
+        "unit": "count",
+        "source_id": "openfootball_football_json",
+        "source_url": "https://example.test/stats",
+        "retrieved_at_utc": "2026-12-19T00:00:00Z",
+        "parser_version": "1",
+        "source_record_id": "f1:t1:shots",
+        "record_hash": "a" * 64,
+    }
+    decision = validate_promotion_batch(
+        {"match_statistics": [record]},
+        {"match_statistics": []},
+        control_path=str(controls),
+    )
+    assert decision["promotion_authorized"] is True
+    with pytest.raises(PromotionError, match="refusing overwrite"):
+        validate_promotion_batch(
+            {"match_statistics": [record]},
+            {"match_statistics": [{**record, "value": "9"}]},
+            control_path=str(controls),
+        )
+
+
+def _result(fixture_id, home, away, *, retrieved="2026-12-18T17:49:34Z"):
+    return {
+        "fixture_id": fixture_id,
+        "home_score": home,
+        "away_score": away,
+        "half_time_home_score": "",
+        "half_time_away_score": "",
+        "result_status": "final",
+        "source_id": "openfootball_football_json",
+        "source_url": "https://github.com/openfootball/football.json/blob/master/2025-26/de.1.json",
+        "retrieved_at_utc": retrieved,
+        "parser_version": "2",
+        "source_record_id": "",
+        "record_hash": "",
+    }
+
+
+def test_reuse_existing_entities_keeps_identical_result_and_adds_missing(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    store = CsvStore(tmp_path / "processed")
+    existing = _result("fixture-a", "1", "0")
+    store.write("results", [existing])
+    staging = tmp_path / "staging"
+    envelope = QuarantineStore(staging).retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2025-26/de.1.json",
+        retrieved_at_utc="2026-12-19T10:00:00Z",
+        competition_id="de-bundesliga",
+        season_id="de-bundesliga:2025-26",
+        raw_payload=b'{"matches": []}',
+        normalized_records={
+            "results": [
+                _result("fixture-a", "1", "0", retrieved="2026-12-19T10:00:00Z"),
+                _result("fixture-b", "0", "0", retrieved="2026-12-19T10:00:00Z"),
+            ]
+        },
+        control_path=controls,
+    )
+    report = promote_staged_observations(
+        [envelope],
+        store,
+        staging_root=staging,
+        control_path=controls,
+        datasets=["results"],
+        reuse_existing_entities=True,
+    )
+    assert report["write_performed"] is True
+    rows = {row["fixture_id"]: row for row in store.read("results")}
+    assert set(rows) == {"fixture-a", "fixture-b"}
+    assert rows["fixture-a"]["retrieved_at_utc"] == "2026-12-18T17:49:34Z"
+    assert rows["fixture-b"]["home_score"] == "0"
+
+
+def test_reuse_existing_entities_refuses_conflicting_result(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    store = CsvStore(tmp_path / "processed")
+    store.write("results", [_result("fixture-a", "1", "0")])
+    staging = tmp_path / "staging"
+    envelope = QuarantineStore(staging).retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2025-26/de.1.json",
+        retrieved_at_utc="2026-12-19T10:00:00Z",
+        competition_id="de-bundesliga",
+        season_id="de-bundesliga:2025-26",
+        raw_payload=b'{"matches": []}',
+        normalized_records={
+            "results": [_result("fixture-a", "2", "0", retrieved="2026-12-19T10:00:00Z")]
+        },
+        control_path=controls,
+    )
+    with pytest.raises(PromotionError, match="disagrees on home_score"):
+        promote_staged_observations(
+            [envelope],
+            store,
+            staging_root=staging,
+            control_path=controls,
+            datasets=["results"],
+            reuse_existing_entities=True,
+        )

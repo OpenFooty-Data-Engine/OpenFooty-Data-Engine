@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -12,11 +14,11 @@ COMPETITION_ID = "eng-premier-league"
 SEASON_ID = f"{COMPETITION_ID}:2026-27"
 
 
-def _store(tmp_path: Path) -> CsvStore:
+def _store(tmp_path: Path, competition_id: str = COMPETITION_ID) -> CsvStore:
     store = CsvStore(tmp_path / "data")
     store.write("seasons", [{
-        "season_id": SEASON_ID,
-        "competition_id": COMPETITION_ID,
+        "season_id": f"{competition_id}:2026-27",
+        "competition_id": competition_id,
         "season_name": "2026-27",
         "is_current": "true",
     }])
@@ -26,8 +28,8 @@ def _store(tmp_path: Path) -> CsvStore:
     ])
     store.write("fixtures", [{
         "fixture_id": "f1",
-        "competition_id": COMPETITION_ID,
-        "season_id": SEASON_ID,
+        "competition_id": competition_id,
+        "season_id": f"{competition_id}:2026-27",
         "home_team_id": "t-hull",
         "away_team_id": "t-spurs",
         "kickoff_date": "2026-12-14",
@@ -54,12 +56,13 @@ def _observation(
     kickoff: str = "2026-12-14T20:00:00Z",
     home: int = 2,
     away: int = 0,
+    competition_id: str = COMPETITION_ID,
 ) -> dict:
     return {
         "source_id": "pitchapi",
         "source_event_id": event_id,
-        "competition_id": COMPETITION_ID,
-        "season_id": SEASON_ID,
+        "competition_id": competition_id,
+        "season_id": f"{competition_id}:2026-27",
         "season_label": "2026/27",
         "kickoff_utc": kickoff,
         "status": "finished",
@@ -370,3 +373,49 @@ def test_configured_reviewed_alias_resolves_a_short_provider_name(tmp_path, monk
     report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
     assert report["rows_written"] == 6
     assert report["identity_matches"][0]["home_rule"] == "reviewed_alias"
+
+
+def test_configured_pitchapi_competitions_resolve_to_canonical_rows_with_fixtures(tmp_path):
+    from openfooty.pitchapi_statistics_ingestion import validate_pitchapi_competition_map
+
+    config = json.loads((Path(__file__).resolve().parents[1] / "config/pitchapi_competitions.json").read_text())
+    competition_rows = [
+        {"competition_id": league["competition_id"]}
+        for league in config["leagues"]
+    ]
+    fixture_rows = [
+        {"competition_id": league["competition_id"]}
+        for league in config["leagues"]
+    ]
+    assert validate_pitchapi_competition_map(competition_rows, fixture_rows) == []
+
+    fixture_rows.pop()
+    errors = validate_pitchapi_competition_map(competition_rows, fixture_rows)
+    assert errors
+    assert "has no canonical fixtures" in errors[0]
+
+
+def test_actual_pitchapi_competition_map_is_not_empty_or_stale():
+    import csv
+    from openfooty.pitchapi_statistics_ingestion import validate_pitchapi_competition_map
+
+    root = Path(__file__).resolve().parents[1]
+    competitions_path = root / "data" / "processed" / "competitions.csv"
+    fixtures_path = root / "data" / "processed" / "fixtures.csv"
+    if not competitions_path.exists() or not fixtures_path.exists():
+        pytest.skip("canonical CSV snapshot is not available")
+    with competitions_path.open(newline="", encoding="utf-8") as handle:
+        competitions = list(csv.DictReader(handle))
+    with fixtures_path.open(newline="", encoding="utf-8") as handle:
+        fixtures = list(csv.DictReader(handle))
+    assert validate_pitchapi_competition_map(competitions, fixtures) == []
+
+
+@pytest.mark.parametrize("competition_id", ["eng-pl", "es-laliga"])
+def test_premier_league_and_laliga_observations_pass_the_competition_gate(tmp_path, competition_id):
+    store = _store(tmp_path, competition_id)
+    report = ingest_pitchapi_statistics(
+        store, _write_export(tmp_path, [_observation(competition_id=competition_id)])
+    )
+    assert report["rows_written"] == 6
+    assert report["unmatched_count"] == 0

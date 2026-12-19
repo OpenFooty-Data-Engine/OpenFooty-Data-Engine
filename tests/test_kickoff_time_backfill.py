@@ -370,34 +370,6 @@ def test_backfill_does_not_correct_date_for_finished_fixture(tmp_path):
     assert store.read("fixtures")[0]["kickoff_date"] == "2026-12-20"
 
 
-def test_canonical_collector_ingests_goal_before_backfilling():
-    workflow = Path(".github/workflows/collect-football-data.yml").read_text(encoding="utf-8")
-
-    assert "actions: read" in workflow
-    assert workflow.index("Ingest GOAL API quarantine observations") < workflow.index(
-        "Backfill local kickoff clocks from provider UTC"
-    )
-    assert workflow.index("Extract football-data.org observations") < workflow.index(
-        "Ingest football-data.org observations"
-    )
-    assert workflow.index("Ingest football-data.org observations") < workflow.index(
-        "Backfill local kickoff clocks from provider UTC"
-    )
-    assert workflow.index("Fetch football-data.org past and upcoming matches") < workflow.index(
-        "Extract football-data.org historical observations"
-    )
-    assert "--days-ahead 45" in workflow
-    assert workflow.index("Extract football-data.org historical observations") < workflow.index(
-        "Ingest football-data.org historical observations"
-    )
-    assert workflow.index("Ingest football-data.org historical observations") < workflow.index(
-        "Backfill local kickoff clocks from provider UTC"
-    )
-    assert "openfooty backfill-kickoff-time" in workflow
-    assert "--adjudicate-date-conflicts" in workflow
-    assert "--allow-single-provider-date-correction" in workflow
-
-
 def test_backfill_records_official_kickoff_provenance(tmp_path):
     store = _store(tmp_path)
     _observation(

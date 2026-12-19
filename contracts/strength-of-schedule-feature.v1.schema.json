@@ -58,6 +58,17 @@
         "retrieved_at_utc": {
           "type": "string",
           "format": "date-time"
+        },
+        "availability_basis": {
+          "type": "string",
+          "enum": [
+            "observed_retrieval",
+            "reconstructed_kickoff_plus_lag"
+          ]
+        },
+        "availability_utc": {
+          "type": "string",
+          "format": "date-time"
         }
       }
     },

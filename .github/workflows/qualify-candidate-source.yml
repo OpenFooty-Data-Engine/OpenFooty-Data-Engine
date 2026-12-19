@@ -12,15 +12,8 @@ on:
           - openplay
           - open-matchday
           - worldcup26
-          - sportsapipro
           - uefa
           - voetbalinbelgie
-          - openligadb
-      allow_quota_override:
-        description: "SportsAPI Pro only: permit a manual run of up to 30 extra requests after checking the free-tier daily quota."
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -44,7 +37,6 @@ jobs:
         id: source_gate
         env:
           SOURCE_ID: ${{ inputs.source_id }}
-          ALLOW_QUOTA_OVERRIDE: ${{ inputs.allow_quota_override }}
         run: |
           python - <<'PY'
           import json, os
@@ -54,13 +46,10 @@ jobs:
           source = config["sources"][source_id]
           global_enabled = bool(config.get("global", {}).get("enabled", True))
           source_enabled = bool(source.get("enabled"))
-          quota_override = os.environ.get("ALLOW_QUOTA_OVERRIDE", "false").lower() == "true"
           if not global_enabled:
               enabled, reason = False, "GLOBAL_SWITCH_OFF"
           elif not source_enabled:
               enabled, reason = False, "SOURCE_SWITCH_OFF"
-          elif source_id == "sportsapipro" and not quota_override:
-              enabled, reason = False, "MANUAL_DISPATCH_DEFAULT_OFF"
           else:
               enabled, reason = True, "SWITCHES_AND_QUOTA_GATE_PASSED"
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:

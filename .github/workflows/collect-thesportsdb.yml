@@ -1,0 +1,129 @@
+name: Collect TheSportsDB fixtures, results and tables
+
+on:
+  schedule:
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+    inputs:
+      max_requests:
+        description: "Hard request cap"
+        required: false
+        default: "20"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thesportsdb-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAX_REQUESTS: ${{ inputs.max_requests || '20' }}
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine
+        run: python -m pip install -e .
+
+      - name: Prepare private append-only archive worktree
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/thesportsdb-archive"
+          if git ls-remote --exit-code --heads origin thesportsdb-archive >/dev/null 2>&1; then
+            git fetch origin thesportsdb-archive
+            git worktree add -B thesportsdb-archive "$archive_path" origin/thesportsdb-archive
+          else
+            git worktree add -b thesportsdb-archive "$archive_path" HEAD
+          fi
+
+      - name: Collect TheSportsDB fixtures, results and tables
+        env:
+          PYTHONPATH: src
+          THESPORTSDB_API_KEY: ${{ secrets.THESPORTSDB_API_KEY }}
+        run: |
+          set -euo pipefail
+          openfooty collect-thesportsdb \
+            --archive-dir "$RUNNER_TEMP/thesportsdb-archive" \
+            --export-path diagnostics/thesportsdb_fixture_export.json \
+            --max-requests "$MAX_REQUESTS"
+
+      - name: Promote into canonical datasets
+        env:
+          PYTHONPATH: src
+        run: |
+          openfooty ingest-provider-fixtures \
+            --artifact diagnostics/thesportsdb_fixture_export.json \
+            --data-dir data/processed \
+            --output data/processed
+
+      - name: Verify approved source has canonical rows
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/verify_approved_source_canonical_rows.py \
+            --data-dir data/processed \
+            --required-sources thesportsdb \
+            --output data/processed/thesportsdb_canonical_source_gate.json
+
+      - name: Publish run summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json, os
+          from pathlib import Path
+          report = Path(os.environ["RUNNER_TEMP"]) / "thesportsdb-archive" / "collection_report.json"
+          if report.exists():
+              data = json.loads(report.read_text())
+              print("### TheSportsDB collection")
+              for key in ("status", "requests_attempted", "fixture_observations", "standing_observations"):
+                  print(f"- {key}: {data.get(key)}")
+              print(f"- errors: {len(data.get('errors') or [])}")
+          paths = sorted(glob.glob("data/processed/thesportsdb_fixture_ingestion_*.json"))
+          if paths:
+              data = json.loads(Path(paths[-1]).read_text())
+              print("### TheSportsDB canonical promotion")
+              for key in ("matched_observation_count", "created_fixture_count", "results_written", "standings_written", "unmatched_count", "ambiguous_count", "conflict_count"):
+                  print(f"- {key}: {data.get(key)}")
+          PY
+
+      - name: Commit raw observations to private archive branch
+        if: always() && hashFiles('diagnostics/thesportsdb_fixture_export.json') != ''
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/thesportsdb-archive"
+          cp diagnostics/thesportsdb_fixture_export.json "$archive_path/export.json"
+          git -C "$archive_path" add -A
+          if git -C "$archive_path" diff --cached --quiet; then
+            echo "No archive changes to commit."
+            exit 0
+          fi
+          git -C "$archive_path" config user.name "github-actions[bot]"
+          git -C "$archive_path" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$archive_path" commit -m "data: archive TheSportsDB collection from run ${{ github.run_id }} [skip ci]"
+          git -C "$archive_path" push origin HEAD:thesportsdb-archive
+
+      - name: Upload export and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesportsdb-collection-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/thesportsdb_fixture_export.json
+            data/processed/thesportsdb_fixture_ingestion_*.json
+            data/processed/thesportsdb_fixture_ingestion_*.md
+            data/processed/thesportsdb_canonical_source_gate.json
+          if-no-files-found: warn
+          retention-days: 90

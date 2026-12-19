@@ -108,15 +108,9 @@ def test_public_and_owner_authorized_sources_have_private_internal_use_scope_and
     }
     assert without_project_authorization == {"openfootapi"}
     for source_id, source in controls["sources"].items():
-        if source_id == "openfootapi":
+        if source_id == "openfootapi" or source.get("status") == "PROVIDER_DELETED":
             continue
         scope = source["approved_use_scope"].lower()
-        if source_id == "sportsapipro":
-            assert scope.startswith("project-owner authorization")
-            assert "secondary" in scope
-            assert "zero-cost" in scope
-            assert "st-06" in scope
-            continue
         assert scope.startswith("project owner authorizes")
         assert "no private use" not in scope
         assert "no model use" not in scope
@@ -129,6 +123,8 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
     controls = load_strict_json(CONTROLS_PATH)
     for source in matrix["sources"]:
         configured = controls["sources"][source["source_id"]]
+        if configured.get("status") == "PROVIDER_DELETED":
+            continue
         public_evidence = configured["source_register"]["public_access_evidence"]
         publicly_accessible = any(
             isinstance(item, str) and item.strip() for item in public_evidence
@@ -145,8 +141,6 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
         expected_prediction = "NOT_READY_SCOPE_EXCLUDED" if "prediction" in excluded else permitted
         if "evaluation" in excluded:
             expected_evaluation = "NOT_READY_SCOPE_EXCLUDED"
-        elif source["source_id"] == "sportsapipro":
-            expected_evaluation = "QUARANTINE_ONLY"
         else:
             expected_evaluation = permitted
         assert source["model_use"]["training"] == expected_training
@@ -238,24 +232,6 @@ def test_all_public_sources_have_all_private_activity_permissions():
             assert operation_is_allowed(source_id, "commercial_use", path=CONTROLS_PATH)
 
 
-def test_sportsapipro_status_does_not_block_public_source_use():
-    from openfooty.source_control import operation_is_allowed
-
-    controls = load_strict_json(CONTROLS_PATH)
-    source = controls["sources"]["sportsapipro"]
-    assert source["status"] == "COLLECTION_APPROVED"
-    assert source["enabled"] is True
-    assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["source_register"]["public_access_evidence"]
-    assert source["activity_permissions"]["redistribution"] is False
-    assert source["activity_permissions"]["commercial_use"] is False
-    assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("sportsapipro", "quarantine_retention", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "canonical_ingestion", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "commercial_use", path=CONTROLS_PATH)
 
 
 def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():

@@ -92,3 +92,31 @@ results, identities, predictions or training rows.
 - SportsAPI Pro collection remains disabled until its collector and ingestion
   path are implemented and tested.
 - AFCON is not covered by PitchAPI.
+
+
+## PR-07 gate record (2026-12-19)
+
+Status: **free-tier breadth authorised; independent corroboration blocked on lineage.**
+
+- Public documentation now verifies the free plan: 15,000 requests/day, 600
+  requests/minute sustained, 60 requests/minute on the live snapshot, reset at
+  00:00 UTC, and HTTP 429 with `Retry-After` on either limit. Source:
+  https://pitchapi.dev/pricing and https://pitchapi.dev/docs#rate-limits.
+- Free historical depth is the current season and the previous season
+  (2025/2026 and 2026/2027 today), plus next-season fixtures when published.
+  The archive before that is paid. Source: https://pitchapi.dev/pricing.
+- PitchAPI covers all 77 leagues and every data endpoint on the free plan.
+  Source: https://pitchapi.dev/about.
+- Upstream lineage is not disclosed. The About page says a match is ingested
+  from "the competition's event feed" but does not name the feed operator or
+  rights holder. PitchAPI may be used for breadth, but it cannot be counted as
+  independent corroboration of Cornerflick or another provider for the same
+  fixture and metric.
+- Cornerflick remains the verified zero-cost path: no API key, resumable state,
+  nine competitions, and canonical promotion with conflicts reported rather than
+  overwritten.
+- Consequence: free-tier PitchAPI breadth may proceed within the documented
+  limits. No paid upgrade is authorised. PR-05 remains blocked for independent
+  corroboration, not for basic free-tier acquisition.
+- Evidence record: `docs/verification/PITCHAPI_FREE_PLAN_EVIDENCE_2026-12-19.md`.
+- Recorded decision: `config/statistics_source_decisions.v1.json`.

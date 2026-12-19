@@ -14,6 +14,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from .availability_reconstruction import (
+    LIVE_PATH,
+    OBSERVED_RETRIEVAL,
+    AvailabilityReconstructionError,
+    load_policy as load_availability_policy,
+    resolve_availability,
+)
 from .prediction_data_adapter import _kickoff_utc, _read_csv, _utc
 from .prediction_policy import load_policy
 from .prediction_response_v2 import (
@@ -110,8 +117,14 @@ def _history_rows(
     source_to_canonical: Mapping[str, str],
     *,
     as_of_kickoff_utc: str,
+    availability_mode: str = OBSERVED_RETRIEVAL,
+    availability_path: str = LIVE_PATH,
+    availability_policy: Mapping[str, Any] | None = None,
+    reconstructed_at_utc: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int], list[str]]:
     """Build the shared feature-row schema from canonical fixture/result rows."""
+    if availability_policy is None:
+        availability_policy = load_availability_policy()
     results_by_fixture: dict[str, list[dict[str, str]]] = {}
     for result in results:
         results_by_fixture.setdefault((result.get("fixture_id") or "").strip(), []).append(result)
@@ -178,10 +191,27 @@ def _history_rows(
         ):
             diagnostics.append("history_fixture_provenance_incomplete")
             continue
-        if retrieved >= as_of_kickoff_utc:
-            diagnostics.append("history_fixture_retrieved_after_forecast_time")
+        try:
+            availability = resolve_availability(
+                source_id=source_id,
+                dataset="results",
+                kickoff_utc=kickoff,
+                retrieved_at_utc=retrieved,
+                mode=availability_mode,
+                path=availability_path,
+                policy=availability_policy,
+                reconstructed_at_utc=reconstructed_at_utc,
+            )
+        except AvailabilityReconstructionError as error:
+            diagnostics.append(f"history_availability_rejected:{error}")
             continue
-        rows.append({
+        if availability["availability_utc"] >= as_of_kickoff_utc:
+            if availability["availability_basis"] == OBSERVED_RETRIEVAL:
+                diagnostics.append("history_fixture_retrieved_after_forecast_time")
+            else:
+                diagnostics.append("history_fixture_availability_after_forecast_time")
+            continue
+        row = {
             "match_id": fixture_id,
             "fixture_id": fixture_id,
             "source_id": source_id,
@@ -197,7 +227,9 @@ def _history_rows(
             "status": "completed",
             "home_goals": int((result.get("home_score") or "").strip()),
             "away_goals": int((result.get("away_score") or "").strip()),
-        })
+            **availability,
+        }
+        rows.append(row)
     return rows, missing_results, sorted(set(diagnostics))
 
 

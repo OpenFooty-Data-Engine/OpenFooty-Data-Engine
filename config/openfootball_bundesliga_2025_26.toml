@@ -1,0 +1,18 @@
+# Historical OpenFootball Bundesliga 2025/26 collection.
+# Same CC0 source family and parser as the 2026-27 catalogue. This file exists
+# only to retrieve the completed prior season for leakage-safe history; it does
+# not approve cross-provider identity mappings.
+
+source_id = "openfootball_football_json"
+repository = "openfootball/football.json"
+ref = "master"
+season = "2025-26"
+
+[[competitions]]
+competition_id = "de-bundesliga"
+name = "German Bundesliga"
+country = "Germany"
+timezone = "Europe/Berlin"
+season_id = "de-bundesliga:2025-26"
+path = "2025-26/de.1.json"
+expected_match_count = 306

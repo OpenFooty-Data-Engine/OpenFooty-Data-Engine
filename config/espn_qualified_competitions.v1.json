@@ -1,0 +1,85 @@
+{
+  "schema_version": "espn-qualified-competitions-v1",
+  "source_id": "espn",
+  "description": "Competitions the ESPN adapter may collect. Qualification is collection evidence, not canonical promotion approval.",
+  "competitions": [
+    {
+      "competition_id": "eng-pl",
+      "espn_slug": "eng.1",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/verification/REPLACEMENT_SOURCE_TESTS_2026-12-19.md"
+      ]
+    },
+    {
+      "competition_id": "de-bundesliga",
+      "espn_slug": "ger.1",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/verification/REPLACEMENT_SOURCE_TESTS_2026-12-19.md"
+      ]
+    },
+    {
+      "competition_id": "fr-ligue-1",
+      "espn_slug": "fra.1",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/verification/REPLACEMENT_SOURCE_TESTS_2026-12-19.md"
+      ]
+    },
+    {
+      "competition_id": "pt-primeira-liga",
+      "espn_slug": "por.1",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/verification/REPLACEMENT_SOURCE_TESTS_2026-12-19.md"
+      ]
+    },
+    {
+      "competition_id": "esp-segunda-division",
+      "espn_slug": "esp.2",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"
+      ]
+    },
+    {
+      "competition_id": "it-serie-b",
+      "espn_slug": "ita.2",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"
+      ]
+    },
+    {
+      "competition_id": "uefa-champions-league",
+      "espn_slug": "uefa.champions",
+      "status": "QUALIFIED_QUARANTINE",
+      "evidence_refs": [
+        "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md",
+        "docs/verification/REPLACEMENT_SOURCE_TESTS_2026-12-19.md"
+      ]
+    }
+  ],
+  "unsupported_target_competitions": [
+    "eng-championship",
+    "esp-la-liga",
+    "de-2-bundesliga",
+    "it-serie-a",
+    "fr-ligue-2",
+    "uefa-europa-league",
+    "uefa-conference-league",
+    "nl-eredivisie",
+    "sco-premiership",
+    "tr-super-lig",
+    "saudi-pro-league",
+    "fifa-world-cup",
+    "afcon"
+  ]
+}

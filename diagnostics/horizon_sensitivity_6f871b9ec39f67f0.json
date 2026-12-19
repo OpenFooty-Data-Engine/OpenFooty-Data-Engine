@@ -1,0 +1,107 @@
+{
+  "boundaries": {
+    "canonical_writes": 0,
+    "corpora_merged": false,
+    "model_predictions": 0,
+    "provider_requests": 0
+  },
+  "competition_id": "de-bundesliga",
+  "coverage": {
+    "t1_by_season": {
+      "de-bundesliga:2025-26": {
+        "both_sos_complete": 125,
+        "completed_fixtures": 306,
+        "excluded_fixtures": 90,
+        "exclusion_reason_counts": {
+          "history_empty": 7,
+          "insufficient_history:away": 83,
+          "insufficient_history:home": 83
+        },
+        "included_fixtures": 216,
+        "mean_away_used_matches": 10.0,
+        "mean_home_used_matches": 10.0,
+        "statistics_rows": 0,
+        "temporal_complete": 216
+      },
+      "de-bundesliga:2026-27": {
+        "both_sos_complete": 15,
+        "completed_fixtures": 33,
+        "excluded_fixtures": 8,
+        "exclusion_reason_counts": {
+          "insufficient_history:away": 4,
+          "insufficient_history:home": 4
+        },
+        "included_fixtures": 25,
+        "mean_away_used_matches": 10.0,
+        "mean_home_used_matches": 10.0,
+        "statistics_rows": 0,
+        "temporal_complete": 25
+      }
+    },
+    "t7_by_season": {
+      "de-bundesliga:2025-26": {
+        "both_sos_complete": 118,
+        "completed_fixtures": 306,
+        "excluded_fixtures": 90,
+        "exclusion_reason_counts": {
+          "history_empty": 10,
+          "insufficient_history:away": 80,
+          "insufficient_history:home": 80
+        },
+        "included_fixtures": 216,
+        "mean_away_used_matches": 10.0,
+        "mean_home_used_matches": 10.0,
+        "statistics_rows": 0,
+        "temporal_complete": 216
+      },
+      "de-bundesliga:2026-27": {
+        "both_sos_complete": 20,
+        "completed_fixtures": 33,
+        "excluded_fixtures": 8,
+        "exclusion_reason_counts": {
+          "insufficient_history:away": 4,
+          "insufficient_history:home": 4
+        },
+        "included_fixtures": 25,
+        "mean_away_used_matches": 10.0,
+        "mean_home_used_matches": 10.0,
+        "statistics_rows": 0,
+        "temporal_complete": 25
+      }
+    }
+  },
+  "generated_at_utc": "2026-12-19T13:00:00Z",
+  "horizon_sensitivity_version": "horizon-sensitivity-v1",
+  "horizons": {
+    "t1": {
+      "corpus_sha256": "11a7bf6c297d5506835307faef6fa350779b590f314d40c7a9bddd4c31e5174d",
+      "generated_at_utc": "2026-12-19T12:00:00Z",
+      "horizon_days": 1,
+      "rows": 241
+    },
+    "t7": {
+      "corpus_sha256": "d1fe488f49608d09680f1afd03f2014cabf1ac7484916eeaf7aaeb3fd6234cae",
+      "generated_at_utc": "2026-12-19T12:00:00Z",
+      "horizon_days": 7,
+      "rows": 241
+    }
+  },
+  "model_predictions": "NO_MODEL_PREDICTIONS",
+  "model_skill_claim": false,
+  "outcome_counts": {
+    "away_win": 144,
+    "draw": 122,
+    "home_win": 216
+  },
+  "report_sha256": "6f871b9ec39f67f0b56b18a79b9ce3a3f2252b110bc28ab05841e375b18c8a3b",
+  "report_type": "horizon_sensitivity",
+  "row_comparison": {
+    "changed_feature_rows": 241,
+    "shared_fixtures": 241,
+    "t1_only_fixtures": [],
+    "t7_only_fixtures": [],
+    "unchanged_feature_rows": 0
+  },
+  "schema_version": 1,
+  "status": "COMPARABLE"
+}

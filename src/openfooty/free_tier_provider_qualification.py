@@ -21,13 +21,12 @@ from .provider_state import ProviderStateStore, classify_http_response
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 PAST_DAYS, FUTURE_DAYS = 7, 7
-DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
+HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 3
 REQUEST_ALLOCATION = {
-    "datasportsapi": {"upcoming": 30, "recent": 15},
     "highlightly": {"upcoming": 30, "recent": 15},
     "football_data": {"catalogue": 1, "upcoming": 1, "recent": 1},
 }
-DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
+FOOTBALL_DATA_GAP = 6.1
 TIMEOUT = 25
 ALIASES = {
     "laliga": "La Liga",
@@ -38,15 +37,6 @@ ALIASES = {
     "uefa conference league": "UEFA Conference League",
     "scottish premiership": "Premiership",
     "super lig": "Süper Lig",
-}
-DATASPORTS_COMPETITION_IDS = {
-    "195828": "Premier League", "168200": "Championship",
-    "4408": "La Liga", "172802": "Segunda División",
-    "195937": "Bundesliga", "132906": "2. Bundesliga",
-    "195910": "Serie A", "195923": "Serie B",
-    "195793": "Ligue 1", "43443": "UEFA Europa League",
-    "38322": "UEFA Conference League", "130128": "Premiership",
-    "195250": "Saudi Pro League",
 }
 
 
@@ -80,13 +70,6 @@ def target_for_competition(
     name, targets, *, country=None, provider=None, provider_competition_id=None
 ):
     """Map only with sufficient geographic identity or an explicit native ID."""
-    if provider == "datasportsapi":
-        mapped = DATASPORTS_COMPETITION_IDS.get(str(provider_competition_id or ""))
-        available = {
-            item["name"] if isinstance(item, dict) else str(item)
-            for item in targets
-        }
-        return mapped if mapped in available else None
     definitions = [
         item if isinstance(item, dict) else {"name": str(item), "region": None}
         for item in targets
@@ -125,15 +108,7 @@ def parse_utc(value):
 
 
 def normalize_fixture(provider, row):
-    if provider == "datasportsapi":
-        league, home, away = row.get("league") or {}, row.get("home") or {}, row.get("away") or {}
-        kickoff, event_id, status = row.get("startTime"), row.get("id"), row.get("status")
-        home_score, away_score = row.get("homeScore"), row.get("awayScore")
-        season_info = row.get("season") or league.get("season")
-        season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
-        competition_country = ((league.get("country") or {}).get("name")
-                               if isinstance(league.get("country"), dict) else league.get("country"))
-    elif provider == "highlightly":
+    if provider == "highlightly":
         league, home, away = row.get("league") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
         kickoff, event_id, status = row.get("date"), row.get("id"), row.get("state")
         score = status.get("score") if isinstance(status, dict) else {}
@@ -350,117 +325,6 @@ def finish(client, records, targets, **extra):
     }
 
 
-def qualify_datasportsapi(
-    out,
-    targets,
-    opener=urlopen,
-    *,
-    request_cap=DATASPORTS_CAP,
-    windows=None,
-    state_path=None,
-):
-    key = os.environ.get("DATASPORTSAPI_API_KEY", "").strip()
-    if not key:
-        return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    state_store = ProviderStateStore(state_path) if state_path else None
-    c, records = Client(
-        "datasportsapi", out, request_cap, opener, DATASPORTS_GAP,
-        state_store=state_store,
-    ), []
-    requests_by_window = {"upcoming": 0, "recent": 0}
-    date_coverage = {}
-    incomplete, unqueried = [], []
-    for label, days in (windows or provider_date_windows()):
-        window_start_calls = c.calls
-        window_cap = min(
-            REQUEST_ALLOCATION["datasportsapi"][label],
-            max(0, request_cap - c.calls),
-        )
-        states = {
-            day: {"cursor": None, "seen": set(), "page": 0, "attempts": 0,
-                  "record_count": 0, "done": False, "complete": False}
-            for day in days
-        }
-        # Round-robin one page per date before requesting second pages. This
-        # prevents a busy early date from consuming the whole window budget.
-        while c.calls - window_start_calls < window_cap and any(
-            not state["done"] for state in states.values()
-        ):
-            progressed = False
-            for day in days:
-                state = states[day]
-                if state["done"]:
-                    continue
-                if c.calls - window_start_calls >= window_cap:
-                    break
-                params = {"date": day.isoformat(), "sport": "football"}
-                if state["cursor"]:
-                    params["cursor"] = state["cursor"]
-                url = "https://api.datasportsapi.com/v2/fixtures/summary?" + urlencode(params)
-                payload = c.get(
-                    f"datasports_{day.isoformat()}_p{state['page']}", url,
-                    {"Authorization": f"Bearer {key}"},
-                )
-                state["attempts"] += 1
-                progressed = True
-                if payload is None:
-                    state["done"] = True
-                    if c.stop_reason:
-                        break
-                    continue
-                rows, meta = payload.get("data"), payload.get("meta") or {}
-                if not isinstance(rows, list):
-                    c.stop_reason = "INVALID_DATA_ARRAY"
-                    state["done"] = True
-                    break
-                normalized = [
-                    normalize_fixture("datasportsapi", row)
-                    for row in rows if isinstance(row, dict)
-                ]
-                records.extend(normalized)
-                state["record_count"] += len(normalized)
-                next_cursor = meta.get("nextCursor")
-                if next_cursor:
-                    if next_cursor in state["seen"]:
-                        c.stop_reason = "CURSOR_LOOP"
-                        state["done"] = True
-                        break
-                    state["seen"].add(next_cursor)
-                    state["cursor"] = next_cursor
-                    state["page"] += 1
-                else:
-                    state["done"] = True
-                    state["complete"] = meta.get("complete") is not False
-                if c.stop_reason:
-                    break
-            if c.stop_reason or not progressed:
-                break
-        requests_by_window[label] = c.calls - window_start_calls
-        for day, state in states.items():
-            date_key = day.isoformat()
-            if state["attempts"] == 0:
-                unqueried.append(date_key)
-            if not state["complete"]:
-                incomplete.append(date_key)
-            date_coverage[date_key] = {
-                "window": label,
-                "requests": state["attempts"],
-                "records": state["record_count"],
-                "complete": state["complete"],
-            }
-        if c.stop_reason:
-            break
-    return finish(
-        c, records, targets,
-        pagination_incomplete_dates=sorted(set(incomplete)),
-        unqueried_dates=sorted(set(unqueried)),
-        date_coverage=dict(sorted(date_coverage.items())),
-        requests_by_window=requests_by_window,
-        request_allocation=REQUEST_ALLOCATION["datasportsapi"],
-        rate_limit_policy="10/minute; 6.1-second spacing; 45-request total cap split 30 upcoming / 15 recent; round-robin date pagination; no retry on 401/403/429",
-    )
-
-
 def qualify_highlightly(out, targets, opener=urlopen, *, state_path=None):
     key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
     if not key:
@@ -632,8 +496,6 @@ def main():
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     targets = load_target_definitions()
-    # DataSportsAPI is retired after its HTTP 402 entitlement failure; its
-    # qualification code remains for historical audit but must not be called.
     providers = {
         "highlightly": qualify_highlightly(out, targets, state_path=args.state_path),
         "football_data": qualify_football_data(out, targets, state_path=args.state_path),
@@ -695,7 +557,7 @@ def main():
         f"- Identity/time-valid observations: {report['summary']['identity_and_time_valid_observations']}",
         "- Decision: **QUARANTINE_ONLY_NOT_PROMOTED**",
         "- No canonical ingestion, model activation, training or prediction changes.",
-        "- Request allocation: DataSportsAPI 30 upcoming / 15 recent; Highlightly 30 upcoming / 15 recent; football-data.org 1 catalogue + 1 upcoming + 1 recent.",
+        "- Request allocation: Highlightly 30 upcoming / 15 recent; football-data.org 1 catalogue + 1 upcoming + 1 recent.",
         "- Recent score-pair counts indicate field presence only, not finality or score accuracy.", "",
         "| Provider | Status | Requests | Records | Unique IDs | Identity valid | Time valid | Target comps |",
         "|---|---|---:|---:|---:|---:|---:|---:|",

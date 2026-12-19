@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "decision_id": "PR-07-2026-12-19",
+  "recorded_at_utc": "2026-12-19T16:15:00Z",
+  "decision": "Cornerflick remains the verified zero-cost acquisition path. PitchAPI free-tier quota, historical depth and plan limits are now verified from the provider documentation. PitchAPI is authorized for free-tier breadth only; it is not authorized as independent corroboration because the upstream feed operator is not disclosed.",
+  "sources": {
+    "cornerflick": {
+      "role": "primary_zero_cost_acquisition",
+      "access": "public_web_no_api_key",
+      "canonical_ingestion": true,
+      "evidence": [
+        "config/source_controls.json",
+        "data/processed/cornerflick_statistics_ingestion_20261219T153521.297439Z.json",
+        "diagnostics/forward_rebuild_cornerflick250_2026-12-19"
+      ],
+      "limits": "Eleven published metrics; no tackles, interceptions, clearances, duels, crosses or formations."
+    },
+    "pitchapi": {
+      "role": "optional_breadth",
+      "access": "api_key_free_plan",
+      "canonical_ingestion": true,
+      "quota_headers_observed": false,
+      "quota_limit_verified": true,
+      "historical_depth_verified": true,
+      "additional_acquisition_authorized": true,
+      "evidence": [
+        "docs/PITCHAPI_PRIMARY_STATISTICS_DECISION_2026-12-19.md",
+        "docs/verification/PITCHAPI_FREE_PLAN_EVIDENCE_2026-12-19.md",
+        "https://pitchapi.dev/pricing",
+        "https://pitchapi.dev/docs",
+        "https://pitchapi.dev/about",
+        "https://pitchapi.dev/openapi.json",
+        "https://pitchapi.dev/llms.txt",
+        "src/openfooty/adapters/pitchapi.py",
+        "src/openfooty/pitchapi_statistics_ingestion.py"
+      ],
+      "quota": {
+        "plan": "Free",
+        "price_eur_per_month": 0,
+        "daily_requests": 15000,
+        "per_minute_requests": 600,
+        "live_snapshot_per_minute_requests": 60,
+        "daily_reset": "00:00 UTC",
+        "over_quota_http_status": 429,
+        "over_quota_error_codes": [
+          "DAILY_QUOTA_EXCEEDED",
+          "RATE_LIMIT_EXCEEDED"
+        ],
+        "verified_at_utc": "2026-12-19T16:15:00Z",
+        "source_urls": [
+          "https://pitchapi.dev/pricing",
+          "https://pitchapi.dev/docs#rate-limits",
+          "https://pitchapi.dev/llms.txt"
+        ]
+      },
+      "historical_depth": {
+        "free": "current season and the previous season (2025/2026 and 2026/2027 today), plus next-season fixtures when published",
+        "paid": "whole archive back to 2021 on Pro and Data",
+        "older_season_response": "403 PLAN_UPGRADE_REQUIRED",
+        "verified_at_utc": "2026-12-19T16:15:00Z",
+        "source_urls": [
+          "https://pitchapi.dev/pricing",
+          "https://pitchapi.dev/docs#rate-limits"
+        ]
+      },
+      "coverage": {
+        "leagues": 77,
+        "endpoints": 44,
+        "all_endpoints_on_free_plan": true,
+        "source_urls": [
+          "https://pitchapi.dev/about",
+          "https://pitchapi.dev/docs"
+        ]
+      },
+      "upstream_lineage": {
+        "status": "NOT_DISCLOSED",
+        "detail": "Public documentation says a finished match is ingested from the competition event feed and archived, but it does not name the feed operator or rights holder.",
+        "independent_corroboration_established": false,
+        "source_urls": [
+          "https://pitchapi.dev/about",
+          "https://pitchapi.dev/terms"
+        ]
+      },
+      "independent_corroboration_authorized": false,
+      "additional_acquisition_scope": "Free-tier breadth only: 15,000 requests/day, 600 requests/minute, no paid upgrade. Do not count PitchAPI as independent corroboration until upstream lineage is established."
+    },
+    "espn": {
+      "role": "corroboration_and_tertiary_statistics",
+      "access": "public_endpoint",
+      "canonical_ingestion": true,
+      "evidence": [
+        "src/openfooty/adapters/espn_summaries.py",
+        "src/openfooty/espn_statistics_ingestion.py"
+      ]
+    },
+    "premier-league-pulselive": {
+      "role": "canonical_premier_league_statistics",
+      "access": "public_endpoint",
+      "canonical_ingestion": true,
+      "evidence": [
+        "data/processed/match_statistics.csv"
+      ]
+    }
+  },
+  "shared_lineage": {
+    "rule": "Two providers returning the same upstream feed are one lineage. Do not count them as independent corroboration for the same fixture and metric.",
+    "known_risk": "PitchAPI does not name its upstream event-feed operator. Cornerflick upstream lineage is also not established for every competition. Neither source may be counted as independent corroboration for the same fixture and metric without a lineage record.",
+    "action": "Deduplicate by canonical fixture and metric before any corroboration claim.",
+    "pitchapi_status": "NOT_DISCLOSED"
+  },
+  "pr_05_status": "AUTHORIZED_FOR_FREE_TIER_BREADTH_INDEPENDENT_CORROBORATION_BLOCKED",
+  "consequence": "Free-tier PitchAPI breadth may proceed within 15,000 requests/day and 600 requests/minute. No paid upgrade is authorized. PitchAPI and Cornerflick must not be counted as independent corroboration of each other until upstream lineage is established."
+}

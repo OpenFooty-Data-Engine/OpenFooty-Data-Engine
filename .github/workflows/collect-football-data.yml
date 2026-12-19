@@ -22,33 +22,10 @@ jobs:
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
-      - name: Enforce OpenLigaDB collection manual switch
-        id: openligadb_gate
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          config = json.loads(Path("config/source_controls.json").read_text())
-          state = config["sources"]["openligadb"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("enabled=" + str(enabled).lower() + chr(10))
-          print("OpenLigaDB collection switch: " + ("ON" if enabled else "OFF"))
-          PY
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Restore OpenLigaDB change-marker cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            data/cache/openligadb_state.json
-            data/processed/provider_match_observations.csv
-            data/processed/source_observations.csv
-          key: openligadb-state-${{ github.run_id }}
-          restore-keys: |
-            openligadb-state-
       - name: Restore OpenFootball fixture snapshot baseline cache
         uses: actions/cache@v4
         with:
@@ -109,31 +86,6 @@ jobs:
         run: |
           set -o pipefail
           openfooty promote-staged-openfootball | tee data/processed/openfootball_promotion_report.json
-      - name: Download latest GOAL API quarantine artifact
-        id: goal_artifact
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -u
-          mkdir -p quarantine-inputs/goal-api
-          run_id="$(gh run list --workflow goal-api-multicomp-fixture-capture.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
-          if [ -z "$run_id" ]; then
-            echo "No successful GOAL API run is available."
-            exit 0
-          fi
-          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("goal-api-multicomp-fixtures-")) | .name' 2>/dev/null | head -1)"
-          if [ -z "$artifact" ]; then
-            echo "No GOAL API artifact on run $run_id."
-            exit 0
-          fi
-          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/goal-api
-          echo "downloaded=true" >> "$GITHUB_OUTPUT"
-          echo "Downloaded $artifact from run $run_id"
-      - name: Ingest GOAL API quarantine observations
-        if: steps.goal_artifact.outputs.downloaded == 'true'
-        run: |
-          openfooty ingest-observations             --input quarantine-inputs/goal-api             --source-id goal-api             --data-dir data/processed             --output data/processed
       - name: Download latest free-tier provider qualification artifact
         id: free_tier_artifact
         continue-on-error: true
@@ -321,16 +273,6 @@ jobs:
         run: |
           python -m openfooty.source_skip_records --source-id openfootball --operation collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
-      - name: Poll and collect OpenLigaDB provider observations
-        # Run independently even if OpenFootball retrieval or promotion failed earlier.
-        if: always() && steps.openligadb_gate.outputs.enabled == 'true'
-        run: openfooty collect-openligadb
-        id: collect_openligadb
-      - name: Record OpenLigaDB collection skip
-        if: always() && steps.openligadb_gate.outputs.enabled != 'true'
-        run: |
-          python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
       - name: Reconcile fixture lifecycle status with final canonical results
         id: reconcile_fixture_status
         if: always()
@@ -383,13 +325,22 @@ jobs:
           if paths:
               report = json.loads(open(paths[-1]).read())
               print("### ESPN canonical statistics")
+              print(f"- Status: {report['status']}")
               print(f"- Export observations: {report['export_observation_count']}")
+              print(f"- Normalised rows: {report['normalised_row_count']}")
               print(f"- Matched observations: {report['matched_observation_count']}")
               print(f"- Rows written: {report['rows_written']}")
+              print(f"- Identity unresolved: {report['identity_unresolved_count']}")
+              print(f"- Scope unresolved: {report['scope_unresolved_count']}")
               print(f"- Unmatched: {report['unmatched_count']}")
               print(f"- Ambiguous: {report['ambiguous_count']}")
               print(f"- Score conflicts: {report['score_conflict_count']}")
               print(f"- Statistic conflicts: {report['conflict_count']}")
+              if report["normalised_row_count"] > 0 and report["status"] == "BLOCKED_SCOPE":
+                  raise SystemExit(
+                      "ESPN statistics are blocked by an empty or unapproved canonical scope; "
+                      "no canonical statistics were written."
+                  )
           PY
       - name: Download latest PitchAPI statistics export
         id: pitchapi_artifact
@@ -487,6 +438,171 @@ jobs:
               print(f"- Score conflicts: {report['score_conflict_count']}")
               print(f"- Statistic conflicts: {report['conflict_count']}")
           PY
+      - name: Download latest football-data.org fixture export
+        id: football_data_org_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/football-data-org
+          run_id="$(gh run list --workflow collect-football-data-org.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful football-data.org fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("football-data-org-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No football-data.org fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/football-data-org
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest football-data.org fixtures into canonical datasets
+        if: always() && steps.football_data_org_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/football-data-org -name football_data_org_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "football-data.org artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+      - name: Download latest StatsBomb Open Data export
+        id: statsbomb_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/statsbomb
+          run_id="$(gh run list --workflow collect-statsbomb-open-data.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful StatsBomb fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("statsbomb-open-data-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No StatsBomb fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/statsbomb
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest StatsBomb fixtures into canonical datasets
+        if: always() && steps.statsbomb_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/statsbomb -name statsbomb_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "StatsBomb artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+      - name: Download latest TheSportsDB export
+        id: thesportsdb_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/thesportsdb
+          run_id="$(gh run list --workflow collect-thesportsdb.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful TheSportsDB fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("thesportsdb-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No TheSportsDB fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/thesportsdb
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest TheSportsDB fixtures into canonical datasets
+        if: always() && steps.thesportsdb_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/thesportsdb -name thesportsdb_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "TheSportsDB artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+      - name: Download approved provider artifacts
+        id: approved_provider_artifacts
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          download_provider() {
+            provider="$1"
+            workflow="$2"
+            prefix="$3"
+            target="quarantine-inputs/$provider"
+            rm -rf "$target"
+            mkdir -p "$target"
+            run_id="$(gh run list --workflow "$workflow" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+            if [ -z "$run_id" ]; then
+              echo "No successful $workflow run is available for $provider."
+              return 0
+            fi
+            artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq ".artifacts[] | select(.name | startswith(\"$prefix\")) | .name" 2>/dev/null | head -1)"
+            if [ -z "$artifact" ]; then
+              echo "No $prefix artifact on run $run_id for $provider."
+              return 0
+            fi
+            if gh run download "$run_id" --name "$artifact" --dir "$target"; then
+              echo "Downloaded $artifact for $provider."
+            fi
+          }
+          download_provider highlightly collect-highlightly-match-data.yml highlightly-match-data-
+          download_provider api-ninjas api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot-
+          download_provider goal-api goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures-
+          download_provider football-charts-free-api football_charts_fixture_quarantine.yml football-charts-daily-
+          download_provider fpl collect-fpl-availability.yml fpl-availability-collection-
+          download_provider football-data-co-uk crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck-
+          download_provider premier-league-pulselive collect-premier-league-stats.yml premier-league-stats-
+
+      - name: Promote approved provider artifacts into canonical datasets
+        id: approved_provider_ingestion
+        if: always()
+        run: |
+          set -euo pipefail
+          for provider in highlightly api-ninjas goal-api football-charts-free-api fpl football-data-co-uk premier-league-pulselive; do
+            artifact="quarantine-inputs/$provider"
+            if [ ! -d "$artifact" ]; then
+              echo "No downloaded artifact for $provider; skipping."
+              continue
+            fi
+            echo "Promoting $provider from $artifact"
+            python -m openfooty.quarantine_provider_ingestion \
+              --provider "$provider" \
+              --artifact "$artifact" \
+              --data-dir data/processed \
+              --output data/processed
+          done
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          from pathlib import Path
+          print("### Approved provider canonical ingestion")
+          for pattern in ("*_fixture_ingestion_*.json", "*_ingestion_report.json"):
+              for path in sorted(glob.glob(f"data/processed/{pattern}")):
+                  report = json.loads(Path(path).read_text())
+                  print(f"- {report.get('source_id', path)}: rows={report.get('rows_written', report.get('fixture_observation_rows', 0))}, "
+                        f"unmatched={report.get('unmatched_count', 0)}, conflicts={report.get('conflict_count', 0)}")
+          PY
+
       - name: Record legacy row-source field lineage
         if: always()
         continue-on-error: true
@@ -649,6 +765,32 @@ jobs:
         id: coverage_report
         if: always()
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
+      - name: Verify approved statistics sources produced canonical rows
+        id: canonical_source_gate
+        if: always()
+        run: |
+          required="pitchapi,cornerflick"
+          if find quarantine-inputs/espn -name espn_statistics.json -print -quit 2>/dev/null | grep -q .; then
+            required="$required,espn"
+          fi
+          for provider in premier-league-pulselive highlightly api-ninjas goal-api football-charts-free-api fpl football-data-co-uk; do
+            if [ -d "quarantine-inputs/$provider" ]; then
+              required="$required,$provider"
+            fi
+          done
+          if [ "${{ steps.football_data_org_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,football-data-org"
+          fi
+          if [ "${{ steps.statsbomb_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,statsbomb"
+          fi
+          if [ "${{ steps.thesportsdb_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,thesportsdb"
+          fi
+          python scripts/verify_approved_source_canonical_rows.py \
+            --data-dir data/processed \
+            --required-sources "$required" \
+            --output data/processed/canonical_source_gate.json
       - name: Generate consolidated run diagnostics
         id: run_report
         if: always()
@@ -657,8 +799,6 @@ jobs:
           OPENFOOTBALL_OUTCOME: ${{ steps.collect_openfootball.outcome }}
           OPENFOOTBALL_DIFF_OUTCOME: ${{ steps.openfootball_diff.outcome }}
           OPENFOOTBALL_PROMOTION_OUTCOME: ${{ steps.promote_openfootball.outcome }}
-          OPENLIGADB_ENABLED: ${{ steps.openligadb_gate.outputs.enabled }}
-          OPENLIGADB_OUTCOME: ${{ steps.collect_openligadb.outcome }}
           COVERAGE_OUTCOME: ${{ steps.coverage_report.outcome }}
           JOB_STATUS: ${{ job.status }}
         run: |

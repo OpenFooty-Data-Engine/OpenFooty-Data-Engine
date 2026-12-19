@@ -200,6 +200,64 @@ def test_batch_runner_dry_run_does_not_write_and_apply_is_atomic(tmp_path):
     assert (tmp_path / "out" / f"completion_promotion_run_{applied['report_sha256'][:16]}.md").exists()
 
 
+def test_kickoff_date_candidate_is_promotable_and_applied(tmp_path):
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row(kickoff_date="2026-01-10")])
+    candidate = _candidate(
+        field_name="kickoff_date",
+        current_value="2026-01-10",
+        proposed_value="2026-01-11",
+        quoted_evidence="Football Charts and ESPN both record 11 January 2026",
+    )
+    decision = _decision(candidate)
+    assert decision["status"] == "PROMOTABLE"
+    result = apply_completion_promotion(
+        decision, candidate, store,
+        promotion_dir=tmp_path / "promotions",
+        expected_previous="2026-01-10",
+    )
+    assert result["status"] == PROMOTED
+    assert store.read("fixtures")[0]["kickoff_date"] == "2026-01-11"
+
+
+def test_batch_runner_applies_multiple_fields_to_one_row(tmp_path):
+    from openfooty.completion_promotion_controller import run_completion_promotions
+
+    store = CsvStore(tmp_path / "data")
+    store.write("fixtures", [_fixture_row()])
+    timezone = _candidate()
+    local = _candidate(
+        candidate_id="candidate-2",
+        field_name="kickoff_time_local",
+        proposed_value="15:00",
+        quoted_evidence="Kick-off is 15:00 local time",
+    )
+    verification = {
+        "verifications": [
+            {
+                "candidate_id": candidate["candidate_id"],
+                "verification": {"status": "VERIFIED", "quote_found": True},
+            }
+            for candidate in (timezone, local)
+        ],
+    }
+    applied = run_completion_promotions(
+        [timezone, local], verification, store,
+        cutoff_utc="2026-12-20T00:00:00Z",
+        promotion_dir=tmp_path / "promotions",
+        decision_dir=tmp_path / "decisions",
+        output_dir=tmp_path / "out",
+        now_utc="2026-12-16T09:05:00Z",
+        apply=True,
+    )
+    assert applied["promoted"] == 2
+    row = store.read("fixtures")[0]
+    assert row["kickoff_timezone"] == "Europe/London"
+    assert row["kickoff_time_local"] == "15:00"
+    assert len(store.read("source_observations")) == 2
+    assert len(list((tmp_path / "promotions").glob("completion_promotion_*.json"))) == 2
+
+
 def test_batch_runner_blocks_unverified_candidate(tmp_path):
     from openfooty.completion_promotion_controller import run_completion_promotions
 

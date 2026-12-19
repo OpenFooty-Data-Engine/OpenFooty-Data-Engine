@@ -64,3 +64,28 @@ def test_completion_workflow_ingests_football_data_co_uk_result_observations():
     )
     assert "quarantine-inputs/football-data-co-uk/observations" in text
     assert "--source-id football-data-co-uk" in text
+
+
+def test_completion_workflow_passes_gemini_configuration_to_probe_and_worker():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    probe = text[text.index("Probe ungrounded Gemini access"):text.index("Investigate queued fields")]
+    worker = text[text.index("Investigate queued fields"):text.index("Upload completion artifacts")]
+    for section in (probe, worker):
+        assert "GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}" in section
+        assert "GEMINI_FREE_MODELS:" in section
+        assert "GEMINI_MODEL:" in section
+
+
+def test_completion_workflow_promotes_all_approved_provider_artifacts():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    for provider in ("api-ninjas", "goal-api", "fpl"):
+        assert "download " in text
+        assert f"promote {provider} {provider}" in text
+    assert "python -m openfooty.quarantine_provider_ingestion" in text
+
+
+def test_completion_workflow_refuses_silent_success():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "Enforce completion readiness" in text
+    assert "refusing a silent successful run" in text
+    assert 'config.get("status") != "READY"' in text

@@ -52,6 +52,8 @@ def _provenance(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
             "record_hash": row["record_hash"],
             "source_url": row["source_url"],
             "retrieved_at_utc": row["retrieved_at_utc"],
+            "availability_basis": row.get("availability_basis"),
+            "availability_utc": row.get("availability_utc"),
         }
         for row in rows
     ]
@@ -63,6 +65,7 @@ def _opponent_rating(
     all_matches: list[dict[str, Any]],
     active_season_ids: set[str],
     same_competition_only: bool,
+    available_by: datetime,
 ) -> dict[str, Any]:
     excluded = Counter()
     eligible = []
@@ -79,8 +82,8 @@ def _opponent_rating(
         if match["kickoff_utc"] >= rated_match["kickoff_utc"]:
             excluded["not_prior"] += 1
             continue
-        if match["retrieved_at"] >= rated_match["kickoff_utc"]:
-            excluded["retrieved_after_rated_match"] += 1
+        if match.get("availability_at", match["retrieved_at"]) >= available_by:
+            excluded["retrieved_after_prediction_cutoff"] += 1
             continue
         if match["status"] not in COMPLETED_STATUSES:
             excluded["not_completed"] += 1
@@ -160,7 +163,7 @@ def _team_schedule(
         if match["kickoff_utc"] >= cutoff:
             excluded["not_prior"] += 1
             continue
-        if match["retrieved_at"] >= cutoff:
+        if match.get("availability_at", match["retrieved_at"]) >= cutoff:
             excluded["retrieved_after_target"] += 1
             continue
         if match["status"] not in COMPLETED_STATUSES:
@@ -191,6 +194,7 @@ def _team_schedule(
                 all_matches,
                 active_season_ids,
                 same_competition_only,
+                cutoff,
             ),
         })
 

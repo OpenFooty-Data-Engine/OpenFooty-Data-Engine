@@ -1,0 +1,49 @@
+{
+  "schema_version": "availability-reconstruction-policy-v1",
+  "policy_version": "availability-reconstruction-v1",
+  "status": "ACTIVE",
+  "default_mode": "observed_retrieval",
+  "modes": {
+    "observed_retrieval": {
+      "reconstruction": false,
+      "allowed_paths": [
+        "live",
+        "evaluation"
+      ],
+      "basis": "Use the source row's own retrieved_at_utc. No lag is applied."
+    },
+    "reconstructed_kickoff_plus_lag": {
+      "reconstruction": true,
+      "allowed_paths": [
+        "evaluation"
+      ],
+      "basis": "Evaluation-only reconstruction. Availability is kickoff plus the declared dataset lag. It is never used by the live forward path."
+    }
+  },
+  "entries": [
+    {
+      "source_id": "*",
+      "dataset": "results",
+      "lag_hours": 3,
+      "basis": "Final results are treated as available three hours after kickoff. This is a conservative evaluation assumption, not a provider SLA or an observed publication timestamp."
+    },
+    {
+      "source_id": "*",
+      "dataset": "match_statistics",
+      "lag_hours": 24,
+      "basis": "Full-match statistics are treated as available twenty-four hours after kickoff. This is a conservative evaluation assumption, not a provider SLA or an observed publication timestamp."
+    },
+    {
+      "source_id": "openfootball_football_json",
+      "dataset": "results",
+      "lag_hours": 3,
+      "basis": "OpenFootball results are treated as available three hours after kickoff. The source does not publish a per-row availability timestamp, so this is a declared reconstruction assumption."
+    }
+  ],
+  "notes": [
+    "The policy is versioned so a later change creates a new policy version rather than silently changing an existing corpus.",
+    "Only the evaluation path may use reconstructed_kickoff_plus_lag. The live path must use observed_retrieval.",
+    "A reconstructed row must retain availability_policy_version, availability_source, reconstructed_at_utc, original_retrieved_at_utc and applied_lag_hours.",
+    "This policy does not claim that a provider actually published the row at the reconstructed time."
+  ]
+}

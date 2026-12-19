@@ -111,7 +111,7 @@ def test_opponent_strength_is_as_of_each_historical_match_and_uses_points_per_ga
     assert result["history_policy"]["opponent_strength_as_of_historical_match_kickoff"] is True
 
 
-def test_same_time_future_and_late_retrieval_opponent_rows_are_excluded():
+def test_same_time_future_and_post_cutoff_retrieval_opponent_rows_are_excluded():
     rows = _history()
     rated_kickoff = "2026-11-01T15:00:00Z"
     rows.extend([
@@ -119,7 +119,7 @@ def test_same_time_future_and_late_retrieval_opponent_rows_are_excluded():
         _match("o0-future", "2026-11-01T16:00:00Z", "O0", "future-rival", 9, 0),
         _match(
             "o0-retrieved-late", "2026-10-30T12:00:00Z", "O0", "late-rival", 9, 0,
-            retrieved_at=rated_kickoff,
+            retrieved_at="2026-11-26T00:00:00Z",
         ),
     ])
     result = build_strength_of_schedule_features(
@@ -134,7 +134,7 @@ def test_same_time_future_and_late_retrieval_opponent_rows_are_excluded():
     assert "o0-future" not in rating["history_match_ids"]
     assert "o0-retrieved-late" not in rating["history_match_ids"]
     assert rating["excluded_history_counts"]["not_prior"] == 3
-    assert rating["excluded_history_counts"]["retrieved_after_rated_match"] == 1
+    assert rating["excluded_history_counts"]["retrieved_after_prediction_cutoff"] == 1
 
 
 def test_one_incomplete_opponent_rating_makes_aggregate_schedule_strength_null():

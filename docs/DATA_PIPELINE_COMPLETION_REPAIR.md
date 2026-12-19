@@ -9,7 +9,15 @@ datasets are complete.
 DataSportsAPI is retired after the free trial ended with HTTP 402. The source
 switch is OFF, the provider policy blocks collection, the scheduled and manual
 qualification paths no longer call it, and canonical ingestion is explicitly
-excluded. Historical rows remain immutable audit evidence.
+excluded. Its adapter, collectors, workflows, scripts and dedicated tests have
+been removed. Historical rows and raw artifacts remain immutable audit
+evidence.
+
+The same cleanup removed the source integration code for OpenLigaDB (retired),
+API-Football (never enabled), API Ninjas (switched off) and GOAL API
+(unregistered and blocked). Offline audit utilities that read retained
+artifacts remain for provenance review; no network entry point for these
+sources remains.
 
 ESPN is the direct replacement for team-level match statistics:
 
@@ -28,6 +36,23 @@ ESPN is the direct replacement for team-level match statistics:
 
 ESPN canonical ingestion is approved for team statistics only. Training and
 prediction remain explicitly excluded until a separate owner decision.
+
+### Serie B historical reconstruction (19 December 2026)
+
+The pinned Football Charts Serie B 2025/26 archive was reconciled against the
+canonical schedule without writing canonical rows. All 378 matched fixtures
+agree on the final score. The reconciliation found 179 kickoff conflicts: the
+canonical OpenFootball-derived local clock is one hour early for 178 of them,
+and the independent ESPN `ita.2` scoreboard corroborates the Football Charts UTC
+time. One kickoff remains unresolved. Twelve rows are post-season play-off
+matches absent from the canonical regular-season schedule.
+
+The new `sos-eligibility-report` shows that the ten scheduled Serie B 2026/27
+targets do not yet have complete opponent history: 75 of 130 opponent slots are
+below the ten-match minimum, one target is blocked by unresolved official team
+identity, and only 114 history rows pass the identity, kickoff, result and
+provenance gates. The ten-match requirement was not lowered. See
+`docs/SERIE_B_HISTORY_RECONCILIATION.md`.
 
 ## 1. What changed
 
@@ -81,12 +106,9 @@ timezone evidence. None should be silently changed.
   qualification artifact had no recent target results. The replacement path
   removes that dependency: ESPN statistics come from the existing summary
   archive, not from a provider qualification artifact.
-- API Ninjas is now registered, enabled and authorized under ADP-08. The old
-  quarantine environment switch is gone. The remaining work is a bounded
-  credential and quota check, then a completeness measurement.
-- GOAL API is now registered, enabled and authorized under ADP-08. The previous
-  run failed before collection because the source was absent from the registry;
-  the remaining work is a bounded capture and identity review.
+- API Ninjas and GOAL API are retired. Their adapters, collectors, probes,
+  workflows and dedicated tests were removed on 16 December 2026. Historical
+  rows and raw artifacts remain immutable. No network entry point remains.
 
 ### Federation adapters
 
@@ -149,7 +171,6 @@ and pre-kickoff chronology gates.
 | `config/source_controls.json` | Keep technical switches and explicit exclusions. Do not reintroduce licence gates. |
 | `config/official_source_candidates.json` | Keep public URLs and probe state. Move a candidate to an adapter only after a bounded technical test. |
 | `.github/workflows/collect-football-data.yml` | Run source discovery, identity packets, date-conflict investigation, promotion trace and publication watch on every collection. |
-| `.github/workflows/api-ninjas-daily-fixture-snapshot.yml` | Use the authoritative registry gate. Keep the zero-request skip artifact. |
 
 ### Autonomous agents repository
 

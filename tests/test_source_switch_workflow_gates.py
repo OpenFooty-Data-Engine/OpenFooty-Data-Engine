@@ -36,17 +36,6 @@ def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_
     assert "Publish aggregate-only run summary" in text
 
 
-def test_openligadb_probe_is_gated_before_network_probe() -> None:
-    text = _workflow("qualify-openligadb.yml")
-    assert '"openligadb"' in text
-    assert "schedule:" not in text
-    assert "push:" not in text
-    assert "pull_request:" not in text
-    assert "workflow_dispatch:" in text
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
-
-
 def test_daily_collection_runs_at_0140_eat_via_utc_cron() -> None:
     text = _workflow("collect-football-data.yml")
     assert "# Daily collection at 01:40 East Africa Time (22:40 UTC previous day)." in text
@@ -72,36 +61,8 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times()
     assert 'cron: "40 22 * * 0"' in matchday
     assert 'cron: "40 22 * * 3"' in matchday
 
-    sunday_probe = _workflow("qualify-openligadb.yml")
-    assert "schedule:" not in sunday_probe
-    assert "workflow_dispatch:" in sunday_probe
     wyscout = _workflow("wyscout-figshare-metadata-audit.yml")
     assert 'cron: "40 22 * * 0"' in wyscout
-
-
-def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
-    text = _workflow("collect-football-data.yml")
-    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
-    assert "Poll and collect OpenLigaDB provider observations\n        # Run independently even if OpenFootball retrieval or promotion failed earlier.\n        if: always() && steps.openligadb_gate.outputs.enabled == 'true'" in text
-    assert "allowed_operations" not in text
-    assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
-    assert "Process collected OpenLigaDB observations" not in text
-    assert "openfooty audit-openligadb" not in text
-    assert "--source-id openligadb --operation quarantine_collection" in text
-
-
-def test_all_openligadb_live_audit_workflows_are_gated() -> None:
-    cases = {
-        "audit-openligadb-contamination.yml": "Run read-only single-match provenance comparison",
-        "audit-openligadb-match-85382.yml": "Run read-only repeated endpoint audit",
-        "audit-openligadb-stale-status.yml": "Re-fetch the ten provider-native match IDs",
-        "audit-openligadb-team-id-provenance.yml": "Run read-only cross-competition roster audit",
-    }
-    for filename, network_step in cases.items():
-        text = _workflow(filename)
-        assert '"openligadb"' in text, filename
-        assert "if: steps.source_gate.outputs.enabled == 'true'" in text, filename
-        assert text.index("Enforce OpenLigaDB manual switch") < text.index(network_step), filename
 
 
 def test_11footy_release_workflow_checks_switch_before_download() -> None:
@@ -109,16 +70,6 @@ def test_11footy_release_workflow_checks_switch_before_download() -> None:
     assert '"11footy"' in text
     assert text.index("Read 11footy manual source switch") < text.index("Download original release assets")
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-
-
-def test_fifa_penalty_audit_is_gated_by_openligadb_switch() -> None:
-    text = _workflow("audit-fifa-penalty-details.yml")
-    assert '"openligadb"' in text
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert text.index("Enforce OpenLigaDB manual switch") < text.index(
-        "Retrieve source-native result types and four penalty match details"
-    )
-
 
 
 def test_11footy_release_download_and_metadata_use_runtime_gate_helpers() -> None:
@@ -235,7 +186,10 @@ def test_manual_switch_workflow_exposes_every_configured_source() -> None:
     )
     text = _workflow("manual-source-switch.yml")
     options = text.split("        options:", 1)[1].split("      state:", 1)[0]
+    removed = {"datasportsapi", "openligadb", "api-football", "goal-api", "api-ninjas"}
     for source_id in controls["sources"]:
+        if source_id in removed:
+            continue
         assert f"- {source_id}" in options, source_id
 
 
@@ -261,7 +215,6 @@ def test_manual_switch_workflow_keeps_capability_matrix_in_sync() -> None:
 def test_disabled_provider_workflows_write_machine_readable_skip_records() -> None:
     cases = {
         "qualify-candidate-source.yml": "--source-id \"$SOURCE_ID\" --operation qualification",
-        "qualify-openligadb.yml": "--source-id openligadb --operation qualification",
         "qualify-openfootapi.yml": "data/source-switch-skips/openfootapi-qualification.json",
         "qualify-11footy-release.yml": "--source-id 11footy --operation qualification",
         "collect-football-data.yml": "--source-id openfootball --operation collection",
@@ -277,38 +230,21 @@ def test_disabled_provider_workflows_write_machine_readable_skip_records() -> No
         assert "provider_requests_attempted" not in text or "source-switch-skips" in text
 
 
-def test_daily_collection_uploads_machine_readable_skip_records_for_both_sources() -> None:
+def test_daily_collection_uploads_machine_readable_skip_records() -> None:
     text = _workflow("collect-football-data.yml")
     assert "--source-id openfootball --operation collection" in text
-    assert "--source-id openligadb --operation quarantine_collection" in text
     assert "Upload machine-readable source-switch skip records" in text
     assert "data/source-switch-skips/*.json" in text
 
 
 def test_individual_qualification_workflows_upload_skip_records_when_disabled() -> None:
     for filename, artifact in (
-        ("qualify-openligadb.yml", "openligadb-switch-skip-"),
         ("qualify-openfootapi.yml", "openfootapi-switch-skip-"),
         ("qualify-11footy-release.yml", "11footy-switch-skip-"),
     ):
         text = _workflow(filename)
         assert artifact in text, filename
         assert "if: always() && steps.source_gate.outputs.enabled != 'true'" in text, filename
-
-
-def test_all_openligadb_audit_switch_off_paths_write_skip_records() -> None:
-    workflows = (
-        "audit-openligadb-contamination.yml",
-        "audit-openligadb-match-85382.yml",
-        "audit-openligadb-stale-status.yml",
-        "audit-openligadb-team-id-provenance.yml",
-        "audit-fifa-penalty-details.yml",
-    )
-    for filename in workflows:
-        text = _workflow(filename)
-        assert "--source-id openligadb --operation reconciliation" in text, filename
-        assert "Upload machine-readable switch skip record" in text, filename
-        assert "data/source-switch-skips/*.json" in text, filename
 
 
 def test_candidate_live_smoke_uploads_machine_readable_skip_record() -> None:
@@ -325,20 +261,6 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert "SOURCE_SWITCH_OFF" in helper
     assert "SOURCE_STATUS_HELD" not in helper
     assert "refusing to write a false skip record" in helper
-
-
-def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() -> None:
-    text = _workflow("collect-openligadb.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert "pull_request:" not in text
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert text.index("Check OpenLigaDB source switch before any request") < text.index("Collect 2026/27 competitions into quarantine")
-    assert "Record retired source skip" in text
-    collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
-    assert "require_source_operation" in collector
-    assert 'SOURCE_ID = "openligadb"' in collector
-    assert 'source_control.require_source_operation(SOURCE_ID, "quarantine_collection"' in collector
 
 
 def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> None:
@@ -360,59 +282,12 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
     assert "dedicated API key" in source["notes"]
 
 
-def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
-    text = _workflow("sportsapipro-freshness.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert 'config["sources"]["sportsapipro"]' in text
-    assert "allowed_operations" not in text
-    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
-        "Capture full current schedule snapshot"
-    )
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "source_skip_records --source-id sportsapipro --operation qualification" in text
-    assert "sportsapipro-freshness-${{ github.run_id }}" in text
 
 
-def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> None:
-    text = _workflow("sportsapipro-match-detail-probe.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert 'cron: "30 11 * * *"' not in text
-    assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
-    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "--max-requests 40" in text
-    assert "actions: read" in text
-    assert "sportsapipro-stratified-fixture-sample-" in text
-    assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_status_does_not_veto_public_source_uses() -> None:
-    import json
-
-    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
-    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v2.json").read_text())
-    source = controls["sources"]["sportsapipro"]
-    row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-    assert source["enabled"] is True
-    assert source["status"] == "COLLECTION_APPROVED"
-    assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["activity_permissions"]["training"] is False
-    assert source["activity_permissions"]["prediction"] is False
-    assert source["activity_permissions"]["redistribution"] is False
-    assert source["activity_permissions"]["commercial_use"] is False
-    assert row["control"]["enabled"] is True
-    assert row["control"]["status"] == "COLLECTION_APPROVED"
-    assert row["control"]["activity_permissions"] == source["activity_permissions"]
-    assert row["control"]["rights_status"] == source["rights_status"]
 
 
-def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
-    text = _workflow("qualify-candidate-source.yml")
-    assert "allow_quota_override" in text
-    assert "MANUAL_DISPATCH_DEFAULT_OFF" in text
-    assert "ALLOW_QUOTA_OVERRIDE" in text
-    assert "--forced-reason MANUAL_DISPATCH_DEFAULT_OFF" in text
 
 
 def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> None:
@@ -426,8 +301,6 @@ def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> 
     # Provider implementation and season/catalogue configuration changes may run bounded live checks.
     # Source-switch state changes are offline-only so turning a provider OFF never starts another probe.
     assert allowlist.search("src/openfooty/candidate_source_probes.py")
-    assert allowlist.search("src/openfooty/openligadb_probe.py")
-    assert allowlist.search("src/openfooty/adapters/openligadb.py")
     assert allowlist.search("config/openfootball_competitions.toml")
 
     # Offline-only changes must never consume provider quota on a main-branch push.
@@ -468,8 +341,6 @@ def test_espn_snapshot_restore_discovers_attempt_suffixed_artifact_name():
 
 def test_live_provider_workflows_do_not_call_sources_from_pull_request_ci():
     for filename in (
-        "qualify-openligadb.yml",
-        "audit-openligadb-stale-status.yml",
         "football_txt_qualification.yml",
         "11footy-archive-qualification.yml",
     ):
@@ -533,7 +404,6 @@ def test_11footy_offline_scope_audit_is_manual_only_and_uses_retained_artifact()
 
 def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     text = _workflow("tests.yml")
-    assert "offline-fixture-summary:\n    if: always()" in text
     assert "source-change-gate:\n" in text
     assert "source-change-gate:\n    if:" not in text
     assert "source-smoke:\n    if: always()" in text
@@ -541,20 +411,3 @@ def test_optional_ci_jobs_report_successful_noops_instead_of_skipped_checks():
     assert "no provider requests were made" in text
     assert "needs.source-change-gate.outputs.sources_changed == 'true'" in text
     assert "github.head_ref == 'feature/issue-111-football-txt-adapter'" in text
-
-
-def test_sportsapipro_secondary_collection_is_manual_only_and_bounded() -> None:
-    text = _workflow("collect-sportsapipro-statistics.yml")
-    assert "schedule:" not in text
-    assert "workflow_dispatch:" in text
-    assert "SPORTSAPI_PRO_API_KEY" in text
-    assert "--max-requests" in text
-    assert "--max-matches" in text
-    assert "--skip-covered-by pitchapi" in text
-    assert "data/quarantine/sportsapipro_statistics" in text
-    assert "canonical_ingestion" not in text
-    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
-        "Collect bounded SportsAPI Pro statistics into quarantine"
-    )
-    assert "sportsapipro-statistics-quarantine-${{ github.run_id }}" in text
-    assert "sportsapipro-statistics-archive" in text

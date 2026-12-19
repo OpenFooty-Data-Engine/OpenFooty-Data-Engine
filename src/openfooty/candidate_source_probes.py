@@ -63,7 +63,6 @@ SOURCE_URLS = {
         ("europa_league_2026_27", "https://api.openligadb.de/getmatchdata/uel2026/2026", "openligadb_matches"),
         ("conference_league_2026_27", "https://api.openligadb.de/getmatchdata/uecl2026/2026", "openligadb_matches"),
     ],
-    "sportsapipro": [],  # Date-scoped endpoints are assembled at runtime below.
 }
 
 

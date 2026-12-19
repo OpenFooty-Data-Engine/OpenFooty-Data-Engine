@@ -1,0 +1,103 @@
+{
+  "boundaries": {
+    "provider_requests": 0,
+    "raw_writes": 0,
+    "threshold_changes": 0
+  },
+  "conflicts": [],
+  "generated_at_utc": "2026-12-19T16:00:00Z",
+  "inserted": [
+    {
+      "fields": {
+        "away_score": "0",
+        "home_score": "2",
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:d3560c89d8c6adf7be29",
+      "retrieved_at_utc": "2026-12-19T12:43:35Z",
+      "source_id": "espn",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401880078"
+    },
+    {
+      "fields": {
+        "away_score": "0",
+        "home_score": "2",
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:baf1e5661daade30846b",
+      "retrieved_at_utc": "2026-12-19T12:43:35Z",
+      "source_id": "espn",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401875503"
+    }
+  ],
+  "repair_version": "openfooty-result-repair-v1",
+  "report_type": "result_repair",
+  "schema_version": 1,
+  "skipped": [],
+  "status": "REPAIRED",
+  "updated": [
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:3221e1edc4ab073e46ac",
+      "retrieved_at_utc": "2026-12-18T21:58:44Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:e3d11619df09e96ea9db",
+      "retrieved_at_utc": "2026-12-18T21:58:44Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/pt.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:960cac32d5af637c2dd2",
+      "retrieved_at_utc": "2026-12-18T21:58:42Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/es.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:28434bfe16500cb24eb6",
+      "retrieved_at_utc": "2026-12-18T21:58:40Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:cea1edfcaafff2866326",
+      "retrieved_at_utc": "2026-12-18T21:58:45Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/nl.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:8df1dbddcf1049d41c03",
+      "retrieved_at_utc": "2026-12-18T21:58:43Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json"
+    },
+    {
+      "fields": {
+        "result_status": "final"
+      },
+      "fixture_id": "openfootball:fixture:da51e8f7de897e963960",
+      "retrieved_at_utc": "2026-12-18T21:58:43Z",
+      "source_id": "completion-evidence",
+      "source_url": "https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/de.1.json"
+    }
+  ]
+}

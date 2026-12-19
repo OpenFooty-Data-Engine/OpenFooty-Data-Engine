@@ -231,13 +231,14 @@ jobs:
             echo "Downloaded $artifact from $wf run $run_id"
           }
           download football_charts_fixture_quarantine.yml football-charts-daily- quarantine-inputs/football-charts
-          download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
-          download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
           download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn
           download collect-highlightly-match-data.yml highlightly-match-data- quarantine-inputs/highlightly
           download collect-premier-league-stats.yml premier-league-stats- quarantine-inputs/premier-league-pulselive
           download free-tier-provider-qualification.yml free-tier-provider-qualification- quarantine-inputs/free-tier
           download crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck- quarantine-inputs/football-data-co-uk
+          download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
+          download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
+          download collect-fpl-availability.yml fpl-availability-collection- quarantine-inputs/fpl
       - name: Ingest quarantine observations into the shared ledger
         run: |
           set -euo pipefail
@@ -253,8 +254,6 @@ jobs:
             fi
           }
           ingest football-charts football-charts-free-api
-          ingest goal-api goal-api
-          ingest api-ninjas api-ninjas
           ingest espn espn
           if [ -d "quarantine-inputs/free-tier" ]; then
             openfooty extract-football-data-observations \
@@ -287,6 +286,20 @@ jobs:
               --data-dir "$DATA_DIR" \
               --output "$DATA_DIR"
           fi
+          promote() {
+            provider="$1"; directory="$2"
+            if [ -d "quarantine-inputs/$directory" ]; then
+              python -m openfooty.quarantine_provider_ingestion \
+                --provider "$provider" \
+                --artifact "quarantine-inputs/$directory" \
+                --data-dir "$DATA_DIR" \
+                --output "$DATA_DIR"
+            fi
+          }
+          promote api-ninjas api-ninjas
+          promote goal-api goal-api
+          promote fpl fpl
+          promote football-data-co-uk football-data-co-uk/observations
       - name: Build the field-level completion queue
         id: queue
         env:
@@ -296,8 +309,6 @@ jobs:
           openfooty completion-queue \
             --data-dir "$DATA_DIR" \
             --observation-dir football-charts-free-api=quarantine-inputs/football-charts \
-            --observation-dir goal-api=quarantine-inputs/goal-api \
-            --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
             --observation-dir espn=quarantine-inputs/espn \
             --observation-dir football-data-org=quarantine-inputs/football-data-org \
             --observation-dir highlightly=quarantine-inputs/highlightly/fixtures.json \
@@ -348,7 +359,8 @@ jobs:
           import json, os
           from pathlib import Path
           key = os.environ.get("GEMINI_API_KEY", "").strip()
-          models = [item.strip() for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",") if item.strip()]
+          default_models = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash"
+          models = [item.strip() for item in (os.environ.get("GEMINI_FREE_MODELS", "") or default_models).split(",") if item.strip()]
           if not key:
               status, reason = "BLOCKED_SECRET_MISSING", "GEMINI_API_KEY is not configured."
           elif not models:
@@ -378,6 +390,9 @@ jobs:
         continue-on-error: true
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: |
           python - <<'PY'
           import json, os
@@ -387,7 +402,8 @@ jobs:
           )
           from openfooty_agents.providers.http_adapters import ProviderError
 
-          models = [item.strip() for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",") if item.strip()]
+          default_models = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash"
+          models = [item.strip() for item in (os.environ.get("GEMINI_FREE_MODELS", "") or default_models).split(",") if item.strip()]
           model_id = os.environ.get("GEMINI_MODEL", "").strip() or (models[0] if models else "gemini-3.5-flash-lite")
           ledger = QuotaLedger("data/cache/gemini_quota_ledger.json")
           try:
@@ -430,6 +446,9 @@ jobs:
         if: steps.evidence.outputs.path != ''
         env:
           PYTHONPATH: ${{ github.workspace }}/openfooty-agents
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_MODELS: ${{ vars.GEMINI_FREE_MODELS || 'gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           QUEUE_PATH: ${{ steps.evidence.outputs.path }}
           COMPLETION_MAX_ITEMS: ${{ github.event.inputs.max_items || '600' }}
           COMPLETION_MAX_PER_FIELD: ${{ github.event.inputs.max_per_field || '100' }}
@@ -496,9 +515,10 @@ jobs:
           # A local cooldown ledger keeps the engine workflow independent of the
           # autonomous repository's durable ledger credentials.
           ledger = QuotaLedger("data/cache/gemini_quota_ledger.json")
+          default_models = "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash"
           allowlist = [
               item.strip()
-              for item in os.environ.get("GEMINI_FREE_MODELS", "").split(",")
+              for item in (os.environ.get("GEMINI_FREE_MODELS", "") or default_models).split(",")
               if item.strip()
           ]
           model_id = (
@@ -768,3 +788,34 @@ jobs:
           gh pr create --base main --head "$branch" \
             --title "Evidence-gated completion candidates (run ${GITHUB_RUN_ID})" \
             --body "This PR was created by an automated completion-investigation workflow. It adds validated completion candidates only. It does not modify raw observations or canonical datasets, and every candidate remains subject to independent evidence review before any promotion."
+
+      - name: Enforce completion readiness
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          config_path = Path("data/processed/completion_configuration.json")
+          if not config_path.exists():
+              raise SystemExit("Gemini completion configuration report is missing.")
+          config = json.loads(config_path.read_text(encoding="utf-8"))
+          if config.get("status") != "READY":
+              raise SystemExit(
+                  "Gemini completion is not ready: "
+                  f"{config.get('status')} - {config.get('reason')}"
+              )
+          queues = sorted(
+              path for path in Path("data/processed").glob("completion_queue_*.json")
+              if "evidence" not in path.name
+          )
+          if not queues:
+              raise SystemExit("No completion queue artifact was produced.")
+          queue = json.loads(queues[-1].read_text(encoding="utf-8"))
+          total = int(queue.get("summary", {}).get("total_items", 0))
+          if total == 0:
+              raise SystemExit(
+                  "Completion queue is empty; refusing a silent successful run."
+              )
+          print(f"Completion readiness passed with {total} queued items.")
+          PY
