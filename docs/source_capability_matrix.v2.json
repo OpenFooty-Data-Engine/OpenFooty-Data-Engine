@@ -2,7 +2,7 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-12-19T00:00:00Z",
+  "generated_at_utc": "2026-12-19T08:30:00Z",
   "baseline_ref": "main",
   "baseline_commit": "5d704dda5f695fbb0e21f8f236077afa0cb1bbe5",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
@@ -6274,6 +6274,119 @@
       "evidence_refs": [
         "https://footballapi.pulselive.com/football/stats/match/128923",
         "https://www.premierleague.com/"
+      ]
+    },
+    {
+      "source_id": "cornerflick",
+      "source_type": "published_match_statistics_files",
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [],
+        "public_use_approvals": {
+          "redistribution": true,
+          "commercial_use": true
+        }
+      },
+      "advertised_capabilities": [
+        "completed_match_records",
+        "team_match_statistics",
+        "possession",
+        "shots",
+        "shots_on_target",
+        "corners",
+        "fouls",
+        "saves",
+        "offsides",
+        "passes",
+        "lineups",
+        "match_events"
+      ],
+      "observed_evidence": {
+        "qualification_status": "PARSER_IMPLEMENTED_SAMPLE_VALIDATION_PENDING",
+        "public_catalogue": "https://cornerflick.com/data",
+        "documented_files": [
+          "data.json",
+          "stats.csv",
+          "events.csv",
+          "lineups.csv"
+        ],
+        "documented_statistics": [
+          "possession",
+          "shots",
+          "corners",
+          "and other team statistics"
+        ],
+        "observed_sample_pages": [
+          "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13"
+        ],
+        "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
+        "records_ingested": 0,
+        "input_file_samples_executed": 0,
+        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured."
+      },
+      "implementation": {
+        "adapter": "scripts/ingest_cornerflick_statistics.py",
+        "qualification": "Offline importer for supplied per-match stats.csv and data.json; source-specific quarantine output only.",
+        "canonical_ingestion": false,
+        "network_requests": 0,
+        "status": "OFFLINE_QUARANTINE_IMPORTER_SAMPLE_VALIDATION_PENDING"
+      },
+      "access_restrictions": [
+        "No automated network collector is included in this implementation.",
+        "Canonical match_statistics promotion remains subject to the existing per-competition/per-metric qualification and ST-06 owner-approval gate."
+      ],
+      "freshness": {
+        "status": "NOT_MEASURED",
+        "evidence": "Input file last_updated_at and actual retrieval timestamps will be retained when supplied; no collection run has occurred."
+      },
+      "provenance": {
+        "status": "SOURCE_NATIVE_ID_AND_FILE_HASH_CAPTURED; UPSTREAM_LINEAGE_PARSING_REQUIRES_SAMPLE_VALIDATION",
+        "evidence": "Importer retains source match ID, source URL, input file SHA-256, retrieval timestamp and parsed upstream provider/record IDs where exposed."
+      },
+      "model_use": {
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "Owner authorization is recorded for publicly accessible Cornerflick files; technical readiness remains unqualified pending representative sample and lineage validation."
+      },
+      "next_evidence": [
+        "Run the importer against real Cornerflick data.json and stats.csv files.",
+        "Validate the actual CSV headers and JSON nesting, including metadata/provenance and last_updated_at fields.",
+        "Measure metric coverage and missingness by competition and season.",
+        "Reconcile match IDs to canonical fixtures using explicit reviewed mappings; preserve unmatched rows.",
+        "Compare values with ESPN and group shared API-Football lineage to avoid double-counting evidence.",
+        "Only then prepare per-competition/per-metric qualification evidence for the existing promotion gate."
+      ],
+      "evidence_refs": [
+        "https://cornerflick.com/data",
+        "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
+        "scripts/ingest_cornerflick_statistics.py",
+        "docs/CORNERFLICK_STATISTICS_INGESTION.md"
+      ],
+      "note": "Cornerflick is an additional statistics source, separate from PitchAPI. Offline import and quarantine only; no canonical promotion.",
+      "source_declared_terms": [
+        "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com"
       ]
     }
   ],
