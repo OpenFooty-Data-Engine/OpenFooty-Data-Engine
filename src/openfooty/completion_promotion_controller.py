@@ -14,7 +14,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
-from .completion_promotion import RESULT_FIELDS, assess_completion_promotion
+from .completion_promotion import (
+    EXTERNAL_SUBMISSION_SOURCE,
+    RESULT_FIELDS,
+    assess_completion_promotion,
+)
 from .csv_store import CsvStore
 from .schemas import SCHEMAS
 
@@ -177,6 +181,9 @@ def evaluate_completion_promotion(
         status = str((evidence_verification or {}).get("status") or "").upper()
         if status != "VERIFIED":
             blockers.append("EVIDENCE_NOT_INDEPENDENTLY_VERIFIED")
+    if str(candidate.get("submission_source") or "").casefold() == EXTERNAL_SUBMISSION_SOURCE:
+        if str((evidence_verification or {}).get("verified_by") or "") != "engine":
+            blockers.append("EXTERNAL_VERIFICATION_NOT_ENGINE_ISSUED")
     try:
         confidence = float(candidate.get("confidence"))
     except (TypeError, ValueError):
