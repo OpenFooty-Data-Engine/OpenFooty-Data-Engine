@@ -167,3 +167,25 @@ Actions run `50460867861`:
 
 The 89 quarantined observations were not silently promoted. They are reported
 with competition, kickoff, teams and reason.
+
+## Completion pipeline recheck (2026-12-19)
+
+A bounded manual run of `complete-football-data.yml` on `main` rechecked the
+Gemini completion path:
+
+- Run: https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/50461717899
+- Inputs: 5 queue items, 5 discovery items, 50 requests, 200,000 tokens.
+- Completion queue: 13,878 items (11,274 `MISSING`, 2,604 `CONFLICTING`).
+- External provider observations loaded: 9,636; 6,526 matched to canonical
+  fixtures, 1,035 fuzzy-matched, 169 date-shifted, 2,378 unmatched.
+- Evidence discovery: 5 items with evidence, 9 evidence records, 36 pages
+  fetched, 141 source requests.
+- Gemini: `GEMINI_API_KEY` present, `GEMINI_FREE_MODELS` populated,
+  `GEMINI_ZERO_COST_CONFIRMED=true`.
+- Gemini investigation: 5 candidates, 0 abstained, 0 errors.
+- Evidence validation: 2 accepted, 3 rejected, 0 abstained.
+
+The earlier 14 December run that reported an empty queue and empty Gemini
+configuration is no longer representative. The queue is populated and the
+Gemini path is operational. Accepted candidates remain candidates only; this
+run did not promote canonical fixtures or results.
