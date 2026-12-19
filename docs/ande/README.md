@@ -39,4 +39,4 @@ Four genuine gaps remain:
 
 Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit), Phase 1 (contracts), the blocking evidence-integrity fix, and the Phase 2 G1 CSV exchange adapter (`openfooty csv-export` / `csv-import`). Scheduled G1 execution remains disabled.
 
-No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2206 passed, 2 skipped, 93 subtests`.
+No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2207 passed, 2 skipped, 93 subtests`.

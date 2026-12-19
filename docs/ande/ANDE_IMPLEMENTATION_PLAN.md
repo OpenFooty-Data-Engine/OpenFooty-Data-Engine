@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Approved. Phase 0 complete; Phase 1 contracts delivered; evidence-integrity guard implemented; Phase 2 G1 adapter implemented.
-**Baseline:** `main` @ `867e9e2`; local suite `2206 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 10 exchange tests).
+**Baseline:** `main` @ `867e9e2`; local suite `2207 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 11 exchange tests).
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
 ---
@@ -107,7 +107,7 @@ Status reflects what exists today. "NEW" means the test must be written in this 
 | AT-12 | Future information leakage | `test_backtest_corpus.py`, `test_availability_reconstruction.py`, `test_horizon_sensitivity.py` | PASS |
 | AT-13 | Partial batch recovery | `test_csv_exchange.py` (accept/reject/abstain/unresolved) | PASS |
 | AT-14 | Provider outage independence | `test_csv_exchange.py` (offline adapter) | PASS |
-| AT-15 | Manual workflow end-to-end | `test_csv_exchange.py`; CLI smoke verified manually | PARTIAL → add automated CLI test |
+| AT-15 | Manual workflow end-to-end | `test_csv_exchange_cli.py::test_cli_export_import_round_trip` | PASS |
 
 A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, not just the happy path.
 
