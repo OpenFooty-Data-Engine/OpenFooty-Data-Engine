@@ -137,6 +137,19 @@ def _write_audit(store, catalogue, data_dir: str) -> dict:
     return report
 
 
+def _write_json_report(output: str, report: dict) -> None:
+    output_path = Path(output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps({
+        "report": str(output_path),
+        "summary": report["summary"],
+    }, sort_keys=True))
+
+
 def _load_catalogue(config_path: str | Path | None = None):
     from .catalogue import load_competitions
 
@@ -313,6 +326,41 @@ def main() -> None:
     )
     target_coverage_parser.add_argument("--season", default="2026-27")
     target_coverage_parser.add_argument("--freshness-days", type=int, default=21)
+
+    ande_market_parser = subparsers.add_parser(
+        "ande-market-readiness",
+        help="Write per-market prediction readiness for the current season",
+    )
+    ande_market_parser.add_argument("--data-dir", default="data/processed")
+    ande_market_parser.add_argument(
+        "--output", default="data/processed/ande_market_readiness.json"
+    )
+    ande_market_parser.add_argument("--season", default="2026-27")
+    ande_market_parser.add_argument(
+        "--contract",
+        default="docs/ande/contracts/ande_market_requirements.v1.example.json",
+    )
+    ande_market_parser.add_argument("--freshness-hours", type=int, default=24)
+    ande_market_parser.add_argument("--generated-at", default=None)
+
+    ande_coverage_parser = subparsers.add_parser(
+        "ande-field-coverage",
+        help="Write raw/verified/fresh/model-eligible field coverage",
+    )
+    ande_coverage_parser.add_argument("--data-dir", default="data/processed")
+    ande_coverage_parser.add_argument(
+        "--output", default="data/processed/ande_field_coverage.json"
+    )
+    ande_coverage_parser.add_argument("--season", default="2026-27")
+    ande_coverage_parser.add_argument("--cutoff-hours", type=int, default=168)
+    ande_coverage_parser.add_argument("--generated-at", default=None)
+    ande_coverage_parser.add_argument("--as-of", default=None)
+    ande_coverage_parser.add_argument(
+        "--field",
+        action="append",
+        default=None,
+        help="dataset.field to report; repeatable. Defaults to the curated field list.",
+    )
 
     run_report_parser = subparsers.add_parser(
         "run-report",
@@ -1464,6 +1512,45 @@ def main() -> None:
             "report": str(output_path),
             "summary": report["summary"],
         }, sort_keys=True))
+    elif args.command == "ande-market-readiness":
+        from .csv_store import CsvStore
+        from .readiness.model_requirements import (
+            build_market_readiness_report,
+            load_market_requirements,
+        )
+
+        requirements = load_market_requirements(args.contract)
+        report = build_market_readiness_report(
+            CsvStore(args.data_dir),
+            requirements,
+            current_season=args.season,
+            generated_at_utc=args.generated_at,
+            freshness_hours=args.freshness_hours,
+        )
+        _write_json_report(args.output, report)
+    elif args.command == "ande-field-coverage":
+        from .csv_store import CsvStore
+        from .field_coverage import build_field_coverage_report
+
+        fields = None
+        if args.field:
+            fields = []
+            for item in args.field:
+                dataset, _, field = item.partition(".")
+                if not dataset or not field:
+                    raise SystemExit(
+                        f"Invalid --field value: {item!r}; expected dataset.field"
+                    )
+                fields.append((dataset, field))
+        report = build_field_coverage_report(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            generated_at_utc=args.generated_at,
+            cutoff_hours=args.cutoff_hours,
+            fields=fields,
+            as_of_utc=args.as_of,
+        )
+        _write_json_report(args.output, report)
     elif args.command == "run-report":
         import os
         from datetime import datetime, timezone
