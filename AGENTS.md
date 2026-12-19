@@ -8,6 +8,8 @@
 - Completeness: `PYTHONPATH=src python -m openfooty.completeness --data-dir data/processed --output diagnostics`
 - Backtest universe: `PYTHONPATH=src python -m openfooty.backtest_universe --data-dir data/processed --output diagnostics`
 - ESPN statistics ingest: `PYTHONPATH=src python -m openfooty.espn_statistics_ingestion --artifact <export> --data-dir data/processed --output data/processed`
+- Forward corpus: `PYTHONPATH=src python -m openfooty.cli build-forward-corpus --now <UTC> ...`
+- Readiness table: `PYTHONPATH=src python -m openfooty.cli readiness-report --corpus <corpus.json> --forward <forward.json>`
 
 ## Data safety rules
 
@@ -79,3 +81,25 @@
 - The report sets `model_predictions` to `NO_MODEL_PREDICTIONS` and does not
   report accuracy, Brier, log loss or calibration.
 - A class-frequency baseline is a reference point, not a model-skill claim.
+
+## Forward corpus (BT-05)
+
+- `openfooty build-forward-corpus --now <UTC> ...` selects fixtures in the next
+  seven days and writes one content-addressed record per fixture per run date.
+- A fixture is ready only when lifecycle, fixture identity, schedule evidence,
+  ten-match history and package readiness all pass. Every other fixture carries
+  an explicit block reason.
+- The 2026-12-16 run has 97 fixtures in the horizon, zero ready packages and 97
+  blocked fixtures. The decisive missing evidence is a canonical fixture
+  identity registry and a schedule-evidence registry.
+- No provider request, canonical write, model prediction or package overwrite
+  occurs.
+
+## Readiness report (BT-07)
+
+- `openfooty readiness-report --corpus <corpus.json> --forward <forward.json>`
+  publishes the backtest and forward tables together.
+- The report keeps `model_predictions` as `NO_MODEL_PREDICTIONS` and reports no
+  accuracy, Brier, log loss or calibration.
+- Statistics coverage remains zero; do not present row counts as verified
+  statistics.

@@ -1,0 +1,171 @@
+{
+  "backtest": {
+    "by_season": [
+      {
+        "completed_fixtures": 306,
+        "date_range": {
+          "first_kickoff_utc": "2025-11-21T19:30:00Z",
+          "last_kickoff_utc": "2026-05-16T13:30:00Z"
+        },
+        "evaluable_fixtures": 216,
+        "excluded_fixtures": 90,
+        "exclusion_reason_counts": {
+          "history_empty": 10,
+          "insufficient_history:away": 80,
+          "insufficient_history:home": 80
+        },
+        "feature_coverage": {
+          "fixtures_with_both_sos_complete": 118,
+          "fixtures_with_temporal_history_complete": 216
+        },
+        "included_fixtures": 216,
+        "season_id": "de-bundesliga:2025-26",
+        "statistics_coverage": {
+          "fixtures_with_statistics": 0,
+          "statistics_rows": 0
+        }
+      },
+      {
+        "completed_fixtures": 33,
+        "date_range": {
+          "first_kickoff_utc": "2026-08-28T18:30:00Z",
+          "last_kickoff_utc": "2026-09-20T13:30:00Z"
+        },
+        "evaluable_fixtures": 25,
+        "excluded_fixtures": 8,
+        "exclusion_reason_counts": {
+          "insufficient_history:away": 4,
+          "insufficient_history:home": 4
+        },
+        "feature_coverage": {
+          "fixtures_with_both_sos_complete": 20,
+          "fixtures_with_temporal_history_complete": 25
+        },
+        "included_fixtures": 25,
+        "season_id": "de-bundesliga:2026-27",
+        "statistics_coverage": {
+          "fixtures_with_statistics": 0,
+          "statistics_rows": 0
+        }
+      }
+    ],
+    "corpus_sha256": "d1fe488f49608d09680f1afd03f2014cabf1ac7484916eeaf7aaeb3fd6234cae",
+    "corpus_version": "openfooty-backtest-corpus-v1"
+  },
+  "backtest_competition_id": "de-bundesliga",
+  "boundaries": {
+    "canonical_writes": 0,
+    "model_predictions": 0,
+    "provider_requests": 0
+  },
+  "forward": {
+    "block_reason_counts": {
+      "FIXTURE_IDENTITY_UNRESOLVED": 97,
+      "INSUFFICIENT_HISTORY": 89,
+      "LIFECYCLE_NOT_ELIGIBLE:completed": 18,
+      "LIFECYCLE_NOT_ELIGIBLE:unknown": 2,
+      "SCHEDULE_UNCONFIRMED": 97,
+      "TEAM_NAME_NOT_UNIQUE": 16
+    },
+    "blocked_packages": 97,
+    "by_competition": {
+      "de-bundesliga": {
+        "blocked": 9,
+        "fixtures": 9,
+        "ready": 0
+      },
+      "eng-championship": {
+        "blocked": 12,
+        "fixtures": 12,
+        "ready": 0
+      },
+      "eng-pl": {
+        "blocked": 10,
+        "fixtures": 10,
+        "ready": 0
+      },
+      "es-laliga": {
+        "blocked": 10,
+        "fixtures": 10,
+        "ready": 0
+      },
+      "it-serie-a": {
+        "blocked": 10,
+        "fixtures": 10,
+        "ready": 0
+      },
+      "it-serie-b": {
+        "blocked": 10,
+        "fixtures": 10,
+        "ready": 0
+      },
+      "nl-eredivisie": {
+        "blocked": 9,
+        "fixtures": 9,
+        "ready": 0
+      },
+      "pt-primeira-liga": {
+        "blocked": 9,
+        "fixtures": 9,
+        "ready": 0
+      },
+      "uefa-conference-league": {
+        "blocked": 18,
+        "fixtures": 18,
+        "ready": 0
+      }
+    },
+    "fixtures_in_horizon": 97,
+    "ready_packages": 0,
+    "run_date_utc": "2026-12-16",
+    "status": "BLOCKED",
+    "window": {
+      "end_utc_inclusive": "2026-12-23T08:00:00Z",
+      "horizon_days": 7,
+      "start_utc_exclusive": "2026-12-16T08:00:00Z"
+    }
+  },
+  "forward_competitions": [
+    "de-bundesliga",
+    "eng-championship",
+    "eng-pl",
+    "es-laliga",
+    "it-serie-a",
+    "it-serie-b",
+    "nl-eredivisie",
+    "pt-primeira-liga",
+    "uefa-conference-league"
+  ],
+  "gaps": {
+    "history_limited_competitions": [
+      "de-bundesliga",
+      "eng-championship",
+      "eng-pl",
+      "es-laliga",
+      "it-serie-a",
+      "it-serie-b",
+      "nl-eredivisie",
+      "pt-primeira-liga",
+      "uefa-conference-league"
+    ],
+    "identity_blocked_competitions": [
+      "de-bundesliga",
+      "eng-championship",
+      "eng-pl",
+      "es-laliga",
+      "it-serie-a",
+      "it-serie-b",
+      "nl-eredivisie",
+      "pt-primeira-liga",
+      "uefa-conference-league"
+    ],
+    "statistics_missing": true
+  },
+  "generated_at_utc": "2026-12-16T09:00:00Z",
+  "model_predictions": "NO_MODEL_PREDICTIONS",
+  "model_skill_claim": false,
+  "readiness_report_version": "prediction-readiness-report-v1",
+  "report_sha256": "4ec5d61ee5926f31467305993a2767324ab014318d14ca5e83dc2c9eb37ca309",
+  "report_type": "prediction_readiness_report",
+  "schema_version": 1
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 from openfooty.adapters import espn_summaries
 from openfooty.csv_store import CsvStore
 from openfooty.espn_statistics_ingestion import ingest_espn_statistics
-from openfooty.espn_statistics_scope import load_scope, scope_content_hash
+from openfooty.espn_statistics_scope import load_scope
 from openfooty.identity_registry import IDENTITY_REGISTRY_VERSION
 
 COMPETITION_ID = "eng-pl"

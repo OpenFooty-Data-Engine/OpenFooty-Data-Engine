@@ -13,7 +13,7 @@ import tomllib
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Mapping
 
 from .csv_store import CsvStore
 from .identity_registry import validate_identity_registry_snapshot

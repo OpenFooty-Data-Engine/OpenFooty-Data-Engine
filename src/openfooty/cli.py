@@ -757,6 +757,28 @@ def main() -> None:
     baseline_parser.add_argument("--generated-at-utc", default=None)
     baseline_parser.add_argument("--minimum-baseline-matches", type=int, default=30)
 
+    forward_parser = subparsers.add_parser(
+        "build-forward-corpus",
+        help="Freeze a daily seven-day forward corpus with explicit block reasons",
+    )
+    forward_parser.add_argument("--data-dir", default="data/processed")
+    forward_parser.add_argument("--output", default="diagnostics")
+    forward_parser.add_argument("--now", required=True)
+    forward_parser.add_argument("--horizon-days", type=int, default=7)
+    forward_parser.add_argument("--team-registry", required=True)
+    forward_parser.add_argument("--fixture-registry", required=True)
+    forward_parser.add_argument("--schedule-evidence", required=True)
+    forward_parser.add_argument("--freshness-limit-hours", type=float, default=24)
+
+    readiness_report_parser = subparsers.add_parser(
+        "readiness-report",
+        help="Publish one backtest and forward readiness table",
+    )
+    readiness_report_parser.add_argument("--corpus", required=True)
+    readiness_report_parser.add_argument("--forward", required=True)
+    readiness_report_parser.add_argument("--output", default="diagnostics")
+    readiness_report_parser.add_argument("--generated-at-utc", default=None)
+
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
         help="Apply the identity, completeness, provenance, freshness and chronology gate",
@@ -2433,6 +2455,57 @@ def main() -> None:
                 }
                 for item in report["baselines"]
             ],
+        }, indent=2, sort_keys=True))
+    elif args.command == "build-forward-corpus":
+        from .forward_corpus import (
+            build_forward_corpus,
+            render_forward_markdown,
+            write_forward_corpus,
+        )
+        report = build_forward_corpus(
+            data_dir=args.data_dir,
+            team_registry_path=args.team_registry,
+            fixture_registry_path=args.fixture_registry,
+            schedule_evidence_path=args.schedule_evidence,
+            now_utc=args.now,
+            horizon_days=args.horizon_days,
+            freshness_limit_hours=args.freshness_limit_hours,
+        )
+        path = write_forward_corpus(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_forward_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "run_date_utc": report["run_date_utc"],
+            "fixtures_in_horizon": report["fixtures_in_horizon"],
+            "ready_packages": report["ready_packages"],
+            "blocked_packages": report["blocked_packages"],
+            "report": str(path),
+        }, indent=2, sort_keys=True))
+    elif args.command == "readiness-report":
+        from .readiness_report import (
+            build_readiness_report,
+            render_readiness_markdown,
+            write_readiness_report,
+        )
+        corpus = json.loads(Path(args.corpus).read_text(encoding="utf-8"))
+        forward = json.loads(Path(args.forward).read_text(encoding="utf-8"))
+        report = build_readiness_report(
+            corpus,
+            forward,
+            generated_at_utc=args.generated_at_utc,
+        )
+        path = write_readiness_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_readiness_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "report": str(path),
+            "backtest_seasons": len(report["backtest"]["by_season"]),
+            "forward_status": report["forward"]["status"],
+            "forward_ready": report["forward"]["ready_packages"],
+            "forward_blocked": report["forward"]["blocked_packages"],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore
