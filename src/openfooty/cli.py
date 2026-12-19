@@ -779,6 +779,15 @@ def main() -> None:
     readiness_report_parser.add_argument("--output", default="diagnostics")
     readiness_report_parser.add_argument("--generated-at-utc", default=None)
 
+    horizon_parser = subparsers.add_parser(
+        "horizon-sensitivity",
+        help="Compare the T-7 and T-1 corpora without merging them",
+    )
+    horizon_parser.add_argument("--t7", required=True)
+    horizon_parser.add_argument("--t1", required=True)
+    horizon_parser.add_argument("--output", default="diagnostics")
+    horizon_parser.add_argument("--generated-at-utc", default=None)
+
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
         help="Apply the identity, completeness, provenance, freshness and chronology gate",
@@ -2506,6 +2515,27 @@ def main() -> None:
             "forward_status": report["forward"]["status"],
             "forward_ready": report["forward"]["ready_packages"],
             "forward_blocked": report["forward"]["blocked_packages"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "horizon-sensitivity":
+        from .horizon_sensitivity import (
+            build_horizon_sensitivity,
+            render_horizon_markdown,
+            write_horizon_report,
+        )
+        t7 = json.loads(Path(args.t7).read_text(encoding="utf-8"))
+        t1 = json.loads(Path(args.t1).read_text(encoding="utf-8"))
+        report = build_horizon_sensitivity(
+            t7, t1, generated_at_utc=args.generated_at_utc
+        )
+        path = write_horizon_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_horizon_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "report": str(path),
+            "status": report["status"],
+            "shared_fixtures": report["row_comparison"]["shared_fixtures"],
+            "changed_feature_rows": report["row_comparison"]["changed_feature_rows"],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore

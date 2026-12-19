@@ -10,6 +10,7 @@
 - ESPN statistics ingest: `PYTHONPATH=src python -m openfooty.espn_statistics_ingestion --artifact <export> --data-dir data/processed --output data/processed`
 - Forward corpus: `PYTHONPATH=src python -m openfooty.cli build-forward-corpus --now <UTC> ...`
 - Readiness table: `PYTHONPATH=src python -m openfooty.cli readiness-report --corpus <corpus.json> --forward <forward.json>`
+- Horizon sensitivity: `PYTHONPATH=src python -m openfooty.cli horizon-sensitivity --t7 <corpus.json> --t1 <corpus.json>`
 
 ## Data safety rules
 
@@ -104,3 +105,14 @@
   accuracy, Brier, log loss or calibration.
 - Statistics coverage remains zero; do not present row counts as verified
   statistics.
+
+## Horizon sensitivity (BT-08)
+
+- The T-1 corpus is written separately from the T-7 corpus. The two are never
+  merged and each keeps its own content hash.
+- `openfooty horizon-sensitivity --t7 <corpus.json> --t1 <corpus.json>` reports
+  shared fixtures, changed row hashes, coverage by season and outcome counts.
+- The T-1 corpus uses `as_of = kickoff - 1 day`. It must be generated after the
+  retained result retrieval times; otherwise reconstruction fails closed.
+- The report keeps `model_predictions` as `NO_MODEL_PREDICTIONS` and claims no
+  model skill.
