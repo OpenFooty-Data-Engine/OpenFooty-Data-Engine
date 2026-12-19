@@ -1,5 +1,4 @@
 import json
-from io import BytesIO
 
 from openfooty.adapters.cornerflick import _match_urls, _parse_stats, collect
 
