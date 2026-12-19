@@ -162,6 +162,45 @@ def test_result_from_different_source_is_joined_by_canonical_fixture():
     )
 
 
+def test_history_fixture_from_another_source_uses_its_own_team_links():
+    fixtures, results = rows()
+    fixtures[0] = {
+        **fixtures[0],
+        "source_id": "other-source",
+        "home_team_id": "other-home",
+        "away_team_id": "other-away",
+    }
+    identity = registry()
+    identity["source_links"].extend([
+        {
+            **identity["source_links"][0],
+            "link_id": "30000000-0000-4000-8000-000000000003",
+            "source_id": "other-source",
+            "source_team_id": "other-home",
+            "canonical_team_id": HOME,
+        },
+        {
+            **identity["source_links"][1],
+            "link_id": "30000000-0000-4000-8000-000000000004",
+            "source_id": "other-source",
+            "source_team_id": "other-away",
+            "canonical_team_id": AWAY,
+        },
+    ])
+
+    profile, diagnostics, invalid = build(fixtures, results, identity=identity)
+
+    assert len(profile["recent_matches"]) == 10
+    assert diagnostics == []
+    assert invalid == []
+    assert profile["recent_matches"][0]["source_fixture_id"] == "past-0"
+    assert profile["recent_matches"][0]["canonical_opponent_id"] == AWAY
+    assert any(
+        row["source_id"] == "other-source"
+        for row in profile["recent_matches"][0]["source_provenance"]
+    )
+
+
 def test_duplicate_fixture_identity_excludes_all_matching_rows():
     fixtures, results = rows()
     fixtures.append(dict(fixtures[0]))
