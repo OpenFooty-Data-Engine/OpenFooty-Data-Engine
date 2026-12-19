@@ -150,3 +150,9 @@
 - The approved statistics scope remains owner-controlled in
   `config/espn_statistics_canonical_scope.v1.json`; the proposal file is not
   loaded by ingestion.
+
+## Retired provider integrations
+
+- The provider integrations removed from the codebase are permanently retired.
+- Do not reintroduce them, request credentials for them, or cite them in status reports.
+- Treat any remaining references as stale documentation and remove them rather than repairing them.
