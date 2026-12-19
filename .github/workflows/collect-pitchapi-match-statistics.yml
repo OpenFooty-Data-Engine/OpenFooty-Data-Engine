@@ -1,0 +1,131 @@
+name: Collect PitchAPI match statistics
+
+on:
+  push:
+    branches:
+      - replace-datasportsapi-with-espn
+  schedule:
+    # Run before the daily canonical collection so the ingestion step can pick
+    # up the newest successful artifact.
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Completed-match lookback window in days"
+        required: false
+        default: "7"
+        type: string
+      max_matches:
+        description: "Maximum matches to fetch statistics for"
+        required: false
+        default: "80"
+        type: string
+      max_requests:
+        description: "Hard request budget for the run"
+        required: false
+        default: "120"
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: pitchapi-statistics-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
+      MAX_MATCHES: ${{ inputs.max_matches || '80' }}
+      MAX_REQUESTS: ${{ inputs.max_requests || '120' }}
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare private append-only archive worktree
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/pitchapi-statistics-archive"
+          if git ls-remote --exit-code --heads origin pitchapi-statistics-archive >/dev/null 2>&1; then
+            git fetch origin pitchapi-statistics-archive
+            git worktree add -B pitchapi-statistics-archive "$archive_path" origin/pitchapi-statistics-archive
+          else
+            git worktree add -b pitchapi-statistics-archive "$archive_path" HEAD
+          fi
+
+      - name: Collect target-league match statistics
+        env:
+          PYTHONPATH: src
+          PITCHAPI_API_KEY: ${{ secrets.PITCHAPI_API_KEY }}
+        run: |
+          python -m openfooty.adapters.pitchapi \
+            --archive-dir "$RUNNER_TEMP/pitchapi-statistics-archive" \
+            --output-dir diagnostics \
+            --export-path diagnostics/pitchapi_statistics.json \
+            --lookback-days "$LOOKBACK_DAYS" \
+            --max-matches "$MAX_MATCHES" \
+            --max-requests "$MAX_REQUESTS"
+
+      - name: Commit raw observations to private archive branch
+        if: always() && hashFiles('diagnostics/pitchapi_statistics.json') != ''
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/pitchapi-statistics-archive"
+          git -C "$archive_path" add -A
+          if git -C "$archive_path" diff --cached --quiet; then
+            echo "No archive changes to commit."
+            exit 0
+          fi
+          git -C "$archive_path" config user.name "github-actions[bot]"
+          git -C "$archive_path" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$archive_path" commit -m "data: archive PitchAPI match statistics from run ${{ github.run_id }} [skip ci]"
+          git -C "$archive_path" push origin HEAD:pitchapi-statistics-archive
+
+      - name: Publish collection report to job summary
+        if: always()
+        run: |
+          if [ -f diagnostics/pitchapi_collection.md ]; then
+            cat diagnostics/pitchapi_collection.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload collection diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitchapi-statistics-collection-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/pitchapi_collection_*.json
+            diagnostics/pitchapi_collection.md
+            diagnostics/pitchapi_statistics.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Enforce collection result
+        if: always() && hashFiles('diagnostics/pitchapi_collection_*.json') != ''
+        run: |
+          python - <<'PY'
+          import glob, json
+          paths = sorted(glob.glob("diagnostics/pitchapi_collection_*.json"))
+          report = json.load(open(paths[-1], encoding="utf-8"))
+          print(json.dumps({
+              "requests_attempted": report.get("requests_attempted"),
+              "observations": report.get("observation_count"),
+              "metric_rows": report.get("metric_row_count"),
+              "errors": report.get("errors"),
+          }, indent=2))
+          if report.get("errors"):
+              raise SystemExit(1)
+          PY

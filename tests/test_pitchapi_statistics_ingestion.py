@@ -1,0 +1,211 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from openfooty.adapters.pitchapi import _season_id, _team_metrics
+from openfooty.csv_store import CsvStore
+from openfooty.pitchapi_statistics_ingestion import ingest_pitchapi_statistics
+
+COMPETITION_ID = "eng-premier-league"
+SEASON_ID = f"{COMPETITION_ID}:2026-27"
+
+
+def _store(tmp_path: Path) -> CsvStore:
+    store = CsvStore(tmp_path / "data")
+    store.write("seasons", [{
+        "season_id": SEASON_ID,
+        "competition_id": COMPETITION_ID,
+        "season_name": "2026-27",
+        "is_current": "true",
+    }])
+    store.write("teams", [
+        {"team_id": "t-hull", "name": "Hull City"},
+        {"team_id": "t-spurs", "name": "Tottenham Hotspur"},
+    ])
+    store.write("fixtures", [{
+        "fixture_id": "f1",
+        "competition_id": COMPETITION_ID,
+        "season_id": SEASON_ID,
+        "home_team_id": "t-hull",
+        "away_team_id": "t-spurs",
+        "kickoff_date": "2026-12-14",
+        "kickoff_time_local": "20:00",
+        "kickoff_timezone": "Europe/London",
+        "status": "completed",
+        "venue": "MKM Stadium",
+        "round": "15",
+    }])
+    store.write("results", [{
+        "fixture_id": "f1",
+        "home_score": "2",
+        "away_score": "0",
+        "half_time_home_score": "1",
+        "half_time_away_score": "0",
+        "result_status": "completed",
+    }])
+    return store
+
+
+def _observation(
+    *,
+    event_id: str = "m_test",
+    kickoff: str = "2026-12-14T20:00:00Z",
+    home: int = 2,
+    away: int = 0,
+) -> dict:
+    return {
+        "source_id": "pitchapi",
+        "source_event_id": event_id,
+        "competition_id": COMPETITION_ID,
+        "season_id": SEASON_ID,
+        "season_label": "2026/27",
+        "kickoff_utc": kickoff,
+        "status": "finished",
+        "home_team_id": "t_hull_pitch",
+        "home_team": "Hull City",
+        "away_team_id": "t_spurs_pitch",
+        "away_team": "Tottenham Hotspur",
+        "home_goals": home,
+        "away_goals": away,
+        "source_url": f"https://api.pitchapi.dev/v1/matches/{event_id}/stats",
+        "source_retrieved_at_utc": "2026-12-15T01:00:00Z",
+        "teams": [
+            {
+                "home_away": "home",
+                "team_id": "t_hull_pitch",
+                "team_name": "Hull City",
+                "metrics": {"BallPossesion": "20", "totalShotsOnGoal": "11", "expectedGoals": "1.4"},
+                "metric_units": {"BallPossesion": "percent", "totalShotsOnGoal": "count", "expectedGoals": "decimal"},
+            },
+            {
+                "home_away": "away",
+                "team_id": "t_spurs_pitch",
+                "team_name": "Tottenham Hotspur",
+                "metrics": {"BallPossesion": "80", "totalShotsOnGoal": "21", "expectedGoals": "2.2"},
+                "metric_units": {"BallPossesion": "percent", "totalShotsOnGoal": "count", "expectedGoals": "decimal"},
+            },
+        ],
+    }
+
+
+def _write_export(tmp_path: Path, observations: list[dict]) -> Path:
+    path = tmp_path / "pitchapi_statistics.json"
+    path.write_text(json.dumps({
+        "schema_version": 1,
+        "source_id": "pitchapi",
+        "observations": observations,
+    }), encoding="utf-8")
+    return path
+
+
+def test_exact_fixture_match_writes_provenanced_statistics(tmp_path):
+    store = _store(tmp_path)
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [_observation()]))
+    assert report["rows_written"] == 6
+    assert report["unmatched_count"] == 0
+    rows = store.read("match_statistics")
+    assert {(row["team_id"], row["statistic"], row["value"], row["unit"]) for row in rows} == {
+        ("t-hull", "BallPossesion", "20", "percent"),
+        ("t-hull", "totalShotsOnGoal", "11", "count"),
+        ("t-hull", "expectedGoals", "1.4", "decimal"),
+        ("t-spurs", "BallPossesion", "80", "percent"),
+        ("t-spurs", "totalShotsOnGoal", "21", "count"),
+        ("t-spurs", "expectedGoals", "2.2", "decimal"),
+    }
+    assert all(row["source_id"] == "pitchapi" for row in rows)
+    assert all(row["parser_version"] == "pitchapi-canonical-statistics-v1" for row in rows)
+    assert all(row["source_url"].startswith("https://api.pitchapi.dev/") for row in rows)
+    assert all(row["record_hash"] for row in rows)
+
+
+def test_reviewed_pitchapi_alias_can_match_a_different_display_name(tmp_path):
+    store = _store(tmp_path)
+    store.write("team_aliases", [
+        {"team_id": "t-hull", "source_team_id": "t_hull_pitch", "alias": "Hull",
+         "competition_id": COMPETITION_ID, "season_id": SEASON_ID,
+         "source_id": "pitchapi"},
+        {"team_id": "t-spurs", "source_team_id": "t_spurs_pitch", "alias": "Spurs",
+         "competition_id": COMPETITION_ID, "season_id": SEASON_ID,
+         "source_id": "pitchapi"},
+    ])
+    observation = _observation()
+    observation["home_team"] = "Hull"
+    observation["away_team"] = "Spurs"
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
+    assert report["rows_written"] == 6
+    assert report["conflict_count"] == 0
+
+
+def test_unmatched_fixture_is_quarantined_without_writes(tmp_path):
+    store = _store(tmp_path)
+    observation = _observation()
+    observation["home_team"] = "Some Other Club"
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
+    assert report["rows_written"] == 0
+    assert report["unmatched_count"] == 1
+    assert store.read("match_statistics") == []
+
+
+def test_score_conflict_blocks_statistics_promotion(tmp_path):
+    store = _store(tmp_path)
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [_observation(home=3)]))
+    assert report["rows_written"] == 0
+    assert report["score_conflict_count"] == 1
+    assert store.read("match_statistics") == []
+
+
+def test_existing_canonical_statistic_conflict_is_not_overwritten(tmp_path):
+    store = _store(tmp_path)
+    store.write("match_statistics", [{
+        "fixture_id": "f1", "team_id": "t-hull", "statistic": "totalShotsOnGoal",
+        "value": "9", "unit": "count", "source_id": "highlightly",
+        "source_url": "https://example.test", "retrieved_at_utc": "2026-12-15T00:00:00Z",
+        "parser_version": "v1", "source_record_id": "x", "record_hash": "hash",
+    }])
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [_observation()]))
+    assert report["rows_written"] == 5
+    assert report["conflict_count"] == 1
+    assert len(store.read("match_statistics")) == 6
+
+
+def test_ambiguous_canonical_fixture_is_not_promoted(tmp_path):
+    store = _store(tmp_path)
+    fixtures = store.read("fixtures")
+    fixtures.append(dict(fixtures[0], fixture_id="f2", record_hash=""))
+    store.write("fixtures", fixtures)
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [_observation()]))
+    assert report["rows_written"] == 0
+    assert report["ambiguous_count"] == 1
+
+
+def test_collector_extracts_units_and_detects_metric_conflicts():
+    payload = {
+        "data": {
+            "periods": [{
+                "period": "All",
+                "groups": [
+                    {"items": [
+                        {"title": "Ball possession", "key": "BallPossesion", "home": "64", "away": "36", "format_type": "integer"},
+                        {"title": "Expected goals", "key": "expectedGoals", "home": "2.25", "away": "2.11", "format_type": "double"},
+                        {"title": "Accurate crosses", "key": "accurate_crosses", "home": "3 (18%)", "away": "1 (14%)", "format_type": "integerWithPercentage"},
+                    ]},
+                    {"items": [
+                        {"title": "Duplicate shots", "key": "totalShotsOnGoal", "home": "18", "away": "14", "format_type": "integer"},
+                        {"title": "Duplicate shots", "key": "totalShotsOnGoal", "home": "17", "away": "14", "format_type": "integer"},
+                    ]},
+                ],
+            }],
+        },
+    }
+    metrics, conflicts = _team_metrics(payload)
+    assert metrics["home"]["BallPossesion"] == {"value": "64", "unit": "percent"}
+    assert metrics["home"]["expectedGoals"] == {"value": "2.25", "unit": "decimal"}
+    assert metrics["home"]["accurate_crosses"] == {"value": "3", "unit": "count"}
+    assert metrics["home"]["totalShotsOnGoal"] == {"value": "18", "unit": "count"}
+    assert conflicts == [{"side": "home", "statistic": "totalShotsOnGoal", "first_value": "18", "later_value": "17"}]
+
+
+def test_pitchapi_season_id_matches_canonical_label():
+    assert _season_id("eng-premier-league", "2026/2027") == "eng-premier-league:2026-27"
+    assert _season_id("fifa-world-cup", "2026") == "fifa-world-cup:2026"

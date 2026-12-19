@@ -641,6 +641,15 @@ def main() -> None:
     espn_stats_parser.add_argument("--output", default="data/processed")
     espn_stats_parser.add_argument("--dry-run", action="store_true")
 
+    pitchapi_stats_parser = subparsers.add_parser(
+        "ingest-pitchapi-statistics",
+        help="Promote exact-matched archived PitchAPI team statistics into canonical match statistics",
+    )
+    pitchapi_stats_parser.add_argument("--artifact", required=True)
+    pitchapi_stats_parser.add_argument("--data-dir", default="data/processed")
+    pitchapi_stats_parser.add_argument("--output", default="data/processed")
+    pitchapi_stats_parser.add_argument("--dry-run", action="store_true")
+
     completeness_parser = subparsers.add_parser(
         "completeness-report",
         help="Measure field-level completeness per competition, dataset, field and provider",
@@ -2151,6 +2160,22 @@ def main() -> None:
         from .espn_statistics_ingestion import ingest_espn_statistics, write_report
 
         report = ingest_espn_statistics(
+            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "rows_written": report["rows_written"],
+            "unmatched": report["unmatched_count"],
+            "ambiguous": report["ambiguous_count"],
+            "conflicts": report["conflict_count"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "ingest-pitchapi-statistics":
+        from .csv_store import CsvStore
+        from .pitchapi_statistics_ingestion import ingest_pitchapi_statistics, write_report
+
+        report = ingest_pitchapi_statistics(
             CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
         )
         path = write_report(report, args.output)

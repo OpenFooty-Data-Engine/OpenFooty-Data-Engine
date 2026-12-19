@@ -34,9 +34,15 @@
     },
     "sportsapipro": {
       "collection_enabled": false,
-      "state": "DISABLED_BY_OWNER_INSTRUCTION",
-      "reason": "owner_instructed_no_external_contact",
-      "next_action": "Keep the source switch OFF; do not send requests."
+      "state": "QUALIFIED_SECONDARY_PENDING_COLLECTOR",
+      "reason": "owner_supplied_key_and_directed_secondary_2026-12-19",
+      "next_action": "Build a bounded SportsAPI Pro match-statistics collector and ingestion path. Keep collection disabled until that path and its tests exist; respect the documented 100-request daily cap."
+    },
+    "pitchapi": {
+      "collection_enabled": true,
+      "state": "QUALIFIED_PRIMARY",
+      "reason": "owner_supplied_key_and_directed_primary_2026-12-19",
+      "next_action": "Collect target-league match lists and per-match statistics; canonical ingestion requires exact competition, season, date and team-pair identity plus score agreement."
     }
   }
 }

@@ -1192,7 +1192,10 @@
       "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
       "notes": "Public ESPN JSON scoreboard and match-summary API; no API key used. Seven competitions configured after bounded independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10), Bundesliga (8/8), and UEFA Champions League (9/9); total 57/57 ordered pairings and 57/57 kickoff instants across the recorded samples. Seven-day run budget: 49 date-scoped requests; hard cap 50. Natural scheduled run 45704665610 completed 49 requests and returned 72 fixtures with 72 unique event IDs (6 completed, 2 live, 59 scheduled, 5 unknown). Postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Preserve provider IDs, nulls and uncertainty.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.\n\nBudget enforcement update 2026-12-09: collection is schedule-only once every seven days (Sunday 20:30 UTC), with a 49-request planned maximum across seven competitions and a 50-request rolling seven-day hard cap. workflow_dispatch is removed; workflow concurrency is non-cancelling; job-level event and first-attempt guards prevent manual and GitHub rerun attempts from making additional requests. Adapter rejects windows longer than seven days and reports its budget policy. A durable append-only reservation ledger is stored on diagnostics-reports; 49 requests are charged before collection, including failed/partial runs, and reservations expire only after the full rolling seven-day window. If the ledger cannot be read or pushed, collection fails closed before any ESPN request. Historical ledger seed published 2026-12-09: five confirmed natural scheduled runs from 2026-12-05 through 2026-12-09 are recorded (49 requests each; 245 cumulative historical requests).\n\n2026-12-19 replacement decision: the owner directed replacement of DataSportsAPI as a data provider after its HTTP 402 entitlement failure. ESPN is the direct replacement because the existing weekly scoreboard collector and append-only summary archive already provide the required fixture and team-statistics evidence. A bounded live test across the seven configured competitions returned 89 completed fixtures in an eight-day window and 20/20 team summaries, each with 23 or 28 numeric metrics and zero missing core metrics. Canonical ingestion is now approved for ESPN team-level match statistics only; it requires exactly one canonical fixture match by competition, season, date and team pair, plus a matching canonical score when one exists. Unmatched, ambiguous and conflicting records remain quarantined. Training and prediction remain excluded until a separate owner decision; model_readiness stays false.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "excluded_operations": ["training", "prediction"],
+      "excluded_operations": [
+        "training",
+        "prediction"
+      ],
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
@@ -1824,7 +1827,13 @@
       "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
       "notes": "Free-tier fixture qualification plus bounded feature snapshots. The fixture collector remains capped at 45 requests/day; the feature snapshot pilot is capped at 40, for a combined conservative local budget of 85/day. Current first-party limits documentation states 1,000 requests/day on Free; earlier internal notes cited 100/day, so retain the conservative 85/day budget until response headers confirm the account quota. Maximum 10 requests/minute with 6.1-second spacing; no retries on 401/403/429.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.\nRetired from scheduled collection on 18 December 2026 after the free trial ended with HTTP 402 ENTITLEMENT_BLOCKED. Historical observations remain retained for audit; no new request is permitted unless the provider entitlement is restored and the provider policy is explicitly changed.\n19 December 2026: owner directed replacement of DataSportsAPI after the HTTP 402 entitlement failure. The source switch is now OFF, canonical ingestion is disabled, and ESPN is the direct replacement for team-level match statistics. Historical DataSportsAPI rows remain immutable audit evidence. Do not re-enable or schedule this provider without a new explicit owner decision and a fresh entitlement test.",
       "status": "QUARANTINE_ONLY",
-      "excluded_operations": ["canonical_ingestion", "analytics", "training", "evaluation", "prediction"],
+      "excluded_operations": [
+        "canonical_ingestion",
+        "analytics",
+        "training",
+        "evaluation",
+        "prediction"
+      ],
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "DataSportsAPI football REST API",
@@ -2580,6 +2589,80 @@
         "prediction": true
       },
       "excluded_operations": []
+    },
+    "pitchapi": {
+      "enabled": true,
+      "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "excluded_operations": [
+        "training",
+        "prediction"
+      ],
+      "approved_use_scope": "Project owner supplied a live PitchAPI key on 2026-12-19 and directed PitchAPI to become the primary per-match statistics source. Canonical ingestion is limited to exact competition, season, date and team-pair matches with a matching canonical score. Training and prediction remain excluded pending a separate readiness approval.",
+      "owner_authorized_use": true,
+      "source_register": {
+        "source_family": "PitchAPI football data API",
+        "publisher_operator": "PitchAPI",
+        "canonical_source_url": "https://api.pitchapi.dev/v1",
+        "documentation_url": "https://pitchapi.dev/openapi.json",
+        "data_categories": [
+          "fixtures",
+          "kickoff_timestamps",
+          "match_status",
+          "venues",
+          "results",
+          "team_statistics",
+          "match_statistics",
+          "lineups",
+          "events"
+        ],
+        "competitions_covered": [
+          "2026/27 Premier League (l_4WFCIZ)",
+          "2026/27 Championship (l_4DWyTT)",
+          "2026/27 LaLiga (l_0ErfuF)",
+          "2026/27 LaLiga2 (l_3kyHLd)",
+          "2026/27 Bundesliga (l_1Isor4)",
+          "2026/27 2. Bundesliga (l_3hvsne)",
+          "2026/27 Serie A (l_0ALvwF)",
+          "2026/27 Serie B (l_0jy5yE)",
+          "2026/27 Ligue 1 (l_3FJFUl)",
+          "2026/27 Ligue 2 (l_0275VP)",
+          "2026/27 UEFA Champions League (l_0bfbkO)",
+          "2026/27 UEFA Europa League (l_38d9HA)",
+          "2026/27 UEFA Conference League (l_2WZ2tt)",
+          "2026/27 Eredivisie (l_4H43wr)",
+          "2026/27 Liga Portugal (l_4QexZg)",
+          "2026/27 Scottish Premiership (l_1LMdEO)",
+          "2026/27 Süper Lig (l_0S1uaf)",
+          "2026/27 Saudi Pro League (l_0Lpz1f)"
+        ],
+        "access_method": "Credentialed HTTPS API; key supplied in X-API-KEY header and never stored in URLs or committed files.",
+        "public_access_evidence": [
+          "https://pitchapi.dev/openapi.json"
+        ]
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "public_use_approvals": {
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "notes": "Primary match-statistics source decision 2026-12-19. Bounded live probe: /date 200; /leagues 77 rows; Premier League 380 fixtures and 150 finished; /matches/{id}/stats 200 with 7 groups and 43 items across All, FirstHalf and SecondHalf; /lineups 200; /events 200. Canonical ingestion requires exactly one fixture match by competition, season, date and team pair, plus a matching canonical score when one exists. Unmatched, ambiguous and conflicting records remain quarantined. AFCON is not present in the PitchAPI league catalogue; World Cup is historical only."
     }
   },
   "global": {
