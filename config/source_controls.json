@@ -2575,6 +2575,57 @@
         "prediction": true
       },
       "excluded_operations": []
+    },
+    "cornerflick": {
+      "enabled": false,
+      "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+      "status": "QUARANTINE_ONLY",
+      "notes": "Statistics-only offline artifact importer is implemented. Supplied Cornerflick data.json and stats.csv files can be parsed into source-specific quarantine. No network collector or scheduled retrieval is enabled in this implementation. This is an implementation-scope switch, not a legal or rights hold. Preserve source-native match IDs, per-file SHA-256, retrieval timestamps, metric units/periods and any reported upstream provider lineage. Missing values remain absent. Do not count Cornerflick as independent of a named upstream provider. Canonical match_statistics promotion remains subject to the existing statistics qualification and ST-06 owner-approval gate.",
+      "approved_use_scope": "Project-owner ADP-08 authorizes intended project use of publicly accessible source material. Technical access controls and record-level provenance, identity and data-quality gates remain enforced.",
+      "source_register": {
+        "source_family": "Cornerflick match statistics",
+        "publisher_operator": "CornerFlick Media Company",
+        "canonical_source_url": "https://cornerflick.com/data",
+        "data_categories": [
+          "match_statistics",
+          "team_match_statistics"
+        ],
+        "competitions_covered": [
+          "Competition coverage to be measured from supplied files"
+        ],
+        "access_method": "Offline ingestion of supplied per-match data.json and stats.csv artifacts; no HTTP requests in the adapter.",
+        "public_access_evidence": [
+          "https://cornerflick.com/data"
+        ],
+        "retrieval_date": "2026-12-19",
+        "reviewer": null,
+        "review_date": "2026-12-19",
+        "next_review_trigger": "Run parser against representative supplied files; measure metric/competition coverage and inspect per-record upstream lineage before considering any collection workflow or canonical scope.",
+        "raw_evidence_location": "data/quarantine/cornerflick/",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": true,
+        "commercial_use": true
+      }
     }
   },
   "global": {
