@@ -82,6 +82,10 @@ TACTICAL_FIELDS = {
 CONFLICT_FIELDS = {"kickoff_conflict"}
 APPROVAL_REQUIRED = {"identity", "kickoff_conflict"}
 
+# A manual CSV submission is untrusted input. It must not be able to certify its
+# own validation, so ``validator_outcome`` is re-derived by the engine for these.
+EXTERNAL_SUBMISSION_SOURCE = "external_csv"
+
 
 class CompletionPromotionError(ValueError):
     """Raised when a promotion decision cannot be made safely."""
@@ -143,6 +147,22 @@ def _before(value: Any, cutoff: datetime, field: str) -> bool:
         return False
 
 
+def _external_submission_checks(candidate: Mapping[str, Any]) -> dict[str, bool]:
+    """Re-derive acceptance for an untrusted external submission.
+
+    A manual CSV submission can set any candidate field, so a declared
+    ``validator_outcome`` proves nothing. Re-run the strict evidence envelope and
+    require an engine-supplied ``evidence_id`` before acceptance is credited.
+    """
+    from .completion_evidence import validate_candidate
+
+    result = validate_candidate(candidate)
+    return {
+        "validator_accepted": result.outcome == "ACCEPT",
+        "external_evidence_id": bool(_text(candidate.get("evidence_id"))),
+    }
+
+
 def assess_completion_promotion(
     candidate: Mapping[str, Any],
     *,
@@ -158,8 +178,8 @@ def assess_completion_promotion(
     category = category_for(field_name)
     approval_required = category in APPROVAL_REQUIRED
 
+    external = _text(candidate.get("submission_source")).casefold() == EXTERNAL_SUBMISSION_SOURCE
     checks: dict[str, bool] = {
-        "validator_accepted": candidate.get("validator_outcome") == "ACCEPT",
         "evidence_present": _https(candidate.get("source_url"))
         and bool(_text(candidate.get("quoted_evidence"))),
         "evidence_before_cutoff": _before(candidate.get("retrieved_at_utc"), cutoff, "retrieved_at_utc"),
@@ -167,6 +187,10 @@ def assess_completion_promotion(
             candidate.get("reviewer_status") == "APPROVED" if approval_required else True
         ),
     }
+    if external:
+        checks.update(_external_submission_checks(candidate))
+    else:
+        checks["validator_accepted"] = candidate.get("validator_outcome") == "ACCEPT"
     if _text(candidate.get("observed_at_utc")):
         checks["observed_before_cutoff"] = _before(
             candidate.get("observed_at_utc"), cutoff, "observed_at_utc"

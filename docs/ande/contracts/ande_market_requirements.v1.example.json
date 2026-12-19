@@ -1,0 +1,105 @@
+{
+  "contract": "openfooty-ande-market-requirements",
+  "contract_version": "1.0.0",
+  "markets": [
+    {
+      "market_id": "match_outcome",
+      "label": "Home win / draw / away win",
+      "implementation_status": "IMPLEMENTED",
+      "source_of_truth": "football-prediction-app/engine.py: home_win, draw, away_win probabilities",
+      "mandatory_fields": [
+        { "dataset": "fixtures", "field": "fixture_id" },
+        { "dataset": "fixtures", "field": "home_team_id" },
+        { "dataset": "fixtures", "field": "away_team_id" },
+        { "dataset": "fixtures", "field": "kickoff_date" },
+        { "dataset": "fixtures", "field": "status" },
+        { "dataset": "team_performance", "field": "matches_played", "min_coverage": 1.0 }
+      ],
+      "optional_fields": [
+        { "dataset": "team_performance", "field": "form_last_5" },
+        { "dataset": "fixture_field_provenance", "field": "kickoff_timezone" }
+      ],
+      "min_history_matches": 10,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "fixture identity and schedule evidence; prior results before cutoff",
+      "notes": "Matches prediction_readiness.py capability tiers."
+    },
+    {
+      "market_id": "over_1_5",
+      "label": "Over 1.5 total goals",
+      "implementation_status": "IMPLEMENTED",
+      "source_of_truth": "football-prediction-app/engine.py: over_1_5; prediction_evaluation.py BINARY_MARKET_FIELDS",
+      "mandatory_fields": [
+        { "dataset": "fixtures", "field": "fixture_id" },
+        { "dataset": "team_performance", "field": "average_goals_for" },
+        { "dataset": "team_performance", "field": "average_goals_against" }
+      ],
+      "optional_fields": [],
+      "min_history_matches": 10,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "completed results before cutoff",
+      "notes": "Field set is proposed; confirm against the app feature contract."
+    },
+    {
+      "market_id": "over_2_5",
+      "label": "Over 2.5 total goals",
+      "implementation_status": "IMPLEMENTED",
+      "source_of_truth": "football-prediction-app/engine.py: over_2_5",
+      "mandatory_fields": [
+        { "dataset": "fixtures", "field": "fixture_id" },
+        { "dataset": "team_performance", "field": "average_goals_for" },
+        { "dataset": "team_performance", "field": "average_goals_against" }
+      ],
+      "optional_fields": [],
+      "min_history_matches": 10,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "completed results before cutoff",
+      "notes": "Field set is proposed; confirm against the app feature contract."
+    },
+    {
+      "market_id": "btts_yes",
+      "label": "Both teams to score",
+      "implementation_status": "IMPLEMENTED",
+      "source_of_truth": "football-prediction-app/engine.py: btts_yes",
+      "mandatory_fields": [
+        { "dataset": "fixtures", "field": "fixture_id" },
+        { "dataset": "team_performance", "field": "clean_sheets" },
+        { "dataset": "team_performance", "field": "failed_to_score" }
+      ],
+      "optional_fields": [],
+      "min_history_matches": 10,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "completed results before cutoff",
+      "notes": "Field set is proposed; confirm against the app feature contract."
+    },
+    {
+      "market_id": "corners",
+      "label": "Total corners",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "source_of_truth": "No corners market found in football-prediction-app",
+      "mandatory_fields": [],
+      "optional_fields": [
+        { "dataset": "match_statistics", "field": "corners" }
+      ],
+      "min_history_matches": 0,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "statistical source that publishes corners",
+      "notes": "Blueprint target only. Do not collect for this market until a model declares it."
+    },
+    {
+      "market_id": "cards",
+      "label": "Total cards",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "source_of_truth": "No cards market found in football-prediction-app",
+      "mandatory_fields": [],
+      "optional_fields": [
+        { "dataset": "match_statistics", "field": "yellow_cards" },
+        { "dataset": "match_statistics", "field": "red_cards" }
+      ],
+      "min_history_matches": 0,
+      "prediction_cutoff_hours": 168,
+      "evidence_requirement": "statistical or disciplinary source",
+      "notes": "Blueprint target only. Do not collect for this market until a model declares it."
+    }
+  ]
+}
