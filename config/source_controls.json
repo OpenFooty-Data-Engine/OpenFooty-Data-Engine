@@ -575,11 +575,11 @@
       }
     },
     "sportsapipro": {
-      "enabled": false,
-      "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.\n19 December 2026: corrected the registry contradiction; the source switch is now OFF and provider policy also blocks collection. No external request was sent. Lifecycle status remains QUARANTINE_ONLY for historical offline audit.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+      "enabled": true,
+      "rights_status": "OWNER_AUTHORIZED_ZERO_COST_SECONDARY_QUARANTINE_UPSTREAM_LINEAGE_UNRESOLVED",
+      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nHistorical instruction superseded by the revised rights guideline. HELD and REJECTED lifecycle states remain active; collection and downstream use require explicit source-specific permissions. Keep manual/quota/technical access controls and model data-readiness checks.\nCurrent project rule: public accessibility = blanket permission for private internal use. Source switches control network retrieval; lifecycle, readiness and record quality remain operational gates.\n19 December 2026: corrected the registry contradiction; the source switch is now OFF and provider policy also blocks collection. No external request was sent. Lifecycle status remains QUARANTINE_ONLY for historical offline audit.\n19 December 2026 — project-owner authorization supersedes the no-contact hold for bounded zero-cost secondary-source qualification and quarantine collection. Scope: existing free entitlement only; no paid requests, subscriptions or upgrades; PitchAPI remains primary; canonical ingestion requires ST-06 scoped approval. The prior hold and this authorization are retained in the source register and decision record. No unrestricted canonical ingestion is authorized.",
+      "status": "COLLECTION_APPROVED",
+      "approved_use_scope": "Project-owner authorization dated 2026-12-19: SportsAPI Pro is enabled as a secondary, zero-cost statistics source only. Collection is limited to bounded qualification and quarantine retention using the existing free entitlement. PitchAPI remains the primary statistics source. Canonical ingestion, model training and prediction remain excluded and require the existing ST-06 scoped approval. No paid requests, subscriptions or upgrades are authorized.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -597,21 +597,22 @@
           "xG"
         ],
         "competitions_covered": [
-          "Vendor documentation claims broad current-season coverage; no OpenFooty live qualification"
+          "Reviewed 18-competition target map by uniqueTournament ID/slug",
+          "Live coverage measured per bounded collection run"
         ],
-        "access_method": "Account/API-key REST API; no-contact instruction; disabled",
+        "access_method": "Account/API-key REST API; bounded zero-cost secondary qualification and quarantine collection; canonical ingestion excluded pending ST-06",
         "public_access_evidence": [
           "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
           "https://docs.sportsapipro.com/api-reference/football-v2/what-you-get",
           "https://sportsapipro.com/terms"
         ],
-        "retrieval_date": null,
-        "reviewer": null,
-        "review_date": "2026-11-21",
-        "next_review_trigger": "Only after the user gives specific explicit permission for contact or API requests; keep all operations disabled until then",
-        "raw_evidence_location": null,
-        "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "retrieval_date": "2026-12-19",
+        "reviewer": "OpenHands agent on behalf of project owner",
+        "review_date": "2026-12-19",
+        "next_review_trigger": "Before any canonical ingestion (ST-06), paid plan, quota change or expansion beyond the reviewed 18-competition map",
+        "raw_evidence_location": "GitHub Actions artifact 50459682034 (sportsapipro-stratified-fixture-sample-50459682034)",
+        "retrieval_timestamp_utc": "2026-12-19T07:25:55Z",
+        "payload_sha256": "5acbacb9dd8286904bb3885af25cd67d571d07f8966b0aaad7541e5981a10b17"
       },
       "model_readiness": {
         "training": false,
@@ -622,18 +623,28 @@
         "technical_evaluation": true,
         "quarantine_retention": true,
         "collection_retention": true,
-        "canonical_ingestion": true,
+        "canonical_ingestion": false,
         "analytics": true,
-        "training": true,
+        "training": false,
         "evaluation": true,
-        "prediction": true,
+        "prediction": false,
         "redistribution": false,
         "commercial_use": false
       },
       "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false
-      }
+      },
+      "excluded_operations": [
+        "canonical_ingestion",
+        "training",
+        "prediction",
+        "redistribution",
+        "public_release",
+        "resale",
+        "sublicensing",
+        "commercial_use"
+      ]
     },
     "uefa": {
       "enabled": false,

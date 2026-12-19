@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_id": "source-activity-decision-2026-12-19-sportsapipro",
+  "recorded_at_utc": "2026-12-19T08:30:00Z",
+  "decision_type": "SUPERSESSION_AND_SCOPED_AUTHORIZATION",
+  "append_only": true,
+  "source_id": "sportsapipro",
+  "provider": "SportsAPI Pro",
+  "supersedes": {
+    "decision": "NO_CONTACT_HOLD",
+    "recorded_in": [
+      "config/source_controls.json sportsapipro notes",
+      "docs/SOURCE_REGISTER.md SportsAPI Pro section (2026-11-20)"
+    ],
+    "superseded_at_utc": "2026-12-19T08:30:00Z",
+    "retained_for_audit": true
+  },
+  "owner_authorization": {
+    "authorized_by": "Project owner",
+    "authorized_at_utc": "2026-12-19T08:30:00Z",
+    "statement": "I explicitly confirm that the previous hold on SportsAPI Pro is superseded. You may enable it as OpenFooty's secondary statistics source.",
+    "scope": "Bounded, zero-cost secondary-source qualification and quarantine collection only.",
+    "canonical_ingestion": "Not authorized by this decision; requires the existing ST-06 scoped approval."
+  },
+  "conditions": [
+    "Zero-cost only: use the existing valid API key and free entitlement. No paid requests, subscriptions or upgrades.",
+    "Secondary to PitchAPI: PitchAPI remains the primary statistics provider; SportsAPI Pro supplements gaps.",
+    "Competition and metric qualification: test shots, shots on target, possession, corners, fouls and other available metric families.",
+    "Independent provenance: verify whether statistics are independently sourced rather than repackaged from PitchAPI or another provider.",
+    "Quarantine first: collect and validate before any canonical promotion.",
+    "Preserve audit history: record the superseded hold, authorization, timestamp, scope and reason in append-only decision history.",
+    "No automatic global approval: canonical ingestion requires the existing ST-06 scoped approval."
+  ],
+  "resulting_controls": {
+    "source_switch": "ON",
+    "status": "COLLECTION_APPROVED",
+    "collection_retention": true,
+    "quarantine_retention": true,
+    "canonical_ingestion": false,
+    "training": false,
+    "prediction": false,
+    "redistribution": false,
+    "commercial_use": false,
+    "excluded_operations": [
+      "canonical_ingestion",
+      "training",
+      "prediction",
+      "redistribution",
+      "public_release",
+      "resale",
+      "sublicensing",
+      "commercial_use"
+    ]
+  },
+  "evidence": [
+    "GitHub Actions artifact 50459682034 (sportsapipro-stratified-fixture-sample-50459682034)",
+    "config/sportsapipro_competitions.json",
+    "config/provider_policy.json",
+    "docs/source_capability_matrix.v2.json",
+    ".github/workflows/collect-sportsapipro-statistics.yml"
+  ]
+}

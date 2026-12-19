@@ -33,10 +33,13 @@
       "next_action": "Do not request fixtures or statistics until the API-Football account is restored."
     },
     "sportsapipro": {
-      "collection_enabled": false,
-      "state": "QUALIFIED_SECONDARY_PENDING_COLLECTOR",
-      "reason": "owner_supplied_key_and_directed_secondary_2026-12-19",
-      "next_action": "Build a bounded SportsAPI Pro match-statistics collector and ingestion path. Keep collection disabled until that path and its tests exist; respect the documented 100-request daily cap."
+      "collection_enabled": true,
+      "state": "QUALIFIED_SECONDARY_QUARANTINE",
+      "reason": "owner_authorized_zero_cost_secondary_quarantine_2026-12-19",
+      "next_action": "Run bounded zero-cost secondary collection and quarantine qualification. Do not promote to canonical data; canonical ingestion requires ST-06 scoped approval.",
+      "daily_request_cap": 100,
+      "max_requests_per_run": 80,
+      "canonical_ingestion_enabled": false
     },
     "pitchapi": {
       "collection_enabled": true,

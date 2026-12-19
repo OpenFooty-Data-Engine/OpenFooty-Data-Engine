@@ -312,3 +312,61 @@ def test_collector_selects_the_most_recent_match_globally_and_writes_archive(tmp
     assert export["observations"][0]["season_id"] == "de-bundesliga:2026-27"
     assert (tmp_path / "archive" / "league_l1.json").exists()
     assert (tmp_path / "archive" / "match_m2_stats.json").exists()
+
+
+def test_configured_reviewed_alias_resolves_a_short_provider_name(tmp_path, monkeypatch):
+    from openfooty import pitchapi_statistics_ingestion as ingestion
+
+    config = tmp_path / "pitchapi_team_aliases.json"
+    config.write_text(json.dumps({
+        "schema_version": 1,
+        "source_id": "pitchapi",
+        "aliases": [{
+            "source_team_id": "t_3CPHHF",
+            "source_team": "Inter",
+            "canonical_team_name": "FC Internazionale Milano",
+            "competition_id": "it-serie-a",
+        }],
+    }), encoding="utf-8")
+    monkeypatch.setattr(ingestion, "CONFIG_ALIAS_PATH", config)
+
+    store = CsvStore(tmp_path / "data")
+    season_id = "it-serie-a:2026-27"
+    store.write("seasons", [{
+        "season_id": season_id,
+        "competition_id": "it-serie-a",
+        "season_name": "2026-27",
+        "is_current": "true",
+    }])
+    store.write("teams", [
+        {"team_id": "t-inter", "name": "FC Internazionale Milano"},
+        {"team_id": "t-torino", "name": "Torino FC"},
+    ])
+    store.write("fixtures", [{
+        "fixture_id": "f-inter",
+        "competition_id": "it-serie-a",
+        "season_id": season_id,
+        "home_team_id": "t-inter",
+        "away_team_id": "t-torino",
+        "kickoff_date": "2026-12-13",
+        "status": "completed",
+    }])
+    store.write("results", [{
+        "fixture_id": "f-inter",
+        "home_score": "2",
+        "away_score": "0",
+        "result_status": "completed",
+    }])
+    observation = _observation()
+    observation.update({
+        "competition_id": "it-serie-a",
+        "season_id": season_id,
+        "kickoff_utc": "2026-12-13T19:45:00Z",
+        "home_team_id": "t_3CPHHF",
+        "home_team": "Inter",
+        "away_team_id": "t_torino_pitch",
+        "away_team": "Torino",
+    })
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
+    assert report["rows_written"] == 6
+    assert report["identity_matches"][0]["home_rule"] == "reviewed_alias"

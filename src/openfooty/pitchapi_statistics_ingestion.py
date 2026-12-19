@@ -23,6 +23,7 @@ from .csv_store import CsvStore
 SOURCE_ID = "pitchapi"
 PARSER_VERSION = "pitchapi-canonical-statistics-v1"
 EXPORT_NAME = "pitchapi_statistics.json"
+CONFIG_ALIAS_PATH = Path(__file__).resolve().parents[2] / "config" / "pitchapi_team_aliases.json"
 GENERIC_CLUB_TOKENS = {
     "fc", "cf", "sc", "sv", "ac", "afc", "cfc", "ssc", "ss", "as", "us",
     "cd", "ud", "rc", "rcd", "club", "calcio", "football", "soccer", "fk",
@@ -125,7 +126,48 @@ def _canonical_context(
         for row in store.read("team_aliases")
         if _clean(row.get("source_id")) == SOURCE_ID and _clean(row.get("team_id"))
     }
+    aliases.update(_configured_aliases(teams, fixtures))
     return fixtures, results, aliases
+
+
+def _configured_aliases(
+    teams: Mapping[str, Mapping[str, str]],
+    fixtures: list[dict[str, str]],
+) -> dict[tuple[str, str, str], str]:
+    path = Path(CONFIG_ALIAS_PATH)
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("source_id") != SOURCE_ID:
+        return {}
+    by_name: dict[str, list[str]] = {}
+    for team_id, row in teams.items():
+        by_name.setdefault(_name_key(row.get("name")), []).append(team_id)
+    competition_teams: dict[str, set[str]] = {}
+    for fixture in fixtures:
+        competition_id = _clean(fixture.get("competition_id"))
+        for key in ("home_team_id", "away_team_id"):
+            team_id = _clean(fixture.get(key))
+            if competition_id and team_id:
+                competition_teams.setdefault(competition_id, set()).add(team_id)
+    aliases: dict[tuple[str, str, str], str] = {}
+    for entry in payload.get("aliases", []):
+        if not isinstance(entry, dict):
+            continue
+        source_team_id = _clean(entry.get("source_team_id"))
+        competition_id = _clean(entry.get("competition_id"))
+        season_id = _clean(entry.get("season_id"))
+        canonical_name = _name_key(entry.get("canonical_team_name"))
+        if not source_team_id or not competition_id:
+            continue
+        matches = [
+            team_id for team_id in by_name.get(canonical_name, [])
+            if team_id in competition_teams.get(competition_id, set())
+        ]
+        if len(matches) != 1:
+            continue
+        aliases[(source_team_id, competition_id, season_id)] = matches[0]
+    return aliases
 
 
 def _alias_team(

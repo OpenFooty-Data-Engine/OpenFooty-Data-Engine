@@ -324,6 +324,10 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
     permissions["commercial_use"] = (
         approvals.get("commercial_use") is True or project_public_use
     )
+    for operation in state.get("excluded_operations", []):
+        permission_key = OPERATION_PERMISSION_KEYS.get(operation)
+        if permission_key is not None:
+            permissions[permission_key] = False
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "pitchapi",
+  "note": "Reviewed PitchAPI source-team aliases. Canonical names are resolved against the current canonical teams table at ingestion time; a missing canonical name fails closed and is skipped.",
+  "aliases": [
+    {"source_team_id": "t_3CPHHF", "source_team": "Inter", "canonical_team_name": "FC Internazionale Milano", "competition_id": "it-serie-a", "reason": "Inter is the common short name for FC Internazionale Milano."},
+    {"source_team_id": "t_3ztlCJ", "source_team": "Inter Club d'Escaldes", "canonical_team_name": "Inter Escaldes", "competition_id": "uefa-conference-league", "reason": "Provider expands the club name; canonical uses the short official form."},
+    {"source_team_id": "t_0rrO78", "source_team": "AGF", "canonical_team_name": "Aarhus", "competition_id": "uefa-conference-league", "reason": "AGF is the Danish club abbreviation for Aarhus Gymnastikforening."},
+    {"source_team_id": "t_2SZyGH", "source_team": "Universitatea Craiova", "canonical_team_name": "Univ. Craiova", "competition_id": "uefa-conference-league", "reason": "Canonical uses the abbreviated university form."},
+    {"source_team_id": "t_4eCFHQ", "source_team": "FC København", "canonical_team_name": "Copenhagen", "competition_id": "uefa-conference-league", "reason": "English and Danish forms of the same club."},
+    {"source_team_id": "t_13gLEF", "source_team": "Monaco", "canonical_team_name": "Monaco", "competition_id": "uefa-conference-league", "reason": "Exact club identity; competition-scoped to avoid confusion with other Monaco sides."},
+    {"source_team_id": "t_0xrE2R", "source_team": "Lincoln Red Imps FC", "canonical_team_name": "L. Red Imps", "competition_id": "uefa-conference-league", "reason": "Canonical uses the abbreviated form."},
+    {"source_team_id": "t_1akMDV", "source_team": "Lugano", "canonical_team_name": "Lugano", "competition_id": "uefa-conference-league", "reason": "Exact club identity."},
+    {"source_team_id": "t_11R95l", "source_team": "St.Truiden", "canonical_team_name": "Sint-Truidense", "competition_id": "uefa-conference-league", "reason": "Provider short form of Sint-Truidense VV."},
+    {"source_team_id": "t_3zsN4F", "source_team": "Pafos FC", "canonical_team_name": "Pafos", "competition_id": "uefa-conference-league", "reason": "Provider suffix differs from the canonical club name."},
+    {"source_team_id": "t_2UPrdj", "source_team": "Heart of Midlothian", "canonical_team_name": "Hearts", "competition_id": "uefa-conference-league", "reason": "Hearts is the common name for Heart of Midlothian."},
+    {"source_team_id": "t_0xMlRV", "source_team": "Lyon", "canonical_team_name": "Olympique Lyonnais", "competition_id": "fr-ligue-1", "reason": "Lyon is the common city name for Olympique Lyonnais."},
+    {"source_team_id": "t_2s2eyG", "source_team": "Marseille", "canonical_team_name": "Olympique de Marseille", "competition_id": "fr-ligue-1", "reason": "Marseille is the common city name for Olympique de Marseille."},
+    {"source_team_id": "t_3Ng6PH", "source_team": "Rennes", "canonical_team_name": "Stade Rennais FC 1901", "competition_id": "fr-ligue-1", "reason": "Rennes is the common city name for Stade Rennais."},
+    {"source_team_id": "t_0EMLtg", "source_team": "Brest", "canonical_team_name": "Stade Brestois 29", "competition_id": "fr-ligue-1", "reason": "Brest is the common city name for Stade Brestois 29."},
+    {"source_team_id": "t_0zVhE4", "source_team": "Troyes", "canonical_team_name": "ES Troyes AC", "competition_id": "fr-ligue-1", "reason": "Troyes is the common city name for ES Troyes AC."},
+    {"source_team_id": "t_0gXPER", "source_team": "Gil Vicente", "canonical_team_name": "Gil Vicente FC", "competition_id": "pt-primeira-liga", "reason": "Provider omits the FC suffix."},
+    {"source_team_id": "t_1TAfIz", "source_team": "Sporting CP", "canonical_team_name": "Sporting Clube de Portugal", "competition_id": "pt-primeira-liga", "reason": "Sporting CP is the common abbreviation for Sporting Clube de Portugal."}
+  ]
+}
