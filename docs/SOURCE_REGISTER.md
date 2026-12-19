@@ -1065,3 +1065,16 @@ These datasets are being evaluated separately from production source adapters. T
 - Qualification: [Issue #107](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107).
 
 **Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
+
+
+## Cornerflick — statistics-only source adapter (19 December 2026)
+
+- **Status:** offline quarantine importer implemented; no network collector or scheduled retrieval enabled in this phase.
+- **Data:** per-match `stats.csv` home/away metric pairs and recognized nested statistics in `data.json`.
+- **Output:** source-specific `data/quarantine/cornerflick/match_statistics.csv`; this does not write canonical `match_statistics.csv`.
+- **Provenance:** preserve source-native match ID, source URL, retrieval timestamp, input-file SHA-256, metric unit/period, parser version and upstream provider/record lineage. Missing fields remain absent.
+- **Independence:** where Cornerflick identifies an upstream provider, treat the corresponding values as the same evidence origin, not independent corroboration.
+- **Identity:** canonical fixture UUIDs are added only through an explicit reviewed crosswalk; unmatched rows remain unlinked.
+- **Promotion:** statistics remain quarantined pending metric/competition qualification and the existing ST-06 owner-approval gate. ESPN observations are never overwritten.
+- **Attribution:** Data by Cornerflick — cornerflick.com.
+- **Implementation:** `scripts/ingest_cornerflick_statistics.py`; operating instructions in `docs/CORNERFLICK_STATISTICS_INGESTION.md`.
