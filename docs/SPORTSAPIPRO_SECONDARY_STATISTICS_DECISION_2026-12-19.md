@@ -65,3 +65,15 @@ No SportsAPI Pro observation may enter canonical `match_statistics` without:
 3. score agreement;
 4. provenance and freshness checks;
 5. the existing quarantine-first validation path.
+
+## Live qualification evidence
+
+Workflow run [50466629393](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/50466629393)
+collected 8 finished-match observations across 6 competitions with 10 requests
+and 0 errors. All 8 observations contained all five requested metrics. Seven
+fixtures overlapped PitchAPI: 181 exact, 22 near and 19 different values out of
+222 compared (82.3% exact). Assessment: `PARTIAL_VALUE_OVERLAP`.
+
+The run also confirmed that quarantine-only output is enforced and that no
+canonical rows were written. Full report:
+`docs/verification/SPORTSAPIPRO_LIVE_QUALIFICATION_2026-12-19.md`.
