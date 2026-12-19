@@ -57,17 +57,21 @@ def _fetch(url: str, *, opener=urllib.request.urlopen) -> tuple[bytes, str]:
 def _match_urls(index_bytes: bytes) -> list[str]:
     text = index_bytes.decode("utf-8-sig")
     rows = csv.DictReader(text.splitlines())
-    urls: set[str] = set()
+    urls: list[str] = []
+    seen: set[str] = set()
     for row in rows:
         for value in row.values():
             if not value:
                 continue
             for match in re.findall(
-                r"https?://cornerflick\\.com/football/[^\\s,\\"]+/matches/[^\\s,\\"]+",
+                r"https?://cornerflick\.com/football/[^\s,\"']+/matches/[^\s,\"']+",
                 str(value),
             ):
-                urls.add(match.rstrip(").]"))
-    return sorted(urls)
+                clean_url = match.rstrip(").]")
+                if clean_url not in seen:
+                    seen.add(clean_url)
+                    urls.append(clean_url)
+    return urls
 
 
 def _first(obj: Any, *keys: str) -> Any:
