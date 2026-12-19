@@ -95,27 +95,27 @@ Only if a configured market in Phase 3 declares a player or availability field a
 
 ## 3. Acceptance tests
 
-Status reflects what exists today. "NEW" means the test must be written in this plan.
+Every AT has a passing test in CI. AT-10's canonical-preservation case is covered here; the full snapshot migration test remains pending.
 
-| ID | Test | Existing coverage | Status |
+| ID | Test | Coverage | Status |
 | --- | --- | --- | --- |
-| AT-01 | CSV generation | `test_csv_exchange.py::test_export_creates_contract_package` | PASS |
-| AT-02 | Empty CSV handling | `test_csv_exchange.py::test_blank_value_is_unknown_not_zero` | PASS |
-| AT-03 | AI submission import | `test_csv_exchange.py::test_import_accepts_supported_rows_without_touching_canonical` | PASS |
-| AT-04 | Duplicate submissions | `test_csv_exchange.py::test_reimport_is_idempotent` | PASS |
-| AT-05 | Unsupported factual claims | `test_completion_evidence.py`, `test_completion_external_submission_guard.py` | PASS |
-| AT-06 | Conflicting kickoff times | `test_completion_queue.py`, `test_date_conflict_investigation.py` | PASS |
-| AT-07 | Derived statistics | `test_derived.py` | PASS |
-| AT-08 | Identity resolution | `test_identity_resolution.py`, `test_canonical_fixture_identity.py` | PASS |
-| AT-09 | Timezone validation | `test_completion_evidence.py`, `test_observation_contract.py` | PASS |
-| AT-10 | Historical data preservation | `test_quarantine_promotion.py`, `test_csv_store.py` | PASS; migration test still pending |
-| AT-11 | Prediction-specific readiness | `test_prediction_readiness.py` (tiers), `test_market_readiness.py` (per market) | PASS |
-| AT-12 | Future information leakage | `test_backtest_corpus.py`, `test_availability_reconstruction.py`, `test_horizon_sensitivity.py` | PASS |
-| AT-13 | Partial batch recovery | `test_csv_exchange.py` (accept/reject/abstain/unresolved) | PASS |
-| AT-14 | Provider outage independence | `test_csv_exchange.py` (offline adapter) | PASS |
-| AT-15 | Manual workflow end-to-end | `test_csv_exchange_cli.py::test_cli_export_import_round_trip` | PASS |
+| AT-01 | CSV generation | `test_ande_acceptance.py::test_at01...` | PASS |
+| AT-02 | Empty CSV handling | `test_ande_acceptance.py::test_at02...` | PASS |
+| AT-03 | AI submission import | `test_ande_acceptance.py::test_at03...` | PASS |
+| AT-04 | Duplicate submissions | `test_ande_acceptance.py::test_at04...` | PASS |
+| AT-05 | Unsupported factual claims | `test_ande_acceptance.py::test_at05...` | PASS |
+| AT-06 | Conflicting kickoff times | `test_ande_acceptance.py::test_at06...` | PASS |
+| AT-07 | Derived statistics | `test_ande_acceptance.py::test_at07...`, `test_derived.py` | PASS |
+| AT-08 | Identity resolution | `test_identity_resolution.py`, `test_identity_registry.py`, `test_team_alias_register.py`, `test_canonical_fixture_identity.py` | PASS |
+| AT-09 | Timezone validation | `test_ande_acceptance.py::test_at09...` | PASS |
+| AT-10 | Historical data preservation | `test_ande_acceptance.py::test_at10...`, `test_quarantine_promotion.py` | PASS; migration test still pending |
+| AT-11 | Prediction-specific readiness | `test_market_readiness.py` | PASS |
+| AT-12 | Future information leakage | `test_ande_acceptance.py::test_at12...`, `test_backtest_corpus.py` | PASS |
+| AT-13 | Partial batch recovery | `test_ande_acceptance.py::test_at13...` | PASS |
+| AT-14 | Provider outage independence | `test_ande_acceptance.py::test_at14...` (sockets blocked) | PASS |
+| AT-15 | Manual workflow end-to-end | `test_ande_acceptance.py::test_at15...` | PASS |
 
-A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, not just the happy path.
+AT-08 and AT-11 are covered by the existing identity and market-readiness suites; every other AT has a dedicated `test_atNN_*` in `tests/test_ande_acceptance.py`.
 
 ---
 
@@ -127,8 +127,8 @@ A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, 
 - [ ] Every imported factual value carries an engine-supplied `evidence_id`.
 - [x] Per-market readiness reports mandatory/optional inputs separately.
 - [x] Coverage reports raw / verified / fresh / model-eligible.
-- [ ] All 15 acceptance tests pass, including the provider-outage test.
-- [ ] Full suite remains green (baseline 2,232).
+- [x] All 15 acceptance tests pass, including the provider-outage test.
+- [ ] Full suite remains green (baseline 2,245).
 - [ ] No canonical schema column removed or reordered.
 - [ ] No `ande_*` canonical table created.
 - [ ] Historical data preserved; rollback tested.
