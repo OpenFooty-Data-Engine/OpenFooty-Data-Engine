@@ -1,0 +1,260 @@
+{
+  "already_present_rows": 0,
+  "ambiguous": [],
+  "ambiguous_count": 0,
+  "approval_id": null,
+  "artifact": "/tmp/espn_export_one.json",
+  "canonical_writes": [],
+  "conflict_count": 0,
+  "conflicts": [],
+  "dry_run": true,
+  "export_observation_count": 1,
+  "generated_at_utc": "2026-12-19T12:33:36.704151Z",
+  "identity_unresolved": [],
+  "identity_unresolved_count": 0,
+  "matched_observation_count": 0,
+  "normalisation_quarantined_count": 0,
+  "normalisation_status": "OBSERVED",
+  "normalised_row_count": 36,
+  "prediction_use": false,
+  "report_type": "espn_canonical_statistics_ingestion",
+  "rows_prepared": 0,
+  "rows_written": 0,
+  "schema_version": 1,
+  "scope_error": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+  "scope_path": "config/espn_statistics_canonical_scope.v1.json",
+  "scope_sha256": "b9acc1d9283e1e244aa81358c31c9bab88836a21974e7036269b24da9e91a14b",
+  "scope_unresolved": [
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "accurate_passes"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots_blocked"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "effective_clearances"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "effective_tackles"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "fouls"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "offsides"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "penalty_goals"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "penalties_taken"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "possession_percent"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "red_cards"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "saves"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots_on_target"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "clearances"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "passes"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "tackles"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "corners"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "yellow_cards"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "accurate_passes"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots_blocked"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "effective_clearances"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "effective_tackles"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "fouls"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "offsides"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "penalty_goals"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "penalties_taken"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "possession_percent"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "red_cards"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "saves"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots_on_target"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "clearances"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "passes"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "shots"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "tackles"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "corners"
+    },
+    {
+      "competition_id": "it-serie-b",
+      "reason": "SCOPE_EMPTY: the ESPN statistics scope contains no approved pairs",
+      "source_event_id": "401899531",
+      "statistic": "yellow_cards"
+    }
+  ],
+  "scope_unresolved_count": 36,
+  "score_conflict_count": 0,
+  "score_conflicts": [],
+  "source_id": "espn",
+  "status": "BLOCKED_SCOPE",
+  "training_use": false,
+  "unmapped_metrics": [
+    "crossPct",
+    "longballPct",
+    "passPct",
+    "shotPct",
+    "tacklePct"
+  ],
+  "unmatched": [],
+  "unmatched_count": 0
+}

@@ -135,3 +135,15 @@
   retained result retrieval times; otherwise reconstruction fails closed.
 - The report keeps `model_predictions` as `NO_MODEL_PREDICTIONS` and claims no
   model skill.
+
+## ESPN statistics identity audit (FR-00)
+
+- `scripts/audit_espn_identity.py` reads the retained ESPN archive, canonical
+  identity registry, fixtures and optional forward report. It writes a
+  reviewable register only; it never creates links, approvals or canonical rows.
+- Exact-name matches are `PROPOSED_EXACT_NAME` review candidates. They are not
+  approved aliases, and a scope approval without approved ESPN links promotes
+  zero rows.
+- The approved statistics scope remains owner-controlled in
+  `config/espn_statistics_canonical_scope.v1.json`; the proposal file is not
+  loaded by ingestion.
