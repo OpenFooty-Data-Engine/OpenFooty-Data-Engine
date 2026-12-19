@@ -2,6 +2,32 @@
 
 # Public Source Register
 
+## Cornerflick — scheduled statistics collection (19 December 2026)
+
+**Operational state: enabled for routine collection.** The engine now has a
+scheduled HTTPS collector that reads each configured competition's
+`season.csv` index and retrieves per-match `data.json` and `stats.csv`
+files. It runs daily through
+`.github/workflows/collect-cornerflick-statistics.yml` and can be started
+manually. Default competition coverage is Premier League, La Liga, Serie A,
+Bundesliga, Ligue 1, Championship, Primeira Liga, Eredivisie and Champions
+League. The default run is bounded to 50 matches.
+
+The collector stores raw responses and an append-only normalized observation
+snapshot, including Cornerflick permanent match IDs, per-file SHA-256,
+retrieval and publisher update timestamps, metric values/units/periods, source
+URLs, and upstream provider/record lineage. It requires no API key. Attribution
+is retained as **Data by Cornerflick — cornerflick.com**.
+
+This is a normal collection source, not an offline-only import path. The source
+switch is enabled and the source status is `COLLECTION_APPROVED`. Collection
+does not imply that every metric is immediately model-ready: source-native IDs
+must be reconciled, freshness and completeness measured, and shared upstream
+lineage (for example API-Football where disclosed) must not be double-counted.
+The existing per-competition/per-metric statistics qualification and ST-06
+owner-approval gate remains the only path to canonical `match_statistics`
+promotion. Raw ESPN observations are not overwritten.
+
 ## 25 November 2026 — OpenLigaDB retired for new collection
 
 **Operational decision: source switch OFF.** OpenLigaDB is no longer a new-collection or primary-feed candidate. The 24 November live integrity audit returned 1,492 observations across seven non-empty endpoints, but La Liga returned an empty current-season endpoint; 542 rows lacked local timezone metadata; and the project has recorded material team-identity, kickoff, result and lifecycle discrepancies. Its community-entered, non-editorially-reviewed records have required repeated manual reconciliation and feature overlays. This is not a suitable daily primary fixture feed.
