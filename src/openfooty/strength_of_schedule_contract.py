@@ -87,8 +87,9 @@ def _validate_rating(rating: Mapping[str, Any], expected_opponent: str, rated_ki
     for row in rating["provenance"]:
         if _instant(row["kickoff_utc"], "opponent history kickoff") >= as_of:
             raise StrengthOfScheduleContractError("opponent history includes same-time or future match")
-        if _instant(row["retrieved_at_utc"], "opponent history retrieval") >= as_of:
-            raise StrengthOfScheduleContractError("opponent history includes late-retrieved evidence")
+        availability = row.get("availability_utc") or row["retrieved_at_utc"]
+        if _instant(availability, "opponent history availability") >= as_of:
+            raise StrengthOfScheduleContractError("opponent history includes late-available evidence")
 
 
 def validate_strength_of_schedule_feature(payload: Mapping[str, Any]) -> dict[str, Any]:

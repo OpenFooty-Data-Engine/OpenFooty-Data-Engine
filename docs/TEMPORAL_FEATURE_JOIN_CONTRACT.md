@@ -43,12 +43,37 @@ For the target home team, the venue-specific feature window uses that team's pri
 
 Same-competition history is the default. Cross-competition history is allowed only through an explicit caller option; it is never silently mixed.
 
+## Availability policy
+
+Historical availability is governed by the versioned policy at
+`config/availability_reconstruction.v1.json`.
+
+The policy has two modes:
+
+- `observed_retrieval`: use the row's own `retrieved_at_utc`. This is the only
+  mode allowed on the live forward path.
+- `reconstructed_kickoff_plus_lag`: use `kickoff_utc + lag_hours` for the
+  dataset. This is allowed only on the evaluation path. The declared lags are
+  three hours for results and twenty-four hours for match statistics.
+
+Every history row carries `availability_basis` and `availability_utc`. The
+as-of filter compares `availability_utc`, never the raw retrieval timestamp.
+
+A reconstructed row must also carry `availability_policy_version`,
+`availability_source`, `reconstructed_at_utc`, `original_retrieved_at_utc` and
+`applied_lag_hours`. A reconstructed row missing any of those fields is
+rejected. Reconstruction on the live path is rejected.
+
+The reconstruction is a declared evaluation assumption. It is not a claim that
+the provider actually published the row at that time.
+
 ## Data-quality and provenance requirements
 
 Every eligible history row must include:
 - source ID and source-native record ID;
 - record hash and source URL;
 - retrieval timestamp;
+- availability basis and availability timestamp;
 - competition, season, home/away team IDs;
 - timezone-aware UTC kickoff;
 - completed status and valid non-negative final scores.

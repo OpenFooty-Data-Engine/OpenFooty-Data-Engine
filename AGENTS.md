@@ -47,3 +47,15 @@
   The base 2026/27 seed snapshot is unchanged.
 - `backtest-universe` defaults to the approved 2025/26 snapshot. A 2026/27
   target may use 2025/26 history; a 2025/26 target uses in-season history only.
+
+## Availability reconstruction (BT-03)
+
+- Policy: `config/availability_reconstruction.v1.json`.
+- Results use a declared 3-hour post-kickoff lag; match statistics use 24 hours.
+- `observed_retrieval` is the only live-path mode. `reconstructed_kickoff_plus_lag`
+  is evaluation-only and is rejected on the live path.
+- History rows carry `availability_basis` and `availability_utc`; the as-of
+  filter compares `availability_utc`.
+- Reconstructed rows must retain `availability_policy_version`,
+  `availability_source`, `reconstructed_at_utc`, `original_retrieved_at_utc`
+  and `applied_lag_hours`. Missing fields fail closed.

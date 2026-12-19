@@ -52,6 +52,8 @@ def _provenance(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
             "record_hash": row["record_hash"],
             "source_url": row["source_url"],
             "retrieved_at_utc": row["retrieved_at_utc"],
+            "availability_basis": row.get("availability_basis"),
+            "availability_utc": row.get("availability_utc"),
         }
         for row in rows
     ]
@@ -79,7 +81,7 @@ def _opponent_rating(
         if match["kickoff_utc"] >= rated_match["kickoff_utc"]:
             excluded["not_prior"] += 1
             continue
-        if match["retrieved_at"] >= rated_match["kickoff_utc"]:
+        if match.get("availability_at", match["retrieved_at"]) >= rated_match["kickoff_utc"]:
             excluded["retrieved_after_rated_match"] += 1
             continue
         if match["status"] not in COMPLETED_STATUSES:
@@ -160,7 +162,7 @@ def _team_schedule(
         if match["kickoff_utc"] >= cutoff:
             excluded["not_prior"] += 1
             continue
-        if match["retrieved_at"] >= cutoff:
+        if match.get("availability_at", match["retrieved_at"]) >= cutoff:
             excluded["retrieved_after_target"] += 1
             continue
         if match["status"] not in COMPLETED_STATUSES:

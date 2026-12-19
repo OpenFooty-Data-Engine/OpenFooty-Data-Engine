@@ -94,6 +94,31 @@ def _normalise_history_row(
     retrieved_at = _parse_utc(
         row.get("retrieved_at_utc"), record_id=match_id, field="retrieved_at_utc"
     )
+    availability_basis = str(
+        row.get("availability_basis") or "observed_retrieval"
+    ).strip()
+    if availability_basis not in {"observed_retrieval", "reconstructed_kickoff_plus_lag"}:
+        raise ValueError(
+            f"Record {match_id!r} has unsupported availability_basis: {availability_basis!r}"
+        )
+    availability_at = _parse_utc(
+        row.get("availability_utc") or row.get("retrieved_at_utc"),
+        record_id=match_id,
+        field="availability_utc",
+    )
+    if availability_basis == "reconstructed_kickoff_plus_lag":
+        required = (
+            "availability_policy_version",
+            "availability_source",
+            "reconstructed_at_utc",
+            "original_retrieved_at_utc",
+            "applied_lag_hours",
+        )
+        missing = [field for field in required if row.get(field) in (None, "")]
+        if missing:
+            raise ValueError(
+                f"Record {match_id!r} reconstructed availability is missing {missing}"
+            )
     kickoff = _parse_utc(row.get("kickoff_utc"), record_id=match_id)
     status = str(row.get("status") or row.get("result_status") or "").strip().casefold()
     home_goals = _score(
@@ -113,6 +138,14 @@ def _normalise_history_row(
         "source_url": source_url,
         "retrieved_at_utc": retrieved_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "retrieved_at": retrieved_at,
+        "availability_basis": availability_basis,
+        "availability_utc": availability_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "availability_at": availability_at,
+        "availability_policy_version": row.get("availability_policy_version"),
+        "availability_source": row.get("availability_source"),
+        "reconstructed_at_utc": row.get("reconstructed_at_utc"),
+        "original_retrieved_at_utc": row.get("original_retrieved_at_utc"),
+        "applied_lag_hours": row.get("applied_lag_hours"),
         "kickoff_utc": kickoff,
         "kickoff_utc_text": kickoff.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "status": status,
@@ -189,6 +222,8 @@ def _team_match_view(match: dict[str, Any], team_id: str) -> dict[str, Any]:
         "record_hash": match["record_hash"],
         "source_url": match["source_url"],
         "retrieved_at_utc": match["retrieved_at_utc"],
+        "availability_basis": match.get("availability_basis"),
+        "availability_utc": match.get("availability_utc"),
     }
 
 
@@ -474,7 +509,7 @@ def build_pre_match_team_features(
                 if match["kickoff_utc"] >= target["kickoff_utc"]:
                     excluded["not_prior"] += 1
                     continue
-                if match["retrieved_at"] >= target["kickoff_utc"]:
+                if match["availability_at"] >= target["kickoff_utc"]:
                     excluded["retrieved_after_target"] += 1
                     continue
                 if match["status"] not in COMPLETED_STATUSES:
