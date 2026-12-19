@@ -19,7 +19,9 @@ files. It runs daily through
 `.github/workflows/collect-cornerflick-statistics.yml` and can be started
 manually. Default competition coverage is Premier League, La Liga, Serie A,
 Bundesliga, Ligue 1, Championship, Primeira Liga, Eredivisie and Champions
-League. The default run is bounded to 50 matches.
+League. The default run is bounded to 250 new matches, restores the previous
+archive state, and skips match URLs already collected. A run with no new matches
+is reported as `COMPLETED_NO_NEW_MATCHES`.
 
 The collector stores raw responses and an append-only normalized observation
 snapshot, including Cornerflick permanent match IDs, per-file SHA-256,

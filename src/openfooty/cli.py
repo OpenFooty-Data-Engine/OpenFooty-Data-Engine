@@ -691,6 +691,36 @@ def main() -> None:
     cornerflick_stats_parser.add_argument("--output", default="data/processed")
     cornerflick_stats_parser.add_argument("--dry-run", action="store_true")
 
+    serie_b_parser = subparsers.add_parser(
+        "reconcile-serie-b-history",
+        help="Reconcile the pinned Football Charts Serie B history into a review overlay",
+    )
+    serie_b_parser.add_argument("--football-charts-csv", required=True)
+    serie_b_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_parser.add_argument("--output", default="data/processed")
+    serie_b_parser.add_argument("--competition-id", default="it-serie-b")
+    serie_b_parser.add_argument("--season-id", default="it-serie-b:2025-26")
+    serie_b_parser.add_argument("--country", default="Italy")
+    serie_b_parser.add_argument("--league", default="Serie B")
+    serie_b_parser.add_argument(
+        "--observations-dir",
+        default="data/quarantine/openfootball_2025_26_all/observations",
+    )
+    serie_b_parser.add_argument("--espn-crosscheck", action="store_true")
+    serie_b_parser.add_argument("--espn-cache-dir", default="diagnostics/espn_cache")
+
+    sos_parser = subparsers.add_parser(
+        "sos-eligibility-report",
+        help="Report opponent-history shortfalls behind strength-of-schedule features",
+    )
+    sos_parser.add_argument("--data-dir", default="data/processed")
+    sos_parser.add_argument("--team-registry", required=True)
+    sos_parser.add_argument("--competition", default="it-serie-b")
+    sos_parser.add_argument("--season", default="it-serie-b:2026-27")
+    sos_parser.add_argument("--previous-season", default="it-serie-b:2025-26")
+    sos_parser.add_argument("--as-of-utc", default=None)
+    sos_parser.add_argument("--output", default="diagnostics/sos")
+
     completeness_parser = subparsers.add_parser(
         "completeness-report",
         help="Measure field-level completeness per competition, dataset, field and provider",
@@ -2287,6 +2317,51 @@ def main() -> None:
             "unmatched": report["unmatched_count"],
             "ambiguous": report["ambiguous_count"],
             "conflicts": report["conflict_count"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "reconcile-serie-b-history":
+        from .csv_store import CsvStore
+        from .serie_b_history_reconciliation import (
+            crosscheck_kickoff_candidates_with_espn,
+            reconcile_serie_b_history,
+            write_report,
+        )
+
+        report = reconcile_serie_b_history(
+            CsvStore(args.data_dir),
+            args.football_charts_csv,
+            competition_id=args.competition_id,
+            season_id=args.season_id,
+            country=args.country,
+            league=args.league,
+            observations_dir=args.observations_dir,
+        )
+        if args.espn_crosscheck:
+            report = crosscheck_kickoff_candidates_with_espn(
+                report, cache_dir=args.espn_cache_dir
+            )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "sos-eligibility-report":
+        from .csv_store import CsvStore
+        from .sos_eligibility import build_sos_eligibility_report, write_report
+
+        report = build_sos_eligibility_report(
+            CsvStore(args.data_dir),
+            team_registry_path=args.team_registry,
+            competition_id=args.competition,
+            season_id=args.season,
+            previous_season_id=args.previous_season,
+            as_of_utc=args.as_of_utc,
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "REPORT_WRITTEN",
+            "report": str(path),
+            "summary": report["summary"],
         }, indent=2, sort_keys=True))
     elif args.command == "completeness-report":
         from .completeness import (

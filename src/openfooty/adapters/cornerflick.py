@@ -31,6 +31,7 @@ DEFAULT_COMPETITIONS = (
 TIMEOUT_SECONDS = 30
 PARSER_VERSION = "cornerflick-live-v2"
 EXPORT_NAME = "cornerflick_statistics.json"
+STATE_NAME = "state.json"
 
 METRIC_MAP = {
     "possession": "ballPossession",
@@ -46,6 +47,7 @@ METRIC_MAP = {
     "yellow cards": "yellowCards",
     "red cards": "redCards",
 }
+EXPECTED_METRICS = tuple(dict.fromkeys(METRIC_MAP.values()))
 
 
 def _utc_now() -> str:
@@ -108,6 +110,99 @@ def _season_rows(index_bytes: bytes) -> list[dict[str, str]]:
 
 def _match_urls(index_bytes: bytes) -> list[str]:
     return [row["match_url"] for row in _season_rows(index_bytes)]
+
+
+def _load_existing_observations(output: Path) -> list[dict[str, Any]]:
+    path = output / "observations.jsonl"
+    rows: list[Any] = []
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    else:
+        export = output / EXPORT_NAME
+        if export.is_file():
+            try:
+                payload = json.loads(export.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                payload = {}
+            if isinstance(payload, dict):
+                rows = list(payload.get("observations") or [])
+    observations: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        source_url = str(row.get("source_url") or "")
+        if not source_url or source_url in seen:
+            continue
+        seen.add(source_url)
+        observations.append(row)
+    return observations
+
+
+def _metric_coverage(observations: list[dict[str, Any]]) -> dict[str, Any]:
+    by_competition: dict[str, dict[str, Any]] = {}
+    totals = {metric: {"matches": 0, "home_present": 0, "away_present": 0} for metric in EXPECTED_METRICS}
+    for observation in observations:
+        slug = str(observation.get("competition_slug") or "unknown")
+        competition = by_competition.setdefault(slug, {
+            "matches": 0,
+            "matches_with_statistics": 0,
+            "statistics_rows": 0,
+            "complete_matches": 0,
+            "metrics": {metric: 0 for metric in EXPECTED_METRICS},
+        })
+        statistics = [
+            item for item in (observation.get("statistics") or [])
+            if isinstance(item, dict) and item.get("metric")
+        ]
+        present = {str(item["metric"]) for item in statistics}
+        competition["matches"] += 1
+        competition["statistics_rows"] += len(statistics)
+        if statistics:
+            competition["matches_with_statistics"] += 1
+        for metric in present:
+            if metric in competition["metrics"]:
+                competition["metrics"][metric] += 1
+            totals.setdefault(metric, {"matches": 0, "home_present": 0, "away_present": 0})
+            totals[metric]["matches"] += 1
+        for item in statistics:
+            metric = str(item["metric"])
+            for side in ("home", "away"):
+                if item.get(side) not in (None, ""):
+                    totals[metric][f"{side}_present"] += 1
+        if all(
+            metric in present
+            and any(item.get("home") not in (None, "") for item in statistics if item.get("metric") == metric)
+            and any(item.get("away") not in (None, "") for item in statistics if item.get("metric") == metric)
+            for metric in EXPECTED_METRICS
+        ):
+            competition["complete_matches"] += 1
+    return {
+        "expected_metrics": list(EXPECTED_METRICS),
+        "totals": totals,
+        "by_competition": dict(sorted(by_competition.items())),
+    }
+
+
+def _write_state(path: Path, observations: list[dict[str, Any]]) -> None:
+    urls = sorted({str(row.get("source_url") or "") for row in observations if row.get("source_url")})
+    last = observations[-1] if observations else {}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        "schema_version": 1,
+        "source_id": SOURCE_ID,
+        "updated_at_utc": _utc_now(),
+        "completed_count": len(urls),
+        "completed_match_urls": urls,
+        "last_successful_match_url": str(last.get("source_url") or ""),
+        "last_successful_source_record_id": str(last.get("source_record_id") or ""),
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def _first(obj: Any, *keys: str) -> Any:
@@ -239,14 +334,21 @@ def collect(
     output_dir: str | Path,
     *,
     competitions: tuple[str, ...] = DEFAULT_COMPETITIONS,
-    max_matches: int = 50,
+    max_matches: int = 250,
     gap_seconds: float = 0.5,
+    resume: bool = True,
+    state_path: str | Path | None = None,
     opener=urllib.request.urlopen,
 ) -> dict:
     require_source_operation(SOURCE_ID, "collection")
     output = Path(output_dir)
     raw_dir = output / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
+    existing_observations = _load_existing_observations(output) if resume else []
+    existing_urls = {
+        str(row.get("source_url") or "") for row in existing_observations
+        if row.get("source_url")
+    }
     report = {
         "schema_version": 2,
         "source_id": SOURCE_ID,
@@ -256,7 +358,11 @@ def collect(
         "competitions_requested": list(competitions),
         "season_indexes_fetched": 0,
         "matches_discovered": 0,
+        "matches_pending": 0,
+        "matches_skipped_existing": 0,
         "matches_fetched": 0,
+        "existing_observations": len(existing_observations),
+        "resume_enabled": resume,
         "matches_with_statistics": 0,
         "statistics_rows": 0,
         "errors": [],
@@ -284,10 +390,15 @@ def collect(
     unique = list(unique_by_url.values())
     unique.sort(key=lambda row: row.get("kickoff_at") or "", reverse=True)
     report["matches_discovered"] = len(unique)
-    selected = unique[:max_matches] if max_matches > 0 else unique
+    pending = [row for row in unique if not resume or row["match_url"] not in existing_urls]
+    pending.sort(key=lambda row: row.get("kickoff_at") or "", reverse=True)
+    report["matches_pending"] = len(pending)
+    report["matches_skipped_existing"] = len(unique) - len(pending)
+    selected = pending[:max_matches] if max_matches > 0 else pending
     observations_path = output / "observations.jsonl"
-    observations: list[dict[str, Any]] = []
-    with observations_path.open("w", encoding="utf-8") as observations_handle:
+    observations: list[dict[str, Any]] = list(existing_observations)
+    write_mode = "a" if resume and existing_observations else "w"
+    with observations_path.open(write_mode, encoding="utf-8") as observations_handle:
         for index_row in selected:
             competition = index_row["competition_slug"]
             match_url = index_row["match_url"]
@@ -349,18 +460,26 @@ def collect(
                                          "stage": "match_files", "error": type(exc).__name__,
                                          "detail": str(exc)})
             time.sleep(gap_seconds)
+    report["coverage"] = _metric_coverage(observations)
     export_path = output / EXPORT_NAME
     export_path.write_text(json.dumps({
         "schema_version": 2,
         "source_id": SOURCE_ID,
         "generated_at_utc": report["generated_at_utc"],
         "attribution": report["attribution"],
+        "coverage": report["coverage"],
         "observations": observations,
     }, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     report["export_path"] = str(export_path)
-    report["status"] = "COMPLETED" if not report["errors"] else (
-        "PARTIAL" if report["matches_fetched"] else "FAILED"
-    )
+    if report["errors"]:
+        report["status"] = "PARTIAL" if report["matches_fetched"] else "FAILED"
+    elif report["matches_fetched"]:
+        report["status"] = "COMPLETED"
+    else:
+        report["status"] = "COMPLETED_NO_NEW_MATCHES"
+    resolved_state_path = Path(state_path) if state_path is not None else output / STATE_NAME
+    _write_state(resolved_state_path, observations)
+    report["state_path"] = str(resolved_state_path)
     report["report_path"] = str(output / "report.json")
     (output / "report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -372,22 +491,29 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/feature_snapshots/cornerflick_statistics")
     parser.add_argument("--competitions", default=",".join(DEFAULT_COMPETITIONS))
-    parser.add_argument("--max-matches", type=int, default=50)
+    parser.add_argument("--max-matches", type=int, default=250)
     parser.add_argument("--gap-seconds", type=float, default=0.5)
+    parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument("--state-file", default=None)
     args = parser.parse_args()
     report = collect(
         args.output_dir,
         competitions=tuple(x.strip() for x in args.competitions.split(",") if x.strip()),
         max_matches=args.max_matches,
         gap_seconds=args.gap_seconds,
+        resume=not args.no_resume,
+        state_path=args.state_file,
     )
     print(json.dumps({
         key: report[key] for key in (
             "status", "season_indexes_fetched", "matches_discovered",
+            "matches_pending", "matches_skipped_existing",
             "matches_fetched", "matches_with_statistics", "statistics_rows", "errors",
         )
     }, indent=2, ensure_ascii=False))
-    return 0 if report["status"] in {"COMPLETED", "PARTIAL"} else 1
+    return 0 if report["status"] in {
+        "COMPLETED", "COMPLETED_NO_NEW_MATCHES", "PARTIAL"
+    } else 1
 
 
 if __name__ == "__main__":

@@ -10,8 +10,16 @@ The daily GitHub Actions workflow is
 `.github/workflows/collect-cornerflick-statistics.yml`. It runs at 21:41 UTC, before the daily canonical collection
 and can also be started manually. The default competition set covers the
 Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Championship, Primeira
-Liga, Eredivisie and Champions League. The workflow fetches a bounded 50 matches
-per run by default; the limit and competition list can be overridden manually.
+Liga, Eredivisie and Champions League. The workflow fetches up to 250 new
+matches per run by default; the limit and competition list can be overridden
+manually. A limit of `0` fetches every pending match.
+
+Before collection the workflow restores the newest archived `observations.jsonl`
+and `state.json` from the `cornerflick-statistics-archive` branch. The collector
+then skips any match URL already present, so repeated runs make progress through
+the discovered season rather than re-fetching the same newest matches. Each run
+also writes `state.json` and a metric-level `coverage` block. A run with no new
+matches reports `COMPLETED_NO_NEW_MATCHES` instead of failing.
 
 Raw responses, hashes, source-native IDs, last-updated timestamps, metric units
 and periods, source URLs, retrieval timestamps and upstream provider lineage
@@ -42,8 +50,14 @@ application repository's canonical tables.
 ```bash
 PYTHONPATH=src python -m openfooty.adapters.cornerflick \
   --output-dir data/feature_snapshots/cornerflick_statistics \
-  --max-matches 50
+  --max-matches 250
 ```
+
+Use `--max-matches 0` to fetch all pending matches, `--no-resume` to replace the
+local observations, and `--state-file` to put the resume state elsewhere. The
+report includes `matches_pending`, `matches_skipped_existing`, per-competition
+`coverage.by_competition`, and expected-metric totals. Coverage is measured from
+actual observation rows; it is not inferred from provider row counts.
 
 The source switch is enabled in `config/source_controls.json`. Turn it off
 through the existing Manual source switch workflow if collection should stop.

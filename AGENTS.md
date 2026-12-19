@@ -11,6 +11,8 @@
 - Forward corpus: `PYTHONPATH=src python -m openfooty.cli build-forward-corpus --now <UTC> ...`
 - Readiness table: `PYTHONPATH=src python -m openfooty.cli readiness-report --corpus <corpus.json> --forward <forward.json>`
 - Horizon sensitivity: `PYTHONPATH=src python -m openfooty.cli horizon-sensitivity --t7 <corpus.json> --t1 <corpus.json>`
+- Serie B historical overlay: `PYTHONPATH=src python -m openfooty.cli reconcile-serie-b-history --football-charts-csv <csv> --espn-crosscheck`
+- SOS opponent diagnostic: `PYTHONPATH=src python -m openfooty.cli sos-eligibility-report --team-registry <snapshot> --competition it-serie-b --season it-serie-b:2026-27 --previous-season it-serie-b:2025-26`
 
 ## Data safety rules
 
@@ -20,8 +22,9 @@
   an approval. `load_scope` rejects it.
 - Never write canonical rows from a zero-row or blocked collection report.
 - A zero-evaluable backtest universe is `BLOCKED_*`, not success.
-- DataSportsAPI is retired and `ENTITLEMENT_BLOCKED`. Cornerflick is held for
-  written permission. LiveScoreFootball is an ESPN mirror hold.
+- DataSportsAPI is retired and `ENTITLEMENT_BLOCKED`. Cornerflick is enabled
+  for scheduled collection; its disclosed upstream lineage is not independent
+  corroboration. LiveScoreFootball is an ESPN mirror hold.
 - Preserve zero values. `str(value or "")` turns `0` into an empty string.
 
 ## Verification entry points
@@ -32,6 +35,22 @@
 - `tests/test_completeness.py`
 - `tests/test_backtest_universe.py`
 - `tests/test_quarantine_promotion.py`
+
+## Serie B reconstruction (2026-12-19)
+
+- `reconcile-serie-b-history` verifies the pinned Football Charts SHA-256 and
+  writes an evidence overlay only. It never writes canonical rows.
+- 378 of 390 Football Charts Serie B 2025/26 rows match a canonical fixture and
+  all 378 agree on the final score. 179 kickoff conflicts remain; ESPN `ita.2`
+  corroborates the Football Charts UTC time for 178 of them. One remains
+  unresolved.
+- The 12 unmatched rows are post-season play-offs absent from the canonical
+  regular-season schedule.
+- `sos-eligibility-report` keeps the ten-match requirement unchanged. It reports
+  per-opponent shortfalls, missing results, missing kickoff observations and
+  identity exclusions.
+- The forward registry is missing 2025/26 links for Delfino Pescara, AC Reggiana
+  1919, Spezia Calcio and SSC Bari. Do not invent those links or lower thresholds.
 
 ## Historical season collection
 

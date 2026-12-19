@@ -63,7 +63,19 @@ The output preserves:
 
 Duplicate source match IDs and duplicate natural fixture keys fail closed. Older-season rows are excluded from active features. Missing data remains explicit.
 
-## Contract validation\n\nThe engine publishes `contracts/strength-of-schedule-feature.v1.schema.json` and validates cross-field invariants with `src/openfooty/strength_of_schedule_contract.py`. Validation checks the declared two-season scope, exact ten-match completeness, provenance cardinality, unique history IDs, target/opponent identity, and strict pre-kickoff boundaries for every opponent rating. A non-null schedule-strength value is rejected unless both the target team's ten-match window and all ten opponent ratings are complete.\n\n## Not included
+## Contract validation\n\nThe engine publishes `contracts/strength-of-schedule-feature.v1.schema.json` and validates cross-field invariants with `src/openfooty/strength_of_schedule_contract.py`. Validation checks the declared two-season scope, exact ten-match completeness, provenance cardinality, unique history IDs, target/opponent identity, and strict pre-kickoff boundaries for every opponent rating. A non-null schedule-strength value is rejected unless both the target team's ten-match window and all ten opponent ratings are complete.\n\n## Opponent-history diagnostic
+
+`openfooty sos-eligibility-report` emits
+`sos_opponent_eligibility_<timestamp>.json` and `.md`. It reports, per target
+fixture and per side, every selected opponent's used match count, minimum
+requirement, coverage status, missing-result count, missing-kickoff count and
+exclusion reasons. It also reports the target team's own history shortfall and
+the history-row diagnostics that prevented rows from entering the feature.
+
+The diagnostic is read-only. It does not change the ten-match minimum, impute
+values, activate features or declare readiness.
+
+## Not included
 
 - Opponent ratings from market prices, league tables or same-round/post-match standings.
 - Tactical or player-availability inputs.
