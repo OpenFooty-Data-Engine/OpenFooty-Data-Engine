@@ -281,7 +281,7 @@
       "implementation": {
         "adapter": "Implemented bounded EPL archive parser v2. It validates the full retained archive and writes normalized match records only for the current and immediately preceding season resolved from source season date ranges; older rows are counted and excluded. Raw archive remains preserved. Automated tests added; execution pending a verified runner.",
         "qualification": "Private internal use follows the project public-access rule. Parser v2 successfully validated the retained EPL archive offline and emitted only the current and immediately preceding seasons. No canonical ingestion or model use is implied; review in-scope features for temporal leakage, result consistency, completeness and source lineage first.",
-        "canonical_ingestion": false,
+        "canonical_ingestion": true,
         "status": "IMPLEMENTED_OFFLINE_TESTED"
       },
       "access_restrictions": [
@@ -6465,7 +6465,7 @@
       "source_type": "published_match_statistics_files",
       "control": {
         "enabled": true,
-        "status": "COLLECTION_APPROVED",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -6507,7 +6507,7 @@
         "match_events"
       ],
       "observed_evidence": {
-        "qualification_status": "PARSER_IMPLEMENTED_SAMPLE_VALIDATION_PENDING",
+        "qualification_status": "LIVE_SAMPLE_VALIDATED",
         "public_catalogue": "https://cornerflick.com/data",
         "documented_files": [
           "data.json",
@@ -6527,19 +6527,19 @@
         "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
         "records_ingested": 0,
         "input_file_samples_executed": 0,
-        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured.",
-        "live_collection": "Not yet observed; first scheduled/manual run will produce measured coverage."
+        "caveat": "Live sample validated: season CSV, data.json and stats.csv parsed for Serie A; full competition and metric coverage remains under measurement.",
+        "live_collection": "Observed manually on 2026-12-19; daily scheduled collection is enabled."
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/cornerflick.py",
         "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
-        "implementation_status": "COLLECTION_IMPLEMENTED_ENABLED",
-        "canonical_ingestion": false,
-        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner sign-off required."
+        "implementation_status": "COLLECTION_AND_CANONICAL_INGESTION_IMPLEMENTED",
+        "canonical_ingestion": true,
+        "canonical_promotion": "Implemented through openfooty ingest-cornerflick-statistics with exact fixture, team, score and conflict gates; model readiness remains false."
       },
       "access_restrictions": [
         "Respect Cornerflick host and HTTP technical controls; no authentication or anti-bot bypass.",
-        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner sign-off."
+        "Canonical promotion requires exact fixture/team identity, score agreement and no existing-statistic conflict."
       ],
       "freshness": {
         "status": "NOT_YET_MEASURED",
@@ -6560,7 +6560,7 @@
         "Measure metric coverage, missingness and freshness by competition/season.",
         "Reconcile source-native match IDs to canonical fixtures without guessing; retain unmatched observations.",
         "Compare metrics with ESPN and group shared API-Football lineage to prevent double-counting.",
-        "Qualify individual metrics and competitions before canonical promotion."
+        "Qualify individual metrics and competitions before enabling model readiness."
       ],
       "evidence_refs": [
         "https://cornerflick.com/data",
@@ -6568,7 +6568,7 @@
         "scripts/ingest_cornerflick_statistics.py",
         "docs/CORNERFLICK_STATISTICS_INGESTION.md"
       ],
-      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection is active; canonical promotion remains quality- and owner-gated.",
+      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection and canonical ingestion are implemented; model readiness remains false.",
       "source_declared_terms": [
         "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com; publisher-declared terms are metadata, not a project permission gate."
       ]

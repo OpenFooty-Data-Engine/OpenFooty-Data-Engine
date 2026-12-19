@@ -96,3 +96,92 @@ def test_collection_rejects_urls_outside_cornerflick_domain():
         assert "Refusing non-Cornerflick URL" in str(exc)
     else:
         raise AssertionError("non-Cornerflick host should be rejected")
+
+
+def test_season_rows_strip_dataset_url_and_keep_metadata():
+    from openfooty.adapters.cornerflick import _season_rows
+
+    raw = (
+        "id,kickoff_at,home_team,home_score,away_score,away_team,venue,url,dataset_url\n"
+        "cornerflick:match:new,2026-12-18T19:45:00+00:00,Lecce,1,5,Inter,Stadio,"
+        "https://cornerflick.com/football/serie-a/matches/new,"
+        "https://cornerflick.com/football/serie-a/matches/new/data.json\n"
+    ).encode()
+    rows = _season_rows(raw)
+    assert rows == [{
+        "source_record_id": "cornerflick:match:new",
+        "match_url": "https://cornerflick.com/football/serie-a/matches/new",
+        "kickoff_at": "2026-12-18T19:45:00+00:00",
+        "home_team": "Lecce",
+        "away_team": "Inter",
+        "home_score": "1",
+        "away_score": "5",
+        "venue": "Stadio",
+        "round": "",
+        "matchday": "",
+    }]
+
+
+def test_collection_selects_newest_match_and_writes_normalized_export(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        "openfooty.adapters.cornerflick.require_source_operation",
+        lambda source, operation: None,
+    )
+    monkeypatch.setattr(
+        "openfooty.adapters.cornerflick.source_permission_snapshot",
+        lambda source: {"source_id": source, "enabled": True},
+    )
+    old = "https://cornerflick.com/football/serie-a/matches/old-vs-away-2026-12-01"
+    new = "https://cornerflick.com/football/serie-a/matches/new-vs-away-2026-12-18"
+    index = (
+        "id,kickoff_at,home_team,home_score,away_score,away_team,url,dataset_url\n"
+        f"cornerflick:match:old,2026-12-01T19:45:00+00:00,Old,0,1,Away,{old},{old}/data.json\n"
+        f"cornerflick:match:new,2026-12-18T19:45:00+00:00,Lecce,1,5,Inter,{new},{new}/data.json\n"
+    )
+    data = json.dumps({
+        "meta": {"id": "cornerflick:match:new", "last_updated_at": "2026-12-19T08:00:00Z",
+                 "source": "api-football", "license": "CC BY 4.0"},
+        "match": {
+            "id": "cornerflick:match:new",
+            "competition": {"slug": "serie-a", "name": "Serie A - Italy"},
+            "kickoff_at": "2026-12-18T19:45:00+00:00",
+            "status": "finished",
+            "score": {"home": 1, "away": 5},
+            "venue": {"name": "Stadio Via del Mare"},
+        },
+        "teams": {"home": {"name": "Lecce"}, "away": {"name": "Inter"}},
+    })
+    stats = (
+        "match_id,metric,home,away,unit\n"
+        "cornerflick:match:new,Possession,32,68,percent\n"
+        "cornerflick:match:new,Shots on Target,8,7,count\n"
+        "cornerflick:match:new,xG,1.72,1.91,count\n"
+    )
+    payloads = [index, data, stats]
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse(payloads[len(calls) - 1])
+
+    report = collect(tmp_path / "out", competitions=("serie-a",), max_matches=1,
+                     gap_seconds=0, opener=opener)
+    assert report["status"] == "COMPLETED"
+    assert report["matches_discovered"] == 2
+    assert report["matches_fetched"] == 1
+    assert calls[1] == new + "/data.json"
+    export = json.loads((tmp_path / "out" / "cornerflick_statistics.json").read_text())
+    observation = export["observations"][0]
+    assert observation["source_record_id"] == "cornerflick:match:new"
+    assert observation["competition_id"] == "it-serie-a"
+    assert observation["season_id"] == "it-serie-a:2026-27"
+    assert observation["home_team"] == "Lecce"
+    assert observation["away_team"] == "Inter"
+    assert observation["home_goals"] == 1
+    assert observation["away_goals"] == 5
+    assert observation["upstream_provider"] == "api-football"
+    assert observation["statistics"] == [
+        {"metric": "ballPossession", "source_metric": "Possession", "home": "32", "away": "68", "unit": "percent", "period": "full_time"},
+        {"metric": "shotsOnGoal", "source_metric": "Shots on Target", "home": "8", "away": "7", "unit": "count", "period": "full_time"},
+        {"metric": "expectedGoals", "source_metric": "xG", "home": "1.72", "away": "1.91", "unit": "decimal", "period": "full_time"},
+    ]

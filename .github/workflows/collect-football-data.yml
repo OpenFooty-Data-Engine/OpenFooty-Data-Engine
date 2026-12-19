@@ -439,6 +439,54 @@ jobs:
               print(f"- Score conflicts: {report['score_conflict_count']}")
               print(f"- Statistic conflicts: {report['conflict_count']}")
           PY
+      - name: Download latest Cornerflick statistics export
+        id: cornerflick_artifact
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/cornerflick
+          run_id="$(gh run list --workflow collect-cornerflick-statistics.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful Cornerflick statistics run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("cornerflick-statistics-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No Cornerflick statistics artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/cornerflick
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+          echo "Downloaded $artifact from run $run_id"
+      - name: Ingest Cornerflick team statistics into canonical datasets
+        if: always() && steps.cornerflick_artifact.outputs.downloaded == 'true'
+        run: |
+          CORNERFLICK_EXPORT="$(find quarantine-inputs/cornerflick -name cornerflick_statistics.json -print -quit)"
+          if [ -z "$CORNERFLICK_EXPORT" ]; then
+            echo "Cornerflick artifact has no cornerflick_statistics.json; nothing to ingest."
+            exit 0
+          fi
+          openfooty ingest-cornerflick-statistics \
+            --artifact "$CORNERFLICK_EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          paths = sorted(glob.glob("data/processed/cornerflick_statistics_ingestion_*.json"))
+          if paths:
+              report = json.loads(open(paths[-1]).read())
+              print("### Cornerflick canonical statistics")
+              print(f"- Export observations: {report['export_observation_count']}")
+              print(f"- Matched observations: {report['matched_observation_count']}")
+              print(f"- Rows written: {report['rows_written']}")
+              print(f"- Unmatched: {report['unmatched_count']}")
+              print(f"- Ambiguous: {report['ambiguous_count']}")
+              print(f"- Score conflicts: {report['score_conflict_count']}")
+              print(f"- Statistic conflicts: {report['conflict_count']}")
+          PY
       - name: Record legacy row-source field lineage
         if: always()
         continue-on-error: true

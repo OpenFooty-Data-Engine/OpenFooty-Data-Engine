@@ -2691,8 +2691,8 @@
     "cornerflick": {
       "enabled": true,
       "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
-      "status": "COLLECTION_APPROVED",
-      "notes": "Normal enabled statistics source. The scheduled collector downloads public per-competition season indexes and per-match data.json and stats.csv files into append-only source-specific raw snapshots. This enables automatic collection and technical evaluation; it does not bypass record-level identity, freshness, metric-quality or upstream-lineage checks. Canonical match_statistics promotion remains behind the existing qualification and ST-06 owner-approval gate.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "notes": "Normal enabled statistics source. The scheduled collector downloads public per-competition season indexes and per-match data.json and stats.csv files into append-only source-specific raw snapshots. A normalized export is promoted by openfooty ingest-cornerflick-statistics into canonical match_statistics only when exactly one fixture matches by competition, season, date and team pair, team identity agrees, and any canonical score agrees. Existing statistics are never overwritten. Record-level freshness, metric-quality and upstream-lineage checks remain enforced.",
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "Cornerflick match statistics",

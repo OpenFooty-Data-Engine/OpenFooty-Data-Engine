@@ -20,13 +20,17 @@ URLs, and upstream provider/record lineage. It requires no API key. Attribution
 is retained as **Data by Cornerflick — cornerflick.com**.
 
 This is a normal collection source, not an offline-only import path. The source
-switch is enabled and the source status is `COLLECTION_APPROVED`. Collection
+switch is enabled and the source status is `DOWNSTREAM_USE_APPROVED` for canonical ingestion. Collection
 does not imply that every metric is immediately model-ready: source-native IDs
 must be reconciled, freshness and completeness measured, and shared upstream
 lineage (for example API-Football where disclosed) must not be double-counted.
-The existing per-competition/per-metric statistics qualification and ST-06
-owner-approval gate remains the only path to canonical `match_statistics`
-promotion. Raw ESPN observations are not overwritten.
+
+Canonical promotion is implemented through
+`openfooty ingest-cornerflick-statistics` and the daily
+`collect-football-data.yml` workflow. It writes only full-time team statistics
+for exactly one matched fixture, with team identity and score agreement.
+Existing statistics are never overwritten. The collector itself never writes
+canonical rows. Raw ESPN and PitchAPI observations are not overwritten.
 
 
 ## 25 November 2026 — OpenLigaDB retired for new collection

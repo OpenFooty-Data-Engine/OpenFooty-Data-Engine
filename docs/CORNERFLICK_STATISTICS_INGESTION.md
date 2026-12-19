@@ -7,7 +7,7 @@ retrieves the match's `data.json` and `stats.csv` files. It needs no API key.
 ## Collection
 
 The daily GitHub Actions workflow is
-`.github/workflows/collect-cornerflick-statistics.yml`. It runs at 03:41 UTC
+`.github/workflows/collect-cornerflick-statistics.yml`. It runs at 21:41 UTC, before the daily canonical collection
 and can also be started manually. The default competition set covers the
 Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Championship, Primeira
 Liga, Eredivisie and Champions League. The workflow fetches a bounded 50 matches
@@ -28,9 +28,14 @@ application repository's canonical tables.
 - Upstream provider lineage is preserved. A Cornerflick row that identifies
   API-Football or another upstream provider is not counted as independent
   corroboration of that provider.
-- Cornerflick statistics are not written directly into canonical
-  `match_statistics`. Existing metric/competition qualification and ST-06
-  owner approval remain the promotion gate.
+- Cornerflick statistics are promoted only through the canonical ingestion
+  step. Collection itself never writes canonical rows.
+- Canonical promotion requires exactly one fixture match by competition,
+  season, date and team pair, a reviewed alias or normalized team identity, and
+  score agreement when a canonical result exists.
+- Conflicting existing statistics are never overwritten. Missing values remain
+  missing. Only full-time metrics are promoted.
+- The ingestion step creates no fixtures, teams, results or predictions.
 
 ## Run locally
 
@@ -42,3 +47,24 @@ PYTHONPATH=src python -m openfooty.adapters.cornerflick \
 
 The source switch is enabled in `config/source_controls.json`. Turn it off
 through the existing Manual source switch workflow if collection should stop.
+
+## Canonical ingestion
+
+The collector writes `cornerflick_statistics.json` alongside the raw files.
+`openfooty ingest-cornerflick-statistics` reads that export and promotes
+full-time team statistics into canonical `match_statistics`:
+
+```bash
+openfooty ingest-cornerflick-statistics \
+  --artifact data/feature_snapshots/cornerflick_statistics/cornerflick_statistics.json \
+  --data-dir data/processed \
+  --output data/processed
+```
+
+The daily `collect-football-data.yml` workflow downloads the newest successful
+Cornerflick artifact and runs this step automatically. The ingestion report
+records matched, unmatched, ambiguous, score-conflict and statistic-conflict
+counts. A dry run is available with `--dry-run`.
+
+Competition and season mapping lives in `config/cornerflick_competitions.json`.
+Reviewed short-name aliases live in `config/cornerflick_team_aliases.json`.
