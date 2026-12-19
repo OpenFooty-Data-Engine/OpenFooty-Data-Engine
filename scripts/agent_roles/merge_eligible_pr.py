@@ -45,11 +45,15 @@ def parse_packet(body,number,sha):
     need(bool(files) and len(files)==len(set(files)),"Changed-file evidence empty/duplicated")
     return files
 def evidence_packet(comments,sha):
-    packet=[c for c in comments if PACKET.findall(c.get("body") or "")==[sha]]
-    need(len(packet)==1,"Evidence packet missing or ambiguous")
-    need((packet[0].get("user") or {}).get("login")=="github-actions[bot]","Evidence packet author is untrusted")
-    need(FINAL.findall(packet[0].get("body") or "")==[sha],"Final Evidence Review marker missing from packet")
-    return packet[0]
+    packets=[c for c in comments if PACKET.findall(c.get("body") or "")==[sha]
+             and (c.get("user") or {}).get("login")=="github-actions[bot]"]
+    need(bool(packets),"Evidence packet missing or untrusted")
+    if len(packets)>1: print("Using newest of "+str(len(packets))+" evidence packets for "+sha)
+    # A PATCH updates updated_at, so the newest bot packet is the current state
+    # even when concurrent evidence runs created more than one comment.
+    packet=max(packets,key=lambda c:c.get("updated_at") or c.get("created_at") or "")
+    need(FINAL.findall(packet.get("body") or "")==[sha],"Final Evidence Review marker missing from packet")
+    return packet
 def validate_auditor_report(report,repo,number,sha,paths):
     need(isinstance(report,dict),"Auditor report missing or malformed")
     need(report.get("role")=="auditor" and report.get("repository")==repo,"Auditor report identity mismatch")
@@ -158,14 +162,24 @@ class GateTests(unittest.TestCase):
     BODY=("<!-- openfooty-evidence:"+SHA+" -->\n<!-- openfooty-evidence-final:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
       "PR: #752\nExact head SHA: "+SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\nCheck runs\n- Python: success\n")
     def test_valid_packet(self): self.assertEqual(parse_packet(self.BODY,752,self.SHA),("a.py","b.yml"))
-    def packet_comment(self, body=None, login="github-actions[bot]"):
-        return {"user":{"login":login},"body":self.BODY if body is None else body}
+    def packet_comment(self, body=None, login="github-actions[bot]", updated_at=""):
+        return {"user":{"login":login},"body":self.BODY if body is None else body,"updated_at":updated_at}
     def test_evidence_packet_ignores_orphaned_final_marker(self):
         orphan={"user":{"login":"github-actions[bot]"},"body":"<!-- openfooty-evidence-final:"+self.SHA+" -->\n## Evidence review completed\n"}
         self.assertEqual(evidence_packet([orphan,self.packet_comment()],self.SHA)["body"],self.BODY)
+    def test_evidence_packet_uses_newest_bot_packet(self):
+        older=self.packet_comment(updated_at="2026-01-01T00:00:00Z")
+        newer_body=self.BODY.replace("READY FOR AUTOMATIC MERGE","NOT READY")
+        newer=self.packet_comment(newer_body,updated_at="2026-01-02T00:00:00Z")
+        chosen=evidence_packet([older,newer],self.SHA)
+        self.assertEqual(chosen["body"],newer_body)
+        with self.assertRaises(GateError): parse_packet(chosen["body"],752,self.SHA)
+    def test_evidence_packet_ignores_newer_untrusted_packet(self):
+        trusted=self.packet_comment(updated_at="2026-01-01T00:00:00Z")
+        untrusted=self.packet_comment(updated_at="2026-01-03T00:00:00Z",login="other[bot]")
+        self.assertEqual(evidence_packet([trusted,untrusted],self.SHA)["body"],self.BODY)
     def test_evidence_packet_fails_closed(self):
         with self.assertRaises(GateError): evidence_packet([],self.SHA)
-        with self.assertRaises(GateError): evidence_packet([self.packet_comment(),self.packet_comment()],self.SHA)
         no_final=self.BODY.replace("<!-- openfooty-evidence-final:"+self.SHA+" -->\n","")
         with self.assertRaises(GateError): evidence_packet([self.packet_comment(no_final)],self.SHA)
         with self.assertRaises(GateError): evidence_packet([self.packet_comment(login="other[bot]")],self.SHA)
