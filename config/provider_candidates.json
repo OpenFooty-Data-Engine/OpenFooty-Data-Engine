@@ -95,6 +95,34 @@
       "probe_approved": false,
       "canonical_ingestion": false,
       "next_action": "Check attribution, rate limits and whether the historical series covers target competitions."
+    },
+    {
+      "provider_id": "cornerflick",
+      "name": "Cornerflick",
+      "intended_use": [
+        "match_statistics",
+        "lineups",
+        "events"
+      ],
+      "status": "HELD_PENDING_WRITTEN_PERMISSION",
+      "access": "public_web",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Do not schedule new Cornerflick collection under this plan. Written confirmation must cover automated retrieval, durable storage and model use, and identify the upstream statistics provider. Existing owner-authorized Cornerflick work remains governed by its own approval and is not independent corroboration."
+    },
+    {
+      "provider_id": "livescorefootball-api",
+      "name": "LiveScoreFootball / worldcup26 API",
+      "intended_use": [
+        "fixtures",
+        "results",
+        "match_statistics"
+      ],
+      "status": "ESPN_MIRROR_HOLD",
+      "access": "public_api",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Do not count as an independent source. A public event probe reported provider=espn with the same ESPN event ID and boxscore keys. Keep it as a possible transport fallback only; no canonical promotion or corroboration credit."
     }
   ]
 }

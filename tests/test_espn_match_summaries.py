@@ -203,3 +203,72 @@ def test_rebuild_metric_coverage_reports_per_competition(tmp_path):
     assert coverage["eng.1"]["missing_core_metric_team_rows"] == 0
     assert coverage["eng.1"]["metrics"]["possessionPct"] == 2
     assert coverage["eng.1"]["metrics"]["totalShots"] == 2
+
+
+def test_select_completed_fixtures_accepts_both_in_scope_seasons():
+    current = fixture("201", "2026-11-21T12:30:00Z")
+    previous = {**fixture("202", "2025-11-21T12:30:00Z"), "season": 2025}
+    selected = adapter.select_completed_fixtures(
+        fixture_report([current, previous]), season_years={2025, 2026}
+    )
+    assert [row["source_event_id"] for row in selected] == ["202", "201"]
+    assert {row["season_label"] for row in selected} == {"2025/26", "2026/27"}
+
+
+def test_zero_candidate_collection_is_not_a_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(adapter, "require_source_operation", lambda *a, **k: None)
+    monkeypatch.setattr(adapter, "source_permission_snapshot", lambda *a, **k: {"source_id": "espn"})
+    scheduled = {**fixture("301"), "status": "scheduled", "status_completed": False}
+    report = adapter.collect_summaries(
+        fixture_report([scheduled]),
+        tmp_path / "archive",
+        output_dir=tmp_path / "diagnostics",
+        now=datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+        fetcher=lambda _fixture: (_ for _ in ()).throw(AssertionError("must not fetch")),
+    )
+    assert report["status"] == "NO_CANDIDATES"
+    assert report["requests_attempted"] == 0
+    assert report["overall_pass"] is False
+
+
+def test_disabled_source_reports_blocked_by_policy_without_requests(tmp_path, monkeypatch):
+    from openfooty.source_control import SourceControlError
+
+    def blocked(*args, **kwargs):
+        raise SourceControlError("SKIPPED_SOURCE_SWITCH_OFF: disabled")
+
+    monkeypatch.setattr(adapter, "require_source_operation", blocked)
+    monkeypatch.setattr(adapter, "source_permission_snapshot", lambda *a, **k: {"source_id": "espn"})
+    report = adapter.collect_summaries(
+        fixture_report([fixture("401")]),
+        tmp_path / "archive",
+        output_dir=tmp_path / "diagnostics",
+        now=datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+        fetcher=lambda _fixture: (_ for _ in ()).throw(AssertionError("must not fetch")),
+    )
+    assert report["status"] == "BLOCKED_BY_POLICY"
+    assert report["requests_attempted"] == 0
+    assert report["overall_pass"] is False
+
+
+def test_rate_limit_stops_without_retry(tmp_path, monkeypatch):
+    import urllib.error
+
+    monkeypatch.setattr(adapter, "require_source_operation", lambda *a, **k: None)
+    monkeypatch.setattr(adapter, "source_permission_snapshot", lambda *a, **k: {"source_id": "espn"})
+    calls = []
+
+    def limited(item):
+        calls.append(item["source_event_id"])
+        raise urllib.error.HTTPError("https://example.test", 429, "Too Many Requests", {}, None)
+
+    report = adapter.collect_summaries(
+        fixture_report([fixture("501"), fixture("502")]),
+        tmp_path / "archive",
+        output_dir=tmp_path / "diagnostics",
+        now=datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+        fetcher=limited,
+    )
+    assert calls == ["501"]
+    assert report["status"] == "RATE_LIMITED"
+    assert report["overall_pass"] is False

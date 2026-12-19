@@ -1,0 +1,31 @@
+# OpenFooty Data Engine — agent notes
+
+## Commands
+
+- Run tests: `python -m pytest -q`
+- Compile changed modules: `python -m py_compile <files>`
+- CLI help: `PYTHONPATH=src python -m openfooty.cli --help`
+- Completeness: `PYTHONPATH=src python -m openfooty.completeness --data-dir data/processed --output diagnostics`
+- Backtest universe: `PYTHONPATH=src python -m openfooty.backtest_universe --data-dir data/processed --output diagnostics`
+- ESPN statistics ingest: `PYTHONPATH=src python -m openfooty.espn_statistics_ingestion --artifact <export> --data-dir data/processed --output data/processed`
+
+## Data safety rules
+
+- The ESPN canonical statistics scope is empty by design. Do not approve pairs
+  to make a pipeline look complete.
+- `config/espn_statistics_canonical_scope.proposed.v1.json` is a proposal, not
+  an approval. `load_scope` rejects it.
+- Never write canonical rows from a zero-row or blocked collection report.
+- A zero-evaluable backtest universe is `BLOCKED_*`, not success.
+- DataSportsAPI is retired and `ENTITLEMENT_BLOCKED`. Cornerflick is held for
+  written permission. LiveScoreFootball is an ESPN mirror hold.
+- Preserve zero values. `str(value or "")` turns `0` into an empty string.
+
+## Verification entry points
+
+- `tests/test_espn_statistics_ingestion.py`
+- `tests/test_espn_match_statistics.py`
+- `tests/test_espn_match_summaries.py`
+- `tests/test_completeness.py`
+- `tests/test_backtest_universe.py`
+- `tests/test_quarantine_promotion.py`

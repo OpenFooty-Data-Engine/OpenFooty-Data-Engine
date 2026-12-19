@@ -639,7 +639,39 @@ def main() -> None:
     espn_stats_parser.add_argument("--artifact", required=True)
     espn_stats_parser.add_argument("--data-dir", default="data/processed")
     espn_stats_parser.add_argument("--output", default="data/processed")
+    espn_stats_parser.add_argument(
+        "--scope", default="config/espn_statistics_canonical_scope.v1.json"
+    )
+    espn_stats_parser.add_argument(
+        "--approval", default="config/espn_statistics_canonical_scope.approval.v1.json"
+    )
+    espn_stats_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+    )
+    espn_stats_parser.add_argument(
+        "--metric-registry", default="config/match_statistic_metrics.v1.json"
+    )
     espn_stats_parser.add_argument("--dry-run", action="store_true")
+
+    approve_scope_parser = subparsers.add_parser(
+        "approve-espn-statistics-scope",
+        help="Record an explicit owner approval for a non-empty ESPN statistics scope",
+    )
+    approve_scope_parser.add_argument(
+        "--scope", default="config/espn_statistics_canonical_scope.v1.json"
+    )
+    approve_scope_parser.add_argument(
+        "--approval", default="config/espn_statistics_canonical_scope.approval.v1.json"
+    )
+    approve_scope_parser.add_argument("--approver", required=True)
+    approve_scope_parser.add_argument("--approved-at-utc", default="")
+    approve_scope_parser.add_argument(
+        "--metric-registry", default="config/match_statistic_metrics.v1.json"
+    )
+    approve_scope_parser.add_argument(
+        "--target-competitions", default="config/target_competitions.toml"
+    )
 
     pitchapi_stats_parser = subparsers.add_parser(
         "ingest-pitchapi-statistics",
@@ -667,6 +699,21 @@ def main() -> None:
     completeness_parser.add_argument("--output", default="data/processed")
     completeness_parser.add_argument("--season", default="2026-27")
     completeness_parser.add_argument("--freshness-days", type=int, default=21)
+
+    backtest_universe_parser = subparsers.add_parser(
+        "backtest-universe",
+        help="Measure the leakage-safe backtest universe before building a corpus",
+    )
+    backtest_universe_parser.add_argument("--data-dir", default="data/processed")
+    backtest_universe_parser.add_argument("--output", default="diagnostics")
+    backtest_universe_parser.add_argument(
+        "--identity-registry",
+        default="data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+    )
+    backtest_universe_parser.add_argument(
+        "--target-competitions", default="config/target_competitions.toml"
+    )
+    backtest_universe_parser.add_argument("--min-history", type=int, default=10)
 
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
@@ -2164,18 +2211,47 @@ def main() -> None:
             "report": str(path),
             "summary": report["summary"],
         }, indent=2, sort_keys=True))
+    elif args.command == "approve-espn-statistics-scope":
+        from .espn_statistics_scope import build_approval, load_scope, write_approval
+
+        scope = load_scope(
+            args.scope,
+            metric_registry_path=args.metric_registry,
+            target_competitions_path=args.target_competitions,
+        )
+        approval = build_approval(
+            scope,
+            approver_id=args.approver,
+            approved_at_utc=args.approved_at_utc or None,
+        )
+        path = write_approval(approval, args.approval)
+        print(json.dumps({
+            "status": "APPROVAL_WRITTEN",
+            "approval": str(path),
+            "approval_id": approval["approval_id"],
+            "scope_sha256": approval["scope_sha256"],
+            "pair_count": len(approval["pairs"]),
+        }, indent=2, sort_keys=True))
     elif args.command == "ingest-espn-statistics":
         from .csv_store import CsvStore
         from .espn_statistics_ingestion import ingest_espn_statistics, write_report
 
         report = ingest_espn_statistics(
-            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+            CsvStore(args.data_dir),
+            args.artifact,
+            dry_run=args.dry_run,
+            scope_path=args.scope,
+            approval_path=args.approval,
+            identity_registry_path=args.identity_registry,
+            metric_registry_path=args.metric_registry,
         )
         path = write_report(report, args.output)
         print(json.dumps({
-            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "status": report["status"],
             "report": str(path),
             "rows_written": report["rows_written"],
+            "identity_unresolved": report["identity_unresolved_count"],
+            "scope_unresolved": report["scope_unresolved_count"],
             "unmatched": report["unmatched_count"],
             "ambiguous": report["ambiguous_count"],
             "conflicts": report["conflict_count"],
@@ -2233,6 +2309,22 @@ def main() -> None:
             "status": "REPORT_WRITTEN",
             "report": str(path),
             "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "backtest-universe":
+        from .backtest_universe import build_backtest_universe, write_report
+        from .csv_store import CsvStore
+
+        report = build_backtest_universe(
+            CsvStore(args.data_dir),
+            identity_registry_path=args.identity_registry,
+            target_competitions_path=args.target_competitions,
+            min_history_matches=args.min_history,
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "pilot": report["pilot"],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore

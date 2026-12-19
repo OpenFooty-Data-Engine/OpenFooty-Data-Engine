@@ -15,7 +15,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from ..source_control import require_source_operation, source_permission_snapshot
+from ..source_control import (
+    SourceControlError,
+    require_source_operation,
+    source_permission_snapshot,
+)
 
 SOURCE_ID = "espn"
 API_ROOT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
@@ -85,13 +89,25 @@ def event_key(fixture: dict[str, Any]) -> str:
 
 
 def select_completed_fixtures(
-    report: dict[str, Any], *, season_year: int = 2026
+    report: dict[str, Any],
+    *,
+    season_year: int | None = None,
+    season_years: set[int] | None = None,
 ) -> list[dict[str, Any]]:
     if report.get("source_id") != SOURCE_ID:
         raise ValueError("Fixture report is not from the ESPN source")
     fixtures = report.get("fixtures")
     if not isinstance(fixtures, list):
         raise ValueError("ESPN fixture report must contain fixtures[]")
+
+    if season_years is None:
+        if season_year is None:
+            season_year = 2026
+        season_years = {int(season_year)}
+    else:
+        season_years = {int(year) for year in season_years}
+    if not season_years:
+        raise ValueError("season_years must not be empty")
 
     selected: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -100,7 +116,7 @@ def select_completed_fixtures(
             raise ValueError("ESPN fixture row must be an object")
         if row.get("status") != "completed" or row.get("status_completed") is not True:
             continue
-        if row.get("season") is None or int(row["season"]) != season_year:
+        if row.get("season") is None or int(row["season"]) not in season_years:
             continue
         slug = str(row.get("competition_slug") or "")
         if slug not in QUALIFIED_LEAGUES:
@@ -115,12 +131,13 @@ def select_completed_fixtures(
             raise ValueError("Completed ESPN fixture is missing event/team identity")
         if home_id == away_id:
             raise ValueError(f"ESPN fixture {event_id} has identical home and away team IDs")
+        row_season_year = int(row["season"])
         fixture = {
             "source_id": SOURCE_ID,
             "source_event_id": event_id,
             "competition_slug": slug,
-            "season_year": season_year,
-            "season_label": f"{season_year}/{str(season_year + 1)[-2:]}",
+            "season_year": row_season_year,
+            "season_label": f"{row_season_year}/{str(row_season_year + 1)[-2:]}",
             "home_team_id": home_id,
             "home_team": home_name,
             "away_team_id": away_id,
@@ -182,6 +199,24 @@ def fetch_summary(
     raise RuntimeError(f"Unable to retrieve ESPN summary for {fixture['source_event_id']}")
 
 
+_FULL_MATCH_SCOPES = frozenset({
+    "all", "full", "full_match", "fullmatch", "match", "total",
+})
+
+
+def _statistic_scope(statistic: dict[str, Any]) -> str | None:
+    for key in ("period", "scope", "periodName", "period_name"):
+        value = statistic.get(key)
+        if value not in (None, ""):
+            return str(value).strip()
+    return None
+
+
+def _is_full_match_scope(value: str) -> bool:
+    normalized = value.strip().casefold().replace("-", "_").replace(" ", "_")
+    return normalized in _FULL_MATCH_SCOPES
+
+
 def build_observation(
     fixture: dict[str, Any],
     summary: dict[str, Any],
@@ -215,9 +250,14 @@ def build_observation(
 
         metrics: dict[str, float] = {}
         non_numeric_metrics: list[str] = []
+        non_full_match_scopes: list[str] = []
         for statistic in row.get("statistics") or []:
             name = str(statistic.get("name") or "")
             if not name:
+                continue
+            scope = _statistic_scope(statistic)
+            if scope is not None and not _is_full_match_scope(scope):
+                non_full_match_scopes.append(f"{name}:{scope}")
                 continue
             value = parse_numeric(statistic.get("displayValue"))
             if value is None:
@@ -234,6 +274,7 @@ def build_observation(
             "metric_count": len(metrics),
             "missing_core_metrics": missing_core,
             "non_numeric_metrics": sorted(non_numeric_metrics),
+            "non_full_match_metrics": sorted(non_full_match_scopes),
         }
 
     if set(teams) != {"home", "away"}:
@@ -242,7 +283,7 @@ def build_observation(
     team_stats_hash = canonical_sha256(ordered_teams)
 
     def parse_score(value: object) -> int | None:
-        raw = str(value or "").strip()
+        raw = "" if value is None else str(value).strip()
         return int(raw) if raw.isdigit() else None
 
     home_score_raw = fixture.get("home_score")
@@ -262,6 +303,9 @@ def build_observation(
     summary_url = (
         f"{API_ROOT}/{fixture['competition_slug']}/summary"
         f"?event={fixture['source_event_id']}"
+    )
+    non_full_match_metrics = sorted(
+        item for team in ordered_teams for item in team.get("non_full_match_metrics", [])
     )
     return {
         "schema_version": 1,
@@ -290,6 +334,8 @@ def build_observation(
         "source_response_sha256": sha256_bytes(raw_response),
         "team_stats_sha256": team_stats_hash,
         "parser_version": PARSER_VERSION,
+        "period_scope": "FULL_MATCH" if not non_full_match_metrics else "PERIOD_NOT_FULL_MATCH",
+        "non_full_match_metrics": non_full_match_metrics,
         "teams": ordered_teams,
         "team_stats_missing_core_metric_count": sum(
             len(team["missing_core_metrics"]) for team in ordered_teams
@@ -498,6 +544,7 @@ def collect_summaries(
     max_requests: int = MAX_REQUESTS_PER_RUN,
     recheck_days: int = 2,
     now: datetime | None = None,
+    season_years: set[int] | None = None,
     fetcher: Callable[[dict[str, Any]], tuple[dict[str, Any], bytes, str]] = fetch_summary,
     control_path: str | Path | None = None,
 ) -> dict[str, Any]:
@@ -505,13 +552,19 @@ def collect_summaries(
         raise ValueError(f"max_requests must be between 1 and {MAX_REQUESTS_PER_RUN}")
     if recheck_days < 0 or recheck_days > 7:
         raise ValueError("recheck_days must be between 0 and 7")
-    require_source_operation(SOURCE_ID, "quarantine_collection", path=control_path)
 
     now = now or utc_now()
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     now = now.astimezone(timezone.utc)
-    fixtures = select_completed_fixtures(fixture_report)
+    policy_error = ""
+    try:
+        require_source_operation(SOURCE_ID, "quarantine_collection", path=control_path)
+    except SourceControlError as exc:
+        policy_error = str(exc)
+    fixtures = [] if policy_error else select_completed_fixtures(
+        fixture_report, season_years=season_years
+    )
     archive = Path(archive_dir)
     archive.mkdir(parents=True, exist_ok=True)
     index = load_archive_index(archive)
@@ -538,6 +591,8 @@ def collect_summaries(
     counts = {"new": 0, "unchanged": 0, "revision": 0}
     errors: list[str] = []
     attempts = 0
+    successes = 0
+    rate_limited = False
     for fixture in selected:
         attempts += 1
         try:
@@ -547,17 +602,38 @@ def collect_summaries(
             )
             outcome = apply_observation(archive, index, fixture, observation)
             counts[outcome] += 1
+            successes += 1
         except Exception as exc:
             errors.append(
                 f"{fixture['competition_slug']} event {fixture['source_event_id']}: "
                 f"{type(exc).__name__}: {exc}"
             )
+            if isinstance(exc, urllib.error.HTTPError) and exc.code == 429:
+                rate_limited = True
+                break
 
     if attempts:
         index["updated_at_utc"] = iso_utc(now)
     index["metric_coverage_by_competition"] = rebuild_metric_coverage(archive, index)
     if attempts or index.get("metric_coverage_by_competition"):
         _write_json(archive / "archive_index.json", index)
+
+    if policy_error:
+        status = "BLOCKED_BY_POLICY"
+    elif not fixtures:
+        status = "NO_CANDIDATES"
+    elif not candidates:
+        status = "NO_STATISTICS"
+    elif rate_limited:
+        status = "RATE_LIMITED"
+    elif attempts and successes == 0:
+        status = "FAILED"
+    elif errors:
+        status = "PARTIAL"
+    elif counts["new"] + counts["revision"] == 0:
+        status = "NO_STATISTICS"
+    else:
+        status = "OBSERVED"
 
     report = {
         "schema_version": 1,
@@ -566,7 +642,9 @@ def collect_summaries(
         "source_id": SOURCE_ID,
         "fixture_window_start": fixture_report.get("window", {}).get("start_date"),
         "fixture_window_days": fixture_report.get("window", {}).get("days"),
+        "status": status,
         "completed_fixture_count": len(fixtures),
+        "season_years": sorted(season_years) if season_years else [2026],
         "already_archived_before_run_count": len(fixtures) - len(pending),
         "pending_before_run_count": len(pending),
         "recheck_candidates_count": len(rechecks),
@@ -581,11 +659,15 @@ def collect_summaries(
         "archive_revision_count": sum(len(items) for items in index["revisions"].values()),
         "metric_coverage_by_competition": index.get("metric_coverage_by_competition", {}),
         "errors": errors,
+        "successful_request_count": successes,
+        "failed_request_count": len(errors),
+        "rate_limited": rate_limited,
+        "policy_error": policy_error,
         "source_permissions": source_permission_snapshot(SOURCE_ID, path=control_path),
         "canonical_ingestion": False,
         "prediction_use": False,
         "training_use": False,
-        "overall_pass": not errors,
+        "overall_pass": status in {"OBSERVED", "PARTIAL"},
         "data_boundary": (
             "Private append-only team-level archive. No player names, player statistics, "
             "news text, leaders, odds, betting links, recaps or raw provider payloads."
@@ -609,6 +691,7 @@ def collect_summaries(
         f"- Deferred candidates: {report['deferred_candidate_count']}",
         f"- Archive observations: {report['archive_observation_count']}",
         f"- Archive revisions: {report['archive_revision_count']}",
+        f"- Status: {report['status']}",
         f"- Overall pass: {report['overall_pass']}",
         "",
         report["data_boundary"],
@@ -641,18 +724,29 @@ def main() -> int:
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_PER_RUN)
     parser.add_argument("--recheck-days", type=int, default=2)
     parser.add_argument(
+        "--season-years",
+        default="2025,2026",
+        help="Comma-separated in-scope season start years",
+    )
+    parser.add_argument(
         "--export-path",
         type=Path,
         help="Write ingestion-ready observations for every archived ESPN event",
     )
     args = parser.parse_args()
     fixture_report = json.loads(args.fixture_report.read_text(encoding="utf-8"))
+    season_years = {
+        int(item.strip())
+        for item in str(args.season_years).split(",")
+        if item.strip()
+    }
     report = collect_summaries(
         fixture_report,
         args.archive_dir,
         output_dir=args.output_dir,
         max_requests=args.max_requests,
         recheck_days=args.recheck_days,
+        season_years=season_years,
     )
     if args.export_path:
         export = export_observations(args.archive_dir, args.export_path)

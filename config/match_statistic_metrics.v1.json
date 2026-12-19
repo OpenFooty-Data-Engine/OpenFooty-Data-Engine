@@ -1,0 +1,29 @@
+{
+  "schema_version": "match-statistic-metrics-v1",
+  "description": "Canonical long-format match statistic names, units and provider aliases. A metric is published only when the provider actually returns it.",
+  "metrics": [
+    {"name": "shots", "unit": "count", "integer": true, "priority": 1, "aliases": ["totalShots"]},
+    {"name": "shots_on_target", "unit": "count", "integer": true, "priority": 1, "aliases": ["shotsOnTarget"]},
+    {"name": "possession_percent", "unit": "percent", "integer": false, "priority": 1, "aliases": ["possessionPct", "possession"]},
+    {"name": "corners", "unit": "count", "integer": true, "priority": 1, "aliases": ["wonCorners"]},
+    {"name": "fouls", "unit": "count", "integer": true, "priority": 1, "aliases": ["foulsCommitted"]},
+    {"name": "passes", "unit": "count", "integer": true, "priority": 2, "aliases": ["totalPasses"]},
+    {"name": "accurate_passes", "unit": "count", "integer": true, "priority": 2, "aliases": ["accuratePasses"]},
+    {"name": "shots_blocked", "unit": "count", "integer": true, "priority": 2, "aliases": ["blockedShots"]},
+    {"name": "offsides", "unit": "count", "integer": true, "priority": 2, "aliases": ["offsides"]},
+    {"name": "saves", "unit": "count", "integer": true, "priority": 2, "aliases": ["saves"]},
+    {"name": "yellow_cards", "unit": "count", "integer": true, "priority": 2, "aliases": ["yellowCards"]},
+    {"name": "red_cards", "unit": "count", "integer": true, "priority": 2, "aliases": ["redCards"]},
+    {"name": "crosses", "unit": "count", "integer": true, "priority": 3, "aliases": ["totalCrosses"]},
+    {"name": "accurate_crosses", "unit": "count", "integer": true, "priority": 3, "aliases": ["accurateCrosses"]},
+    {"name": "long_balls", "unit": "count", "integer": true, "priority": 3, "aliases": ["totalLongBalls"]},
+    {"name": "accurate_long_balls", "unit": "count", "integer": true, "priority": 3, "aliases": ["accurateLongBalls"]},
+    {"name": "tackles", "unit": "count", "integer": true, "priority": 3, "aliases": ["totalTackles"]},
+    {"name": "effective_tackles", "unit": "count", "integer": true, "priority": 3, "aliases": ["effectiveTackles"]},
+    {"name": "interceptions", "unit": "count", "integer": true, "priority": 3, "aliases": ["interceptions"]},
+    {"name": "clearances", "unit": "count", "integer": true, "priority": 3, "aliases": ["totalClearance"]},
+    {"name": "effective_clearances", "unit": "count", "integer": true, "priority": 3, "aliases": ["effectiveClearance"]},
+    {"name": "penalty_goals", "unit": "count", "integer": true, "priority": 3, "aliases": ["penaltyKickGoals"]},
+    {"name": "penalties_taken", "unit": "count", "integer": true, "priority": 3, "aliases": ["penaltyKickShots"]}
+  ]
+}

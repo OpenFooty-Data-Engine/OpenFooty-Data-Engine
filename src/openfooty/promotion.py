@@ -29,6 +29,7 @@ def validate_promotion_batch(
         "teams": ("team_id",),
         "fixtures": ("fixture_id",),
         "results": ("fixture_id",),
+        "match_statistics": ("fixture_id", "team_id", "statistic"),
     }
     for dataset, records in records_by_dataset.items():
         if dataset not in keys:
@@ -130,6 +131,7 @@ def promote_staged_observations(
         "teams": ("team_id",),
         "fixtures": ("fixture_id",),
         "results": ("fixture_id",),
+        "match_statistics": ("fixture_id", "team_id", "statistic"),
     }
     # Build complete replacement snapshots before opening the storage transaction.
     replacement_sets: dict[str, list[Mapping[str, Any]]] = {}

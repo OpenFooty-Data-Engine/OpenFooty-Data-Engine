@@ -55,11 +55,37 @@ FIELD_GROUPS: dict[str, tuple[str, ...]] = {
         "goals_against",
         "points",
     ),
+    # Long-format rows are measured by _statistics_cells, not by _field_cells.
+    "match_statistics": (
+        "shots",
+        "shots_on_target",
+        "possession_percent",
+        "corners",
+        "fouls",
+        "passes",
+        "accurate_passes",
+        "saves",
+        "yellow_cards",
+        "red_cards",
+    ),
+}
+
+STATISTIC_PRIORITY = {
+    "shots": 1,
+    "shots_on_target": 1,
+    "possession_percent": 1,
+    "corners": 1,
+    "fouls": 1,
+    "passes": 2,
+    "accurate_passes": 2,
+    "saves": 2,
+    "yellow_cards": 2,
+    "red_cards": 2,
 }
 
 
 def _clean(value: object) -> str:
-    return str(value or "").strip()
+    return "" if value is None else str(value).strip()
 
 
 def _is_current(value: object, aliases: set[str]) -> bool:
@@ -196,6 +222,8 @@ def _statistics_cells(
     *,
     now: datetime,
     freshness_days: int,
+    approved_pairs: set[tuple[str, str]] | None = None,
+    scope_status: str = "SCOPE_UNAVAILABLE",
 ) -> list[dict[str, Any]]:
     fixture_ids = {
         _clean(row.get("fixture_id")) for row in fixtures if _clean(row.get("fixture_id"))
@@ -204,11 +232,18 @@ def _statistics_cells(
     provenance_by_fixture: dict[str, int] = defaultdict(int)
     fresh_by_fixture: dict[str, int] = defaultdict(int)
     verified_by_fixture: dict[str, int] = defaultdict(int)
+    values_by_key: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    full_match_by_metric: dict[str, int] = defaultdict(int)
+    units: dict[str, str] = {}
     for row in statistics:
         fixture_id = _clean(row.get("fixture_id"))
         if fixture_id not in fixture_ids:
             continue
-        by_fixture[fixture_id].add(_clean(row.get("statistic")))
+        statistic = _clean(row.get("statistic"))
+        by_fixture[fixture_id].add(statistic)
+        values_by_key[(fixture_id, _clean(row.get("team_id")), statistic)].add(
+            _clean(row.get("value"))
+        )
         if _clean(row.get("source_url")):
             provenance_by_fixture[fixture_id] += 1
         age = _age_days(row.get("retrieved_at_utc"), now)
@@ -216,6 +251,10 @@ def _statistics_cells(
             fresh_by_fixture[fixture_id] += 1
         if _clean(row.get("record_hash")):
             verified_by_fixture[fixture_id] += 1
+        if _clean(row.get("parser_version")).startswith("espn-match-statistics-v2"):
+            full_match_by_metric[statistic] += 1
+        if statistic and _clean(row.get("unit")):
+            units.setdefault(statistic, _clean(row.get("unit")))
     statistic_names = sorted({name for names in by_fixture.values() for name in names if name})
     total = len(fixture_ids)
     covered = len(by_fixture)
@@ -237,6 +276,15 @@ def _statistics_cells(
     }]
     for name in statistic_names:
         present = sum(name in names for names in by_fixture.values())
+        conflicts = sum(
+            1 for (fixture_id, _team_id, statistic), values in values_by_key.items()
+            if statistic == name and fixture_id in fixture_ids and len(values) > 1
+        )
+        pair = (competition_id, name)
+        if approved_pairs is None:
+            qualification = scope_status
+        else:
+            qualification = "APPROVED" if pair in approved_pairs else "NOT_APPROVED"
         cells.append({
             "competition_id": competition_id,
             "dataset": "match_statistics",
@@ -256,6 +304,12 @@ def _statistics_cells(
                 1 for fixture_id, names in by_fixture.items()
                 if name in names and verified_by_fixture[fixture_id]
             ),
+            "priority": STATISTIC_PRIORITY.get(name),
+            "unit": units.get(name, ""),
+            "conflict_count": conflicts,
+            "full_match_confirmed": full_match_by_metric.get(name, 0),
+            "full_match_confirmation": "promotion_gate",
+            "qualification_status": qualification,
             "completeness": _ratio(present, total),
             "status": _status(present, total),
         })
@@ -314,6 +368,36 @@ def load_target_competition_ids(path: str | Path) -> list[str]:
     ]
 
 
+def load_target_competitions(path: str | Path) -> list[dict[str, Any]]:
+    import tomllib
+
+    payload = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+    return [dict(item) for item in payload.get("competitions", [])]
+
+
+def load_espn_qualified_competitions(
+    path: str | Path = "config/espn_qualified_competitions.v1.json",
+) -> list[dict[str, Any]]:
+    target = Path(path)
+    if not target.is_file():
+        return []
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    return [dict(item) for item in payload.get("competitions", [])]
+
+
+def _statistics_scope_snapshot() -> tuple[set[tuple[str, str]] | None, str]:
+    try:
+        from .espn_statistics_scope import load_scope
+
+        scope = load_scope()
+    except Exception:  # noqa: BLE001 - a missing scope is reported, never guessed
+        return None, "SCOPE_UNAVAILABLE"
+    return {
+        (_clean(pair.get("competition_id")), _clean(pair.get("metric")))
+        for pair in scope.get("pairs", [])
+    }, "SCOPE_EMPTY" if scope.get("is_empty") else "SCOPE_PRESENT"
+
+
 def build_field_completeness(
     store: CsvStore,
     *,
@@ -362,10 +446,13 @@ def build_field_completeness(
     }
     if not configured_seasons:
         configured_seasons = season_ids or {current_season}
+    approved_pairs, scope_status = _statistics_scope_snapshot()
     cells: list[dict[str, Any]] = []
     for competition_id in sorted(competition_ids):
         dataset_rows = grouped.get(competition_id, {})
         for dataset in FIELD_GROUPS:
+            if dataset == "match_statistics":
+                continue
             cells.extend(_field_cells(
                 competition_id,
                 dataset,
@@ -379,11 +466,45 @@ def build_field_completeness(
             statistics,
             now=now,
             freshness_days=freshness_days,
+            approved_pairs=approved_pairs,
+            scope_status=scope_status,
         ))
 
     provider_cells = _provider_cells(
         observations, now=now, freshness_days=freshness_days
     )
+    statistics_cells = [cell for cell in cells if cell["dataset"] == "match_statistics"]
+    statistics_fixture_cells = [
+        cell for cell in statistics_cells
+        if cell["field_name"] == "fixture_statistics_present"
+    ]
+    all_fixture_ids = {
+        _clean(row.get("fixture_id")) for row in fixtures if _clean(row.get("fixture_id"))
+    }
+    out_of_scope_statistics_rows = sum(
+        1 for row in statistics
+        if _clean(row.get("fixture_id")) not in all_fixture_ids
+    )
+    qualified = {
+        _clean(item.get("competition_id")): item
+        for item in load_espn_qualified_competitions()
+    }
+    target_rows = load_target_competitions("config/target_competitions.toml") if Path(
+        "config/target_competitions.toml"
+    ).exists() else []
+    qualification_matrix = []
+    for target in target_rows:
+        coverage_ids = [_clean(item) for item in target.get("coverage_ids") or []]
+        match = next((qualified[item] for item in coverage_ids if item in qualified), None)
+        if match is None and _clean(target.get("competition_id")) in qualified:
+            match = qualified[_clean(target.get("competition_id"))]
+        qualification_matrix.append({
+            "competition_id": _clean(target.get("competition_id")),
+            "coverage_ids": coverage_ids,
+            "espn_status": _clean((match or {}).get("status")) or "UNSUPPORTED_TARGET",
+            "espn_slug": _clean((match or {}).get("espn_slug")),
+            "evidence_refs": list((match or {}).get("evidence_refs") or []),
+        })
     status_counts = Counter(cell["status"] for cell in cells)
     present = sum(cell["present"] for cell in cells)
     denominator = sum(cell["rows"] for cell in cells)
@@ -426,6 +547,17 @@ def build_field_completeness(
             "measured_fields": denominator,
             "overall_completeness": _ratio(present, denominator),
             "provider_observation_cells": len(provider_cells),
+            "statistics_fixture_cells": len(statistics_fixture_cells),
+            "statistics_metric_cells": max(0, len(statistics_cells) - len(statistics_fixture_cells)),
+            "statistics_conflict_count": sum(
+                cell.get("conflict_count", 0) for cell in statistics_cells
+            ),
+            "statistics_full_match_confirmed_rows": sum(
+                cell.get("full_match_confirmed", 0) for cell in statistics_cells
+            ),
+            "statistics_out_of_scope_rows": out_of_scope_statistics_rows,
+            "statistics_scope_status": scope_status,
+            "statistics_approved_pairs": len(approved_pairs or set()),
             "note": (
                 "Completeness is measured from rows in this snapshot. It is not "
                 "official verification, provider coverage or prediction readiness."
@@ -433,6 +565,7 @@ def build_field_completeness(
         },
         "competition_field_matrix": cells,
         "provider_observation_matrix": provider_cells,
+        "espn_qualification_matrix": qualification_matrix,
         "gaps": gaps[:200],
     }
     payload["report_sha256"] = _sha256({
@@ -441,6 +574,7 @@ def build_field_completeness(
         "summary": payload["summary"],
         "competition_field_matrix": cells,
         "provider_observation_matrix": provider_cells,
+        "espn_qualification_matrix": qualification_matrix,
     })
     return payload
 

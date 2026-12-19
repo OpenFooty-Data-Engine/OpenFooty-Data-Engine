@@ -142,3 +142,49 @@ def test_statistics_freshness_and_provenance_are_measured_independently(tmp_path
     assert shots["present"] == 1
     assert shots["with_source_url"] == 1
     assert shots["fresh"] == 1
+
+
+def test_statistics_cells_report_priority_conflicts_and_scope(tmp_path):
+    store = CsvStore(tmp_path)
+    store.write("seasons", [{
+        **_prov(), "season_id": "eng-pl:2026-27", "competition_id": "eng-pl",
+        "season_name": "2026-27", "is_current": "true",
+    }])
+    store.write("fixtures", [{
+        **_prov(), "fixture_id": "f1", "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27", "home_team_id": "h", "away_team_id": "a",
+        "kickoff_date": "2026-12-20", "kickoff_time_local": "15:00",
+        "kickoff_timezone": "Europe/London", "status": "scheduled",
+        "venue": "Stadium", "round": "1",
+    }])
+    store.write("match_statistics", [
+        {**_prov(), "fixture_id": "f1", "team_id": "h", "statistic": "shots",
+         "value": "10", "unit": "count", "parser_version": "espn-match-statistics-v2"},
+        {**_prov(), "fixture_id": "f1", "team_id": "h", "statistic": "shots",
+         "value": "11", "unit": "count", "parser_version": "espn-match-statistics-v2"},
+    ])
+    report = build_field_completeness(
+        store, generated_at_utc="2026-11-21T00:00:00Z", target_competitions=["eng-pl"],
+    )
+    cells = {
+        (cell["dataset"], cell["field_name"]): cell
+        for cell in report["competition_field_matrix"]
+        if cell["competition_id"] == "eng-pl"
+    }
+    shots = cells[("match_statistics", "shots")]
+    assert shots["priority"] == 1
+    assert shots["unit"] == "count"
+    assert shots["conflict_count"] == 0
+    assert shots["full_match_confirmed"] == 1
+    assert shots["qualification_status"] in {"NOT_APPROVED", "SCOPE_EMPTY"}
+    assert report["summary"]["statistics_scope_status"] == "SCOPE_EMPTY"
+    assert report["summary"]["statistics_conflict_count"] == 0
+
+
+def test_espn_qualification_matrix_marks_bundesliga_and_unsupported_targets():
+    from openfooty.completeness import load_espn_qualified_competitions
+
+    qualified = {row["competition_id"] for row in load_espn_qualified_competitions()}
+    assert "de-bundesliga" in qualified
+    assert "eng-pl" in qualified
+    assert "esp-la-liga" not in qualified

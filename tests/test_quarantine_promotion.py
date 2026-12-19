@@ -315,3 +315,32 @@ def test_promotion_creates_schema_only_results_and_statistics_inputs(tmp_path):
             reader = csv.DictReader(handle)
             assert reader.fieldnames == list(SCHEMAS[dataset])
             assert list(reader) == []
+
+
+def test_match_statistics_promotion_uses_fixture_team_metric_key(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    record = {
+        "fixture_id": "f1",
+        "team_id": "t1",
+        "statistic": "shots",
+        "value": "10",
+        "unit": "count",
+        "source_id": "openfootball_football_json",
+        "source_url": "https://example.test/stats",
+        "retrieved_at_utc": "2026-12-19T00:00:00Z",
+        "parser_version": "1",
+        "source_record_id": "f1:t1:shots",
+        "record_hash": "a" * 64,
+    }
+    decision = validate_promotion_batch(
+        {"match_statistics": [record]},
+        {"match_statistics": []},
+        control_path=str(controls),
+    )
+    assert decision["promotion_authorized"] is True
+    with pytest.raises(PromotionError, match="refusing overwrite"):
+        validate_promotion_batch(
+            {"match_statistics": [record]},
+            {"match_statistics": [{**record, "value": "9"}]},
+            control_path=str(controls),
+        )

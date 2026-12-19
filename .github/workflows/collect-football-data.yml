@@ -383,13 +383,22 @@ jobs:
           if paths:
               report = json.loads(open(paths[-1]).read())
               print("### ESPN canonical statistics")
+              print(f"- Status: {report['status']}")
               print(f"- Export observations: {report['export_observation_count']}")
+              print(f"- Normalised rows: {report['normalised_row_count']}")
               print(f"- Matched observations: {report['matched_observation_count']}")
               print(f"- Rows written: {report['rows_written']}")
+              print(f"- Identity unresolved: {report['identity_unresolved_count']}")
+              print(f"- Scope unresolved: {report['scope_unresolved_count']}")
               print(f"- Unmatched: {report['unmatched_count']}")
               print(f"- Ambiguous: {report['ambiguous_count']}")
               print(f"- Score conflicts: {report['score_conflict_count']}")
               print(f"- Statistic conflicts: {report['conflict_count']}")
+              if report["normalised_row_count"] > 0 and report["status"] == "BLOCKED_SCOPE":
+                  raise SystemExit(
+                      "ESPN statistics are blocked by an empty or unapproved canonical scope; "
+                      "no canonical statistics were written."
+                  )
           PY
       - name: Download latest PitchAPI statistics export
         id: pitchapi_artifact

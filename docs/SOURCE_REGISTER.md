@@ -229,7 +229,9 @@ These eight checks verify only final scores for the listed matches; they do not 
 
 ## Match-statistics milestone status
 
-No eligible, provider-cleared website source for broad current top-league match statistics has been verified yet. Keep `match_statistics.csv` empty rather than substituting restricted aggregations, undocumented endpoints, or estimated values. Continue source discovery under the same access, rights, provenance, and no-evasion rules.
+No eligible, provider-cleared website source for broad current top-league match statistics has been verified yet. The earlier instruction to keep `match_statistics.csv` empty is superseded by the scoped ESPN policy recorded in `docs/verification/ESPN_CANONICAL_STATISTICS_POLICY_2026-12-19.md`.
+
+ESPN is an undocumented endpoint. Canonical promotion is limited to explicitly approved `(competition, metric)` pairs in `config/espn_statistics_canonical_scope.v1.json`, full-match records only, with exact canonical identity, provenance, revision history and typed validation. The scope file ships empty and fails closed. DataSportsAPI is retired from active collection and remains historical evidence only. Continue source discovery under the same access, rights, provenance and no-evasion rules.
 
 ## Promotion criteria
 
