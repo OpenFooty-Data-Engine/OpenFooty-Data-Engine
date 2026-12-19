@@ -9,13 +9,13 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 from urllib.request import Request, urlopen
 
-from .adapters.espn import _status, _utc_timestamp, normalize_event
+from .adapters.espn import normalize_event
 from .adapters.espn_summaries import (
     apply_observation,
     build_observation,
@@ -218,7 +218,7 @@ def build_backfill_candidates(
             league_slug = next(
                 (
                     slug for slug in BACKFILL_LEAGUES
-                    if f"scoreboard_" in str(cached["cache_path"])
+                    if "scoreboard_" in str(cached["cache_path"])
                     and str(cached["cache_path"]).endswith(f"_{slug.replace('.', '_')}.json")
                 ),
                 "",

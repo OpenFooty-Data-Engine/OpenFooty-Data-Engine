@@ -1,8 +1,6 @@
 import json
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
-import pytest
 
 from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,

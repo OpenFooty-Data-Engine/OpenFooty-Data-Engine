@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections import Counter
-from pathlib import Path
 
 from openfooty.source_capability_reconciliation import reconcile_matrix
 

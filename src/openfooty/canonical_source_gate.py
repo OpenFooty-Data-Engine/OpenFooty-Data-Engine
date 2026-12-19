@@ -6,7 +6,6 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Mapping
 
-from .data_pipeline_consistency import canonical_counts
 
 GATE_VERSION = "canonical-source-gate-v1"
 
