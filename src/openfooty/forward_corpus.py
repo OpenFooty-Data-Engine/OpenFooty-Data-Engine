@@ -22,8 +22,8 @@ FORWARD_CORPUS_VERSION = "openfooty-forward-corpus-v1"
 FIXTURE_IDENTITY_REGISTRY_VERSION = "openfooty-fixture-identity-registry-v1"
 SCHEDULE_EVIDENCE_REGISTRY_VERSION = "openfooty-fixture-schedule-evidence-v2"
 MINIMUM_HISTORY = 10
-UNAVAILABLE_STATUSES = frozenset(
-    {"postponed", "cancelled", "canceled", "abandoned", "suspended", "delayed"}
+EXCLUDED_STATUSES = frozenset(
+    {"completed", "postponed", "cancelled", "canceled", "abandoned", "suspended", "delayed"}
 )
 READY_PACKAGE_STATES = frozenset({"FULL", "LIMITED"})
 
@@ -209,6 +209,7 @@ def build_forward_corpus(
     )
 
     candidates: list[dict[str, Any]] = []
+    excluded_by_status: Counter[str] = Counter()
     for fixture in fixtures:
         source_date = _text(fixture.get("kickoff_date"))[:10]
         try:
@@ -216,6 +217,10 @@ def build_forward_corpus(
         except ValueError:
             date_in_window = False
         if not date_in_window:
+            continue
+        status = _text(fixture.get("status")).casefold()
+        if status in EXCLUDED_STATUSES:
+            excluded_by_status[status or "unknown"] += 1
             continue
         kickoff, kickoff_error = _kickoff_utc(fixture)
         kickoff_at = _utc(kickoff) if kickoff else None
@@ -239,9 +244,7 @@ def build_forward_corpus(
         season_id = _text(fixture.get("season_id"))
         status = _text(fixture.get("status")).casefold()
         block_reasons: list[str] = []
-        if status in UNAVAILABLE_STATUSES:
-            block_reasons.append(f"LIFECYCLE_NOT_ELIGIBLE:{status}")
-        elif status != "scheduled":
+        if status != "scheduled":
             block_reasons.append(f"LIFECYCLE_NOT_ELIGIBLE:{status or 'unknown'}")
         if item["kickoff_error"] or not item["kickoff_utc"]:
             block_reasons.append(f"KICKOFF_UNRESOLVED:{item['kickoff_error'] or 'missing'}")
@@ -317,7 +320,9 @@ def build_forward_corpus(
         if record["readiness_status"] in READY_PACKAGE_STATES and not record["block_reasons"]
     )
     blocked_count = len(records) - ready_count
-    if not records:
+    if not records and excluded_by_status:
+        status = "NO_FORWARD_CANDIDATES"
+    elif not records:
         status = "NO_FIXTURES_IN_HORIZON"
     elif ready_count == 0:
         status = "BLOCKED"
@@ -337,7 +342,9 @@ def build_forward_corpus(
             "end_utc_inclusive": _stamp(window_end),
             "horizon_days": horizon_days,
         },
-        "fixtures_in_horizon": len(records),
+        "fixtures_in_horizon": len(records) + sum(excluded_by_status.values()),
+        "forward_candidates": len(records),
+        "excluded_by_status": dict(sorted(excluded_by_status.items())),
         "ready_packages": ready_count,
         "blocked_packages": blocked_count,
         "block_reason_counts": dict(sorted(block_reason_counts.items())),
@@ -399,6 +406,8 @@ def render_forward_markdown(report: Mapping[str, Any]) -> str:
         f"- Run date: `{report['run_date_utc']}`",
         f"- Window: `{report['window']['start_utc_exclusive']}` to `{report['window']['end_utc_inclusive']}`",
         f"- Fixtures in horizon: {report['fixtures_in_horizon']}",
+        f"- Forward candidates: {report['forward_candidates']}",
+        f"- Excluded by status: {report['excluded_by_status']}",
         f"- Ready packages: {report['ready_packages']}",
         f"- Blocked packages: {report['blocked_packages']}",
         "",

@@ -3,9 +3,9 @@
 ## Result
 
 The readiness report is published at
-`diagnostics/prediction_readiness_4ec5d61ee5926f31.json`.
+`diagnostics/prediction_readiness_52cd210ee681b149.json`.
 
-- Report SHA-256: `4ec5d61ee5926f31467305993a2767324ab014318d14ca5e83dc2c9eb37ca309`
+- Report SHA-256: `52cd210ee681b149bab9add1402a292a6a8eb34bb144fb8e73e02dd00628d770`
 - Backtest competition: `de-bundesliga`
 - Forward competitions: Bundesliga, Championship, Premier League, La Liga,
   Serie A, Serie B, Eredivisie, Primeira Liga and Conference League
@@ -22,16 +22,20 @@ The readiness report is published at
 | Measure | Result |
 |---|---:|
 | Fixtures in horizon | 97 |
+| Forward candidates | 79 |
 | Ready packages | 0 |
-| Blocked packages | 97 |
+| Blocked packages | 79 |
 
 Every forward fixture is blocked. The main reasons are:
 
-- canonical fixture identities are unresolved for all 97;
-- schedule evidence is unconfirmed for all 97;
-- 89 fail the ten-match history minimum;
-- 18 are already completed and 2 have an unknown lifecycle;
-- 16 have a team-name ambiguity.
+- canonical fixture identities are unresolved for all 79;
+- schedule evidence is unconfirmed for all 79;
+- 73 fail the ten-match history minimum;
+- 2 have an unknown lifecycle;
+- 1 has a team-name ambiguity.
+
+Eighteen already-completed fixtures in the source-date window are counted as
+excluded by status, not as forward candidates.
 
 ## Gaps
 

@@ -89,9 +89,10 @@
 - A fixture is ready only when lifecycle, fixture identity, schedule evidence,
   ten-match history and package readiness all pass. Every other fixture carries
   an explicit block reason.
-- The 2026-12-16 run has 97 fixtures in the horizon, zero ready packages and 97
-  blocked fixtures. The decisive missing evidence is a canonical fixture
-  identity registry and a schedule-evidence registry.
+- The 2026-12-16 run has 97 fixtures in the source-date window, 79 forward
+  candidates, zero ready packages and 79 blocked fixtures. Eighteen completed
+  fixtures are counted as excluded by status. The decisive missing evidence is
+  a canonical fixture identity registry and a schedule-evidence registry.
 - No provider request, canonical write, model prediction or package overwrite
   occurs.
 

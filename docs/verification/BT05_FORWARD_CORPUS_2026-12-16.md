@@ -7,29 +7,32 @@ The seven-day forward corpus is frozen for the run date `2026-12-16`.
 | Measure | Result |
 |---|---:|
 | Fixtures in horizon | 97 |
+| Forward candidates | 79 |
+| Excluded as already completed | 18 |
 | Ready packages | 0 |
-| Blocked fixtures | 97 |
+| Blocked fixtures | 79 |
 | Provider requests | 0 |
 | Canonical writes | 0 |
 | Model predictions | 0 |
 
-- Manifest: `diagnostics/forward_corpus_2026-12-16_d3f3ca23bc06d753.json`
-- Manifest SHA-256: `d3f3ca23bc06d7531704f7c63a7cf589b587d1b0bbf1ee85f12f23745dec6890`
+- Manifest: `diagnostics/forward_corpus_2026-12-16_15f137709ae106a0.json`
+- Manifest SHA-256: `15f137709ae106a0776a27016128727864d2e63d8e3fd1f9e4198038f2a340ad`
 - Window: `2026-12-16T08:00:00Z` to `2026-12-23T08:00:00Z`
 - Per-fixture frozen records: `diagnostics/forward_corpus/2026-12-16/`
 
-No fixture was marked ready merely because a fixture row exists.
+No fixture was marked ready merely because a fixture row exists. Eighteen
+fixtures in the source-date window were already completed; they are counted as
+excluded by status, not as forward candidates.
 
 ## Block reasons
 
 | Reason | Count |
 |---|---:|
-| `FIXTURE_IDENTITY_UNRESOLVED` | 97 |
-| `SCHEDULE_UNCONFIRMED` | 97 |
-| `INSUFFICIENT_HISTORY` | 89 |
-| `LIFECYCLE_NOT_ELIGIBLE:completed` | 18 |
+| `FIXTURE_IDENTITY_UNRESOLVED` | 79 |
+| `SCHEDULE_UNCONFIRMED` | 79 |
+| `INSUFFICIENT_HISTORY` | 73 |
 | `LIFECYCLE_NOT_ELIGIBLE:unknown` | 2 |
-| `TEAM_NAME_NOT_UNIQUE` | 16 |
+| `TEAM_NAME_NOT_UNIQUE` | 1 |
 
 The two decisive gaps are:
 
