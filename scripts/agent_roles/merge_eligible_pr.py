@@ -37,7 +37,9 @@ def parse_packet(body,number,sha):
     need("Status: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed" in body,"Evidence packet not READY")
     need("PR: #"+str(number) in body and "Exact head SHA: "+sha in body,"Evidence packet identity mismatch")
     need("Auditor workflow: success" in body and "Check status: passed" in body,"Evidence packet reports failed/incomplete checks")
-    m=re.search(r"(?ms)^Changed files\s*\n(.*?)(?=^Check runs\s*$)",body)
+    # Capture only the contiguous bullet block; later packet sections such as
+    # Reconnaissance also use bullets and must not be counted as changed files.
+    m=re.search(r"(?ms)^Changed files[ \t]*\n((?:^- [^\n]*\n?)+)",body)
     need(m is not None,"Changed-file evidence missing")
     files=tuple(re.findall(r"(?m)^- (.+?)\s*$",m.group(1)))
     need(bool(files) and len(files)==len(set(files)),"Changed-file evidence empty/duplicated")
@@ -154,6 +156,11 @@ class GateTests(unittest.TestCase):
     BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
       "PR: #752\nExact head SHA: "+SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\nCheck runs\n- Python: success\n")
     def test_valid_packet(self): self.assertEqual(parse_packet(self.BODY,752,self.SHA),("a.py","b.yml"))
+    def test_reconnaissance_section_is_not_changed_files(self):
+        body=("<!-- openfooty-evidence:"+self.SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
+          "PR: #752\nExact head SHA: "+self.SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\n\n"
+          "Reconnaissance\n- Scan ID: abc123\n- Files inventoried: 1634\n- Agent instruction files: AGENTS.md\n\nCheck runs\n- Python: success\n")
+        self.assertEqual(parse_packet(body,752,self.SHA),("a.py","b.yml"))
     def test_stale_or_missing_packet(self):
         with self.assertRaises(GateError): parse_packet(self.BODY.replace(self.SHA,"b"*40),752,self.SHA)
         with self.assertRaises(GateError): parse_packet(self.BODY.replace("READY FOR AUTOMATIC MERGE","NOT READY"),752,self.SHA)
