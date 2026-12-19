@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "source_id": "cornerflick",
+  "aliases": [
+    {
+      "source_team": "Inter",
+      "canonical_team_name": "FC Internazionale Milano",
+      "competition_id": "it-serie-a",
+      "reason": "Inter is the common short name for FC Internazionale Milano."
+    },
+    {
+      "source_team": "Milan",
+      "canonical_team_name": "AC Milan",
+      "competition_id": "it-serie-a",
+      "reason": "Milan is the common short name for AC Milan."
+    },
+    {
+      "source_team": "Bayern",
+      "canonical_team_name": "FC Bayern München",
+      "competition_id": "de-bundesliga",
+      "reason": "Bayern is the common short name for FC Bayern München."
+    },
+    {
+      "source_team": "Leverkusen",
+      "canonical_team_name": "Bayer 04 Leverkusen",
+      "competition_id": "de-bundesliga",
+      "reason": "Leverkusen is the common short name for Bayer 04 Leverkusen."
+    },
+    {
+      "source_team": "Gladbach",
+      "canonical_team_name": "Borussia Mönchengladbach",
+      "competition_id": "de-bundesliga",
+      "reason": "Gladbach is the common short name for Borussia Mönchengladbach."
+    },
+    {
+      "source_team": "Dortmund",
+      "canonical_team_name": "Borussia Dortmund",
+      "competition_id": "de-bundesliga",
+      "reason": "Dortmund is the common short name for Borussia Dortmund."
+    },
+    {
+      "source_team": "Frankfurt",
+      "canonical_team_name": "Eintracht Frankfurt",
+      "competition_id": "de-bundesliga",
+      "reason": "Frankfurt is the common short name for Eintracht Frankfurt."
+    },
+    {
+      "source_team": "Stuttgart",
+      "canonical_team_name": "VfB Stuttgart",
+      "competition_id": "de-bundesliga",
+      "reason": "Stuttgart is the common short name for VfB Stuttgart."
+    },
+    {
+      "source_team": "Napoli",
+      "canonical_team_name": "SSC Napoli",
+      "competition_id": "it-serie-a",
+      "reason": "Napoli is the common short name for SSC Napoli."
+    },
+    {
+      "source_team": "Roma",
+      "canonical_team_name": "AS Roma",
+      "competition_id": "it-serie-a",
+      "reason": "Roma is the common short name for AS Roma."
+    },
+    {
+      "source_team": "Lazio",
+      "canonical_team_name": "SS Lazio",
+      "competition_id": "it-serie-a",
+      "reason": "Lazio is the common short name for SS Lazio."
+    },
+    {
+      "source_team": "Juventus",
+      "canonical_team_name": "Juventus FC",
+      "competition_id": "it-serie-a",
+      "reason": "Juventus is the common short name for Juventus FC."
+    },
+    {
+      "source_team": "Atalanta",
+      "canonical_team_name": "Atalanta BC",
+      "competition_id": "it-serie-a",
+      "reason": "Atalanta is the common short name for Atalanta BC."
+    },
+    {
+      "source_team": "Fiorentina",
+      "canonical_team_name": "ACF Fiorentina",
+      "competition_id": "it-serie-a",
+      "reason": "Fiorentina is the common short name for ACF Fiorentina."
+    },
+    {
+      "source_team": "Bologna",
+      "canonical_team_name": "Bologna FC 1909",
+      "competition_id": "it-serie-a",
+      "reason": "Bologna is the common short name for Bologna FC 1909."
+    },
+    {
+      "source_team": "Torino",
+      "canonical_team_name": "Torino FC",
+      "competition_id": "it-serie-a",
+      "reason": "Torino is the common short name for Torino FC."
+    },
+    {
+      "source_team": "Udinese",
+      "canonical_team_name": "Udinese Calcio",
+      "competition_id": "it-serie-a",
+      "reason": "Udinese is the common short name for Udinese Calcio."
+    },
+    {
+      "source_team": "Genoa",
+      "canonical_team_name": "Genoa CFC",
+      "competition_id": "it-serie-a",
+      "reason": "Genoa is the common short name for Genoa CFC."
+    },
+    {
+      "source_team": "Cagliari",
+      "canonical_team_name": "Cagliari Calcio",
+      "competition_id": "it-serie-a",
+      "reason": "Cagliari is the common short name for Cagliari Calcio."
+    },
+    {
+      "source_team": "Parma",
+      "canonical_team_name": "Parma Calcio 1913",
+      "competition_id": "it-serie-a",
+      "reason": "Parma is the common short name for Parma Calcio 1913."
+    },
+    {
+      "source_team": "Como",
+      "canonical_team_name": "Como 1907",
+      "competition_id": "it-serie-a",
+      "reason": "Como is the common short name for Como 1907."
+    },
+    {
+      "source_team": "Venezia",
+      "canonical_team_name": "Venezia FC",
+      "competition_id": "it-serie-a",
+      "reason": "Venezia is the common short name for Venezia FC."
+    },
+    {
+      "source_team": "Monza",
+      "canonical_team_name": "AC Monza",
+      "competition_id": "it-serie-a",
+      "reason": "Monza is the common short name for AC Monza."
+    },
+    {
+      "source_team": "Sassuolo",
+      "canonical_team_name": "US Sassuolo Calcio",
+      "competition_id": "it-serie-a",
+      "reason": "Sassuolo is the common short name for US Sassuolo Calcio."
+    },
+    {
+      "source_team": "West Brom",
+      "canonical_team_name": "West Bromwich Albion FC",
+      "competition_id": "eng-championship",
+      "reason": "West Brom is the common short name for West Bromwich Albion FC."
+    },
+    {
+      "source_team": "Wolves",
+      "canonical_team_name": "Wolverhampton Wanderers FC",
+      "competition_id": "eng-championship",
+      "reason": "Wolves is the common short name for Wolverhampton Wanderers FC."
+    },
+    {
+      "source_team": "PSG",
+      "canonical_team_name": "Paris Saint-Germain FC",
+      "competition_id": "fr-ligue-1",
+      "reason": "PSG is the common short name for Paris Saint-Germain FC."
+    },
+    {
+      "source_team": "Marseille",
+      "canonical_team_name": "Olympique de Marseille",
+      "competition_id": "fr-ligue-1",
+      "reason": "Marseille is the common short name for Olympique de Marseille."
+    },
+    {
+      "source_team": "Lyon",
+      "canonical_team_name": "Olympique Lyonnais",
+      "competition_id": "fr-ligue-1",
+      "reason": "Lyon is the common short name for Olympique Lyonnais."
+    },
+    {
+      "source_team": "Lille",
+      "canonical_team_name": "Lille OSC",
+      "competition_id": "fr-ligue-1",
+      "reason": "Lille is the common short name for Lille OSC."
+    },
+    {
+      "source_team": "Monaco",
+      "canonical_team_name": "AS Monaco FC",
+      "competition_id": "fr-ligue-1",
+      "reason": "Monaco is the common short name for AS Monaco FC."
+    },
+    {
+      "source_team": "Nice",
+      "canonical_team_name": "OGC Nice",
+      "competition_id": "fr-ligue-1",
+      "reason": "Nice is the common short name for OGC Nice."
+    },
+    {
+      "source_team": "Lens",
+      "canonical_team_name": "Racing Club de Lens",
+      "competition_id": "fr-ligue-1",
+      "reason": "Lens is the common short name for Racing Club de Lens."
+    },
+    {
+      "source_team": "Rennes",
+      "canonical_team_name": "Stade Rennais FC 1901",
+      "competition_id": "fr-ligue-1",
+      "reason": "Rennes is the common short name for Stade Rennais FC 1901."
+    },
+    {
+      "source_team": "Benfica",
+      "canonical_team_name": "Sport Lisboa e Benfica",
+      "competition_id": "pt-primeira-liga",
+      "reason": "Benfica is the common short name for Sport Lisboa e Benfica."
+    },
+    {
+      "source_team": "Sporting",
+      "canonical_team_name": "Sporting Clube de Portugal",
+      "competition_id": "pt-primeira-liga",
+      "reason": "Sporting is the common short name for Sporting Clube de Portugal."
+    },
+    {
+      "source_team": "Braga",
+      "canonical_team_name": "Sporting Clube de Braga",
+      "competition_id": "pt-primeira-liga",
+      "reason": "Braga is the common short name for Sporting Clube de Braga."
+    },
+    {
+      "source_team": "Porto",
+      "canonical_team_name": "FC Porto",
+      "competition_id": "pt-primeira-liga",
+      "reason": "Porto is the common short name for FC Porto."
+    },
+    {
+      "source_team": "Ajax",
+      "canonical_team_name": "AFC Ajax",
+      "competition_id": "nl-eredivisie",
+      "reason": "Ajax is the common short name for AFC Ajax."
+    },
+    {
+      "source_team": "Feyenoord",
+      "canonical_team_name": "Feyenoord Rotterdam",
+      "competition_id": "nl-eredivisie",
+      "reason": "Feyenoord is the common short name for Feyenoord Rotterdam."
+    },
+    {
+      "source_team": "Twente",
+      "canonical_team_name": "FC Twente '65",
+      "competition_id": "nl-eredivisie",
+      "reason": "Twente is the common short name for FC Twente '65."
+    },
+    {
+      "source_team": "Utrecht",
+      "canonical_team_name": "FC Utrecht",
+      "competition_id": "nl-eredivisie",
+      "reason": "Utrecht is the common short name for FC Utrecht."
+    },
+    {
+      "source_team": "Heerenveen",
+      "canonical_team_name": "SC Heerenveen",
+      "competition_id": "nl-eredivisie",
+      "reason": "Heerenveen is the common short name for SC Heerenveen."
+    },
+    {
+      "source_team": "Telstar",
+      "canonical_team_name": "Telstar 1963",
+      "competition_id": "nl-eredivisie",
+      "reason": "Telstar is the common short name for Telstar 1963."
+    },
+    {
+      "source_team": "Willem II",
+      "canonical_team_name": "Willem II Tilburg",
+      "competition_id": "nl-eredivisie",
+      "reason": "Willem II is the common short name for Willem II Tilburg."
+    },
+    {
+      "source_team": "Sheffield Utd",
+      "canonical_team_name": "Sheffield United FC",
+      "competition_id": "eng-championship",
+      "reason": "Sheffield Utd is the common short name for Sheffield United FC."
+    },
+    {
+      "source_team": "Tottenham",
+      "canonical_team_name": "Tottenham Hotspur FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Tottenham is the common short name for Tottenham Hotspur FC."
+    },
+    {
+      "source_team": "Man Utd",
+      "canonical_team_name": "Manchester United FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Man Utd is the common short name for Manchester United FC."
+    },
+    {
+      "source_team": "Man City",
+      "canonical_team_name": "Manchester City FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Man City is the common short name for Manchester City FC."
+    },
+    {
+      "source_team": "Newcastle",
+      "canonical_team_name": "Newcastle United FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Newcastle is the common short name for Newcastle United FC."
+    },
+    {
+      "source_team": "Brighton",
+      "canonical_team_name": "Brighton & Hove Albion FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Brighton is the common short name for Brighton & Hove Albion FC."
+    },
+    {
+      "source_team": "West Ham",
+      "canonical_team_name": "West Ham United FC",
+      "competition_id": "eng-premier-league",
+      "reason": "West Ham is the common short name for West Ham United FC."
+    },
+    {
+      "source_team": "Nott'm Forest",
+      "canonical_team_name": "Nottingham Forest FC",
+      "competition_id": "eng-premier-league",
+      "reason": "Nott'm Forest is the common short name for Nottingham Forest FC."
+    },
+    {
+      "source_team": "Sheffield Wednesday",
+      "canonical_team_name": "Sheffield Wednesday FC",
+      "competition_id": "eng-championship",
+      "reason": "Sheffield Wednesday is the common short name for Sheffield Wednesday FC."
+    }
+  ]
+}

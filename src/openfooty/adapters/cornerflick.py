@@ -22,13 +22,30 @@ from ..source_control import require_source_operation, source_permission_snapsho
 
 SOURCE_ID = "cornerflick"
 BASE_URL = "https://cornerflick.com"
+CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "cornerflick_competitions.json"
 USER_AGENT = "OpenFooty-Data-Engine/1.0 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 DEFAULT_COMPETITIONS = (
     "premier-league", "la-liga", "serie-a", "bundesliga", "ligue-1",
     "championship", "primeira-liga", "eredivisie", "champions-league",
 )
 TIMEOUT_SECONDS = 30
-PARSER_VERSION = "cornerflick-live-v1"
+PARSER_VERSION = "cornerflick-live-v2"
+EXPORT_NAME = "cornerflick_statistics.json"
+
+METRIC_MAP = {
+    "possession": "ballPossession",
+    "shots": "totalShotsOnGoal",
+    "shots on target": "shotsOnGoal",
+    "expected goals": "expectedGoals",
+    "xg": "expectedGoals",
+    "corners": "cornerKicks",
+    "offsides": "offsides",
+    "saves": "saves",
+    "passes": "passes",
+    "fouls": "fouls",
+    "yellow cards": "yellowCards",
+    "red cards": "redCards",
+}
 
 
 def _utc_now() -> str:
@@ -54,24 +71,43 @@ def _fetch(url: str, *, opener=urllib.request.urlopen) -> tuple[bytes, str]:
         return response.read(), _utc_now()
 
 
-def _match_urls(index_bytes: bytes) -> list[str]:
+def _match_page_url(value: object) -> str:
+    url = str(value or "").strip()
+    if url.endswith("/data.json"):
+        url = url[: -len("/data.json")]
+    if re.match(r"^https://cornerflick\.com/football/[^/]+/matches/[^/]+$", url):
+        return url
+    return ""
+
+
+def _season_rows(index_bytes: bytes) -> list[dict[str, str]]:
     text = index_bytes.decode("utf-8-sig")
-    rows = csv.DictReader(text.splitlines())
-    urls: list[str] = []
+    rows: list[dict[str, str]] = []
     seen: set[str] = set()
-    for row in rows:
-        for value in row.values():
-            if not value:
-                continue
-            for match in re.findall(
-                r"https?://cornerflick\.com/football/[^\s,\"']+/matches/[^\s,\"']+",
-                str(value),
-            ):
-                clean_url = match.rstrip(").]")
-                if clean_url not in seen:
-                    seen.add(clean_url)
-                    urls.append(clean_url)
-    return urls
+    for row in csv.DictReader(text.splitlines()):
+        match_url = _match_page_url(
+            row.get("url") or row.get("dataset_url") or row.get("match_url")
+        )
+        if not match_url or match_url in seen:
+            continue
+        seen.add(match_url)
+        rows.append({
+            "source_record_id": str(row.get("id") or match_url.rsplit("/", 1)[-1]).strip(),
+            "match_url": match_url,
+            "kickoff_at": str(row.get("kickoff_at") or "").strip(),
+            "home_team": str(row.get("home_team") or "").strip(),
+            "away_team": str(row.get("away_team") or "").strip(),
+            "home_score": str(row.get("home_score") or "").strip(),
+            "away_score": str(row.get("away_score") or "").strip(),
+            "venue": str(row.get("venue") or "").strip(),
+            "round": str(row.get("round") or "").strip(),
+            "matchday": str(row.get("matchday") or "").strip(),
+        })
+    return rows
+
+
+def _match_urls(index_bytes: bytes) -> list[str]:
+    return [row["match_url"] for row in _season_rows(index_bytes)]
 
 
 def _first(obj: Any, *keys: str) -> Any:
@@ -83,25 +119,40 @@ def _first(obj: Any, *keys: str) -> Any:
     return None
 
 
-def _metadata(payload: dict, match_url: str) -> dict:
+def _metadata(payload: dict, index_row: dict[str, str]) -> dict[str, Any]:
     match = payload.get("match") if isinstance(payload.get("match"), dict) else {}
     meta = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+    teams = payload.get("teams") if isinstance(payload.get("teams"), dict) else {}
+    home = teams.get("home") if isinstance(teams.get("home"), dict) else {}
+    away = teams.get("away") if isinstance(teams.get("away"), dict) else {}
+    competition = match.get("competition") if isinstance(match.get("competition"), dict) else {}
+    score = match.get("score") if isinstance(match.get("score"), dict) else {}
+    venue = match.get("venue") if isinstance(match.get("venue"), dict) else {}
     provenance = payload.get("provenance") or meta.get("provenance") or {}
     if not isinstance(provenance, dict):
-        provenance = {"raw": provenance}
+        provenance = {}
     permanent_id = _first(match, "id", "match_id", "permanent_id") or _first(
-        payload, "id", "match_id", "permanent_id"
+        meta, "id", "match_id", "permanent_id"
     )
     return {
-        "source_record_id": str(permanent_id or match_url.rsplit("/", 1)[-1]),
-        "competition": _first(match, "competition", "competition_name")
-            or _first(payload, "competition", "competition_name"),
-        "season": _first(match, "season", "season_id")
-            or _first(payload, "season", "season_id"),
-        "last_updated_at": _first(meta, "last_updated_at", "updated_at")
-            or _first(payload, "last_updated_at", "updated_at"),
-        "upstream_provider": _first(provenance, "provider", "source", "name"),
-        "upstream_record_id": _first(provenance, "record_id", "match_id", "event_id"),
+        "source_record_id": str(permanent_id or index_row["source_record_id"]),
+        "competition_slug": str(competition.get("slug") or index_row.get("competition_slug") or ""),
+        "competition_name": str(competition.get("name") or ""),
+        "season": str(_first(match, "season", "season_id") or ""),
+        "kickoff_utc": str(match.get("kickoff_at") or index_row.get("kickoff_at") or ""),
+        "status": str(match.get("status") or ""),
+        "home_team": str(home.get("name") or index_row.get("home_team") or ""),
+        "away_team": str(away.get("name") or index_row.get("away_team") or ""),
+        "home_goals": score.get("home", index_row.get("home_score")),
+        "away_goals": score.get("away", index_row.get("away_score")),
+        "venue": str(venue.get("name") or index_row.get("venue") or ""),
+        "last_updated_at": str(_first(meta, "last_updated_at", "updated_at") or ""),
+        "upstream_provider": str(
+            _first(meta, "source", "provider") or _first(provenance, "provider", "source", "name") or ""
+        ),
+        "upstream_record_id": str(_first(provenance, "record_id", "match_id", "event_id") or ""),
+        "upstream_source_url": str(_first(meta, "source_url") or ""),
+        "license": str(_first(meta, "license") or ""),
     }
 
 
@@ -111,7 +162,7 @@ def _parse_stats(raw: bytes) -> list[dict]:
     result = []
     for row in rows:
         normalized = {str(k or "").strip().casefold().replace(" ", "_"): v for k, v in row.items()}
-        metric = _first(normalized, "statistic", "stat", "metric", "name", "measure", "type")
+        metric = _first(normalized, "statistic", "stat", "metric", "label", "name", "measure", "type")
         home = _first(normalized, "home", "home_value", "home_stat", "home_total")
         away = _first(normalized, "away", "away_value", "away_stat", "away_total")
         if metric is None or (home in (None, "") and away in (None, "")):
@@ -121,9 +172,67 @@ def _parse_stats(raw: bytes) -> list[dict]:
             "home": home,
             "away": away,
             "unit": _first(normalized, "unit", "units"),
-            "period": _first(normalized, "period", "phase", "segment"),
+            "period": _first(normalized, "period", "phase", "segment") or "full_time",
         })
     return result
+
+
+def _embedded_stats(payload: dict) -> list[dict]:
+    result = []
+    for item in payload.get("statistics") or []:
+        if not isinstance(item, dict):
+            continue
+        label = _first(item, "label", "metric", "name")
+        home = item.get("home")
+        away = item.get("away")
+        if label is None or (home in (None, "") and away in (None, "")):
+            continue
+        result.append({
+            "metric": str(label).strip(),
+            "home": home,
+            "away": away,
+            "unit": _first(item, "unit", "units"),
+            "period": _first(item, "period", "phase", "segment") or "full_time",
+        })
+    return result
+
+
+def _unit(value: object) -> str:
+    text = str(value or "").strip().casefold()
+    if text in {"%", "percent", "percentage"}:
+        return "percent"
+    return "count" if text in {"", "count", "number"} else text
+
+
+def _normalise_stats(stats: list[dict]) -> list[dict]:
+    result = []
+    for row in stats:
+        source_metric = str(row.get("metric") or "").strip()
+        key = METRIC_MAP.get(source_metric.casefold(), source_metric)
+        unit = _unit(row.get("unit"))
+        if key == "expectedGoals":
+            unit = "decimal"
+        result.append({
+            "metric": key,
+            "source_metric": source_metric,
+            "home": row.get("home"),
+            "away": row.get("away"),
+            "unit": unit,
+            "period": str(row.get("period") or "full_time"),
+        })
+    return result
+
+
+def _competition_config(slug: str) -> dict[str, str]:
+    if not CONFIG_PATH.is_file():
+        return {}
+    payload = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    if payload.get("source_id") != SOURCE_ID:
+        return {}
+    for competition in payload.get("competitions", []):
+        if isinstance(competition, dict) and competition.get("slug") == slug:
+            return competition
+    return {}
 
 
 def collect(
@@ -139,7 +248,7 @@ def collect(
     raw_dir = output / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "source_id": SOURCE_ID,
         "parser_version": PARSER_VERSION,
         "generated_at_utc": _utc_now(),
@@ -155,79 +264,100 @@ def collect(
         "canonical_match_statistics_written": False,
         "attribution": "Data by Cornerflick — cornerflick.com",
     }
-    discovered: list[tuple[str, str]] = []
+    discovered: list[dict[str, str]] = []
     for competition in competitions:
         url = f"{BASE_URL}/football/leagues/{competition}/results/season.csv"
         try:
-            raw, retrieved = _fetch(url, opener=opener)
+            raw, _ = _fetch(url, opener=opener)
             report["season_indexes_fetched"] += 1
             (raw_dir / f"season-{competition}.csv").write_bytes(raw)
-            for match_url in _match_urls(raw):
-                discovered.append((competition, match_url))
+            for row in _season_rows(raw):
+                row["competition_slug"] = competition
+                discovered.append(row)
         except Exception as exc:
             report["errors"].append({"competition": competition, "stage": "season_index",
                                      "url": url, "error": type(exc).__name__, "detail": str(exc)})
         time.sleep(gap_seconds)
-    unique = list(dict.fromkeys(discovered))
+    unique_by_url: dict[str, dict[str, str]] = {}
+    for row in discovered:
+        unique_by_url.setdefault(row["match_url"], row)
+    unique = list(unique_by_url.values())
+    unique.sort(key=lambda row: row.get("kickoff_at") or "", reverse=True)
     report["matches_discovered"] = len(unique)
-    selected = unique[-max_matches:] if max_matches > 0 else unique
+    selected = unique[:max_matches] if max_matches > 0 else unique
     observations_path = output / "observations.jsonl"
-    for competition, match_url in selected:
-        try:
-            base = match_url.rstrip("/")
-            json_raw, json_retrieved = _fetch(base + "/data.json", opener=opener)
-            stats_raw, stats_retrieved = _fetch(base + "/stats.csv", opener=opener)
-            payload = json.loads(json_raw.decode("utf-8"))
-            if not isinstance(payload, dict):
-                raise ValueError("data.json root must be an object")
-            meta = _metadata(payload, match_url)
-            stats = _parse_stats(stats_raw)
-            row = {
-                "source_id": SOURCE_ID,
-                **meta,
-                "competition_slug": competition,
-                "source_url": match_url,
-                "data_json_url": base + "/data.json",
-                "stats_csv_url": base + "/stats.csv",
-                "data_json_sha256": _sha256(json_raw),
-                "stats_csv_sha256": _sha256(stats_raw),
-                "retrieved_at_utc": max(json_retrieved, stats_retrieved),
-                "source_last_updated_at": meta["last_updated_at"],
-                "upstream_provider": meta["upstream_provider"],
-                "upstream_record_id": meta["upstream_record_id"],
-                "statistics": stats,
-                "statistics_count": len(stats),
-                "parser_version": PARSER_VERSION,
-                "attribution": "Data by Cornerflick — cornerflick.com",
-            }
-            safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", row["source_record_id"])
-            match_dir = raw_dir / competition / safe_id
-            match_dir.mkdir(parents=True, exist_ok=True)
-            (match_dir / "data.json").write_bytes(json_raw)
-            (match_dir / "stats.csv").write_bytes(stats_raw)
-            line = json.dumps(row, ensure_ascii=False, sort_keys=True)
-            with observations_path.open("a", encoding="utf-8") as handle:
-                handle.write(line + "\n")
-            report["matches_fetched"] += 1
-            report["statistics_rows"] += len(stats)
-            if stats:
-                report["matches_with_statistics"] += 1
-            report["observations"].append({
-                "source_record_id": row["source_record_id"],
-                "competition_slug": competition,
-                "source_url": match_url,
-                "statistics_count": len(stats),
-                "upstream_provider": meta["upstream_provider"],
-                "upstream_record_id": meta["upstream_record_id"],
-                "data_json_sha256": row["data_json_sha256"],
-                "stats_csv_sha256": row["stats_csv_sha256"],
-            })
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError,
-                RuntimeError, urllib.error.URLError) as exc:
-            report["errors"].append({"competition": competition, "match_url": match_url,
-                                     "stage": "match_files", "error": type(exc).__name__,
-                                     "detail": str(exc)})
-        time.sleep(gap_seconds)
+    observations: list[dict[str, Any]] = []
+    with observations_path.open("w", encoding="utf-8") as observations_handle:
+        for index_row in selected:
+            competition = index_row["competition_slug"]
+            match_url = index_row["match_url"]
+            try:
+                base = match_url.rstrip("/")
+                json_raw, json_retrieved = _fetch(base + "/data.json", opener=opener)
+                stats_raw, stats_retrieved = _fetch(base + "/stats.csv", opener=opener)
+                payload = json.loads(json_raw.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("data.json root must be an object")
+                meta = _metadata(payload, index_row)
+                if meta["status"] and meta["status"] != "finished":
+                    continue
+                stats = _normalise_stats(_parse_stats(stats_raw) or _embedded_stats(payload))
+                config = _competition_config(competition)
+                row = {
+                    "source_id": SOURCE_ID,
+                    **meta,
+                    "competition_id": str(config.get("competition_id") or ""),
+                    "season_id": str(config.get("season_id") or ""),
+                    "source_url": match_url,
+                    "data_json_url": base + "/data.json",
+                    "stats_csv_url": base + "/stats.csv",
+                    "data_json_sha256": _sha256(json_raw),
+                    "stats_csv_sha256": _sha256(stats_raw),
+                    "source_retrieved_at_utc": max(json_retrieved, stats_retrieved),
+                    "source_last_updated_at": meta["last_updated_at"],
+                    "statistics": stats,
+                    "statistics_count": len(stats),
+                    "parser_version": PARSER_VERSION,
+                    "attribution": "Data by Cornerflick — cornerflick.com",
+                }
+                safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", row["source_record_id"])
+                match_dir = raw_dir / competition / safe_id
+                match_dir.mkdir(parents=True, exist_ok=True)
+                (match_dir / "data.json").write_bytes(json_raw)
+                (match_dir / "stats.csv").write_bytes(stats_raw)
+                observations_handle.write(
+                    json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                )
+                observations.append(row)
+                report["matches_fetched"] += 1
+                report["statistics_rows"] += len(stats)
+                if stats:
+                    report["matches_with_statistics"] += 1
+                report["observations"].append({
+                    "source_record_id": row["source_record_id"],
+                    "competition_slug": competition,
+                    "competition_id": row["competition_id"],
+                    "source_url": match_url,
+                    "statistics_count": len(stats),
+                    "upstream_provider": meta["upstream_provider"],
+                    "data_json_sha256": row["data_json_sha256"],
+                    "stats_csv_sha256": row["stats_csv_sha256"],
+                })
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError,
+                    RuntimeError, urllib.error.URLError) as exc:
+                report["errors"].append({"competition": competition, "match_url": match_url,
+                                         "stage": "match_files", "error": type(exc).__name__,
+                                         "detail": str(exc)})
+            time.sleep(gap_seconds)
+    export_path = output / EXPORT_NAME
+    export_path.write_text(json.dumps({
+        "schema_version": 2,
+        "source_id": SOURCE_ID,
+        "generated_at_utc": report["generated_at_utc"],
+        "attribution": report["attribution"],
+        "observations": observations,
+    }, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    report["export_path"] = str(export_path)
     report["status"] = "COMPLETED" if not report["errors"] else (
         "PARTIAL" if report["matches_fetched"] else "FAILED"
     )
