@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .source_control import require_source_operation, source_permission_snapshot
+from ..source_control import require_source_operation, source_permission_snapshot
 
 SOURCE_ID = "cornerflick"
 BASE_URL = "https://cornerflick.com"
