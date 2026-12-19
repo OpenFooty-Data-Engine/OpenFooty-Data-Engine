@@ -25,21 +25,23 @@ def test_layer4_completion_checklist_records_open_requirements():
 
 
 
-def test_thesportsdb_is_rejected_by_strict_no_key_constraint():
+def test_thesportsdb_is_approved_with_scope_exclusions():
     root = Path(__file__).resolve().parents[1]
     controls = json.loads(
         (root / "config/source_controls.json").read_text(encoding="utf-8")
     )
     source = controls["sources"]["thesportsdb"]
-    assert source["status"] == "REJECTED"
-    assert source["enabled"] is False
-    assert source["rights_status"] == "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED"
+    assert source["status"] == "DOWNSTREAM_USE_APPROVED"
+    assert source["enabled"] is True
+    assert source["rights_status"] == "PROJECT_OWNER_APPROVED_2026-12-19"
     assert source["activity_permissions"]["technical_evaluation"] is True
     assert source["activity_permissions"]["training"] is True
     assert source["activity_permissions"]["prediction"] is True
     from openfooty.source_control import operation_is_allowed
-    assert not operation_is_allowed("thesportsdb", "technical_evaluation")  # network switch remains OFF
-    assert operation_is_allowed("thesportsdb", "training")  # retained public data remains usable offline
+    assert operation_is_allowed("thesportsdb", "technical_evaluation")
+    assert operation_is_allowed("thesportsdb", "canonical_ingestion")
+    assert not operation_is_allowed("thesportsdb", "training")
+    assert not operation_is_allowed("thesportsdb", "prediction")
     assert "allowed_operations" not in source
     assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["notes"]
     assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["notes"]

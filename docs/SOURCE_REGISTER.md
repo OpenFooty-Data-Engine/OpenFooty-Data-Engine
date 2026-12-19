@@ -2,6 +2,38 @@
 
 # Public Source Register
 
+## 19 December 2026 — owner approvals, canonical reconciliation and promotion gate
+
+**Owner approval.** football-data.org, StatsBomb Open Data and TheSportsDB are
+approved for collection, retention and canonical ingestion. Training and
+prediction remain explicitly excluded for all three until a separate
+model-readiness decision; their `model_readiness` flags stay false. Existing
+technical gates still apply: football-data.org's competition and call quotas,
+StatsBomb's historical-only scope and attribution metadata, and TheSportsDB's
+shared-key limits and unresolved upstream-lineage indicator.
+
+**Canonical reconciliation.** Retained PitchAPI and Cornerflick statistics
+archives were ingested into canonical storage on 19 December 2026. PitchAPI
+wrote 5,452 rows and Cornerflick wrote 366 rows from the retained artifacts;
+no existing row was overwritten. Canonical statistics now total 14,765 rows:
+ESPN 8,290, PitchAPI 5,452, Premier League Pulselive 657 and Cornerflick 366.
+The capability matrix was regenerated from source controls plus actual canonical
+rows, so `implementation.canonical_ingestion` is now observed output rather than
+an adapter claim.
+
+**Promotion gate.** `scripts/verify_approved_source_canonical_rows.py` runs in
+the daily collection workflow and fails the job when an approved source has
+zero canonical rows after a successful ingestion report, or when a required
+approved statistics source has no canonical rows. The gate writes
+`data/processed/canonical_source_gate.json`.
+
+**Forward corpus.** The seven-day corpus was rebuilt with the expanded
+statistics set at the same 12:00 UTC baseline used by FR-06. It remains 49
+ready and 24 blocked out of 73 fixtures. The fixture-by-fixture comparison found
+no cleared, regressed or otherwise changed fixture; all 24 blockers remain
+`INSUFFICIENT_HISTORY`. Expanded statistics did not lower the ten-match history
+threshold.
+
 > **Provider code cleanup — 16 December 2026:** The source integration code for
 > DataSportsAPI, OpenLigaDB, API-Football, API Ninjas and GOAL API has been
 > removed. That includes adapters, collectors, workflows, entry-point scripts

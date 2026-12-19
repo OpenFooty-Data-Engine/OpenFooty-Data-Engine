@@ -600,6 +600,14 @@ jobs:
         id: coverage_report
         if: always()
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
+      - name: Verify approved statistics sources produced canonical rows
+        id: canonical_source_gate
+        if: always()
+        run: |
+          python scripts/verify_approved_source_canonical_rows.py \
+            --data-dir data/processed \
+            --required-sources espn,pitchapi,cornerflick \
+            --output data/processed/canonical_source_gate.json
       - name: Generate consolidated run diagnostics
         id: run_report
         if: always()

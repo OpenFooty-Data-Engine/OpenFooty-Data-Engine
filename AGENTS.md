@@ -151,6 +151,22 @@
   `config/espn_statistics_canonical_scope.v1.json`; the proposal file is not
   loaded by ingestion.
 
+## Canonical source reconciliation and promotion gate (2026-12-19)
+
+- `scripts/regenerate_source_capability_matrix.py` rebuilds
+  `docs/source_capability_matrix.v2.json` from `config/source_controls.json`
+  plus actual canonical row counts. `implementation.canonical_ingestion` is
+  observed output, not an adapter claim.
+- `scripts/verify_approved_source_canonical_rows.py` fails when an approved
+  source has zero canonical rows after a successful statistics ingestion, or
+  when a required approved statistics source has no canonical rows. The daily
+  workflow runs it with `espn,pitchapi,cornerflick`.
+- `scripts/compare_forward_corpora.py` compares two forward reports fixture by
+  fixture and emits JSON plus Markdown. A rebuild at the same baseline time is
+  required for an apples-to-apples comparison.
+- The 19 December rebuild kept 49/73 ready and 24/73 blocked; all blockers are
+  `INSUFFICIENT_HISTORY`. Do not lower the ten-match threshold to clear them.
+
 ## Retired provider integrations
 
 - The provider integrations removed from the codebase are permanently retired.

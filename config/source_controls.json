@@ -175,9 +175,14 @@
     },
     "statsbomb": {
       "enabled": true,
-      "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-      "notes": "Pinned Hudl/StatsBomb Open Data repository snapshot 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb (2026-09-07T16:27:15Z). competitions.json contains 80 competition-season entries across 24 competitions. Historical research/event data only; no 2026/27 current-season league fixture feed. Attribution request from README is retained as metadata. Full match inventory, event sample hashes and schema audit are being run; no production model integration.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "rights_status": "PROJECT_OWNER_APPROVED_2026-12-19",
+      "notes": "Pinned Hudl/StatsBomb Open Data repository snapshot 4b73468fc5b0f1950f9f66fada70ad3a4f9327cb (2026-09-07T16:27:15Z). competitions.json contains 80 competition-season entries across 24 competitions. Historical research/event data only; no 2026/27 current-season league fixture feed. Attribution request from README is retained as metadata. Full match inventory, event sample hashes and schema audit are being run; no production model integration.\n19 December 2026 owner approval: StatsBomb is approved as a canonical historical event/lineup source. Collection, retention and canonical ingestion are permitted. Training and prediction remain excluded until a separate model-readiness decision; model_readiness stays false. No current-season fixture feed is implied.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "excluded_operations": [
+        "training",
+        "prediction"
+      ],
+      "owner_authorized_use": true,
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
@@ -261,12 +266,6 @@
         "redistribution": false,
         "commercial_use": false
       },
-      "excluded_operations": [
-        "canonical_ingestion",
-        "training",
-        "prediction"
-      ],
-      "owner_authorized_use": false,
       "public_use_approvals": {
         "redistribution": false,
         "commercial_use": false
@@ -1078,10 +1077,15 @@
       }
     },
     "thesportsdb": {
-      "enabled": false,
-      "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
-      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "REJECTED",
+      "enabled": true,
+      "rights_status": "PROJECT_OWNER_APPROVED_2026-12-19",
+      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.\n19 December 2026 owner approval: TheSportsDB is approved for collection, qualification and canonical ingestion. Training and prediction remain excluded until a separate model-readiness decision. The existing shared-key and upstream-lineage limitations remain recorded and must be enforced at the adapter and record level.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "excluded_operations": [
+        "training",
+        "prediction"
+      ],
+      "owner_authorized_use": true,
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "TheSportsDB community sports data API",
@@ -1963,8 +1967,13 @@
     "football-data-org": {
       "enabled": true,
       "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
-      "notes": "Free-tier qualification only. Free plan covers up to 12 competitions and 10 calls/minute. The token is supplied by the owner through GitHub Actions secrets. The qualification probe checks the catalogue and a bounded 21-day match window; no paid features are requested.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.",
-      "status": "QUARANTINE_ONLY",
+      "notes": "Free-tier qualification only. Free plan covers up to 12 competitions and 10 calls/minute. The token is supplied by the owner through GitHub Actions secrets. The qualification probe checks the catalogue and a bounded 21-day match window; no paid features are requested.\nProject-owner authorization update 2026-11-30: publicly accessible material is authorized for project use, redistribution and commercial use. Previous source label retained for provenance: PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE. Provider notices remain metadata; technical access controls, credentials, quotas, rate limits, robots/anti-bot controls, provenance and data-quality gates remain enforced.\n19 December 2026 owner approval: football-data.org is approved for collection, retention and canonical ingestion of fixtures, results and standings. Existing quota, competition-limit and identity gates remain enforced. Training and prediction remain excluded until a separate model-readiness decision; model_readiness stays false.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "excluded_operations": [
+        "training",
+        "prediction"
+      ],
+      "owner_authorized_use": true,
       "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "football-data.org football REST API",

@@ -106,7 +106,7 @@ def evaluate_source(
         verdict = "SOURCE_NOT_IN_MATRIX"
     elif approved and total_rows and not matrix_canonical:
         verdict = "MATRIX_STALE_CANONICAL_FLAG"
-    elif approved and not total_rows and matrix_canonical:
+    elif approved and not total_rows:
         verdict = "APPROVED_NO_CANONICAL_ROWS"
     elif approved and matrix_canonical and total_rows:
         verdict = "CONSISTENT"
@@ -116,8 +116,6 @@ def evaluate_source(
         verdict = "MATRIX_CONTROL_DISAGREEMENT"
     elif not approved and not total_rows:
         verdict = "CONSISTENT_BLOCKED"
-    elif approved and not matrix_canonical:
-        verdict = "MATRIX_CONTROL_DISAGREEMENT"
     else:
         verdict = "CONSISTENT"
 
