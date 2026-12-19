@@ -2687,6 +2687,57 @@
         "commercial_use": false
       },
       "notes": "Primary match-statistics source decision 2026-12-19. Bounded live probe: /date 200; /leagues 77 rows; Premier League 380 fixtures and 150 finished; /matches/{id}/stats 200 with 7 groups and 43 items across All, FirstHalf and SecondHalf; /lineups 200; /events 200. Canonical ingestion requires exactly one fixture match by competition, season, date and team pair, plus a matching canonical score when one exists. Unmatched, ambiguous and conflicting records remain quarantined. AFCON is not present in the PitchAPI league catalogue; World Cup is historical only."
+    },
+    "cornerflick": {
+      "enabled": true,
+      "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+      "status": "COLLECTION_APPROVED",
+      "notes": "Normal enabled statistics source. The scheduled collector downloads public per-competition season indexes and per-match data.json and stats.csv files into append-only source-specific raw snapshots. This enables automatic collection and technical evaluation; it does not bypass record-level identity, freshness, metric-quality or upstream-lineage checks. Canonical match_statistics promotion remains behind the existing qualification and ST-06 owner-approval gate.",
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
+      "source_register": {
+        "source_family": "Cornerflick match statistics",
+        "publisher_operator": "CornerFlick Media Company",
+        "canonical_source_url": "https://cornerflick.com/data",
+        "data_categories": [
+          "match_statistics",
+          "team_match_statistics"
+        ],
+        "competitions_covered": [
+          "Competition coverage to be measured from supplied files"
+        ],
+        "access_method": "Scheduled HTTPS retrieval of public season.csv indexes and per-match data.json/stats.csv files; no API key required; append-only source-specific archive.",
+        "public_access_evidence": [
+          "https://cornerflick.com/data"
+        ],
+        "retrieval_date": "2026-12-19",
+        "reviewer": null,
+        "review_date": "2026-12-19",
+        "next_review_trigger": "Measure natural scheduled collection coverage, freshness, metric completeness, fixture identity match rate and upstream provider lineage by competition; qualify individual metrics before any canonical promotion.",
+        "raw_evidence_location": "data/feature_snapshots/cornerflick_statistics/ and cornerflick-statistics-archive branch",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": true,
+        "commercial_use": true
+      },
+      "public_use_approvals": {
+        "redistribution": true,
+        "commercial_use": true
+      }
     }
   },
   "global": {
