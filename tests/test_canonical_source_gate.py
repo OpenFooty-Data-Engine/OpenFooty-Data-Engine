@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 
-from openfooty.canonical_source_gate import evaluate_gate
+from openfooty.canonical_source_gate import evaluate_gate, find_ingestion_reports
 
 
 def controls(status="DOWNSTREAM_USE_APPROVED", enabled=True):
@@ -48,3 +48,16 @@ def test_unapproved_source_is_not_required():
     )
     assert report["status"] == "PASS"
     assert report["checked_sources"] == []
+
+
+def test_find_ingestion_reports_reads_fixture_ingestion_reports(tmp_path):
+    (tmp_path / "football-data-org_fixture_ingestion_20261219T000000Z.json").write_text(
+        '{"source_id": "football-data-org", "rows_written": 12, "dry_run": false}',
+        encoding="utf-8",
+    )
+    (tmp_path / "unrelated_ingestion_report.json").write_text(
+        '{"source_id": "highlightly", "rows_written": 0}', encoding="utf-8"
+    )
+    reports = find_ingestion_reports(tmp_path)
+    assert reports["football-data-org"]["rows_written"] == 12
+    assert "highlightly" not in reports

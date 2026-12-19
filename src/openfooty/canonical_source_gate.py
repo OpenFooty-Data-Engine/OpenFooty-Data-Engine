@@ -16,9 +16,14 @@ def _approved(control: Mapping[str, Any]) -> bool:
 
 
 def find_ingestion_reports(data_dir: Path) -> dict[str, dict[str, Any]]:
-    """Return the newest non-dry-run statistics ingestion report per source."""
+    """Return the newest non-dry-run ingestion report per source."""
     reports: dict[str, dict[str, Any]] = {}
-    for path in sorted(data_dir.glob("*_statistics_ingestion_*.json")):
+    paths = sorted(
+        path
+        for pattern in ("*_statistics_ingestion_*.json", "*_fixture_ingestion_*.json")
+        for path in data_dir.glob(pattern)
+    )
+    for path in paths:
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):

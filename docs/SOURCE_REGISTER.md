@@ -21,11 +21,43 @@ The capability matrix was regenerated from source controls plus actual canonical
 rows, so `implementation.canonical_ingestion` is now observed output rather than
 an adapter claim.
 
+**Implemented adapters.** Each approved source now has a bounded collector,
+a scheduled workflow, raw-response retention and a canonical promotion path
+through `src/openfooty/provider_fixture_ingestion.py`:
+
+- `football-data.org` — `src/openfooty/adapters/football_data_org.py` and
+  `.github/workflows/collect-football-data-org.yml`; eight configured
+  competitions, 18-request cap and a 6.1-second request gap.
+- `StatsBomb Open Data` — `src/openfooty/adapters/statsbomb_open_data.py` and
+  `.github/workflows/collect-statsbomb-open-data.yml`; pinned commit
+  `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`, historical seasons only, with
+  bounded event-derived statistics.
+- `TheSportsDB` — `src/openfooty/adapters/thesportsdb.py` and
+  `.github/workflows/collect-thesportsdb.yml`; eight configured leagues and a
+  20-request cap. The old key `3` is permanently disabled; the current free
+  test key is `123`. The free tier returns only a bounded event window, so this
+  adapter may add results and standings to existing fixtures but never creates
+  a canonical season from a partial schedule.
+
+Promotion never overwrites an existing fixture, result, standing or statistic.
+A provider may create a missing historical fixture or team only when no
+nearby canonical fixture with the same competition, season and team pairing
+exists. Every created row carries source URL, retrieval time, parser version,
+source record ID and record hash.
+
 **Promotion gate.** `scripts/verify_approved_source_canonical_rows.py` runs in
 the daily collection workflow and fails the job when an approved source has
 zero canonical rows after a successful ingestion report, or when a required
 approved statistics source has no canonical rows. The gate writes
 `data/processed/canonical_source_gate.json`.
+
+**First observed canonical output.** The StatsBomb bounded run promoted 40
+fixtures, 40 results, 20 match-statistic rows and 1 team (101 canonical rows).
+TheSportsDB's bounded free-key run promoted 6 standings rows; its 60 fixture
+observations produced 11 retained conflicts and 20 unmatched observations
+because the free event window is not a complete schedule. No canonical fixture
+was created from that partial window. football-data.org remains
+`IMPLEMENTED_AWAITING_FIRST_SCHEDULED_RUN` until its first scheduled run.
 
 **Forward corpus.** The seven-day corpus was rebuilt with the expanded
 statistics set at the same 12:00 UTC baseline used by FR-06. It remains 49

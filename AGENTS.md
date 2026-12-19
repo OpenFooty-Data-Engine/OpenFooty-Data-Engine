@@ -8,6 +8,8 @@
 - Completeness: `PYTHONPATH=src python -m openfooty.completeness --data-dir data/processed --output diagnostics`
 - Backtest universe: `PYTHONPATH=src python -m openfooty.backtest_universe --data-dir data/processed --output diagnostics`
 - ESPN statistics ingest: `PYTHONPATH=src python -m openfooty.espn_statistics_ingestion --artifact <export> --data-dir data/processed --output data/processed`
+- Approved provider collection: `PYTHONPATH=src python -m openfooty.cli collect-football-data-org`, `collect-statsbomb-open-data`, `collect-thesportsdb`
+- Provider fixture promotion: `PYTHONPATH=src python -m openfooty.cli ingest-provider-fixtures --artifact <export> --data-dir data/processed --output data/processed`
 - Forward corpus: `PYTHONPATH=src python -m openfooty.cli build-forward-corpus --now <UTC> ...`
 - Readiness table: `PYTHONPATH=src python -m openfooty.cli readiness-report --corpus <corpus.json> --forward <forward.json>`
 - Horizon sensitivity: `PYTHONPATH=src python -m openfooty.cli horizon-sensitivity --t7 <corpus.json> --t1 <corpus.json>`
@@ -25,7 +27,8 @@
 - DataSportsAPI is retired and `ENTITLEMENT_BLOCKED`. Cornerflick is enabled
   for scheduled collection; its disclosed upstream lineage is not independent
   corroboration. LiveScoreFootball is an ESPN mirror hold.
-- Preserve zero values. `str(value or "")` turns `0` into an empty string.
+- Preserve zero values. `str(value or "")` turns `0` into an empty string;
+  `provider_fixture_contract.clean` handles this correctly.
 
 ## Verification entry points
 
@@ -158,7 +161,7 @@
   plus actual canonical row counts. `implementation.canonical_ingestion` is
   observed output, not an adapter claim.
 - `scripts/verify_approved_source_canonical_rows.py` fails when an approved
-  source has zero canonical rows after a successful statistics ingestion, or
+  source has zero canonical rows after a successful ingestion report, or
   when a required approved statistics source has no canonical rows. The daily
   workflow runs it with `espn,pitchapi,cornerflick`.
 - `scripts/compare_forward_corpora.py` compares two forward reports fixture by
@@ -166,6 +169,37 @@
   required for an apples-to-apples comparison.
 - The 19 December rebuild kept 49/73 ready and 24/73 blocked; all blockers are
   `INSUFFICIENT_HISTORY`. Do not lower the ten-match threshold to clear them.
+
+## Approved source adapters (2026-12-19)
+
+- `openfooty collect-football-data-org` uses
+  `config/football_data_org_competitions.json`, an 18-request cap and a
+  6.1-second request gap. It requires `FOOTBALL_DATA_API_TOKEN`.
+- `openfooty collect-statsbomb-open-data` reads a pinned commit from
+  `config/statsbomb_open_data.json`, normalizes historical matches and derives
+  bounded event statistics. It never fetches a mutable branch.
+- `openfooty collect-thesportsdb` reads
+  `config/thesportsdb_competitions.json` with the free test key (`123`; the old
+  key `3` is permanently disabled) and a 20-request cap. The free tier returns
+  only a bounded event window, so it never creates a canonical season.
+- All three write a provider fixture export. Promote it with
+  `openfooty ingest-provider-fixtures --artifact <export> --data-dir data/processed --output data/processed`.
+- Promotion matches canonical fixtures by competition, season, normalized team
+  names and identity fallback. It never overwrites an existing fixture, result,
+  standing or statistic. A missing historical fixture is created only when no
+  same-pairing fixture exists nearby.
+- A provider observation is reported as `unmatched` or `ambiguous`; it is never
+  guessed into canonical storage. Conflicts remain in the report.
+- Workflows: `collect-football-data-org.yml`, `collect-statsbomb-open-data.yml`
+  and `collect-thesportsdb.yml`. Each keeps raw responses on a private archive
+  branch and uploads its export plus ingestion report.
+- `canonical_ingestion` in the capability matrix remains observed output.
+  `canonical_ingestion_implemented` records that the adapter exists before the
+  first scheduled run writes rows.
+- Observed 2026-12-19: StatsBomb 101 canonical rows (40 fixtures, 40 results,
+  20 statistics, 1 team); TheSportsDB 6 standings rows with 11 retained
+  conflicts and 20 unmatched observations. football-data.org awaits its first
+  scheduled run.
 
 ## Retired provider integrations
 

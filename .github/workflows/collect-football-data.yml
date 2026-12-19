@@ -438,6 +438,105 @@ jobs:
               print(f"- Score conflicts: {report['score_conflict_count']}")
               print(f"- Statistic conflicts: {report['conflict_count']}")
           PY
+      - name: Download latest football-data.org fixture export
+        id: football_data_org_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/football-data-org
+          run_id="$(gh run list --workflow collect-football-data-org.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful football-data.org fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("football-data-org-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No football-data.org fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/football-data-org
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest football-data.org fixtures into canonical datasets
+        if: always() && steps.football_data_org_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/football-data-org -name football_data_org_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "football-data.org artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+      - name: Download latest StatsBomb Open Data export
+        id: statsbomb_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/statsbomb
+          run_id="$(gh run list --workflow collect-statsbomb-open-data.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful StatsBomb fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("statsbomb-open-data-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No StatsBomb fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/statsbomb
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest StatsBomb fixtures into canonical datasets
+        if: always() && steps.statsbomb_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/statsbomb -name statsbomb_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "StatsBomb artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+      - name: Download latest TheSportsDB export
+        id: thesportsdb_fixture
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/thesportsdb
+          run_id="$(gh run list --workflow collect-thesportsdb.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful TheSportsDB fixture run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("thesportsdb-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No TheSportsDB fixture artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/thesportsdb
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+      - name: Ingest TheSportsDB fixtures into canonical datasets
+        if: always() && steps.thesportsdb_fixture.outputs.downloaded == 'true'
+        run: |
+          EXPORT="$(find quarantine-inputs/thesportsdb -name thesportsdb_fixture_export.json -print -quit)"
+          if [ -z "$EXPORT" ]; then
+            echo "TheSportsDB artifact has no fixture export."
+            exit 0
+          fi
+          openfooty ingest-provider-fixtures \
+            --artifact "$EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
       - name: Record legacy row-source field lineage
         if: always()
         continue-on-error: true
@@ -604,9 +703,19 @@ jobs:
         id: canonical_source_gate
         if: always()
         run: |
+          required="espn,pitchapi,cornerflick"
+          if [ "${{ steps.football_data_org_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,football-data-org"
+          fi
+          if [ "${{ steps.statsbomb_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,statsbomb"
+          fi
+          if [ "${{ steps.thesportsdb_fixture.outputs.downloaded }}" = "true" ]; then
+            required="$required,thesportsdb"
+          fi
           python scripts/verify_approved_source_canonical_rows.py \
             --data-dir data/processed \
-            --required-sources espn,pitchapi,cornerflick \
+            --required-sources "$required" \
             --output data/processed/canonical_source_gate.json
       - name: Generate consolidated run diagnostics
         id: run_report

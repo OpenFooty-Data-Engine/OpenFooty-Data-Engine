@@ -691,6 +691,51 @@ def main() -> None:
     cornerflick_stats_parser.add_argument("--output", default="data/processed")
     cornerflick_stats_parser.add_argument("--dry-run", action="store_true")
 
+    football_data_org_parser = subparsers.add_parser(
+        "collect-football-data-org",
+        help="Collect bounded football-data.org fixtures, results and standings",
+    )
+    football_data_org_parser.add_argument("--archive-dir", default="data/quarantine/football-data-org")
+    football_data_org_parser.add_argument(
+        "--export-path",
+        default="data/quarantine/football-data-org/football_data_org_fixture_export.json",
+    )
+    football_data_org_parser.add_argument("--max-requests", type=int, default=18)
+    football_data_org_parser.add_argument("--config", default="config/football_data_org_competitions.json")
+
+    statsbomb_parser = subparsers.add_parser(
+        "collect-statsbomb-open-data",
+        help="Collect pinned StatsBomb Open Data matches and bounded event statistics",
+    )
+    statsbomb_parser.add_argument("--archive-dir", default="data/quarantine/statsbomb")
+    statsbomb_parser.add_argument(
+        "--export-path", default="data/quarantine/statsbomb/statsbomb_fixture_export.json"
+    )
+    statsbomb_parser.add_argument("--max-requests", type=int, default=80)
+    statsbomb_parser.add_argument("--max-matches", type=int, default=600)
+    statsbomb_parser.add_argument("--max-event-matches", type=int, default=20)
+    statsbomb_parser.add_argument("--config", default="config/statsbomb_open_data.json")
+
+    thesportsdb_parser = subparsers.add_parser(
+        "collect-thesportsdb",
+        help="Collect bounded TheSportsDB fixtures, results and tables",
+    )
+    thesportsdb_parser.add_argument("--archive-dir", default="data/quarantine/thesportsdb")
+    thesportsdb_parser.add_argument(
+        "--export-path", default="data/quarantine/thesportsdb/thesportsdb_fixture_export.json"
+    )
+    thesportsdb_parser.add_argument("--max-requests", type=int, default=20)
+    thesportsdb_parser.add_argument("--config", default="config/thesportsdb_competitions.json")
+
+    provider_fixture_parser = subparsers.add_parser(
+        "ingest-provider-fixtures",
+        help="Promote an approved provider fixture export into canonical datasets",
+    )
+    provider_fixture_parser.add_argument("--artifact", required=True)
+    provider_fixture_parser.add_argument("--data-dir", default="data/processed")
+    provider_fixture_parser.add_argument("--output", default="data/processed")
+    provider_fixture_parser.add_argument("--dry-run", action="store_true")
+
     serie_b_parser = subparsers.add_parser(
         "reconcile-serie-b-history",
         help="Reconcile the pinned Football Charts Serie B history into a review overlay",
@@ -2351,6 +2396,60 @@ def main() -> None:
             "ambiguous": report["ambiguous_count"],
             "conflicts": report["conflict_count"],
         }, indent=2, sort_keys=True))
+    elif args.command == "collect-football-data-org":
+        from .adapters.football_data_org import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL", "SKIPPED_SECRET_MISSING"}:
+            raise SystemExit(1)
+    elif args.command == "collect-statsbomb-open-data":
+        from .adapters.statsbomb_open_data import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            max_matches=args.max_matches,
+            max_event_matches=args.max_event_matches,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL"}:
+            raise SystemExit(1)
+    elif args.command == "collect-thesportsdb":
+        from .adapters.thesportsdb import collect
+
+        report = collect(
+            archive_dir=args.archive_dir,
+            export_path=args.export_path,
+            max_requests=args.max_requests,
+            config_path=args.config,
+        )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        if report.get("status") not in {"COMPLETED", "PARTIAL"}:
+            raise SystemExit(1)
+    elif args.command == "ingest-provider-fixtures":
+        from .csv_store import CsvStore
+        from .provider_fixture_ingestion import ingest_provider_export, write_report
+
+        report = ingest_provider_export(
+            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "rows_written": report["rows_written"],
+            "unmatched": report["unmatched_count"],
+            "ambiguous": report["ambiguous_count"],
+            "conflicts": report["conflict_count"],
+        }, sort_keys=True))
     elif args.command == "reconcile-serie-b-history":
         from .csv_store import CsvStore
         from .serie_b_history_reconciliation import (
