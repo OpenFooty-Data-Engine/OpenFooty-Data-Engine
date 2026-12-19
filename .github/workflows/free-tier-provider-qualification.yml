@@ -32,10 +32,8 @@ jobs:
           key: provider-state-qualification-${{ github.run_id }}
           restore-keys: |
             provider-state-qualification-
-            provider-state-datasportsapi-
       - name: Run bounded provider qualification
         env:
-          DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
           HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
         run: |

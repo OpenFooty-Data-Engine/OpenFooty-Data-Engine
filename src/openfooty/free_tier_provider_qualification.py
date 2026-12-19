@@ -632,8 +632,9 @@ def main():
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     targets = load_target_definitions()
+    # DataSportsAPI is retired after its HTTP 402 entitlement failure; its
+    # qualification code remains for historical audit but must not be called.
     providers = {
-        "datasportsapi": qualify_datasportsapi(out, targets, state_path=args.state_path),
         "highlightly": qualify_highlightly(out, targets, state_path=args.state_path),
         "football_data": qualify_football_data(out, targets, state_path=args.state_path),
     }

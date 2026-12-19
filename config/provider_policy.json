@@ -5,9 +5,13 @@
     "datasportsapi": {
       "collection_enabled": false,
       "state": "ENTITLEMENT_BLOCKED",
-      "reason": "free_trial_ended_http_402",
+      "reason": "free_trial_ended_http_402_replaced_by_espn",
       "historical_data_retained": true,
-      "replacement_status": "FIELD_LEVEL_REPLACEMENT_REQUIRED"
+      "replacement_status": "REPLACED_BY_ESPN",
+      "replacement_provider": "espn",
+      "replacement_role": "team_level_match_statistics",
+      "retired_at_utc": "2026-12-19T00:00:00Z",
+      "next_action": "Keep the source switch OFF and canonical ingestion disabled. Read ESPN summary statistics from the append-only archive; retain DataSportsAPI rows only as historical audit evidence."
     },
     "api_ninjas": {
       "collection_enabled": true,

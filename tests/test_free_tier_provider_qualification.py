@@ -1,5 +1,8 @@
 import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
 
 from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,
@@ -9,6 +12,18 @@ from openfooty.free_tier_provider_qualification import (
 )
 
 TARGETS = load_target_definitions()
+
+
+@pytest.fixture(autouse=True)
+def _allow_legacy_datasportsapi_qualification_tests(monkeypatch, tmp_path):
+    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+    state = controls["sources"]["datasportsapi"]
+    state["enabled"] = True
+    state["excluded_operations"] = []
+    state["activity_permissions"]["technical_evaluation"] = True
+    control_path = tmp_path / "source_controls.json"
+    control_path.write_text(json.dumps(controls), encoding="utf-8")
+    monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", control_path)
 
 
 def test_parse_utc_requires_timezone_and_normalizes():

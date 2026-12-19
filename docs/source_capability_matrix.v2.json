@@ -514,6 +514,14 @@
           ],
           "audit": "data/verification/recent_result_window_audit_2026-11-27.json",
           "note": "Target-competition subset only; do not use provider-global score-pair totals as completed target results."
+        },
+        "retirement": {
+          "retired_at_utc": "2026-12-19T00:00:00Z",
+          "reason": "free_trial_ended_http_402",
+          "replacement_provider": "espn",
+          "replacement_role": "team_level_match_statistics",
+          "new_requests_permitted": false,
+          "canonical_ingestion_permitted": false
         }
       },
       "implementation": {
@@ -533,10 +541,10 @@
         "status": "PROVIDER_LEVEL_RETRIEVAL_PROVENANCE_CAPTURED; PER_RECORD_UPSTREAM_LINEAGE_NOT_DISCLOSED"
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "NOT_READY_SCOPE_EXCLUDED",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Retired 19 December 2026 after HTTP 402. Historical rows are audit evidence only; ESPN replaces team-level match statistics. Canonical ingestion and downstream model use are explicitly excluded."
       },
       "next_evidence": [
         "Complete upcoming-window pagination within the documented free quota, without exceeding daily or per-minute limits.",
@@ -557,7 +565,7 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/recent_result_window_audit_2026-11-27.json"
       ],
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
@@ -575,7 +583,13 @@
           "commercial_use": false
         },
         "owner_authorized_use": false,
-        "excluded_operations": [],
+        "excluded_operations": [
+          "canonical_ingestion",
+          "analytics",
+          "training",
+          "evaluation",
+          "prediction"
+        ],
         "public_use_approvals": {
           "redistribution": false,
           "commercial_use": false
@@ -594,7 +608,7 @@
       "source_type": "public_scoreboard_api",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -611,7 +625,10 @@
           "commercial_use": false
         },
         "owner_authorized_use": false,
-        "excluded_operations": [],
+        "excluded_operations": [
+          "training",
+          "prediction"
+        ],
         "public_use_approvals": {
           "redistribution": false,
           "commercial_use": false
@@ -625,7 +642,10 @@
         "fixtures",
         "kickoff_timestamps",
         "match_status",
-        "venues"
+        "venues",
+        "results",
+        "team_statistics",
+        "match_statistics"
       ],
       "observed_evidence": {
         "qualification_date": "2026-11-25",
@@ -831,6 +851,19 @@
             "explicit_counts_in_original_artifact": false,
             "basis": "The collector raises and fails the run on either duplicate source event IDs or duplicate natural keys; the successful run therefore passed both guards, although the original report did not emit numeric duplicate counts."
           }
+        },
+        "replacement_qualification": {
+          "date": "2026-12-19",
+          "scope": "seven configured ESPN competitions, 2026-12-05 to 2026-12-12",
+          "completed_fixtures": 89,
+          "summaries_requested": 20,
+          "summaries_succeeded": 20,
+          "summaries_failed": 0,
+          "distinct_numeric_metrics": 28,
+          "missing_core_metrics": 0,
+          "canonical_ingestion_scope": "team-level match_statistics only",
+          "matching_rule": "exactly one canonical fixture by competition, season, date and team pair; canonical score must agree when present",
+          "unmatched_policy": "quarantine; never create fixture, team, result or prediction"
         }
       },
       "implementation": {
@@ -866,10 +899,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports. Natural run #45704665610 preserved ESPN event IDs, request URLs and normalized status/kickoff fields in its 90-day artifact; full raw HTTP response bodies were not retained."
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "training": "NOT_READY_SCOPE_EXCLUDED",
         "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Canonical ingestion approved for team-level match statistics only after the 19 December 2026 replacement decision. Training and prediction remain explicitly excluded pending a separate owner decision."
       },
       "next_evidence": [
         "Verify the seeded historical ledger and confirm that the first post-merge weekly run blocks before provider access if active prior requests plus the planned 49 exceed 50; do not rerun the blocked job.",

@@ -85,7 +85,12 @@ jobs:
         env:
           SOURCE_ID: ${{ inputs.source_id }}
           SOURCE_STATE: ${{ inputs.state }}
-        run: openfooty source-switch "$SOURCE_ID" "$SOURCE_STATE"
+        run: |
+          if [ "$SOURCE_ID" = "datasportsapi" ] && [ "$SOURCE_STATE" = "on" ]; then
+            echo "DataSportsAPI is retired and replaced by ESPN. Re-enable only after a new owner decision and a fresh entitlement test." >&2
+            exit 1
+          fi
+          openfooty source-switch "$SOURCE_ID" "$SOURCE_STATE"
       - name: Sync source capability matrix control snapshot
         run: |
           python - <<'PY'

@@ -1,5 +1,6 @@
 import json
 from io import BytesIO
+from pathlib import Path
 
 import pytest
 from urllib.error import HTTPError
@@ -18,6 +19,15 @@ def _enable_datasportsapi_for_collector_tests(monkeypatch, tmp_path):
         },
     }), encoding="utf-8")
     monkeypatch.setattr("openfooty.provider_policy.DEFAULT_PATH", policy)
+    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+    state = controls["sources"]["datasportsapi"]
+    state["enabled"] = True
+    state["excluded_operations"] = []
+    state["activity_permissions"]["quarantine_retention"] = True
+    state["activity_permissions"]["collection_retention"] = True
+    control_path = tmp_path / "source_controls.json"
+    control_path.write_text(json.dumps(controls), encoding="utf-8")
+    monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", control_path)
 
 
 class FakeResponse:

@@ -632,6 +632,15 @@ def main() -> None:
     ingest_parser.add_argument("--retrieved-at-utc", default="")
     ingest_parser.add_argument("--dry-run", action="store_true")
 
+    espn_stats_parser = subparsers.add_parser(
+        "ingest-espn-statistics",
+        help="Promote exact-matched archived ESPN team summaries into canonical match statistics",
+    )
+    espn_stats_parser.add_argument("--artifact", required=True)
+    espn_stats_parser.add_argument("--data-dir", default="data/processed")
+    espn_stats_parser.add_argument("--output", default="data/processed")
+    espn_stats_parser.add_argument("--dry-run", action="store_true")
+
     completeness_parser = subparsers.add_parser(
         "completeness-report",
         help="Measure field-level completeness per competition, dataset, field and provider",
@@ -2136,6 +2145,22 @@ def main() -> None:
             "status": "DRY_RUN" if args.dry_run else "INGESTED",
             "report": str(path),
             "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "ingest-espn-statistics":
+        from .csv_store import CsvStore
+        from .espn_statistics_ingestion import ingest_espn_statistics, write_report
+
+        report = ingest_espn_statistics(
+            CsvStore(args.data_dir), args.artifact, dry_run=args.dry_run
+        )
+        path = write_report(report, args.output)
+        print(json.dumps({
+            "status": "DRY_RUN" if args.dry_run else "INGESTED",
+            "report": str(path),
+            "rows_written": report["rows_written"],
+            "unmatched": report["unmatched_count"],
+            "ambiguous": report["ambiguous_count"],
+            "conflicts": report["conflict_count"],
         }, indent=2, sort_keys=True))
     elif args.command == "completeness-report":
         from .completeness import (
