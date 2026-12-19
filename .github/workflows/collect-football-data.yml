@@ -537,6 +537,73 @@ jobs:
             --artifact "$EXPORT" \
             --data-dir data/processed \
             --output data/processed
+      - name: Download approved provider artifacts
+        id: approved_provider_artifacts
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          download_provider() {
+            provider="$1"
+            workflow="$2"
+            prefix="$3"
+            target="quarantine-inputs/$provider"
+            rm -rf "$target"
+            mkdir -p "$target"
+            run_id="$(gh run list --workflow "$workflow" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+            if [ -z "$run_id" ]; then
+              echo "No successful $workflow run is available for $provider."
+              return 0
+            fi
+            artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq ".artifacts[] | select(.name | startswith(\"$prefix\")) | .name" 2>/dev/null | head -1)"
+            if [ -z "$artifact" ]; then
+              echo "No $prefix artifact on run $run_id for $provider."
+              return 0
+            fi
+            if gh run download "$run_id" --name "$artifact" --dir "$target"; then
+              echo "Downloaded $artifact for $provider."
+            fi
+          }
+          download_provider highlightly collect-highlightly-match-data.yml highlightly-match-data-
+          download_provider api-ninjas api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot-
+          download_provider goal-api goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures-
+          download_provider football-charts-free-api football_charts_fixture_quarantine.yml football-charts-daily-
+          download_provider sportsapipro collect-sportsapipro-statistics.yml sportsapipro-statistics-quarantine-
+          download_provider fpl collect-fpl-availability.yml fpl-availability-collection-
+          download_provider football-data-co-uk crosscheck-football-data-co-uk.yml football-data-co-uk-crosscheck-
+          download_provider premier-league-pulselive collect-premier-league-stats.yml premier-league-stats-
+
+      - name: Promote approved provider artifacts into canonical datasets
+        id: approved_provider_ingestion
+        if: always()
+        run: |
+          set -euo pipefail
+          for provider in highlightly api-ninjas goal-api football-charts-free-api sportsapipro fpl football-data-co-uk premier-league-pulselive; do
+            artifact="quarantine-inputs/$provider"
+            if [ ! -d "$artifact" ]; then
+              echo "No downloaded artifact for $provider; skipping."
+              continue
+            fi
+            echo "Promoting $provider from $artifact"
+            python -m openfooty.quarantine_provider_ingestion \
+              --provider "$provider" \
+              --artifact "$artifact" \
+              --data-dir data/processed \
+              --output data/processed
+          done
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          from pathlib import Path
+          print("### Approved provider canonical ingestion")
+          for pattern in ("*_fixture_ingestion_*.json", "*_ingestion_report.json"):
+              for path in sorted(glob.glob(f"data/processed/{pattern}")):
+                  report = json.loads(Path(path).read_text())
+                  print(f"- {report.get('source_id', path)}: rows={report.get('rows_written', report.get('fixture_observation_rows', 0))}, "
+                        f"unmatched={report.get('unmatched_count', 0)}, conflicts={report.get('conflict_count', 0)}")
+          PY
+
       - name: Record legacy row-source field lineage
         if: always()
         continue-on-error: true
@@ -703,7 +770,15 @@ jobs:
         id: canonical_source_gate
         if: always()
         run: |
-          required="espn,pitchapi,cornerflick"
+          required="pitchapi,cornerflick"
+          if find quarantine-inputs/espn -name espn_statistics.json -print -quit 2>/dev/null | grep -q .; then
+            required="$required,espn"
+          fi
+          for provider in premier-league-pulselive highlightly api-ninjas goal-api football-charts-free-api sportsapipro fpl football-data-co-uk; do
+            if [ -d "quarantine-inputs/$provider" ]; then
+              required="$required,$provider"
+            fi
+          done
           if [ "${{ steps.football_data_org_fixture.outputs.downloaded }}" = "true" ]; then
             required="$required,football-data-org"
           fi

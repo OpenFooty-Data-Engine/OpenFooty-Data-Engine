@@ -115,7 +115,8 @@ def test_public_and_owner_authorized_sources_have_private_internal_use_scope_and
             assert scope.startswith("project-owner authorization")
             assert "secondary" in scope
             assert "zero-cost" in scope
-            assert "st-06" in scope
+            assert "canonical ingestion" in scope
+            assert "no paid" in scope
             continue
         assert scope.startswith("project owner authorizes")
         assert "no private use" not in scope
@@ -243,7 +244,7 @@ def test_sportsapipro_status_does_not_block_public_source_use():
 
     controls = load_strict_json(CONTROLS_PATH)
     source = controls["sources"]["sportsapipro"]
-    assert source["status"] == "COLLECTION_APPROVED"
+    assert source["status"] == "DOWNSTREAM_USE_APPROVED"
     assert source["enabled"] is True
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["source_register"]["public_access_evidence"]
@@ -251,7 +252,7 @@ def test_sportsapipro_status_does_not_block_public_source_use():
     assert source["activity_permissions"]["commercial_use"] is False
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("sportsapipro", "quarantine_retention", path=CONTROLS_PATH)
-    assert not operation_is_allowed("sportsapipro", "canonical_ingestion", path=CONTROLS_PATH)
+    assert operation_is_allowed("sportsapipro", "canonical_ingestion", path=CONTROLS_PATH)
     assert not operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert not operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
     assert not operation_is_allowed("sportsapipro", "redistribution", path=CONTROLS_PATH)

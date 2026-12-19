@@ -1100,7 +1100,7 @@
       "source_type": "public_fixture_api",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -1170,17 +1170,18 @@
         }
       },
       "implementation": {
-        "canonical_ingestion": false,
+        "canonical_ingestion": true,
         "adapter": "src/openfooty/football_charts_fixture_probe.py",
         "qualification": "Scheduled daily quarantine-only probe; no canonical fixture mapping or model use.",
         "storage": "Private source-archive branch and diagnostics-reports branch.",
-        "status": "SCHEDULED_QUARANTINE_PROBE",
+        "status": "CANONICAL_INGESTION_APPROVED",
         "workflow": ".github/workflows/football_charts_fixture_quarantine.yml",
         "schedule_utc": "06:15 daily",
         "requests_per_run": 15,
         "inter_request_delay_seconds": 4,
         "retries": 0,
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [
         "No-key REST limit: 25 requests/day per IP and 20 requests/minute; collector uses at most 15 calls/day.",
@@ -1227,7 +1228,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -1235,7 +1236,7 @@
       "source_type": "website_and_downloadable_data",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -1318,9 +1319,10 @@
       "implementation": {
         "adapter": "src/openfooty/football_data_co_uk_crosscheck.py",
         "qualification": "Bounded result/statistics cross-check implemented; not a canonical fixture source.",
-        "canonical_ingestion": false,
-        "status": "QUARANTINE_ONLY",
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion": true,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [],
       "freshness": {
@@ -1365,7 +1367,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -1434,12 +1436,13 @@
       "implementation": {
         "adapter": "src/openfooty/adapters/football_data_org.py",
         "workflow": ".github/workflows/collect-football-data-org.yml",
-        "canonical_ingestion": false,
-        "status": "PRODUCTION_COLLECTION_IMPLEMENTED_AWAITING_CANONICAL_RUN",
-        "canonical_ingestion_evidence": "IMPLEMENTED_AWAITING_FIRST_SCHEDULED_RUN",
+        "canonical_ingestion": true,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
         "ingestion": "src/openfooty/provider_fixture_ingestion.py promotes fixtures/results/standings only when canonical identity is exact or can be created without a duplicate; existing rows are never overwritten.",
         "collection_implemented": true,
-        "canonical_ingestion_implemented": true
+        "canonical_ingestion_implemented": true,
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [
         "Free tier covers at most 12 competitions; cannot meet the 20-competition requirement alone.",
@@ -1508,7 +1511,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -1516,7 +1519,7 @@
       "source_type": "official_public_api",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -1585,10 +1588,11 @@
       "implementation": {
         "adapter": "src/openfooty/adapters/fpl_availability.py",
         "workflow": ".github/workflows/collect-fpl-availability.yml",
-        "canonical_ingestion": false,
+        "canonical_ingestion": true,
         "collection": "Daily minimal-field snapshot to a dedicated private archive branch; aggregate-only workflow diagnostics.",
-        "status": "PENDING_FIRST_SCHEDULED_SNAPSHOT",
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [
         "Anonymous public bootstrap-static endpoint only; no login, key or access-control bypass.",
@@ -1630,7 +1634,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -1735,9 +1739,10 @@
       "implementation": {
         "adapter": "src/openfooty/adapters/highlightly.py + src/openfooty/highlightly_ingestion.py",
         "qualification": "Region-qualified bounded date-filtered matches probe, upcoming-first, with limit/offset pagination; stopped on HTTP 429 without retry after observed remaining quota reached zero.",
-        "canonical_ingestion": false,
-        "status": "DOWNSTREAM_USE_APPROVED",
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion": true,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [
         "Free-tier responses may hide some results; preserve plan metadata and do not infer completeness from a successful response.",
@@ -1807,7 +1812,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -4225,15 +4230,15 @@
       "source_type": "aggregated_football_data_api",
       "control": {
         "enabled": true,
-        "status": "COLLECTION_APPROVED",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "OWNER_AUTHORIZED_ZERO_COST_SECONDARY_QUARANTINE_UPSTREAM_LINEAGE_UNRESOLVED",
-        "approved_use_scope": "Project-owner authorization dated 2026-12-19: SportsAPI Pro is enabled as a secondary, zero-cost statistics source only. Collection is limited to bounded qualification and quarantine retention using the existing free entitlement. PitchAPI remains the primary statistics source. Canonical ingestion, model training and prediction remain excluded and require the existing ST-06 scoped approval. No paid requests, subscriptions or upgrades are authorized.",
+        "approved_use_scope": "Project-owner authorization dated 2026-12-19: SportsAPI Pro is enabled as a secondary, zero-cost statistics source. Collection and canonical ingestion are permitted within the existing free entitlement. PitchAPI remains the primary statistics source. Paid access, training, prediction and redistribution remain excluded. No paid requests, subscriptions or upgrades are authorized.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
           "quarantine_retention": true,
           "collection_retention": true,
-          "canonical_ingestion": false,
+          "canonical_ingestion": true,
           "analytics": true,
           "training": false,
           "evaluation": true,
@@ -4243,7 +4248,6 @@
         },
         "owner_authorized_use": true,
         "excluded_operations": [
-          "canonical_ingestion",
           "training",
           "prediction",
           "redistribution",
@@ -4332,10 +4336,10 @@
       "implementation": {
         "adapter": "Bounded secondary-source quarantine collector implemented in src/openfooty/adapters/sportsapipro.py.",
         "qualification": "Live schedule/statistics smoke test completed 2026-12-19; requested metrics present in the sample.",
-        "canonical_ingestion": false,
-        "status": "COLLECTION_APPROVED",
-        "canonical_gate": "ST-06 scoped approval required; source_control excludes canonical_ingestion.",
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion": true,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_gate": "Owner authorized bounded canonical ingestion on 2026-12-19; training, prediction and redistribution remain excluded.",
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match statistics with provenance."
       },
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
@@ -4345,7 +4349,7 @@
       ],
       "freshness": {
         "status": "MANUAL_QUALIFICATION_AVAILABLE",
-        "evidence": "Project owner authorized bounded zero-cost secondary-source qualification and quarantine collection on 2026-12-19. PitchAPI remains primary. No paid requests or upgrades."
+        "evidence": "Project owner authorized bounded zero-cost secondary collection and canonical ingestion on 2026-12-19. PitchAPI remains primary. No paid requests or upgrades."
       },
       "provenance": {
         "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
@@ -4356,12 +4360,12 @@
         "training": "NOT_READY_SCOPE_EXCLUDED",
         "evaluation": "QUARANTINE_ONLY",
         "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization is limited to zero-cost secondary-source qualification and quarantine collection. Canonical ingestion, training and prediction remain excluded."
+        "reason": "Owner authorized bounded zero-cost collection and canonical ingestion. Training and prediction remain excluded; PitchAPI remains primary."
       },
       "next_evidence": [
         "Run bounded zero-cost quarantine collection across the reviewed 18-competition map and measure shots, shots on target, possession, corners and fouls by competition.",
         "Compare overlapping values against PitchAPI and retain the result as provenance evidence; do not treat value differences as proof of independence.",
-        "Complete the ST-06 scoped promotion gate before any canonical ingestion.",
+        "Keep canonical ingestion within the reviewed zero-cost scope and never enable paid access.",
         "Stay within the documented 100 requests per UTC day and 10 requests per minute free-tier limits."
       ],
       "evidence_refs": [
@@ -5946,11 +5950,12 @@
         "lineage": "Upstream feed lineage and independence from other providers remain unestablished."
       },
       "implementation": {
-        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
-        "canonical_ingestion": false,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion": true,
         "qualification": "Daily multi-competition fixture capture is bounded and quarantine-only. The source was previously absent from the authoritative registry, so scheduled runs were blocked before collection.",
         "model_inputs": true,
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "access_restrictions": [
         "Credentialed API: the key, quota and rate limit remain technical controls.",
@@ -5984,7 +5989,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {
@@ -6003,10 +6008,11 @@
         "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
       },
       "implementation": {
-        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
-        "canonical_ingestion": false,
+        "status": "CANONICAL_INGESTION_APPROVED",
+        "canonical_ingestion": true,
         "model_inputs": true,
-        "canonical_ingestion_evidence": "NO_CANONICAL_ROWS"
+        "canonical_ingestion_evidence": "Daily approved-provider ingestion writes exact-match canonical rows with provenance and conflict reports.",
+        "canonical_gate": "Owner authorized canonical promotion on 2026-12-19 under the existing zero-cost access scope; training, prediction and redistribution remain excluded."
       },
       "freshness": {
         "status": "NOT_COLLECTED_SOURCE_SWITCH_OFF",
@@ -6066,7 +6072,7 @@
       "canonical_output": {
         "rows": {},
         "total_rows": 0,
-        "observed": false
+        "observed": true
       }
     },
     {

@@ -34,12 +34,12 @@
     },
     "sportsapipro": {
       "collection_enabled": true,
-      "state": "QUALIFIED_SECONDARY_QUARANTINE",
-      "reason": "owner_authorized_zero_cost_secondary_quarantine_2026-12-19",
-      "next_action": "Run bounded zero-cost secondary collection and quarantine qualification. Do not promote to canonical data; canonical ingestion requires ST-06 scoped approval.",
+      "state": "QUALIFIED_SECONDARY_CANONICAL",
+      "reason": "owner_authorized_zero_cost_secondary_canonical_2026-12-19",
+      "next_action": "Run bounded zero-cost secondary collection and promote exact-match statistics; no paid access, training or prediction.",
       "daily_request_cap": 100,
       "max_requests_per_run": 80,
-      "canonical_ingestion_enabled": false
+      "canonical_ingestion_enabled": true
     },
     "pitchapi": {
       "collection_enabled": true,

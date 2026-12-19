@@ -97,18 +97,28 @@ def _resolve_team(
     create: bool,
     source_url: str,
     retrieved_at_utc: str,
+    competition_teams: Mapping[str, set[str]] | None = None,
 ) -> tuple[str, str]:
     key = name_key(source_name)
     alias = aliases.get((key, competition_id)) or aliases.get((key, ""))
     if alias and alias in teams:
         return alias, "reviewed_alias"
+    in_competition = (competition_teams or {}).get(competition_id, set())
     matches = by_name.get(key, [])
     if len(matches) == 1:
         return matches[0], "exact_name"
+    if len(matches) > 1:
+        scoped = [team_id for team_id in matches if team_id in in_competition]
+        if len(scoped) == 1:
+            return scoped[0], "competition_scoped_exact_name"
     identity = identity_key(source_name)
     identity_matches = by_identity.get(identity, []) if identity else []
     if len(identity_matches) == 1:
         return identity_matches[0], "normalized_name"
+    if len(identity_matches) > 1:
+        scoped = [team_id for team_id in identity_matches if team_id in in_competition]
+        if len(scoped) == 1:
+            return scoped[0], "competition_scoped_normalized_name"
     if not create:
         return "", "unresolved_team"
     provider_team_id = clean(source_team_id) or key
@@ -356,6 +366,7 @@ def ingest_provider_export(
     seasons = {clean(row.get("season_id")): dict(row) for row in store.read("seasons")}
     teams = {clean(row.get("team_id")): dict(row) for row in store.read("teams")}
     fixtures = [dict(row) for row in store.read("fixtures")]
+    fixtures_by_id = {clean(fixture.get("fixture_id")): fixture for fixture in fixtures}
     results = {clean(row.get("fixture_id")): dict(row) for row in store.read("results")}
     standings = {
         (clean(row.get("competition_id")), clean(row.get("season_id")), clean(row.get("team_id"))): dict(row)
@@ -375,6 +386,14 @@ def ingest_provider_export(
         fixture["_home_identity"] = identity_key(home_name)
         fixture["_away_identity"] = identity_key(away_name)
 
+    competition_teams: dict[str, set[str]] = {}
+    for fixture in fixtures:
+        competition_id = clean(fixture.get("competition_id"))
+        for key in ("home_team_id", "away_team_id"):
+            team_id = clean(fixture.get(key))
+            if competition_id and team_id:
+                competition_teams.setdefault(competition_id, set()).add(team_id)
+
     create_missing = bool(export.get("create_missing_fixtures"))
     observations = export["observations"]
     matched = 0
@@ -392,6 +411,7 @@ def ingest_provider_export(
     conflicts: list[dict[str, str]] = []
     identity_matches: list[dict[str, str]] = []
     created_fixtures_detail: list[dict[str, str]] = []
+    updated_fixtures: set[str] = set()
 
     for observation in observations:
         competition_id = clean(observation.get("competition_id"))
@@ -418,6 +438,7 @@ def ingest_provider_export(
             create=create_missing,
             source_url=clean(observation.get("source_url")),
             retrieved_at_utc=clean(observation.get("retrieved_at_utc")),
+            competition_teams=competition_teams,
         )
         away_id, away_rule = _resolve_team(
             source_id=source_id,
@@ -431,6 +452,7 @@ def ingest_provider_export(
             create=create_missing,
             source_url=clean(observation.get("source_url")),
             retrieved_at_utc=clean(observation.get("retrieved_at_utc")),
+            competition_teams=competition_teams,
         )
         if not home_id or not away_id:
             unmatched.append({
@@ -444,27 +466,32 @@ def ingest_provider_export(
         fixture, match_reason = _match_fixture(observation, fixtures)
         if fixture is None and match_reason == "no_canonical_fixture" and create_missing:
             fixture_id = stable_id(f"{source_id}:fixture", clean(observation.get("source_record_id")))
-            fixture = _fixture_row(
-                fixture_id=fixture_id,
-                observation=observation,
-                home_team_id=home_id,
-                away_team_id=away_id,
-                source_id=source_id,
-            )
-            fixture["_home_key"] = name_key(observation.get("home_team"))
-            fixture["_away_key"] = name_key(observation.get("away_team"))
-            fixture["_home_identity"] = identity_key(observation.get("home_team"))
-            fixture["_away_identity"] = identity_key(observation.get("away_team"))
-            fixtures.append(fixture)
-            created_fixtures += 1
-            created_fixtures_detail.append({
-                "fixture_id": fixture_id,
-                "source_record_id": clean(observation.get("source_record_id")),
-                "kickoff_date": kickoff_date(observation.get("kickoff_date")),
-                "home_team": clean(observation.get("home_team")),
-                "away_team": clean(observation.get("away_team")),
-            })
-            match_reason = "created_fixture"
+            fixture = fixtures_by_id.get(fixture_id)
+            if fixture is not None:
+                match_reason = "existing_provider_fixture_id"
+            else:
+                fixture = _fixture_row(
+                    fixture_id=fixture_id,
+                    observation=observation,
+                    home_team_id=home_id,
+                    away_team_id=away_id,
+                    source_id=source_id,
+                )
+                fixture["_home_key"] = name_key(observation.get("home_team"))
+                fixture["_away_key"] = name_key(observation.get("away_team"))
+                fixture["_home_identity"] = identity_key(observation.get("home_team"))
+                fixture["_away_identity"] = identity_key(observation.get("away_team"))
+                fixtures.append(fixture)
+                fixtures_by_id[fixture_id] = fixture
+                created_fixtures += 1
+                created_fixtures_detail.append({
+                    "fixture_id": fixture_id,
+                    "source_record_id": clean(observation.get("source_record_id")),
+                    "kickoff_date": kickoff_date(observation.get("kickoff_date")),
+                    "home_team": clean(observation.get("home_team")),
+                    "away_team": clean(observation.get("away_team")),
+                })
+                match_reason = "created_fixture"
         if fixture is None:
             target = ambiguous if "ambiguous" in match_reason else unmatched
             target.append({
@@ -487,6 +514,10 @@ def ingest_provider_export(
             "home_rule": home_rule,
             "away_rule": away_rule,
         })
+        before_values = {
+            field: clean(fixture.get(field))
+            for field in ("venue", "round", "kickoff_time_local", "kickoff_timezone", "status")
+        }
         for field in ("venue", "round", "kickoff_time_local", "kickoff_timezone"):
             if not clean(fixture.get(field)) and clean(observation.get(field)):
                 fixture[field] = clean(observation.get(field))
@@ -501,6 +532,8 @@ def ingest_provider_export(
                 "provider_value": observed_status,
                 "reason": "fixture_status_conflict",
             })
+        if any(clean(fixture.get(field)) != before_values[field] for field in before_values):
+            updated_fixtures.add(fixture_id)
 
         result = _result_row(fixture_id, observation, source_id)
         if result is not None:
@@ -534,6 +567,7 @@ def ingest_provider_export(
             create=False,
             source_url=clean(standing.get("source_url")),
             retrieved_at_utc=clean(standing.get("retrieved_at_utc")),
+            competition_teams=competition_teams,
         )
         if not team_id:
             unmatched.append({
@@ -581,6 +615,7 @@ def ingest_provider_export(
             create=False,
             source_url=clean(statistic.get("source_url")),
             retrieved_at_utc=clean(statistic.get("retrieved_at_utc")),
+            competition_teams=competition_teams,
         )
         if not team_id:
             unmatched.append({
@@ -635,7 +670,7 @@ def ingest_provider_export(
         updates["seasons"] = list(seasons.values())
     if teams_created := sum(1 for team in teams.values() if clean(team.get("source_id")) == source_id):
         updates["teams"] = list(teams.values())
-    if created_fixtures:
+    if created_fixtures or updated_fixtures:
         updates["fixtures"] = fixtures
     if results_written:
         updates["results"] = list(results.values())
@@ -657,6 +692,7 @@ def ingest_provider_export(
         "observation_count": len(observations),
         "matched_observation_count": matched,
         "created_fixture_count": created_fixtures,
+        "updated_fixture_count": len(updated_fixtures),
         "created_fixtures": created_fixtures_detail,
         "created_team_count": teams_created,
         "created_competition_count": competitions_created,

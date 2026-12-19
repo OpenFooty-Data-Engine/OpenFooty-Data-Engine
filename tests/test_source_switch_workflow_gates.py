@@ -317,14 +317,14 @@ def test_sportsapipro_status_does_not_veto_public_source_uses() -> None:
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
     assert source["enabled"] is True
-    assert source["status"] == "COLLECTION_APPROVED"
+    assert source["status"] == "DOWNSTREAM_USE_APPROVED"
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["activity_permissions"]["training"] is False
     assert source["activity_permissions"]["prediction"] is False
     assert source["activity_permissions"]["redistribution"] is False
     assert source["activity_permissions"]["commercial_use"] is False
     assert row["control"]["enabled"] is True
-    assert row["control"]["status"] == "COLLECTION_APPROVED"
+    assert row["control"]["status"] == "DOWNSTREAM_USE_APPROVED"
     assert row["control"]["activity_permissions"] == source["activity_permissions"]
     assert row["control"]["rights_status"] == source["rights_status"]
 

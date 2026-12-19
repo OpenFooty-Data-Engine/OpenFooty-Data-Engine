@@ -17,10 +17,12 @@ DATASETS = (
     "fixtures",
     "results",
     "match_statistics",
+    "source_observations",
     "teams",
     "standings",
     "lineups",
     "player_availability",
+    "team_availability",
 )
 REPORT_SOURCES = (
     "espn",
@@ -30,7 +32,19 @@ REPORT_SOURCES = (
     "football-data-org",
     "statsbomb",
     "thesportsdb",
+    "highlightly",
+    "api-ninjas",
+    "goal-api",
+    "football-charts-free-api",
+    "sportsapipro",
+    "fpl",
+    "football-data-co-uk",
+    "premier-league-pulselive",
 )
+CANONICAL_DATASET_FILES = {
+    "player_availability": "availability.csv",
+    "team_availability": "team_availability.csv",
+}
 CANONICAL_SOURCE_ALIASES = {
     "openfootball": ("openfootball_football_json",),
 }
@@ -53,7 +67,7 @@ def canonical_counts(data_dir: Path) -> dict[str, Counter[str]]:
     """Return canonical row counts keyed by dataset and source ID."""
     counts: dict[str, Counter[str]] = {}
     for dataset in DATASETS:
-        path = data_dir / f"{dataset}.csv"
+        path = data_dir / CANONICAL_DATASET_FILES.get(dataset, f"{dataset}.csv")
         counter: Counter[str] = Counter()
         if path.exists():
             with path.open(newline="", encoding="utf-8") as handle:

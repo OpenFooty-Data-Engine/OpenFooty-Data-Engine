@@ -50,6 +50,18 @@ jobs:
             --output-dir diagnostics \
             --season-label "2026/27"
 
+      - name: Stage latest minimal snapshot for canonical ingestion
+        if: always() && steps.collect.outcome == 'success'
+        run: |
+          set -euo pipefail
+          latest="$(find "$RUNNER_TEMP/fpl-availability-archive/snapshots" -type f -name '*.json' | sort | tail -1)"
+          if [ -n "$latest" ]; then
+            cp "$latest" diagnostics/fpl_availability_snapshot.json
+          else
+            echo "::error::No FPL snapshot was found in the archive worktree."
+            exit 1
+          fi
+
       - name: Compare latest verified FPL availability snapshots
         if: always() && steps.collect.outcome == 'success'
         env:
@@ -91,6 +103,7 @@ jobs:
           path: |
             diagnostics/fpl_availability_collection_*.json
             diagnostics/fpl_availability_collection_*.md
+            diagnostics/fpl_availability_snapshot.json
             diagnostics/fpl_availability_change_audit_*.json
             diagnostics/fpl_availability_change_audit_*.md
           if-no-files-found: warn

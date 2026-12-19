@@ -118,7 +118,7 @@ def test_collect_writes_quarantine_export_and_requested_metric_coverage(tmp_path
     assert report["requests_attempted"] == 2
     assert report["coverage"]["status"] == "QUALIFIED_ALL_REQUESTED_METRICS"
     assert report["coverage"]["requested_metrics"]["shots"]["observations_with_metric"] == 1
-    assert report["source_permission"]["activity_permissions"]["canonical_ingestion"] is False
+    assert report["source_permission"]["activity_permissions"]["canonical_ingestion"] is True
     assert (tmp_path / "out" / "sportsapipro_statistics.json").is_file()
     assert (tmp_path / "out" / "sportsapipro_metric_rows.csv").is_file()
     assert not (tmp_path / "out" / "match_statistics.csv").exists()
@@ -174,9 +174,8 @@ def test_collect_fails_closed_before_network_without_a_key(tmp_path):
     assert report["requests_attempted"] == 0
 
 
-def test_canonical_ingestion_is_excluded_even_with_public_access_evidence():
-    with pytest.raises(SourceControlError):
-        require_source_operation("sportsapipro", "canonical_ingestion")
+def test_canonical_ingestion_is_allowed_after_owner_authorization():
+    require_source_operation("sportsapipro", "canonical_ingestion")
     require_source_operation("sportsapipro", "quarantine_collection")
 
 
