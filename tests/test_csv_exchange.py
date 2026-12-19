@@ -75,6 +75,18 @@ def _fill(csv_text, values):
     return stream.getvalue()
 
 
+def _abstain(csv_text, key, reason):
+    reader = csv.DictReader(io.StringIO(csv_text))
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=reader.fieldnames, lineterminator="\n")
+    writer.writeheader()
+    for row in reader:
+        if (row["entity_key"], row["field_name"]) == key:
+            row["abstain_reason"] = reason
+        writer.writerow(row)
+    return stream.getvalue()
+
+
 def _rewrite(source, target, updates):
     with zipfile.ZipFile(source) as archive:
         members = {name: archive.read(name) for name in archive.namelist()}
@@ -212,6 +224,23 @@ def test_submission_manifest_batch_mismatch_is_rejected(tmp_path):
             archive.writestr(name, members[name])
     with pytest.raises(PackageError, match="batch_id"):
         read_package(broken)
+
+
+def test_abstain_reason_formula_prefix_is_neutralized(tmp_path):
+    exported = _export(tmp_path)
+    package = _rewrite(exported["package"], tmp_path / "returned.zip", {
+        "fixtures.csv": _abstain(
+            read_package(exported["package"])["files"]["fixtures.csv"],
+            (FIXTURE, "venue"),
+            "=cmd|' /C calc'!A0",
+        ),
+    })
+    store = CsvStore(tmp_path / "data")
+    report = import_submission(package, store, output_dir=tmp_path / "data")
+    assert report["outcomes"] == {"ABSTAIN": 1}
+    rows = store.read("completion_candidates")
+    assert rows[0]["validator_reason"].startswith("'=")
+    assert not rows[0]["validator_reason"].startswith("=")
 
 
 def test_path_traversal_member_is_rejected(tmp_path):

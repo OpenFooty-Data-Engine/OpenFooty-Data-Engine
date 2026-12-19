@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Approved. Phase 0 complete; Phase 1 contracts delivered; evidence-integrity guard implemented; Phase 2 G1 adapter implemented.
-**Baseline:** `main` @ `867e9e2`; local suite `2207 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 11 exchange tests).
+**Baseline:** `main` @ `867e9e2`; local suite `2208 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 12 exchange tests).
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
 ---

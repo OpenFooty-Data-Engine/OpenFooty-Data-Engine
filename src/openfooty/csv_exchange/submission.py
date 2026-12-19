@@ -12,7 +12,7 @@ from ..completion_candidates import append_candidates, build_candidate_record
 from ..completion_evidence import ValidationResult, validate_candidate
 from ..completion_queue import canonical_sha256
 from .package import PackageError, read_package
-from .template_factory import clean, formula_unsafe
+from .template_factory import clean, escape_cell, formula_unsafe
 
 IMPORT_VERSION = "ande-csv-import-v1"
 
@@ -137,7 +137,9 @@ def import_submission(
             seen.add(key)
 
             value = clean(row["proposed_value"])
-            abstain_reason = clean(row["abstain_reason"])
+            # Provider text reaches validator_reason, so neutralize formula
+            # prefixes before it is stored in the candidate CSV.
+            abstain_reason = escape_cell(clean(row["abstain_reason"]))
             if not value:
                 if abstain_reason:
                     envelope = _envelope(

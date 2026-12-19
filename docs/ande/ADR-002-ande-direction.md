@@ -75,7 +75,7 @@ ADR-001 remains **authoritative for storage**: canonical data stays in versioned
 - Evidence-integrity regression: reproduced, fixed, regression-tested (`ANDE_EVIDENCE_INTEGRITY_REVIEW.md`).
 - G1 adapter: implemented (`src/openfooty/csv_exchange/`, `openfooty csv-export` / `csv-import`; see `ANDE_CSV_EXCHANGE_USAGE.md`).
 - G1 scheduling: remains **disabled** pending explicit threshold evaluation.
-- Full suite: `2207 passed, 2 skipped, 93 subtests passed`.
+- Full suite: `2208 passed, 2 skipped, 93 subtests passed`.
 
 ## Follow-up
 
