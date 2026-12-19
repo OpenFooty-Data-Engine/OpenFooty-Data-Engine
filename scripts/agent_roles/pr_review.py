@@ -286,21 +286,18 @@ def evidence(number,sha,trigger_workflow,event_conclusion):
     body += ['','Check runs']+['- '+x for x in labels or ['No check runs found.']]
     body += ['','Findings']+['- '+x for x in findings or ['No automated policy findings.']]
     body += ['','This role prepares evidence only. The independent Auditor supplies the approval; the merge gate uses the standard GitHub API and branch protection. No owner sign-off is required for low- or high-risk PRs.']
-    body_text='\n'.join(body)
     ready=status.startswith('READY FOR AUTOMATIC MERGE')
     final_marker='<!-- openfooty-evidence-final:'+sha+' -->'
-    has_final=any(final_marker in (x.get('body') or '') for x in comments)
+    # The final marker belongs to the single packet comment. A standalone final
+    # comment races with the packet and makes the merge gate see an ambiguous state.
+    if ready: body.insert(1,final_marker)
+    body_text='\n'.join(body)
     if existing:
         if (existing.get('body') or '') != body_text:
             api('PATCH','/repos/'+REPO+'/issues/comments/'+str(existing['id']),{'body':body_text})
             print('Updated evidence packet for PR #'+str(number)+' SHA '+sha)
-        if ready and not has_final:
-            final_body='\n'.join([final_marker,'## Evidence review completed', '@'+OWNER+' — all observed project checks have completed successfully for this exact SHA.','PR: #'+str(number),'Head SHA: '+sha,'READY FOR AUTOMATIC MERGE after exact-head independent Auditor approval and completed checks.'])
-            api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':final_body})
-            print('Posted final owner notification for PR #'+str(number)+' SHA '+sha)
     else:
-        if ready: body.insert(1,final_marker)
-        api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':'\n'.join(body)})
+        api('POST','/repos/'+REPO+'/issues/'+str(number)+'/comments',{'body':body_text})
         print('Posted evidence packet for PR #'+str(number)+' SHA '+sha)
     return sha
 

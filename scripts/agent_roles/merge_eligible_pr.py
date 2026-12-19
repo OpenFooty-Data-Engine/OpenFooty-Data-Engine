@@ -44,6 +44,12 @@ def parse_packet(body,number,sha):
     files=tuple(re.findall(r"(?m)^- (.+?)\s*$",m.group(1)))
     need(bool(files) and len(files)==len(set(files)),"Changed-file evidence empty/duplicated")
     return files
+def evidence_packet(comments,sha):
+    packet=[c for c in comments if PACKET.findall(c.get("body") or "")==[sha]]
+    need(len(packet)==1,"Evidence packet missing or ambiguous")
+    need((packet[0].get("user") or {}).get("login")=="github-actions[bot]","Evidence packet author is untrusted")
+    need(FINAL.findall(packet[0].get("body") or "")==[sha],"Final Evidence Review marker missing from packet")
+    return packet[0]
 def validate_auditor_report(report,repo,number,sha,paths):
     need(isinstance(report,dict),"Auditor report missing or malformed")
     need(report.get("role")=="auditor" and report.get("repository")==repo,"Auditor report identity mismatch")
@@ -117,12 +123,8 @@ def main():
     need(bool(paths) and all(paths),"Live changed-file list missing")
     manifest=HandoffManifest.create(repo,number,sha,paths)
     comments=pages(f"/repos/{repo}/issues/{number}/comments")
-    final=[c for c in comments if FINAL.findall(c.get("body") or "")==[sha]]
-    packet=[c for c in comments if PACKET.findall(c.get("body") or "")==[sha]]
-    need(len(final)==1 and len(packet)==1,"Final Evidence Review marker or packet missing/ambiguous")
-    need((final[0].get("user") or {}).get("login")=="github-actions[bot]","Final marker author is untrusted")
-    need((packet[0].get("user") or {}).get("login")=="github-actions[bot]","Evidence packet author is untrusted")
-    packet_body=packet[0].get("body") or ""
+    packet=evidence_packet(comments,sha)
+    packet_body=packet.get("body") or ""
     need(parse_packet(packet_body,number,sha)==manifest.changed_files,"Packet files differ from live PR files")
     findings_section=re.search(r"(?ms)^Findings\s*\n(.*?)(?=^This role prepares evidence only\.)",packet_body)
     need(findings_section is not None and findings_section.group(1).strip()=="- No automated policy findings.",
@@ -153,9 +155,20 @@ def main():
     print("GitHub confirmed protected auto-merge request for PR #"+str(number)+" at "+sha)
 class GateTests(unittest.TestCase):
     SHA="a"*40
-    BODY=("<!-- openfooty-evidence:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
+    BODY=("<!-- openfooty-evidence:"+SHA+" -->\n<!-- openfooty-evidence-final:"+SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
       "PR: #752\nExact head SHA: "+SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\nCheck runs\n- Python: success\n")
     def test_valid_packet(self): self.assertEqual(parse_packet(self.BODY,752,self.SHA),("a.py","b.yml"))
+    def packet_comment(self, body=None, login="github-actions[bot]"):
+        return {"user":{"login":login},"body":self.BODY if body is None else body}
+    def test_evidence_packet_ignores_orphaned_final_marker(self):
+        orphan={"user":{"login":"github-actions[bot]"},"body":"<!-- openfooty-evidence-final:"+self.SHA+" -->\n## Evidence review completed\n"}
+        self.assertEqual(evidence_packet([orphan,self.packet_comment()],self.SHA)["body"],self.BODY)
+    def test_evidence_packet_fails_closed(self):
+        with self.assertRaises(GateError): evidence_packet([],self.SHA)
+        with self.assertRaises(GateError): evidence_packet([self.packet_comment(),self.packet_comment()],self.SHA)
+        no_final=self.BODY.replace("<!-- openfooty-evidence-final:"+self.SHA+" -->\n","")
+        with self.assertRaises(GateError): evidence_packet([self.packet_comment(no_final)],self.SHA)
+        with self.assertRaises(GateError): evidence_packet([self.packet_comment(login="other[bot]")],self.SHA)
     def test_reconnaissance_section_is_not_changed_files(self):
         body=("<!-- openfooty-evidence:"+self.SHA+" -->\nStatus: READY FOR AUTOMATIC MERGE — exact-head auditor approval and checks passed\n"
           "PR: #752\nExact head SHA: "+self.SHA+"\nAuditor workflow: success\nCheck status: passed\nChanged files\n- a.py\n- b.yml\n\n"
