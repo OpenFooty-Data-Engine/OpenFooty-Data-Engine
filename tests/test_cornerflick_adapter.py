@@ -185,3 +185,18 @@ def test_collection_selects_newest_match_and_writes_normalized_export(tmp_path, 
         {"metric": "shotsOnGoal", "source_metric": "Shots on Target", "home": "8", "away": "7", "unit": "count", "period": "full_time"},
         {"metric": "expectedGoals", "source_metric": "xG", "home": "1.72", "away": "1.91", "unit": "decimal", "period": "full_time"},
     ]
+
+
+def test_competition_config_uses_canonical_competition_ids():
+    import json
+    from pathlib import Path
+
+    config = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "cornerflick_competitions.json")
+        .read_text(encoding="utf-8")
+    )
+    mapping = {entry["slug"]: entry for entry in config["competitions"]}
+    assert mapping["premier-league"]["competition_id"] == "eng-pl"
+    assert mapping["la-liga"]["competition_id"] == "es-laliga"
+    for entry in config["competitions"]:
+        assert entry["season_id"] == f"{entry['competition_id']}:2026-27"
