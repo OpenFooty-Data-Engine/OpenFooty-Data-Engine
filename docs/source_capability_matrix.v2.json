@@ -2,7 +2,7 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-12-19T08:30:00Z",
+  "generated_at_utc": "2026-12-19T00:00:00Z",
   "baseline_ref": "main",
   "baseline_commit": "5d704dda5f695fbb0e21f8f236077afa0cb1bbe5",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, technical access controls, freshness, provenance and record-level quality. The project owner explicitly authorizes redistribution and commercial use of publicly accessible sources where public-access evidence is recorded. Source switches gate new network retrieval only; explicit exclusions, provenance, attribution and record-level quality remain separate.",
@@ -320,6 +320,182 @@
       ]
     },
     {
+      "source_id": "api-football",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "standings",
+        "events",
+        "lineups",
+        "statistics",
+        "injuries",
+        "transfers"
+      ],
+      "observed_evidence": {
+        "access": "API key required; existing app-side adapter observed; official free plan documents 100 requests/day and 10 requests/minute, with season/competition coverage varying by plan.",
+        "future_fixture_support": "Documented fixtures endpoints; not yet collected by engine.",
+        "current_account_entitlement": "Not yet verified in engine.",
+        "free_plan": {
+          "price_usd_per_month": 0,
+          "requests_per_day": 100,
+          "requests_per_minute": 10,
+          "competitions": "All competitions/endpoints; free plan limited by available seasons",
+          "source_docs": [
+            "https://www.api-football.com/pricing/",
+            "https://www.api-football.com/news/post/how-ratelimit-works",
+            "https://www.api-football.com/documentation-v3"
+          ]
+        },
+        "engine_adapter": {
+          "module": "src/openfooty/adapters/api_football.py",
+          "collector": "scripts/collect_api_football_future_fixtures.py",
+          "max_date_requests_per_run": 7,
+          "minimum_request_gap_seconds": 6.2,
+          "source_switch_enabled": false,
+          "credential_secret": "APISPORTS_API_KEY"
+        }
+      },
+      "implementation": {
+        "status": "ENGINE_ADAPTER_AND_QUARANTINE_COLLECTOR_IMPLEMENTED; LIVE_PROBE_PENDING",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; RECORD_LEVEL_UPSTREAM_PROVENANCE_TO_BE_AUDITED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "API key required; use only existing owner-configured credentials; free-tier quota 100/day and 10/minute; do not use paid endpoints."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Configure APISPORTS_API_KEY in GitHub Actions and explicitly enable the api-football source switch before any live call.",
+        "Use the /status endpoint to confirm the account is on the Free plan and has at least seven daily requests remaining.",
+        "Capture a seven-day UTC fixture window using at most seven date requests; respect the 10/minute cap and stop on HTTP 429 without retry.",
+        "Reconcile fixture identity, UTC kickoff and lifecycle against official schedules and independent providers; do not promote to canonical ingestion or model inputs until parity gates pass."
+      ],
+      "evidence_refs": [
+        "https://api-football.com/documentation-v3",
+        "https://www.api-football.com/pricing"
+      ],
+      "model_use": {
+        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "DISCOVERED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
+      "source_id": "api-ninjas",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "scores",
+        "teams",
+        "competitions",
+        "historical_results"
+      ],
+      "observed_evidence": {
+        "access": "API key required; previous three-date trial produced 63/63 HTTP 200 responses, 34 unique fixture IDs across eight non-empty competitions.",
+        "trial_findings": "30 scheduled and four cancelled records; 28 genuinely scheduled in-window after excluding date anomalies and one stale conditional playoff record.",
+        "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
+      },
+      "implementation": {
+        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
+        "canonical_ingestion": true,
+        "model_inputs": true
+      },
+      "freshness": {
+        "status": "NOT_COLLECTED_SOURCE_SWITCH_OFF",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; IDENTITY_AND_DATE_ANOMALIES_OBSERVED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "Credentialed API: the key, quota and rate limit remain technical controls.",
+        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
+      ],
+      "evidence_refs": [
+        "https://api-ninjas.com/api/football",
+        "https://api-ninjas.com/pricing"
+      ],
+      "model_use": {
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
+      },
+      "control": {
+        "enabled": true,
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [],
+        "model_readiness": {
+          "training": true,
+          "prediction": true
+        },
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
       "source_id": "caf_afcon_2027",
       "source_type": "confederation_qualifier_schedule",
       "control": {
@@ -427,6 +603,119 @@
       ]
     },
     {
+      "source_id": "cornerflick",
+      "source_type": "published_match_statistics_files",
+      "control": {
+        "enabled": true,
+        "status": "COLLECTION_APPROVED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [],
+        "public_use_approvals": {
+          "redistribution": true,
+          "commercial_use": true
+        }
+      },
+      "advertised_capabilities": [
+        "completed_match_records",
+        "team_match_statistics",
+        "possession",
+        "shots",
+        "shots_on_target",
+        "corners",
+        "fouls",
+        "saves",
+        "offsides",
+        "passes",
+        "lineups",
+        "match_events"
+      ],
+      "observed_evidence": {
+        "qualification_status": "PARSER_IMPLEMENTED_SAMPLE_VALIDATION_PENDING",
+        "public_catalogue": "https://cornerflick.com/data",
+        "documented_files": [
+          "data.json",
+          "stats.csv",
+          "events.csv",
+          "lineups.csv"
+        ],
+        "documented_statistics": [
+          "possession",
+          "shots",
+          "corners",
+          "and other team statistics"
+        ],
+        "observed_sample_pages": [
+          "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13"
+        ],
+        "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
+        "records_ingested": 0,
+        "input_file_samples_executed": 0,
+        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured.",
+        "live_collection": "Not yet observed; first scheduled/manual run will produce measured coverage."
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/cornerflick.py",
+        "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
+        "implementation_status": "COLLECTION_IMPLEMENTED_ENABLED",
+        "canonical_ingestion": false,
+        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner approval required."
+      },
+      "access_restrictions": [
+        "Respect Cornerflick host and HTTP technical controls; no authentication or anti-bot bypass.",
+        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner approval."
+      ],
+      "freshness": {
+        "status": "NOT_YET_MEASURED",
+        "evidence": "Collector retains source last_updated_at and actual retrieval timestamps; first natural run establishes observed freshness."
+      },
+      "provenance": {
+        "status": "SOURCE_NATIVE_IDS_HASHES_AND_UPSTREAM_LINEAGE_CAPTURED",
+        "evidence": "Collector retains permanent match ID, source URLs, data.json/stats.csv SHA-256 hashes, timestamps, and upstream provider/record IDs exposed in JSON."
+      },
+      "model_use": {
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "Owner authorization is recorded for publicly accessible Cornerflick files; technical readiness remains unqualified pending representative sample and lineage validation."
+      },
+      "next_evidence": [
+        "First scheduled/manual run: verify real season-index CSV and per-match file compatibility.",
+        "Measure metric coverage, missingness and freshness by competition/season.",
+        "Reconcile source-native match IDs to canonical fixtures without guessing; retain unmatched observations.",
+        "Compare metrics with ESPN and group shared API-Football lineage to prevent double-counting.",
+        "Qualify individual metrics and competitions before canonical promotion."
+      ],
+      "evidence_refs": [
+        "https://cornerflick.com/data",
+        "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
+        "scripts/ingest_cornerflick_statistics.py",
+        "docs/CORNERFLICK_STATISTICS_INGESTION.md"
+      ],
+      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection is active; canonical promotion remains quality- and owner-gated.",
+      "source_declared_terms": [
+        "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com"
+      ]
+    },
+    {
       "source_id": "datasportsapi",
       "source_type": "football_fixture_summary_api",
       "advertised_capabilities": [
@@ -514,6 +803,14 @@
           ],
           "audit": "data/verification/recent_result_window_audit_2026-11-27.json",
           "note": "Target-competition subset only; do not use provider-global score-pair totals as completed target results."
+        },
+        "retirement": {
+          "retired_at_utc": "2026-12-19T00:00:00Z",
+          "reason": "free_trial_ended_http_402",
+          "replacement_provider": "espn",
+          "replacement_role": "team_level_match_statistics",
+          "new_requests_permitted": false,
+          "canonical_ingestion_permitted": false
         }
       },
       "implementation": {
@@ -533,10 +830,10 @@
         "status": "PROVIDER_LEVEL_RETRIEVAL_PROVENANCE_CAPTURED; PER_RECORD_UPSTREAM_LINEAGE_NOT_DISCLOSED"
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "NOT_READY_SCOPE_EXCLUDED",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Retired 19 December 2026 after HTTP 402. Historical rows are audit evidence only; ESPN replaces team-level match statistics. Canonical ingestion and downstream model use are explicitly excluded."
       },
       "next_evidence": [
         "Complete upcoming-window pagination within the documented free quota, without exceeding daily or per-minute limits.",
@@ -557,7 +854,7 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/recent_result_window_audit_2026-11-27.json"
       ],
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
@@ -575,7 +872,13 @@
           "commercial_use": false
         },
         "owner_authorized_use": false,
-        "excluded_operations": [],
+        "excluded_operations": [
+          "canonical_ingestion",
+          "analytics",
+          "training",
+          "evaluation",
+          "prediction"
+        ],
         "public_use_approvals": {
           "redistribution": false,
           "commercial_use": false
@@ -594,7 +897,7 @@
       "source_type": "public_scoreboard_api",
       "control": {
         "enabled": true,
-        "status": "QUARANTINE_ONLY",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -611,7 +914,10 @@
           "commercial_use": false
         },
         "owner_authorized_use": false,
-        "excluded_operations": [],
+        "excluded_operations": [
+          "training",
+          "prediction"
+        ],
         "public_use_approvals": {
           "redistribution": false,
           "commercial_use": false
@@ -625,7 +931,10 @@
         "fixtures",
         "kickoff_timestamps",
         "match_status",
-        "venues"
+        "venues",
+        "results",
+        "team_statistics",
+        "match_statistics"
       ],
       "observed_evidence": {
         "qualification_date": "2026-11-25",
@@ -831,6 +1140,19 @@
             "explicit_counts_in_original_artifact": false,
             "basis": "The collector raises and fails the run on either duplicate source event IDs or duplicate natural keys; the successful run therefore passed both guards, although the original report did not emit numeric duplicate counts."
           }
+        },
+        "replacement_qualification": {
+          "date": "2026-12-19",
+          "scope": "seven configured ESPN competitions, 2026-12-05 to 2026-12-12",
+          "completed_fixtures": 89,
+          "summaries_requested": 20,
+          "summaries_succeeded": 20,
+          "summaries_failed": 0,
+          "distinct_numeric_metrics": 28,
+          "missing_core_metrics": 0,
+          "canonical_ingestion_scope": "team-level match_statistics only",
+          "matching_rule": "exactly one canonical fixture by competition, season, date and team pair; canonical score must agree when present",
+          "unmatched_policy": "quarantine; never create fixture, team, result or prediction"
         }
       },
       "implementation": {
@@ -866,10 +1188,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports. Natural run #45704665610 preserved ESPN event IDs, request URLs and normalized status/kickoff fields in its 90-day artifact; full raw HTTP response bodies were not retained."
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "training": "NOT_READY_SCOPE_EXCLUDED",
         "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Canonical ingestion approved for team-level match statistics only after the 19 December 2026 replacement decision. Training and prediction remain explicitly excluded pending a separate owner decision."
       },
       "next_evidence": [
         "Verify the seeded historical ledger and confirm that the first post-merge weekly run blocks before provider access if active prior requests plus the planned 49 exceed 50; do not rerun the blocked job.",
@@ -1539,6 +1861,81 @@
       ]
     },
     {
+      "source_id": "goal-api",
+      "source_type": "credentialed_football_api",
+      "control": {
+        "enabled": true,
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": true,
+          "commercial_use": true
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [],
+        "model_readiness": {
+          "training": true,
+          "prediction": true
+        }
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "teams",
+        "competitions"
+      ],
+      "observed_evidence": {
+        "fixture_capture": "Bounded Ligue 2 trial and multi-competition quarantine captures retain provider-native league, fixture, team and season IDs, UTC kickoffs, lifecycle status, retrieval timestamps and payload hashes.",
+        "coverage": "Provider advertises broad league coverage; only retained artifacts establish observed coverage. No complete competition matrix has been verified.",
+        "lineage": "Upstream feed lineage and independence from other providers remain unestablished."
+      },
+      "implementation": {
+        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
+        "canonical_ingestion": true,
+        "qualification": "Daily multi-competition fixture capture is bounded and quarantine-only. The source was previously absent from the authoritative registry, so scheduled runs were blocked before collection.",
+        "model_inputs": true
+      },
+      "access_restrictions": [
+        "Credentialed API: the key, quota and rate limit remain technical controls.",
+        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
+      ],
+      "freshness": {
+        "status": "RETRIEVAL_BOUNDED",
+        "evidence": "Each capture records retrieval timestamps and response hashes; freshness is assessed per retained artifact, not from provider claims."
+      },
+      "provenance": {
+        "status": "PARTIAL",
+        "evidence": "Raw response bodies, hashes, status codes and rate-limit headers are retained in workflow artifacts. Upstream lineage is unresolved."
+      },
+      "model_use": {
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
+      },
+      "next_evidence": [
+        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
+      ],
+      "evidence_refs": [
+        "docs/verification/GOAL_API_MULTI_COMPETITION_CAPTURE.md",
+        "docs/verification/GOAL_API_LIGUE2_TRIAL_2026-11-28.md",
+        "docs/verification/GOAL_API_FIXTURE_SOURCE_DISCOVERY_2026-11-28.md"
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate; the control's excluded_operations enforce quarantine-only scope): GOAL API terms grant no licence to underlying sports-data rights and place rights-holder authorization on the user."
+      ]
+    },
+    {
       "source_id": "highlightly",
       "source_type": "football_fixture_api",
       "advertised_capabilities": [
@@ -1856,6 +2253,122 @@
         "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): LFP site terms prohibit reproduction without prior written authorization",
         "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): Personal consultation is not a data-reuse licence"
       ]
+    },
+    {
+      "source_id": "livescorefootball-api",
+      "source_type": "public_aggregator_fixture_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "live_scores",
+        "results",
+        "standings",
+        "play_by_play",
+        "team_catalogue"
+      ],
+      "observed_evidence": {
+        "live_probe": {
+          "observed_at_utc": "2026-11-29T15:13:49Z",
+          "last_successful_sync_at_utc": "2026-11-29T15:13:43Z",
+          "active_club_competitions": 35,
+          "stored_matches": 3669,
+          "play_by_play_events": 2052297,
+          "upstream_calls_during_request": false
+        },
+        "premier_league": {
+          "slug": "eng.1",
+          "season": "2026-27",
+          "teams": 20,
+          "stored_matches": 380
+        },
+        "future_window": {
+          "from": "2026-12-01",
+          "to": "2026-12-06",
+          "scheduled_fixtures": 20,
+          "utc_kickoff_dates": 2,
+          "status_state": "pre",
+          "completed": false
+        },
+        "rolling_window": {
+          "from": "2026-11-29",
+          "to": "2026-12-06",
+          "events": 26,
+          "status_counts": {
+            "pre": 21,
+            "in": 4,
+            "post": 1
+          }
+        },
+        "coverage_note": "Public page advertises 33 competitions while API metadata returned 35; retain this discrepancy."
+      },
+      "implementation": {
+        "status": "DISCOVERY_PROBE_ONLY; QUARANTINE_COLLECTOR_NOT_YET_BUILT",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "SINGLE_LIVE_PROBE; CURRENT_SYNC_OBSERVED",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PUBLIC_AGGREGATOR_MIRROR; UPSTREAM_LINEAGE_UNDISCLOSED; ESPN_LIKE_ID_AND_EVENT_SHAPE; INDEPENDENCE_UNPROVEN",
+        "notes": []
+      },
+      "access_restrictions": [
+        "Public API; no API key required; respect the documented public rate limit; upstream provider is not identified; do not count as independent corroboration or production fixture coverage."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): The public project README states that no separate licence for upstream third-party data is asserted; retain this as source-declared metadata, not a project permission gate."
+      ],
+      "next_evidence": [
+        "Build a bounded seven-day quarantine collector across all available competitions; retain raw payload hashes; capture at least three natural snapshots; compare fixture identity, UTC kickoff and lifecycle against ESPN, football-data.org, Football Charts and official schedules; do not count or promote until those gates pass."
+      ],
+      "evidence_refs": [
+        "https://worldcup26.ir/football-api",
+        "https://worldcup26.ir/api-docs",
+        "https://worldcup26.ir/openapi.json",
+        "https://worldcup26.ir/get/soccer/meta",
+        "https://worldcup26.ir/get/soccer/leagues?kind=club&available=true",
+        "https://github.com/rezarahiminia/livescoreFootball"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
     },
     {
       "source_id": "open-matchday",
@@ -3737,6 +4250,525 @@
       "source_declared_terms": []
     },
     {
+      "source_id": "openscores",
+      "source_type": "credentialed_historical_observation_api",
+      "advertised_capabilities": [
+        "historical_fixture_observations",
+        "results",
+        "team_catalogue",
+        "competition_catalogue",
+        "season_catalogue",
+        "provider_entity_observations"
+      ],
+      "observed_evidence": {
+        "access": "Bearer API key required (OPENSCORES_API_KEY); existing app-side adapter observed.",
+        "previous_audit": {
+          "competitions": 6,
+          "observations": 300,
+          "matched_candidates": 150,
+          "pending_candidates": 150,
+          "verified_existing_entity_links": 66,
+          "ambiguous_fixture_matches": 0,
+          "upcoming_fixtures": 0
+        },
+        "scope": "Historical/catalogue match observations only; do not use for future fixture discovery."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY; ENGINE_ADAPTER_NOT_INTEGRATED",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "HISTORICAL_OBSERVATION_SNAPSHOT; ZERO_UPCOMING_FIXTURES_IN_LAST_AUDIT",
+        "notes": []
+      },
+      "provenance": {
+        "status": "AUTHENTICATED_API; PROVIDER_ENTITY_LINKS_REQUIRE_REVIEW",
+        "notes": []
+      },
+      "access_restrictions": [
+        "Bearer key required; no upcoming fixtures were observed in the previous audit; future-fixture discovery is explicitly excluded; identity matches remain candidates until reviewed."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): The provider terms permit personal/commercial product use and caching/transformation; raw data resale as a competing dataset/API is described as prohibited."
+      ],
+      "next_evidence": [
+        "Port the existing app adapter into the engine; collect historical observations only; reconcile 150 pending candidates and preserve the 66 existing verified links; do not create canonical links automatically."
+      ],
+      "evidence_refs": [
+        "https://api.openscores.ai/mcp/"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "future_fixture_discovery",
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
+      "source_id": "pitchapi",
+      "source_type": "credentialed_match_statistics_api",
+      "control": {
+        "enabled": true,
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE",
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced. PitchAPI-specific: the project owner supplied a live key on 2026-12-19 and directed PitchAPI to become the primary per-match statistics source. Canonical ingestion is limited to exact competition, season, date and team-pair matches with a matching canonical score. Training and prediction remain excluded pending a separate readiness approval.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "training",
+          "prediction"
+        ],
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "kickoff_timestamps",
+        "match_status",
+        "venues",
+        "results",
+        "team_statistics",
+        "match_statistics",
+        "lineups",
+        "events"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-12-19",
+        "base_url": "https://api.pitchapi.dev/v1",
+        "probe_results": {
+          "date_endpoint": "HTTP 200, finished matches returned",
+          "league_catalogue": "77 leagues",
+          "premier_league_matches": "380 fixtures, 150 finished",
+          "match_statistics": "7 groups, 43 items across All, FirstHalf and SecondHalf",
+          "lineups": "confirmed lineups, formations, starters and coaches",
+          "events": "goals, substitutions and cards"
+        },
+        "production_run": {
+          "run_id": 50460867861,
+          "requests_attempted": 172,
+          "observations": 154,
+          "metric_rows": 11474,
+          "errors": 0
+        },
+        "canonical_ingestion_sample": {
+          "fixtures_matched": 65,
+          "rows_prepared": 4810,
+          "unmatched": 89,
+          "ambiguous": 0,
+          "score_conflicts": 0,
+          "statistic_conflicts": 0
+        }
+      },
+      "implementation": {
+        "canonical_ingestion": true,
+        "adapter": "src/openfooty/adapters/pitchapi.py",
+        "ingestion": "src/openfooty/pitchapi_statistics_ingestion.py",
+        "workflow": ".github/workflows/collect-pitchapi-match-statistics.yml",
+        "storage": "Append-only pitchapi-statistics-archive branch plus 90-day diagnostics artifact",
+        "status": "PRODUCTION_COLLECTION_AND_CANONICAL_INGESTION"
+      },
+      "access_restrictions": [
+        "Requires PITCHAPI_API_KEY in the X-API-KEY header; the key is never written to URLs or committed files.",
+        "The documented account quota was not returned in response headers; the default run budget is 260 requests and must be reviewed before increasing it.",
+        "AFCON is absent from the PitchAPI league catalogue; the World Cup entry is historical only.",
+        "Canonical ingestion writes only exact competition, season, date and team-pair matches with score agreement; unmatched and ambiguous observations stay quarantined."
+      ],
+      "freshness": {
+        "status": "Daily collection workflow at 20:30 UTC before the 22:40 UTC canonical collection.",
+        "evidence": "Run 50460867861 completed 172 requests over a seven-day finished-match window with zero errors."
+      },
+      "provenance": {
+        "status": "RAW_RESPONSE_ARCHIVE_AND_SHA256_PRESERVED",
+        "evidence": "Raw league and match-statistics responses are committed to the append-only pitchapi-statistics-archive branch. Canonical rows preserve source URL, retrieval timestamp, parser version, source event ID, source team ID and record hash."
+      },
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "PitchAPI is approved as the primary match-statistics source. Training and prediction remain explicitly excluded pending a separate readiness decision."
+      },
+      "next_evidence": [
+        "Build a reviewed PitchAPI team crosswalk for all 20 target competitions and reduce the 89 quarantined observations from the first live artifact.",
+        "Confirm the PitchAPI account request quota and rate limit before raising the 260-request default.",
+        "Inspect the first scheduled run after merge and confirm the archive branch, artifact, daily ingestion report and zero silent drops.",
+        "Decide whether PitchAPI lineups and events should feed canonical availability and event datasets."
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "config/pitchapi_competitions.json",
+        "src/openfooty/adapters/pitchapi.py",
+        "src/openfooty/pitchapi_statistics_ingestion.py",
+        ".github/workflows/collect-pitchapi-match-statistics.yml",
+        "tests/test_pitchapi_statistics_ingestion.py",
+        "docs/PITCHAPI_PRIMARY_STATISTICS_DECISION_2026-12-19.md",
+        "https://api.pitchapi.dev/v1"
+      ]
+    },
+    {
+      "source_id": "premier-league-pulselive",
+      "source_type": "football_fixture_and_statistics_api",
+      "control": {
+        "enabled": true,
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": true,
+          "prediction": true
+        },
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "excluded_operations": []
+      },
+      "advertised_capabilities": [
+        "Premier League fixtures and results",
+        "deep team match statistics",
+        "tactical and event-level metrics",
+        "formations"
+      ],
+      "observed_evidence": {
+        "status": "BOUNDED_LIVE_TRIAL_COMPLETED",
+        "retrieval_date": "2026-12-19",
+        "fixture_id": 128923,
+        "home_team_metric_values": 169,
+        "away_team_metric_values": 141,
+        "metrics_observed": [
+          "possession_percentage",
+          "accurate_pass",
+          "total_final_third_passes",
+          "ball_recovery",
+          "formation_used"
+        ],
+        "request_budget": "12 requests per run; 1 fixture-list request plus at most 8 match-stat requests",
+        "scope": "Premier League 2026/27 only; exact canonical fixture/team matching required"
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/premier_league_pulselive.py",
+        "collection": "Daily bounded quarantine collection",
+        "canonical_ingestion": true,
+        "status": "DOWNSTREAM_USE_APPROVED"
+      },
+      "access_restrictions": [
+        "Public endpoint requires browser-style Origin/Referer headers.",
+        "No credential is used.",
+        "Respect the public endpoint technical limits; keep the request cap low."
+      ],
+      "freshness": {
+        "status": "DAILY_BOUNDED",
+        "note": "Completed fixtures from the last seven days by default."
+      },
+      "provenance": {
+        "status": "PUBLIC_ENDPOINT_WITH_RESPONSE_SHA256",
+        "note": "Raw responses and response hashes are retained in the 90-day workflow artifact."
+      },
+      "model_use": {
+        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "reason": "Public visibility is blanket permission for intended project uses under the project owner instruction; technical access controls, record-level quality, provenance and model-readiness checks remain separate."
+      },
+      "next_evidence": [
+        "Verify metric definitions against an independent statistics source.",
+        "Measure coverage across a full Premier League matchweek."
+      ],
+      "evidence_refs": [
+        "https://footballapi.pulselive.com/football/stats/match/128923",
+        "https://www.premierleague.com/"
+      ]
+    },
+    {
+      "source_id": "reep-register",
+      "source_type": "identity_crosswalk_dataset",
+      "advertised_capabilities": [
+        "team_entities",
+        "provider_id_bridges",
+        "team_name_aliases",
+        "competition_ids",
+        "season_ids",
+        "redirects"
+      ],
+      "observed_evidence": {
+        "release": "2026-11-23.1",
+        "teams": 45337,
+        "competitions": 212,
+        "seasons": 1200,
+        "entities": 2061694,
+        "provider_bridges": 11162880,
+        "provider_aliases": 1160235,
+        "redirects": 7916,
+        "download_size_mb": 321,
+        "download": "Free public CSV/Parquet/DuckDB download; API access requires a bearer key."
+      },
+      "implementation": {
+        "status": "PUBLIC_DATASET_NOT_YET_DOWNLOADED",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "WEEKLY_RELEASE; CURRENT_RELEASE_2026_11_23_1",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PUBLIC_IDENTITY_CROSSWALK; NO SCORES OR MATCH STATISTICS",
+        "notes": []
+      },
+      "access_restrictions": [
+        "The complete download is approximately 321 MB; hosted API requires a key; the public dataset is the intended route."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): Reep data is published as CC0-1.0; preserve the release and checksum metadata."
+      ],
+      "next_evidence": [
+        "Download and verify the latest manifest/checksums; filter team/competition/season entities; compare the 156 OpenFootball candidates and 101 name variants; keep all matches as review candidates, not automatic canonical links."
+      ],
+      "evidence_refs": [
+        "https://www.reep.football/data/",
+        "https://www.reep.football/downloads/csv/entities",
+        "https://www.reep.football/downloads/csv/bridges",
+        "https://www.reep.football/downloads/csv/provider_aliases",
+        "https://www.reep.football/downloads/csv/redirects",
+        "https://data.reep.football/releases/latest.json",
+        "https://github.com/withqwerty/reep"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
+      "control": {
+        "enabled": false,
+        "status": "DISCOVERED",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
+      "source_id": "reep-v0",
+      "source_type": "identity_crosswalk_dataset",
+      "advertised_capabilities": [
+        "team_entities",
+        "team_name_aliases",
+        "provider_id_bridges",
+        "wikidata_qids",
+        "competition_entities",
+        "season_entities"
+      ],
+      "observed_evidence": {
+        "data_version": "2026.25",
+        "generated_at": "2026-06-21T08:36:25.920481+00:00",
+        "repository_commit": "0ec59faa5d81615b7a8200ae6121023a3bc14ce3",
+        "repository_commit_date": "2026-08-20T10:16:45Z",
+        "counts": {
+          "people": 444707,
+          "teams": 45337,
+          "competitions": 212,
+          "seasons": 1200,
+          "aliases": 27591,
+          "custom_ids": 398181
+        },
+        "files": {
+          "teams.csv": {
+            "expected_size_bytes": 4142417,
+            "git_blob_sha1": "d4c17d1a71c5854546917ffe732a9963239c100b",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv"
+          },
+          "names.csv": {
+            "expected_size_bytes": 1577542,
+            "git_blob_sha1": "1c65104196bba7e83af440b7c396dcccdfc71d51",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv"
+          },
+          "competitions.csv": {
+            "expected_size_bytes": 14029,
+            "git_blob_sha1": "afd91f3017cc6c1ee452b381e6eaf753edd7551d",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv"
+          },
+          "seasons.csv": {
+            "expected_size_bytes": 61002,
+            "git_blob_sha1": "9f87ddd7c5b2203270256527a2e52d36ed3a0044",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv"
+          },
+          "meta.json": {
+            "expected_size_bytes": 323,
+            "git_blob_sha1": "8969e4b51fb7df06618a74fcc1651011754dd1f5",
+            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json"
+          }
+        },
+        "snapshot_state": "FROZEN; v0 IDs are distinct from current Reep v1 identifiers."
+      },
+      "implementation": {
+        "status": "CANDIDATE_CROSSWALK_AUDIT_PENDING",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "FROZEN_SNAPSHOT_2026_06_21",
+        "notes": [
+          "The v0 data snapshot is frozen; repository commit is pinned for reproducibility."
+        ]
+      },
+      "provenance": {
+        "status": "PUBLIC_GITHUB_REPOSITORY_PINNED_COMMIT",
+        "notes": [
+          "Source is a public repository; raw files are pinned to an immutable commit and verified against Git blob SHA-1 before parsing."
+        ]
+      },
+      "access_restrictions": [
+        "Frozen v0 snapshot; no automatic updates; v0 and v1 identifiers are distinct; use only as candidate identity evidence."
+      ],
+      "source_declared_terms": [
+        "Source-declared term metadata (not a project permission gate under the owner's rule): the public v0 repository identifies its dataset as CC0-1.0. Preserve the pinned commit and checksum metadata."
+      ],
+      "next_evidence": [
+        "Download all five files from the pinned commit; verify byte sizes, Git blob SHA-1 and SHA-256 before parsing.",
+        "Match the 156 official-list candidates against team names and aliases; record provider IDs and Wikidata QIDs as candidate evidence only.",
+        "Cross-check the eight competition candidates against Reep v0 competition records; record season coverage gaps.",
+        "Do not create canonical provider links, accept aliases or change membership decisions automatically."
+      ],
+      "evidence_refs": [
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv",
+        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json",
+        "https://github.com/withqwerty/reep"
+      ],
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Identity crosswalk only; v0 is a frozen external candidate-evidence namespace, not a prediction feature source."
+      },
+      "control": {
+        "enabled": true,
+        "status": "DISCOVERED",
+        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": false,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction"
+        ],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
       "source_id": "rfef_segunda",
       "source_type": "official_federation_schedule",
       "control": {
@@ -4038,12 +5070,57 @@
       ]
     },
     {
-      "source_id": "sportsapipro",
-      "source_type": "aggregated_football_data_api",
+      "source_id": "sportmonks",
+      "source_type": "credentialed_football_api",
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "standings",
+        "statistics",
+        "lineups",
+        "injuries",
+        "players",
+        "teams"
+      ],
+      "observed_evidence": {
+        "access": "API key required; existing app-side adapter and prior Premier League/LaLiga imports observed.",
+        "free_plan_scope": "Current public free-plan documentation lists Denmark Superliga and Scotland Premiership; historical account imports outside that scope do not prove current entitlement.",
+        "future_fixture_support": "Documented fixtures endpoint; engine adapter not integrated."
+      },
+      "implementation": {
+        "status": "APP_SIDE_ADAPTER_ONLY",
+        "canonical_ingestion": false,
+        "model_inputs": false
+      },
+      "freshness": {
+        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
+        "notes": []
+      },
+      "provenance": {
+        "status": "PROVIDER_API; CURRENT_ACCOUNT_SCOPE_UNVERIFIED",
+        "notes": []
+      },
+      "access_restrictions": [
+        "API key required; free-plan competition coverage is restricted; current account entitlement must be checked before any request; no paid tier."
+      ],
+      "source_declared_terms": [],
+      "next_evidence": [
+        "Port the app adapter into the engine; verify current account entitlement and free-plan leagues; capture only competitions returned by the account; compare against official schedules."
+      ],
+      "evidence_refs": [
+        "https://docs.sportmonks.com/v3/api-faq",
+        "https://www.sportmonks.com/football-api/free-plan/"
+      ],
+      "model_use": {
+        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
+        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
+      },
       "control": {
         "enabled": false,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
+        "status": "DISCOVERED",
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
           "discovery": true,
@@ -4058,8 +5135,50 @@
           "redistribution": false,
           "commercial_use": false
         },
-        "owner_authorized_use": false,
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "owner_authorized_use": true,
         "excluded_operations": [],
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
+      "source_id": "sportsapipro",
+      "source_type": "aggregated_football_data_api",
+      "control": {
+        "enabled": true,
+        "status": "COLLECTION_APPROVED",
+        "rights_status": "OWNER_AUTHORIZED_ZERO_COST_SECONDARY_QUARANTINE_UPSTREAM_LINEAGE_UNRESOLVED",
+        "approved_use_scope": "Project-owner authorization dated 2026-12-19: SportsAPI Pro is enabled as a secondary, zero-cost statistics source only. Collection is limited to bounded qualification and quarantine retention using the existing free entitlement. PitchAPI remains the primary statistics source. Canonical ingestion, model training and prediction remain excluded and require the existing ST-06 scoped approval. No paid requests, subscriptions or upgrades are authorized.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": false,
+          "analytics": true,
+          "training": false,
+          "evaluation": true,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "canonical_ingestion",
+          "training",
+          "prediction",
+          "redistribution",
+          "public_release",
+          "resale",
+          "sublicensing",
+          "commercial_use"
+        ],
         "public_use_approvals": {
           "redistribution": false,
           "commercial_use": false
@@ -4115,13 +5234,34 @@
           ]
         },
         "documented_team_statistics": "40+ metrics per period on top competitions, including possession, xG, shots, passing, duels and corners",
-        "documentation_scope": "Vendor examples and coverage statements plus an OpenFooty full-pagination live qualification snapshot; the snapshot is not row-level independent upstream verification."
+        "documentation_scope": "Vendor examples and coverage statements plus an OpenFooty full-pagination live qualification snapshot; the snapshot is not row-level independent upstream verification.",
+        "live_qualification": {
+          "date": "2026-12-19",
+          "artifact": "sportsapipro-stratified-fixture-sample-50459682034",
+          "schedule_date": "2026-12-13",
+          "match_id": 16429220,
+          "statistics_periods": 3,
+          "requested_metric_families": [
+            "shots",
+            "shots_on_target",
+            "possession",
+            "corners",
+            "fouls",
+            "passes",
+            "duels",
+            "defending",
+            "goalkeeping",
+            "physical"
+          ],
+          "note": "One finished Bundesliga 2 match was probed read-only. All five requested metrics were present in the ALL period. This is a parser/coverage smoke test, not full-competition coverage."
+        }
       },
       "implementation": {
-        "adapter": "Qualification-only API client integrated; production collection adapter not implemented.",
-        "qualification": "Full-pagination live capture completed 2026-11-20/21 with the user-owned free key: 27 pages, 30 requests and a 6,149-event frame. The frozen sample contains 548 fixtures; public evidence covers 65 (62 complete, 3 partial), with Layer 9 still in progress.",
+        "adapter": "Bounded secondary-source quarantine collector implemented in src/openfooty/adapters/sportsapipro.py.",
+        "qualification": "Live schedule/statistics smoke test completed 2026-12-19; requested metrics present in the sample.",
         "canonical_ingestion": false,
-        "status": "QUARANTINE_ONLY"
+        "status": "COLLECTION_APPROVED",
+        "canonical_gate": "ST-06 scoped approval required; source_control excludes canonical_ingestion."
       },
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
@@ -4131,21 +5271,24 @@
       ],
       "freshness": {
         "status": "MANUAL_QUALIFICATION_AVAILABLE",
-        "evidence": "The user has superseded the earlier no-contact instruction on 24 November 2026. Use the public API with the user-owned key, subject to its published free-tier request limits and global/source switches."
+        "evidence": "Project owner authorized bounded zero-cost secondary-source qualification and quarantine collection on 2026-12-19. PitchAPI remains primary. No paid requests or upgrades."
       },
       "provenance": {
         "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
-        "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
+        "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers. Per-record upstream lineage is not established. A value-overlap comparison against PitchAPI is produced per collection run where an artifact is available; it cannot prove independence.",
+        "independent_from_pitchapi": "NOT_ESTABLISHED"
       },
       "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for all intended project uses under the project owner's 29 November 2026 instruction; technical access controls, record-level quality, provenance, temporal leakage and model-readiness checks remain separate."
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "QUARANTINE_ONLY",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Owner authorization is limited to zero-cost secondary-source qualification and quarantine collection. Canonical ingestion, training and prediction remain excluded."
       },
       "next_evidence": [
-        "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
-        "Complete row-level lineage and Layer 9 identity reconciliation before model readiness is enabled."
+        "Run bounded zero-cost quarantine collection across the reviewed 18-competition map and measure shots, shots on target, possession, corners and fouls by competition.",
+        "Compare overlapping values against PitchAPI and retain the result as provenance evidence; do not treat value differences as proof of independence.",
+        "Complete the ST-06 scoped promotion gate before any canonical ingestion.",
+        "Stay within the documented 100 requests per UTC day and 10 requests per minute free-tier limits."
       ],
       "evidence_refs": [
         "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
@@ -5428,965 +6571,6 @@
       ],
       "source_declared_terms": [
         "Source-declared term metadata (not a project permission gate under the owner's 29 November rule): No explicit reuse licence identified in reviewed xGTables documentation; private internal use follows the project's public-access policy; redistribution and commercial use remain separate decisions."
-      ]
-    },
-    {
-      "source_id": "api-football",
-      "source_type": "credentialed_football_api",
-      "advertised_capabilities": [
-        "fixtures",
-        "results",
-        "standings",
-        "events",
-        "lineups",
-        "statistics",
-        "injuries",
-        "transfers"
-      ],
-      "observed_evidence": {
-        "access": "API key required; existing app-side adapter observed; official free plan documents 100 requests/day and 10 requests/minute, with season/competition coverage varying by plan.",
-        "future_fixture_support": "Documented fixtures endpoints; not yet collected by engine.",
-        "current_account_entitlement": "Not yet verified in engine.",
-        "free_plan": {
-          "price_usd_per_month": 0,
-          "requests_per_day": 100,
-          "requests_per_minute": 10,
-          "competitions": "All competitions/endpoints; free plan limited by available seasons",
-          "source_docs": [
-            "https://www.api-football.com/pricing/",
-            "https://www.api-football.com/news/post/how-ratelimit-works",
-            "https://www.api-football.com/documentation-v3"
-          ]
-        },
-        "engine_adapter": {
-          "module": "src/openfooty/adapters/api_football.py",
-          "collector": "scripts/collect_api_football_future_fixtures.py",
-          "max_date_requests_per_run": 7,
-          "minimum_request_gap_seconds": 6.2,
-          "source_switch_enabled": false,
-          "credential_secret": "APISPORTS_API_KEY"
-        }
-      },
-      "implementation": {
-        "status": "ENGINE_ADAPTER_AND_QUARANTINE_COLLECTOR_IMPLEMENTED; LIVE_PROBE_PENDING",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
-        "notes": []
-      },
-      "provenance": {
-        "status": "PROVIDER_API; RECORD_LEVEL_UPSTREAM_PROVENANCE_TO_BE_AUDITED",
-        "notes": []
-      },
-      "access_restrictions": [
-        "API key required; use only existing owner-configured credentials; free-tier quota 100/day and 10/minute; do not use paid endpoints."
-      ],
-      "source_declared_terms": [],
-      "next_evidence": [
-        "Configure APISPORTS_API_KEY in GitHub Actions and explicitly enable the api-football source switch before any live call.",
-        "Use the /status endpoint to confirm the account is on the Free plan and has at least seven daily requests remaining.",
-        "Capture a seven-day UTC fixture window using at most seven date requests; respect the 10/minute cap and stop on HTTP 429 without retry.",
-        "Reconcile fixture identity, UTC kickoff and lifecycle against official schedules and independent providers; do not promote to canonical ingestion or model inputs until parity gates pass."
-      ],
-      "evidence_refs": [
-        "https://api-football.com/documentation-v3",
-        "https://www.api-football.com/pricing"
-      ],
-      "model_use": {
-        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
-      },
-      "control": {
-        "enabled": false,
-        "status": "DISCOVERED",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": true,
-        "excluded_operations": [],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "sportmonks",
-      "source_type": "credentialed_football_api",
-      "advertised_capabilities": [
-        "fixtures",
-        "results",
-        "standings",
-        "statistics",
-        "lineups",
-        "injuries",
-        "players",
-        "teams"
-      ],
-      "observed_evidence": {
-        "access": "API key required; existing app-side adapter and prior Premier League/LaLiga imports observed.",
-        "free_plan_scope": "Current public free-plan documentation lists Denmark Superliga and Scotland Premiership; historical account imports outside that scope do not prove current entitlement.",
-        "future_fixture_support": "Documented fixtures endpoint; engine adapter not integrated."
-      },
-      "implementation": {
-        "status": "APP_SIDE_ADAPTER_ONLY",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "LIVE_API_NOT_YET_PROBED_BY_ENGINE",
-        "notes": []
-      },
-      "provenance": {
-        "status": "PROVIDER_API; CURRENT_ACCOUNT_SCOPE_UNVERIFIED",
-        "notes": []
-      },
-      "access_restrictions": [
-        "API key required; free-plan competition coverage is restricted; current account entitlement must be checked before any request; no paid tier."
-      ],
-      "source_declared_terms": [],
-      "next_evidence": [
-        "Port the app adapter into the engine; verify current account entitlement and free-plan leagues; capture only competitions returned by the account; compare against official schedules."
-      ],
-      "evidence_refs": [
-        "https://docs.sportmonks.com/v3/api-faq",
-        "https://www.sportmonks.com/football-api/free-plan/"
-      ],
-      "model_use": {
-        "training": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "prediction": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
-      },
-      "control": {
-        "enabled": false,
-        "status": "DISCOVERED",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": true,
-        "excluded_operations": [],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "goal-api",
-      "source_type": "credentialed_football_api",
-      "control": {
-        "enabled": true,
-        "status": "DOWNSTREAM_USE_APPROVED",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": true,
-          "commercial_use": true
-        },
-        "owner_authorized_use": true,
-        "excluded_operations": [],
-        "model_readiness": {
-          "training": true,
-          "prediction": true
-        }
-      },
-      "advertised_capabilities": [
-        "fixtures",
-        "results",
-        "teams",
-        "competitions"
-      ],
-      "observed_evidence": {
-        "fixture_capture": "Bounded Ligue 2 trial and multi-competition quarantine captures retain provider-native league, fixture, team and season IDs, UTC kickoffs, lifecycle status, retrieval timestamps and payload hashes.",
-        "coverage": "Provider advertises broad league coverage; only retained artifacts establish observed coverage. No complete competition matrix has been verified.",
-        "lineage": "Upstream feed lineage and independence from other providers remain unestablished."
-      },
-      "implementation": {
-        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
-        "canonical_ingestion": true,
-        "qualification": "Daily multi-competition fixture capture is bounded and quarantine-only. The source was previously absent from the authoritative registry, so scheduled runs were blocked before collection.",
-        "model_inputs": true
-      },
-      "access_restrictions": [
-        "Credentialed API: the key, quota and rate limit remain technical controls.",
-        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
-      ],
-      "freshness": {
-        "status": "RETRIEVAL_BOUNDED",
-        "evidence": "Each capture records retrieval timestamps and response hashes; freshness is assessed per retained artifact, not from provider claims."
-      },
-      "provenance": {
-        "status": "PARTIAL",
-        "evidence": "Raw response bodies, hashes, status codes and rate-limit headers are retained in workflow artifacts. Upstream lineage is unresolved."
-      },
-      "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
-      },
-      "next_evidence": [
-        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
-      ],
-      "evidence_refs": [
-        "docs/verification/GOAL_API_MULTI_COMPETITION_CAPTURE.md",
-        "docs/verification/GOAL_API_LIGUE2_TRIAL_2026-11-28.md",
-        "docs/verification/GOAL_API_FIXTURE_SOURCE_DISCOVERY_2026-11-28.md"
-      ],
-      "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate; the control's excluded_operations enforce quarantine-only scope): GOAL API terms grant no licence to underlying sports-data rights and place rights-holder authorization on the user."
-      ]
-    },
-    {
-      "source_id": "api-ninjas",
-      "source_type": "credentialed_football_api",
-      "advertised_capabilities": [
-        "fixtures",
-        "scores",
-        "teams",
-        "competitions",
-        "historical_results"
-      ],
-      "observed_evidence": {
-        "access": "API key required; previous three-date trial produced 63/63 HTTP 200 responses, 34 unique fixture IDs across eight non-empty competitions.",
-        "trial_findings": "30 scheduled and four cancelled records; 28 genuinely scheduled in-window after excluding date anomalies and one stale conditional playoff record.",
-        "quota": "The previous trial consumed the remaining daily allowance; exact account quota/reset should be verified before new calls."
-      },
-      "implementation": {
-        "status": "ADP08_AUTHORIZED_TECHNICAL_READINESS_ASSESSED_PER_ARTIFACT",
-        "canonical_ingestion": true,
-        "model_inputs": true
-      },
-      "freshness": {
-        "status": "NOT_COLLECTED_SOURCE_SWITCH_OFF",
-        "notes": []
-      },
-      "provenance": {
-        "status": "PROVIDER_API; IDENTITY_AND_DATE_ANOMALIES_OBSERVED",
-        "notes": []
-      },
-      "access_restrictions": [
-        "Credentialed API: the key, quota and rate limit remain technical controls.",
-        "Record-level identity, freshness, completeness and chronology gates remain mandatory."
-      ],
-      "source_declared_terms": [],
-      "next_evidence": [
-        "Collect a bounded current-season sample and measure field-level completeness before prediction use."
-      ],
-      "evidence_refs": [
-        "https://api-ninjas.com/api/football",
-        "https://api-ninjas.com/pricing"
-      ],
-      "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "ADP-08 public-access evidence and owner authorization cover canonical ingestion, training, evaluation and prediction; technical readiness is assessed per retained artifact."
-      },
-      "control": {
-        "enabled": true,
-        "status": "DOWNSTREAM_USE_APPROVED",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes all intended uses under ADP-08: discovery, collection, quarantine retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use. Technical access controls, credentials, rate limits and record-level quality gates remain enforceable.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": true,
-          "commercial_use": true
-        },
-        "owner_authorized_use": true,
-        "excluded_operations": [],
-        "model_readiness": {
-          "training": true,
-          "prediction": true
-        },
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "openscores",
-      "source_type": "credentialed_historical_observation_api",
-      "advertised_capabilities": [
-        "historical_fixture_observations",
-        "results",
-        "team_catalogue",
-        "competition_catalogue",
-        "season_catalogue",
-        "provider_entity_observations"
-      ],
-      "observed_evidence": {
-        "access": "Bearer API key required (OPENSCORES_API_KEY); existing app-side adapter observed.",
-        "previous_audit": {
-          "competitions": 6,
-          "observations": 300,
-          "matched_candidates": 150,
-          "pending_candidates": 150,
-          "verified_existing_entity_links": 66,
-          "ambiguous_fixture_matches": 0,
-          "upcoming_fixtures": 0
-        },
-        "scope": "Historical/catalogue match observations only; do not use for future fixture discovery."
-      },
-      "implementation": {
-        "status": "APP_SIDE_ADAPTER_ONLY; ENGINE_ADAPTER_NOT_INTEGRATED",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "HISTORICAL_OBSERVATION_SNAPSHOT; ZERO_UPCOMING_FIXTURES_IN_LAST_AUDIT",
-        "notes": []
-      },
-      "provenance": {
-        "status": "AUTHENTICATED_API; PROVIDER_ENTITY_LINKS_REQUIRE_REVIEW",
-        "notes": []
-      },
-      "access_restrictions": [
-        "Bearer key required; no upcoming fixtures were observed in the previous audit; future-fixture discovery is explicitly excluded; identity matches remain candidates until reviewed."
-      ],
-      "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate under the owner's rule): The provider terms permit personal/commercial product use and caching/transformation; raw data resale as a competing dataset/API is described as prohibited."
-      ],
-      "next_evidence": [
-        "Port the existing app adapter into the engine; collect historical observations only; reconcile 150 pending candidates and preserve the 66 existing verified links; do not create canonical links automatically."
-      ],
-      "evidence_refs": [
-        "https://api.openscores.ai/mcp/"
-      ],
-      "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_OWNER_AUTHORIZED_USE_BUT_NOT_TECHNICALLY_READY",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
-      },
-      "control": {
-        "enabled": false,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE_2026-11-29",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": true,
-        "excluded_operations": [
-          "future_fixture_discovery",
-          "canonical_ingestion",
-          "training",
-          "prediction"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "reep-register",
-      "source_type": "identity_crosswalk_dataset",
-      "advertised_capabilities": [
-        "team_entities",
-        "provider_id_bridges",
-        "team_name_aliases",
-        "competition_ids",
-        "season_ids",
-        "redirects"
-      ],
-      "observed_evidence": {
-        "release": "2026-11-23.1",
-        "teams": 45337,
-        "competitions": 212,
-        "seasons": 1200,
-        "entities": 2061694,
-        "provider_bridges": 11162880,
-        "provider_aliases": 1160235,
-        "redirects": 7916,
-        "download_size_mb": 321,
-        "download": "Free public CSV/Parquet/DuckDB download; API access requires a bearer key."
-      },
-      "implementation": {
-        "status": "PUBLIC_DATASET_NOT_YET_DOWNLOADED",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "WEEKLY_RELEASE; CURRENT_RELEASE_2026_11_23_1",
-        "notes": []
-      },
-      "provenance": {
-        "status": "PUBLIC_IDENTITY_CROSSWALK; NO SCORES OR MATCH STATISTICS",
-        "notes": []
-      },
-      "access_restrictions": [
-        "The complete download is approximately 321 MB; hosted API requires a key; the public dataset is the intended route."
-      ],
-      "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate under the owner's rule): Reep data is published as CC0-1.0; preserve the release and checksum metadata."
-      ],
-      "next_evidence": [
-        "Download and verify the latest manifest/checksums; filter team/competition/season entities; compare the 156 OpenFootball candidates and 101 name variants; keep all matches as review candidates, not automatic canonical links."
-      ],
-      "evidence_refs": [
-        "https://www.reep.football/data/",
-        "https://www.reep.football/downloads/csv/entities",
-        "https://www.reep.football/downloads/csv/bridges",
-        "https://www.reep.football/downloads/csv/provider_aliases",
-        "https://www.reep.football/downloads/csv/redirects",
-        "https://data.reep.football/releases/latest.json",
-        "https://github.com/withqwerty/reep"
-      ],
-      "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
-      },
-      "control": {
-        "enabled": false,
-        "status": "DISCOVERED",
-        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": false,
-        "excluded_operations": [
-          "canonical_ingestion",
-          "training",
-          "prediction"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "livescorefootball-api",
-      "source_type": "public_aggregator_fixture_api",
-      "advertised_capabilities": [
-        "fixtures",
-        "live_scores",
-        "results",
-        "standings",
-        "play_by_play",
-        "team_catalogue"
-      ],
-      "observed_evidence": {
-        "live_probe": {
-          "observed_at_utc": "2026-11-29T15:13:49Z",
-          "last_successful_sync_at_utc": "2026-11-29T15:13:43Z",
-          "active_club_competitions": 35,
-          "stored_matches": 3669,
-          "play_by_play_events": 2052297,
-          "upstream_calls_during_request": false
-        },
-        "premier_league": {
-          "slug": "eng.1",
-          "season": "2026-27",
-          "teams": 20,
-          "stored_matches": 380
-        },
-        "future_window": {
-          "from": "2026-12-01",
-          "to": "2026-12-06",
-          "scheduled_fixtures": 20,
-          "utc_kickoff_dates": 2,
-          "status_state": "pre",
-          "completed": false
-        },
-        "rolling_window": {
-          "from": "2026-11-29",
-          "to": "2026-12-06",
-          "events": 26,
-          "status_counts": {
-            "pre": 21,
-            "in": 4,
-            "post": 1
-          }
-        },
-        "coverage_note": "Public page advertises 33 competitions while API metadata returned 35; retain this discrepancy."
-      },
-      "implementation": {
-        "status": "DISCOVERY_PROBE_ONLY; QUARANTINE_COLLECTOR_NOT_YET_BUILT",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "SINGLE_LIVE_PROBE; CURRENT_SYNC_OBSERVED",
-        "notes": []
-      },
-      "provenance": {
-        "status": "PUBLIC_AGGREGATOR_MIRROR; UPSTREAM_LINEAGE_UNDISCLOSED; ESPN_LIKE_ID_AND_EVENT_SHAPE; INDEPENDENCE_UNPROVEN",
-        "notes": []
-      },
-      "access_restrictions": [
-        "Public API; no API key required; respect the documented public rate limit; upstream provider is not identified; do not count as independent corroboration or production fixture coverage."
-      ],
-      "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate under the owner's rule): The public project README states that no separate licence for upstream third-party data is asserted; retain this as source-declared metadata, not a project permission gate."
-      ],
-      "next_evidence": [
-        "Build a bounded seven-day quarantine collector across all available competitions; retain raw payload hashes; capture at least three natural snapshots; compare fixture identity, UTC kickoff and lifecycle against ESPN, football-data.org, Football Charts and official schedules; do not count or promote until those gates pass."
-      ],
-      "evidence_refs": [
-        "https://worldcup26.ir/football-api",
-        "https://worldcup26.ir/api-docs",
-        "https://worldcup26.ir/openapi.json",
-        "https://worldcup26.ir/get/soccer/meta",
-        "https://worldcup26.ir/get/soccer/leagues?kind=club&available=true",
-        "https://github.com/rezarahiminia/livescoreFootball"
-      ],
-      "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Owner authorization/public visibility applies; technical readiness, source scope and record-level quality gates remain separate."
-      },
-      "control": {
-        "enabled": false,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": false,
-        "excluded_operations": [
-          "canonical_ingestion",
-          "training",
-          "prediction"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "reep-v0",
-      "source_type": "identity_crosswalk_dataset",
-      "advertised_capabilities": [
-        "team_entities",
-        "team_name_aliases",
-        "provider_id_bridges",
-        "wikidata_qids",
-        "competition_entities",
-        "season_entities"
-      ],
-      "observed_evidence": {
-        "data_version": "2026.25",
-        "generated_at": "2026-06-21T08:36:25.920481+00:00",
-        "repository_commit": "0ec59faa5d81615b7a8200ae6121023a3bc14ce3",
-        "repository_commit_date": "2026-08-20T10:16:45Z",
-        "counts": {
-          "people": 444707,
-          "teams": 45337,
-          "competitions": 212,
-          "seasons": 1200,
-          "aliases": 27591,
-          "custom_ids": 398181
-        },
-        "files": {
-          "teams.csv": {
-            "expected_size_bytes": 4142417,
-            "git_blob_sha1": "d4c17d1a71c5854546917ffe732a9963239c100b",
-            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv"
-          },
-          "names.csv": {
-            "expected_size_bytes": 1577542,
-            "git_blob_sha1": "1c65104196bba7e83af440b7c396dcccdfc71d51",
-            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv"
-          },
-          "competitions.csv": {
-            "expected_size_bytes": 14029,
-            "git_blob_sha1": "afd91f3017cc6c1ee452b381e6eaf753edd7551d",
-            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv"
-          },
-          "seasons.csv": {
-            "expected_size_bytes": 61002,
-            "git_blob_sha1": "9f87ddd7c5b2203270256527a2e52d36ed3a0044",
-            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv"
-          },
-          "meta.json": {
-            "expected_size_bytes": 323,
-            "git_blob_sha1": "8969e4b51fb7df06618a74fcc1651011754dd1f5",
-            "url": "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json"
-          }
-        },
-        "snapshot_state": "FROZEN; v0 IDs are distinct from current Reep v1 identifiers."
-      },
-      "implementation": {
-        "status": "CANDIDATE_CROSSWALK_AUDIT_PENDING",
-        "canonical_ingestion": false,
-        "model_inputs": false
-      },
-      "freshness": {
-        "status": "FROZEN_SNAPSHOT_2026_06_21",
-        "notes": [
-          "The v0 data snapshot is frozen; repository commit is pinned for reproducibility."
-        ]
-      },
-      "provenance": {
-        "status": "PUBLIC_GITHUB_REPOSITORY_PINNED_COMMIT",
-        "notes": [
-          "Source is a public repository; raw files are pinned to an immutable commit and verified against Git blob SHA-1 before parsing."
-        ]
-      },
-      "access_restrictions": [
-        "Frozen v0 snapshot; no automatic updates; v0 and v1 identifiers are distinct; use only as candidate identity evidence."
-      ],
-      "source_declared_terms": [
-        "Source-declared term metadata (not a project permission gate under the owner's rule): the public v0 repository identifies its dataset as CC0-1.0. Preserve the pinned commit and checksum metadata."
-      ],
-      "next_evidence": [
-        "Download all five files from the pinned commit; verify byte sizes, Git blob SHA-1 and SHA-256 before parsing.",
-        "Match the 156 official-list candidates against team names and aliases; record provider IDs and Wikidata QIDs as candidate evidence only.",
-        "Cross-check the eight competition candidates against Reep v0 competition records; record season coverage gaps.",
-        "Do not create canonical provider links, accept aliases or change membership decisions automatically."
-      ],
-      "evidence_refs": [
-        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/teams.csv",
-        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/names.csv",
-        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/competitions.csv",
-        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/seasons.csv",
-        "https://raw.githubusercontent.com/withqwerty/reep/0ec59faa5d81615b7a8200ae6121023a3bc14ce3/data/meta.json",
-        "https://github.com/withqwerty/reep"
-      ],
-      "model_use": {
-        "training": "NOT_READY_SCOPE_EXCLUDED",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "NOT_READY_SCOPE_EXCLUDED",
-        "reason": "Identity crosswalk only; v0 is a frozen external candidate-evidence namespace, not a prediction feature source."
-      },
-      "control": {
-        "enabled": true,
-        "status": "DISCOVERED",
-        "rights_status": "PUBLIC_VISIBILITY_BLANKET_PERMISSION_OWNER_RULE",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": false,
-        "excluded_operations": [
-          "canonical_ingestion",
-          "training",
-          "prediction"
-        ],
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        }
-      }
-    },
-    {
-      "source_id": "premier-league-pulselive",
-      "source_type": "football_fixture_and_statistics_api",
-      "control": {
-        "enabled": true,
-        "status": "DOWNSTREAM_USE_APPROVED",
-        "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "model_readiness": {
-          "training": true,
-          "prediction": true
-        },
-        "public_use_approvals": {
-          "redistribution": false,
-          "commercial_use": false
-        },
-        "excluded_operations": []
-      },
-      "advertised_capabilities": [
-        "Premier League fixtures and results",
-        "deep team match statistics",
-        "tactical and event-level metrics",
-        "formations"
-      ],
-      "observed_evidence": {
-        "status": "BOUNDED_LIVE_TRIAL_COMPLETED",
-        "retrieval_date": "2026-12-19",
-        "fixture_id": 128923,
-        "home_team_metric_values": 169,
-        "away_team_metric_values": 141,
-        "metrics_observed": [
-          "possession_percentage",
-          "accurate_pass",
-          "total_final_third_passes",
-          "ball_recovery",
-          "formation_used"
-        ],
-        "request_budget": "12 requests per run; 1 fixture-list request plus at most 8 match-stat requests",
-        "scope": "Premier League 2026/27 only; exact canonical fixture/team matching required"
-      },
-      "implementation": {
-        "adapter": "src/openfooty/adapters/premier_league_pulselive.py",
-        "collection": "Daily bounded quarantine collection",
-        "canonical_ingestion": true,
-        "status": "DOWNSTREAM_USE_APPROVED"
-      },
-      "access_restrictions": [
-        "Public endpoint requires browser-style Origin/Referer headers.",
-        "No credential is used.",
-        "Respect the public endpoint technical limits; keep the request cap low."
-      ],
-      "freshness": {
-        "status": "DAILY_BOUNDED",
-        "note": "Completed fixtures from the last seven days by default."
-      },
-      "provenance": {
-        "status": "PUBLIC_ENDPOINT_WITH_RESPONSE_SHA256",
-        "note": "Raw responses and response hashes are retained in the 90-day workflow artifact."
-      },
-      "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Public visibility is blanket permission for intended project uses under the project owner instruction; technical access controls, record-level quality, provenance and model-readiness checks remain separate."
-      },
-      "next_evidence": [
-        "Verify metric definitions against an independent statistics source.",
-        "Measure coverage across a full Premier League matchweek."
-      ],
-      "evidence_refs": [
-        "https://footballapi.pulselive.com/football/stats/match/128923",
-        "https://www.premierleague.com/"
-      ]
-    },
-    {
-      "source_id": "cornerflick",
-      "source_type": "published_match_statistics_files",
-      "control": {
-        "enabled": true,
-        "status": "COLLECTION_APPROVED",
-        "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
-        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": true,
-          "commercial_use": true
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
-        },
-        "owner_authorized_use": false,
-        "excluded_operations": [],
-        "public_use_approvals": {
-          "redistribution": true,
-          "commercial_use": true
-        }
-      },
-      "advertised_capabilities": [
-        "completed_match_records",
-        "team_match_statistics",
-        "possession",
-        "shots",
-        "shots_on_target",
-        "corners",
-        "fouls",
-        "saves",
-        "offsides",
-        "passes",
-        "lineups",
-        "match_events"
-      ],
-      "observed_evidence": {
-        "qualification_status": "PARSER_IMPLEMENTED_SAMPLE_VALIDATION_PENDING",
-        "public_catalogue": "https://cornerflick.com/data",
-        "documented_files": [
-          "data.json",
-          "stats.csv",
-          "events.csv",
-          "lineups.csv"
-        ],
-        "documented_statistics": [
-          "possession",
-          "shots",
-          "corners",
-          "and other team statistics"
-        ],
-        "observed_sample_pages": [
-          "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13"
-        ],
-        "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
-        "records_ingested": 0,
-        "input_file_samples_executed": 0,
-        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured.",
-        "live_collection": "Not yet observed; first scheduled/manual run will produce measured coverage."
-      },
-      "implementation": {
-        "adapter": "src/openfooty/adapters/cornerflick.py",
-        "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
-        "implementation_status": "COLLECTION_IMPLEMENTED_ENABLED",
-        "canonical_ingestion": false,
-        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner approval required."
-      },
-      "access_restrictions": [
-        "Respect Cornerflick host and HTTP technical controls; no authentication or anti-bot bypass.",
-        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner approval."
-      ],
-      "freshness": {
-        "status": "NOT_YET_MEASURED",
-        "evidence": "Collector retains source last_updated_at and actual retrieval timestamps; first natural run establishes observed freshness."
-      },
-      "provenance": {
-        "status": "SOURCE_NATIVE_IDS_HASHES_AND_UPSTREAM_LINEAGE_CAPTURED",
-        "evidence": "Collector retains permanent match ID, source URLs, data.json/stats.csv SHA-256 hashes, timestamps, and upstream provider/record IDs exposed in JSON."
-      },
-      "model_use": {
-        "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Owner authorization is recorded for publicly accessible Cornerflick files; technical readiness remains unqualified pending representative sample and lineage validation."
-      },
-      "next_evidence": [
-        "First scheduled/manual run: verify real season-index CSV and per-match file compatibility.",
-        "Measure metric coverage, missingness and freshness by competition/season.",
-        "Reconcile source-native match IDs to canonical fixtures without guessing; retain unmatched observations.",
-        "Compare metrics with ESPN and group shared API-Football lineage to prevent double-counting.",
-        "Qualify individual metrics and competitions before canonical promotion."
-      ],
-      "evidence_refs": [
-        "https://cornerflick.com/data",
-        "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
-        "scripts/ingest_cornerflick_statistics.py",
-        "docs/CORNERFLICK_STATISTICS_INGESTION.md"
-      ],
-      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection is active; canonical promotion remains quality- and owner-gated.",
-      "source_declared_terms": [
-        "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com"
       ]
     }
   ],
