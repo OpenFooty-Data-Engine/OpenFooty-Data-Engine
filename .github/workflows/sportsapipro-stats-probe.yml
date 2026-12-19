@@ -63,31 +63,43 @@ jobs:
               report["error"] = body[:500].decode("utf-8", "replace")
           else:
               payload = json.loads(body)
-              rows = payload.get("data") if isinstance(payload.get("data"), list) else payload.get("matches")
-              if isinstance(rows, list) and rows:
-                  match_id = rows[0].get("id") or rows[0].get("matchId")
+              rows = payload.get("events") if isinstance(payload.get("events"), list) else []
+              finished = [
+                  row for row in rows
+                  if isinstance(row, dict)
+                  and (row.get("status") or {}).get("type") == "finished"
+              ]
+              selected = (finished or rows)[0] if (finished or rows) else None
+              if selected:
+                  match_id = selected.get("id") or selected.get("matchId")
                   report["match_id"] = match_id
-                  status, body, headers = get(f"{base}/match/{match_id}/statistics")
-                  report["requests"].append({
-                      "path": f"/api/match/{match_id}/statistics",
-                      "http_status": status,
-                      "bytes": len(body),
-                      "sha256": hashlib.sha256(body).hexdigest(),
-                  })
-                  (output / "statistics.raw").write_bytes(body)
-                  if status == 200:
-                      stats = json.loads(body)
-                      data = stats.get("data", stats)
-                      report["statistics"] = {
-                          "top_level_keys": sorted(data) if isinstance(data, dict) else None,
-                          "period_count": len(data.get("periods", [])) if isinstance(data, dict) else None,
-                          "statistic_count": sum(
-                              len(group.get("items", []))
-                              for period in data.get("periods", [])
-                              for group in period.get("groups", [])
-                          ) if isinstance(data, dict) else None,
-                      }
-                  else:
+                  for path in (
+                      f"/api/match/{match_id}/statistics",
+                      f"/api/event/{match_id}/statistics",
+                      f"/api/match/{match_id}",
+                  ):
+                      status, body, headers = get(f"{base}{path.removeprefix('/api')}")
+                      report["requests"].append({
+                          "path": path,
+                          "http_status": status,
+                          "bytes": len(body),
+                          "sha256": hashlib.sha256(body).hexdigest(),
+                      })
+                      (output / ("statistics" if path.endswith("statistics") else "match") + ".raw").write_bytes(body)
+                      if status == 200 and path.endswith("statistics"):
+                          stats = json.loads(body)
+                          data = stats.get("data", stats)
+                          report["statistics"] = {
+                              "top_level_keys": sorted(data) if isinstance(data, dict) else None,
+                              "period_count": len(data.get("periods", [])) if isinstance(data, dict) else None,
+                              "statistic_count": sum(
+                                  len(group.get("items", []))
+                                  for period in data.get("periods", [])
+                                  for group in period.get("groups", [])
+                              ) if isinstance(data, dict) else None,
+                          }
+                          break
+                  if report["statistics"] is None:
                       report["error"] = body[:500].decode("utf-8", "replace")
 
           (output / "report.json").write_text(
