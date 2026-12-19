@@ -747,6 +747,16 @@ def main() -> None:
     backtest_corpus_parser.add_argument("--horizon-days", type=int, default=7)
     backtest_corpus_parser.add_argument("--generated-at-utc", default=None)
 
+    baseline_parser = subparsers.add_parser(
+        "class-frequency-baseline",
+        help="Report the class-frequency reference point without claiming model skill",
+    )
+    baseline_parser.add_argument("--corpus", required=True)
+    baseline_parser.add_argument("--data-dir", default="data/processed")
+    baseline_parser.add_argument("--output", default="diagnostics")
+    baseline_parser.add_argument("--generated-at-utc", default=None)
+    baseline_parser.add_argument("--minimum-baseline-matches", type=int, default=30)
+
     readiness_parser = subparsers.add_parser(
         "prediction-readiness",
         help="Apply the identity, completeness, provenance, freshness and chronology gate",
@@ -2391,6 +2401,38 @@ def main() -> None:
             "report": str(path),
             "summary": report["summary"],
             "corpus_sha256": report["corpus_sha256"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "class-frequency-baseline":
+        from .class_frequency_baseline import (
+            build_class_frequency_baseline,
+            render_baseline_markdown,
+            write_baseline_report,
+        )
+
+        corpus = json.loads(Path(args.corpus).read_text(encoding="utf-8"))
+        report = build_class_frequency_baseline(
+            corpus,
+            data_dir=args.data_dir,
+            generated_at_utc=args.generated_at_utc,
+            minimum_baseline_matches=args.minimum_baseline_matches,
+        )
+        path = write_baseline_report(report, args.output)
+        path.with_suffix(".md").write_text(
+            render_baseline_markdown(report), encoding="utf-8"
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "report": str(path),
+            "model_predictions": report["model_predictions"],
+            "model_skill_claim": report["model_skill_claim"],
+            "baselines": [
+                {
+                    "season_id": item["season_id"],
+                    "status": item["status"],
+                    "baseline_training_match_count": item["baseline_training_match_count"],
+                }
+                for item in report["baselines"]
+            ],
         }, indent=2, sort_keys=True))
     elif args.command == "prediction-readiness":
         from .csv_store import CsvStore

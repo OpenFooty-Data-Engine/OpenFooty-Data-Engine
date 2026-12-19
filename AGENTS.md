@@ -69,3 +69,13 @@
 - Exclusions are explicit and counted. A row is excluded when either team has
   fewer than ten prior completed matches.
 - The corpus is not a model fit, probability, or model-skill claim.
+
+## Class-frequency baseline (BT-06)
+
+- `openfooty class-frequency-baseline --corpus <corpus.json>` reports the
+  Laplace add-one historical home/draw/away frequencies.
+- The 2025/26 holdout starts after 90 earlier results. The 2026/27 holdout uses
+  all 306 completed 2025/26 results.
+- The report sets `model_predictions` to `NO_MODEL_PREDICTIONS` and does not
+  report accuracy, Brier, log loss or calibration.
+- A class-frequency baseline is a reference point, not a model-skill claim.

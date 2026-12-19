@@ -1,0 +1,110 @@
+{
+  "baseline_method": "laplace_add_one_historical_class_frequency",
+  "baseline_version": "class-frequency-baseline-v1",
+  "baselines": [
+    {
+      "baseline_diagnostics": [],
+      "baseline_probabilities": {
+        "away": 0.34408602150537637,
+        "draw": 0.20430107526881722,
+        "home": 0.45161290322580644
+      },
+      "baseline_results_sha256": "5644f10eb2d65cedc9fc0a4c1802f2c0ae7e25b328345647c21ee1e2a2d84e4f",
+      "baseline_source_season": "de-bundesliga:2025-26",
+      "baseline_timing_basis": "reconstructed_kickoff_plus_lag",
+      "baseline_training_class_counts": {
+        "away": 31,
+        "draw": 18,
+        "home": 41
+      },
+      "baseline_training_match_count": 90,
+      "coverage_denominators": {
+        "completed_fixtures": 306,
+        "excluded_fixtures": 90,
+        "exclusion_reason_counts": {
+          "history_empty": 10,
+          "insufficient_history:away": 80,
+          "insufficient_history:home": 80
+        },
+        "fixtures_with_both_sos_complete": 118,
+        "fixtures_with_statistics": 0,
+        "included_fixtures": 216,
+        "statistics_rows": 0
+      },
+      "holdout_class_counts": {
+        "away_win": 66,
+        "draw": 57,
+        "home_win": 93
+      },
+      "holdout_fixture_count": 216,
+      "holdout_window": {
+        "end_utc_exclusive": "2026-05-16T13:30:01Z",
+        "start_utc_inclusive": "2025-11-21T19:30:00Z"
+      },
+      "laplace_alpha": 1.0,
+      "minimum_baseline_matches": 30,
+      "season_id": "de-bundesliga:2025-26",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "baseline_diagnostics": [],
+      "baseline_probabilities": {
+        "away": 0.31715210355987056,
+        "draw": 0.2459546925566343,
+        "home": 0.4368932038834951
+      },
+      "baseline_results_sha256": "a27c0cb309b57bbb861e473a6e1e0b6a12f338a9561c443f2506059f1c4057ab",
+      "baseline_source_season": "de-bundesliga:2025-26",
+      "baseline_timing_basis": "reconstructed_kickoff_plus_lag",
+      "baseline_training_class_counts": {
+        "away": 97,
+        "draw": 75,
+        "home": 134
+      },
+      "baseline_training_match_count": 306,
+      "coverage_denominators": {
+        "completed_fixtures": 33,
+        "excluded_fixtures": 8,
+        "exclusion_reason_counts": {
+          "insufficient_history:away": 4,
+          "insufficient_history:home": 4
+        },
+        "fixtures_with_both_sos_complete": 20,
+        "fixtures_with_statistics": 0,
+        "included_fixtures": 25,
+        "statistics_rows": 0
+      },
+      "holdout_class_counts": {
+        "away_win": 6,
+        "draw": 4,
+        "home_win": 15
+      },
+      "holdout_fixture_count": 25,
+      "holdout_window": {
+        "end_utc_exclusive": "2026-09-20T13:30:01Z",
+        "start_utc_inclusive": "2026-08-28T18:30:00Z"
+      },
+      "laplace_alpha": 1.0,
+      "minimum_baseline_matches": 30,
+      "season_id": "de-bundesliga:2026-27",
+      "status": "REFERENCE_ONLY"
+    }
+  ],
+  "competition_id": "de-bundesliga",
+  "corpus_sha256": "18b68133cd48d67421ab60698304524075cb12f562c23a506557d59e50f4aa66",
+  "corpus_version": "openfooty-backtest-corpus-v1",
+  "generated_at_utc": "2026-12-19T13:00:00Z",
+  "laplace_alpha": 1.0,
+  "model_metrics": null,
+  "model_predictions": "NO_MODEL_PREDICTIONS",
+  "model_skill_claim": false,
+  "not_reported_reason": "No stored model predictions exist. Accuracy, Brier, log loss and calibration are not reported because they would describe a model that has not produced predictions.",
+  "report_sha256": "20ea0fe05f6faaad910d12aabda0d2300751504fb289d4eaf4d74d90bbbde3c9",
+  "report_type": "class_frequency_baseline",
+  "schema_version": 1,
+  "season_ids": [
+    "de-bundesliga:2025-26",
+    "de-bundesliga:2026-27"
+  ],
+  "status": "REPORTED"
+}
