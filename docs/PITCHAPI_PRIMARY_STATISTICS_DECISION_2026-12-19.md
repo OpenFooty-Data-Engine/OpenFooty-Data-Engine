@@ -92,3 +92,21 @@ results, identities, predictions or training rows.
 - SportsAPI Pro collection remains disabled until its collector and ingestion
   path are implemented and tested.
 - AFCON is not covered by PitchAPI.
+
+
+## PR-07 gate record (2026-12-19)
+
+Status: **PARTIAL — additional acquisition not authorised.**
+
+- PitchAPI quota headers were absent from the live probe. The account plan,
+  request ceiling and historical depth are not verified in this execution.
+- Shared lineage is not established for every competition. Two providers that
+  return the same upstream feed count as one lineage, not as independent
+  corroboration.
+- Cornerflick is the verified zero-cost path: no API key, resumable state, nine
+  competitions, and canonical promotion with conflicts reported rather than
+  overwritten.
+- Consequence: PR-05 does not start. PitchAPI remains optional breadth until the
+  quota, cost and lineage evidence is recorded. No paid collection is a
+  prerequisite for progress.
+- Recorded decision: `config/statistics_source_decisions.v1.json`.

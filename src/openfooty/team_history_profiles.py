@@ -300,8 +300,15 @@ def build_team_history_profile(
         opponent_id = opponent_ids[0]
         stat_values: dict[str, float] = {}
         stat_provenance: list[dict[str, Any]] = []
+        accepted_team_ids = set(home_canonical_ids if is_home else away_canonical_ids)
+        accepted_team_ids.add(home_source if is_home else away_source)
+        rejected_team_ids = set(away_canonical_ids if is_home else home_canonical_ids)
+        rejected_team_ids.add(away_source if is_home else home_source)
         for stat in stats_rows.get(fixture_id, []):
-            if stat.get("team_id") != (home_source if is_home else away_source):
+            stat_team_id = (stat.get("team_id") or "").strip()
+            if stat_team_id not in accepted_team_ids:
+                if stat_team_id and stat_team_id not in rejected_team_ids:
+                    diagnostics.append("history_statistic_team_identity_not_resolved")
                 continue
             try:
                 value = float(stat.get("value", ""))

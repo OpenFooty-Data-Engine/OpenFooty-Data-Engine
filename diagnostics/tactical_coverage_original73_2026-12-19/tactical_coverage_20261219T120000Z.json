@@ -1,0 +1,5690 @@
+{
+  "blocked_packages": 31,
+  "by_competition": [
+    {
+      "blocked": 4,
+      "competition_id": "de-bundesliga",
+      "fixtures": 8,
+      "ready": 4,
+      "teams": 16,
+      "teams_with_attacking_approach": 0,
+      "teams_with_defensive_structure": 0,
+      "teams_with_playing_style": 0,
+      "teams_with_provisional_eligibility": 15,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 5,
+      "competition_id": "eng-championship",
+      "fixtures": 11,
+      "ready": 6,
+      "teams": 12,
+      "teams_with_attacking_approach": 2,
+      "teams_with_defensive_structure": 1,
+      "teams_with_playing_style": 2,
+      "teams_with_provisional_eligibility": 12,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 5,
+      "competition_id": "eng-pl",
+      "fixtures": 10,
+      "ready": 5,
+      "teams": 14,
+      "teams_with_attacking_approach": 0,
+      "teams_with_defensive_structure": 0,
+      "teams_with_playing_style": 0,
+      "teams_with_provisional_eligibility": 14,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 4,
+      "competition_id": "es-laliga",
+      "fixtures": 10,
+      "ready": 6,
+      "teams": 14,
+      "teams_with_attacking_approach": 0,
+      "teams_with_defensive_structure": 0,
+      "teams_with_playing_style": 0,
+      "teams_with_provisional_eligibility": 14,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 0,
+      "competition_id": "it-serie-a",
+      "fixtures": 8,
+      "ready": 8,
+      "teams": 16,
+      "teams_with_attacking_approach": 14,
+      "teams_with_defensive_structure": 10,
+      "teams_with_playing_style": 14,
+      "teams_with_provisional_eligibility": 16,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 4,
+      "competition_id": "it-serie-b",
+      "fixtures": 9,
+      "ready": 5,
+      "teams": 10,
+      "teams_with_attacking_approach": 0,
+      "teams_with_defensive_structure": 0,
+      "teams_with_playing_style": 0,
+      "teams_with_provisional_eligibility": 10,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 3,
+      "competition_id": "nl-eredivisie",
+      "fixtures": 8,
+      "ready": 5,
+      "teams": 12,
+      "teams_with_attacking_approach": 3,
+      "teams_with_defensive_structure": 2,
+      "teams_with_playing_style": 3,
+      "teams_with_provisional_eligibility": 12,
+      "teams_with_tactical_compatibility": 0
+    },
+    {
+      "blocked": 6,
+      "competition_id": "pt-primeira-liga",
+      "fixtures": 9,
+      "ready": 3,
+      "teams": 14,
+      "teams_with_attacking_approach": 0,
+      "teams_with_defensive_structure": 0,
+      "teams_with_playing_style": 0,
+      "teams_with_provisional_eligibility": 14,
+      "teams_with_tactical_compatibility": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "away": {
+        "canonical_team_id": "f374cd40-29c3-4397-8e16-c59e32ba2dce",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "VfB Stuttgart"
+      },
+      "block_reasons": [],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:81fb550ad7a324c41897",
+      "home": {
+        "canonical_team_id": "b4927015-2cda-4e54-a10d-a6637cbf761e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "SC Freiburg"
+      },
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "92ec1dd3-6ff4-42bd-a835-25cc3332018d",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "GD Estoril Praia"
+      },
+      "block_reasons": [],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:cdb2b18bc12d65d70b16",
+      "home": {
+        "canonical_team_id": "60493fff-0bc0-4849-9f1f-29d82dd4eba7",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.044,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Sporting Clube de Portugal"
+      },
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Real Sociedad de F\u00fatbol"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:fbf542a76bc84c4cd1d4",
+      "home": {
+        "canonical_team_id": "31c7718d-45ad-4d93-b312-e5629727afcc",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "FC Barcelona"
+      },
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:0d95bdae3c30a7a22506",
+      "home": null,
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "d4bf36a2-a99f-4e53-b91e-c795926bc930",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Moreirense FC"
+      },
+      "block_reasons": [],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:64d46d699c37288d2a3b",
+      "home": {
+        "canonical_team_id": "51965cb9-2311-4f32-9cbd-7b9b7a4c7d2c",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "CD Nacional"
+      },
+      "kickoff_utc": "2026-12-20T15:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Queens Park Rangers FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:9a4738cf3c3de17ab317",
+      "home": {
+        "canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Wrexham AFC"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "5b45ca23-166c-4227-a202-6bc5b3d8ba7d",
+        "metric_complete_matches": {
+          "attacking_approach": 1,
+          "defensive_structure": 0,
+          "playing_style": 1,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 17,
+          "defensive_structure": 0,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 8,
+        "team_name": "FC Twente '65"
+      },
+      "block_reasons": [],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:3b9ee71d58caa653318b",
+      "home": {
+        "canonical_team_id": "64f6a05f-227d-44b0-9572-73cf9b78e630",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Feyenoord Rotterdam"
+      },
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "1730bda6-9299-43eb-b8ec-7436d189ff2b",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Sport Lisboa e Benfica"
+      },
+      "block_reasons": [],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:e1c2f4975bc8770a4e2e",
+      "home": {
+        "canonical_team_id": "decab027-6c13-41a7-a9ee-13919895bee5",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Rio Ave FC"
+      },
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "e827ca6d-76d0-46c0-8c62-349fd79f822c",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Casa Pia AC"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ffc890b4ff2d3316b5ca",
+      "home": {
+        "canonical_team_id": "a030a88a-5e20-4217-8154-47b107b00b0e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "FC Arouca"
+      },
+      "kickoff_utc": "2026-12-19T20:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 13,
+          "defensive_structure": 3,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.181,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "AC Monza"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:79a2e0071568a2694adf",
+      "home": {
+        "canonical_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 17,
+          "defensive_structure": 3,
+          "playing_style": 10,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.034,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Venezia FC"
+      },
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:5bd060db14f543983eea",
+      "home": null,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:a2a93f9b1d5caa468cf2",
+      "home": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "RCD Espanyol de Barcelona"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:e1e4b635caa8a40a5518",
+      "home": {
+        "canonical_team_id": "da333628-6316-4294-81fe-574be50207fd",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Valencia CF"
+      },
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Mantova"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:45043c3845f79bdc6b6d",
+      "home": {
+        "canonical_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Juve Stabia"
+      },
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "454e251c-4f9b-4a04-972d-dbb49364b9d6",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Eintracht Frankfurt"
+      },
+      "block_reasons": [],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:18853377e8b8609f5abf",
+      "home": {
+        "canonical_team_id": "8d076167-326b-4a33-a2a0-34b4ea280b84",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Bayer 04 Leverkusen"
+      },
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "39dbf8e0-c443-4609-8a52-1c268fb8bf7e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "AFC Ajax"
+      },
+      "block_reasons": [],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:aeaa6d57f602888a9b59",
+      "home": {
+        "canonical_team_id": "b6bc01a4-37d4-427c-9dae-a4d38a4c1a1f",
+        "metric_complete_matches": {
+          "attacking_approach": 2,
+          "defensive_structure": 1,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 18,
+          "defensive_structure": 3,
+          "playing_style": 10,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.035,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 8,
+        "team_name": "Go Ahead Eagles"
+      },
+      "kickoff_utc": "2026-12-20T15:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ca8ee4cca8f61c04751b",
+      "home": null,
+      "kickoff_utc": "2026-12-20T18:00:00Z",
+      "readiness_status": null,
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:362f42572cac35a203cf",
+      "home": null,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "375866db-1985-4698-8112-d0c5c3eabd5c",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Manchester United FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:20c194fb8c6197bc8471",
+      "home": {
+        "canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Arsenal FC"
+      },
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "566b891a-ed45-4f73-8ae7-6664c83a86f8",
+        "metric_complete_matches": {
+          "attacking_approach": 2,
+          "defensive_structure": 0,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 16,
+          "defensive_structure": 0,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.034,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Parma Calcio 1913"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:d74073fd17e85f081264",
+      "home": {
+        "canonical_team_id": "2ba2e813-a10b-4dc2-b55c-661f477a4706",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 15,
+          "defensive_structure": 3,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.034,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "US Sassuolo Calcio"
+      },
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "fc4110e1-e507-4d56-9b1d-7214672690e0",
+        "metric_complete_matches": {
+          "attacking_approach": 1,
+          "defensive_structure": 1,
+          "playing_style": 1,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 15,
+          "defensive_structure": 3,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.181,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "SC Heerenveen"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:9d568a713ef9e8739ab2",
+      "home": {
+        "canonical_team_id": "ea4e3c75-791d-4a1d-b5ca-bd32465fa4f9",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "FC Utrecht"
+      },
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Virtus Entella"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:6334935cc33a51c5ec99",
+      "home": {
+        "canonical_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Palermo"
+      },
+      "kickoff_utc": "2026-12-20T16:15:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Blackburn Rovers FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:3b92ffbd83acb2f23e2c",
+      "home": {
+        "canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 18,
+          "defensive_structure": 0,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 9,
+        "team_name": "Southampton FC"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Cesena"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:081c75a9309bde83c71a",
+      "home": {
+        "canonical_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Padova"
+      },
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:be377bea78b43548507e",
+      "home": null,
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "readiness_status": null,
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Newcastle United FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:58ec163a2ba9fa6504f7",
+      "home": {
+        "canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Brentford FC"
+      },
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Sampdoria"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:77c7bf4751c2d273f5fd",
+      "home": {
+        "canonical_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Empoli"
+      },
+      "kickoff_utc": "2026-12-19T16:15:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "80a4fcfb-fcf5-4beb-820e-d7e2cabf2d34",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 15,
+          "defensive_structure": 3,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.035,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Como 1907"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:62cf5ad33ab028b8632e",
+      "home": {
+        "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 17,
+          "defensive_structure": 3,
+          "playing_style": 10,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.116,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "AC Milan"
+      },
+      "kickoff_utc": "2026-12-19T17:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "16e7464e-15ef-43e7-97e4-36cee45b8097",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Levante UD"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:ed6db7c0c25ecf5a7adf",
+      "home": {
+        "canonical_team_id": "d65f016a-fd6e-47df-9955-2620fdab1036",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Getafe CF"
+      },
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 13,
+          "defensive_structure": 3,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.181,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "SSC Napoli"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:120af9c0de897844edf2",
+      "home": {
+        "canonical_team_id": "34762051-86dd-4181-8a64-a728316dca6c",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Atalanta BC"
+      },
+      "kickoff_utc": "2026-12-20T19:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Charlton Athletic FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:5216cd17d428734c5c58",
+      "home": {
+        "canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
+        "metric_complete_matches": {
+          "attacking_approach": 1,
+          "defensive_structure": 0,
+          "playing_style": 1,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 19,
+          "defensive_structure": 0,
+          "playing_style": 10,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 9,
+        "team_name": "Millwall FC"
+      },
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:0aeb1589970c589dd082",
+      "home": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:4ba80aae4617a4811db5",
+      "home": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "33616e2c-bf3a-41d2-af0a-d10af38a701a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 3,
+        "statistics_matches": 3,
+        "team_name": "SC Paderborn 07"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results",
+        "PACKAGE_READINESS_BLOCKED:away:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches"
+      ],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:a0786f553282967f5aa0",
+      "home": {
+        "canonical_team_id": "50c0b605-6f9d-41ac-8d51-f1029eaafbbb",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "FC Augsburg"
+      },
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "07e2da74-ec1b-4fd6-a798-9bf68b8d56d3",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Villarreal CF"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:364c84e4d38efecbfd33",
+      "home": {
+        "canonical_team_id": "45643355-cc06-4f2e-9aa0-ce7d7cdbc8d2",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "CA Osasuna"
+      },
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "d56d2238-e355-4b23-8546-78853778f53e",
+        "metric_complete_matches": {
+          "attacking_approach": 2,
+          "defensive_structure": 1,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 3,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.18,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Cagliari Calcio"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:cf68cd5131a41fa07aa8",
+      "home": {
+        "canonical_team_id": "9561eaf6-1876-40e9-9f5f-0f74718673d7",
+        "metric_complete_matches": {
+          "attacking_approach": 2,
+          "defensive_structure": 0,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.035,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Torino FC"
+      },
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "1ca4ed28-ad83-4b78-a3d0-87e854c22c74",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Club Atl\u00e9tico de Madrid"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:14e7873c7285a0a86299",
+      "home": {
+        "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "RC Celta de Vigo"
+      },
+      "kickoff_utc": "2026-12-20T15:15:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "10e62333-810b-4d9f-aa79-32e849d8aa77",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Vit\u00f3ria Guimar\u00e3es"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:58221cb162cf3b12a991",
+      "home": {
+        "canonical_team_id": "3a33d2fe-5bd6-45f3-9b93-736e2f3912ad",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "CD Santa Clara"
+      },
+      "kickoff_utc": "2026-12-20T20:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "3eab24c0-709e-4123-b886-b5463c8285e2",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "FC Porto"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:9eb48d67b88a3818d8dd",
+      "home": {
+        "canonical_team_id": "126c0a9d-3fd2-4958-9c46-ac8a97e1229f",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "FC Famalic\u00e3o"
+      },
+      "kickoff_utc": "2026-12-21T20:45:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Crystal Palace FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:349eb6064f036e5d261b",
+      "home": {
+        "canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Sunderland AFC"
+      },
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "80c796d8-41cd-428c-b8bd-cfa9b7797101",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Borussia Dortmund"
+      },
+      "block_reasons": [],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:fa9796f46a7b3b4a5f5b",
+      "home": {
+        "canonical_team_id": "f2a24c26-4160-4310-8b8e-ef7843ffe97d",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "RB Leipzig"
+      },
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Avellino"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:61cd271174cc309f8bfe",
+      "home": {
+        "canonical_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.046,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Carrarese"
+      },
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "c2273927-1762-4af5-8039-21c045c80971",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 13,
+          "defensive_structure": 3,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.181,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Juventus FC"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:cf54d558033926493963",
+      "home": {
+        "canonical_team_id": "03ebe807-d49c-46a7-8aef-7dcc7a36b1ee",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 13,
+          "defensive_structure": 3,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.181,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "AS Roma"
+      },
+      "kickoff_utc": "2026-12-19T19:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "fb96bdc3-2801-452e-82a6-b8f21da05c01",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Gil Vicente FC"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ddcac6c2f6ef8baba057",
+      "home": {
+        "canonical_team_id": "2760d99a-183a-43b3-85db-7eaba6c1eaf3",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "FC Alverca"
+      },
+      "kickoff_utc": "2026-12-19T18:00:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "a422bcc8-1e3f-4c92-a4fc-e7e65e08eb6a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Hamburger SV"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results",
+        "PACKAGE_READINESS_BLOCKED:home:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches"
+      ],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:be35b0b554febf08fbca",
+      "home": {
+        "canonical_team_id": "3291c736-bc82-40b7-a80f-d015ca77a2a9",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 3,
+        "statistics_matches": 3,
+        "team_name": "SV 07 Elversberg"
+      },
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:c290383779c1468a3d53",
+      "home": null,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:085086ceb89d0c340810",
+      "home": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "e8a624fd-837a-4d01-bec6-ebbd7ce2d0ed",
+        "metric_complete_matches": {
+          "attacking_approach": 2,
+          "defensive_structure": 0,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.035,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Udinese Calcio"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:d201b181dbe9336ab929",
+      "home": {
+        "canonical_team_id": "bd5e08d9-5686-4590-b138-d275d3101b47",
+        "metric_complete_matches": {
+          "attacking_approach": 1,
+          "defensive_structure": 0,
+          "playing_style": 1,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 13,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.035,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Genoa CFC"
+      },
+      "kickoff_utc": "2026-12-20T17:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "4a39c50f-51d5-4389-8cb9-d406cdcf7a42",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.041,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Real Betis Balompi\u00e9"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:193feb9f8e03de3a0806",
+      "home": {
+        "canonical_team_id": "d319a6f2-d5d2-424f-a3d5-e5770571b1e4",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Athletic Club"
+      },
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:d725c1c6c80c97cd4798",
+      "home": null,
+      "kickoff_utc": "2026-12-19T18:30:00Z",
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 16,
+          "defensive_structure": 0,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 8,
+        "team_name": "Preston North End FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:c462320ab539bab74579",
+      "home": {
+        "canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Swansea City AFC"
+      },
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:ba68a5df5dc33be72642",
+      "home": null,
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "9922a55a-e30d-48d1-8256-79d4e32956af",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Sparta Rotterdam"
+      },
+      "block_reasons": [],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:f66287b44bf13e21a23e",
+      "home": {
+        "canonical_team_id": "96442635-ce51-43f3-913b-e3566126575f",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Fortuna Sittard"
+      },
+      "kickoff_utc": "2026-12-19T17:45:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:80014d48fbab34f59281",
+      "home": null,
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "readiness_status": null,
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "2b817ae7-3727-4d60-826b-6ed825bcc2cd",
+        "metric_complete_matches": {
+          "attacking_approach": 3,
+          "defensive_structure": 1,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 15,
+          "defensive_structure": 3,
+          "playing_style": 9,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.034,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Bologna FC 1909"
+      },
+      "block_reasons": [],
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:a398fbdbaa90e5f17f68",
+      "home": {
+        "canonical_team_id": "651d3f79-4441-45fa-ae44-bb311e0f0d7f",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "ACF Fiorentina"
+      },
+      "kickoff_utc": "2026-12-20T11:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "95d2f8fa-ddb2-4dda-9112-f9225f959f8e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "1. FC K\u00f6ln"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:877e728616257bded214",
+      "home": {
+        "canonical_team_id": "ee736309-3452-4841-af8d-ed772297d43a",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "1. FSV Mainz 05"
+      },
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:6aa1d9fa036d679e12fc",
+      "home": null,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:5567db78e7d117f6931c",
+      "home": null,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Everton FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:ac3b2ce28045b3a86447",
+      "home": {
+        "canonical_team_id": "0b503094-f942-433f-8daa-355e4ace4912",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Nottingham Forest FC"
+      },
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "81bef8f6-d6c6-4ac6-afc4-c6f88b233558",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.075,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Borussia M\u00f6nchengladbach"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results",
+        "PACKAGE_READINESS_BLOCKED:home:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:2edc82e5b79033c71ef9",
+      "home": {
+        "canonical_team_id": "58d7b002-1167-4d71-9287-454ce0d8357e",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 4,
+          "defensive_structure": 0,
+          "playing_style": 2,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": false,
+        "recent_matches": 2,
+        "statistics_matches": 2,
+        "team_name": "FC Schalke 04"
+      },
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:533688a1494f5307fe1a",
+      "home": null,
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Aston Villa FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:bcaf54fa515c953bdaf0",
+      "home": {
+        "canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 10,
+          "defensive_structure": 0,
+          "playing_style": 5,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 5,
+        "team_name": "Chelsea FC"
+      },
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Portsmouth FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:a51877595ede4645b827",
+      "home": {
+        "canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 16,
+          "defensive_structure": 0,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 8,
+        "team_name": "Middlesbrough FC"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Fulham FC"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:52647cb6ba20c23bef72",
+      "home": {
+        "canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Leeds United FC"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 6,
+          "defensive_structure": 0,
+          "playing_style": 3,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 3,
+        "team_name": "Tottenham Hotspur FC"
+      },
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:8980afb167b7ded748da",
+      "home": {
+        "canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.046,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "Liverpool FC"
+      },
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "readiness_status": "BLOCKED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "399e1241-75f3-453b-9b30-d2a48f2e1bea",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "AZ"
+      },
+      "block_reasons": [],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:1e4b547d870890788252",
+      "home": {
+        "canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "SBV Excelsior"
+      },
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:7d102b0eeb2c13126bb0",
+      "home": null,
+      "kickoff_utc": "2026-12-20T11:15:00Z",
+      "readiness_status": null,
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 16,
+          "defensive_structure": 0,
+          "playing_style": 8,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 8,
+        "team_name": "Stoke City FC"
+      },
+      "block_reasons": [],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:c64ca611066db4b9956a",
+      "home": {
+        "canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
+        "metric_complete_matches": {
+          "attacking_approach": 1,
+          "defensive_structure": 1,
+          "playing_style": 1,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 19,
+          "defensive_structure": 3,
+          "playing_style": 10,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.18,
+        "provisional_eligible": true,
+        "recent_matches": 9,
+        "statistics_matches": 9,
+        "team_name": "Burnley FC"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "b9b06f97-250e-4c8d-a6e1-a0f87fa33db6",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "PEC Zwolle"
+      },
+      "block_reasons": [],
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:85bfa9a842838f778b31",
+      "home": {
+        "canonical_team_id": "8b9932e0-e29f-45fa-8eca-da76401503fc",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "PSV"
+      },
+      "kickoff_utc": "2026-12-20T19:00:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:647a143675a9e285e195",
+      "home": null,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "12f7e20a-9932-4a7c-a652-246ff3b789a6",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 14,
+          "defensive_structure": 0,
+          "playing_style": 7,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.04,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 7,
+        "team_name": "Elche CF"
+      },
+      "block_reasons": [],
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:49a6d4055181d00b6ed9",
+      "home": {
+        "canonical_team_id": "457fb406-6c7a-401f-ad60-9074001514ff",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 12,
+          "defensive_structure": 0,
+          "playing_style": 6,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": -0.039,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 6,
+        "team_name": "Deportivo Alav\u00e9s"
+      },
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "away": null,
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:f24718792b788669bc6e",
+      "home": null,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "away": {
+        "canonical_team_id": "a1cf2a2f-1215-482c-8b97-67da140f7169",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "TSG 1899 Hoffenheim"
+      },
+      "block_reasons": [],
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:1d2940aad11e80a48daf",
+      "home": {
+        "canonical_team_id": "51385187-c73f-4442-b7b9-0939c5508aae",
+        "metric_complete_matches": {
+          "attacking_approach": 0,
+          "defensive_structure": 0,
+          "playing_style": 0,
+          "tactical_compatibility": 0
+        },
+        "metric_presence_matches": {
+          "attacking_approach": 8,
+          "defensive_structure": 0,
+          "playing_style": 4,
+          "tactical_compatibility": 0
+        },
+        "observation_age_days_max": 0.757,
+        "observation_age_days_median": 0.076,
+        "provisional_eligible": true,
+        "recent_matches": 10,
+        "statistics_matches": 4,
+        "team_name": "1. FC Union Berlin"
+      },
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    }
+  ],
+  "fixtures_in_horizon": 73,
+  "forward_generated_at_utc": "2026-12-19T12:00:00Z",
+  "forward_run_date_utc": "2026-12-19",
+  "generated_at_utc": "2026-12-19T12:00:00Z",
+  "metric_groups": {
+    "attacking_approach": [
+      "shots",
+      "shots_on_target",
+      "expected_goals"
+    ],
+    "defensive_structure": [
+      "tackles",
+      "interceptions",
+      "clearances"
+    ],
+    "playing_style": [
+      "passes",
+      "possession"
+    ],
+    "tactical_compatibility": [
+      "formation",
+      "tactical_interaction"
+    ]
+  },
+  "model_predictions": "NO_MODEL_PREDICTIONS",
+  "model_skill_claim": false,
+  "ready_packages": 42,
+  "report_type": "tactical_coverage_report",
+  "report_version": "openfooty-tactical-coverage-report-v1",
+  "schema_version": 1,
+  "scope": "original73",
+  "team_details": [
+    {
+      "canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "RCD Espanyol de Barcelona"
+    },
+    {
+      "canonical_team_id": "03ebe807-d49c-46a7-8aef-7dcc7a36b1ee",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 13,
+        "defensive_structure": 3,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.181,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "AS Roma"
+    },
+    {
+      "canonical_team_id": "07e2da74-ec1b-4fd6-a798-9bf68b8d56d3",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Villarreal CF"
+    },
+    {
+      "canonical_team_id": "0b503094-f942-433f-8daa-355e4ace4912",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Nottingham Forest FC"
+    },
+    {
+      "canonical_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 17,
+        "defensive_structure": 3,
+        "playing_style": 10,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.034,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Venezia FC"
+    },
+    {
+      "canonical_team_id": "10e62333-810b-4d9f-aa79-32e849d8aa77",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Vit\u00f3ria Guimar\u00e3es"
+    },
+    {
+      "canonical_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Juve Stabia"
+    },
+    {
+      "canonical_team_id": "126c0a9d-3fd2-4958-9c46-ac8a97e1229f",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "FC Famalic\u00e3o"
+    },
+    {
+      "canonical_team_id": "12f7e20a-9932-4a7c-a652-246ff3b789a6",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Elche CF"
+    },
+    {
+      "canonical_team_id": "16e7464e-15ef-43e7-97e4-36cee45b8097",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Levante UD"
+    },
+    {
+      "canonical_team_id": "1730bda6-9299-43eb-b8ec-7436d189ff2b",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Sport Lisboa e Benfica"
+    },
+    {
+      "canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 16,
+        "defensive_structure": 0,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 8,
+      "team_name": "Preston North End FC"
+    },
+    {
+      "canonical_team_id": "1ca4ed28-ad83-4b78-a3d0-87e854c22c74",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Club Atl\u00e9tico de Madrid"
+    },
+    {
+      "canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Blackburn Rovers FC"
+    },
+    {
+      "canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 13,
+        "defensive_structure": 3,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.181,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "SSC Napoli"
+    },
+    {
+      "canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 17,
+        "defensive_structure": 3,
+        "playing_style": 10,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.116,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "AC Milan"
+    },
+    {
+      "canonical_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Empoli"
+    },
+    {
+      "canonical_team_id": "2760d99a-183a-43b3-85db-7eaba6c1eaf3",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "FC Alverca"
+    },
+    {
+      "canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Aston Villa FC"
+    },
+    {
+      "canonical_team_id": "2b817ae7-3727-4d60-826b-6ed825bcc2cd",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 15,
+        "defensive_structure": 3,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.034,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Bologna FC 1909"
+    },
+    {
+      "canonical_team_id": "2ba2e813-a10b-4dc2-b55c-661f477a4706",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 15,
+        "defensive_structure": 3,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.034,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "US Sassuolo Calcio"
+    },
+    {
+      "canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Newcastle United FC"
+    },
+    {
+      "canonical_team_id": "31c7718d-45ad-4d93-b312-e5629727afcc",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "FC Barcelona"
+    },
+    {
+      "canonical_team_id": "3291c736-bc82-40b7-a80f-d015ca77a2a9",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 3,
+      "statistics_matches": 3,
+      "team_name": "SV 07 Elversberg"
+    },
+    {
+      "canonical_team_id": "33616e2c-bf3a-41d2-af0a-d10af38a701a",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 3,
+      "statistics_matches": 3,
+      "team_name": "SC Paderborn 07"
+    },
+    {
+      "canonical_team_id": "34762051-86dd-4181-8a64-a728316dca6c",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Atalanta BC"
+    },
+    {
+      "canonical_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Sampdoria"
+    },
+    {
+      "canonical_team_id": "375866db-1985-4698-8112-d0c5c3eabd5c",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Manchester United FC"
+    },
+    {
+      "canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 18,
+        "defensive_structure": 0,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 9,
+      "team_name": "Southampton FC"
+    },
+    {
+      "canonical_team_id": "399e1241-75f3-453b-9b30-d2a48f2e1bea",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "AZ"
+    },
+    {
+      "canonical_team_id": "39dbf8e0-c443-4609-8a52-1c268fb8bf7e",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "AFC Ajax"
+    },
+    {
+      "canonical_team_id": "3a33d2fe-5bd6-45f3-9b93-736e2f3912ad",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "CD Santa Clara"
+    },
+    {
+      "canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Portsmouth FC"
+    },
+    {
+      "canonical_team_id": "3eab24c0-709e-4123-b886-b5463c8285e2",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "FC Porto"
+    },
+    {
+      "canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Sunderland AFC"
+    },
+    {
+      "canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 1,
+        "defensive_structure": 1,
+        "playing_style": 1,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 19,
+        "defensive_structure": 3,
+        "playing_style": 10,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.18,
+      "provisional_eligible": true,
+      "recent_matches": 9,
+      "statistics_matches": 9,
+      "team_name": "Burnley FC"
+    },
+    {
+      "canonical_team_id": "454e251c-4f9b-4a04-972d-dbb49364b9d6",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Eintracht Frankfurt"
+    },
+    {
+      "canonical_team_id": "45643355-cc06-4f2e-9aa0-ce7d7cdbc8d2",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "CA Osasuna"
+    },
+    {
+      "canonical_team_id": "457fb406-6c7a-401f-ad60-9074001514ff",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Deportivo Alav\u00e9s"
+    },
+    {
+      "canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Wrexham AFC"
+    },
+    {
+      "canonical_team_id": "4a39c50f-51d5-4389-8cb9-d406cdcf7a42",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.041,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Real Betis Balompi\u00e9"
+    },
+    {
+      "canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Arsenal FC"
+    },
+    {
+      "canonical_team_id": "50c0b605-6f9d-41ac-8d51-f1029eaafbbb",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "FC Augsburg"
+    },
+    {
+      "canonical_team_id": "51385187-c73f-4442-b7b9-0939c5508aae",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "1. FC Union Berlin"
+    },
+    {
+      "canonical_team_id": "51965cb9-2311-4f32-9cbd-7b9b7a4c7d2c",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "CD Nacional"
+    },
+    {
+      "canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 1,
+        "defensive_structure": 0,
+        "playing_style": 1,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 19,
+        "defensive_structure": 0,
+        "playing_style": 10,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 9,
+      "team_name": "Millwall FC"
+    },
+    {
+      "canonical_team_id": "566b891a-ed45-4f73-8ae7-6664c83a86f8",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 2,
+        "defensive_structure": 0,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 16,
+        "defensive_structure": 0,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.034,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Parma Calcio 1913"
+    },
+    {
+      "canonical_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Padova"
+    },
+    {
+      "canonical_team_id": "58d7b002-1167-4d71-9287-454ce0d8357e",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 4,
+        "defensive_structure": 0,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": false,
+      "recent_matches": 2,
+      "statistics_matches": 2,
+      "team_name": "FC Schalke 04"
+    },
+    {
+      "canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Real Sociedad de F\u00fatbol"
+    },
+    {
+      "canonical_team_id": "5b45ca23-166c-4227-a202-6bc5b3d8ba7d",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 1,
+        "defensive_structure": 0,
+        "playing_style": 1,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 17,
+        "defensive_structure": 0,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 8,
+      "team_name": "FC Twente '65"
+    },
+    {
+      "canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "SBV Excelsior"
+    },
+    {
+      "canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 16,
+        "defensive_structure": 0,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 8,
+      "team_name": "Middlesbrough FC"
+    },
+    {
+      "canonical_team_id": "60493fff-0bc0-4849-9f1f-29d82dd4eba7",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.044,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Sporting Clube de Portugal"
+    },
+    {
+      "canonical_team_id": "64f6a05f-227d-44b0-9572-73cf9b78e630",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Feyenoord Rotterdam"
+    },
+    {
+      "canonical_team_id": "651d3f79-4441-45fa-ae44-bb311e0f0d7f",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "ACF Fiorentina"
+    },
+    {
+      "canonical_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Virtus Entella"
+    },
+    {
+      "canonical_team_id": "80a4fcfb-fcf5-4beb-820e-d7e2cabf2d34",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 15,
+        "defensive_structure": 3,
+        "playing_style": 9,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.035,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Como 1907"
+    },
+    {
+      "canonical_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Carrarese"
+    },
+    {
+      "canonical_team_id": "80c796d8-41cd-428c-b8bd-cfa9b7797101",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Borussia Dortmund"
+    },
+    {
+      "canonical_team_id": "81bef8f6-d6c6-4ac6-afc4-c6f88b233558",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.075,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Borussia M\u00f6nchengladbach"
+    },
+    {
+      "canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "RC Celta de Vigo"
+    },
+    {
+      "canonical_team_id": "8b9932e0-e29f-45fa-8eca-da76401503fc",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "PSV"
+    },
+    {
+      "canonical_team_id": "8d076167-326b-4a33-a2a0-34b4ea280b84",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Bayer 04 Leverkusen"
+    },
+    {
+      "canonical_team_id": "92ec1dd3-6ff4-42bd-a835-25cc3332018d",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "GD Estoril Praia"
+    },
+    {
+      "canonical_team_id": "9561eaf6-1876-40e9-9f5f-0f74718673d7",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 2,
+        "defensive_structure": 0,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.035,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Torino FC"
+    },
+    {
+      "canonical_team_id": "95d2f8fa-ddb2-4dda-9112-f9225f959f8e",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "1. FC K\u00f6ln"
+    },
+    {
+      "canonical_team_id": "96442635-ce51-43f3-913b-e3566126575f",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Fortuna Sittard"
+    },
+    {
+      "canonical_team_id": "9922a55a-e30d-48d1-8256-79d4e32956af",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Sparta Rotterdam"
+    },
+    {
+      "canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Everton FC"
+    },
+    {
+      "canonical_team_id": "a030a88a-5e20-4217-8154-47b107b00b0e",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "FC Arouca"
+    },
+    {
+      "canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 16,
+        "defensive_structure": 0,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 8,
+      "team_name": "Stoke City FC"
+    },
+    {
+      "canonical_team_id": "a1cf2a2f-1215-482c-8b97-67da140f7169",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "TSG 1899 Hoffenheim"
+    },
+    {
+      "canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Brentford FC"
+    },
+    {
+      "canonical_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Palermo"
+    },
+    {
+      "canonical_team_id": "a422bcc8-1e3f-4c92-a4fc-e7e65e08eb6a",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Hamburger SV"
+    },
+    {
+      "canonical_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Cesena"
+    },
+    {
+      "canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Tottenham Hotspur FC"
+    },
+    {
+      "canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Crystal Palace FC"
+    },
+    {
+      "canonical_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Mantova"
+    },
+    {
+      "canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Fulham FC"
+    },
+    {
+      "canonical_team_id": "b4927015-2cda-4e54-a10d-a6637cbf761e",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "SC Freiburg"
+    },
+    {
+      "canonical_team_id": "b6bc01a4-37d4-427c-9dae-a4d38a4c1a1f",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 2,
+        "defensive_structure": 1,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 18,
+        "defensive_structure": 3,
+        "playing_style": 10,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.035,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 8,
+      "team_name": "Go Ahead Eagles"
+    },
+    {
+      "canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Queens Park Rangers FC"
+    },
+    {
+      "canonical_team_id": "b9b06f97-250e-4c8d-a6e1-a0f87fa33db6",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "PEC Zwolle"
+    },
+    {
+      "canonical_team_id": "bd5e08d9-5686-4590-b138-d275d3101b47",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 1,
+        "defensive_structure": 0,
+        "playing_style": 1,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 13,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.035,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Genoa CFC"
+    },
+    {
+      "canonical_team_id": "c2273927-1762-4af5-8039-21c045c80971",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 13,
+        "defensive_structure": 3,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.181,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Juventus FC"
+    },
+    {
+      "canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Liverpool FC"
+    },
+    {
+      "canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 3,
+        "defensive_structure": 1,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 13,
+        "defensive_structure": 3,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.181,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "AC Monza"
+    },
+    {
+      "canonical_team_id": "d319a6f2-d5d2-424f-a3d5-e5770571b1e4",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Athletic Club"
+    },
+    {
+      "canonical_team_id": "d4bf36a2-a99f-4e53-b91e-c795926bc930",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Moreirense FC"
+    },
+    {
+      "canonical_team_id": "d56d2238-e355-4b23-8546-78853778f53e",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 2,
+        "defensive_structure": 1,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 3,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.18,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Cagliari Calcio"
+    },
+    {
+      "canonical_team_id": "d65f016a-fd6e-47df-9955-2620fdab1036",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Getafe CF"
+    },
+    {
+      "canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "Leeds United FC"
+    },
+    {
+      "canonical_team_id": "da333628-6316-4294-81fe-574be50207fd",
+      "competitions": [
+        "es-laliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Valencia CF"
+    },
+    {
+      "canonical_team_id": "decab027-6c13-41a7-a9ee-13919895bee5",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "Rio Ave FC"
+    },
+    {
+      "canonical_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+      "competitions": [
+        "it-serie-b"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.046,
+      "observation_age_days_median": 0.046,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "Avellino"
+    },
+    {
+      "canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Swansea City AFC"
+    },
+    {
+      "canonical_team_id": "e827ca6d-76d0-46c0-8c62-349fd79f822c",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Casa Pia AC"
+    },
+    {
+      "canonical_team_id": "e8a624fd-837a-4d01-bec6-ebbd7ce2d0ed",
+      "competitions": [
+        "it-serie-a"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 2,
+        "defensive_structure": 0,
+        "playing_style": 2,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.035,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Udinese Calcio"
+    },
+    {
+      "canonical_team_id": "ea4e3c75-791d-4a1d-b5ca-bd32465fa4f9",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 14,
+        "defensive_structure": 0,
+        "playing_style": 7,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "FC Utrecht"
+    },
+    {
+      "canonical_team_id": "ee736309-3452-4841-af8d-ed772297d43a",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 6,
+        "defensive_structure": 0,
+        "playing_style": 3,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 3,
+      "team_name": "1. FSV Mainz 05"
+    },
+    {
+      "canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
+      "competitions": [
+        "eng-pl"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Chelsea FC"
+    },
+    {
+      "canonical_team_id": "f2a24c26-4160-4310-8b8e-ef7843ffe97d",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "RB Leipzig"
+    },
+    {
+      "canonical_team_id": "f374cd40-29c3-4397-8e16-c59e32ba2dce",
+      "competitions": [
+        "de-bundesliga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 8,
+        "defensive_structure": 0,
+        "playing_style": 4,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.076,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 4,
+      "team_name": "VfB Stuttgart"
+    },
+    {
+      "canonical_team_id": "fb96bdc3-2801-452e-82a6-b8f21da05c01",
+      "competitions": [
+        "pt-primeira-liga"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 10,
+        "defensive_structure": 0,
+        "playing_style": 5,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.04,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 5,
+      "team_name": "Gil Vicente FC"
+    },
+    {
+      "canonical_team_id": "fc4110e1-e507-4d56-9b1d-7214672690e0",
+      "competitions": [
+        "nl-eredivisie"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 1,
+        "defensive_structure": 1,
+        "playing_style": 1,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 15,
+        "defensive_structure": 3,
+        "playing_style": 8,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": 0.181,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 7,
+      "team_name": "SC Heerenveen"
+    },
+    {
+      "canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
+      "competitions": [
+        "eng-championship"
+      ],
+      "metric_complete_matches": {
+        "attacking_approach": 0,
+        "defensive_structure": 0,
+        "playing_style": 0,
+        "tactical_compatibility": 0
+      },
+      "metric_presence_matches": {
+        "attacking_approach": 12,
+        "defensive_structure": 0,
+        "playing_style": 6,
+        "tactical_compatibility": 0
+      },
+      "observation_age_days_max": 0.757,
+      "observation_age_days_median": -0.039,
+      "provisional_eligible": true,
+      "recent_matches": 10,
+      "statistics_matches": 6,
+      "team_name": "Charlton Athletic FC"
+    }
+  ],
+  "teams": 108,
+  "teams_with_provisional_eligibility": 107
+}

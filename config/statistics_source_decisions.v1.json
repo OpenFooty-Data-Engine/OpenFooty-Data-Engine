@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decision_id": "PR-07-2026-12-19",
+  "recorded_at_utc": "2026-12-19T15:40:00Z",
+  "decision": "Cornerflick remains the verified zero-cost acquisition path. PitchAPI remains optional breadth only after quota and historical-depth evidence is recorded. Additional acquisition is blocked until that evidence exists.",
+  "sources": {
+    "cornerflick": {
+      "role": "primary_zero_cost_acquisition",
+      "access": "public_web_no_api_key",
+      "canonical_ingestion": true,
+      "evidence": [
+        "config/source_controls.json",
+        "data/processed/cornerflick_statistics_ingestion_20261219T153521.297439Z.json",
+        "diagnostics/forward_rebuild_cornerflick250_2026-12-19"
+      ],
+      "limits": "Eleven published metrics; no tackles, interceptions, clearances, duels, crosses or formations."
+    },
+    "pitchapi": {
+      "role": "optional_breadth",
+      "access": "api_key",
+      "canonical_ingestion": true,
+      "quota_headers_observed": false,
+      "quota_limit_verified": false,
+      "historical_depth_verified": false,
+      "additional_acquisition_authorized": false,
+      "evidence": [
+        "docs/PITCHAPI_PRIMARY_STATISTICS_DECISION_2026-12-19.md",
+        "src/openfooty/adapters/pitchapi.py",
+        "src/openfooty/pitchapi_statistics_ingestion.py"
+      ]
+    },
+    "espn": {
+      "role": "corroboration_and_tertiary_statistics",
+      "access": "public_endpoint",
+      "canonical_ingestion": true,
+      "evidence": [
+        "src/openfooty/adapters/espn_summaries.py",
+        "src/openfooty/espn_statistics_ingestion.py"
+      ]
+    },
+    "premier-league-pulselive": {
+      "role": "canonical_premier_league_statistics",
+      "access": "public_endpoint",
+      "canonical_ingestion": true,
+      "evidence": [
+        "data/processed/match_statistics.csv"
+      ]
+    }
+  },
+  "shared_lineage": {
+    "rule": "Two providers returning the same upstream feed are one lineage. Do not count them as independent corroboration for the same fixture and metric.",
+    "known_risk": "Cornerflick's upstream statistics provider has not been independently established for every competition.",
+    "action": "Deduplicate by canonical fixture and metric before any corroboration claim."
+  },
+  "pr_05_status": "BLOCKED_PENDING_QUOTA_AND_LINEAGE_EVIDENCE",
+  "consequence": "The milestone proceeds on Cornerflick and existing canonical sources. It does not assume a paid or unverified free tier."
+}

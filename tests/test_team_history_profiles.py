@@ -401,3 +401,50 @@ def test_result_lifecycle_must_be_final_even_when_fixture_is_marked_finished():
 
     assert profile["history_match_count"] == 9
     assert "history_fewer_than_10_verified_completed_matches" in diagnostics
+
+
+def _stat_rows(fixtures, team_id, statistic="totalShotsOnGoal", value="11"):
+    rows_out = []
+    for fixture in fixtures:
+        rows_out.append({
+            **provenance(),
+            "fixture_id": fixture["fixture_id"],
+            "team_id": team_id,
+            "statistic": statistic,
+            "value": value,
+            "unit": "count",
+            "source_record_id": f"{fixture['fixture_id']}:{team_id}:{statistic}",
+        })
+    return rows_out
+
+
+def test_statistics_in_canonical_team_namespace_are_visible_when_fixture_uses_provider_ids():
+    fixtures, results = rows()
+    stats = _stat_rows(fixtures, HOME)
+    profile, diagnostics, invalid = build(fixtures, results, stats=stats)
+
+    assert profile["history_match_count"] == 10
+    assert all(match["statistics"]["totalShotsOnGoal"] == 11.0 for match in profile["recent_matches"])
+    assert "history_statistic_team_identity_not_resolved" not in diagnostics
+    assert invalid == []
+
+
+def test_statistics_in_fixture_provider_namespace_remain_visible():
+    fixtures, results = rows()
+    stats = _stat_rows(fixtures, "home")
+    profile, diagnostics, invalid = build(fixtures, results, stats=stats)
+
+    assert profile["history_match_count"] == 10
+    assert all(match["statistics"]["totalShotsOnGoal"] == 11.0 for match in profile["recent_matches"])
+    assert invalid == []
+
+
+def test_statistics_from_an_unrelated_team_namespace_are_not_counted():
+    fixtures, results = rows()
+    stats = _stat_rows(fixtures, "not-a-linked-team")
+    profile, diagnostics, invalid = build(fixtures, results, stats=stats)
+
+    assert profile["history_match_count"] == 10
+    assert all(match["statistics"] == {} for match in profile["recent_matches"])
+    assert "history_statistic_team_identity_not_resolved" in diagnostics
+    assert invalid == []

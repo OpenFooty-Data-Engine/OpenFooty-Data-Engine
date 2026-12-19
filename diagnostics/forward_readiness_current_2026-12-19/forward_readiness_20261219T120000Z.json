@@ -1,0 +1,2492 @@
+{
+  "boundaries": {
+    "canonical_writes": 0,
+    "model_predictions": 0,
+    "provider_requests": 0
+  },
+  "by_competition": [
+    {
+      "BLOCKED": 4,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "de-2-bundesliga"
+    },
+    {
+      "BLOCKED": 7,
+      "FULL": 0,
+      "LIMITED": 4,
+      "competition_id": "de-bundesliga"
+    },
+    {
+      "BLOCKED": 5,
+      "FULL": 0,
+      "LIMITED": 6,
+      "competition_id": "eng-championship"
+    },
+    {
+      "BLOCKED": 5,
+      "FULL": 0,
+      "LIMITED": 5,
+      "competition_id": "eng-pl"
+    },
+    {
+      "BLOCKED": 3,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "eng-premier-league"
+    },
+    {
+      "BLOCKED": 13,
+      "FULL": 0,
+      "LIMITED": 6,
+      "competition_id": "es-laliga"
+    },
+    {
+      "BLOCKED": 1,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "esp-la-liga"
+    },
+    {
+      "BLOCKED": 11,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "esp-segunda-division"
+    },
+    {
+      "BLOCKED": 2,
+      "FULL": 0,
+      "LIMITED": 8,
+      "competition_id": "it-serie-a"
+    },
+    {
+      "BLOCKED": 5,
+      "FULL": 0,
+      "LIMITED": 5,
+      "competition_id": "it-serie-b"
+    },
+    {
+      "BLOCKED": 7,
+      "FULL": 0,
+      "LIMITED": 5,
+      "competition_id": "nl-eredivisie"
+    },
+    {
+      "BLOCKED": 10,
+      "FULL": 0,
+      "LIMITED": 3,
+      "competition_id": "pt-primeira-liga"
+    },
+    {
+      "BLOCKED": 2,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "saudi-pro-league"
+    },
+    {
+      "BLOCKED": 6,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "sco-premiership"
+    },
+    {
+      "BLOCKED": 7,
+      "FULL": 0,
+      "LIMITED": 0,
+      "competition_id": "tr-super-lig"
+    }
+  ],
+  "fixtures": [
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:362f42572cac35a203cf",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:5216cd17d428734c5c58",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:5567db78e7d117f6931c",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:58ec163a2ba9fa6504f7",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:c462320ab539bab74579",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:f24718792b788669bc6e",
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "LIFECYCLE_NOT_ELIGIBLE:in_progress",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:8404d870befbcfa2508f",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "LIFECYCLE_NOT_ELIGIBLE:in_progress",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:8bc4b753db1e00ff41d3",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "LIFECYCLE_NOT_ELIGIBLE:in_progress",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:d81ee407d4edbb7c0215",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:b5a39ce73d19668572e7",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:e3d187d4b7119b4b3d5a",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:0d95bdae3c30a7a22506",
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:21624f867816b097eb3a",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "READY",
+      "fixture_id": "official:fixture:081c75a9309bde83c71a",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "READY",
+      "fixture_id": "official:fixture:45043c3845f79bdc6b6d",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "official:fixture:5bd060db14f543983eea",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "READY",
+      "fixture_id": "official:fixture:61cd271174cc309f8bfe",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "official:fixture:c290383779c1468a3d53",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:d74073fd17e85f081264",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:097e7149c0d14f3ec2f3",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:45d6e235a5798d88177e",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:18853377e8b8609f5abf",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:home:missing_results",
+      "fixture_id": "openfootball:fixture:877e728616257bded214",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results",
+        "PACKAGE_READINESS_BLOCKED:away:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:a0786f553282967f5aa0",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results",
+        "PACKAGE_READINESS_BLOCKED:home:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:home:missing_results",
+      "fixture_id": "openfootball:fixture:be35b0b554febf08fbca",
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:a364789590157f359e49",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:bad6726199f4ba921a65",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:d8b3a60076d1470bca0c",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:f50153078d00c5fff86e",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:0aeb1589970c589dd082",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:3b92ffbd83acb2f23e2c",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:4ba80aae4617a4811db5",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "eng-pl",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:52647cb6ba20c23bef72",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:6aa1d9fa036d679e12fc",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:9a4738cf3c3de17ab317",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:a2a93f9b1d5caa468cf2",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:a51877595ede4645b827",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-championship",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:c64ca611066db4b9956a",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-championship:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:7a273e8bb49394a01e64",
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:d93b372fc02c2c63c141",
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:e1e4b635caa8a40a5518",
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:5bb82a271cb9155914ce",
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:efde773f496aaf6c6313",
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:1e4b547d870890788252",
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:63e92d1ea62f3a89194a",
+      "kickoff_utc": "2026-12-19T16:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "READY",
+      "fixture_id": "official:fixture:77c7bf4751c2d273f5fd",
+      "kickoff_utc": "2026-12-19T16:15:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:62cf5ad33ab028b8632e",
+      "kickoff_utc": "2026-12-19T17:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:11cc6673ddf829721a7a",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:ab68fdb02a1ac29bd122",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-premier-league",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:b675d06882185c770801",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "eng-premier-league:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:e63aec4f60df64587a18",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:364c84e4d38efecbfd33",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "eng-pl",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:home:missing_results",
+      "fixture_id": "openfootball:fixture:8980afb167b7ded748da",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:fa9796f46a7b3b4a5f5b",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:f66287b44bf13e21a23e",
+      "kickoff_utc": "2026-12-19T17:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:ddcac6c2f6ef8baba057",
+      "kickoff_utc": "2026-12-19T18:00:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "official:fixture:d725c1c6c80c97cd4798",
+      "kickoff_utc": "2026-12-19T18:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-2-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:4a5db44b19a41dd10fa9",
+      "kickoff_utc": "2026-12-19T19:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-2-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:cf54d558033926493963",
+      "kickoff_utc": "2026-12-19T19:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:0e795bc0a607e7e935b4",
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "api-ninjas:fixture:d27b91d3da0404da3c58",
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:9d568a713ef9e8739ab2",
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:fbf542a76bc84c4cd1d4",
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:ffc890b4ff2d3316b5ca",
+      "kickoff_utc": "2026-12-19T20:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:bbd438b6196c245cdd1d",
+      "kickoff_utc": "2026-12-20T10:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:7d102b0eeb2c13126bb0",
+      "kickoff_utc": "2026-12-20T11:15:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:25ca35b23dc088f080e1",
+      "kickoff_utc": "2026-12-20T11:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:a398fbdbaa90e5f17f68",
+      "kickoff_utc": "2026-12-20T11:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:c2155206ae383dcbb047",
+      "kickoff_utc": "2026-12-20T12:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-2-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:4486f00bbab2e5b990c1",
+      "kickoff_utc": "2026-12-20T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-2-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-2-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:65f6eb632dc473e83daa",
+      "kickoff_utc": "2026-12-20T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-2-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-2-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:9265c968bfb1059afc4c",
+      "kickoff_utc": "2026-12-20T12:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-2-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:74074bf02123700d4614",
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:e6f2795245779e24408a",
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:fe019920a5cc95b07d39",
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:ba68a5df5dc33be72642",
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:b6a187bfa566eb38f4c8",
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:fc07b474fe8e5da461c9",
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:3b9ee71d58caa653318b",
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:be377bea78b43548507e",
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-premier-league",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:dc942013aeb88096b43b",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "eng-premier-league:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "official:fixture:647a143675a9e285e195",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:085086ceb89d0c340810",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:349eb6064f036e5d261b",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:79a2e0071568a2694adf",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:ac3b2ce28045b3a86447",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:cf68cd5131a41fa07aa8",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "sco-premiership",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:fd0f998d913211ebc797",
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "sco-premiership:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:81fb550ad7a324c41897",
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:81fcfcbdf50b752bd729",
+      "kickoff_utc": "2026-12-20T15:15:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:14e7873c7285a0a86299",
+      "kickoff_utc": "2026-12-20T15:15:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:64d46d699c37288d2a3b",
+      "kickoff_utc": "2026-12-20T15:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:aeaa6d57f602888a9b59",
+      "kickoff_utc": "2026-12-20T15:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:7dea837d7c8c1193e196",
+      "kickoff_utc": "2026-12-20T16:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-b",
+      "deciding_reason": "READY",
+      "fixture_id": "official:fixture:6334935cc33a51c5ec99",
+      "kickoff_utc": "2026-12-20T16:15:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-b:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:1d2940aad11e80a48daf",
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:20c194fb8c6197bc8471",
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:d201b181dbe9336ab929",
+      "kickoff_utc": "2026-12-20T17:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:25de606481f336b1a42e",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:566fc636bb3e1b05f6cf",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:569e6ae0d3e90937650b",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-la-liga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:d052840ba6c097299767",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-la-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:49a6d4055181d00b6ed9",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "es-laliga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:ed6db7c0c25ecf5a7adf",
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:b90a5ee5b6923e8bf545",
+      "kickoff_utc": "2026-12-20T18:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:ca8ee4cca8f61c04751b",
+      "kickoff_utc": "2026-12-20T18:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:0d9b22f54f57a6c80ef3",
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results",
+        "PACKAGE_READINESS_BLOCKED:home:rated_opponents",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "de-bundesliga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:home:missing_results",
+      "fixture_id": "openfootball:fixture:2edc82e5b79033c71ef9",
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "de-bundesliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "nl-eredivisie",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:85bfa9a842838f778b31",
+      "kickoff_utc": "2026-12-20T19:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "nl-eredivisie:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:5c3d09edcd6426f85305",
+      "kickoff_utc": "2026-12-20T19:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "it-serie-a",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:120af9c0de897844edf2",
+      "kickoff_utc": "2026-12-20T19:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "it-serie-a:2026-27",
+      "statistics_sources": [
+        "cornerflick",
+        "espn",
+        "football-data-co-uk",
+        "openfootball_football_json",
+        "pitchapi"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:75d02830d577423616a5",
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:f9507d3e922af4a2f423",
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:533688a1494f5307fe1a",
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:away:missing_results",
+      "fixture_id": "openfootball:fixture:58221cb162cf3b12a991",
+      "kickoff_utc": "2026-12-20T20:30:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "saudi-pro-league",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:f23f19f8d91dc59e8ba8",
+      "kickoff_utc": "2026-12-21T14:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "saudi-pro-league:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "tr-super-lig",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:a43c36ead317f6ae447e",
+      "kickoff_utc": "2026-12-21T17:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "tr-super-lig:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "saudi-pro-league",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:a495f9066e7db3d29dee",
+      "kickoff_utc": "2026-12-21T17:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "saudi-pro-league:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:256edc147e2cd00e3e2d",
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:e1c2f4975bc8770a4e2e",
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "esp-segunda-division",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:1dbcf2e032db541f6f93",
+      "kickoff_utc": "2026-12-21T19:30:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "esp-segunda-division:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "eng-premier-league",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:843f84f79b287f00e15c",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "eng-premier-league:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:bbab2cfa544b3ed20980",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "es-laliga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:193feb9f8e03de3a0806",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "es-laliga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "eng-pl",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:bcaf54fa515c953bdaf0",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "eng-pl:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:home:missing_results"
+      ],
+      "candidate_providers": [
+        "openfootball_football_json",
+        "espn",
+        "pitchapi"
+      ],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "PACKAGE_READINESS_BLOCKED:home:missing_results",
+      "fixture_id": "openfootball:fixture:9eb48d67b88a3818d8dd",
+      "kickoff_utc": "2026-12-21T20:45:00Z",
+      "package_available": true,
+      "readiness_status": "BLOCKED",
+      "recoverable": true,
+      "recovery_worker": "complete-football-data; result reconciliation",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:9397bd36e44a3ebc3ef7",
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "INSUFFICIENT_HISTORY",
+      "fixture_id": "openfootball:fixture:80014d48fbab34f59281",
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "none: wait for completed matches",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [
+        "FIXTURE_IDENTITY_UNRESOLVED",
+        "INSUFFICIENT_HISTORY",
+        "SCHEDULE_UNCONFIRMED"
+      ],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "FIXTURE_IDENTITY_UNRESOLVED",
+      "fixture_id": "goal-api:fixture:4987ba3983027efe1d81",
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "package_available": false,
+      "readiness_status": "BLOCKED",
+      "recoverable": false,
+      "recovery_worker": "build-forward-evidence; owner identity approval",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": []
+    },
+    {
+      "block_reasons": [],
+      "candidate_providers": [],
+      "competition_id": "pt-primeira-liga",
+      "deciding_reason": "READY",
+      "fixture_id": "openfootball:fixture:cdb2b18bc12d65d70b16",
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "package_available": true,
+      "readiness_status": "LIMITED",
+      "recoverable": true,
+      "recovery_worker": "none: already ready",
+      "season_id": "pt-primeira-liga:2026-27",
+      "statistics_sources": [
+        "espn",
+        "openfootball_football_json"
+      ]
+    }
+  ],
+  "fixtures_in_horizon": 130,
+  "forward_generated_at_utc": "2026-12-19T12:00:00Z",
+  "generated_at_utc": "2026-12-19T12:00:00Z",
+  "model_predictions": "NO_MODEL_PREDICTIONS",
+  "model_skill_claim": false,
+  "reason_counts": {
+    "FIXTURE_IDENTITY_UNRESOLVED": 57,
+    "INSUFFICIENT_HISTORY": 19,
+    "PACKAGE_READINESS_BLOCKED:away:missing_results": 7,
+    "PACKAGE_READINESS_BLOCKED:home:missing_results": 5,
+    "READY": 42
+  },
+  "recoverable_count": 54,
+  "report_type": "forward_readiness_classification",
+  "report_version": "openfooty-forward-readiness-classification-v1",
+  "run_date_utc": "2026-12-19",
+  "schema_version": 1,
+  "scope": "current",
+  "status_counts": {
+    "BLOCKED": 88,
+    "LIMITED": 42
+  },
+  "unrecoverable_count": 76
+}

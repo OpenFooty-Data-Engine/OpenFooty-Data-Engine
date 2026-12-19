@@ -98,6 +98,34 @@ def _read_export(artifact: str | Path) -> dict[str, Any]:
     return payload
 
 
+def validate_pitchapi_competition_map(
+    competitions: list[dict[str, str]],
+    fixtures: list[dict[str, str]],
+    *,
+    config_path: str | Path = Path(__file__).resolve().parents[2] / "config" / "pitchapi_competitions.json",
+) -> list[str]:
+    """Return mapping errors for competitions that do not exist or have no fixtures."""
+    config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    competition_ids = {
+        _clean(row.get("competition_id")) for row in competitions
+    }
+    fixture_counts: dict[str, int] = {}
+    for row in fixtures:
+        competition_id = _clean(row.get("competition_id"))
+        if competition_id:
+            fixture_counts[competition_id] = fixture_counts.get(competition_id, 0) + 1
+    errors: list[str] = []
+    for league in config.get("leagues") or []:
+        competition_id = _clean(league.get("competition_id"))
+        if not competition_id:
+            errors.append("PitchAPI league entry has no competition_id")
+        elif competition_id not in competition_ids:
+            errors.append(f"PitchAPI competition {competition_id!r} is not in competitions.csv")
+        elif fixture_counts.get(competition_id, 0) == 0:
+            errors.append(f"PitchAPI competition {competition_id!r} has no canonical fixtures")
+    return errors
+
+
 def _canonical_context(
     store: CsvStore,
 ) -> tuple[
