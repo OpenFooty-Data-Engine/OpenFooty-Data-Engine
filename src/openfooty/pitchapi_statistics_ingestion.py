@@ -23,6 +23,11 @@ from .csv_store import CsvStore
 SOURCE_ID = "pitchapi"
 PARSER_VERSION = "pitchapi-canonical-statistics-v1"
 EXPORT_NAME = "pitchapi_statistics.json"
+GENERIC_CLUB_TOKENS = {
+    "fc", "cf", "sc", "sv", "ac", "afc", "cfc", "ssc", "ss", "as", "us",
+    "cd", "ud", "rc", "rcd", "club", "calcio", "football", "soccer", "fk",
+    "sk", "bk", "if", "ik", "fsv", "vfl", "vfb", "tsg", "spvgg", "bv",
+}
 
 
 def _now() -> str:
@@ -37,6 +42,14 @@ def _name_key(value: object) -> str:
     text = unicodedata.normalize("NFKD", str(value or ""))
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text.casefold()).split())
+
+
+def _identity_key(value: object) -> str:
+    tokens = [
+        token for token in _name_key(value).split()
+        if token not in GENERIC_CLUB_TOKENS and not token.isdigit()
+    ]
+    return " ".join(tokens)
 
 
 def _hash(record: Mapping[str, object]) -> str:
@@ -95,8 +108,12 @@ def _canonical_context(
     fixtures: list[dict[str, str]] = []
     for row in store.read("fixtures"):
         fixture = dict(row)
-        fixture["_home_key"] = _name_key(teams.get(_clean(row.get("home_team_id")), {}).get("name"))
-        fixture["_away_key"] = _name_key(teams.get(_clean(row.get("away_team_id")), {}).get("name"))
+        home_name = teams.get(_clean(row.get("home_team_id")), {}).get("name")
+        away_name = teams.get(_clean(row.get("away_team_id")), {}).get("name")
+        fixture["_home_key"] = _name_key(home_name)
+        fixture["_away_key"] = _name_key(away_name)
+        fixture["_home_identity"] = _identity_key(home_name)
+        fixture["_away_identity"] = _identity_key(away_name)
         fixtures.append(fixture)
     results = {_clean(row.get("fixture_id")): row for row in store.read("results")}
     aliases = {
@@ -131,16 +148,16 @@ def _alias_team(
     return ""
 
 
-def _team_matches(
+def _team_match_rule(
     fixture: dict[str, str],
     team_key: str,
     side: str,
     observation: Mapping[str, Any],
     aliases: Mapping[tuple[str, str, str], str],
-) -> bool:
+) -> str:
     canonical_team_id = _clean(fixture.get(team_key))
     if not canonical_team_id:
-        return False
+        return ""
     source_team_id = observation.get(f"{side}_team_id")
     alias_id = _alias_team(
         aliases,
@@ -149,8 +166,31 @@ def _team_matches(
         _clean(fixture.get("season_id")),
     )
     if alias_id and alias_id == canonical_team_id:
-        return True
-    return fixture.get(f"_{side}_key") == _name_key(observation.get(f"{side}_team"))
+        return "reviewed_alias"
+    source_name = observation.get(f"{side}_team")
+    if fixture.get(f"_{side}_key") == _name_key(source_name):
+        return "exact_name"
+    fixture_identity = fixture.get(f"_{side}_identity") or ""
+    source_identity = _identity_key(source_name)
+    if fixture_identity == source_identity:
+        return "normalized_club_name"
+    fixture_tokens = set(fixture_identity.split())
+    source_tokens = set(source_identity.split())
+    if fixture_tokens and source_tokens and (
+        fixture_tokens <= source_tokens or source_tokens <= fixture_tokens
+    ):
+        return "normalized_club_name"
+    return ""
+
+
+def _team_matches(
+    fixture: dict[str, str],
+    team_key: str,
+    side: str,
+    observation: Mapping[str, Any],
+    aliases: Mapping[tuple[str, str, str], str],
+) -> bool:
+    return bool(_team_match_rule(fixture, team_key, side, observation, aliases))
 
 
 def _match_fixture(
@@ -209,6 +249,7 @@ def ingest_pitchapi_statistics(
     score_conflicts: list[dict[str, str]] = []
     conflicts: list[dict[str, str]] = []
     already_present = 0
+    identity_matches: list[dict[str, str]] = []
     for observation in export["observations"]:
         fixture, match_reason = _match_fixture(observation, fixtures, aliases)
         if fixture is None:
@@ -223,6 +264,12 @@ def ingest_pitchapi_statistics(
             })
             continue
         fixture_id = _clean(fixture.get("fixture_id"))
+        identity_matches.append({
+            "fixture_id": fixture_id,
+            "source_event_id": _clean(observation.get("source_event_id")),
+            "home_rule": _team_match_rule(fixture, "home_team_id", "home", observation, aliases),
+            "away_rule": _team_match_rule(fixture, "away_team_id", "away", observation, aliases),
+        })
         result = results.get(fixture_id)
         if result is not None:
             canonical_home = _score(result.get("home_score"))
@@ -291,7 +338,8 @@ def ingest_pitchapi_statistics(
                     "retrieved_at_utc": _clean(observation.get("source_retrieved_at_utc")),
                     "parser_version": PARSER_VERSION,
                     "source_record_id": (
-                        f"{_clean(observation.get('source_event_id'))}:{side}:{metric}"
+                        f"{_clean(observation.get('source_event_id'))}:{side}:"
+                        f"{_clean(observation.get(f'{side}_team_id'))}:{metric}"
                     ),
                 }
                 row["record_hash"] = _hash(row)
@@ -319,6 +367,7 @@ def ingest_pitchapi_statistics(
         "ambiguous": ambiguous,
         "score_conflicts": score_conflicts,
         "conflicts": conflicts,
+        "identity_matches": identity_matches,
         "canonical_writes": ["match_statistics"] if rows and not dry_run else [],
         "prediction_use": False,
         "training_use": False,

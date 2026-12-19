@@ -1,9 +1,6 @@
 name: Collect PitchAPI match statistics
 
 on:
-  push:
-    branches:
-      - replace-datasportsapi-with-espn
   schedule:
     # Run before the daily canonical collection so the ingestion step can pick
     # up the newest successful artifact.

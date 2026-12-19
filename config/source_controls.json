@@ -2598,13 +2598,12 @@
         "training",
         "prediction"
       ],
-      "approved_use_scope": "Project owner supplied a live PitchAPI key on 2026-12-19 and directed PitchAPI to become the primary per-match statistics source. Canonical ingestion is limited to exact competition, season, date and team-pair matches with a matching canonical score. Training and prediction remain excluded pending a separate readiness approval.",
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced. PitchAPI-specific: the project owner supplied a live key on 2026-12-19 and directed PitchAPI to become the primary per-match statistics source. Canonical ingestion is limited to exact competition, season, date and team-pair matches with a matching canonical score. Training and prediction remain excluded pending a separate readiness approval.",
       "owner_authorized_use": true,
       "source_register": {
         "source_family": "PitchAPI football data API",
         "publisher_operator": "PitchAPI",
         "canonical_source_url": "https://api.pitchapi.dev/v1",
-        "documentation_url": "https://pitchapi.dev/openapi.json",
         "data_categories": [
           "fixtures",
           "kickoff_timestamps",
@@ -2639,7 +2638,21 @@
         "access_method": "Credentialed HTTPS API; key supplied in X-API-KEY header and never stored in URLs or committed files.",
         "public_access_evidence": [
           "https://pitchapi.dev/openapi.json"
-        ]
+        ],
+        "retrieval_date": "2026-12-19",
+        "reviewer": "OpenHands agent on behalf of project owner",
+        "review_date": "2026-12-19",
+        "next_review_trigger": "Before raising the request budget, adding competitions, or enabling training or prediction.",
+        "raw_evidence_location": "GitHub Actions artifact 50460867861 and branch pitchapi-statistics-archive",
+        "retrieval_timestamp_utc": "2026-12-19T07:40:19Z",
+        "payload_sha256": "2b78d0012bd208a8943e3b56e6f1894276daa5f4cdfb0e75438b6215b17515d5",
+        "public_documentation_evidence": [
+          "https://pitchapi.dev/openapi.json"
+        ],
+        "credentialed_access_evidence": [
+          "PITCHAPI_API_KEY repository secret; X-API-KEY header; no key in URLs or committed files"
+        ],
+        "owner_authorization_basis": "Project owner supplied the live PitchAPI key on 2026-12-19 and directed PitchAPI to become the primary match-statistics source."
       },
       "model_readiness": {
         "training": false,

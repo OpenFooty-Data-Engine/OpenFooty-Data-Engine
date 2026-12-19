@@ -150,3 +150,20 @@ Decision: remains held. No match file was downloaded. Automated collection
 requires written confirmation covering automated retrieval, durable storage and
 model use, plus identification of the upstream statistics provider. A request to
 ignore those restrictions is not a technical decision and is not implemented.
+
+
+## PitchAPI production integration result (2026-12-19)
+
+The PitchAPI collector and canonical ingestion path were exercised in GitHub
+Actions run `50460867861`:
+
+- 172 requests attempted, 154 finished-match observations, 11,474 metric rows.
+- 0 collection errors.
+- Raw league and match-statistics responses committed to the
+  `pitchapi-statistics-archive` branch.
+- The resulting 90-day artifact was ingested against the current canonical
+  snapshot: 65 fixtures matched, 4,810 statistics rows prepared, 89 observations
+  quarantined, 0 ambiguous, 0 score conflicts and 0 statistic conflicts.
+
+The 89 quarantined observations were not silently promoted. They are reported
+with competition, kickoff, teams and reason.

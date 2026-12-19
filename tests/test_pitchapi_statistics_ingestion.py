@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
-from openfooty.adapters.pitchapi import _season_id, _team_metrics
+from openfooty.adapters.pitchapi import _season_id, _team_metrics, collect_pitchapi_statistics
 from openfooty.csv_store import CsvStore
 from openfooty.pitchapi_statistics_ingestion import ingest_pitchapi_statistics
 
@@ -137,6 +138,27 @@ def test_reviewed_pitchapi_alias_can_match_a_different_display_name(tmp_path):
     assert report["conflict_count"] == 0
 
 
+def test_normalized_club_name_matches_without_a_reviewed_alias(tmp_path):
+    store = _store(tmp_path)
+    observation = _observation()
+    observation["home_team"] = "Hull City FC"
+    observation["away_team"] = "Tottenham Hotspur FC"
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
+    assert report["rows_written"] == 6
+    assert report["identity_matches"][0]["home_rule"] == "normalized_club_name"
+    assert report["identity_matches"][0]["away_rule"] == "normalized_club_name"
+
+
+def test_short_club_name_is_a_unique_normalized_subset(tmp_path):
+    store = _store(tmp_path)
+    observation = _observation()
+    observation["home_team"] = "Hull"
+    observation["away_team"] = "Tottenham Hotspur"
+    report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
+    assert report["rows_written"] == 6
+    assert report["identity_matches"][0]["home_rule"] == "normalized_club_name"
+
+
 def test_unmatched_fixture_is_quarantined_without_writes(tmp_path):
     store = _store(tmp_path)
     observation = _observation()
@@ -209,3 +231,83 @@ def test_collector_extracts_units_and_detects_metric_conflicts():
 def test_pitchapi_season_id_matches_canonical_label():
     assert _season_id("eng-premier-league", "2026/2027") == "eng-premier-league:2026-27"
     assert _season_id("fifa-world-cup", "2026") == "fifa-world-cup:2026"
+
+
+class _FakeResponse:
+    def __init__(self, payload: dict):
+        self._payload = json.dumps(payload).encode("utf-8")
+        self.status = 200
+
+    def read(self):
+        return self._payload
+
+    def getcode(self):
+        return self.status
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def test_collector_selects_the_most_recent_match_globally_and_writes_archive(tmp_path):
+    config = tmp_path / "competitions.json"
+    config.write_text(json.dumps({
+        "source_id": "pitchapi",
+        "season": "2026/2027",
+        "leagues": [
+            {"competition_id": "eng-premier-league", "league_id": "l1", "name": "Premier League"},
+            {"competition_id": "de-bundesliga", "league_id": "l2", "name": "Bundesliga"},
+        ],
+    }), encoding="utf-8")
+
+    def match(match_id, home, away, kickoff, home_goals, away_goals):
+        return {
+            "id": match_id,
+            "status": "finished",
+            "time_utc": kickoff,
+            "home_team": {"id": f"{match_id}-h", "name": home},
+            "away_team": {"id": f"{match_id}-a", "name": away},
+            "score_home": home_goals,
+            "score_away": away_goals,
+        }
+
+    def opener(request, timeout):
+        url = request.full_url
+        if "/leagues/l1/matches" in url:
+            return _FakeResponse({"data": {"matches": [
+                match("m1", "Hull City", "Tottenham Hotspur", "2026-12-18T20:00:00Z", 2, 0),
+            ]}})
+        if "/leagues/l2/matches" in url:
+            return _FakeResponse({"data": {"matches": [
+                match("m2", "Bayern München", "Werder Bremen", "2026-12-19T14:30:00Z", 1, 1),
+            ]}})
+        if "/matches/m2/stats" in url:
+            return _FakeResponse({"data": {"periods": [{"period": "All", "groups": [{"items": [
+                {"title": "Ball possession", "key": "BallPossesion", "home": "60", "away": "40", "format_type": "integer"},
+                {"title": "Total shots", "key": "totalShots", "home": "12", "away": "8", "format_type": "integer"},
+            ]}]}]}})
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    report = collect_pitchapi_statistics(
+        archive_dir=tmp_path / "archive",
+        output_dir=tmp_path / "out",
+        config_path=config,
+        lookback_days=7,
+        max_matches=1,
+        max_requests=10,
+        now=datetime(2026, 12, 19, 20, 0, tzinfo=timezone.utc),
+        api_key="test-key",
+        opener=opener,
+        sleeper=lambda _: None,
+    )
+    assert report["requests_attempted"] == 3
+    assert report["observation_count"] == 1
+    assert report["metric_row_count"] == 4
+    assert report["errors"] == []
+    export = json.loads(Path(report["export_path"]).read_text(encoding="utf-8"))
+    assert export["observations"][0]["source_event_id"] == "m2"
+    assert export["observations"][0]["season_id"] == "de-bundesliga:2026-27"
+    assert (tmp_path / "archive" / "league_l1.json").exists()
+    assert (tmp_path / "archive" / "match_m2_stats.json").exists()

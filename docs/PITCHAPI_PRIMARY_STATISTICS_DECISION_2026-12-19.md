@@ -67,8 +67,9 @@ PitchAPI rows are written only when:
 1. Competition and season IDs match a canonical fixture.
 2. The fixture date matches exactly, or one unambiguous fixture matches within
    one day.
-3. Both team identities match by reviewed `pitchapi` alias or exact normalized
-   name.
+3. Both team identities match by reviewed `pitchapi` alias, exact normalized
+   name, or a unique normalized club-name identity (club tokens such as `FC`,
+   `SV`, `US`, `Calcio` and leading numbers are ignored).
 4. Any existing canonical score agrees with the PitchAPI score.
 5. The statistic key does not already exist with a different canonical value.
 
@@ -80,8 +81,12 @@ results, identities, predictions or training rows.
 
 - PitchAPI quota headers were not returned in the probe. Confirm the account
   plan limit before increasing the default 120-request run budget.
-- The current team crosswalk is exact-name plus reviewed aliases. It is not yet a
-  full 20-competition crosswalk.
+- The current team crosswalk uses exact names, normalized club names and
+  reviewed aliases. It is not yet a full 20-competition crosswalk. In a live
+  154-observation run it matched 65 canonical fixtures and prepared 4,810
+  statistics rows; 89 observations remained quarantined because the canonical
+  snapshot had no fixture for that date/competition or the names were still
+  ambiguous.
 - The collector currently fetches team statistics only. Lineups and events are
   available but not yet promoted into canonical availability or event datasets.
 - SportsAPI Pro collection remains disabled until its collector and ingestion

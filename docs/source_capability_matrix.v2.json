@@ -6308,6 +6308,124 @@
         "https://footballapi.pulselive.com/football/stats/match/128923",
         "https://www.premierleague.com/"
       ]
+    },
+    {
+      "source_id": "pitchapi",
+      "source_type": "credentialed_match_statistics_api",
+      "control": {
+        "enabled": true,
+        "rights_status": "OWNER_DIRECTED_CREDENTIALLED_USE",
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced. PitchAPI-specific: the project owner supplied a live key on 2026-12-19 and directed PitchAPI to become the primary per-match statistics source. Canonical ingestion is limited to exact competition, season, date and team-pair matches with a matching canonical score. Training and prediction remain excluded pending a separate readiness approval.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "owner_authorized_use": true,
+        "excluded_operations": [
+          "training",
+          "prediction"
+        ],
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        },
+        "public_use_approvals": {
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "kickoff_timestamps",
+        "match_status",
+        "venues",
+        "results",
+        "team_statistics",
+        "match_statistics",
+        "lineups",
+        "events"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-12-19",
+        "base_url": "https://api.pitchapi.dev/v1",
+        "probe_results": {
+          "date_endpoint": "HTTP 200, finished matches returned",
+          "league_catalogue": "77 leagues",
+          "premier_league_matches": "380 fixtures, 150 finished",
+          "match_statistics": "7 groups, 43 items across All, FirstHalf and SecondHalf",
+          "lineups": "confirmed lineups, formations, starters and coaches",
+          "events": "goals, substitutions and cards"
+        },
+        "production_run": {
+          "run_id": 50460867861,
+          "requests_attempted": 172,
+          "observations": 154,
+          "metric_rows": 11474,
+          "errors": 0
+        },
+        "canonical_ingestion_sample": {
+          "fixtures_matched": 65,
+          "rows_prepared": 4810,
+          "unmatched": 89,
+          "ambiguous": 0,
+          "score_conflicts": 0,
+          "statistic_conflicts": 0
+        }
+      },
+      "implementation": {
+        "canonical_ingestion": true,
+        "adapter": "src/openfooty/adapters/pitchapi.py",
+        "ingestion": "src/openfooty/pitchapi_statistics_ingestion.py",
+        "workflow": ".github/workflows/collect-pitchapi-match-statistics.yml",
+        "storage": "Append-only pitchapi-statistics-archive branch plus 90-day diagnostics artifact",
+        "status": "PRODUCTION_COLLECTION_AND_CANONICAL_INGESTION"
+      },
+      "access_restrictions": [
+        "Requires PITCHAPI_API_KEY in the X-API-KEY header; the key is never written to URLs or committed files.",
+        "The documented account quota was not returned in response headers; the default run budget is 260 requests and must be reviewed before increasing it.",
+        "AFCON is absent from the PitchAPI league catalogue; the World Cup entry is historical only.",
+        "Canonical ingestion writes only exact competition, season, date and team-pair matches with score agreement; unmatched and ambiguous observations stay quarantined."
+      ],
+      "freshness": {
+        "status": "Daily collection workflow at 20:30 UTC before the 22:40 UTC canonical collection.",
+        "evidence": "Run 50460867861 completed 172 requests over a seven-day finished-match window with zero errors."
+      },
+      "provenance": {
+        "status": "RAW_RESPONSE_ARCHIVE_AND_SHA256_PRESERVED",
+        "evidence": "Raw league and match-statistics responses are committed to the append-only pitchapi-statistics-archive branch. Canonical rows preserve source URL, retrieval timestamp, parser version, source event ID, source team ID and record hash."
+      },
+      "model_use": {
+        "training": "NOT_READY_SCOPE_EXCLUDED",
+        "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "PitchAPI is approved as the primary match-statistics source. Training and prediction remain explicitly excluded pending a separate readiness decision."
+      },
+      "next_evidence": [
+        "Build a reviewed PitchAPI team crosswalk for all 20 target competitions and reduce the 89 quarantined observations from the first live artifact.",
+        "Confirm the PitchAPI account request quota and rate limit before raising the 260-request default.",
+        "Inspect the first scheduled run after merge and confirm the archive branch, artifact, daily ingestion report and zero silent drops.",
+        "Decide whether PitchAPI lineups and events should feed canonical availability and event datasets."
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "config/pitchapi_competitions.json",
+        "src/openfooty/adapters/pitchapi.py",
+        "src/openfooty/pitchapi_statistics_ingestion.py",
+        ".github/workflows/collect-pitchapi-match-statistics.yml",
+        "tests/test_pitchapi_statistics_ingestion.py",
+        "docs/PITCHAPI_PRIMARY_STATISTICS_DECISION_2026-12-19.md",
+        "https://api.pitchapi.dev/v1"
+      ]
     }
   ],
   "global_safety_rules": [
