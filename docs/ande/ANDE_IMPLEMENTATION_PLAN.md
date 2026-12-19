@@ -73,6 +73,8 @@ Extend `coverage.py` (or add `coverage_report.py`):
 - Denominator = eligible records for that field and prediction cutoff.
 - Never present row counts as verified statistics.
 
+**Status:** Implemented in `src/openfooty/field_coverage.py` with `tests/test_field_coverage.py`. Verified coverage requires an explicit `VERIFIED` `fixture_field_provenance` row; `team_performance` and `standings` have no verification path and report `verification_supported: false` rather than counting rows as verified.
+
 ### Phase 5 — Player/lineup/injury datasets (gap G4) — CONDITIONAL
 
 Only if a configured market in Phase 3 declares a player or availability field as mandatory.
@@ -122,9 +124,9 @@ A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, 
 - [ ] Returned package imports idempotently and cannot reach canonical data directly.
 - [ ] Every imported factual value carries an engine-supplied `evidence_id`.
 - [x] Per-market readiness reports mandatory/optional inputs separately.
-- [ ] Coverage reports raw / verified / fresh / model-eligible.
+- [x] Coverage reports raw / verified / fresh / model-eligible.
 - [ ] All 15 acceptance tests pass, including the provider-outage test.
-- [ ] Full suite remains green (baseline 2,218).
+- [ ] Full suite remains green (baseline 2,228).
 - [ ] No canonical schema column removed or reordered.
 - [ ] No `ande_*` canonical table created.
 - [ ] Historical data preserved; rollback tested.
