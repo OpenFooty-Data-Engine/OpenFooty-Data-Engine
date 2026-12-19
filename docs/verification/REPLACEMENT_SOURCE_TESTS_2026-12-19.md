@@ -13,8 +13,9 @@ canonical data, training or prediction.
 | LiveScoreFootball | Public event probe, event 401879205 | Event payload reports `provider: espn`; same ESPN event ID and boxscore keys | ESPN mirror; not independent corroboration |
 | Cornerflick | Public data-page and terms review | Per-match stats advertised, but automated bulk retrieval prohibited and upstream rights unresolved | Held; no data downloaded |
 | StatsBomb Open Data | Catalogue qualification, run 50458671580 | 80 catalogue rows; zero 2026/27 competition rows | Historical research only |
-| SportsAPI Pro | Not contacted | Explicit no-contact instruction remains in source and provider policy | Strongest untested match-statistics candidate |
-| PitchAPI | Not contacted | Registered only as a screen candidate; no adapter | Fixtures/results/lineups, not statistics |
+| PitchAPI | Live read-only probe with the supplied key | Date, league, match, statistics, lineups and events all HTTP 200; Premier League returns 380 fixtures, 150 finished, 43 stat items per match | Strongest match-statistics candidate tested |
+| SportsAPI Pro | Bounded probe through `SPORTSAPI_PRO_API_KEY` | Schedule HTTP 200 (291 events); match statistics HTTP 200 (27.6 KB) with 40+ metrics | Strong secondary match-statistics source |
+| SportAPI | Key-only probe | Public hosts return 401/404; the service requires a personal base URL in addition to the key | Not testable with the key alone |
 | DataSportsAPI | Retired | HTTP 402 entitlement failure | No new collection |
 
 ## GOAL API
@@ -79,27 +80,73 @@ Women's Euro 2025.
 Decision: historical event research only. It cannot fill current-season
 `match_statistics` or prediction features.
 
-## SportsAPI Pro
-
-The provider documentation describes `GET /match/{matchId}/statistics` with 40+
-team metrics per period (`ALL`, `1ST`, `2ND`), plus lineups, shotmaps, xG and
-player statistics. The free plan is documented as 100 requests/day with the same
-competitions and endpoints as paid plans.
-
-No request was sent. `config/source_controls.json` and
-`config/provider_policy.json` still record an explicit owner instruction not to
-contact SportsAPI Pro, and `SPORTSAPI_PRO_API_KEY` is present in repository
-secrets. Lifting that instruction requires a new explicit owner decision; this
-record does not treat the existence of a key as permission.
-
-Decision: strongest untested candidate for per-match statistics. A bounded
-qualification should cover one current-season match: match details, statistics,
-lineups and incidents, with raw hashes and quota headers retained.
-
 ## PitchAPI
 
-`config/provider_candidates.json` lists PitchAPI as `SCREEN_REQUIRED` for
-fixtures, results and lineups. No adapter, probe or statistics mapping exists.
+Probe date: 2026-12-19. Base URL: `https://api.pitchapi.dev/v1`.
 
-Decision: not tested; not a statistics candidate until a screen establishes a
-match-statistics endpoint and free-tier scope.
+Observed endpoints, all HTTP 200 with the supplied key:
+
+- `GET /date/2026-12-13` — 74,878 bytes, finished matches returned.
+- `GET /leagues` — 77 leagues.
+- `GET /leagues/l_4WFCIZ/matches?season=2026/2027&status=all` — 380 Premier League fixtures, 150 finished.
+- `GET /matches/m_2G9EBt` — match identity, score, venue, referee.
+- `GET /matches/m_2G9EBt/stats` — 14,308 bytes; 7 groups and 43 statistic items across `All`, `FirstHalf` and `SecondHalf`.
+- `GET /matches/m_2G9EBt/lineups` — 5,903 bytes; confirmed lineups, formations, starters and coaches.
+- `GET /matches/m_2G9EBt/events` — 5,815 bytes; goals, substitutions and cards.
+
+The statistics groups include Defence, Discipline, Duels, Expected goals (xG),
+Passes, Shots and Top stats. The Premier League sample includes possession,
+shots, shots on target, corners, fouls, passes, xG and xG on target.
+
+Coverage check: the league catalogue includes Premier League, LaLiga, Bundesliga,
+Serie A, Ligue 1, Champions League, Europa League, Eredivisie and Championship.
+Primeira Liga was not found under that exact label.
+
+Decision: strongest tested candidate for per-match statistics. It has more
+metric families than ESPN and a direct, period-aware statistics endpoint. It
+still needs a reviewed competition/team identity crosswalk before canonical
+ingestion.
+
+## SportsAPI Pro
+
+Probe date: 2026-12-19. Run:
+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/50459682034
+
+The repository secret `SPORTSAPI_PRO_API_KEY` is valid:
+
+- `GET /api/schedule/2026-12-13` — HTTP 200, 1,232,663 bytes, 291 events,
+  SHA-256 `35c8979bf7cf5af641064f62072c1a483782a13f0b228a7fd4f8968e382ec7a2`.
+- `GET /api/match/16429220/statistics` — HTTP 200, 27,620 bytes,
+  SHA-256 `5acbacb9dd8286904bb3885af25cd67d571d07f8966b0aaad7541e5981a10b17`.
+
+The statistics payload contains period blocks (`ALL`, first half, second half)
+with grouped items such as possession, xG, total shots, shots on target,
+corners, fouls, passes, tackles, cards and goalkeeper saves. The free plan is
+documented as 100 requests/day.
+
+Decision: valid secondary match-statistics source. The 100-request daily cap
+means it should be used for a bounded competition set or as a fallback, not as
+the only high-volume collector.
+
+## SportAPI
+
+The supplied `SportAPI` key is not accepted by the SportsAPI Pro hosts. SportAPI
+documentation describes a different product at `sportapi.net` that requires both
+a personal base URL and the key, with the key sent in a `Package` header.
+Without the personal base URL the service cannot be probed.
+
+Decision: not testable with the key alone. Request the account base URL from the
+provider before another attempt.
+
+## Cornerflick
+
+The public data page advertises per-match `data.json`, timeline CSV, lineups CSV
+and team-statistics CSV under CC BY 4.0. The same page limits that licence to
+Cornerflick's compilation and says underlying match facts remain subject to its
+providers' terms. The site terms separately prohibit scraping, harvesting and
+bulk downloading except as permitted by law.
+
+Decision: remains held. No match file was downloaded. Automated collection
+requires written confirmation covering automated retrieval, durable storage and
+model use, plus identification of the upstream statistics provider. A request to
+ignore those restrictions is not a technical decision and is not implemented.
