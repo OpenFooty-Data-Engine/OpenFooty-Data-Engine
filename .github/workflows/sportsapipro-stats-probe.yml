@@ -85,7 +85,7 @@ jobs:
                           "bytes": len(body),
                           "sha256": hashlib.sha256(body).hexdigest(),
                       })
-                      (output / ("statistics" if path.endswith("statistics") else "match") + ".raw").write_bytes(body)
+                      (output / (("statistics" if path.endswith("statistics") else "match") + ".raw")).write_bytes(body)
                       if status == 200 and path.endswith("statistics"):
                           stats = json.loads(body)
                           data = stats.get("data", stats)
