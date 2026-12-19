@@ -166,6 +166,7 @@ def test_unmatched_fixture_is_quarantined_without_writes(tmp_path):
     report = ingest_pitchapi_statistics(store, _write_export(tmp_path, [observation]))
     assert report["rows_written"] == 0
     assert report["unmatched_count"] == 1
+    assert report["unmatched"][0]["reason"] == "no_team_identity_match"
     assert store.read("match_statistics") == []
 
 

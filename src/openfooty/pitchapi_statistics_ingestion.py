@@ -205,12 +205,15 @@ def _match_fixture(
     away_key = _name_key(observation.get("away_team"))
     if not all((competition_id, season_id, kickoff_date, home_key, away_key)):
         return None, "incomplete_observation_identity"
-    candidates = [
+    same_day = [
         fixture for fixture in fixtures
         if _clean(fixture.get("competition_id")) == competition_id
         and _clean(fixture.get("season_id")) == season_id
         and _clean(fixture.get("kickoff_date")) == kickoff_date
-        and _team_matches(fixture, "home_team_id", "home", observation, aliases)
+    ]
+    candidates = [
+        fixture for fixture in same_day
+        if _team_matches(fixture, "home_team_id", "home", observation, aliases)
         and _team_matches(fixture, "away_team_id", "away", observation, aliases)
     ]
     if len(candidates) == 1:
@@ -227,6 +230,8 @@ def _match_fixture(
     ]
     if len(nearby) == 1:
         return nearby[0], "adjacent_local_date_and_teams"
+    if same_day:
+        return None, "no_team_identity_match"
     return None, "no_canonical_fixture" if not nearby else "ambiguous_canonical_fixture"
 
 
