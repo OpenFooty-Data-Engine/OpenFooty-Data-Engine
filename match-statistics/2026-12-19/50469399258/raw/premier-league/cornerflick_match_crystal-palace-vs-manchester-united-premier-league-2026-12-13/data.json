@@ -1,0 +1,940 @@
+{
+  "meta": {
+    "id": "cornerflick:match:crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+    "url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T09:01:10+00:00",
+    "last_updated_at": "2026-12-16T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+    "slug": "crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-13T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Selhurst Park",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Simon Hooper"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Crystal Palace",
+      "slug": "crystal-palace",
+      "code": "CRY",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/crystal-palace"
+    },
+    "away": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    }
+  },
+  "goals": [
+    {
+      "id": "35-0-goal-jean-philippe-mateta",
+      "anchor": "e-35-0-goal-jean-philippe-mateta",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "assist": "Dario Osorio",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-jean-philippe-mateta",
+      "anchor": "e-59-0-goal-jean-philippe-mateta",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "assist": "Dario Osorio",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-bryan-mbeumo",
+      "anchor": "e-81-0-goal-bryan-mbeumo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "assist": "Marcus Rashford",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-yellow_card-yeremy-pino",
+      "anchor": "e-14-0-yellow-card-yeremy-pino",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino"
+    },
+    {
+      "id": "35-0-goal-jean-philippe-mateta",
+      "anchor": "e-35-0-goal-jean-philippe-mateta",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "assist": "Dario Osorio",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-joshua-zirkzee",
+      "anchor": "e-45-0-substitution-joshua-zirkzee",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Joshua Zirkzee",
+      "detail": "On: Marcus Rashford"
+    },
+    {
+      "id": "59-0-goal-jean-philippe-mateta",
+      "anchor": "e-59-0-goal-jean-philippe-mateta",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "assist": "Dario Osorio",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-yellow_card-bryan-mbeumo",
+      "anchor": "e-61-0-yellow-card-bryan-mbeumo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo"
+    },
+    {
+      "id": "63-0-substitution-ayden-heaven",
+      "anchor": "e-63-0-substitution-ayden-heaven",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Ayden Heaven",
+      "detail": "On: Patrick Dorgu"
+    },
+    {
+      "id": "63-0-substitution-youri-tielemans",
+      "anchor": "e-63-0-substitution-youri-tielemans",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Youri Tielemans",
+      "detail": "On: Kobbie Mainoo"
+    },
+    {
+      "id": "72-0-substitution-oscar-mingueza",
+      "anchor": "e-72-0-substitution-oscar-mingueza",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Oscar Mingueza",
+      "detail": "On: Anan Khalaili"
+    },
+    {
+      "id": "72-0-substitution-andrey-santos",
+      "anchor": "e-72-0-substitution-andrey-santos",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Andrey Santos",
+      "detail": "On: Shea Lacey"
+    },
+    {
+      "id": "77-0-substitution-dario-osorio",
+      "anchor": "e-77-0-substitution-dario-osorio",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Dario Osorio",
+      "detail": "On: Jefferson Lerma"
+    },
+    {
+      "id": "81-0-goal-bryan-mbeumo",
+      "anchor": "e-81-0-goal-bryan-mbeumo",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "assist": "Marcus Rashford",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-yeremy-pino",
+      "anchor": "e-86-0-substitution-yeremy-pino",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "detail": "On: Dwight McNeil"
+    },
+    {
+      "id": "87-0-substitution-diogo-dalot",
+      "anchor": "e-87-0-substitution-diogo-dalot",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Manchester United",
+      "player": "Diogo Dalot",
+      "detail": "On: Amad Diallo"
+    },
+    {
+      "id": "90-6-yellow_card-daichi-kamada",
+      "anchor": "e-90-6-yellow-card-daichi-kamada",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Crystal Palace",
+      "player": "Daichi Kamada"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Crystal Palace",
+      "team_slug": "crystal-palace",
+      "formation": "3-4-2-1",
+      "coach": "T. Frank",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Henderson",
+          "position": "GK",
+          "slug": "dean-henderson"
+        },
+        {
+          "number": 26,
+          "name": "C. Richards",
+          "position": "DF",
+          "slug": "chris-richards"
+        },
+        {
+          "number": 5,
+          "name": "A. Disasi",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Canvot",
+          "position": "DF",
+          "slug": "j-canvot"
+        },
+        {
+          "number": 30,
+          "name": "Óscar Mingueza",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "D. Kamada",
+          "position": "MF",
+          "slug": "daichi-kamada"
+        },
+        {
+          "number": 20,
+          "name": "A. Wharton",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "B. Chilwell",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "D. Osorio",
+          "position": "MF",
+          "slug": "d-osorio"
+        },
+        {
+          "number": 10,
+          "name": "Yeremy Pino",
+          "position": "MF",
+          "slug": "yeremy-pino"
+        },
+        {
+          "number": 14,
+          "name": "J. Mateta",
+          "position": "FW",
+          "slug": "jean-philippe-mateta"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "J. Strand Larsen",
+          "position": "FW",
+          "slug": "jorgen-strand-larsen"
+        },
+        {
+          "number": 9,
+          "name": "E. Nketiah",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "D. McNeil",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "W. Hughes",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Lerma",
+          "position": "MF",
+          "slug": "jefferson-lerma"
+        },
+        {
+          "number": 23,
+          "name": "Q. Timber",
+          "position": "MF",
+          "slug": "quinten-timber"
+        },
+        {
+          "number": 25,
+          "name": "A. Khalaili",
+          "position": "DF",
+          "slug": "a-khalaili"
+        },
+        {
+          "number": 17,
+          "name": "T. Tomiyasu",
+          "position": "DF",
+          "slug": "t-tomiyasu"
+        },
+        {
+          "number": 31,
+          "name": "R. Matthews",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Pochettino",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 23,
+          "name": "L. Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 41,
+          "name": "H. Amass",
+          "position": "DF",
+          "slug": "h-amass"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 37,
+          "name": "K. Mainoo",
+          "position": "MF",
+          "slug": "kobbie-mainoo"
+        },
+        {
+          "number": 16,
+          "name": "A. Diallo",
+          "position": "FW",
+          "slug": "a-diallo"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "M. Rashford",
+          "position": "FW",
+          "slug": "marcus-rashford"
+        },
+        {
+          "number": 57,
+          "name": "Daniel Armer",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 24,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.91,
+      "away": 2.67,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 0,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 365,
+      "away": 638,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Mateta",
+      "slug": "jean-philippe-mateta",
+      "number": 14,
+      "position": "FW",
+      "rating": 8.6,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "D. Osorio",
+      "slug": "d-osorio",
+      "number": 24,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 77,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "D. Henderson",
+      "slug": "dean-henderson",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Maguire",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Bruno Fernandes",
+      "slug": "bruno-fernandes",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Richards",
+      "slug": "chris-richards",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Disasi",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Mainoo",
+      "slug": "kobbie-mainoo",
+      "number": 37,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Mbeumo",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rashford",
+      "slug": "marcus-rashford",
+      "number": 9,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 44,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Canvot",
+      "slug": "j-canvot",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Tielemans",
+      "slug": "youri-tielemans",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "B. Chilwell",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Lerma",
+      "slug": "jefferson-lerma",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 13,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Andrey Santos",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kamada",
+      "slug": "daichi-kamada",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lacey",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 18,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Yeremy Pino",
+      "slug": "yeremy-pino",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "D. McNeil",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Shaw",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Óscar Mingueza",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "A. Diallo",
+      "slug": "a-diallo",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 3,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Zirkzee",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "A. Wharton",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Khalaili",
+      "slug": "a-khalaili",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 18,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "P. Dorgu",
+      "slug": "p-dorgu",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mount",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Heaven",
+      "slug": "a-heaven",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Dalot",
+      "slug": "diogo-dalot",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lammens",
+      "slug": "senne-lammens",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Strand Larsen",
+      "slug": "jorgen-strand-larsen",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "E. Nketiah",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "W. Hughes",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Q. Timber",
+      "slug": "quinten-timber",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "T. Tomiyasu",
+      "slug": "t-tomiyasu",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Matthews",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "H. Amass",
+      "slug": "h-amass",
+      "number": 41,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mazraoui",
+      "slug": "noussair-mazraoui",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Darlow",
+      "slug": "k-darlow",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Armer",
+      "number": 57,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": 2,
+  "source_id": "cornerflick",
+  "parser_version": "cornerflick-live-v2",
+  "generated_at_utc": "2026-12-19T09:13:14Z",
+  "source_permission": {
+    "source_id": "cornerflick",
+    "source_enabled": true,
+    "global_enabled": true,
+    "status": "DOWNSTREAM_USE_APPROVED",
+    "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
+    "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
+    "activity_permissions": {
+      "discovery": true,
+      "technical_evaluation": true,
+      "quarantine_retention": true,
+      "collection_retention": true,
+      "canonical_ingestion": true,
+      "analytics": true,
+      "training": true,
+      "evaluation": true,
+      "prediction": true,
+      "redistribution": true,
+      "commercial_use": true
+    },
+    "owner_authorized_use": false,
+    "project_owner_public_use_authorization": {
+      "authorized": true,
+      "authorization_date": "2026-11-30",
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "excluded_operations": [],
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "competitions_requested": [
+    "premier-league",
+    "la-liga",
+    "serie-a",
+    "bundesliga",
+    "ligue-1",
+    "championship",
+    "primeira-liga",
+    "eredivisie",
+    "champions-league"
+  ],
+  "season_indexes_fetched": 9,
+  "matches_discovered": 1427,
+  "matches_fetched": 20,
+  "matches_with_statistics": 20,
+  "statistics_rows": 220,
+  "errors": [],
+  "observations": [
+    {
+      "source_record_id": "cornerflick:match:west-brom-vs-sheffield-utd-championship-2026-12-18",
+      "competition_slug": "championship",
+      "competition_id": "eng-championship",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-sheffield-utd-championship-2026-12-18",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "eb1da5e5b655186ad348c8ef398271382e4918ea86ac1db5fef1086acc84d54d",
+      "stats_csv_sha256": "5e66a9e2e05cd40388d4ed391b4e4402988f1298e5172093e5f27a7791b15b9d"
+    },
+    {
+      "source_record_id": "cornerflick:match:lecce-vs-inter-serie-a-2026-12-18",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-inter-serie-a-2026-12-18",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "43d847028d060711b5a88b0e7e230b0c9691e5412b7b3614206a7e4bd7fe6c9a",
+      "stats_csv_sha256": "177174c68e77bb1dbf9961691b89f8c10b058ad057af57f400c89c0a71db09c9"
+    },
+    {
+      "source_record_id": "cornerflick:match:bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "44d13e1ec0ab9edf5aa2e0ac84657547f9d86464a046541b95329f1aba67f028",
+      "stats_csv_sha256": "4906f5894c0caf50fcf4abd5d1e5c2033b6e2409be6d8d58225010557586306b"
+    },
+    {
+      "source_record_id": "cornerflick:match:telstar-vs-willem-ii-eredivisie-2026-12-18",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-willem-ii-eredivisie-2026-12-18",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ebfca3788181322737c28016878f00c763f0c52ca48e47f28fc326d3f74695c3",
+      "stats_csv_sha256": "7b5fbe9cfc39154e868b66191b42038abc59b8b0faa1b209fbf554334dc93194"
+    },
+    {
+      "source_record_id": "cornerflick:match:frosinone-vs-lazio-serie-a-2026-12-18",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-lazio-serie-a-2026-12-18",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0618516ca5f53eec99bec6349c53a316e47b04af6b4f7633acbd6d95c48533aa",
+      "stats_csv_sha256": "e2dfbb1453ad17e9838903eea12cb9830506548ee3c7acdd04f22085a23dbe08"
+    },
+    {
+      "source_record_id": "cornerflick:match:benfica-vs-sc-braga-primeira-liga-2026-12-14",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-sc-braga-primeira-liga-2026-12-14",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "bb5614d5eff6eee1698597ace77f611d77cd7a5d71f8598c0fcaa973bdbee816",
+      "stats_csv_sha256": "eee555ce2eb6101f953a72e5b5d214471c0b1bb0db0f687aa4c0674022b03757"
+    },
+    {
+      "source_record_id": "cornerflick:match:hull-city-vs-tottenham-premier-league-2026-12-14",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-tottenham-premier-league-2026-12-14",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c218f703eb513a18841b885d3db5eefca7ec63cc20ab69180b5190d69bf1b715",
+      "stats_csv_sha256": "56069bc70838e864eb8fb1e3a91cf2202a78d92b813812a462af30eb07490b15"
+    },
+    {
+      "source_record_id": "cornerflick:match:espanyol-vs-celta-vigo-la-liga-2026-12-14",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-celta-vigo-la-liga-2026-12-14",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "0c0c562d3ad30e4e0332d005e3c09072442c501b9e5247691db7b59f065d817e",
+      "stats_csv_sha256": "d9ba5d5a560bd4eb5145b438172aab86fe0ac07a41e4f0c0c8a1627f98a024d0"
+    },
+    {
+      "source_record_id": "cornerflick:match:juventus-vs-monza-serie-a-2026-12-14",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-monza-serie-a-2026-12-14",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "4cd0603f14d9ca514d6cfdf13a7b63be3b43452f73de36f8b55b8dae48002f36",
+      "stats_csv_sha256": "c4768935ec89930a0b54e0343173f3f8008cc6edd58177f17185ee646e44e9ca"
+    },
+    {
+      "source_record_id": "cornerflick:match:atalanta-vs-genoa-serie-a-2026-12-14",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-genoa-serie-a-2026-12-14",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "ddb8d89eaf8d1ed15177ee8111071700c45832ea1136afbb61477d46a0791ce5",
+      "stats_csv_sha256": "10c4ae5aa939767faf8eca2e37f524c6b11b82ba17bc6cfacf387491f0056de4"
+    },
+    {
+      "source_record_id": "cornerflick:match:fc-porto-vs-estrela-primeira-liga-2026-12-13",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/fc-porto-vs-estrela-primeira-liga-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "a054b978cd056e5e66f8aa4061c8a1cc9b7875d31ade492239f134d4bf9bbf9e",
+      "stats_csv_sha256": "0061cd2bfb5d2df797c648615336b536824fce3f03d401a00493adaf313bbb40"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-madrid-vs-osasuna-la-liga-2026-12-13",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-osasuna-la-liga-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3d28f7d2c9e0b86936b760f4ce712625df8b65a07dd08760c41b408b158d849a",
+      "stats_csv_sha256": "94516c0b7213f67842d1d137c039f7b1e0647ee903201a7677335516a594d9b2"
+    },
+    {
+      "source_record_id": "cornerflick:match:napoli-vs-ac-milan-serie-a-2026-12-13",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "c6c91258378f2b39d5a16d0d055dedeb77c5086b69c6f202b12ddf4d3a8c1625",
+      "stats_csv_sha256": "4dfb400e29e42c73eba7489a87b6a62dee209041ecbbf4bdbfd30271539698fd"
+    },
+    {
+      "source_record_id": "cornerflick:match:lyon-vs-marseille-ligue-1-2026-12-13",
+      "competition_slug": "ligue-1",
+      "competition_id": "fr-ligue-1",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-marseille-ligue-1-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "391f3ee3d82f57d3bb462225491cbb745bce86623b3e790c3e28b04ffbd4241f",
+      "stats_csv_sha256": "358c8e3787f1034ad5bbfc532b30ff2af8c0009fa6e529b3ee993244decf05a8"
+    },
+    {
+      "source_record_id": "cornerflick:match:crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+      "competition_slug": "premier-league",
+      "competition_id": "eng-pl",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "3516cab2eac43d865cdb5a957b57bfeea62a0f6d403d1e0d5fa9d23d397de5d5",
+      "stats_csv_sha256": "2e41ee7af41574687dbd07b4695a3e0f7136a9b4d3f77b99d978919d793765ed"
+    },
+    {
+      "source_record_id": "cornerflick:match:ajax-vs-cambuur-eredivisie-2026-12-13",
+      "competition_slug": "eredivisie",
+      "competition_id": "nl-eredivisie",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-cambuur-eredivisie-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "00ed34b34c7696a4088de1aed1cbe69309e8fa598dfc285fea37b8f1677f6e83",
+      "stats_csv_sha256": "ec9edad39acb6589515d24503354c721d001cd30f3c2769bcd98431525a9fdc1"
+    },
+    {
+      "source_record_id": "cornerflick:match:werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13",
+      "competition_slug": "bundesliga",
+      "competition_id": "de-bundesliga",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "1ef3beb6eaec6c6b97c7c994f2140206df05f9aa7fcf6be8420789c2e05db032",
+      "stats_csv_sha256": "ebe2c9253c728b8fb81f8687daa8f68064a4dbf626141ce55836937900a63ced"
+    },
+    {
+      "source_record_id": "cornerflick:match:guimaraes-vs-alverca-primeira-liga-2026-12-13",
+      "competition_slug": "primeira-liga",
+      "competition_id": "pt-primeira-liga",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/guimaraes-vs-alverca-primeira-liga-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b6676537ab68db41dfaaf2afb18c983788a0f229b600796981f350fae31f7274",
+      "stats_csv_sha256": "35dfb7d3aff8c2558e69c480f30bb8ebddba7539b431422b2b0f19c388d99286"
+    },
+    {
+      "source_record_id": "cornerflick:match:real-sociedad-vs-getafe-la-liga-2026-12-13",
+      "competition_slug": "la-liga",
+      "competition_id": "es-laliga",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-getafe-la-liga-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "b0a180f844d9f85a0e30d7ff085f15f54974b20566d9cc1f5d2e5046bc7073d0",
+      "stats_csv_sha256": "e3d8b1b59ec284c93c074f5f795f962f914b60071908a3dfe3aba81f58b741ac"
+    },
+    {
+      "source_record_id": "cornerflick:match:parma-vs-fiorentina-serie-a-2026-12-13",
+      "competition_slug": "serie-a",
+      "competition_id": "it-serie-a",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/parma-vs-fiorentina-serie-a-2026-12-13",
+      "statistics_count": 11,
+      "upstream_provider": "api-football",
+      "data_json_sha256": "325db499551c54c00b3f3b6d5d19aedd450b0847fe94ca235ae4c500f33a45da",
+      "stats_csv_sha256": "839c9affa3ef004cf5520f4ff52143cfdc19c347fad3fe7300f1cc20f9cf9172"
+    }
+  ],
+  "canonical_match_statistics_written": false,
+  "attribution": "Data by Cornerflick — cornerflick.com",
+  "export_path": "data/feature_snapshots/cornerflick_statistics/cornerflick_statistics.json",
+  "status": "COMPLETED",
+  "report_path": "data/feature_snapshots/cornerflick_statistics/report.json"
+}

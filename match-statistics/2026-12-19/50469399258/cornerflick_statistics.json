@@ -1,0 +1,2428 @@
+{
+  "attribution": "Data by Cornerflick — cornerflick.com",
+  "generated_at_utc": "2026-12-19T09:13:14Z",
+  "observations": [
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Sheffield Utd",
+      "competition_id": "eng-championship",
+      "competition_name": "EFL Championship - English Second Tier",
+      "competition_slug": "championship",
+      "data_json_sha256": "eb1da5e5b655186ad348c8ef398271382e4918ea86ac1db5fef1086acc84d54d",
+      "data_json_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-sheffield-utd-championship-2026-12-18/data.json",
+      "home_goals": 2,
+      "home_team": "West Brom",
+      "kickoff_utc": "2026-12-18T20:00:00+00:00",
+      "last_updated_at": "2026-12-19T08:01:06+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "eng-championship:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-19T08:01:06+00:00",
+      "source_record_id": "cornerflick:match:west-brom-vs-sheffield-utd-championship-2026-12-18",
+      "source_retrieved_at_utc": "2026-12-19T09:13:21Z",
+      "source_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-sheffield-utd-championship-2026-12-18",
+      "statistics": [
+        {
+          "away": "35",
+          "home": "65",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "3",
+          "home": "17",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "7",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.22",
+          "home": "2.23",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "1",
+          "home": "7",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "0",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "0",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "361",
+          "home": "667",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "13",
+          "home": "11",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "6",
+          "home": "2",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "5e66a9e2e05cd40388d4ed391b4e4402988f1298e5172093e5f27a7791b15b9d",
+      "stats_csv_url": "https://cornerflick.com/football/championship/matches/west-brom-vs-sheffield-utd-championship-2026-12-18/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "The Hawthorns"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 5,
+      "away_team": "Inter",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "43d847028d060711b5a88b0e7e230b0c9691e5412b7b3614206a7e4bd7fe6c9a",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-inter-serie-a-2026-12-18/data.json",
+      "home_goals": 1,
+      "home_team": "Lecce",
+      "kickoff_utc": "2026-12-18T19:45:00+00:00",
+      "last_updated_at": "2026-12-19T09:00:06+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-19T09:00:06+00:00",
+      "source_record_id": "cornerflick:match:lecce-vs-inter-serie-a-2026-12-18",
+      "source_retrieved_at_utc": "2026-12-19T09:13:22Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-inter-serie-a-2026-12-18",
+      "statistics": [
+        {
+          "away": "68",
+          "home": "32",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "8",
+          "home": "18",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "8",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.91",
+          "home": "1.72",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "1",
+          "home": "8",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "2",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "745",
+          "home": "326",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "8",
+          "home": "14",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "177174c68e77bb1dbf9961691b89f8c10b058ad057af57f400c89c0a71db09c9",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/lecce-vs-inter-serie-a-2026-12-18/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Stadio Via del Mare"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Werder Bremen",
+      "competition_id": "de-bundesliga",
+      "competition_name": "Bundesliga - Germany",
+      "competition_slug": "bundesliga",
+      "data_json_sha256": "44d13e1ec0ab9edf5aa2e0ac84657547f9d86464a046541b95329f1aba67f028",
+      "data_json_url": "https://cornerflick.com/football/bundesliga/matches/bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18/data.json",
+      "home_goals": 2,
+      "home_team": "Bayern München",
+      "kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "last_updated_at": "2026-12-19T09:00:07+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "de-bundesliga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-19T09:00:07+00:00",
+      "source_record_id": "cornerflick:match:bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18",
+      "source_retrieved_at_utc": "2026-12-19T09:13:23Z",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18",
+      "statistics": [
+        {
+          "away": "36",
+          "home": "64",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "7",
+          "home": "19",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "9",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.09",
+          "home": "1.98",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "1",
+          "home": "8",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "4",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "454",
+          "home": "797",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "3",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "4906f5894c0caf50fcf4abd5d1e5c2033b6e2409be6d8d58225010557586306b",
+      "stats_csv_url": "https://cornerflick.com/football/bundesliga/matches/bayern-munchen-vs-werder-bremen-bundesliga-2026-12-18/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Allianz Arena"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Willem II",
+      "competition_id": "nl-eredivisie",
+      "competition_name": "Eredivisie - Netherlands",
+      "competition_slug": "eredivisie",
+      "data_json_sha256": "ebfca3788181322737c28016878f00c763f0c52ca48e47f28fc326d3f74695c3",
+      "data_json_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-willem-ii-eredivisie-2026-12-18/data.json",
+      "home_goals": 2,
+      "home_team": "Telstar",
+      "kickoff_utc": "2026-12-18T19:00:00+00:00",
+      "last_updated_at": "2026-12-19T09:00:11+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-19T09:00:11+00:00",
+      "source_record_id": "cornerflick:match:telstar-vs-willem-ii-eredivisie-2026-12-18",
+      "source_retrieved_at_utc": "2026-12-19T09:13:24Z",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-willem-ii-eredivisie-2026-12-18",
+      "statistics": [
+        {
+          "away": "60",
+          "home": "40",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "14",
+          "home": "10",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "2",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.2",
+          "home": "1.26",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "5",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "4",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "591",
+          "home": "406",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "15",
+          "home": "13",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "0",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "7b5fbe9cfc39154e868b66191b42038abc59b8b0faa1b209fbf554334dc93194",
+      "stats_csv_url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-willem-ii-eredivisie-2026-12-18/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Sportpark Schoonenberg"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 6,
+      "away_team": "Lazio",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "0618516ca5f53eec99bec6349c53a316e47b04af6b4f7633acbd6d95c48533aa",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-lazio-serie-a-2026-12-18/data.json",
+      "home_goals": 2,
+      "home_team": "Frosinone",
+      "kickoff_utc": "2026-12-18T17:30:00+00:00",
+      "last_updated_at": "2026-12-19T09:00:06+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-19T09:00:06+00:00",
+      "source_record_id": "cornerflick:match:frosinone-vs-lazio-serie-a-2026-12-18",
+      "source_retrieved_at_utc": "2026-12-19T09:13:25Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-lazio-serie-a-2026-12-18",
+      "statistics": [
+        {
+          "away": "51",
+          "home": "49",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "17",
+          "home": "21",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "10",
+          "home": "8",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "2.87",
+          "home": "2.74",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "4",
+          "home": "5",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "2",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "6",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "385",
+          "home": "366",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "10",
+          "home": "13",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "2",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "e2dfbb1453ad17e9838903eea12cb9830506548ee3c7acdd04f22085a23dbe08",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/frosinone-vs-lazio-serie-a-2026-12-18/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "PSC Arena"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 2,
+      "away_team": "SC Braga",
+      "competition_id": "pt-primeira-liga",
+      "competition_name": "Primeira Liga",
+      "competition_slug": "primeira-liga",
+      "data_json_sha256": "bb5614d5eff6eee1698597ace77f611d77cd7a5d71f8598c0fcaa973bdbee816",
+      "data_json_url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-sc-braga-primeira-liga-2026-12-14/data.json",
+      "home_goals": 3,
+      "home_team": "Benfica",
+      "kickoff_utc": "2026-12-14T20:15:00+00:00",
+      "last_updated_at": "2026-12-17T23:00:08+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-17T23:00:08+00:00",
+      "source_record_id": "cornerflick:match:benfica-vs-sc-braga-primeira-liga-2026-12-14",
+      "source_retrieved_at_utc": "2026-12-19T09:13:26Z",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-sc-braga-primeira-liga-2026-12-14",
+      "statistics": [
+        {
+          "away": "39",
+          "home": "61",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "12",
+          "home": "27",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "5",
+          "home": "10",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.48",
+          "home": "4.36",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "4",
+          "home": "8",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "324",
+          "home": "521",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "12",
+          "home": "9",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "2",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "eee555ce2eb6101f953a72e5b5d214471c0b1bb0db0f687aa4c0674022b03757",
+      "stats_csv_url": "https://cornerflick.com/football/primeira-liga/matches/benfica-vs-sc-braga-primeira-liga-2026-12-14/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Estádio da Luz"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Tottenham",
+      "competition_id": "eng-pl",
+      "competition_name": "Premier League - England",
+      "competition_slug": "premier-league",
+      "data_json_sha256": "c218f703eb513a18841b885d3db5eefca7ec63cc20ab69180b5190d69bf1b715",
+      "data_json_url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-tottenham-premier-league-2026-12-14/data.json",
+      "home_goals": 2,
+      "home_team": "Hull City",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "last_updated_at": "2026-12-17T23:00:02+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "eng-pl:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-17T23:00:02+00:00",
+      "source_record_id": "cornerflick:match:hull-city-vs-tottenham-premier-league-2026-12-14",
+      "source_retrieved_at_utc": "2026-12-19T09:13:27Z",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-tottenham-premier-league-2026-12-14",
+      "statistics": [
+        {
+          "away": "80",
+          "home": "20",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "21",
+          "home": "11",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "6",
+          "home": "5",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.81",
+          "home": "1.37",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "12",
+          "home": "5",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "2",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "5",
+          "home": "5",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "683",
+          "home": "169",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "9",
+          "home": "14",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "4",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "56069bc70838e864eb8fb1e3a91cf2202a78d92b813812a462af30eb07490b15",
+      "stats_csv_url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-tottenham-premier-league-2026-12-14/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "MKM Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 1,
+      "away_team": "Celta Vigo",
+      "competition_id": "es-laliga",
+      "competition_name": "La Liga - Spain",
+      "competition_slug": "la-liga",
+      "data_json_sha256": "0c0c562d3ad30e4e0332d005e3c09072442c501b9e5247691db7b59f065d817e",
+      "data_json_url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-celta-vigo-la-liga-2026-12-14/data.json",
+      "home_goals": 1,
+      "home_team": "Espanyol",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "last_updated_at": "2026-12-17T23:00:04+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "es-laliga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-17T23:00:04+00:00",
+      "source_record_id": "cornerflick:match:espanyol-vs-celta-vigo-la-liga-2026-12-14",
+      "source_retrieved_at_utc": "2026-12-19T09:13:27Z",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-celta-vigo-la-liga-2026-12-14",
+      "statistics": [
+        {
+          "away": "47",
+          "home": "53",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "13",
+          "home": "21",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "6",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.28",
+          "home": "2.6",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "7",
+          "home": "11",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "5",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "412",
+          "home": "464",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "13",
+          "home": "18",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "d9ba5d5a560bd4eb5145b438172aab86fe0ac07a41e4f0c0c8a1627f98a024d0",
+      "stats_csv_url": "https://cornerflick.com/football/la-liga/matches/espanyol-vs-celta-vigo-la-liga-2026-12-14/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "RCDE Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 2,
+      "away_team": "Monza",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "4cd0603f14d9ca514d6cfdf13a7b63be3b43452f73de36f8b55b8dae48002f36",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-monza-serie-a-2026-12-14/data.json",
+      "home_goals": 1,
+      "home_team": "Juventus",
+      "kickoff_utc": "2026-12-14T19:45:00+00:00",
+      "last_updated_at": "2026-12-17T23:00:05+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-17T23:00:05+00:00",
+      "source_record_id": "cornerflick:match:juventus-vs-monza-serie-a-2026-12-14",
+      "source_retrieved_at_utc": "2026-12-19T09:13:28Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-monza-serie-a-2026-12-14",
+      "statistics": [
+        {
+          "away": "45",
+          "home": "55",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "5",
+          "home": "13",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "3",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.22",
+          "home": "1.57",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "2",
+          "home": "3",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "4",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "401",
+          "home": "485",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "9",
+          "home": "7",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "c4768935ec89930a0b54e0343173f3f8008cc6edd58177f17185ee646e44e9ca",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/juventus-vs-monza-serie-a-2026-12-14/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Allianz Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Genoa",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "ddb8d89eaf8d1ed15177ee8111071700c45832ea1136afbb61477d46a0791ce5",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-genoa-serie-a-2026-12-14/data.json",
+      "home_goals": 3,
+      "home_team": "Atalanta",
+      "kickoff_utc": "2026-12-14T17:30:00+00:00",
+      "last_updated_at": "2026-12-17T23:00:05+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-17T23:00:05+00:00",
+      "source_record_id": "cornerflick:match:atalanta-vs-genoa-serie-a-2026-12-14",
+      "source_retrieved_at_utc": "2026-12-19T09:13:29Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-genoa-serie-a-2026-12-14",
+      "statistics": [
+        {
+          "away": "50",
+          "home": "50",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "12",
+          "home": "20",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "8",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.02",
+          "home": "2.15",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "3",
+          "home": "5",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "2",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "540",
+          "home": "535",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "11",
+          "home": "10",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "10c4ae5aa939767faf8eca2e37f524c6b11b82ba17bc6cfacf387491f0056de4",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-genoa-serie-a-2026-12-14/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "New Balance Arena"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 2,
+      "away_team": "Estrela",
+      "competition_id": "pt-primeira-liga",
+      "competition_name": "Primeira Liga",
+      "competition_slug": "primeira-liga",
+      "data_json_sha256": "a054b978cd056e5e66f8aa4061c8a1cc9b7875d31ade492239f134d4bf9bbf9e",
+      "data_json_url": "https://cornerflick.com/football/primeira-liga/matches/fc-porto-vs-estrela-primeira-liga-2026-12-13/data.json",
+      "home_goals": 3,
+      "home_team": "FC Porto",
+      "kickoff_utc": "2026-12-13T20:30:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:08+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:08+00:00",
+      "source_record_id": "cornerflick:match:fc-porto-vs-estrela-primeira-liga-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:30Z",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/fc-porto-vs-estrela-primeira-liga-2026-12-13",
+      "statistics": [
+        {
+          "away": "35",
+          "home": "65",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "9",
+          "home": "20",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "7",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.83",
+          "home": "2.2",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "2",
+          "home": "7",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "3",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "1",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "289",
+          "home": "542",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "12",
+          "home": "14",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "4",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "0061cd2bfb5d2df797c648615336b536824fce3f03d401a00493adaf313bbb40",
+      "stats_csv_url": "https://cornerflick.com/football/primeira-liga/matches/fc-porto-vs-estrela-primeira-liga-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Estádio do Dragão"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Osasuna",
+      "competition_id": "es-laliga",
+      "competition_name": "La Liga - Spain",
+      "competition_slug": "la-liga",
+      "data_json_sha256": "3d28f7d2c9e0b86936b760f4ce712625df8b65a07dd08760c41b408b158d849a",
+      "data_json_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-osasuna-la-liga-2026-12-13/data.json",
+      "home_goals": 5,
+      "home_team": "Real Madrid",
+      "kickoff_utc": "2026-12-13T20:00:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:05+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "es-laliga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:05+00:00",
+      "source_record_id": "cornerflick:match:real-madrid-vs-osasuna-la-liga-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:31Z",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-osasuna-la-liga-2026-12-13",
+      "statistics": [
+        {
+          "away": "36",
+          "home": "64",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "7",
+          "home": "29",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "10",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.89",
+          "home": "4.05",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "0",
+          "home": "10",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "3",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "5",
+          "home": "0",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "321",
+          "home": "567",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "17",
+          "home": "13",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "94516c0b7213f67842d1d137c039f7b1e0647ee903201a7677335516a594d9b2",
+      "stats_csv_url": "https://cornerflick.com/football/la-liga/matches/real-madrid-vs-osasuna-la-liga-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Santiago Bernabéu Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 1,
+      "away_team": "AC Milan",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "c6c91258378f2b39d5a16d0d055dedeb77c5086b69c6f202b12ddf4d3a8c1625",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13/data.json",
+      "home_goals": 1,
+      "home_team": "Napoli",
+      "kickoff_utc": "2026-12-13T19:45:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:06+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:06+00:00",
+      "source_record_id": "cornerflick:match:napoli-vs-ac-milan-serie-a-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:32Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
+      "statistics": [
+        {
+          "away": "48",
+          "home": "52",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "13",
+          "home": "13",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "8",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "0.77",
+          "home": "1.64",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "5",
+          "home": "3",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "0",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "6",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "498",
+          "home": "558",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "6",
+          "home": "8",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "4dfb400e29e42c73eba7489a87b6a62dee209041ecbbf4bdbfd30271539698fd",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Maradona Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 2,
+      "away_team": "Marseille",
+      "competition_id": "fr-ligue-1",
+      "competition_name": "Ligue 1 - France",
+      "competition_slug": "ligue-1",
+      "data_json_sha256": "391f3ee3d82f57d3bb462225491cbb745bce86623b3e790c3e28b04ffbd4241f",
+      "data_json_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-marseille-ligue-1-2026-12-13/data.json",
+      "home_goals": 1,
+      "home_team": "Lyon",
+      "kickoff_utc": "2026-12-13T19:45:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:08+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "fr-ligue-1:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:08+00:00",
+      "source_record_id": "cornerflick:match:lyon-vs-marseille-ligue-1-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:32Z",
+      "source_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-marseille-ligue-1-2026-12-13",
+      "statistics": [
+        {
+          "away": "39",
+          "home": "61",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "6",
+          "home": "27",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "7",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.02",
+          "home": "1.43",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "2",
+          "home": "11",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "0",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "6",
+          "home": "1",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "364",
+          "home": "535",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "13",
+          "home": "11",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "358c8e3787f1034ad5bbfc532b30ff2af8c0009fa6e529b3ee993244decf05a8",
+      "stats_csv_url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-marseille-ligue-1-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Groupama Stadium"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 1,
+      "away_team": "Manchester United",
+      "competition_id": "eng-pl",
+      "competition_name": "Premier League - England",
+      "competition_slug": "premier-league",
+      "data_json_sha256": "3516cab2eac43d865cdb5a957b57bfeea62a0f6d403d1e0d5fa9d23d397de5d5",
+      "data_json_url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-manchester-united-premier-league-2026-12-13/data.json",
+      "home_goals": 2,
+      "home_team": "Crystal Palace",
+      "kickoff_utc": "2026-12-13T19:00:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:02+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "eng-pl:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:02+00:00",
+      "source_record_id": "cornerflick:match:crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:33Z",
+      "source_url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-manchester-united-premier-league-2026-12-13",
+      "statistics": [
+        {
+          "away": "64",
+          "home": "36",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "24",
+          "home": "9",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "8",
+          "home": "4",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "2.67",
+          "home": "1.91",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "10",
+          "home": "0",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "3",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "7",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "638",
+          "home": "365",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "11",
+          "home": "10",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "2",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "2e41ee7af41574687dbd07b4695a3e0f7136a9b4d3f77b99d978919d793765ed",
+      "stats_csv_url": "https://cornerflick.com/football/premier-league/matches/crystal-palace-vs-manchester-united-premier-league-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Selhurst Park"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 1,
+      "away_team": "Cambuur",
+      "competition_id": "nl-eredivisie",
+      "competition_name": "Eredivisie - Netherlands",
+      "competition_slug": "eredivisie",
+      "data_json_sha256": "00ed34b34c7696a4088de1aed1cbe69309e8fa598dfc285fea37b8f1677f6e83",
+      "data_json_url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-cambuur-eredivisie-2026-12-13/data.json",
+      "home_goals": 2,
+      "home_team": "Ajax",
+      "kickoff_utc": "2026-12-13T19:00:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:09+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:09+00:00",
+      "source_record_id": "cornerflick:match:ajax-vs-cambuur-eredivisie-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:34Z",
+      "source_url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-cambuur-eredivisie-2026-12-13",
+      "statistics": [
+        {
+          "away": "42",
+          "home": "58",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "17",
+          "home": "21",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "7",
+          "home": "6",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.02",
+          "home": "2.55",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "4",
+          "home": "3",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "6",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "405",
+          "home": "566",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "12",
+          "home": "9",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "2",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "ec9edad39acb6589515d24503354c721d001cd30f3c2769bcd98431525a9fdc1",
+      "stats_csv_url": "https://cornerflick.com/football/eredivisie/matches/ajax-vs-cambuur-eredivisie-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Johan Cruijff Arena"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 3,
+      "away_team": "Bayer Leverkusen",
+      "competition_id": "de-bundesliga",
+      "competition_name": "Bundesliga - Germany",
+      "competition_slug": "bundesliga",
+      "data_json_sha256": "1ef3beb6eaec6c6b97c7c994f2140206df05f9aa7fcf6be8420789c2e05db032",
+      "data_json_url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13/data.json",
+      "home_goals": 0,
+      "home_team": "Werder Bremen",
+      "kickoff_utc": "2026-12-13T18:30:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:07+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "de-bundesliga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:07+00:00",
+      "source_record_id": "cornerflick:match:werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:35Z",
+      "source_url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13",
+      "statistics": [
+        {
+          "away": "60",
+          "home": "40",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "18",
+          "home": "10",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "5",
+          "home": "3",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "2.36",
+          "home": "0.85",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "6",
+          "home": "3",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "0",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "2",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "627",
+          "home": "411",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "8",
+          "home": "9",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "1",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "ebe2c9253c728b8fb81f8687daa8f68064a4dbf626141ce55836937900a63ced",
+      "stats_csv_url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-bayer-leverkusen-bundesliga-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Weser-Stadion"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 1,
+      "away_team": "Alverca",
+      "competition_id": "pt-primeira-liga",
+      "competition_name": "Primeira Liga",
+      "competition_slug": "primeira-liga",
+      "data_json_sha256": "b6676537ab68db41dfaaf2afb18c983788a0f229b600796981f350fae31f7274",
+      "data_json_url": "https://cornerflick.com/football/primeira-liga/matches/guimaraes-vs-alverca-primeira-liga-2026-12-13/data.json",
+      "home_goals": 2,
+      "home_team": "Guimaraes",
+      "kickoff_utc": "2026-12-13T18:00:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:08+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:08+00:00",
+      "source_record_id": "cornerflick:match:guimaraes-vs-alverca-primeira-liga-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:36Z",
+      "source_url": "https://cornerflick.com/football/primeira-liga/matches/guimaraes-vs-alverca-primeira-liga-2026-12-13",
+      "statistics": [
+        {
+          "away": "56",
+          "home": "44",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "12",
+          "home": "9",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "4",
+          "home": "4",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.14",
+          "home": "0.67",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "3",
+          "home": "5",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "2",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "473",
+          "home": "370",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "17",
+          "home": "18",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "3",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "35dfb7d3aff8c2558e69c480f30bb8ebddba7539b431422b2b0f19c388d99286",
+      "stats_csv_url": "https://cornerflick.com/football/primeira-liga/matches/guimaraes-vs-alverca-primeira-liga-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Estádio D. Afonso Henriques"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Getafe",
+      "competition_id": "es-laliga",
+      "competition_name": "La Liga - Spain",
+      "competition_slug": "la-liga",
+      "data_json_sha256": "b0a180f844d9f85a0e30d7ff085f15f54974b20566d9cc1f5d2e5046bc7073d0",
+      "data_json_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-getafe-la-liga-2026-12-13/data.json",
+      "home_goals": 2,
+      "home_team": "Real Sociedad",
+      "kickoff_utc": "2026-12-13T17:30:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:05+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "es-laliga:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:05+00:00",
+      "source_record_id": "cornerflick:match:real-sociedad-vs-getafe-la-liga-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:37Z",
+      "source_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-getafe-la-liga-2026-12-13",
+      "statistics": [
+        {
+          "away": "29",
+          "home": "71",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "12",
+          "home": "13",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "5",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "1.11",
+          "home": "2.1",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "3",
+          "home": "10",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "232",
+          "home": "596",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "18",
+          "home": "11",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "5",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "e3d8b1b59ec284c93c074f5f795f962f914b60071908a3dfe3aba81f58b741ac",
+      "stats_csv_url": "https://cornerflick.com/football/la-liga/matches/real-sociedad-vs-getafe-la-liga-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Anoeta"
+    },
+    {
+      "attribution": "Data by Cornerflick — cornerflick.com",
+      "away_goals": 0,
+      "away_team": "Fiorentina",
+      "competition_id": "it-serie-a",
+      "competition_name": "Serie A - Italy",
+      "competition_slug": "serie-a",
+      "data_json_sha256": "325db499551c54c00b3f3b6d5d19aedd450b0847fe94ca235ae4c500f33a45da",
+      "data_json_url": "https://cornerflick.com/football/serie-a/matches/parma-vs-fiorentina-serie-a-2026-12-13/data.json",
+      "home_goals": 1,
+      "home_team": "Parma",
+      "kickoff_utc": "2026-12-13T17:00:00+00:00",
+      "last_updated_at": "2026-12-16T23:00:06+00:00",
+      "license": "CC BY 4.0",
+      "parser_version": "cornerflick-live-v2",
+      "season": "",
+      "season_id": "it-serie-a:2026-27",
+      "source_id": "cornerflick",
+      "source_last_updated_at": "2026-12-16T23:00:06+00:00",
+      "source_record_id": "cornerflick:match:parma-vs-fiorentina-serie-a-2026-12-13",
+      "source_retrieved_at_utc": "2026-12-19T09:13:38Z",
+      "source_url": "https://cornerflick.com/football/serie-a/matches/parma-vs-fiorentina-serie-a-2026-12-13",
+      "statistics": [
+        {
+          "away": "56",
+          "home": "44",
+          "metric": "ballPossession",
+          "period": "full_time",
+          "source_metric": "Possession",
+          "unit": "percent"
+        },
+        {
+          "away": "20",
+          "home": "13",
+          "metric": "totalShotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots",
+          "unit": "count"
+        },
+        {
+          "away": "3",
+          "home": "2",
+          "metric": "shotsOnGoal",
+          "period": "full_time",
+          "source_metric": "Shots on Target",
+          "unit": "count"
+        },
+        {
+          "away": "2.01",
+          "home": "0.72",
+          "metric": "expectedGoals",
+          "period": "full_time",
+          "source_metric": "xG",
+          "unit": "decimal"
+        },
+        {
+          "away": "3",
+          "home": "4",
+          "metric": "cornerKicks",
+          "period": "full_time",
+          "source_metric": "Corners",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "1",
+          "metric": "offsides",
+          "period": "full_time",
+          "source_metric": "Offsides",
+          "unit": "count"
+        },
+        {
+          "away": "1",
+          "home": "3",
+          "metric": "saves",
+          "period": "full_time",
+          "source_metric": "Saves",
+          "unit": "count"
+        },
+        {
+          "away": "470",
+          "home": "377",
+          "metric": "passes",
+          "period": "full_time",
+          "source_metric": "Passes",
+          "unit": "count"
+        },
+        {
+          "away": "17",
+          "home": "19",
+          "metric": "fouls",
+          "period": "full_time",
+          "source_metric": "Fouls",
+          "unit": "count"
+        },
+        {
+          "away": "2",
+          "home": "5",
+          "metric": "yellowCards",
+          "period": "full_time",
+          "source_metric": "Yellow Cards",
+          "unit": "count"
+        },
+        {
+          "away": "0",
+          "home": "0",
+          "metric": "redCards",
+          "period": "full_time",
+          "source_metric": "Red Cards",
+          "unit": "count"
+        }
+      ],
+      "statistics_count": 11,
+      "stats_csv_sha256": "839c9affa3ef004cf5520f4ff52143cfdc19c347fad3fe7300f1cc20f9cf9172",
+      "stats_csv_url": "https://cornerflick.com/football/serie-a/matches/parma-vs-fiorentina-serie-a-2026-12-13/stats.csv",
+      "status": "finished",
+      "upstream_provider": "api-football",
+      "upstream_record_id": "",
+      "upstream_source_url": "https://www.api-football.com/",
+      "venue": "Ennio Tardini"
+    }
+  ],
+  "schema_version": 2,
+  "source_id": "cornerflick"
+}
