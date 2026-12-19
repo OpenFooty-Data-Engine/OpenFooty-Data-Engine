@@ -1,8 +1,33 @@
 # Data Pipeline Completion and Integration Repair
 
-Status date: 17 December 2026. This document records the repair work and the
+Status date: 19 December 2026. This document records the repair work and the
 remaining blockers. It is an engineering status, not a claim that the canonical
 datasets are complete.
+
+## 0. DataSportsAPI replacement (19 December 2026)
+
+DataSportsAPI is retired after the free trial ended with HTTP 402. The source
+switch is OFF, the provider policy blocks collection, the scheduled and manual
+qualification paths no longer call it, and canonical ingestion is explicitly
+excluded. Historical rows remain immutable audit evidence.
+
+ESPN is the direct replacement for team-level match statistics:
+
+1. The existing weekly ESPN scoreboard collector remains the only network
+   entry point and keeps its 49-request weekly budget.
+2. The existing ESPN summary collector archives team-level boxscore metrics on
+   the `espn-summary-archive` branch and now publishes
+   `diagnostics/espn_statistics.json` with every archived observation.
+3. The main collection workflow downloads that export and runs
+   `openfooty ingest-espn-statistics`.
+4. The ingestion writes only to `data/processed/match_statistics.csv`. It
+   requires exactly one canonical fixture match by competition, season, date
+   and team pair, and it requires the canonical score to agree when a result
+   exists. Unmatched, ambiguous, score-conflicting and statistic-conflicting
+   records are reported and left untouched.
+
+ESPN canonical ingestion is approved for team statistics only. Training and
+prediction remain explicitly excluded until a separate owner decision.
 
 ## 1. What changed
 
@@ -49,12 +74,13 @@ timezone evidence. None should be silently changed.
 
 ### Provider access
 
-- DataSportsAPI returned HTTP 402 in the feature snapshot run. This is a
-  provider entitlement or billing boundary, not a parser failure. The source
-  must be treated as technically unavailable until access is restored.
+- DataSportsAPI returned HTTP 402 in the feature snapshot run. The provider is
+  now retired and replaced by ESPN for team-level statistics. Its old collector
+  code remains for audit but is blocked by provider policy and source control.
 - DataSportsAPI statistics returned zero requests because the preceding
-  qualification artifact had no recent target results. The collector must
-  report `NO_ELIGIBLE_FIXTURES` separately from `COLLECTED_ZERO`.
+  qualification artifact had no recent target results. The replacement path
+  removes that dependency: ESPN statistics come from the existing summary
+  archive, not from a provider qualification artifact.
 - API Ninjas is now registered, enabled and authorized under ADP-08. The old
   quarantine environment switch is gone. The remaining work is a bounded
   credential and quota check, then a completeness measurement.
@@ -144,6 +170,9 @@ issue with the relevant artifact and `review_id` or `case_id`.
   is not a schedule change and a newer official date is queued, not applied.
 - `tests/test_kickoff_promotion_watch.py` proves an unpromoted kickoff traces to
   a dry-run promotion and date-only fixtures receive deterministic checks.
+- `tests/test_espn_statistics_ingestion.py` proves exact ESPN matches write
+  provenance-bearing statistics, while unmatched, ambiguous, score-conflicting
+  and statistic-conflicting records do not overwrite canonical data.
 
 ## 6. Acceptance condition
 

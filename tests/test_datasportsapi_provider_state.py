@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from datetime import date
@@ -21,6 +22,13 @@ def _enable_datasportsapi_for_policy_tests(monkeypatch, tmp_path):
         "providers": {"datasportsapi": {"collection_enabled": True, "state": "READY"}},
     }), encoding="utf-8")
     monkeypatch.setattr("openfooty.provider_policy.DEFAULT_PATH", policy)
+    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+    state = controls["sources"]["datasportsapi"]
+    state["enabled"] = True
+    state["excluded_operations"] = []
+    control_path = tmp_path / "source_controls.json"
+    control_path.write_text(json.dumps(controls), encoding="utf-8")
+    monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", control_path)
 
 
 def _record(**overrides):

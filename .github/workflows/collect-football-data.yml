@@ -343,6 +343,102 @@ jobs:
             --data-dir data/processed \
             --snapshot-dir "${{ steps.completion_seed.outputs.data_dir }}" \
             --output data/processed
+      - name: Download latest ESPN summary export
+        id: espn_summary_artifact
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/espn
+          run_id="$(gh run list --workflow collect-espn-match-summaries.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful ESPN summary run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("espn-summary-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No ESPN summary artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/espn
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+          echo "Downloaded $artifact from run $run_id"
+      - name: Ingest ESPN team statistics into canonical datasets
+        if: always() && steps.espn_summary_artifact.outputs.downloaded == 'true'
+        run: |
+          ESPN_EXPORT="$(find quarantine-inputs/espn -name espn_statistics.json -print -quit)"
+          if [ -z "$ESPN_EXPORT" ]; then
+            echo "ESPN artifact has no espn_statistics.json; nothing to ingest."
+            exit 0
+          fi
+          openfooty ingest-espn-statistics \
+            --artifact "$ESPN_EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          paths = sorted(glob.glob("data/processed/espn_statistics_ingestion_*.json"))
+          if paths:
+              report = json.loads(open(paths[-1]).read())
+              print("### ESPN canonical statistics")
+              print(f"- Export observations: {report['export_observation_count']}")
+              print(f"- Matched observations: {report['matched_observation_count']}")
+              print(f"- Rows written: {report['rows_written']}")
+              print(f"- Unmatched: {report['unmatched_count']}")
+              print(f"- Ambiguous: {report['ambiguous_count']}")
+              print(f"- Score conflicts: {report['score_conflict_count']}")
+              print(f"- Statistic conflicts: {report['conflict_count']}")
+          PY
+      - name: Download latest PitchAPI statistics export
+        id: pitchapi_artifact
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p quarantine-inputs/pitchapi
+          run_id="$(gh run list --workflow collect-pitchapi-match-statistics.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+          if [ -z "$run_id" ]; then
+            echo "No successful PitchAPI statistics run is available."
+            exit 0
+          fi
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("pitchapi-statistics-collection-")) | .name' 2>/dev/null | head -1)"
+          if [ -z "$artifact" ]; then
+            echo "No PitchAPI statistics artifact on run $run_id."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/pitchapi
+          echo "downloaded=true" >> "$GITHUB_OUTPUT"
+          echo "Downloaded $artifact from run $run_id"
+      - name: Ingest PitchAPI team statistics into canonical datasets
+        if: always() && steps.pitchapi_artifact.outputs.downloaded == 'true'
+        run: |
+          PITCHAPI_EXPORT="$(find quarantine-inputs/pitchapi -name pitchapi_statistics.json -print -quit)"
+          if [ -z "$PITCHAPI_EXPORT" ]; then
+            echo "PitchAPI artifact has no pitchapi_statistics.json; nothing to ingest."
+            exit 0
+          fi
+          openfooty ingest-pitchapi-statistics \
+            --artifact "$PITCHAPI_EXPORT" \
+            --data-dir data/processed \
+            --output data/processed
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, json
+          paths = sorted(glob.glob("data/processed/pitchapi_statistics_ingestion_*.json"))
+          if paths:
+              report = json.loads(open(paths[-1]).read())
+              print("### PitchAPI canonical statistics")
+              print(f"- Export observations: {report['export_observation_count']}")
+              print(f"- Matched observations: {report['matched_observation_count']}")
+              print(f"- Rows written: {report['rows_written']}")
+              print(f"- Unmatched: {report['unmatched_count']}")
+              print(f"- Ambiguous: {report['ambiguous_count']}")
+              print(f"- Score conflicts: {report['score_conflict_count']}")
+              print(f"- Statistic conflicts: {report['conflict_count']}")
+          PY
       - name: Record legacy row-source field lineage
         if: always()
         continue-on-error: true

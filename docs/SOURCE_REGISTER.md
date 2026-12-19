@@ -1065,3 +1065,15 @@ These datasets are being evaluated separately from production source adapters. T
 - Qualification: [Issue #107](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107).
 
 **Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
+
+## SportsAPI Pro — owner supersession and scoped authorization (2026-12-19)
+
+- The project owner explicitly superseded the earlier no-contact hold and authorized SportsAPI Pro as OpenFooty's **secondary** statistics source.
+- Authorization is limited to **bounded, zero-cost qualification and quarantine collection** using the existing free entitlement. No paid requests, subscriptions or upgrades are authorized.
+- PitchAPI remains the primary statistics source. SportsAPI Pro may supplement gaps only.
+- Required qualification covers shots, shots on target, possession, corners, fouls and other available metric families. A reviewed 18-competition map is in `config/sportsapipro_competitions.json`.
+- Independent provenance remains unestablished. SportsAPI Pro documents itself as an aggregator. Collection reports compare overlapping values against PitchAPI where an artifact is available; value overlap or difference cannot prove upstream independence.
+- The source switch is ON with status `COLLECTION_APPROVED`. `canonical_ingestion`, training, prediction, redistribution and commercial use are explicitly excluded. Canonical ingestion requires the existing ST-06 scoped approval.
+- Append-only decision record: `data/source_activity_decisions_2026-12-19_sportsapipro.json`.
+- Evidence: artifact `sportsapipro-stratified-fixture-sample-50459682034` (2026-12-19), including a finished Bundesliga 2 match with all five requested metrics in the ALL period.
+- Collection workflow: `.github/workflows/collect-sportsapipro-statistics.yml` (manual only, bounded by request and match caps, quarantine output and append-only archive branch).

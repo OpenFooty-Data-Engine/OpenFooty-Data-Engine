@@ -1,9 +1,9 @@
 from openfooty.provider_candidates import candidate_summary, load_provider_candidates, probe_approved
 
 
-def test_no_candidate_is_activated_for_canonical_ingestion():
+def test_only_pitchapi_candidate_is_activated_for_canonical_ingestion():
     summary = candidate_summary(load_provider_candidates())
-    assert summary["canonical_ingestion_enabled"] == []
+    assert summary["canonical_ingestion_enabled"] == ["pitchapi"]
     assert summary["probe_approved"] == []
 
 

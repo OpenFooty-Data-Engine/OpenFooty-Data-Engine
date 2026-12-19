@@ -16,7 +16,8 @@ def test_committed_datasportsapi_policy_blocks_all_collection():
     assert decision["collection_allowed"] is False
     assert decision["quarantine_allowed"] is False
     assert decision["canonical_use_allowed"] is False
-    assert decision["source_enabled"] is True
+    assert decision["source_enabled"] is False
+    assert decision["static_policy"]["replacement_status"] == "REPLACED_BY_ESPN"
 
 
 def test_api_ninjas_collection_follows_the_static_policy_and_adp08_registry(tmp_path):

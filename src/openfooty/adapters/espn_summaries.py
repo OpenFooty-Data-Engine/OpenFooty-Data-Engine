@@ -458,6 +458,38 @@ def _should_recheck(
     return parse_utc(last_checked, "last_checked_at_utc") < now - timedelta(hours=20)
 
 
+def export_observations(archive_dir: Path, output_path: Path) -> dict[str, Any]:
+    """Export the latest archived observation for every ESPN event.
+
+    The export is ingestion-ready but remains provider evidence: it carries the
+    ESPN event identity, canonical-side team names and the original provenance
+    needed to match a canonical fixture later.
+    """
+    index = load_archive_index(archive_dir)
+    observations: list[dict[str, Any]] = []
+    for key in sorted(index["observations"]):
+        entry = index["observations"][key]
+        relative_path = entry.get("latest_revision_path") or entry.get("path")
+        if not relative_path:
+            raise ValueError(f"ESPN archive entry {key} has no observation path")
+        path = archive_dir / relative_path
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("source_id") != SOURCE_ID:
+            raise ValueError(f"ESPN archive observation {path} has the wrong source_id")
+        if str(payload.get("source_event_id") or "") != str(entry.get("source_event_id") or ""):
+            raise ValueError(f"ESPN archive observation {path} does not match its index entry")
+        observations.append(payload)
+    export = {
+        "schema_version": 1,
+        "source_id": SOURCE_ID,
+        "generated_at_utc": iso_utc(utc_now()),
+        "observation_count": len(observations),
+        "observations": observations,
+    }
+    _write_json(output_path, export)
+    return export
+
+
 def collect_summaries(
     fixture_report: dict[str, Any],
     archive_dir: str | Path,
@@ -608,6 +640,11 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, default=Path("diagnostics"))
     parser.add_argument("--max-requests", type=int, default=MAX_REQUESTS_PER_RUN)
     parser.add_argument("--recheck-days", type=int, default=2)
+    parser.add_argument(
+        "--export-path",
+        type=Path,
+        help="Write ingestion-ready observations for every archived ESPN event",
+    )
     args = parser.parse_args()
     fixture_report = json.loads(args.fixture_report.read_text(encoding="utf-8"))
     report = collect_summaries(
@@ -617,6 +654,10 @@ def main() -> int:
         max_requests=args.max_requests,
         recheck_days=args.recheck_days,
     )
+    if args.export_path:
+        export = export_observations(args.archive_dir, args.export_path)
+        report["export_path"] = str(args.export_path)
+        report["export_observation_count"] = export["observation_count"]
     print(json.dumps(report, indent=2, sort_keys=True))
     # Per-event failures are reported and evaluated by the workflow after
     # successful observations have been committed to the private archive branch.

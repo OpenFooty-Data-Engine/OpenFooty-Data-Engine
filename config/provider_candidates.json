@@ -6,17 +6,27 @@
     {
       "provider_id": "pitchapi",
       "name": "PitchAPI",
-      "intended_use": ["fixtures", "results", "lineups"],
-      "status": "SCREEN_REQUIRED",
+      "intended_use": [
+        "fixtures",
+        "results",
+        "lineups",
+        "match_statistics",
+        "events"
+      ],
+      "status": "QUALIFIED_PRIMARY",
       "access": "api_key",
-      "probe_approved": false,
-      "canonical_ingestion": false,
-      "next_action": "Check free-tier scope, written data-use terms, coverage and quota headers in one bounded probe."
+      "probe_approved": true,
+      "canonical_ingestion": true,
+      "next_action": "Collector and canonical ingestion are implemented for 18 current-season target competitions. Build a reviewed PitchAPI team crosswalk, verify quota limits, and keep unmatched/ambiguous/conflicting records quarantined."
     },
     {
       "provider_id": "strikerapi",
       "name": "StrikerAPI",
-      "intended_use": ["fixtures", "results", "statistics"],
+      "intended_use": [
+        "fixtures",
+        "results",
+        "statistics"
+      ],
       "status": "ADAPTER_PRESENT_PROBE_PENDING",
       "access": "api_key",
       "probe_approved": false,
@@ -26,7 +36,10 @@
     {
       "provider_id": "kickoffapi",
       "name": "KickoffAPI",
-      "intended_use": ["fixtures", "results"],
+      "intended_use": [
+        "fixtures",
+        "results"
+      ],
       "status": "SCREEN_REQUIRED",
       "access": "api_key",
       "probe_approved": false,
@@ -36,7 +49,11 @@
     {
       "provider_id": "thesportsdb",
       "name": "TheSportsDB",
-      "intended_use": ["metadata", "badges", "identity"],
+      "intended_use": [
+        "metadata",
+        "badges",
+        "identity"
+      ],
       "status": "LICENCE_REVIEW_REQUIRED",
       "access": "public_or_key",
       "probe_approved": false,
@@ -46,7 +63,9 @@
     {
       "provider_id": "statsbomb-open-data",
       "name": "StatsBomb Open Data",
-      "intended_use": ["historical_event_data"],
+      "intended_use": [
+        "historical_event_data"
+      ],
       "status": "STATIC_ARCHIVE_ONLY",
       "access": "public_repository",
       "probe_approved": false,
@@ -56,7 +75,9 @@
     {
       "provider_id": "american-soccer-analysis",
       "name": "American Soccer Analysis",
-      "intended_use": ["historical_mls_events"],
+      "intended_use": [
+        "historical_mls_events"
+      ],
       "status": "STATIC_ARCHIVE_ONLY",
       "access": "public_repository",
       "probe_approved": false,
@@ -66,7 +87,9 @@
     {
       "provider_id": "clubelo",
       "name": "ClubElo",
-      "intended_use": ["historical_team_strength"],
+      "intended_use": [
+        "historical_team_strength"
+      ],
       "status": "RATE_LIMIT_REVIEW_REQUIRED",
       "access": "public_api",
       "probe_approved": false,

@@ -78,6 +78,7 @@ jobs:
             --fixture-report inputs/espn/espn_fixtures.json \
             --archive-dir "$RUNNER_TEMP/espn-summary-archive" \
             --output-dir diagnostics \
+            --export-path diagnostics/espn_statistics.json \
             --max-requests 10 \
             --recheck-days 2
 
@@ -113,6 +114,7 @@ jobs:
           path: |
             diagnostics/espn_summary_collection_*.json
             diagnostics/espn_summary_collection_*.md
+            diagnostics/espn_statistics.json
           if-no-files-found: warn
           retention-days: 90
 

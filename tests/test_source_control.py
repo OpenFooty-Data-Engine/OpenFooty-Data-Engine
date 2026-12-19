@@ -351,8 +351,10 @@ def test_publicly_accessible_registry_sources_are_permitted_for_private_uses():
         for operation in ("canonical_ingestion", "analytics", "evaluation", "training", "prediction"):
             if operation not in excluded:
                 assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
-        assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
-        assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
+        if "redistribution" not in excluded:
+            assert operation_is_allowed(source_id, "redistribution", path=controls), source_id
+        if "commercial_use" not in excluded:
+            assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
 def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
@@ -469,10 +471,13 @@ def test_all_public_sources_inherit_project_owner_redistribution_and_commercial_
         if not evidence:
             continue
         snapshot = source_permission_snapshot(source_id, path=config_path)
+        excluded = set(source.get("excluded_operations", []))
         assert snapshot["public_access_evidence_present"] is True, source_id
         assert snapshot["project_owner_public_use_authorization"]["authorized"] is True, source_id
-        assert snapshot["activity_permissions"]["redistribution"] is True, source_id
-        assert snapshot["activity_permissions"]["commercial_use"] is True, source_id
+        if "redistribution" not in excluded:
+            assert snapshot["activity_permissions"]["redistribution"] is True, source_id
+        if "commercial_use" not in excluded:
+            assert snapshot["activity_permissions"]["commercial_use"] is True, source_id
 
 
 def test_adp08_restrictive_publisher_notice_does_not_block_publicly_accessible_source(tmp_path):
