@@ -234,14 +234,17 @@ def _event_competition(event: Mapping[str, Any], competitions: list[dict[str, An
     slug = _clean(unique.get("slug") or tournament.get("slug")).casefold()
     for competition in competitions:
         configured_id = competition.get("unique_tournament_id")
-        if configured_id is not None and tournament_id is not None:
-            try:
-                if int(tournament_id) == int(configured_id):
-                    return competition
-            except (TypeError, ValueError):
-                pass
-        if slug and slug == _clean(competition.get("slug")).casefold():
-            return competition
+        if configured_id is None:
+            if slug and slug == _clean(competition.get("slug")).casefold():
+                return competition
+            continue
+        if tournament_id is None:
+            continue
+        try:
+            if int(tournament_id) == int(configured_id):
+                return competition
+        except (TypeError, ValueError):
+            continue
     return None
 
 

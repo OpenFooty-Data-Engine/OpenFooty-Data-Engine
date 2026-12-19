@@ -226,3 +226,17 @@ def test_metric_rows_keep_percent_and_decimal_units():
     assert by_key["ballPossession"]["unit"] == "percent"
     assert by_key["expectedGoals"]["unit"] == "decimal"
     assert by_key["cornerKicks"]["unit"] == "count"
+
+
+def test_competition_slug_collision_is_not_matched_without_the_configured_id(tmp_path):
+    event = _event()
+    event["tournament"]["uniqueTournament"] = {
+        "id": 999,
+        "slug": "championship",
+        "name": "Northern Ireland Championship",
+    }
+    event["tournament"]["slug"] = "championship"
+    report = _collect(tmp_path, _Opener(schedule={"events": [event], "totalPages": 1}))
+    assert report["status"] == "NO_TARGET_FIXTURES"
+    assert report["target_fixtures_seen"] == 0
+    assert report["observations_collected"] == 0

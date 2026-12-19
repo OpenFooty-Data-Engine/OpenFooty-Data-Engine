@@ -84,7 +84,7 @@ jobs:
             const repo = context.repo.repo;
             const runs = await github.rest.actions.listWorkflowRuns({
               owner, repo, workflow_id: "collect-pitchapi-match-statistics.yml",
-              branch: "main", per_page: 20
+              per_page: 20
             });
             const run = runs.data.workflow_runs.find(item =>
               item.status === "completed" && item.conclusion === "success"
