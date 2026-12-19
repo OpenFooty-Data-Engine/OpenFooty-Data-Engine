@@ -25,6 +25,13 @@ does not imply that every metric is immediately model-ready: source-native IDs
 must be reconciled, freshness and completeness measured, and shared upstream
 lineage (for example API-Football where disclosed) must not be double-counted.
 
+Live qualification on 19 December 2026: collection run `50469399258` fetched 20
+matches across eight competitions with 220 statistic rows and zero errors.
+Canonical run `50469492602` matched all 20 fixtures, wrote 440 canonical
+statistic rows, and reported zero unmatched, ambiguous, score-conflict or
+statistic-conflict records. Model readiness remains false pending broader
+competition coverage and shared-lineage review.
+
 Canonical promotion is implemented through
 `openfooty ingest-cornerflick-statistics` and the daily
 `collect-football-data.yml` workflow. It writes only full-time team statistics

@@ -68,3 +68,30 @@ counts. A dry run is available with `--dry-run`.
 
 Competition and season mapping lives in `config/cornerflick_competitions.json`.
 Reviewed short-name aliases live in `config/cornerflick_team_aliases.json`.
+
+## Live verification (19 December 2026)
+
+Cornerflick collection run
+[`50469399258`](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/50469399258)
+completed with 9 season indexes, 1,427 matches discovered, 20 matches fetched,
+220 statistic rows and 0 errors. All 20 fetched matches had 11 metrics:
+possession, shots, shots on target, xG, corners, offsides, saves, passes,
+fouls, yellow cards and red cards.
+
+The daily canonical run
+[`50469492602`](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/50469492602)
+downloaded that artifact and ingested it automatically:
+
+| Measure | Result |
+|---|---:|
+| Export observations | 20 |
+| Matched canonical fixtures | 20 |
+| Canonical statistic rows written | 440 |
+| Unmatched | 0 |
+| Ambiguous | 0 |
+| Score conflicts | 0 |
+| Statistic conflicts | 0 |
+
+The resulting `match_statistics.csv` artifact contains 440 Cornerflick rows
+across 20 fixtures and 11 metrics per fixture. Model readiness remains false
+until competition coverage and shared-lineage double-count review are complete.

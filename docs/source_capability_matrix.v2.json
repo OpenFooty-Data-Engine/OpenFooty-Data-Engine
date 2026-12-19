@@ -6507,7 +6507,7 @@
         "match_events"
       ],
       "observed_evidence": {
-        "qualification_status": "LIVE_SAMPLE_VALIDATED",
+        "qualification_status": "LIVE_COLLECTION_AND_CANONICAL_INGESTION_VALIDATED",
         "public_catalogue": "https://cornerflick.com/data",
         "documented_files": [
           "data.json",
@@ -6525,15 +6525,27 @@
           "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13"
         ],
         "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
-        "records_ingested": 0,
-        "input_file_samples_executed": 0,
-        "caveat": "Live sample validated: season CSV, data.json and stats.csv parsed for Serie A; full competition and metric coverage remains under measurement.",
-        "live_collection": "Observed manually on 2026-12-19; daily scheduled collection is enabled."
+        "records_ingested": 440,
+        "input_file_samples_executed": 20,
+        "caveat": "Live run 50469399258 parsed 20 matches across 8 competitions with 0 errors; canonical run 50469492602 matched 20/20 fixtures and wrote 440 rows with 0 conflicts. Broader season coverage remains unmeasured.",
+        "live_collection": "Workflow run 50469399258 on 2026-12-19: 9 season indexes, 1,427 matches discovered, 20 fetched, 220 statistic rows, 0 errors. Daily scheduled collection is enabled.",
+        "production_run": {
+          "collection_run_id": 50469399258,
+          "canonical_run_id": 50469492602,
+          "matches_fetched": 20,
+          "statistics_rows_collected": 220,
+          "canonical_fixtures_matched": 20,
+          "canonical_rows_written": 440,
+          "unmatched": 0,
+          "ambiguous": 0,
+          "score_conflicts": 0,
+          "statistic_conflicts": 0
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/cornerflick.py",
         "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
-        "implementation_status": "COLLECTION_AND_CANONICAL_INGESTION_IMPLEMENTED",
+        "implementation_status": "PRODUCTION_COLLECTION_AND_CANONICAL_INGESTION",
         "canonical_ingestion": true,
         "canonical_promotion": "Implemented through openfooty ingest-cornerflick-statistics with exact fixture, team, score and conflict gates; model readiness remains false."
       },
@@ -6542,8 +6554,8 @@
         "Canonical promotion requires exact fixture/team identity, score agreement and no existing-statistic conflict."
       ],
       "freshness": {
-        "status": "NOT_YET_MEASURED",
-        "evidence": "Collector retains source last_updated_at and actual retrieval timestamps; first natural run establishes observed freshness."
+        "status": "MEASURED_2026_12_19",
+        "evidence": "Collector retains source last_updated_at and actual retrieval timestamps; live run 50469399258 recorded both."
       },
       "provenance": {
         "status": "SOURCE_NATIVE_IDS_HASHES_AND_UPSTREAM_LINEAGE_CAPTURED",
@@ -6553,10 +6565,10 @@
         "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
         "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
         "prediction": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "reason": "Owner authorization is recorded for publicly accessible Cornerflick files; technical readiness remains unqualified pending representative sample and lineage validation."
+        "reason": "Owner authorization is recorded for publicly accessible Cornerflick files. A 20-match live sample and canonical ingestion passed with zero conflicts. Model readiness remains false pending broader competition coverage and shared-lineage double-count review."
       },
       "next_evidence": [
-        "First scheduled/manual run: verify real season-index CSV and per-match file compatibility.",
+        "Expand live collection beyond 20 matches and measure per-competition coverage and missingness.",
         "Measure metric coverage, missingness and freshness by competition/season.",
         "Reconcile source-native match IDs to canonical fixtures without guessing; retain unmatched observations.",
         "Compare metrics with ESPN and group shared API-Football lineage to prevent double-counting.",
@@ -6565,10 +6577,10 @@
       "evidence_refs": [
         "https://cornerflick.com/data",
         "https://cornerflick.com/football/serie-a/matches/napoli-vs-ac-milan-serie-a-2026-12-13",
-        "scripts/ingest_cornerflick_statistics.py",
+        "src/openfooty/cornerflick_statistics_ingestion.py",
         "docs/CORNERFLICK_STATISTICS_INGESTION.md"
       ],
-      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection and canonical ingestion are implemented; model readiness remains false.",
+      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Live collection and canonical ingestion are validated; model readiness remains false.",
       "source_declared_terms": [
         "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com; publisher-declared terms are metadata, not a project permission gate."
       ]
