@@ -63,6 +63,8 @@ New module `src/openfooty/readiness/model_requirements.py`:
 - Emits `CORE_READY` / `ENHANCED_READY` / `FULL_READY` per market plus explicit missing inputs.
 - Never substitutes a value for a missing mandatory input.
 
+**Status:** Implemented in `src/openfooty/readiness/model_requirements.py` with `tests/test_market_readiness.py`. The loader validates against `contracts/ande_market_requirements.v1.schema.json`. The evaluator reads canonical CSV datasets only, recomputes history before each market's cutoff, and returns `NOT_READY` for any market not marked `IMPLEMENTED`.
+
 ### Phase 4 — Field-level coverage (gap G3)
 
 Extend `coverage.py` (or add `coverage_report.py`):
@@ -103,7 +105,7 @@ Status reflects what exists today. "NEW" means the test must be written in this 
 | AT-08 | Identity resolution | `test_identity_resolution.py`, `test_canonical_fixture_identity.py` | PASS |
 | AT-09 | Timezone validation | `test_completion_evidence.py`, `test_observation_contract.py` | PASS |
 | AT-10 | Historical data preservation | `test_quarantine_promotion.py`, `test_csv_store.py` | PASS; migration test still pending |
-| AT-11 | Prediction-specific readiness | `test_prediction_readiness.py` (tiers) | PARTIAL → per-market registry not built |
+| AT-11 | Prediction-specific readiness | `test_prediction_readiness.py` (tiers), `test_market_readiness.py` (per market) | PASS |
 | AT-12 | Future information leakage | `test_backtest_corpus.py`, `test_availability_reconstruction.py`, `test_horizon_sensitivity.py` | PASS |
 | AT-13 | Partial batch recovery | `test_csv_exchange.py` (accept/reject/abstain/unresolved) | PASS |
 | AT-14 | Provider outage independence | `test_csv_exchange.py` (offline adapter) | PASS |
@@ -119,10 +121,10 @@ A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, 
 - [ ] CSV export produces a valid ZIP with manifest, README and submission manifest.
 - [ ] Returned package imports idempotently and cannot reach canonical data directly.
 - [ ] Every imported factual value carries an engine-supplied `evidence_id`.
-- [ ] Per-market readiness reports mandatory/optional inputs separately.
+- [x] Per-market readiness reports mandatory/optional inputs separately.
 - [ ] Coverage reports raw / verified / fresh / model-eligible.
 - [ ] All 15 acceptance tests pass, including the provider-outage test.
-- [ ] Full suite remains green (baseline 2,189).
+- [ ] Full suite remains green (baseline 2,218).
 - [ ] No canonical schema column removed or reordered.
 - [ ] No `ande_*` canonical table created.
 - [ ] Historical data preserved; rollback tested.

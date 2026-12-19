@@ -1,6 +1,6 @@
-# ANDE Per-Market Schemas (Proposed)
+# ANDE Per-Market Schemas (Implemented)
 
-**Status:** Proposed (Phase 1). Requirements marked PROPOSED must be confirmed against the prediction app's implemented feature contract before use.
+**Status:** Implemented (Phases 1 and 3). Requirements marked PROPOSED must be confirmed against the prediction app's implemented feature contract before use.
 **Date:** 2026-12-19
 **Machine-readable:** `contracts/ande_market_requirements.v1.schema.json`, `contracts/ande_market_requirements.v1.example.json`
 
@@ -83,3 +83,26 @@ For each fixture and market, emit:
 - Do not declare corners/cards requirements mandatory until a model exists.
 - Do not lower `min_history_matches` to make a fixture pass.
 - Do not treat optional tactical or availability data as a blocker for `match_outcome`.
+
+---
+
+## 6. Implementation
+
+`src/openfooty/readiness/model_requirements.py` implements this contract.
+
+- `load_market_requirements(path)` validates the contract against the v1 schema and rejects duplicate market IDs.
+- `evaluate_market_readiness(fixture, market, tier_assessment=...)` returns the per-market row from section 4, plus `optional_missing`, `history_matches`, `tier_blockers` and `fixture_readiness_level`.
+- `build_market_readiness_report(store, requirements, ...)` evaluates every current-season fixture against every market and returns per-market counts.
+
+Status semantics:
+
+| Status | Meaning |
+| --- | --- |
+| `CORE_READY` | Every mandatory field present, history at or above the market minimum, no optional fields configured |
+| `ENHANCED_READY` | Core ready, some optional fields present |
+| `FULL_READY` | Core ready, every configured optional field present |
+| `NOT_READY` | At least one blocker: missing mandatory field, short history, unresolved cutoff, tier failure, or market not implemented |
+
+A market whose `implementation_status` is not `IMPLEMENTED` is always `NOT_READY`, even when its optional data exists. History is counted only from completed matches whose kickoff is before the market's cutoff.
+
+Tests: `tests/test_market_readiness.py`.
