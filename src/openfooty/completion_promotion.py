@@ -39,6 +39,7 @@ IDENTITY_FIELDS = {
 }
 SCHEDULE_FIELDS = {
     "kickoff_utc",
+    "kickoff_date",
     "kickoff_time_local",
     "kickoff_timezone",
     "status",

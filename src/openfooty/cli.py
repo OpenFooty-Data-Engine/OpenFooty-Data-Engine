@@ -709,6 +709,39 @@ def main() -> None:
     serie_b_parser.add_argument("--espn-crosscheck", action="store_true")
     serie_b_parser.add_argument("--espn-cache-dir", default="diagnostics/espn_cache")
 
+    serie_b_identity_parser = subparsers.add_parser(
+        "repair-serie-b-identity",
+        help="Close exact-scope Serie B canonical-team, source-link and membership gaps",
+    )
+    serie_b_identity_parser.add_argument(
+        "--registry",
+        default="data/identity/forward_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    )
+    serie_b_identity_parser.add_argument(
+        "--observations-dir",
+        default="data/quarantine/openfootball_2025_26_all",
+    )
+    serie_b_identity_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_identity_parser.add_argument("--output", default="diagnostics/serie_b_identity_repair")
+    serie_b_identity_parser.add_argument("--now-utc", default=None)
+    serie_b_identity_parser.add_argument("--apply", action="store_true")
+
+    serie_b_promotion_parser = subparsers.add_parser(
+        "promote-serie-b-history",
+        help="Promote reviewed Serie B kickoff and result evidence through the completion gate",
+    )
+    serie_b_promotion_parser.add_argument("--reconciliation", required=True)
+    serie_b_promotion_parser.add_argument("--kickoff-review", required=True)
+    serie_b_promotion_parser.add_argument("--data-dir", default="data/processed")
+    serie_b_promotion_parser.add_argument("--output", default="diagnostics/serie_b_promotion")
+    serie_b_promotion_parser.add_argument("--promotion-dir", default="data/promotions/audits")
+    serie_b_promotion_parser.add_argument("--decision-dir", default="data/promotions/decisions")
+    serie_b_promotion_parser.add_argument("--espn-cache-dir", default="diagnostics/espn_cache")
+    serie_b_promotion_parser.add_argument("--cutoff-utc", default="2026-12-19T23:59:59Z")
+    serie_b_promotion_parser.add_argument("--now-utc", default=None)
+    serie_b_promotion_parser.add_argument("--max-promotions", type=int, default=None)
+    serie_b_promotion_parser.add_argument("--apply", action="store_true")
+
     sos_parser = subparsers.add_parser(
         "sos-eligibility-report",
         help="Report opponent-history shortfalls behind strength-of-schedule features",
@@ -2344,6 +2377,71 @@ def main() -> None:
             "status": "REPORT_WRITTEN",
             "report": str(path),
             "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "repair-serie-b-identity":
+        import json as _json
+        from pathlib import Path as _Path
+        from .serie_b_identity_repair import (
+            apply_identity_repair,
+            build_serie_b_identity_repair,
+            write_repair_artifact,
+        )
+
+        registry_path = _Path(args.registry)
+        registry = _json.loads(registry_path.read_text(encoding="utf-8"))
+        result = build_serie_b_identity_repair(
+            registry,
+            observations_dir=args.observations_dir,
+            data_dir=args.data_dir,
+            now_utc=args.now_utc,
+        )
+        path = write_repair_artifact(result["report"], args.output)
+        applied = apply_identity_repair(
+            registry_path, result["registry"], output_dir=args.output
+        ) if args.apply else None
+        print(_json.dumps({
+            "status": "APPLIED" if applied else "DRY_RUN",
+            "report": str(path),
+            "summary": result["report"]["summary"],
+            "registry_sha256": result["report"]["registry_sha256"],
+            "applied": applied,
+        }, indent=2, sort_keys=True))
+    elif args.command == "promote-serie-b-history":
+        import json as _json
+        from pathlib import Path as _Path
+        from .csv_store import CsvStore
+        from .serie_b_history_promotion import (
+            apply_serie_b_promotion_batch,
+            build_serie_b_promotion_batch,
+            write_promotion_batch,
+        )
+
+        reconciliation = _json.loads(_Path(args.reconciliation).read_text(encoding="utf-8"))
+        review = _json.loads(_Path(args.kickoff_review).read_text(encoding="utf-8"))
+        store = CsvStore(args.data_dir)
+        batch = build_serie_b_promotion_batch(
+            reconciliation,
+            review,
+            store,
+            now_utc=args.now_utc,
+            cutoff_utc=args.cutoff_utc,
+            espn_cache_dir=args.espn_cache_dir,
+        )
+        path = write_promotion_batch(batch, args.output)
+        applied = apply_serie_b_promotion_batch(
+            batch,
+            store,
+            promotion_dir=args.promotion_dir,
+            decision_dir=args.decision_dir,
+            output_dir=args.output,
+            now_utc=args.now_utc,
+            max_promotions=args.max_promotions,
+        ) if args.apply else None
+        print(_json.dumps({
+            "status": applied["status"] if applied else "DRY_RUN",
+            "batch": str(path),
+            "summary": batch["summary"],
+            "applied": applied,
         }, indent=2, sort_keys=True))
     elif args.command == "sos-eligibility-report":
         from .csv_store import CsvStore
