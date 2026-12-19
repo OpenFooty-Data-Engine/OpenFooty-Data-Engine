@@ -46,6 +46,10 @@ claim that statistics, a backtest or a prediction-ready corpus were produced.
   scheduled.
 - LiveScoreFootball / worldcup26 is `ESPN_MIRROR_HOLD`; it is not an independent
   source and gets no corroboration credit.
+- API Ninjas is `OPERATOR_SWITCH_OFF`; a skipped run is not a successful empty
+  collection.
+- GOAL API is `BLOCKED_SOURCE_REGISTRY_UNREGISTERED`; collection and upload must
+  fail while its authoritative registry entry is missing or disabled.
 
 ### Backtest measurement
 

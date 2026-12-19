@@ -123,6 +123,33 @@
       "probe_approved": false,
       "canonical_ingestion": false,
       "next_action": "Do not count as an independent source. A public event probe reported provider=espn with the same ESPN event ID and boxscore keys. Keep it as a possible transport fallback only; no canonical promotion or corroboration credit."
+    },
+    {
+      "provider_id": "api-ninjas",
+      "name": "API Ninjas Football",
+      "intended_use": [
+        "fixtures",
+        "results"
+      ],
+      "status": "OPERATOR_SWITCH_OFF",
+      "access": "commercial_api",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "No requests are made while API_NINJAS_QUARANTINE_ENABLED is not true. Keep the switch off unless the owner records a paid-plan entitlement and an approved use scope. A skipped run is reported as SKIPPED_SOURCE_SWITCH_OFF, not as a successful empty collection."
+    },
+    {
+      "provider_id": "goal-api",
+      "name": "GOAL API",
+      "intended_use": [
+        "fixtures",
+        "results",
+        "match_statistics"
+      ],
+      "status": "BLOCKED_SOURCE_REGISTRY_UNREGISTERED",
+      "access": "commercial_api",
+      "probe_approved": false,
+      "canonical_ingestion": false,
+      "next_action": "Do not run collection while the authoritative source registry entry is missing or disabled. Register the source, record access and rights evidence, then qualify it in a separate bounded probe. A missing collection report must fail the upload step."
     }
   ]
 }
