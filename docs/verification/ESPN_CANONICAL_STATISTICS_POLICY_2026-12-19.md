@@ -55,9 +55,11 @@ scope approval replace the earlier blanket prohibition.
 
 ## DataSportsAPI
 
-DataSportsAPI remains retired from active collection. Its code, tests, raw
-artifacts and comparison files remain as inactive historical evidence. Its
-provider-policy entry stays `ENTITLEMENT_BLOCKED`.
+DataSportsAPI remains retired from active collection. Its adapter, collectors,
+workflows, scripts and dedicated tests were removed on 16 December 2026. Raw
+artifacts and comparison files remain as inactive historical evidence, and
+offline audit utilities that read them remain available. Its provider-policy
+entry stays `ENTITLEMENT_BLOCKED`.
 
 ## Implementation status at 2026-12-19
 

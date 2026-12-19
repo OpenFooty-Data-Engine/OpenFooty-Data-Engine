@@ -231,8 +231,6 @@ jobs:
             echo "Downloaded $artifact from $wf run $run_id"
           }
           download football_charts_fixture_quarantine.yml football-charts-daily- quarantine-inputs/football-charts
-          download goal-api-multicomp-fixture-capture.yml goal-api-multicomp-fixtures- quarantine-inputs/goal-api
-          download api-ninjas-daily-fixture-snapshot.yml api-ninjas-daily-fixture-snapshot- quarantine-inputs/api-ninjas
           download layer4-espn-fixture-quarantine.yml espn-layer4-fixtures- quarantine-inputs/espn
           download collect-highlightly-match-data.yml highlightly-match-data- quarantine-inputs/highlightly
           download collect-premier-league-stats.yml premier-league-stats- quarantine-inputs/premier-league-pulselive
@@ -253,8 +251,6 @@ jobs:
             fi
           }
           ingest football-charts football-charts-free-api
-          ingest goal-api goal-api
-          ingest api-ninjas api-ninjas
           ingest espn espn
           if [ -d "quarantine-inputs/free-tier" ]; then
             openfooty extract-football-data-observations \
@@ -296,8 +292,6 @@ jobs:
           openfooty completion-queue \
             --data-dir "$DATA_DIR" \
             --observation-dir football-charts-free-api=quarantine-inputs/football-charts \
-            --observation-dir goal-api=quarantine-inputs/goal-api \
-            --observation-dir api-ninjas=quarantine-inputs/api-ninjas \
             --observation-dir espn=quarantine-inputs/espn \
             --observation-dir football-data-org=quarantine-inputs/football-data-org \
             --observation-dir highlightly=quarantine-inputs/highlightly/fixtures.json \

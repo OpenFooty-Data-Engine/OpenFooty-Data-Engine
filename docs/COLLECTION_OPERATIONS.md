@@ -2,7 +2,7 @@
 
 ## Current source and schedule decision — 9 December 2026
 
-- OpenLigaDB is **retired for new collection**. The source switch is OFF. Both the combined collector and the dedicated OpenLigaDB workflow must skip all new OpenLigaDB requests. Preserve the existing provider observations, hashes and correction overlays unchanged.
+- OpenLigaDB is **retired for new collection**. The source switch is OFF and its adapter, combined-collector step, dedicated workflow, qualification workflow and audit workflows have been removed. Preserve the existing provider observations, hashes and correction overlays unchanged.
 - ESPN's quarantine workflow is schedule-only once every seven days at `30 20 * * 0` UTC (Sunday 23:30 EAT). Seven competitions × seven calendar dates = 49 planned requests, below the 50-request rolling seven-day hard cap. Manual dispatch is removed; a non-cancelling concurrency group and job-level `schedule`/first-attempt guard block manual and GitHub rerun attempts. The adapter rejects windows longer than seven days and reports the budget policy. Before any ESPN network request, the workflow appends a 49-request reservation to `diagnostics/espn/request_budget_ledger.json` on `diagnostics-reports`; reservations remain charged for the full rolling seven days even if collection fails or is partial. The ledger push must succeed or collection fails closed. On 9 December 2026 the ledger was pre-seeded with five confirmed natural runs from 5–9 December (49 requests each; 245 historical requests) so the migration does not reset consumed quota. The next weekly attempt may therefore fail closed until the remaining historical reservations expire; do not rerun it. The job is serialized and only the first scheduled attempt may reserve or collect. Verify each natural weekly run and do not manually dispatch or rerun. Inspect only natural artifacts; do not manually dispatch or use an empty/partial run as proof of coverage.
 - ESPN snapshot restore discovers the actual unexpired artifact name for the previous successful run, including the `-attempt-N` suffix. Compare only when season, ordered competition-slug list and window length match; otherwise establish a new baseline. The first seven-competition run's diff used a five-competition predecessor and is not accepted as a same-scope comparison.
 - ESPN's normalized JSON, Markdown and run metadata are retained as a 90-day Actions artifact and are being added to append-only `diagnostics-reports` publication for natural scheduled runs. Raw HTTP response bodies are not currently retained by this adapter; do not describe the normalized fixture artifact as raw payload retention.
@@ -16,12 +16,12 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 
 - All scheduled collection and source-retrieval jobs are aligned to **01:40 East Africa Time (EAT, UTC+3)**. GitHub Actions cron is expressed in UTC, so the daily schedule is `40 22 * * *` (22:40 UTC on the previous calendar day).
 - Open-matchday's existing Monday/Thursday schedule entries remain gated by its owner-directed HELD/OFF source switch. They must skip before any fixture CSV request; do not dispatch them.
-- The Football.TXT candidate capture and Wyscout metadata audit remain Monday EAT; the OpenLigaDB collector and qualification probe are now manual-only and source-switch gated (switch OFF).
+- The Football.TXT candidate capture and Wyscout metadata audit remain Monday EAT. OpenLigaDB no longer has a collector or qualification probe.
 - GitHub may delay scheduled workflow delivery; the configured cron time is not proof that a run started or completed.
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
 - Retries transient Git transport/process failures up to three total attempts per Git command, with bounded 1- and 2-second delays; permanent validation/parser failures are not retried.
-- Uses a shared concurrency group so scheduled and manually triggered runs do not overlap. OpenLigaDB retrieval is currently disabled by the source-control switch; its historical cache and observations remain available but no new requests should be made.
+- Uses a shared concurrency group so scheduled and manually triggered runs do not overlap. OpenLigaDB retrieval code has been removed; its historical cache and observations remain available but no new requests can be made.
 - Collects OpenFootball payloads and normalized observations into source-specific quarantine; the collector itself does not write canonical CSV datasets.
 - After successful collection, runs the explicit raw-hash, source-identity, batch-integrity and natural-key-checked promotion command to publish canonical competitions, seasons, teams, fixtures and results under `data/processed/`.
 - Ensures `results.csv` and `match_statistics.csv` exist as schema-only files when a source has no observations for those datasets; empty files do not represent imputed statistics.
@@ -120,22 +120,14 @@ The eight configured 2026/27 domestic league files are the Premier League, Champ
 
 ## OpenLigaDB public API observations
 
-Historical note (superseded 25 November 2026): the scheduled **Collect Football Data** workflow previously ran the OpenLigaDB no-key API adapter after OpenFootball. OpenLigaDB is now retired for new collection and its source switch is OFF. Historical provider observations and cache files remain preserved; do not request new OpenLigaDB records.
+Historical note (superseded 25 November 2026): the scheduled **Collect Football Data** workflow previously ran the OpenLigaDB no-key API adapter after OpenFootball. OpenLigaDB is now retired, and its adapter and workflow steps were removed on 16 December 2026. Historical provider observations and cache files remain preserved; no OpenLigaDB request path remains.
 
 The OpenLigaDB output is deliberately separate from canonical `fixtures.csv` and `results.csv`. Its raw result payloads, provider-native team IDs and match IDs, result-type catalogue, source URL, retrieval time and hash are retained in `provider_match_observations.csv`. All rows are marked `result_verification_status=unverified`; they do not feed derived standings/team performance or predictions.
 
 Historical note (superseded 25 November 2026): after the OpenLigaDB collection step, the scheduled and manual workflow previously ran `openfooty audit-openligadb`. This creates `openligadb_cross_source_audit.json` and `openligadb_cross_source_audit.csv` beside the provider observations, and both files are included in the same 90-day workflow artifact. The audit matches only the three configured OpenLigaDB competitions to OpenFootball by exact competition, calendar date and ordered home/away identity using explicit season-specific aliases. It compares only an unambiguous `After90Minutes` score when both sources have a final score. Unknown team identities and duplicate fixture keys are held rather than fuzzy-matched. Because the OpenFootball timezone is blank in the inspected artifact, exact kickoff instants are not compared. The report includes its UTC generation timestamp and a stable CSV header even when there are no matches. It is diagnostic only: `source_status=probe_only`, `prediction_ready=false`; it does not update canonical fixtures/results or alter provider observations.
 
-Manual collection:
-
-```bash
-openfooty collect-openligadb
-```
-
-Force a refresh even when no group change markers have changed:
-
-```bash
-openfooty collect-openligadb --force
-```
+The former `openfooty collect-openligadb` and `openfooty audit-openligadb`
+commands no longer exist. Historical observations remain readable by offline
+audit utilities.
 
 Provider terms require change-marker polling, caching, staggered requests, a descriptive User-Agent and exponential backoff. The provider asks for no more than one request every 30–60 seconds per league during live matches and only a few requests per day outside live matches. Keep the workflow cadence conservative. Public use must attribute OpenLigaDB; redistribution of a modified database is subject to ODbL 1.0 share-alike obligations.

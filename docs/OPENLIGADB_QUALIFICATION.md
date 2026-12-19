@@ -1,3 +1,5 @@
+> **Removed 16 December 2026:** the OpenLigaDB adapter, CLI commands and workflows were deleted. This document is retained as historical qualification evidence.
+
 # OpenLigaDB qualification and adapter status
 
 ## Scope decision

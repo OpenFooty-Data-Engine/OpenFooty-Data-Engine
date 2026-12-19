@@ -8,22 +8,10 @@ from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,
     REQUEST_ALLOCATION, classify_observation_window, has_complete_score_pair,
     lifecycle_evidence_key, normalize_fixture, parse_utc, provider_date_windows,
-    qualify_datasportsapi, qualify_highlightly, target_for_competition,
+    qualify_highlightly, target_for_competition,
 )
 
 TARGETS = load_target_definitions()
-
-
-@pytest.fixture(autouse=True)
-def _allow_legacy_datasportsapi_qualification_tests(monkeypatch, tmp_path):
-    controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
-    state = controls["sources"]["datasportsapi"]
-    state["enabled"] = True
-    state["excluded_operations"] = []
-    state["activity_permissions"]["technical_evaluation"] = True
-    control_path = tmp_path / "source_controls.json"
-    control_path.write_text(json.dumps(controls), encoding="utf-8")
-    monkeypatch.setattr("openfooty.source_control.CONFIG_PATH", control_path)
 
 
 def test_parse_utc_requires_timezone_and_normalizes():
@@ -46,15 +34,6 @@ def test_target_mapping_requires_competition_region_for_ambiguous_names():
     assert target_for_competition("Premier League 2", TARGETS, country="England") is None
 
 
-def test_datasports_competition_mapping_uses_native_competition_id():
-    assert target_for_competition("Premier League", TARGETS, provider="datasportsapi",
-                                  provider_competition_id="195828") == "Premier League"
-    assert target_for_competition("Premier League", TARGETS, provider="datasportsapi",
-                                  provider_competition_id="195839") is None
-    assert target_for_competition("Primera División", TARGETS, provider="datasportsapi",
-                                  provider_competition_id="49137") is None
-
-
 def test_highlightly_preserves_competition_country():
     row = normalize_fixture("highlightly", {
         "id": 456, "league": {"id": 99, "name": "Premier League"},
@@ -63,20 +42,6 @@ def test_highlightly_preserves_competition_country():
         "date": "2026-11-28T20:00:00.000Z", "state": {"description": "Unknown"},
     })
     assert row["competition_country"] == "England"
-
-
-def test_datasports_observation_preserves_ids_and_null_scores():
-    row = normalize_fixture("datasportsapi", {
-        "id": 123, "league": {"id": 9, "name": "Premier League"},
-        "home": {"id": 1, "name": "Home FC"}, "away": {"id": 2, "name": "Away FC"},
-        "startTime": "2026-11-27T18:30:00.000Z", "status": "notstarted",
-        "homeScore": None, "awayScore": None,
-    })
-    assert row["provider_event_id"] == "123"
-    assert row["provider_competition_id"] == "9"
-    assert row["home_team_id"] == "1" and row["away_team_id"] == "2"
-    assert row["kickoff_utc"] == "2026-11-27T18:30:00Z"
-    assert row["home_score"] is None and row["identity_valid"] and row["time_valid"]
 
 
 def test_highlightly_observation_preserves_unknown_status_and_null_score():
@@ -130,9 +95,7 @@ def test_provider_windows_reserve_recent_history_after_upcoming():
     assert windows[0][1][-1] == today + timedelta(days=7)
     assert windows[1][1][0] == today - timedelta(days=7)
     assert windows[1][1][-1] == today - timedelta(days=1)
-    assert REQUEST_ALLOCATION["datasportsapi"] == {"upcoming": 30, "recent": 15}
     assert REQUEST_ALLOCATION["highlightly"] == {"upcoming": 30, "recent": 15}
-    assert sum(REQUEST_ALLOCATION["datasportsapi"].values()) == 45
     assert sum(REQUEST_ALLOCATION["highlightly"].values()) == 45
     assert sum(REQUEST_ALLOCATION["football_data"].values()) == 3
 
@@ -152,26 +115,6 @@ class _FakeResponse:
 
     def read(self):
         return self.body
-
-
-def test_datasportsapi_uses_reserved_recent_window_without_live_requests(
-    monkeypatch, tmp_path
-):
-    calls = []
-    monkeypatch.setenv("DATASPORTSAPI_API_KEY", "test-key")
-    monkeypatch.setattr(
-        "openfooty.free_tier_provider_qualification.DATASPORTS_GAP", 0
-    )
-
-    def fake_opener(request, timeout):
-        calls.append(request.full_url)
-        return _FakeResponse(json.dumps({"data": [], "meta": {"complete": True}}).encode())
-
-    result = qualify_datasportsapi(tmp_path, TARGETS, opener=fake_opener)
-    assert result["requests_by_window"] == {"upcoming": 8, "recent": 7}
-    assert result["requests_attempted"] == 15
-    assert len(calls) == 15
-    assert any("date=" in url and "2026-" in url for url in calls)
 
 
 def test_highlightly_uses_reserved_recent_window_without_live_requests(
@@ -223,43 +166,6 @@ def test_recent_score_pair_diagnostics_do_not_infer_finality():
     assert has_complete_score_pair(missing_score) is False
     assert lifecycle_evidence_key(completed) == '"FINISHED"'
     assert lifecycle_evidence_key(missing_score) == '{"state": "unknown"}'
-
-
-def test_datasportsapi_paginates_dates_round_robin(monkeypatch, tmp_path):
-    from urllib.parse import parse_qs, urlparse
-
-    calls = []
-    monkeypatch.setenv("DATASPORTSAPI_API_KEY", "test-key")
-    monkeypatch.setattr(
-        "openfooty.free_tier_provider_qualification.DATASPORTS_GAP", 0
-    )
-
-    def fake_opener(request, timeout):
-        calls.append(request.full_url)
-        query = parse_qs(urlparse(request.full_url).query)
-        has_cursor = "cursor" in query
-        body = {"data": [], "meta": {
-            "complete": has_cursor,
-            "nextCursor": None if has_cursor else f"next-{query['date'][0]}",
-        }}
-        return _FakeResponse(json.dumps(body).encode())
-
-    result = qualify_datasportsapi(tmp_path, TARGETS, opener=fake_opener)
-    today = datetime.now(timezone.utc).date()
-    upcoming = [
-        url for url in calls
-        if today <= datetime.fromisoformat(parse_qs(urlparse(url).query)["date"][0]).date()
-        <= today + timedelta(days=7)
-    ]
-    first_round_dates = [
-        parse_qs(urlparse(url).query)["date"][0] for url in upcoming[:8]
-    ]
-    assert first_round_dates == [
-        (today + timedelta(days=offset)).isoformat() for offset in range(8)
-    ]
-    assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
-    assert result["unqueried_dates"] == []
-    assert result["date_coverage"][today.isoformat()]["requests"] == 2
 
 
 def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):

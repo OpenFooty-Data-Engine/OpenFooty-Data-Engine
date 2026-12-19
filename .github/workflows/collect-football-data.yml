@@ -22,33 +22,10 @@ jobs:
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
-      - name: Enforce OpenLigaDB collection manual switch
-        id: openligadb_gate
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          config = json.loads(Path("config/source_controls.json").read_text())
-          state = config["sources"]["openligadb"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("enabled=" + str(enabled).lower() + chr(10))
-          print("OpenLigaDB collection switch: " + ("ON" if enabled else "OFF"))
-          PY
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Restore OpenLigaDB change-marker cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            data/cache/openligadb_state.json
-            data/processed/provider_match_observations.csv
-            data/processed/source_observations.csv
-          key: openligadb-state-${{ github.run_id }}
-          restore-keys: |
-            openligadb-state-
       - name: Restore OpenFootball fixture snapshot baseline cache
         uses: actions/cache@v4
         with:
@@ -109,31 +86,6 @@ jobs:
         run: |
           set -o pipefail
           openfooty promote-staged-openfootball | tee data/processed/openfootball_promotion_report.json
-      - name: Download latest GOAL API quarantine artifact
-        id: goal_artifact
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -u
-          mkdir -p quarantine-inputs/goal-api
-          run_id="$(gh run list --workflow goal-api-multicomp-fixture-capture.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
-          if [ -z "$run_id" ]; then
-            echo "No successful GOAL API run is available."
-            exit 0
-          fi
-          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[] | select(.name | startswith("goal-api-multicomp-fixtures-")) | .name' 2>/dev/null | head -1)"
-          if [ -z "$artifact" ]; then
-            echo "No GOAL API artifact on run $run_id."
-            exit 0
-          fi
-          gh run download "$run_id" --name "$artifact" --dir quarantine-inputs/goal-api
-          echo "downloaded=true" >> "$GITHUB_OUTPUT"
-          echo "Downloaded $artifact from run $run_id"
-      - name: Ingest GOAL API quarantine observations
-        if: steps.goal_artifact.outputs.downloaded == 'true'
-        run: |
-          openfooty ingest-observations             --input quarantine-inputs/goal-api             --source-id goal-api             --data-dir data/processed             --output data/processed
       - name: Download latest free-tier provider qualification artifact
         id: free_tier_artifact
         continue-on-error: true
@@ -321,16 +273,6 @@ jobs:
         run: |
           python -m openfooty.source_skip_records --source-id openfootball --operation collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
-      - name: Poll and collect OpenLigaDB provider observations
-        # Run independently even if OpenFootball retrieval or promotion failed earlier.
-        if: always() && steps.openligadb_gate.outputs.enabled == 'true'
-        run: openfooty collect-openligadb
-        id: collect_openligadb
-      - name: Record OpenLigaDB collection skip
-        if: always() && steps.openligadb_gate.outputs.enabled != 'true'
-        run: |
-          python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
       - name: Reconcile fixture lifecycle status with final canonical results
         id: reconcile_fixture_status
         if: always()
@@ -666,8 +608,6 @@ jobs:
           OPENFOOTBALL_OUTCOME: ${{ steps.collect_openfootball.outcome }}
           OPENFOOTBALL_DIFF_OUTCOME: ${{ steps.openfootball_diff.outcome }}
           OPENFOOTBALL_PROMOTION_OUTCOME: ${{ steps.promote_openfootball.outcome }}
-          OPENLIGADB_ENABLED: ${{ steps.openligadb_gate.outputs.enabled }}
-          OPENLIGADB_OUTCOME: ${{ steps.collect_openligadb.outcome }}
           COVERAGE_OUTCOME: ${{ steps.coverage_report.outcome }}
           JOB_STATUS: ${{ job.status }}
         run: |

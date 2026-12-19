@@ -1,3 +1,5 @@
+> **Removed 16 December 2026:** the GOAL API workflow and adapter were deleted. This document is retained as historical evidence.
+
 # GOAL API multi-competition fixture capture
 
 ## Purpose

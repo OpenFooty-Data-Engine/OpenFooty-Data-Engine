@@ -32,7 +32,6 @@ jobs:
           - worldcup26
           - uefa
           - voetbalinbelgie
-          - openligadb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

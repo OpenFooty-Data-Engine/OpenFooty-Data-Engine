@@ -173,7 +173,7 @@ def main() -> None:
     )
     qualify_parser.add_argument(
         "source_id",
-        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie", "openligadb"),
+        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie"),
     )
     qualify_parser.add_argument("--output-dir")
     qualify_parser.add_argument("--local-csv")
@@ -293,21 +293,6 @@ def main() -> None:
         "--readiness", default="data/processed/prediction_readiness_diagnostics.json"
     )
     kickoff_recovery_parser.add_argument("--output", default="data/processed")
-
-    api_parser = subparsers.add_parser(
-        "collect-openligadb",
-        help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
-    )
-    api_parser.add_argument("--data-dir", default="data/processed")
-    api_parser.add_argument("--state-file", default="data/cache/openligadb_state.json")
-    api_parser.add_argument("--force", action="store_true", help="Refresh all available candidate leagues")
-
-    reconcile_parser = subparsers.add_parser(
-        "audit-openligadb",
-        help="Audit OpenLigaDB provider observations against OpenFootball fixtures/results",
-    )
-    reconcile_parser.add_argument("--data-dir", default="data/processed")
-    reconcile_parser.add_argument("--output-dir", default="data/processed")
 
     coverage_parser = subparsers.add_parser(
         "coverage-report",
@@ -1304,55 +1289,6 @@ def main() -> None:
         derived = _derive_performance(store, catalogue)
         print("Derived CSV row counts: " + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items())))
         _write_audit(store, catalogue, args.data_dir)
-    elif args.command == "collect-openligadb":
-        from .source_control import operation_is_allowed, source_status
-
-        if not operation_is_allowed("openligadb", "collection"):
-            state = source_status("openligadb")
-            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
-            print(json.dumps({
-                "source_id": "openligadb",
-                "operation": "collection",
-                "status": status,
-                "provider_requests_sent": 0,
-            }, sort_keys=True))
-            return
-        from .adapters.openligadb import OpenLigaDBAdapter
-        from .csv_store import CsvStore
-
-        store = CsvStore(args.data_dir)
-        telemetry_path = Path(args.data_dir) / "openligadb_collection_progress.json"
-        report = OpenLigaDBAdapter().collect(
-            store,
-            state_path=args.state_file,
-            force=args.force,
-            telemetry_path=telemetry_path,
-        )
-        report_path = Path(args.data_dir) / "openligadb_collection_report.json"
-        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        roster_report_path = Path(args.data_dir) / "openligadb_roster_audit.json"
-        roster_report_path.write_text(
-            json.dumps(report.get("roster_audits", []), indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-        )
-        print(json.dumps(report, sort_keys=True))
-    elif args.command == "audit-openligadb":
-        from .source_control import operation_is_allowed, source_status
-
-        if not operation_is_allowed("openligadb", "reconciliation"):
-            state = source_status("openligadb")
-            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
-            print(json.dumps({
-                "source_id": "openligadb",
-                "operation": "reconciliation",
-                "status": status,
-                "provider_requests_sent": 0,
-            }, sort_keys=True))
-            return
-        from .cross_source_audit import write_audit
-
-        summary = write_audit(Path(args.data_dir), Path(args.output_dir))
-        print(json.dumps(summary, indent=2, sort_keys=True))
     elif args.command == "coverage-report":
         from .coverage import build_current_season_coverage
         from .csv_store import CsvStore
@@ -1403,7 +1339,6 @@ def main() -> None:
         controls_path = Path("config/source_controls.json")
         controls = json.loads(controls_path.read_text(encoding="utf-8"))
         openfootball_enabled = os.environ.get("OPENFOOTBALL_ENABLED", "true").lower() == "true"
-        openligadb_enabled = os.environ.get("OPENLIGADB_ENABLED", "true").lower() == "true"
 
         def step_state(enabled: bool, outcome: str) -> str:
             return outcome.lower() if enabled else "skipped"
@@ -1417,16 +1352,6 @@ def main() -> None:
             )
         except (FileNotFoundError, json.JSONDecodeError):
             openfootball_metrics = {}
-
-        openligadb_progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
-        try:
-            openligadb_metrics = (
-                json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
-                if openligadb_enabled and os.environ.get("OPENLIGADB_OUTCOME", "unknown").lower() == "success"
-                else {}
-            )
-        except (FileNotFoundError, json.JSONDecodeError):
-            openligadb_metrics = {}
 
         steps = [
             {
@@ -1451,16 +1376,6 @@ def main() -> None:
                 ),
                 "source_id": "openfootball",
                 "operation": "canonical_ingestion",
-            },
-            {
-                "step_id": "openligadb_collection",
-                "status": step_state(openligadb_enabled, os.environ.get("OPENLIGADB_OUTCOME", "unknown")),
-                "source_id": "openligadb",
-                "operation": "collection",
-                "requests_attempted": openligadb_metrics.get("endpoint_calls_attempted"),
-                "requests_succeeded": openligadb_metrics.get("endpoint_calls_succeeded"),
-                "requests_failed": openligadb_metrics.get("endpoint_calls_failed"),
-                "records_observed": openligadb_metrics.get("records_observed"),
             },
             {
                 "step_id": "current_season_coverage",
@@ -1495,12 +1410,6 @@ def main() -> None:
                     "results.csv",
                     "match_statistics.csv",
                 ])
-        if openligadb_enabled:
-            evidence.extend([
-                "openligadb_collection_report.json",
-                "openligadb_collection_progress.json",
-                "openligadb_roster_audit.json",
-            ])
         report = build_run_report(
             metadata=metadata,
             source_controls=controls,

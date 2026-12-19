@@ -2,6 +2,14 @@
 
 # Public Source Register
 
+> **Provider code cleanup — 16 December 2026:** The source integration code for
+> DataSportsAPI, OpenLigaDB, API-Football, API Ninjas and GOAL API has been
+> removed. That includes adapters, collectors, workflows, entry-point scripts
+> and dedicated tests. Historical raw observations, provider IDs, hashes,
+> correction overlays and offline audit utilities remain for provenance review.
+> Source-control entries stay as historical policy records; no network entry
+> point for these sources remains.
+
 ## Cornerflick — scheduled statistics collection (19 December 2026)
 
 **Operational state: enabled for routine collection.** The engine now has a
@@ -173,7 +181,7 @@ For each candidate, record:
   - La Liga (`la1`): 380 match rows; 109 finished flags and 109 rows with result objects; 261 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-02 20:00 UTC.
   - Bundesliga (`bl1`): 306 match rows; 81 finished flags and 81 rows with result objects; 225 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-08 18:30 UTC.
   - Configured Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`), and Primeira Liga (`pt1`) shortcuts were absent from that 2026 catalogue response.
-- Implementation: `openfooty collect-openligadb` polls the documented season catalogue and result-type catalogue, then checks one current-group last-change marker per available league per run. It writes provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never creates canonical team/fixture IDs or writes `fixtures.csv` or `results.csv`.
+- Historical implementation (removed 16 December 2026): `openfooty collect-openligadb` polled the documented season catalogue and result-type catalogue, then checked one current-group last-change marker per available league per run. It wrote provider-native IDs, kickoff values, finished flags, raw result JSON, result-type metadata, source URL, retrieval time, parser version and hashes to `provider_match_observations.csv`. It never created canonical team/fixture IDs or wrote `fixtures.csv` or `results.csv`.
 - Quality limitations: records are community-entered, not editorially reviewed; accuracy, completeness and timeliness are not guaranteed. OpenLigaDB's 2026-08-10 result-semantics announcement says the per-match `resultTypeKind` is authoritative and may differ from `resultTypeID`; use `After90Minutes` for regulation-time scores, keep `AfterExtraTime` and `AfterPenalties` separate, and leave `Unknown`/missing kinds unresolved. The adapter retains raw result JSON and the global result-type catalogue, but no result is promoted to a verified score. The API does not supply the detailed match-statistics dataset required by the match-statistics milestone.
 - Historical first-ten fixture sample (2026-11-17; superseded by the full-roster audit below): the first ten sample rows per competition were compared by date and ordered home/away identity against OpenFootball's live-source artifact after common club-name alias normalization. Premier League aligned 10/10, Bundesliga 10/10, and La Liga 8/10. OpenLigaDB sample match IDs `85341` (AZ Alkmaar vs FC Malaga) and `85347` (AFC Ajax vs FC Sevilla) conflict with the official La Liga Matchday 1 and Matchday 2 schedules, which list Atlético de Madrid vs Málaga CF and Athletic Club vs Sevilla FC respectively. This confirms two fixture/team-pair discrepancies in the small sample. The OpenFootball comparison is not ground truth because that source remains only `parser_tested`; official La Liga pages independently confirm the two disputed pairings. The qualification artifact contains no sample score values, so no score reconciliation has been completed.
 - First combined collection run (Actions run `44060793385`, 2026-11-17): workflow dispatch completed both collectors and uploaded artifact `openfooty-csv-44060793385` (artifact ID `14316714630`). The artifact contains 1,066 OpenLigaDB observations (PL 380/100 result rows; La Liga 380/109; Bundesliga 306/81). All 290 result-bearing rows preserve `HalfTime` and `After90Minutes` kinds; all rows remain unverified and the report says `prediction_ready=false`. Structural inspection found no duplicate compound keys, missing required match/team/kickoff fields, or malformed result JSON.
@@ -502,7 +510,7 @@ The 844 fixture overlaps include scheduled fixtures and are not a coverage/compl
 
 The diagnostic uses exact competition, calendar date and ordered home/away identity with an explicit, season-scoped alias table; it excludes ambiguous duplicate keys and does not fuzzy-match unknown teams. It uses only the After90Minutes result kind, never halftime, extra-time or penalty results. The La Liga pass leaves 140 provider observation rows unmatched at the team-identity stage, corresponding to the previously identified foreign-team contamination. OpenFootball kickoff timezone is blank in this artifact, so exact kickoff instants cannot be reconciled from these files.
 
-Implementation: src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow now generates openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
+Historical implementation (removed 16 December 2026): src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow generated openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
 
 Decision: OpenLigaDB remains probe_only and quarantined. This is a repeatable cross-source diagnostic, not a source-accuracy certificate, legal approval, fixture-time verification, or permission to promote records.
 

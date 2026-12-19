@@ -9,7 +9,15 @@ datasets are complete.
 DataSportsAPI is retired after the free trial ended with HTTP 402. The source
 switch is OFF, the provider policy blocks collection, the scheduled and manual
 qualification paths no longer call it, and canonical ingestion is explicitly
-excluded. Historical rows remain immutable audit evidence.
+excluded. Its adapter, collectors, workflows, scripts and dedicated tests have
+been removed. Historical rows and raw artifacts remain immutable audit
+evidence.
+
+The same cleanup removed the source integration code for OpenLigaDB (retired),
+API-Football (never enabled), API Ninjas (switched off) and GOAL API
+(unregistered and blocked). Offline audit utilities that read retained
+artifacts remain for provenance review; no network entry point for these
+sources remains.
 
 ESPN is the direct replacement for team-level match statistics:
 
@@ -149,7 +157,6 @@ and pre-kickoff chronology gates.
 | `config/source_controls.json` | Keep technical switches and explicit exclusions. Do not reintroduce licence gates. |
 | `config/official_source_candidates.json` | Keep public URLs and probe state. Move a candidate to an adapter only after a bounded technical test. |
 | `.github/workflows/collect-football-data.yml` | Run source discovery, identity packets, date-conflict investigation, promotion trace and publication watch on every collection. |
-| `.github/workflows/api-ninjas-daily-fixture-snapshot.yml` | Use the authoritative registry gate. Keep the zero-request skip artifact. |
 
 ### Autonomous agents repository
 
