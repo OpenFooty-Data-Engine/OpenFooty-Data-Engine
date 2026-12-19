@@ -120,18 +120,26 @@ def build_team_history_profile(
     diagnostics: list[str] = []
     invalid: list[dict[str, str]] = []
     team_names = {row.get("team_id", ""): row.get("name") or None for row in teams}
+    canonical_names = {
+        row.get("canonical_team_id", ""): row.get("canonical_name") or None
+        for row in team_registry.get("canonical_teams") or []
+    }
     selected = datetime.fromisoformat(selected_kickoff_utc.replace("Z", "+00:00"))
     if selected.tzinfo is None or selected.utcoffset() is None:
         raise ValueError("selected_kickoff_utc must be timezone-aware")
 
+    # Canonical fixtures and results are provider-neutral. A target fixture
+    # collected from one provider may have history from another provider, so
+    # history is joined on canonical fixture identity, not on fixture source.
     result_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in results:
-        if row.get("source_id") == source_id:
-            result_rows[row.get("fixture_id", "")].append(row)
+        result_rows[row.get("fixture_id", "")].append(row)
+    # Canonical statistics are provider-neutral and keyed by canonical fixture.
+    # A fixture collected from one provider may legitimately carry statistics
+    # promoted from another provider, so do not filter on the fixture source.
     stats_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in statistics:
-        if row.get("source_id") == source_id:
-            stats_rows[row.get("fixture_id", "")].append(row)
+        stats_rows[row.get("fixture_id", "")].append(row)
     model_feature_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in model_feature_observations or []:
         if row.get("source_id") == source_id:
@@ -141,16 +149,14 @@ def build_team_history_profile(
     fixture_id_counts: dict[tuple[str, str], int] = defaultdict(int)
     for fixture in fixtures:
         if (
-            fixture.get("source_id") == source_id
-            and fixture.get("competition_id") == competition_id
+            fixture.get("competition_id") == competition_id
             and fixture.get("season_id") in active_season_ids
         ):
             fixture_id_counts[(fixture.get("season_id"), (fixture.get("fixture_id") or "").strip())] += 1
     for fixture in fixtures:
         fixture_season_id = fixture.get("season_id")
         if (
-            fixture.get("source_id") != source_id
-            or fixture.get("competition_id") != competition_id
+            fixture.get("competition_id") != competition_id
             or fixture_season_id not in active_season_ids
         ):
             continue
@@ -161,16 +167,15 @@ def build_team_history_profile(
             continue
         home_source = fixture.get("home_team_id", "")
         away_source = fixture.get("away_team_id", "")
-        subject_source_ids = {
-            source_team_id
-            for (link_source, source_team_id, link_competition, link_season), canonical_ids in links.items()
-            if link_source == source_id
-            and link_competition == competition_id
-            and link_season == fixture_season_id
-            and canonical_team_id in canonical_ids
-        }
-        is_home = home_source in subject_source_ids
-        is_away = away_source in subject_source_ids
+        fixture_source_id = (fixture.get("source_id") or "").strip()
+        home_canonical_ids = links.get(
+            (fixture_source_id, home_source, competition_id, fixture_season_id), []
+        )
+        away_canonical_ids = links.get(
+            (fixture_source_id, away_source, competition_id, fixture_season_id), []
+        )
+        is_home = canonical_team_id in home_canonical_ids
+        is_away = canonical_team_id in away_canonical_ids
         if is_home == is_away:
             continue
         if (fixture.get("status") or "").strip().casefold() not in {"finished", "completed", "played", "ft"}:
@@ -287,7 +292,7 @@ def build_team_history_profile(
                 continue
 
         opponent_source = away_source if is_home else home_source
-        opponent_key = (source_id, opponent_source, competition_id, fixture_season_id)
+        opponent_key = (fixture_source_id, opponent_source, competition_id, fixture_season_id)
         opponent_ids = links.get(opponent_key, [])
         if len(opponent_ids) != 1:
             diagnostics.append("history_opponent_identity_unresolved_or_ambiguous")
@@ -327,7 +332,7 @@ def build_team_history_profile(
             "kickoff_at_utc": kickoff,
             "venue": "home" if is_home else "away",
             "canonical_opponent_id": opponent_id,
-            "opponent_name": team_names.get(opponent_source),
+            "opponent_name": canonical_names.get(opponent_id) or team_names.get(opponent_source),
             "goals_for": goals_for,
             "goals_against": goals_against,
             "score_semantics": score_semantics,

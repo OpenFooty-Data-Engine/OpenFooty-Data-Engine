@@ -149,13 +149,17 @@ def test_duplicate_result_rows_are_not_selected():
 
 
 
-def test_result_from_different_source_is_not_joined():
+def test_result_from_different_source_is_joined_by_canonical_fixture():
     fixtures, results = rows()
     results[0] = {**results[0], "source_id": "other-source"}
 
     profile, diagnostics, _ = build(fixtures, results)
-    assert len(profile["recent_matches"]) == 9
-    assert "history_completed_fixture_result_missing" in diagnostics
+    assert len(profile["recent_matches"]) == 10
+    assert "history_completed_fixture_result_missing" not in diagnostics
+    assert any(
+        row["source_id"] == "other-source"
+        for row in profile["recent_matches"][0]["source_provenance"]
+    )
 
 
 def test_duplicate_fixture_identity_excludes_all_matching_rows():

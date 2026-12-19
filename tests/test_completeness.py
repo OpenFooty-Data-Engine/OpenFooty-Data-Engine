@@ -176,8 +176,8 @@ def test_statistics_cells_report_priority_conflicts_and_scope(tmp_path):
     assert shots["unit"] == "count"
     assert shots["conflict_count"] == 0
     assert shots["full_match_confirmed"] == 1
-    assert shots["qualification_status"] in {"NOT_APPROVED", "SCOPE_EMPTY"}
-    assert report["summary"]["statistics_scope_status"] == "SCOPE_EMPTY"
+    assert shots["qualification_status"] == "APPROVED"
+    assert report["summary"]["statistics_scope_status"] == "SCOPE_PRESENT"
     assert report["summary"]["statistics_conflict_count"] == 0
 
 

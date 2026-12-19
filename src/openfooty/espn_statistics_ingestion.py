@@ -37,11 +37,15 @@ DEFAULT_IDENTITY_REGISTRY_PATH = (
 
 ESPN_COMPETITION_IDS = {
     "eng.1": "eng-pl",
+    "eng.2": "eng-championship",
+    "esp.1": "es-laliga",
     "esp.2": "esp-segunda-division",
     "ger.1": "de-bundesliga",
+    "ita.1": "it-serie-a",
     "ita.2": "it-serie-b",
     "fra.1": "fr-ligue-1",
     "por.1": "pt-primeira-liga",
+    "ned.1": "nl-eredivisie",
     "uefa.champions": "uefa-champions-league",
 }
 

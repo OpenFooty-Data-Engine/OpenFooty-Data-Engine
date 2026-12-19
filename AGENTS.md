@@ -109,10 +109,13 @@
 - A fixture is ready only when lifecycle, fixture identity, schedule evidence,
   ten-match history and package readiness all pass. Every other fixture carries
   an explicit block reason.
-- The 2026-12-16 run has 97 fixtures in the source-date window, 79 forward
-  candidates, zero ready packages and 79 blocked fixtures. Eighteen completed
-  fixtures are counted as excluded by status. The decisive missing evidence is
-  a canonical fixture identity registry and a schedule-evidence registry.
+- The 2026-12-19 run has 73 fixtures in the horizon, 49 ready packages and 24
+  blocked packages. All 24 blocks are `INSUFFICIENT_HISTORY`, mostly promoted
+  teams without ten prior completed matches in the same competition.
+- Canonical fixtures, results and statistics are joined on canonical fixture
+  identity, not on provider source. A fixture collected from one provider can
+  carry verified results or statistics promoted from another provider. Every
+  joined row keeps its own provenance and chronology checks.
 - No provider request, canonical write, model prediction or package overwrite
   occurs.
 

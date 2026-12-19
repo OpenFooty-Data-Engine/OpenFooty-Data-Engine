@@ -85,8 +85,15 @@ def _status(event: dict) -> dict:
     }
 
 
-def normalize_event(event: dict, *, league_slug: str, retrieved_at_utc: str) -> dict:
-    if league_slug not in QUALIFIED_LEAGUES:
+def normalize_event(
+    event: dict,
+    *,
+    league_slug: str,
+    retrieved_at_utc: str,
+    leagues: dict[str, str] | None = None,
+) -> dict:
+    leagues = QUALIFIED_LEAGUES if leagues is None else leagues
+    if league_slug not in leagues:
         raise ValueError(f"Unqualified ESPN league slug: {league_slug}")
     event_id = event.get("id")
     kickoff = event.get("date")
@@ -106,7 +113,7 @@ def normalize_event(event: dict, *, league_slug: str, retrieved_at_utc: str) -> 
         "source_id": SOURCE_ID,
         "source_event_id": str(event_id),
         "competition_slug": league_slug,
-        "competition_name": QUALIFIED_LEAGUES[league_slug],
+        "competition_name": leagues[league_slug],
         "season": (event.get("season") or {}).get("year"),
         "home_team_id": str(home_team["id"]),
         "home_team": home_team["displayName"],
