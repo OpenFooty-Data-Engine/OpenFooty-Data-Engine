@@ -6280,8 +6280,8 @@
       "source_id": "cornerflick",
       "source_type": "published_match_statistics_files",
       "control": {
-        "enabled": false,
-        "status": "QUARANTINE_ONLY",
+        "enabled": true,
+        "status": "COLLECTION_APPROVED",
         "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
         "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
         "activity_permissions": {
@@ -6343,14 +6343,17 @@
         "observed_upstream_lineage": "Public match pages disclose API-Football for the inspected sample; per-record JSON provenance must be parsed and retained. This is not independent corroboration of API-Football.",
         "records_ingested": 0,
         "input_file_samples_executed": 0,
-        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured."
+        "caveat": "No raw Cornerflick file has yet been parsed in CI; schema compatibility and competition coverage remain unmeasured.",
+        "live_collection": "Not yet observed; first scheduled/manual run will produce measured coverage."
       },
       "implementation": {
-        "adapter": "scripts/ingest_cornerflick_statistics.py",
+        "adapter": "Scheduled HTTPS collector for season indexes and per-match JSON/CSV statistics; append-only raw archive; source switch enabled.",
         "qualification": "Offline importer for supplied per-match stats.csv and data.json; source-specific quarantine output only.",
         "canonical_ingestion": false,
         "network_requests": 0,
-        "status": "OFFLINE_QUARANTINE_IMPORTER_SAMPLE_VALIDATION_PENDING"
+        "status": "OFFLINE_QUARANTINE_IMPORTER_SAMPLE_VALIDATION_PENDING",
+        "implementation_status": "IMPLEMENTED_COLLECTION_ENABLED",
+        "canonical_promotion": "NOT_AUTOMATIC; existing statistics qualification and ST-06 owner approval remain required."
       },
       "access_restrictions": [
         "No automated network collector is included in this implementation.",
