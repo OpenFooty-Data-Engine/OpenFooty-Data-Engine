@@ -1,0 +1,3186 @@
+{
+  "canonical_fixtures": [
+    {
+      "away_canonical_team_id": "399e1241-75f3-453b-9b30-d2a48f2e1bea",
+      "canonical_fixture_id": "00b60ffc-27be-552f-963e-a5a04b64b37d",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-19?leagueId=cmr77dvrh007vrx0664phtxs5&limit=100&offset=0",
+        "source-row-sha256:c5bea5f226e93cce8badc78cc9133e2e2ff38d585506501385c84ac1430a513c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "goal-api:fixture:efde773f496aaf6c6313",
+      "source_id": "goal-api",
+      "source_record_hash": "c5bea5f226e93cce8badc78cc9133e2e2ff38d585506501385c84ac1430a513c"
+    },
+    {
+      "away_canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
+      "canonical_fixture_id": "025d8158-50e0-57f9-a84d-2726dd1b601d",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:daca71a9aa627d7688b5f0303fdf5d216bcea8f3a1317d8f4f126f61598dc6e6",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:0ea101bc1941cd1bed2e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "daca71a9aa627d7688b5f0303fdf5d216bcea8f3a1317d8f4f126f61598dc6e6"
+    },
+    {
+      "away_canonical_team_id": "019a5445-7deb-5a89-87e8-e541a2257d01",
+      "canonical_fixture_id": "04331daf-6999-5a8e-83f2-a5c481ee38c6",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:484afbe75055021ea6f9da5a380636e8b73d28fef11e57712b67f01c4093dca0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d9d61d47-5e84-5906-bbcb-78e9f179e9c7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:2be99d49731ed8fe44ed",
+      "source_id": "goal-api",
+      "source_record_hash": "484afbe75055021ea6f9da5a380636e8b73d28fef11e57712b67f01c4093dca0"
+    },
+    {
+      "away_canonical_team_id": "9eb5e0ef-5884-407b-b5a3-be7ee091eddf",
+      "canonical_fixture_id": "04fd09ce-19d0-50da-b8f5-6e23a4c6851f",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:cc795db1da2465cc3a7f87bca0c34a20d61ae1897537a900c9aedf90be2b6bcf",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:0adc152c8626905fd782",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "cc795db1da2465cc3a7f87bca0c34a20d61ae1897537a900c9aedf90be2b6bcf"
+    },
+    {
+      "away_canonical_team_id": "467df463-7cac-4fcd-831e-5c7e7361c221",
+      "canonical_fixture_id": "0524c3e4-a6f5-5bc4-ba86-82df17e72f94",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvrh007vrx0664phtxs5&limit=100&offset=0",
+        "source-row-sha256:3dcbfef271554f63b783a647f0a295451a73b68eac47c30098f22d3cc1e0edf4",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "10346d54-2566-5b84-a390-3513b2045e9c",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "goal-api:fixture:b6a187bfa566eb38f4c8",
+      "source_id": "goal-api",
+      "source_record_hash": "3dcbfef271554f63b783a647f0a295451a73b68eac47c30098f22d3cc1e0edf4"
+    },
+    {
+      "away_canonical_team_id": "3dd3dd76-a459-5c28-99bf-375ade9fedcd",
+      "canonical_fixture_id": "0672d450-599d-54d6-80f8-22a4aba39022",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:478b3738e4913aedad6d5c42f4a3b8d40100b61f7b34ed3a77d2df43d9fc1eb1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "0d563eed-41a0-5dd2-856d-3bc439b74249",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:1dbcf2e032db541f6f93",
+      "source_id": "goal-api",
+      "source_record_hash": "478b3738e4913aedad6d5c42f4a3b8d40100b61f7b34ed3a77d2df43d9fc1eb1"
+    },
+    {
+      "away_canonical_team_id": "95d2f8fa-ddb2-4dda-9112-f9225f959f8e",
+      "canonical_fixture_id": "0676aed8-7580-51cf-b536-e1bf7774507a",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:9bf53eac11aa79b5ed82ae584216923e5a88716a27acadf1c478494882358dab",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ee736309-3452-4841-af8d-ed772297d43a",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:097e7149c0d14f3ec2f3",
+      "source_id": "api-ninjas",
+      "source_record_hash": "9bf53eac11aa79b5ed82ae584216923e5a88716a27acadf1c478494882358dab"
+    },
+    {
+      "away_canonical_team_id": "5331ac7b-8b59-5e6b-9918-10fa7b62b709",
+      "canonical_fixture_id": "06850e73-710c-51b6-b00c-c141aec31c47",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:b7a3c7406afd4532218c34e78424b99805a06c415012d64fcdfd9a06067cbae3",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:5bb82a271cb9155914ce",
+      "source_id": "api-ninjas",
+      "source_record_hash": "b7a3c7406afd4532218c34e78424b99805a06c415012d64fcdfd9a06067cbae3"
+    },
+    {
+      "away_canonical_team_id": "9922a55a-e30d-48d1-8256-79d4e32956af",
+      "canonical_fixture_id": "0a15a48e-a1a7-5550-b4bc-938b0616cf54",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:861a3705745ac5c875ba9b5bc23225948819c09b0cdbeb52a63ecaefb9cc54b0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "96442635-ce51-43f3-913b-e3566126575f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:f66287b44bf13e21a23e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "861a3705745ac5c875ba9b5bc23225948819c09b0cdbeb52a63ecaefb9cc54b0"
+    },
+    {
+      "away_canonical_team_id": "12f7e20a-9932-4a7c-a652-246ff3b789a6",
+      "canonical_fixture_id": "0c5f8d85-1afc-5e08-9dbf-0a9b7dc303c2",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:d45bb3975c42113cd3dca761951b9a7b416bf083412cc9c078110e3c980fb883",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "457fb406-6c7a-401f-ad60-9074001514ff",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:49a6d4055181d00b6ed9",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d45bb3975c42113cd3dca761951b9a7b416bf083412cc9c078110e3c980fb883"
+    },
+    {
+      "away_canonical_team_id": "399e1241-75f3-453b-9b30-d2a48f2e1bea",
+      "canonical_fixture_id": "0f3360a0-15c8-5b42-b4fb-d5e0dd32a9c1",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:9e0ffa52389ace38d81e915b75af1cbfcd3fe79e5a924cf7c05f43dd0e6e4ece",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "5e3fa7d3-52f9-4444-b47b-54cc9333baa7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:1e4b547d870890788252",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "9e0ffa52389ace38d81e915b75af1cbfcd3fe79e5a924cf7c05f43dd0e6e4ece"
+    },
+    {
+      "away_canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
+      "canonical_fixture_id": "11a44568-b6f4-5c85-83cb-d854d64625bb",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:01d0250466e9432c4c2aed1e8fac3c1da06c2ab49375623bf88bd05ac3cba87c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "31c7718d-45ad-4d93-b312-e5629727afcc",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:fbf542a76bc84c4cd1d4",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "01d0250466e9432c4c2aed1e8fac3c1da06c2ab49375623bf88bd05ac3cba87c"
+    },
+    {
+      "away_canonical_team_id": "07e2da74-ec1b-4fd6-a798-9bf68b8d56d3",
+      "canonical_fixture_id": "144b76f2-80e9-58ab-b5cb-dc055e430292",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:00e99b498c5526e4a271fb7c9101bee93dfe067aa31f42059f6b406a3a863e17",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "45643355-cc06-4f2e-9aa0-ce7d7cdbc8d2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:11cc6673ddf829721a7a",
+      "source_id": "api-ninjas",
+      "source_record_hash": "00e99b498c5526e4a271fb7c9101bee93dfe067aa31f42059f6b406a3a863e17"
+    },
+    {
+      "away_canonical_team_id": "79f5db19-afe2-4c0e-9460-cbebe63b7e83",
+      "canonical_fixture_id": "1618a954-839e-5229-bc08-6f880c3dbf06",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:9eef25af2c47e1fc1fcbfc3e4a7b06211f82152d5e44f3b9e8e4146a9b84aa78",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:5a845b79c9bd2a6bdc03",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "9eef25af2c47e1fc1fcbfc3e4a7b06211f82152d5e44f3b9e8e4146a9b84aa78"
+    },
+    {
+      "away_canonical_team_id": "046c6f93-9f0c-431a-9036-bdc3f8a15ece",
+      "canonical_fixture_id": "19a56b22-f308-585d-b5be-8a14ccb559b1",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:7c84b3a8755f78196927a1403e8288fc6c02227fdec1fa15e3fdffc5e5177435",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9c85f7e5-719d-40ee-a97f-fedf9886aaaa",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:4ba80aae4617a4811db5",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "7c84b3a8755f78196927a1403e8288fc6c02227fdec1fa15e3fdffc5e5177435"
+    },
+    {
+      "away_canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "canonical_fixture_id": "1ac6afb1-672d-5cab-bbdd-b49518fefbcc",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:a362406b96d1b61b32f117d7d7ecf220fff9d9b7e2001887896a3b86a0df6315",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:099f0aecfee1796caf71",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "a362406b96d1b61b32f117d7d7ecf220fff9d9b7e2001887896a3b86a0df6315"
+    },
+    {
+      "away_canonical_team_id": "fb96bdc3-2801-452e-82a6-b8f21da05c01",
+      "canonical_fixture_id": "1f601aaf-70f6-5d66-996b-c3dc403fdc39",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:a051d3b2cd0d826f1c7e8e4a5040e8b3b9266a85ae11b12c93b21e19cccb3a73",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "2760d99a-183a-43b3-85db-7eaba6c1eaf3",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:ddcac6c2f6ef8baba057",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "a051d3b2cd0d826f1c7e8e4a5040e8b3b9266a85ae11b12c93b21e19cccb3a73"
+    },
+    {
+      "away_canonical_team_id": "81bef8f6-d6c6-4ac6-afc4-c6f88b233558",
+      "canonical_fixture_id": "2292fccb-c37d-5306-b886-b225529969a1",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:693d658deeae7f116046bf4fec3cee6e6b7e6a1f727da719c4e5a2c9fb768278",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "58d7b002-1167-4d71-9287-454ce0d8357e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:2edc82e5b79033c71ef9",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "693d658deeae7f116046bf4fec3cee6e6b7e6a1f727da719c4e5a2c9fb768278"
+    },
+    {
+      "away_canonical_team_id": "92ec1dd3-6ff4-42bd-a835-25cc3332018d",
+      "canonical_fixture_id": "23ef0ac8-82d9-5d4f-87d2-aba50185f40b",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:d0e144a099bab53c6af6d6314695c5d69006b0ceb6f940582bea3dff52586ee4",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "60493fff-0bc0-4849-9f1f-29d82dd4eba7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:cdb2b18bc12d65d70b16",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d0e144a099bab53c6af6d6314695c5d69006b0ceb6f940582bea3dff52586ee4"
+    },
+    {
+      "away_canonical_team_id": "4a39c50f-51d5-4389-8cb9-d406cdcf7a42",
+      "canonical_fixture_id": "244afdd5-601f-536d-b522-414bf07c281f",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:4186abc59c3366eed2305617f9f2ec3ded0bd90a9d34b70e55e111bc7ed940ec",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d319a6f2-d5d2-424f-a3d5-e5770571b1e4",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:193feb9f8e03de3a0806",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "4186abc59c3366eed2305617f9f2ec3ded0bd90a9d34b70e55e111bc7ed940ec"
+    },
+    {
+      "away_canonical_team_id": "215b7b0e-513a-5743-ba89-7bd7afb0b277",
+      "canonical_fixture_id": "272a093d-0094-5e63-8598-8b7ee7dd61f1",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:6928f534235366fc703760404877ac459e02611129adf3f1f9d2981fa657c23f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "02c2a3e3-eafa-5187-a90b-a26d45199d04",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:8bc4b753db1e00ff41d3",
+      "source_id": "api-ninjas",
+      "source_record_hash": "6928f534235366fc703760404877ac459e02611129adf3f1f9d2981fa657c23f"
+    },
+    {
+      "away_canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
+      "canonical_fixture_id": "273d4863-4835-5a41-8f45-cd7aea023623",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:487f77075e6f6457d09da85a039d9852cd59c6ca56a76e70b807a0287b099bbd",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "75aa65b6-1ed1-4091-9efe-7c259de83675",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:8404d870befbcfa2508f",
+      "source_id": "api-ninjas",
+      "source_record_hash": "487f77075e6f6457d09da85a039d9852cd59c6ca56a76e70b807a0287b099bbd"
+    },
+    {
+      "away_canonical_team_id": "876bdddb-9d9a-5bc3-9664-25c3ca156c4c",
+      "canonical_fixture_id": "27632532-8938-50ae-9c35-58e9b4e08504",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:6ab3d21cc9c2df52facfbbfcc7679b6186a698ef740ba8f9fb1ac2143f05a8db",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d15f68a8-f9b7-5622-907d-bb01b4e6aedd",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:25de606481f336b1a42e",
+      "source_id": "goal-api",
+      "source_record_hash": "6ab3d21cc9c2df52facfbbfcc7679b6186a698ef740ba8f9fb1ac2143f05a8db"
+    },
+    {
+      "away_canonical_team_id": "3f14047d-3694-53e5-a395-3f555adf211f",
+      "canonical_fixture_id": "2df786a8-4123-51df-86e9-2b0fb7f46fd2",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:303cb7560f17b527128a817667341318932506e1881f1154d0e2c9cb2d9ae352",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "58162da8-b421-598f-be36-72e607ee9b43",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:7c14e2388f95842ed696",
+      "source_id": "goal-api",
+      "source_record_hash": "303cb7560f17b527128a817667341318932506e1881f1154d0e2c9cb2d9ae352"
+    },
+    {
+      "away_canonical_team_id": "a1252ff8-a91e-4ed1-a11d-3ecaa8233a03",
+      "canonical_fixture_id": "2e3b7ac8-973f-5cd7-97a8-66d7fa5ccfa0",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:6e77515d71220dbdb6cd26226228e89939c4cae99b3dfd7ea50417a9e912e4f9",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:c64ca611066db4b9956a",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "6e77515d71220dbdb6cd26226228e89939c4cae99b3dfd7ea50417a9e912e4f9"
+    },
+    {
+      "away_canonical_team_id": "566b891a-ed45-4f73-8ae7-6664c83a86f8",
+      "canonical_fixture_id": "2e741e71-be50-5248-9d20-086368f95ff7",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:23d71adeda2cd4bcd22fae77e3894f5a8d0f90f2d7bb489f276591afd83da13f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "2ba2e813-a10b-4dc2-b55c-661f477a4706",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:d74073fd17e85f081264",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "23d71adeda2cd4bcd22fae77e3894f5a8d0f90f2d7bb489f276591afd83da13f"
+    },
+    {
+      "away_canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
+      "canonical_fixture_id": "2f85688b-a788-50ba-bb28-9791bd92f7e3",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:d66aade136f6a7989d9aaf6a98b6f5af95240823703c9ba509fde4acc6354183",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:3b92ffbd83acb2f23e2c",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d66aade136f6a7989d9aaf6a98b6f5af95240823703c9ba509fde4acc6354183"
+    },
+    {
+      "away_canonical_team_id": "16e7464e-15ef-43e7-97e4-36cee45b8097",
+      "canonical_fixture_id": "2fac53b8-6ce1-544a-8ec0-cd30d68a0e72",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:754873811c8baec89aad7ee2b9b10772566e17320cab92619b9b8fb4f296c774",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d65f016a-fd6e-47df-9955-2620fdab1036",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:ed6db7c0c25ecf5a7adf",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "754873811c8baec89aad7ee2b9b10772566e17320cab92619b9b8fb4f296c774"
+    },
+    {
+      "away_canonical_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+      "canonical_fixture_id": "330c375d-cfb7-5afd-b934-1c2b3b840810",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:49ae414ca6529ba6be7f14277fa7fb3e4fdb8fa0a775385741594a9277e407a5",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:081c75a9309bde83c71a",
+      "source_id": "lega-b-official",
+      "source_record_hash": "49ae414ca6529ba6be7f14277fa7fb3e4fdb8fa0a775385741594a9277e407a5"
+    },
+    {
+      "away_canonical_team_id": "e0987347-d708-55d0-86af-874ebcdc453f",
+      "canonical_fixture_id": "33139364-7a6e-5bb7-94b8-24be645ce7d8",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:0a3f5a81b51f67b09cfd521a16c419d6c4e3c05b1135999dd6870716c07ff685",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "0d359757-f13d-5193-8f04-3bd8e775a55f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:e6f2795245779e24408a",
+      "source_id": "goal-api",
+      "source_record_hash": "0a3f5a81b51f67b09cfd521a16c419d6c4e3c05b1135999dd6870716c07ff685"
+    },
+    {
+      "away_canonical_team_id": "d4bf36a2-a99f-4e53-b91e-c795926bc930",
+      "canonical_fixture_id": "35332cee-ad27-56d4-96aa-29474ee55485",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:12cbdf5b9b9ed9f2a8198641537753ff3cd0680c23e35d9c092ee146d49cb6fb",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "51965cb9-2311-4f32-9cbd-7b9b7a4c7d2c",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:64d46d699c37288d2a3b",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "12cbdf5b9b9ed9f2a8198641537753ff3cd0680c23e35d9c092ee146d49cb6fb"
+    },
+    {
+      "away_canonical_team_id": "5b45ca23-166c-4227-a202-6bc5b3d8ba7d",
+      "canonical_fixture_id": "355e033d-2968-5e9e-b77d-15fb9a1ac844",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvrh007vrx0664phtxs5&limit=100&offset=0",
+        "source-row-sha256:c4881e0537bb9bf39e64c80f20b6bb59151f6be3002b52ead0c36c317b25f766",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "64f6a05f-227d-44b0-9572-73cf9b78e630",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "goal-api:fixture:fc07b474fe8e5da461c9",
+      "source_id": "goal-api",
+      "source_record_hash": "c4881e0537bb9bf39e64c80f20b6bb59151f6be3002b52ead0c36c317b25f766"
+    },
+    {
+      "away_canonical_team_id": "019214b7-8f04-406a-8348-442d89df3f2c",
+      "canonical_fixture_id": "37de85f9-734b-53b1-8d98-0d5658d7afc5",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:176db667948940eadc6db7918566ff8b4cc10282f838ada54c3eb34a95ede604",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:533688a1494f5307fe1a",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "176db667948940eadc6db7918566ff8b4cc10282f838ada54c3eb34a95ede604"
+    },
+    {
+      "away_canonical_team_id": "0ec11fd6-7c08-4b82-af1a-5a783ad3f982",
+      "canonical_fixture_id": "3905a239-e9c5-5eda-b9de-aabcca4d55d9",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:8c1f43772dd27aff9370cab349ee5084d17ab8e07fb0bbf178d7ee62d3b030df",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "df223ee9-fa1d-47fa-a76c-ccff68fc1478",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:ba68a5df5dc33be72642",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "8c1f43772dd27aff9370cab349ee5084d17ab8e07fb0bbf178d7ee62d3b030df"
+    },
+    {
+      "away_canonical_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+      "canonical_fixture_id": "3a39050a-77ab-5f02-933a-97954ae5f4dc",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:8f2423554a50a391bd779262f13b1c4e7c73ca7a9d382f95e8bdae7092c7fcd8",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:6334935cc33a51c5ec99",
+      "source_id": "lega-b-official",
+      "source_record_hash": "8f2423554a50a391bd779262f13b1c4e7c73ca7a9d382f95e8bdae7092c7fcd8"
+    },
+    {
+      "away_canonical_team_id": "20d8c7eb-1f61-552d-a62b-1bebe478c857",
+      "canonical_fixture_id": "3b3e9c84-75f5-539b-be48-031270c95155",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:afc0741de202d3d6027c7507eb9e32512dcb6117b2c3fb139f6bcf3991486e7a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "5aa51c77-af4e-534d-9e4e-c7817093221e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:569e6ae0d3e90937650b",
+      "source_id": "goal-api",
+      "source_record_hash": "afc0741de202d3d6027c7507eb9e32512dcb6117b2c3fb139f6bcf3991486e7a"
+    },
+    {
+      "away_canonical_team_id": "dee6f351-3066-54ae-bfc6-7130c4f04b1e",
+      "canonical_fixture_id": "3ba041e3-8296-5c3d-8cfc-a105da93bb84",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:97dea4d8f83033d2a1ee1b2683716af67e1cae51d3b7905f1c8e086f62ca916c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9eebe71b-08a7-5cea-a431-7f39722e37a8",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:a364789590157f359e49",
+      "source_id": "api-ninjas",
+      "source_record_hash": "97dea4d8f83033d2a1ee1b2683716af67e1cae51d3b7905f1c8e086f62ca916c"
+    },
+    {
+      "away_canonical_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+      "canonical_fixture_id": "3bf6628c-5cda-5fc5-9994-b1582ee7030f",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:9522256a8e79d184112cde486068266e8d731b9e84d37134260fe98ecb5272f8",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:77c7bf4751c2d273f5fd",
+      "source_id": "lega-b-official",
+      "source_record_hash": "9522256a8e79d184112cde486068266e8d731b9e84d37134260fe98ecb5272f8"
+    },
+    {
+      "away_canonical_team_id": "b7359f7e-5911-5cff-bbd1-a0fef044c4a1",
+      "canonical_fixture_id": "40f4a049-61ac-5b6a-9998-d548d97c9822",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:10388c0dd27cdd3a37f85d1fa5c46778ca8b3e45a1bbd1bc4f086f9646c6744f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ceace55d-deb1-51fc-ae24-5495e26708ef",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:81fcfcbdf50b752bd729",
+      "source_id": "goal-api",
+      "source_record_hash": "10388c0dd27cdd3a37f85d1fa5c46778ca8b3e45a1bbd1bc4f086f9646c6744f"
+    },
+    {
+      "away_canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
+      "canonical_fixture_id": "423b9663-9b18-5b30-82b8-2284c7c99a1a",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:441c392a491ff52616ec48057170049bde5e4ebfb96ee4e87e187678033a5f73",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "e8053050-f287-4729-8842-067c35d2d4e2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:80014d48fbab34f59281",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "441c392a491ff52616ec48057170049bde5e4ebfb96ee4e87e187678033a5f73"
+    },
+    {
+      "away_canonical_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+      "canonical_fixture_id": "439db1de-89ff-557b-af0c-c1d7bb0b31da",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:fecaad2d4cbdc0692e7dc2128475f7c55da821821335ed8faab73c75214f982f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "07327a96-040c-5c78-b86a-d5dc310f0d29",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:c290383779c1468a3d53",
+      "source_id": "lega-b-official",
+      "source_record_hash": "fecaad2d4cbdc0692e7dc2128475f7c55da821821335ed8faab73c75214f982f"
+    },
+    {
+      "away_canonical_team_id": "ddc8886e-7d4c-40d4-b373-83f395214a33",
+      "canonical_fixture_id": "43f5cd71-2f3b-5e8a-b8ff-66e9fa582934",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:a75ff88594f8a251071d5608f9756f21b3e08622f1ebd558c17e28b243fbd843",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d109cf69-a508-4fbf-8a28-1b034445c795",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:5567db78e7d117f6931c",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "a75ff88594f8a251071d5608f9756f21b3e08622f1ebd558c17e28b243fbd843"
+    },
+    {
+      "away_canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
+      "canonical_fixture_id": "4603ae60-e603-5c44-bf7c-009a1b623567",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:851fcf98d95996cfdef363d51c505142861fb4f1470d49ac602be64d278df3d3",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "224f45fc-eecb-4671-92b4-6847ddda1415",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:776ca3b911625ed1a97d",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "851fcf98d95996cfdef363d51c505142861fb4f1470d49ac602be64d278df3d3"
+    },
+    {
+      "away_canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
+      "canonical_fixture_id": "4891f3f3-7abf-5854-9610-a2f8c3014ff9",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-19?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:24451b9ffada897aba36380a5cdacb5af055b6dc04e4ace6940ab33776aae443",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "75aa65b6-1ed1-4091-9efe-7c259de83675",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:e3d187d4b7119b4b3d5a",
+      "source_id": "goal-api",
+      "source_record_hash": "24451b9ffada897aba36380a5cdacb5af055b6dc04e4ace6940ab33776aae443"
+    },
+    {
+      "away_canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
+      "canonical_fixture_id": "4c94dcaf-3e20-56bd-be35-8c0ee7483be3",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:6c5d8f5ee340cf6f32fe217e03fb454f2f89f73992d7468f30aa13eb305dd55f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "da333628-6316-4294-81fe-574be50207fd",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:d93b372fc02c2c63c141",
+      "source_id": "api-ninjas",
+      "source_record_hash": "6c5d8f5ee340cf6f32fe217e03fb454f2f89f73992d7468f30aa13eb305dd55f"
+    },
+    {
+      "away_canonical_team_id": "d10a685e-481b-47f6-a9b7-4f85fc105dc6",
+      "canonical_fixture_id": "4d8c722e-b272-5501-8c6f-22610caaa20c",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:80668bb92670d5e53ac2ff5ceb6dd2ee58e873832b79437b20227a27cccf9cbb",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "6ad026e4-ca68-47df-ae59-d67c7e7cf918",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:6aa1d9fa036d679e12fc",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "80668bb92670d5e53ac2ff5ceb6dd2ee58e873832b79437b20227a27cccf9cbb"
+    },
+    {
+      "away_canonical_team_id": "c2273927-1762-4af5-8039-21c045c80971",
+      "canonical_fixture_id": "4fec0a14-46ec-5801-804d-38058806b46f",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:d0a2ca316289fa34696215b899fc16bfcd74b4b041a8480cd3e00cc64f12152b",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "03ebe807-d49c-46a7-8aef-7dcc7a36b1ee",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:cf54d558033926493963",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d0a2ca316289fa34696215b899fc16bfcd74b4b041a8480cd3e00cc64f12152b"
+    },
+    {
+      "away_canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
+      "canonical_fixture_id": "50614e1a-cecd-5005-aefd-418e04a4ffbc",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:92e2a0857ab77754e1e627d509510ca0e621d0b99fa4d5b292c0468cc61eb057",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "5978881f-513f-475f-a404-14d900cbff6c",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:eeae56d9db1a036a6450",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "92e2a0857ab77754e1e627d509510ca0e621d0b99fa4d5b292c0468cc61eb057"
+    },
+    {
+      "away_canonical_team_id": "33616e2c-bf3a-41d2-af0a-d10af38a701a",
+      "canonical_fixture_id": "50e98e55-1406-56ed-b398-eb4a30532eec",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:4bb43c290de15e0f1b15bdb3d1bd7a3a8c519bafdf70d167bf4b9767c119ae39",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "50c0b605-6f9d-41ac-8d51-f1029eaafbbb",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:a0786f553282967f5aa0",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "4bb43c290de15e0f1b15bdb3d1bd7a3a8c519bafdf70d167bf4b9767c119ae39"
+    },
+    {
+      "away_canonical_team_id": "1050639f-0341-5ba5-8a81-e946d71a902d",
+      "canonical_fixture_id": "54233b95-e6a0-565a-a5ea-c60af2179c46",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:b557e0a0a5a779a69c4315457bf94aed273ab337b8c1113fc0e11cf5527017fa",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "404d63ac-a983-593c-a877-b63b1da1aabb",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:bd4a780c06c6008ff36c",
+      "source_id": "goal-api",
+      "source_record_hash": "b557e0a0a5a779a69c4315457bf94aed273ab337b8c1113fc0e11cf5527017fa"
+    },
+    {
+      "away_canonical_team_id": "2289576d-4fec-4f75-99e6-dbb0aad6672a",
+      "canonical_fixture_id": "56649e6e-3f2d-5edb-a0d4-e7a0ce909448",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:275a023c3bc3927cdf933b2c01b6180d37b70cffab3c905c80624fb52f73dab1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "75aa65b6-1ed1-4091-9efe-7c259de83675",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:0d95bdae3c30a7a22506",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "275a023c3bc3927cdf933b2c01b6180d37b70cffab3c905c80624fb52f73dab1"
+    },
+    {
+      "away_canonical_team_id": "d9d61d47-5e84-5906-bbcb-78e9f179e9c7",
+      "canonical_fixture_id": "569ca20a-abfe-53de-8a11-199fe052e9bf",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:77b8f709df9f9499069794c6597fed6c9ccac0e76d137dc0ab8cd05ed28e5f5a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3f14047d-3694-53e5-a395-3f555adf211f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:d8b3a60076d1470bca0c",
+      "source_id": "api-ninjas",
+      "source_record_hash": "77b8f709df9f9499069794c6597fed6c9ccac0e76d137dc0ab8cd05ed28e5f5a"
+    },
+    {
+      "away_canonical_team_id": "d3b3a36c-65fa-5ccb-a582-e36afc0d19f3",
+      "canonical_fixture_id": "578e7fb1-51b6-580a-8722-af43ff361630",
+      "competition_id": "de-2-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvgm0001rx060h6ivt4p&limit=100&offset=0",
+        "source-row-sha256:c4b88a9da10adbd2566bf192dd1238f5528f66a2abe9e058bca78694386cacb2",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f493b279-d220-4863-a020-07bcd6e659f5",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-2-bundesliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:9265c968bfb1059afc4c",
+      "source_id": "goal-api",
+      "source_record_hash": "c4b88a9da10adbd2566bf192dd1238f5528f66a2abe9e058bca78694386cacb2"
+    },
+    {
+      "away_canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+      "canonical_fixture_id": "58cd06ba-bfa8-53f0-ad5f-7faaabd678b0",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:4de73abab11610695740a3d28ebc3d495c8b75de8f46856525c15550d31ff0cd",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:b675d06882185c770801",
+      "source_id": "api-ninjas",
+      "source_record_hash": "4de73abab11610695740a3d28ebc3d495c8b75de8f46856525c15550d31ff0cd"
+    },
+    {
+      "away_canonical_team_id": "d56d2238-e355-4b23-8546-78853778f53e",
+      "canonical_fixture_id": "5ec818ac-6dda-509a-bb75-067509d3f5d5",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:c8089e8e150bdf66f5e73a2ea6c4bed43561c309b0668a2ce0b7d035aa789446",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9561eaf6-1876-40e9-9f5f-0f74718673d7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:cf68cd5131a41fa07aa8",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "c8089e8e150bdf66f5e73a2ea6c4bed43561c309b0668a2ce0b7d035aa789446"
+    },
+    {
+      "away_canonical_team_id": "e1616fb6-6088-5c13-b46c-d80ae7c847da",
+      "canonical_fixture_id": "5f1c489a-98c3-5dc2-8ff6-cf8d6ccea0cd",
+      "competition_id": "de-2-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-19?leagueId=cmr77dvgm0001rx060h6ivt4p&limit=100&offset=0",
+        "source-row-sha256:83a4f44ec953277b01c2251d0609f8a9d6132add05ec487895ac9bcc0a5ffc14",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1f88eef9-9928-4bfe-8ed9-5eabd945b84f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-2-bundesliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:f4a5cc2e4b02c77b3898",
+      "source_id": "goal-api",
+      "source_record_hash": "83a4f44ec953277b01c2251d0609f8a9d6132add05ec487895ac9bcc0a5ffc14"
+    },
+    {
+      "away_canonical_team_id": "92ec1dd3-6ff4-42bd-a835-25cc3332018d",
+      "canonical_fixture_id": "61bc9ded-a546-50b8-801d-c42311c72c28",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-22?leagueId=cmr77dvun00adrx06xz20yfxe&limit=100&offset=0",
+        "source-row-sha256:b027e502affbfb660e67d9c236e3ad3c84ddc9e6614ab849be0281147d12de97",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f3819f6a-a685-5e15-a8af-be8f41e76ac0",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "goal-api:fixture:4987ba3983027efe1d81",
+      "source_id": "goal-api",
+      "source_record_hash": "b027e502affbfb660e67d9c236e3ad3c84ddc9e6614ab849be0281147d12de97"
+    },
+    {
+      "away_canonical_team_id": "07e2da74-ec1b-4fd6-a798-9bf68b8d56d3",
+      "canonical_fixture_id": "6284b200-2ee3-5d0a-bc2f-d2cc5353f6bd",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:9674064cf570c1a412b4e95459a124d48778c2e1e301723f6aad052776a6f2dc",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "45643355-cc06-4f2e-9aa0-ce7d7cdbc8d2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:364c84e4d38efecbfd33",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "9674064cf570c1a412b4e95459a124d48778c2e1e301723f6aad052776a6f2dc"
+    },
+    {
+      "away_canonical_team_id": "3cce2a9e-632d-52bf-804b-d1aa09352ac2",
+      "canonical_fixture_id": "62986f61-40b7-54b6-b016-18b235fb559d",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:993bd6f568aaa24ca2d3c1d8f30567c13b83dfbf2f51e670ec0a35778a2c8553",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1050639f-0341-5ba5-8a81-e946d71a902d",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:c2155206ae383dcbb047",
+      "source_id": "goal-api",
+      "source_record_hash": "993bd6f568aaa24ca2d3c1d8f30567c13b83dfbf2f51e670ec0a35778a2c8553"
+    },
+    {
+      "away_canonical_team_id": "da1a9199-24d8-5501-97f0-473f68d4d3f8",
+      "canonical_fixture_id": "63481d6d-7370-5d23-931d-21c354b07c9e",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:fd6c3bccd252038d859b569d556598356e4b7215c3c6a985a5819793b7f61b8f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "71620f17-f52e-5651-ba3a-3846488c66b3",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:0e795bc0a607e7e935b4",
+      "source_id": "api-ninjas",
+      "source_record_hash": "fd6c3bccd252038d859b569d556598356e4b7215c3c6a985a5819793b7f61b8f"
+    },
+    {
+      "away_canonical_team_id": "9c85f7e5-719d-40ee-a97f-fedf9886aaaa",
+      "canonical_fixture_id": "63d8b331-875c-5c08-9935-1ebbb3a7cecd",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:f12e59a120419fed6e71b0006e2763c58c275d337f3398c93e4c059478b12d7a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:765680c4f88925aa9b2d",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f12e59a120419fed6e71b0006e2763c58c275d337f3398c93e4c059478b12d7a"
+    },
+    {
+      "away_canonical_team_id": "7378b76c-0d65-4793-b75a-0758da540ccf",
+      "canonical_fixture_id": "63f4c713-5cdd-599f-b803-9db16ffff432",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:e43a04561469fe46c3075d34886c130d2c0ddfb0eca70d7b6c82790069061e10",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "c36313fc-b02a-48a7-bf92-3c0c9ae60dec",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:085086ceb89d0c340810",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "e43a04561469fe46c3075d34886c130d2c0ddfb0eca70d7b6c82790069061e10"
+    },
+    {
+      "away_canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
+      "canonical_fixture_id": "6442bcdc-392c-5e3f-9d46-8b003d716a08",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:359226bffb29f44ebbc25ef179ffb333654088ffa25e6d097489a06de2ca9da8",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "7378b76c-0d65-4793-b75a-0758da540ccf",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:aafd9a0aea76ef213adc",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "359226bffb29f44ebbc25ef179ffb333654088ffa25e6d097489a06de2ca9da8"
+    },
+    {
+      "away_canonical_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+      "canonical_fixture_id": "66032edf-8b7d-5ba8-8b17-619c85c8d43a",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:27469ab38af391074523dcd0f1a8b3151a8696b721ae220746817c5d25592545",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "07327a96-040c-5c78-b86a-d5dc310f0d29",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:21624f867816b097eb3a",
+      "source_id": "api-ninjas",
+      "source_record_hash": "27469ab38af391074523dcd0f1a8b3151a8696b721ae220746817c5d25592545"
+    },
+    {
+      "away_canonical_team_id": "38100433-c7f3-47e5-947b-b58eda7bff81",
+      "canonical_fixture_id": "667500de-c020-5400-acf5-3556e21a7392",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:b8456622a7f5e76ed864c9ef5d4285379e308078848d85079849dc2a907f154d",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:1bc79d0c6c0f2658585c",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "b8456622a7f5e76ed864c9ef5d4285379e308078848d85079849dc2a907f154d"
+    },
+    {
+      "away_canonical_team_id": "16e7464e-15ef-43e7-97e4-36cee45b8097",
+      "canonical_fixture_id": "66764d0d-4461-537c-97a0-be12f2c707af",
+      "competition_id": "esp-la-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:8fa7e9bc05816640e52741ba842e49aae8d51ff6419f3736acacbdc86544906a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d65f016a-fd6e-47df-9955-2620fdab1036",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-la-liga:2026-27",
+      "source_fixture_id": "goal-api:fixture:d052840ba6c097299767",
+      "source_id": "goal-api",
+      "source_record_hash": "8fa7e9bc05816640e52741ba842e49aae8d51ff6419f3736acacbdc86544906a"
+    },
+    {
+      "away_canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "canonical_fixture_id": "6a02ff5a-6203-583b-b591-b882dbbd08e8",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dvkr005nrx06lp7rvp49&limit=100&offset=0",
+        "source-row-sha256:8c9c1cad39702500ddc2742066d8660a40ad0f9acccb5642067056f87fb694bd",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:79b18b8b69aa0fef18cf",
+      "source_id": "goal-api",
+      "source_record_hash": "8c9c1cad39702500ddc2742066d8660a40ad0f9acccb5642067056f87fb694bd"
+    },
+    {
+      "away_canonical_team_id": "80c796d8-41cd-428c-b8bd-cfa9b7797101",
+      "canonical_fixture_id": "6cab4d3a-9a3e-5245-940d-1aefc76f3f05",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:f5bcdc8e0a6fb4c4e511765e598d427d21be21f1bc1de8746460051553d4d946",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f2a24c26-4160-4310-8b8e-ef7843ffe97d",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:fa9796f46a7b3b4a5f5b",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f5bcdc8e0a6fb4c4e511765e598d427d21be21f1bc1de8746460051553d4d946"
+    },
+    {
+      "away_canonical_team_id": "10e62333-810b-4d9f-aa79-32e849d8aa77",
+      "canonical_fixture_id": "6d5dcb14-3490-5aae-b208-2e45687d0284",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:1a9627940fcb92bb35d37b6a8aa48b714fc83a0c81fcd89a76a09a55679a8355",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3a33d2fe-5bd6-45f3-9b93-736e2f3912ad",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:58221cb162cf3b12a991",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "1a9627940fcb92bb35d37b6a8aa48b714fc83a0c81fcd89a76a09a55679a8355"
+    },
+    {
+      "away_canonical_team_id": "a882d16d-3a5d-4b19-b005-185ddaa41b72",
+      "canonical_fixture_id": "7054627e-8232-57a0-87ff-941a0e524255",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:4e0229bfe9c526578fdea96f3f788de9654b599e1f53f5e039f2e487bc7b461e",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:8980afb167b7ded748da",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "4e0229bfe9c526578fdea96f3f788de9654b599e1f53f5e039f2e487bc7b461e"
+    },
+    {
+      "away_canonical_team_id": "375866db-1985-4698-8112-d0c5c3eabd5c",
+      "canonical_fixture_id": "7186a951-b8ff-58c0-a1a1-8dafddbf920e",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:a4737e74e364aa46f67c7c9f298f231ea38db5ab21ad54814a9e3327b9735fb2",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "4e5fff92-ad4c-4915-8500-c42e8fee6be8",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:20c194fb8c6197bc8471",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "a4737e74e364aa46f67c7c9f298f231ea38db5ab21ad54814a9e3327b9735fb2"
+    },
+    {
+      "away_canonical_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+      "canonical_fixture_id": "71cf11ef-d8e7-5cc0-bc82-30eb29bad0a4",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:6599357ea36f43f7d2ed88ecb05796edc809492253bea1e89858963e200d7ebd",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:79a2e0071568a2694adf",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "6599357ea36f43f7d2ed88ecb05796edc809492253bea1e89858963e200d7ebd"
+    },
+    {
+      "away_canonical_team_id": "05d4fa15-0277-5b57-9a84-97094025f409",
+      "canonical_fixture_id": "72057272-241c-55e6-b4c6-66eb9b4bf833",
+      "competition_id": "saudi-pro-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvw600b9rx06euixf818&limit=100&offset=0",
+        "source-row-sha256:79e2838ebc383c83f9ec71b785da7578f509c051112ec718811043598de2740e",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a1de6b97-4866-5f18-9f6e-abad4176ce5b",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "saudi-pro-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:f23f19f8d91dc59e8ba8",
+      "source_id": "goal-api",
+      "source_record_hash": "79e2838ebc383c83f9ec71b785da7578f509c051112ec718811043598de2740e"
+    },
+    {
+      "away_canonical_team_id": "029991b2-ee3f-43fb-be9c-543e5af35f99",
+      "canonical_fixture_id": "73ddee69-a265-5ed6-89cd-62c990b66fd7",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:ec30c65aae63e548a5e4772bc71a5c7271085c0f67ed20701390f4a24d568778",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "da333628-6316-4294-81fe-574be50207fd",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:e1e4b635caa8a40a5518",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "ec30c65aae63e548a5e4772bc71a5c7271085c0f67ed20701390f4a24d568778"
+    },
+    {
+      "away_canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+      "canonical_fixture_id": "74bea33f-eed2-5d28-822f-c9ab49203507",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dvkr005nrx06lp7rvp49&limit=100&offset=0",
+        "source-row-sha256:05f21fa074e4cd4980902b0a3f574dc1547bc06112ef8972c2f5b6848c71f1ff",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:bcbecf2555ec8fd129bf",
+      "source_id": "goal-api",
+      "source_record_hash": "05f21fa074e4cd4980902b0a3f574dc1547bc06112ef8972c2f5b6848c71f1ff"
+    },
+    {
+      "away_canonical_team_id": "43a06adc-ce8a-4da3-9e71-def40e356e47",
+      "canonical_fixture_id": "78e0a754-1c3d-5ba7-9e2c-9a1e99fbfc0b",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:99bad860b370697d72f191d6f1e7c35cf694f911d5fa7127fca1e6fc32ef6c10",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d3a948b5-085d-4cd6-b0f1-f434f960744f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:b351dc0baf8a82a09465",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "99bad860b370697d72f191d6f1e7c35cf694f911d5fa7127fca1e6fc32ef6c10"
+    },
+    {
+      "away_canonical_team_id": "d036dbcd-6587-52fe-bf93-4e30dcf9eeca",
+      "canonical_fixture_id": "7e27ab60-20fd-5a9f-9359-de807f50787f",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:5b7aa07c1f36f751267e683ccc2c9878b8c5b747bab228c2e7e9821b44a1304d",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a0b8c99b-fde9-53b1-ab72-4bba0fe7094e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:7a273e8bb49394a01e64",
+      "source_id": "api-ninjas",
+      "source_record_hash": "5b7aa07c1f36f751267e683ccc2c9878b8c5b747bab228c2e7e9821b44a1304d"
+    },
+    {
+      "away_canonical_team_id": "096ef950-f263-55b4-9521-fcc6de7ed5f3",
+      "canonical_fixture_id": "7f855ee7-b33f-51c8-a3ce-e4604ca7147b",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-19?leagueId=cmr77dw0q00eprx06rqew3m48&limit=100&offset=0",
+        "source-row-sha256:bc5977d14c86497121d5d367d7af2f3ac8c8b8e0bbfadfd9372bd4a638d23cf1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d6608bf9-b9bc-5ee0-b956-d2c6877fc13e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "goal-api:fixture:b5a39ce73d19668572e7",
+      "source_id": "goal-api",
+      "source_record_hash": "bc5977d14c86497121d5d367d7af2f3ac8c8b8e0bbfadfd9372bd4a638d23cf1"
+    },
+    {
+      "away_canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
+      "canonical_fixture_id": "7ffae2fe-e1bf-5e53-a959-6d80b3d1df22",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:1faf5afd0ac226815f39bd413e3d493fe65d9483041686f61ecaff795a5dc072",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d10a685e-481b-47f6-a9b7-4f85fc105dc6",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:32f5656157625111f1a0",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "1faf5afd0ac226815f39bd413e3d493fe65d9483041686f61ecaff795a5dc072"
+    },
+    {
+      "away_canonical_team_id": "39dbf8e0-c443-4609-8a52-1c268fb8bf7e",
+      "canonical_fixture_id": "812571e1-5b4f-5ff1-ae67-6066dc96549b",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:b8bb8a74cb295b9f6c13a095f9a1af86211c96f0ff80dfb89f4dba232d3f871c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "b6bc01a4-37d4-427c-9dae-a4d38a4c1a1f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:aeaa6d57f602888a9b59",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "b8bb8a74cb295b9f6c13a095f9a1af86211c96f0ff80dfb89f4dba232d3f871c"
+    },
+    {
+      "away_canonical_team_id": "22f4277f-2141-55fc-83e3-08a7db295deb",
+      "canonical_fixture_id": "82098c85-9925-549a-9c45-abbbbef0a03b",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvun00adrx06xz20yfxe&limit=100&offset=0",
+        "source-row-sha256:6274863853922501225f3037971c51515376110546b02a807d11aee1f4463ae0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "decab027-6c13-41a7-a9ee-13919895bee5",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "goal-api:fixture:256edc147e2cd00e3e2d",
+      "source_id": "goal-api",
+      "source_record_hash": "6274863853922501225f3037971c51515376110546b02a807d11aee1f4463ae0"
+    },
+    {
+      "away_canonical_team_id": "68423afe-0b13-4e8f-aabe-09fc382ba7ae",
+      "canonical_fixture_id": "8385b4a4-2c45-516e-89c6-bede4783187a",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:cc53a6fd53603ee7d1d57db322b8478a516d4ed27567d9a0e673b57086081d90",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "157b1e89-0eda-4fa8-9638-ff2a31565273",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:7d102b0eeb2c13126bb0",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "cc53a6fd53603ee7d1d57db322b8478a516d4ed27567d9a0e673b57086081d90"
+    },
+    {
+      "away_canonical_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+      "canonical_fixture_id": "840fb01e-0db5-5f5f-bd50-993a4fe8a1c8",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dvpd006zrx06dmggkel8&limit=100&offset=0",
+        "source-row-sha256:9754387d86c473df4b3f1ecf25159a647b5d92a3535f985e834f82f99b7f3ee1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "goal-api:fixture:0773e80caa9d2af42e8d",
+      "source_id": "goal-api",
+      "source_record_hash": "9754387d86c473df4b3f1ecf25159a647b5d92a3535f985e834f82f99b7f3ee1"
+    },
+    {
+      "away_canonical_team_id": "021b8bc7-32bb-4fc2-833e-a245d2980070",
+      "canonical_fixture_id": "8469e971-be85-5146-8617-bcd50c948085",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:f69813cd6552013b81a3a4159bb28883349c834cfc5136319690ee5ae3e51ea5",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "bfd7eee0-f4d0-47e4-af7a-0ace47b8fb4b",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:a2a93f9b1d5caa468cf2",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f69813cd6552013b81a3a4159bb28883349c834cfc5136319690ee5ae3e51ea5"
+    },
+    {
+      "away_canonical_team_id": "a98fc755-4e2e-464e-818a-ca73537156a7",
+      "canonical_fixture_id": "8708a893-180e-5a15-97ca-e320778b9df5",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:c239dae951f46cc14819e6df5e3581483fae7d5753d7b5cf53f642861d807bdc",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "02e8e37a-f5eb-4a87-8845-f8f2621ff4dd",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:0aeb1589970c589dd082",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "c239dae951f46cc14819e6df5e3581483fae7d5753d7b5cf53f642861d807bdc"
+    },
+    {
+      "away_canonical_team_id": "8c7c77b0-9e64-51d6-ad49-44e779efe2ad",
+      "canonical_fixture_id": "885b0496-280f-5649-ba55-d01cb27d47e0",
+      "competition_id": "saudi-pro-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvw600b9rx06euixf818&limit=100&offset=0",
+        "source-row-sha256:7ebfccdcfd96ed3cabd9aa36ea05c11ee20c90315af69dc55adc3f6f307a4ce9",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "fa876860-b601-5b73-ac0a-32d05f56d184",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "saudi-pro-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:a495f9066e7db3d29dee",
+      "source_id": "goal-api",
+      "source_record_hash": "7ebfccdcfd96ed3cabd9aa36ea05c11ee20c90315af69dc55adc3f6f307a4ce9"
+    },
+    {
+      "away_canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "canonical_fixture_id": "8bad46e4-423e-5432-90c3-bb5da2bd44bd",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:8a96886f566430ab1a48cb5a26aa18fc2f2c6842b9dadf9ba1ec182a148e0c1a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:f0bf9e2da9b3a7880379",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "8a96886f566430ab1a48cb5a26aa18fc2f2c6842b9dadf9ba1ec182a148e0c1a"
+    },
+    {
+      "away_canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
+      "canonical_fixture_id": "8c7564a8-6359-5b21-8856-1f9b1a41758f",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvkr005nrx06lp7rvp49&limit=100&offset=0",
+        "source-row-sha256:a93d9f206076425302a8ffd8da21c589bf719f3e2d9306f594802815847dae65",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:dc942013aeb88096b43b",
+      "source_id": "goal-api",
+      "source_record_hash": "a93d9f206076425302a8ffd8da21c589bf719f3e2d9306f594802815847dae65"
+    },
+    {
+      "away_canonical_team_id": "3d9aeeb5-56f9-52da-9bdb-acf820858edd",
+      "canonical_fixture_id": "900f1dd5-fe17-591e-b36d-f3c47deeeb13",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:84c66419661ca7757cfea49d31929312aa3754fa9a73d45001da2e2ae0469d74",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "28e94b01-c42c-59e8-baab-19e864e73fcb",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:e63aec4f60df64587a18",
+      "source_id": "api-ninjas",
+      "source_record_hash": "84c66419661ca7757cfea49d31929312aa3754fa9a73d45001da2e2ae0469d74"
+    },
+    {
+      "away_canonical_team_id": "fd9a8eb2-0692-4b7b-b8f7-abf2c14ed19a",
+      "canonical_fixture_id": "93190316-ccc7-5b94-895a-9888bdecc65d",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:706935062b81ba78dae14c583f96ecda5b5ffcbd9f2303144f0ec432afe0db8f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "54f4c917-95c6-4237-8944-fbd086298a46",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:5216cd17d428734c5c58",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "706935062b81ba78dae14c583f96ecda5b5ffcbd9f2303144f0ec432afe0db8f"
+    },
+    {
+      "away_canonical_team_id": "1ca4ed28-ad83-4b78-a3d0-87e854c22c74",
+      "canonical_fixture_id": "94409e33-69ad-5b00-a5d8-0a6884022b95",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+        "source-row-sha256:0663b4111ea2424aeaf49a1e2b3f3e25daed3fa5c8f490d8c7473e4dfce81971",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "82c14c81-a447-4fac-801a-1537669c63f5",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:14e7873c7285a0a86299",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "0663b4111ea2424aeaf49a1e2b3f3e25daed3fa5c8f490d8c7473e4dfce81971"
+    },
+    {
+      "away_canonical_team_id": "2185dc0c-693f-54f6-88d0-10ecb81c729f",
+      "canonical_fixture_id": "999da7d7-2f56-50d7-bc06-8077c07cb4c0",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006orx06io7l06lv&limit=100&offset=0",
+        "source-row-sha256:234379a23349de90a0c26131b327d856c1568c1f0208b4bdef1a57cd1f9a730e",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "e2af7cfe-2c97-57b2-b70b-2e6d9a04046e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "goal-api:fixture:75d02830d577423616a5",
+      "source_id": "goal-api",
+      "source_record_hash": "234379a23349de90a0c26131b327d856c1568c1f0208b4bdef1a57cd1f9a730e"
+    },
+    {
+      "away_canonical_team_id": "4a39c50f-51d5-4389-8cb9-d406cdcf7a42",
+      "canonical_fixture_id": "9abefc11-59a0-5120-b302-2cc9d93909fc",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:8bddbcff6bef9a13d87bb6bc61f8b269eea7d8d00501a6721d9b54abd921903c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d319a6f2-d5d2-424f-a3d5-e5770571b1e4",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:bbab2cfa544b3ed20980",
+      "source_id": "goal-api",
+      "source_record_hash": "8bddbcff6bef9a13d87bb6bc61f8b269eea7d8d00501a6721d9b54abd921903c"
+    },
+    {
+      "away_canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "canonical_fixture_id": "9cf51694-1cc8-51f8-bc97-b8c4d2f2abff",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dvkr005nrx06lp7rvp49&limit=100&offset=0",
+        "source-row-sha256:40038a3873daa629210541f1172237b36bbbc8373d34378c64b3c0d9faa87ef4",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "046c6f93-9f0c-431a-9036-bdc3f8a15ece",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:ee32f1767f155cab4ca7",
+      "source_id": "goal-api",
+      "source_record_hash": "40038a3873daa629210541f1172237b36bbbc8373d34378c64b3c0d9faa87ef4"
+    },
+    {
+      "away_canonical_team_id": "b84bf1bc-b462-4fe8-a0f1-c0424dd88f78",
+      "canonical_fixture_id": "a7037bf2-d922-5771-b817-0fd87169ca32",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:fa0bc548dea7e435c9c8c3ff630b5357db1b58dbad951f81f64914aedbde935b",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "4761be1a-c7bc-45f8-a190-6ec5a5ec2c59",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:9a4738cf3c3de17ab317",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "fa0bc548dea7e435c9c8c3ff630b5357db1b58dbad951f81f64914aedbde935b"
+    },
+    {
+      "away_canonical_team_id": "404d63ac-a983-593c-a877-b63b1da1aabb",
+      "canonical_fixture_id": "a82328d1-a8de-502c-9a3a-dc9b8c996bfe",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:95023683110534947ad5e7302523ba8e897e8a524da66db1db01f4bbc35657d1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "c8110001-f77a-5baa-a10d-10f817e730cc",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:bad6726199f4ba921a65",
+      "source_id": "api-ninjas",
+      "source_record_hash": "95023683110534947ad5e7302523ba8e897e8a524da66db1db01f4bbc35657d1"
+    },
+    {
+      "away_canonical_team_id": "467df463-7cac-4fcd-831e-5c7e7361c221",
+      "canonical_fixture_id": "ad8d9cfb-0d45-5a65-8a45-af3c25521a78",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:75b65465f6ef9fceedfe0e4090a3c75c5438033d307dc60abec603ca3608273e",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9fa2b0e8-5c48-4262-8289-25f3f1472436",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:be377bea78b43548507e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "75b65465f6ef9fceedfe0e4090a3c75c5438033d307dc60abec603ca3608273e"
+    },
+    {
+      "away_canonical_team_id": "c41a1f46-97ca-5fd8-b45f-28004f6e2163",
+      "canonical_fixture_id": "ae62c0b7-3ef7-5b1d-a72a-c8b92d0eff7c",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dw0q00eprx06rqew3m48&limit=100&offset=0",
+        "source-row-sha256:7950ef951461186769e2605ab60f926c4886393346e0f2d93b52a9501140f082",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a99188c5-1386-5a37-ba52-1f754af33264",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "goal-api:fixture:a43c36ead317f6ae447e",
+      "source_id": "goal-api",
+      "source_record_hash": "7950ef951461186769e2605ab60f926c4886393346e0f2d93b52a9501140f082"
+    },
+    {
+      "away_canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+      "canonical_fixture_id": "b16dd2dd-76d8-58c1-84b3-b17d663260ff",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:86022f469244b030b79052c3547ed657c7b8782a110f9ee2cede4f1d37bf6cf0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:abee084e24a2c08ae4be",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "86022f469244b030b79052c3547ed657c7b8782a110f9ee2cede4f1d37bf6cf0"
+    },
+    {
+      "away_canonical_team_id": "95d2f8fa-ddb2-4dda-9112-f9225f959f8e",
+      "canonical_fixture_id": "b4d05216-7500-5753-8b7d-fa7be513dbbb",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:8c8a134383e2956cf932628e6966f89de33138e7cd4612287c3fd383c69d14cf",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ee736309-3452-4841-af8d-ed772297d43a",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:877e728616257bded214",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "8c8a134383e2956cf932628e6966f89de33138e7cd4612287c3fd383c69d14cf"
+    },
+    {
+      "away_canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "canonical_fixture_id": "b5e33428-dd0d-5632-a931-e9c4ff988032",
+      "competition_id": "eng-premier-league",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-21?leagueId=cmr77dvkr005nrx06lp7rvp49&limit=100&offset=0",
+        "source-row-sha256:ce0879fa0ab09cdcc07b00e4a0beaeec5a18c521b0e3dde6193071b331fe0533",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-premier-league:2026-27",
+      "source_fixture_id": "goal-api:fixture:843f84f79b287f00e15c",
+      "source_id": "goal-api",
+      "source_record_hash": "ce0879fa0ab09cdcc07b00e4a0beaeec5a18c521b0e3dde6193071b331fe0533"
+    },
+    {
+      "away_canonical_team_id": "9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e",
+      "canonical_fixture_id": "bc741773-4f9b-5d2f-a69e-08b841a3c2a9",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:af7b34cf9c127005476a2e419706ad3b7ef6c8dbe3f06b94c487567f16bf4f86",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:647a143675a9e285e195",
+      "source_id": "lega-b-official",
+      "source_record_hash": "af7b34cf9c127005476a2e419706ad3b7ef6c8dbe3f06b94c487567f16bf4f86"
+    },
+    {
+      "away_canonical_team_id": "8fc849ba-4b6c-463a-8f5b-4ce5419a77be",
+      "canonical_fixture_id": "bd7b7adb-9c52-5833-b74c-f850ce42e218",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:97b3aef47fc7d8730eb21ef3d2408c4c8e59a8419c150282871cbb7a2b40a04a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f0715509-f55b-47d0-9d15-a0a42163e345",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:ca8ee4cca8f61c04751b",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "97b3aef47fc7d8730eb21ef3d2408c4c8e59a8419c150282871cbb7a2b40a04a"
+    },
+    {
+      "away_canonical_team_id": "3eab24c0-709e-4123-b886-b5463c8285e2",
+      "canonical_fixture_id": "bfafeed9-04d1-514e-bea5-d0c1622fc209",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:6f4b6c5756f9ab5581689a88684c2fb4a523bf4c252b4e359142c18bb9b7af55",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "126c0a9d-3fd2-4958-9c46-ac8a97e1229f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:9eb48d67b88a3818d8dd",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "6f4b6c5756f9ab5581689a88684c2fb4a523bf4c252b4e359142c18bb9b7af55"
+    },
+    {
+      "away_canonical_team_id": "5b45ca23-166c-4227-a202-6bc5b3d8ba7d",
+      "canonical_fixture_id": "c0d6f65c-857f-57b7-b589-b4a36a8d2d3f",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:6a923b4333c8d17214905f1f9bfe03b7b8be05abe266050540e37e392b6be5d5",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "64f6a05f-227d-44b0-9572-73cf9b78e630",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:3b9ee71d58caa653318b",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "6a923b4333c8d17214905f1f9bfe03b7b8be05abe266050540e37e392b6be5d5"
+    },
+    {
+      "away_canonical_team_id": "89c9ca8f-1cf9-5320-bae0-6aa595de8778",
+      "canonical_fixture_id": "c16ef237-4100-56fb-8314-a43b21a206a0",
+      "competition_id": "de-2-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvgm0001rx060h6ivt4p&limit=100&offset=0",
+        "source-row-sha256:13ba5ecd894bc06198897e428eec9f4970f9fdc9d16b55744b5dd53290c5351f",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "6000d4f8-1f46-5f0e-b45d-036675c7eee5",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-2-bundesliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:4486f00bbab2e5b990c1",
+      "source_id": "goal-api",
+      "source_record_hash": "13ba5ecd894bc06198897e428eec9f4970f9fdc9d16b55744b5dd53290c5351f"
+    },
+    {
+      "away_canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "canonical_fixture_id": "c1caf078-4a2d-528f-873c-75e2cc57e313",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:d4205db58755879ac19c93361ab43815d951b4d08c47eba79c329ceebaca45f1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "34762051-86dd-4181-8a64-a728316dca6c",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:120af9c0de897844edf2",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d4205db58755879ac19c93361ab43815d951b4d08c47eba79c329ceebaca45f1"
+    },
+    {
+      "away_canonical_team_id": "8fc849ba-4b6c-463a-8f5b-4ce5419a77be",
+      "canonical_fixture_id": "c2c1afaf-26ea-504e-bf4c-3efbc96ace1c",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvun00adrx06xz20yfxe&limit=100&offset=0",
+        "source-row-sha256:410269f9885d4b098fa5ee07f6f80c1926969d2955149add17b35e9cd448b209",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f0715509-f55b-47d0-9d15-a0a42163e345",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "goal-api:fixture:b90a5ee5b6923e8bf545",
+      "source_id": "goal-api",
+      "source_record_hash": "410269f9885d4b098fa5ee07f6f80c1926969d2955149add17b35e9cd448b209"
+    },
+    {
+      "away_canonical_team_id": "cb2d1b79-11b6-4577-8ce1-eef7d2413436",
+      "canonical_fixture_id": "c2e33bd1-af0c-5561-911f-b88e8d599f01",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:8d86a91c60d1789dd025769d88da3b903310ad519225284c4f40c41279bce92a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "046c6f93-9f0c-431a-9036-bdc3f8a15ece",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:3466bfe88f5c6393fb22",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "8d86a91c60d1789dd025769d88da3b903310ad519225284c4f40c41279bce92a"
+    },
+    {
+      "away_canonical_team_id": "a1cf2a2f-1215-482c-8b97-67da140f7169",
+      "canonical_fixture_id": "c3fbe4e8-cf10-5e83-bb88-ea5f27199e23",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:1ed984f18ee6e4551f721f478128a1ca006c279dbe0a7b4aced949e8202c09eb",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "51385187-c73f-4442-b7b9-0939c5508aae",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:1d2940aad11e80a48daf",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "1ed984f18ee6e4551f721f478128a1ca006c279dbe0a7b4aced949e8202c09eb"
+    },
+    {
+      "away_canonical_team_id": "81adecb0-00e4-55e8-ac8d-ee005375bba5",
+      "canonical_fixture_id": "c4aa6f8c-08c0-592f-9409-434a1603f9c6",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:e63adbc646afbd8cb6ccc7e25f59210168bea7049b85a9106b5985449a7b539a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "019a5445-7deb-5a89-87e8-e541a2257d01",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:fd0f998d913211ebc797",
+      "source_id": "goal-api",
+      "source_record_hash": "e63adbc646afbd8cb6ccc7e25f59210168bea7049b85a9106b5985449a7b539a"
+    },
+    {
+      "away_canonical_team_id": "12f7e20a-9932-4a7c-a652-246ff3b789a6",
+      "canonical_fixture_id": "c4aa7e0f-61af-597f-a14b-b55368faf047",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:ed7304412a072b42dfd7fa4a830d10313b8272196e14bf5fe1b77a47a9129315",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "764ebf8c-542d-5ebb-bbfb-da41204c1c0a",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:566fc636bb3e1b05f6cf",
+      "source_id": "goal-api",
+      "source_record_hash": "ed7304412a072b42dfd7fa4a830d10313b8272196e14bf5fe1b77a47a9129315"
+    },
+    {
+      "away_canonical_team_id": "736d4ece-d18f-5c86-b639-36bfcb1e2bfc",
+      "canonical_fixture_id": "c837bf4c-ccec-5a7c-a725-c381987f69c1",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:ae4dc967ded2e4bf8eb6fc5a67616537f7367d45dae47d7e57eff7fc68bf7073",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "c2efe729-d652-5b0b-9afb-00bc401a67d7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:5bd060db14f543983eea",
+      "source_id": "lega-b-official",
+      "source_record_hash": "ae4dc967ded2e4bf8eb6fc5a67616537f7367d45dae47d7e57eff7fc68bf7073"
+    },
+    {
+      "away_canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
+      "canonical_fixture_id": "ca725ec5-4fed-5f1e-bc36-ace66dce88d8",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:789e86e609e6cde1d544da9daae28f70cff6c07ad9293da65eff4f20c407b0af",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d735df4f-891a-406f-a165-0f78885c2089",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:52647cb6ba20c23bef72",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "789e86e609e6cde1d544da9daae28f70cff6c07ad9293da65eff4f20c407b0af"
+    },
+    {
+      "away_canonical_team_id": "6ad026e4-ca68-47df-ae59-d67c7e7cf918",
+      "canonical_fixture_id": "cf9b6b54-b412-5b89-bcde-dee2afe0b2fe",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:f38c4d5f776514d0fc1b3b30f145bf64bb86b93fb780dfa3f0da67fecc4c9370",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ddc8886e-7d4c-40d4-b373-83f395214a33",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:cb9d02e778a2270f8c87",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f38c4d5f776514d0fc1b3b30f145bf64bb86b93fb780dfa3f0da67fecc4c9370"
+    },
+    {
+      "away_canonical_team_id": "e827ca6d-76d0-46c0-8c62-349fd79f822c",
+      "canonical_fixture_id": "cfc61e50-718e-534c-a8d4-5a9e6ae621e0",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:fdcf3510ebb92f99149827a3953ac3b2870769e06b685369b60055db6ef1d408",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a030a88a-5e20-4217-8154-47b107b00b0e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:ffc890b4ff2d3316b5ca",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "fdcf3510ebb92f99149827a3953ac3b2870769e06b685369b60055db6ef1d408"
+    },
+    {
+      "away_canonical_team_id": "5a0e0d92-eb64-4ef0-a356-8691384ee4f7",
+      "canonical_fixture_id": "d0f47e2f-ea82-538d-bbb9-948d9eede789",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:184e479eb7a4ad30bf03572cc0dfd0ec27e05a43cfb4a32850f860cfc0f64b3d",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "31c7718d-45ad-4d93-b312-e5629727afcc",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:d27b91d3da0404da3c58",
+      "source_id": "api-ninjas",
+      "source_record_hash": "184e479eb7a4ad30bf03572cc0dfd0ec27e05a43cfb4a32850f860cfc0f64b3d"
+    },
+    {
+      "away_canonical_team_id": "096ef950-f263-55b4-9521-fcc6de7ed5f3",
+      "canonical_fixture_id": "d14f2dc5-8105-5877-927a-d39408bc6dc5",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:017a61487b02d7d37cf750fd990320580704ee25ce5e2b6f61aa9fcddd735c8b",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "d6608bf9-b9bc-5ee0-b956-d2c6877fc13e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:d81ee407d4edbb7c0215",
+      "source_id": "api-ninjas",
+      "source_record_hash": "017a61487b02d7d37cf750fd990320580704ee25ce5e2b6f61aa9fcddd735c8b"
+    },
+    {
+      "away_canonical_team_id": "0ec11fd6-7c08-4b82-af1a-5a783ad3f982",
+      "canonical_fixture_id": "d20e290a-5cb5-5d5f-b8ad-3080cc2e01db",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:2ceb6f9098ab54211128f3b38736d88dac41bf64b2b4abdf4f97317b58f53a02",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "df223ee9-fa1d-47fa-a76c-ccff68fc1478",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:fe019920a5cc95b07d39",
+      "source_id": "goal-api",
+      "source_record_hash": "2ceb6f9098ab54211128f3b38736d88dac41bf64b2b4abdf4f97317b58f53a02"
+    },
+    {
+      "away_canonical_team_id": "f374cd40-29c3-4397-8e16-c59e32ba2dce",
+      "canonical_fixture_id": "d2133db8-b5e8-5311-b945-922697b3f08e",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:80aef2002d7ac3beb91ededfac7985061a516d3819747fd35f2e21b3fac97e26",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "b4927015-2cda-4e54-a10d-a6637cbf761e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:81fb550ad7a324c41897",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "80aef2002d7ac3beb91ededfac7985061a516d3819747fd35f2e21b3fac97e26"
+    },
+    {
+      "away_canonical_team_id": "92a1031b-49eb-54bb-867f-1f1bd780e73a",
+      "canonical_fixture_id": "d2165c36-7d72-5efb-947c-4a3fe4557756",
+      "competition_id": "esp-segunda-division",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:b5c3df1704cba40888afe479f23298d942b6818aa3b8c9de300480d64d0de26a",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "00d4e0da-236d-53bc-8938-569aaf9af1b3",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:ab68fdb02a1ac29bd122",
+      "source_id": "api-ninjas",
+      "source_record_hash": "b5c3df1704cba40888afe479f23298d942b6818aa3b8c9de300480d64d0de26a"
+    },
+    {
+      "away_canonical_team_id": "1f811de0-4b44-4c3f-a741-aa3cb3cceb45",
+      "canonical_fixture_id": "d2e5fe21-6923-53e2-bc53-d61102bb8bbd",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-22?leagueId=cmr77dvun00adrx06xz20yfxe&limit=100&offset=0",
+        "source-row-sha256:11206d5af64982b21866303b228998d0271fe1518f819092a9e85b55d01674d8",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "e8053050-f287-4729-8842-067c35d2d4e2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "goal-api:fixture:9397bd36e44a3ebc3ef7",
+      "source_id": "goal-api",
+      "source_record_hash": "11206d5af64982b21866303b228998d0271fe1518f819092a9e85b55d01674d8"
+    },
+    {
+      "away_canonical_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+      "canonical_fixture_id": "d313ce7d-92b3-5f8d-9d3c-65344c005123",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:c1627bf64fb6a376563c40e3ce43b98ab6dc3695c63daa24807c513c9e718853",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:45043c3845f79bdc6b6d",
+      "source_id": "lega-b-official",
+      "source_record_hash": "c1627bf64fb6a376563c40e3ce43b98ab6dc3695c63daa24807c513c9e718853"
+    },
+    {
+      "away_canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
+      "canonical_fixture_id": "d4637848-3776-5e09-a1e3-4129bfc62dab",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:4897d0288475167f5f2a158a7385dc1b7aec510cd86ba6f16cbabe6cfdd048e0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "e66e7dc6-434d-4d0d-aa96-26063e89c68d",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:c462320ab539bab74579",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "4897d0288475167f5f2a158a7385dc1b7aec510cd86ba6f16cbabe6cfdd048e0"
+    },
+    {
+      "away_canonical_team_id": "3d094e9f-0a1e-568b-8f93-2fee73e0209c",
+      "canonical_fixture_id": "d5cd9b67-a7ec-50ce-841d-0748cdb52762",
+      "competition_id": "de-2-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvgm0001rx060h6ivt4p&limit=100&offset=0",
+        "source-row-sha256:08babe2698b586aca23add687e914a544d4e1832db034786eccd34a6bccd5009",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "c2807d75-466f-567d-87aa-e92b6325002f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-2-bundesliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:65f6eb632dc473e83daa",
+      "source_id": "goal-api",
+      "source_record_hash": "08babe2698b586aca23add687e914a544d4e1832db034786eccd34a6bccd5009"
+    },
+    {
+      "away_canonical_team_id": "1d7f2332-5537-4129-8913-b8f3c5fae41d",
+      "canonical_fixture_id": "d88d5a23-1782-5cb9-a883-59c031c31d93",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvpd006yrx06zig7907g&limit=100&offset=0",
+        "source-row-sha256:7543c0b0778a47b9097955ad34b8a68bc31f07788d2bb8fbdc649eb7c44953bd",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "34762051-86dd-4181-8a64-a728316dca6c",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "goal-api:fixture:5c3d09edcd6426f85305",
+      "source_id": "goal-api",
+      "source_record_hash": "7543c0b0778a47b9097955ad34b8a68bc31f07788d2bb8fbdc649eb7c44953bd"
+    },
+    {
+      "away_canonical_team_id": "91d926a7-1697-5fa7-adde-e5c436a8e9f1",
+      "canonical_fixture_id": "d93e7e14-468b-57e2-8084-e7a20f2797af",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:5be2960b4e5a190cb96c33ec2f416fa9ec399c10bfb6c44831525c2aa51ad0c0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "dee6f351-3066-54ae-bfc6-7130c4f04b1e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:119e70a787899b0bdd1c",
+      "source_id": "goal-api",
+      "source_record_hash": "5be2960b4e5a190cb96c33ec2f416fa9ec399c10bfb6c44831525c2aa51ad0c0"
+    },
+    {
+      "away_canonical_team_id": "e8a624fd-837a-4d01-bec6-ebbd7ce2d0ed",
+      "canonical_fixture_id": "d944ddcc-555a-52f6-9027-37047f32b6e7",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:ef5f89fef2f73cbc9c5ff8342d23e4d4ce9099e1a60944212076749151befcfc",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "bd5e08d9-5686-4590-b138-d275d3101b47",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:d201b181dbe9336ab929",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "ef5f89fef2f73cbc9c5ff8342d23e4d4ce9099e1a60944212076749151befcfc"
+    },
+    {
+      "away_canonical_team_id": "c36313fc-b02a-48a7-bf92-3c0c9ae60dec",
+      "canonical_fixture_id": "da6f67fa-9373-51a8-93e0-d7ec33b0f6e1",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:ce3b1f403dee1e1ad254663dcae1dd2e1aea13a38c27d5eedbb63bc85a74baa1",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "afc8affa-f823-454d-baee-826ec761f2d0",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:43cbd9d4026d8317cb62",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "ce3b1f403dee1e1ad254663dcae1dd2e1aea13a38c27d5eedbb63bc85a74baa1"
+    },
+    {
+      "away_canonical_team_id": "aae54070-cca9-43e6-a53d-0236b354d981",
+      "canonical_fixture_id": "db67e8ab-0ede-587d-ae01-a689b1fd495b",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:833deda83bec52c8ee4260fed6fad00462d26cbef04ff6eaa34469558d75a682",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "40ad2706-a8fb-4570-899d-7ec17f342586",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:349eb6064f036e5d261b",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "833deda83bec52c8ee4260fed6fad00462d26cbef04ff6eaa34469558d75a682"
+    },
+    {
+      "away_canonical_team_id": "9eebe71b-08a7-5cea-a431-7f39722e37a8",
+      "canonical_fixture_id": "dd08a27b-c1db-5212-932e-f3429fa9938d",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-26?leagueId=cmr77dwe100j5rx064jkxo63c&limit=100&offset=0",
+        "source-row-sha256:34d82f08e90bd3ab170a23a73d63775fe28d0c3ef34f3b02a7d7a453c8d00b83",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3cce2a9e-632d-52bf-804b-d1aa09352ac2",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "goal-api:fixture:775d96b8bed1d9765f06",
+      "source_id": "goal-api",
+      "source_record_hash": "34d82f08e90bd3ab170a23a73d63775fe28d0c3ef34f3b02a7d7a453c8d00b83"
+    },
+    {
+      "away_canonical_team_id": "1730bda6-9299-43eb-b8ec-7436d189ff2b",
+      "canonical_fixture_id": "de4ae7ee-33d2-56a7-94ac-be8f66a07add",
+      "competition_id": "pt-primeira-liga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/pt.1.json",
+        "source-row-sha256:a60d1f90c670d3627aa1c51e4a343061a71dbc933571799501067c660b05cde9",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "decab027-6c13-41a7-a9ee-13919895bee5",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "pt-primeira-liga:2026-27",
+      "source_fixture_id": "openfootball:fixture:e1c2f4975bc8770a4e2e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "a60d1f90c670d3627aa1c51e4a343061a71dbc933571799501067c660b05cde9"
+    },
+    {
+      "away_canonical_team_id": "2b817ae7-3727-4d60-826b-6ed825bcc2cd",
+      "canonical_fixture_id": "de8ad0b6-14d2-50d9-ad25-d3c46608b7e2",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvpd006yrx06zig7907g&limit=100&offset=0",
+        "source-row-sha256:0047df3c558c73cf0363168df3b636defbf4778982f63c7c8a23e604b832aa05",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "651d3f79-4441-45fa-ae44-bb311e0f0d7f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "goal-api:fixture:25ca35b23dc088f080e1",
+      "source_id": "goal-api",
+      "source_record_hash": "0047df3c558c73cf0363168df3b636defbf4778982f63c7c8a23e604b832aa05"
+    },
+    {
+      "away_canonical_team_id": "58162da8-b421-598f-be36-72e607ee9b43",
+      "canonical_fixture_id": "e0a6ae6e-6f89-5f0d-9700-5c56ba496444",
+      "competition_id": "sco-premiership",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:b381d204e8474cf1b166c10ac01e698ec5178bd8095ab8bbc8c501cdfc9fb17d",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "91d926a7-1697-5fa7-adde-e5c436a8e9f1",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "sco-premiership:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:f50153078d00c5fff86e",
+      "source_id": "api-ninjas",
+      "source_record_hash": "b381d204e8474cf1b166c10ac01e698ec5178bd8095ab8bbc8c501cdfc9fb17d"
+    },
+    {
+      "away_canonical_team_id": "3bdecff5-9faa-4ece-b4e6-ccfac2f61470",
+      "canonical_fixture_id": "e12c73f2-c28e-5984-96db-fba77d640648",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:aedfca1c31903e71178711b9c747e2487960f7c86523761b45c5226d56be3047",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "6030c7da-6de6-4472-b2ec-86384b947c70",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:a51877595ede4645b827",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "aedfca1c31903e71178711b9c747e2487960f7c86523761b45c5226d56be3047"
+    },
+    {
+      "away_canonical_team_id": "2e32061a-41e1-484f-adfc-8e0194e912e2",
+      "canonical_fixture_id": "e3e6b31e-30e8-585a-adda-d3c1959be71b",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:abe82819bd8a97fef0a4c97b01db9130579216fd1b9ec48d88e2198be10d356c",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a3bd8804-5095-4b91-8e0c-ce10295d2af7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:58ec163a2ba9fa6504f7",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "abe82819bd8a97fef0a4c97b01db9130579216fd1b9ec48d88e2198be10d356c"
+    },
+    {
+      "away_canonical_team_id": "af4f925e-3e26-55ec-b094-7092bfabd5aa",
+      "canonical_fixture_id": "e3eea52e-cebe-5d70-82bd-c8ebd80cc96b",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:b6e2b2dc4054389bfb7f8b0f1ffd44552fdabd7a3434dff23d11260798f56df0",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "2886a402-02f7-5f7b-8035-c2fc7efdc397",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:63e92d1ea62f3a89194a",
+      "source_id": "api-ninjas",
+      "source_record_hash": "b6e2b2dc4054389bfb7f8b0f1ffd44552fdabd7a3434dff23d11260798f56df0"
+    },
+    {
+      "away_canonical_team_id": "454e251c-4f9b-4a04-972d-dbb49364b9d6",
+      "canonical_fixture_id": "e550059e-bc3f-50f3-9dfb-c281705ddc7a",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:3696f02bb27f63430ef1b98df47d32f28e82e8bf3d436370b905302ba9b86334",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "8d076167-326b-4a33-a2a0-34b4ea280b84",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:18853377e8b8609f5abf",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "3696f02bb27f63430ef1b98df47d32f28e82e8bf3d436370b905302ba9b86334"
+    },
+    {
+      "away_canonical_team_id": "02e8e37a-f5eb-4a87-8845-f8f2621ff4dd",
+      "canonical_fixture_id": "e590d534-b45d-54b8-a584-ccf87e83081c",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:922dc5993bc241c84b4b4e178b2f3e608d1bb9e02bf18de74aa014a4d81189de",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "17b78c66-cec7-4e94-b02e-91bbb48bb128",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:d0f5edb7126eb218f483",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "922dc5993bc241c84b4b4e178b2f3e608d1bb9e02bf18de74aa014a4d81189de"
+    },
+    {
+      "away_canonical_team_id": "a422bcc8-1e3f-4c92-a4fc-e7e65e08eb6a",
+      "canonical_fixture_id": "e590fd10-7d44-5ae2-bd35-90fbdc7bf79e",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:cc1b0f473a86ca07183b7b57ac95321c5515902f9816a2e38c042ebc2ec7be4b",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3291c736-bc82-40b7-a80f-d015ca77a2a9",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:45d6e235a5798d88177e",
+      "source_id": "api-ninjas",
+      "source_record_hash": "cc1b0f473a86ca07183b7b57ac95321c5515902f9816a2e38c042ebc2ec7be4b"
+    },
+    {
+      "away_canonical_team_id": "81bef8f6-d6c6-4ac6-afc4-c6f88b233558",
+      "canonical_fixture_id": "e5f5de78-513e-54c4-9d38-c042cd8bb261",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvgm0002rx06rt2uqxii&limit=100&offset=0",
+        "source-row-sha256:78cad49baf14c7d546e1ff2e4fd37e5c80de97043e36596b9ac0f08c4926199b",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "58d7b002-1167-4d71-9287-454ce0d8357e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:0d9b22f54f57a6c80ef3",
+      "source_id": "goal-api",
+      "source_record_hash": "78cad49baf14c7d546e1ff2e4fd37e5c80de97043e36596b9ac0f08c4926199b"
+    },
+    {
+      "away_canonical_team_id": "2b817ae7-3727-4d60-826b-6ed825bcc2cd",
+      "canonical_fixture_id": "e899f16b-2e13-5c06-9692-56a2f4651f79",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:1e180ca417d6512ee0b47432cd6b60b726591738add07f6bb972e75a442a4510",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "651d3f79-4441-45fa-ae44-bb311e0f0d7f",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:a398fbdbaa90e5f17f68",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "1e180ca417d6512ee0b47432cd6b60b726591738add07f6bb972e75a442a4510"
+    },
+    {
+      "away_canonical_team_id": "80a4fcfb-fcf5-4beb-820e-d7e2cabf2d34",
+      "canonical_fixture_id": "e93bcb50-2fcf-5cb1-856d-2c239392df1e",
+      "competition_id": "it-serie-a",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/it.1.json",
+        "source-row-sha256:f5ae314426e01787dc3f40edd2a71cd16f8bdba1e4de25c7e1aaea15e569fb14",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "2180c1d3-c973-45da-9998-1ffc871dc138",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-a:2026-27",
+      "source_fixture_id": "openfootball:fixture:62cf5ad33ab028b8632e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f5ae314426e01787dc3f40edd2a71cd16f8bdba1e4de25c7e1aaea15e569fb14"
+    },
+    {
+      "away_canonical_team_id": "224f45fc-eecb-4671-92b4-6847ddda1415",
+      "canonical_fixture_id": "ea412ad2-3578-5eb4-9b94-64c3b54ff413",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:f3cb24d42524db701571560ffc88fe7b9828a919e6d3209eada7165a53b5c0de",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9eb5e0ef-5884-407b-b5a3-be7ee091eddf",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:f24718792b788669bc6e",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "f3cb24d42524db701571560ffc88fe7b9828a919e6d3209eada7165a53b5c0de"
+    },
+    {
+      "away_canonical_team_id": "3b4ce79b-25ec-4e0c-b6c7-56ecb852542a",
+      "canonical_fixture_id": "ebb8033d-ed5e-5ca6-8c96-a0dc2fc9591c",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:adeedc6a5205da999cecbc4d12cf8de499d1a2906bee6e73eef59406cde3e9fa",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "a98fc755-4e2e-464e-818a-ca73537156a7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:d90641f7da9dc6ff49b3",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "adeedc6a5205da999cecbc4d12cf8de499d1a2906bee6e73eef59406cde3e9fa"
+    },
+    {
+      "away_canonical_team_id": "fc4110e1-e507-4d56-9b1d-7214672690e0",
+      "canonical_fixture_id": "ec9a4cc7-80d5-5a02-b5f2-57f002a87790",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:701042d7894622ffc32f9fc7b4831abb7b84ab4e6ce3c0f87f0631bf6f652f56",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ea4e3c75-791d-4a1d-b5ca-bd32465fa4f9",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:9d568a713ef9e8739ab2",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "701042d7894622ffc32f9fc7b4831abb7b84ab4e6ce3c0f87f0631bf6f652f56"
+    },
+    {
+      "away_canonical_team_id": "019214b7-8f04-406a-8348-442d89df3f2c",
+      "canonical_fixture_id": "edb53311-0069-5d3f-86a6-d72326486f84",
+      "competition_id": "es-laliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dvnt006nrx063v3w622e&limit=100&offset=0",
+        "source-row-sha256:fabf5c53772bd14e94488bed95a2e73f4cc7162541c99b8bc356c22c82cd87f4",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "9223353f-37f9-489b-afbf-8ab553a3b740",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "es-laliga:2026-27",
+      "source_fixture_id": "goal-api:fixture:f9507d3e922af4a2f423",
+      "source_id": "goal-api",
+      "source_record_hash": "fabf5c53772bd14e94488bed95a2e73f4cc7162541c99b8bc356c22c82cd87f4"
+    },
+    {
+      "away_canonical_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+      "canonical_fixture_id": "eecdbfaa-67f5-5cdd-a672-de97fef85501",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:30245d3a01b874ad030c5bb662d9dda37d69614af34bc09e6d9af9fed9ad68d8",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "8c0563eb-4adf-5d6d-96ef-cbfcc4c8673e",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:d725c1c6c80c97cd4798",
+      "source_id": "lega-b-official",
+      "source_record_hash": "30245d3a01b874ad030c5bb662d9dda37d69614af34bc09e6d9af9fed9ad68d8"
+    },
+    {
+      "away_canonical_team_id": "d109cf69-a508-4fbf-8a28-1b034445c795",
+      "canonical_fixture_id": "f148a6dc-e802-5a8a-bb12-510773108a74",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:7ca954524abd5cf1c8382a321f8734129a7297429eaf76cd1a96a07845a33850",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1d62912d-614c-4d7e-8a62-810fa3764333",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:c146120456453b65a3e4",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "7ca954524abd5cf1c8382a321f8734129a7297429eaf76cd1a96a07845a33850"
+    },
+    {
+      "away_canonical_team_id": "84f29a6a-c276-53a4-a08e-bec1f41ce95c",
+      "canonical_fixture_id": "f1fbb73b-546a-523b-b487-65fdf3c8510f",
+      "competition_id": "de-2-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.api-ninjas.com/v1/soccermatches",
+        "source-row-sha256:bc56e2cb9fb9c0e5207a42f3a71e110a58493d29f575205bbd9d56838c865523",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1d25472b-d472-51e9-9b21-1525e42357f7",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-2-bundesliga:2026-27",
+      "source_fixture_id": "api-ninjas:fixture:4a5db44b19a41dd10fa9",
+      "source_id": "api-ninjas",
+      "source_record_hash": "bc56e2cb9fb9c0e5207a42f3a71e110a58493d29f575205bbd9d56838c865523"
+    },
+    {
+      "away_canonical_team_id": "27c6b990-4be4-4950-aa3b-af4342f30d56",
+      "canonical_fixture_id": "f53e71e2-f8e9-5f5f-a341-c2cb00295045",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:6dbcbddb14b218769d58775e476a19d2ea1e20ee8a3597559daed2ca34cd0029",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "f1210eff-2509-47ba-8c90-4bc33a994ef6",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:bcaf54fa515c953bdaf0",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "6dbcbddb14b218769d58775e476a19d2ea1e20ee8a3597559daed2ca34cd0029"
+    },
+    {
+      "away_canonical_team_id": "abc1bdd7-cc25-5b6a-b2ce-2c77ed579f8e",
+      "canonical_fixture_id": "f73c9251-7ca2-5a0e-8f71-27ad246c68d2",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dw0q00eprx06rqew3m48&limit=100&offset=0",
+        "source-row-sha256:4d641a7b95a403a8983e145e4f0c0fa5c5917065a7b562e8821b856d815a1767",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "fa43493c-a590-5847-8455-fc2e1226d3eb",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "goal-api:fixture:74074bf02123700d4614",
+      "source_id": "goal-api",
+      "source_record_hash": "4d641a7b95a403a8983e145e4f0c0fa5c5917065a7b562e8821b856d815a1767"
+    },
+    {
+      "away_canonical_team_id": "d3a948b5-085d-4cd6-b0f1-f434f960744f",
+      "canonical_fixture_id": "f87ba629-c7b4-52d0-9ba3-bf9f9d9fe0e8",
+      "competition_id": "eng-championship",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.2.json",
+        "source-row-sha256:39b25cdc716856a8281ac59997ff309e1282257389d7ef4b9523af1137a25953",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "79f5db19-afe2-4c0e-9460-cbebe63b7e83",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-championship:2026-27",
+      "source_fixture_id": "openfootball:fixture:362f42572cac35a203cf",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "39b25cdc716856a8281ac59997ff309e1282257389d7ef4b9523af1137a25953"
+    },
+    {
+      "away_canonical_team_id": "99d7b1d7-a36f-53fe-b4a1-49164dad0267",
+      "canonical_fixture_id": "f8ad36da-52de-583e-8ca3-a6217b0ff7eb",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dw0q00eprx06rqew3m48&limit=100&offset=0",
+        "source-row-sha256:ff376bf9b2e127d776a0ca2d90129250ea21cc1877e8f7a7ac462ef9051f16e5",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "ac981dbd-cf0e-5bc0-8624-b0408682ddbd",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "goal-api:fixture:bbd438b6196c245cdd1d",
+      "source_id": "goal-api",
+      "source_record_hash": "ff376bf9b2e127d776a0ca2d90129250ea21cc1877e8f7a7ac462ef9051f16e5"
+    },
+    {
+      "away_canonical_team_id": "b9b06f97-250e-4c8d-a6e1-a0f87fa33db6",
+      "canonical_fixture_id": "f8d6106d-cb02-5220-afb0-8a9d24dfea4c",
+      "competition_id": "nl-eredivisie",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/nl.1.json",
+        "source-row-sha256:546c988ac6695b7389cd3cbc27dad1ce911e2e6b12586c71cf111f32e51ad149",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "8b9932e0-e29f-45fa-8eca-da76401503fc",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "nl-eredivisie:2026-27",
+      "source_fixture_id": "openfootball:fixture:85bfa9a842838f778b31",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "546c988ac6695b7389cd3cbc27dad1ce911e2e6b12586c71cf111f32e51ad149"
+    },
+    {
+      "away_canonical_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+      "canonical_fixture_id": "f9498737-6481-5b76-9df0-33b2b89976be",
+      "competition_id": "it-serie-b",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://www.legab.it/seriebkt/calendario",
+        "source-row-sha256:4caa9925ef05c5ed8bbef90d49d392fd92e986e9d5a7857d091a43d6c4d81c01",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "it-serie-b:2026-27",
+      "source_fixture_id": "official:fixture:61cd271174cc309f8bfe",
+      "source_id": "lega-b-official",
+      "source_record_hash": "4caa9925ef05c5ed8bbef90d49d392fd92e986e9d5a7857d091a43d6c4d81c01"
+    },
+    {
+      "away_canonical_team_id": "a422bcc8-1e3f-4c92-a4fc-e7e65e08eb6a",
+      "canonical_fixture_id": "fbb42724-1804-5bd1-90b6-a57c2992961c",
+      "competition_id": "de-bundesliga",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+        "source-row-sha256:b650a3f15edb1c1d85d7117c3d2986fc3f9fc5c7cb1a89cfca7795ec1fa6de12",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "3291c736-bc82-40b7-a80f-d015ca77a2a9",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "de-bundesliga:2026-27",
+      "source_fixture_id": "openfootball:fixture:be35b0b554febf08fbca",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "b650a3f15edb1c1d85d7117c3d2986fc3f9fc5c7cb1a89cfca7795ec1fa6de12"
+    },
+    {
+      "away_canonical_team_id": "9a1b3a22-3f75-4e27-ab05-244db9bcf971",
+      "canonical_fixture_id": "fc906976-cdd9-5944-80c7-202ba4eb5760",
+      "competition_id": "eng-pl",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "source-row-sha256:d4662f04ffa11d4eb95af4ee1012faa8060177e487de2e297408554000ce337d",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "0b503094-f942-433f-8daa-355e4ace4912",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "eng-pl:2026-27",
+      "source_fixture_id": "openfootball:fixture:ac3b2ce28045b3a86447",
+      "source_id": "openfootball_football_json",
+      "source_record_hash": "d4662f04ffa11d4eb95af4ee1012faa8060177e487de2e297408554000ce337d"
+    },
+    {
+      "away_canonical_team_id": "dcce6bd4-8b12-538e-8ecf-859d43ddddb2",
+      "canonical_fixture_id": "ffe06a39-b9c8-5fc6-bc4e-ce6d6e3811d0",
+      "competition_id": "tr-super-lig",
+      "created_at_utc": "2026-12-19T16:00:00Z",
+      "created_by": "github:jacksonader003-ship-it",
+      "evidence_refs": [
+        "source-url:https://api.goal-api.com/v1/fixtures/date/2026-12-20?leagueId=cmr77dw0q00eprx06rqew3m48&limit=100&offset=0",
+        "source-row-sha256:5d13629d56d40b6b8625e9bf144ab4bfbed231e1854aa681eb987c90eb4319ba",
+        "owner-approval:all-competitions:2026-12-19"
+      ],
+      "home_canonical_team_id": "1580bea4-c269-5507-960a-7119bb62daa6",
+      "identity_status": "evidence_reviewed",
+      "reviewed_at_utc": "2026-12-19T16:00:00Z",
+      "reviewer_id": "github:jacksonader003-ship-it",
+      "season_id": "tr-super-lig:2026-27",
+      "source_fixture_id": "goal-api:fixture:7dea837d7c8c1193e196",
+      "source_id": "goal-api",
+      "source_record_hash": "5d13629d56d40b6b8625e9bf144ab4bfbed231e1854aa681eb987c90eb4319ba"
+    }
+  ],
+  "generated_at_utc": "2026-12-19T16:00:00Z",
+  "registry_version": "openfooty-fixture-identity-registry-v1"
+}

@@ -96,17 +96,27 @@ results, identities, predictions or training rows.
 
 ## PR-07 gate record (2026-12-19)
 
-Status: **PARTIAL — additional acquisition not authorised.**
+Status: **free-tier breadth authorised; independent corroboration blocked on lineage.**
 
-- PitchAPI quota headers were absent from the live probe. The account plan,
-  request ceiling and historical depth are not verified in this execution.
-- Shared lineage is not established for every competition. Two providers that
-  return the same upstream feed count as one lineage, not as independent
-  corroboration.
-- Cornerflick is the verified zero-cost path: no API key, resumable state, nine
-  competitions, and canonical promotion with conflicts reported rather than
+- Public documentation now verifies the free plan: 15,000 requests/day, 600
+  requests/minute sustained, 60 requests/minute on the live snapshot, reset at
+  00:00 UTC, and HTTP 429 with `Retry-After` on either limit. Source:
+  https://pitchapi.dev/pricing and https://pitchapi.dev/docs#rate-limits.
+- Free historical depth is the current season and the previous season
+  (2025/2026 and 2026/2027 today), plus next-season fixtures when published.
+  The archive before that is paid. Source: https://pitchapi.dev/pricing.
+- PitchAPI covers all 77 leagues and every data endpoint on the free plan.
+  Source: https://pitchapi.dev/about.
+- Upstream lineage is not disclosed. The About page says a match is ingested
+  from "the competition's event feed" but does not name the feed operator or
+  rights holder. PitchAPI may be used for breadth, but it cannot be counted as
+  independent corroboration of Cornerflick or another provider for the same
+  fixture and metric.
+- Cornerflick remains the verified zero-cost path: no API key, resumable state,
+  nine competitions, and canonical promotion with conflicts reported rather than
   overwritten.
-- Consequence: PR-05 does not start. PitchAPI remains optional breadth until the
-  quota, cost and lineage evidence is recorded. No paid collection is a
-  prerequisite for progress.
+- Consequence: free-tier PitchAPI breadth may proceed within the documented
+  limits. No paid upgrade is authorised. PR-05 remains blocked for independent
+  corroboration, not for basic free-tier acquisition.
+- Evidence record: `docs/verification/PITCHAPI_FREE_PLAN_EVIDENCE_2026-12-19.md`.
 - Recorded decision: `config/statistics_source_decisions.v1.json`.

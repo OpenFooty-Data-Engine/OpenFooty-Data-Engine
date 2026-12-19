@@ -1180,6 +1180,25 @@ These datasets are being evaluated separately from production source adapters. T
 
 **Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
 
+## PitchAPI free-plan evidence (2026-12-19)
+
+- Public documentation verifies the free plan at €0: 15,000 requests/day, 600
+  requests/minute sustained, 60 requests/minute on the live snapshot, reset at
+  00:00 UTC. Over-quota responses are HTTP 429 with `Retry-After`.
+- Free historical depth is the current season and the previous season
+  (2025/2026 and 2026/2027 today), plus next-season fixtures when published.
+  The archive back to 2021 requires a paid plan.
+- All 77 leagues and all 44 data endpoints are available on the free plan.
+- Upstream lineage is **not disclosed**. The About page says a match is ingested
+  from "the competition's event feed" but does not name the feed operator or
+  rights holder. PitchAPI may be used for free-tier breadth; it must not be
+  counted as independent corroboration of Cornerflick or another provider for
+  the same fixture and metric.
+- Evidence: `docs/verification/PITCHAPI_FREE_PLAN_EVIDENCE_2026-12-19.md`,
+  https://pitchapi.dev/pricing, https://pitchapi.dev/docs#rate-limits,
+  https://pitchapi.dev/about.
+- Decision record: `config/statistics_source_decisions.v1.json`.
+
 ## SportsAPI Pro — owner supersession and scoped authorization (2026-12-19)
 
 - The project owner explicitly superseded the earlier no-contact hold and authorized SportsAPI Pro as OpenFooty's **secondary** statistics source.

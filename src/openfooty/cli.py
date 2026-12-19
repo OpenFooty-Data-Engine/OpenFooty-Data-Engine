@@ -850,6 +850,15 @@ def main() -> None:
     baseline_parser.add_argument("--generated-at-utc", default=None)
     baseline_parser.add_argument("--minimum-baseline-matches", type=int, default=30)
 
+    result_repair_parser = subparsers.add_parser(
+        "repair-results",
+        help="Repair canonical result-status gaps from explicit retained evidence",
+    )
+    result_repair_parser.add_argument("--evidence", required=True)
+    result_repair_parser.add_argument("--data-dir", default="data/processed")
+    result_repair_parser.add_argument("--output", default="diagnostics")
+    result_repair_parser.add_argument("--now", required=True)
+
     forward_parser = subparsers.add_parser(
         "build-forward-corpus",
         help="Freeze a daily seven-day forward corpus with explicit block reasons",
@@ -2657,6 +2666,24 @@ def main() -> None:
                 }
                 for item in report["baselines"]
             ],
+        }, indent=2, sort_keys=True))
+    elif args.command == "repair-results":
+        from .csv_store import CsvStore
+        from .result_repair import repair_results
+        evidence = json.loads(Path(args.evidence).read_text(encoding="utf-8"))
+        report = repair_results(
+            CsvStore(args.data_dir),
+            evidence,
+            now_utc=args.now,
+            output_dir=args.output,
+        )
+        print(json.dumps({
+            "status": report["status"],
+            "updated": len(report["updated"]),
+            "inserted": len(report["inserted"]),
+            "skipped": len(report["skipped"]),
+            "conflicts": len(report["conflicts"]),
+            "report": report["report_path"],
         }, indent=2, sort_keys=True))
     elif args.command == "build-forward-corpus":
         from .forward_corpus import (
