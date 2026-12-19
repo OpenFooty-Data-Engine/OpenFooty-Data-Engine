@@ -71,12 +71,12 @@ ADR-001 remains **authoritative for storage**: canonical data stays in versioned
 ## Implementation status (this PR)
 
 - Phase 0 audit: complete (`ANDE_ARCHITECTURE_AUDIT.md` and supporting deliverables).
-- Phase 1 contracts: drafted (`ANDE_BATCH_CONTRACT.md`, `ANDE_MARKET_SCHEMAS.md`, `contracts/`).
+- Phase 1 contracts: delivered (`ANDE_BATCH_CONTRACT.md`, `ANDE_MARKET_SCHEMAS.md`, `contracts/`).
 - Evidence-integrity regression: reproduced, fixed, regression-tested (`ANDE_EVIDENCE_INTEGRITY_REVIEW.md`).
-- G1 adapter: designed, not implemented (`ANDE_G1_PIPELINE_TRACE.md`).
+- G1 adapter: implemented (`src/openfooty/csv_exchange/`, `openfooty csv-export` / `csv-import`; see `ANDE_CSV_EXCHANGE_USAGE.md`).
 - G1 scheduling: remains **disabled** pending explicit threshold evaluation.
-- Full suite: `2196 passed, 2 skipped, 93 subtests passed`.
+- Full suite: `2206 passed, 2 skipped, 93 subtests passed`.
 
 ## Follow-up
 
-Phase 2 (G1 adapter) starts only after this PR is reviewed and merged. No scheduled execution is enabled by this ADR.
+Phase 3 (per-market readiness) and any migration work start only after this PR is reviewed and merged. No scheduled execution is enabled by this ADR.

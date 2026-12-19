@@ -1,6 +1,6 @@
 # ANDE Batch Contract v1.0.0
 
-**Status:** Proposed (Phase 1). Not yet implemented.
+**Status:** Implemented in `src/openfooty/csv_exchange/` (contract v1.0.0).
 **Date:** 2026-12-19
 **Applies to:** the manual CSV exchange layer (gap G1) over the existing queue → evidence → verification → promotion pipeline.
 
@@ -23,9 +23,10 @@ This contract defines how a batch is exported, populated by an AI provider, and 
 
 ```
 ANDE_<COMPETITION>_<SEASON>_<BATCH_ID>/
-  manifest.json                 # batch identity, scope, hashes (see schema)
+  manifest.json                 # batch identity, scope, hashes, requested rows
   README.txt                    # provider instructions
   submission_manifest.csv       # provider declaration of outcomes
+  evidence_bundle.csv           # engine-supplied evidence_id -> url + quote
   fixtures.csv                  # empty template for the requested perimeter(s)
   results.csv                   # empty template, if requested
   ...                           # one CSV per requested perimeter
@@ -50,7 +51,9 @@ Every exported template contains exactly these columns:
 
 **Forbidden columns** (rejected on import): `source_url`, `quoted_evidence`, `validator_outcome`, `evidence_verification`, `confidence`, `candidate_id`, `model_id`, `prompt_sha256`, `response_sha256`, `submission_source`.
 
-The importer resolves `evidence_id` to the URL and quote from the engine evidence bundle, then constructs the envelope. This preserves the existing rule that the model cannot return its own URL or quote.
+The importer resolves `evidence_id` to the URL and quote from the engine evidence bundle (`evidence_bundle.csv`, digest-bound in the manifest), then constructs the envelope. This preserves the existing rule that the model cannot return its own URL or quote.
+
+`manifest.json` also lists `requested`: the exact `(dataset, entity_key, field_name)` rows in scope. The importer rejects any returned identity that is not in that list.
 
 ---
 

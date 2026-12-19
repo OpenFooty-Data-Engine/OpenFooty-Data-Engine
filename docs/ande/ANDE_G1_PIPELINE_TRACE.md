@@ -1,6 +1,6 @@
 # G1 Pipeline Trace — How the CSV Exchange Connects to the Existing Pipeline
 
-**Status:** Proposed (Phase 1 design). No G1 code exists yet; this trace defines the contract for Phase 2.
+**Status:** Implemented (Phase 2). The trace below matches `src/openfooty/csv_exchange/`.
 **Date:** 2026-12-19
 
 G1 is an **adapter**. It does not replace the queue, evidence, validation or promotion. It projects the existing queue into CSV, accepts a completed CSV back, and injects candidates at the same point the scheduled Gemini worker does.

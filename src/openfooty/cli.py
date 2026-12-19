@@ -395,6 +395,24 @@ def main() -> None:
     completion_validate_parser.add_argument("--output", default="data/processed")
     completion_validate_parser.add_argument("--queue")
 
+    csv_export_parser = subparsers.add_parser(
+        "csv-export",
+        help="Export an ANDE CSV research batch from a completion queue",
+    )
+    csv_export_parser.add_argument("--queue", required=True)
+    csv_export_parser.add_argument("--output", default="data/processed")
+    csv_export_parser.add_argument("--batch-id")
+    csv_export_parser.add_argument("--competition", default="")
+    csv_export_parser.add_argument("--season", default="")
+    csv_export_parser.add_argument("--max-items", type=int)
+
+    csv_import_parser = subparsers.add_parser(
+        "csv-import",
+        help="Import a returned ANDE CSV batch as completion candidates",
+    )
+    csv_import_parser.add_argument("package")
+    csv_import_parser.add_argument("--output", default="data/processed")
+
     completion_report_parser = subparsers.add_parser(
         "completion-report",
         help="Write a before/after completeness report from a queue and candidate artifact",
@@ -1711,6 +1729,31 @@ def main() -> None:
             "overlay_rows": overlay_rows,
             "outcomes": dict(sorted(outcomes.items())),
         }, indent=2, sort_keys=True))
+    elif args.command == "csv-export":
+        from .csv_exchange.package import export_batch
+
+        queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
+        result = export_batch(
+            queue,
+            args.output,
+            batch_id=args.batch_id,
+            competition_id=args.competition,
+            season_id=args.season,
+            max_items=args.max_items,
+        )
+        print(json.dumps({
+            "status": result["status"],
+            "batch_id": result["batch_id"],
+            "package": result["package"],
+            "rows": result["rows"],
+            "evidence_rows": result["evidence_rows"],
+        }, indent=2, sort_keys=True))
+    elif args.command == "csv-import":
+        from .csv_exchange.submission import import_submission
+        from .csv_store import CsvStore
+
+        result = import_submission(args.package, CsvStore(args.output), output_dir=args.output)
+        print(json.dumps(result, indent=2, sort_keys=True))
     elif args.command == "completion-report":
         from .completion_report import (
             build_completion_report, write_completion_report,

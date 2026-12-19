@@ -79,7 +79,7 @@ New file `tests/test_completion_external_submission_guard.py` (7 tests):
 ## 5. Verification
 
 - Targeted: `70 passed` (new guard + existing promotion/controller/evidence tests).
-- Full suite: `2196 passed, 2 skipped, 93 subtests passed` (baseline was 2189 passed; +7 new tests, no failures).
+- Full suite: `2196 passed, 2 skipped, 93 subtests passed` at the time of this fix (baseline was 2189 passed; +7 new tests, no failures). The suite is now `2206 passed` after the Phase 2 exchange tests.
 
 This demonstrates the existing evidence and promotion safeguards remain intact.
 

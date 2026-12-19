@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
-**Status:** Approved. Phase 0 complete; Phase 1 contracts drafted; evidence-integrity guard implemented. G1 code not started.
-**Baseline:** `main` @ `867e9e2`; local suite `2196 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard tests).
+**Status:** Approved. Phase 0 complete; Phase 1 contracts delivered; evidence-integrity guard implemented; Phase 2 G1 adapter implemented.
+**Baseline:** `main` @ `867e9e2`; local suite `2206 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 10 exchange tests).
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
 ---
@@ -34,7 +34,7 @@ Deliverables in this directory. No repository mutation beyond documentation.
 
 **Do not** redefine the 18 existing dataset schemas. Reuse `schemas.py`.
 
-### Phase 2 — Manual CSV exchange (gap G1, NOT STARTED)
+### Phase 2 — Manual CSV exchange (gap G1, IMPLEMENTED)
 
 New package `src/openfooty/csv_exchange/`:
 
@@ -93,21 +93,21 @@ Status reflects what exists today. "NEW" means the test must be written in this 
 
 | ID | Test | Existing coverage | Status |
 | --- | --- | --- | --- |
-| AT-01 | CSV generation | — | NEW (Phase 2) |
-| AT-02 | Empty CSV handling | `test_completion_evidence.py` (abstain) | PARTIAL → NEW batch test |
-| AT-03 | AI submission import | `test_completion_candidates.py` | PARTIAL → NEW import test |
-| AT-04 | Duplicate submissions | `test_completion_candidates.py` (content-addressed) | PARTIAL → NEW batch idempotency |
-| AT-05 | Unsupported factual claims | `test_completion_evidence.py` | PASS |
+| AT-01 | CSV generation | `test_csv_exchange.py::test_export_creates_contract_package` | PASS |
+| AT-02 | Empty CSV handling | `test_csv_exchange.py::test_blank_value_is_unknown_not_zero` | PASS |
+| AT-03 | AI submission import | `test_csv_exchange.py::test_import_accepts_supported_rows_without_touching_canonical` | PASS |
+| AT-04 | Duplicate submissions | `test_csv_exchange.py::test_reimport_is_idempotent` | PASS |
+| AT-05 | Unsupported factual claims | `test_completion_evidence.py`, `test_completion_external_submission_guard.py` | PASS |
 | AT-06 | Conflicting kickoff times | `test_completion_queue.py`, `test_date_conflict_investigation.py` | PASS |
 | AT-07 | Derived statistics | `test_derived.py` | PASS |
 | AT-08 | Identity resolution | `test_identity_resolution.py`, `test_canonical_fixture_identity.py` | PASS |
 | AT-09 | Timezone validation | `test_completion_evidence.py`, `test_observation_contract.py` | PASS |
-| AT-10 | Historical data preservation | `test_quarantine_promotion.py`, `test_csv_store.py` | PASS; add migration test |
-| AT-11 | Prediction-specific readiness | `test_prediction_readiness.py` (tiers) | PARTIAL → NEW per-market test |
+| AT-10 | Historical data preservation | `test_quarantine_promotion.py`, `test_csv_store.py` | PASS; migration test still pending |
+| AT-11 | Prediction-specific readiness | `test_prediction_readiness.py` (tiers) | PARTIAL → per-market registry not built |
 | AT-12 | Future information leakage | `test_backtest_corpus.py`, `test_availability_reconstruction.py`, `test_horizon_sensitivity.py` | PASS |
-| AT-13 | Partial batch recovery | `test_completion_evidence.py` | PARTIAL → NEW submission test |
-| AT-14 | Provider outage independence | — | NEW (offline integration) |
-| AT-15 | Manual workflow end-to-end | — | NEW (Phase 2) |
+| AT-13 | Partial batch recovery | `test_csv_exchange.py` (accept/reject/abstain/unresolved) | PASS |
+| AT-14 | Provider outage independence | `test_csv_exchange.py` (offline adapter) | PASS |
+| AT-15 | Manual workflow end-to-end | `test_csv_exchange.py`; CLI smoke verified manually | PARTIAL → add automated CLI test |
 
 A test is not "PASS" unless it runs in CI and the failure mode is demonstrated, not just the happy path.
 

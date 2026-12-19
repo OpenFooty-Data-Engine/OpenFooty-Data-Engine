@@ -20,6 +20,7 @@ Read-only, repository-grounded audit of the proposed "OpenFooty AI-Native Data E
 | [ANDE_BATCH_CONTRACT.md](ANDE_BATCH_CONTRACT.md) | Versioned CSV batch contract (Phase 1) |
 | [ANDE_MARKET_SCHEMAS.md](ANDE_MARKET_SCHEMAS.md) | Per-market readiness schemas (Phase 1) |
 | [ANDE_G1_PIPELINE_TRACE.md](ANDE_G1_PIPELINE_TRACE.md) | How G1 connects to the existing pipeline |
+| [ANDE_CSV_EXCHANGE_USAGE.md](ANDE_CSV_EXCHANGE_USAGE.md) | Operator workflow for export/import |
 | [ANDE_EVIDENCE_INTEGRITY_REVIEW.md](ANDE_EVIDENCE_INTEGRITY_REVIEW.md) | Regression finding, reproduction, fix and tests |
 | [contracts/](contracts/) | Machine-readable manifest and market-requirement schemas |
 
@@ -36,6 +37,6 @@ Four genuine gaps remain:
 
 ## Status
 
-Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit) and Phase 1 (contracts), plus the blocking evidence-integrity fix and its regression tests. G1 code is designed but not implemented. Scheduled G1 execution remains disabled.
+Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit), Phase 1 (contracts), the blocking evidence-integrity fix, and the Phase 2 G1 CSV exchange adapter (`openfooty csv-export` / `csv-import`). Scheduled G1 execution remains disabled.
 
-No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2196 passed, 2 skipped, 93 subtests`.
+No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2206 passed, 2 skipped, 93 subtests`.
