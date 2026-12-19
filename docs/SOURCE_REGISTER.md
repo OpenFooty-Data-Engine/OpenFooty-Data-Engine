@@ -28,6 +28,7 @@ The existing per-competition/per-metric statistics qualification and ST-06
 owner-approval gate remains the only path to canonical `match_statistics`
 promotion. Raw ESPN observations are not overwritten.
 
+
 ## 25 November 2026 — OpenLigaDB retired for new collection
 
 **Operational decision: source switch OFF.** OpenLigaDB is no longer a new-collection or primary-feed candidate. The 24 November live integrity audit returned 1,492 observations across seven non-empty endpoints, but La Liga returned an empty current-season endpoint; 542 rows lacked local timezone metadata; and the project has recorded material team-identity, kickoff, result and lifecycle discrepancies. Its community-entered, non-editorially-reviewed records have required repeated manual reconciliation and feature overlays. This is not a suitable daily primary fixture feed.
@@ -1092,15 +1093,14 @@ These datasets are being evaluated separately from production source adapters. T
 
 **Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
 
+## SportsAPI Pro — owner supersession and scoped authorization (2026-12-19)
 
-## Cornerflick — statistics-only source adapter (19 December 2026)
-
-- **Status:** offline quarantine importer implemented; no network collector or scheduled retrieval enabled in this phase.
-- **Data:** per-match `stats.csv` home/away metric pairs and recognized nested statistics in `data.json`.
-- **Output:** source-specific `data/quarantine/cornerflick/match_statistics.csv`; this does not write canonical `match_statistics.csv`.
-- **Provenance:** preserve source-native match ID, source URL, retrieval timestamp, input-file SHA-256, metric unit/period, parser version and upstream provider/record lineage. Missing fields remain absent.
-- **Independence:** where Cornerflick identifies an upstream provider, treat the corresponding values as the same evidence origin, not independent corroboration.
-- **Identity:** canonical fixture UUIDs are added only through an explicit reviewed crosswalk; unmatched rows remain unlinked.
-- **Promotion:** statistics remain quarantined pending metric/competition qualification and the existing ST-06 owner-approval gate. ESPN observations are never overwritten.
-- **Attribution:** Data by Cornerflick — cornerflick.com.
-- **Implementation:** `scripts/ingest_cornerflick_statistics.py`; operating instructions in `docs/CORNERFLICK_STATISTICS_INGESTION.md`.
+- The project owner explicitly superseded the earlier no-contact hold and authorized SportsAPI Pro as OpenFooty's **secondary** statistics source.
+- Authorization is limited to **bounded, zero-cost qualification and quarantine collection** using the existing free entitlement. No paid requests, subscriptions or upgrades are authorized.
+- PitchAPI remains the primary statistics source. SportsAPI Pro may supplement gaps only.
+- Required qualification covers shots, shots on target, possession, corners, fouls and other available metric families. A reviewed 18-competition map is in `config/sportsapipro_competitions.json`.
+- Independent provenance remains unestablished. SportsAPI Pro documents itself as an aggregator. Collection reports compare overlapping values against PitchAPI where an artifact is available; value overlap or difference cannot prove upstream independence.
+- The source switch is ON with status `COLLECTION_APPROVED`. `canonical_ingestion`, training, prediction, redistribution and commercial use are explicitly excluded. Canonical ingestion requires the existing ST-06 scoped approval.
+- Append-only decision record: `data/source_activity_decisions_2026-12-19_sportsapipro.json`.
+- Evidence: artifact `sportsapipro-stratified-fixture-sample-50459682034` (2026-12-19), including a finished Bundesliga 2 match with all five requested metrics in the ALL period.
+- Collection workflow: `.github/workflows/collect-sportsapipro-statistics.yml` (manual only, bounded by request and match caps, quarantine output and append-only archive branch).
