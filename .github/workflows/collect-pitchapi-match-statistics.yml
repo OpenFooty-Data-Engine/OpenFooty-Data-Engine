@@ -18,12 +18,12 @@ on:
       max_matches:
         description: "Maximum matches to fetch statistics for"
         required: false
-        default: "80"
+        default: "220"
         type: string
       max_requests:
         description: "Hard request budget for the run"
         required: false
-        default: "120"
+        default: "260"
         type: string
 
 permissions:
@@ -40,8 +40,8 @@ jobs:
     timeout-minutes: 30
     env:
       LOOKBACK_DAYS: ${{ inputs.lookback_days || '7' }}
-      MAX_MATCHES: ${{ inputs.max_matches || '80' }}
-      MAX_REQUESTS: ${{ inputs.max_requests || '120' }}
+      MAX_MATCHES: ${{ inputs.max_matches || '220' }}
+      MAX_REQUESTS: ${{ inputs.max_requests || '260' }}
     steps:
       - name: Check out engine
         uses: actions/checkout@v4

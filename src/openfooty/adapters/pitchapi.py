@@ -16,6 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -28,8 +29,8 @@ CONFIG_PATH = Path(__file__).resolve().parents[3] / "config" / "pitchapi_competi
 PARSER_VERSION = "pitchapi-statistics-export-v1"
 USER_AGENT = "OpenFooty-Data-Engine/0.1 PitchAPI statistics collector"
 DEFAULT_LOOKBACK_DAYS = 7
-DEFAULT_MAX_MATCHES = 60
-DEFAULT_MAX_REQUESTS = 120
+DEFAULT_MAX_MATCHES = 220
+DEFAULT_MAX_REQUESTS = 260
 TIMEOUT_SECONDS = 45
 MIN_REQUEST_INTERVAL_SECONDS = 0.25
 
@@ -285,7 +286,6 @@ def collect_pitchapi_statistics(
     window_start = run_started - timedelta(days=max(0, lookback_days))
     requests_attempted = 0
     observations: list[dict[str, Any]] = []
-    matches_seen: set[str] = set()
     errors: list[dict[str, str]] = []
     league_reports: list[dict[str, Any]] = []
 
@@ -301,6 +301,7 @@ def collect_pitchapi_statistics(
             sleeper(MIN_REQUEST_INTERVAL_SECONDS)
         return payload, raw, retrieved_at
 
+    candidates: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
     for league in config["leagues"]:
         league_url = (
             f"{API_ROOT}/leagues/{league['league_id']}/matches"
@@ -333,64 +334,72 @@ def collect_pitchapi_statistics(
             if match.get("score_home") is None or match.get("score_away") is None:
                 continue
             finished.append(match)
-        finished.sort(key=lambda row: _clean(row.get("time_utc")), reverse=True)
-        selected = finished[:max_matches]
+        for match in finished:
+            row = _match_row(match, league, season, retrieved_at)
+            if row is not None and row["source_event_id"] not in candidates:
+                candidates[row["source_event_id"]] = (row, league)
         league_reports.append({
             "league_id": league["league_id"],
             "competition_id": league["competition_id"],
             "match_count": len(matches),
             "finished_in_window": len(finished),
-            "selected_for_statistics": len(selected),
+            "selected_for_statistics": 0,
         })
-        for match in selected:
-            row = _match_row(match, league, season, retrieved_at)
-            if row is None:
-                continue
-            match_id = row["source_event_id"]
-            if match_id in matches_seen:
-                continue
-            if requests_attempted >= max_requests:
-                errors.append({"league_id": league["league_id"], "error": "request budget exhausted before match statistics"})
-                break
-            stats_url = f"{API_ROOT}/matches/{match_id}/stats"
-            try:
-                stats_payload, stats_raw, stats_retrieved_at = request(stats_url)
-            except Exception as exc:
-                errors.append({
-                    "league_id": league["league_id"],
-                    "source_event_id": match_id,
-                    "error": f"{type(exc).__name__}: {exc}",
-                })
-                continue
-            (archive / f"match_{match_id}_stats.json").write_bytes(stats_raw)
-            metrics, conflicts = _team_metrics(stats_payload)
-            if not metrics["home"] and not metrics["away"]:
-                errors.append({
-                    "league_id": league["league_id"],
-                    "source_event_id": match_id,
-                    "error": "statistics response has no All-period metrics",
-                })
-                continue
-            row["source_retrieved_at_utc"] = stats_retrieved_at
-            row["teams"] = [
-                {
-                    "home_away": "home",
-                    "team_id": row["home_team_id"],
-                    "team_name": row["home_team"],
-                    "metrics": {key: value["value"] for key, value in sorted(metrics["home"].items())},
-                    "metric_units": {key: value["unit"] for key, value in sorted(metrics["home"].items())},
-                },
-                {
-                    "home_away": "away",
-                    "team_id": row["away_team_id"],
-                    "team_name": row["away_team"],
-                    "metrics": {key: value["value"] for key, value in sorted(metrics["away"].items())},
-                    "metric_units": {key: value["unit"] for key, value in sorted(metrics["away"].items())},
-                },
-            ]
-            row["metric_conflicts"] = conflicts
-            observations.append(row)
-            matches_seen.add(match_id)
+
+    selected = sorted(
+        candidates.values(), key=lambda pair: pair[0]["kickoff_utc"], reverse=True
+    )[:max_matches]
+    selected_counts = Counter(pair[1]["competition_id"] for pair in selected)
+    for report in league_reports:
+        report["selected_for_statistics"] = selected_counts.get(report["competition_id"], 0)
+
+    for row, league in selected:
+        match_id = row["source_event_id"]
+        if requests_attempted >= max_requests:
+            errors.append({
+                "league_id": league["league_id"],
+                "source_event_id": match_id,
+                "error": "request budget exhausted before match statistics",
+            })
+            break
+        stats_url = f"{API_ROOT}/matches/{match_id}/stats"
+        try:
+            stats_payload, stats_raw, stats_retrieved_at = request(stats_url)
+        except Exception as exc:
+            errors.append({
+                "league_id": league["league_id"],
+                "source_event_id": match_id,
+                "error": f"{type(exc).__name__}: {exc}",
+            })
+            continue
+        (archive / f"match_{match_id}_stats.json").write_bytes(stats_raw)
+        metrics, conflicts = _team_metrics(stats_payload)
+        if not metrics["home"] and not metrics["away"]:
+            errors.append({
+                "league_id": league["league_id"],
+                "source_event_id": match_id,
+                "error": "statistics response has no All-period metrics",
+            })
+            continue
+        row["source_retrieved_at_utc"] = stats_retrieved_at
+        row["teams"] = [
+            {
+                "home_away": "home",
+                "team_id": row["home_team_id"],
+                "team_name": row["home_team"],
+                "metrics": {key: value["value"] for key, value in sorted(metrics["home"].items())},
+                "metric_units": {key: value["unit"] for key, value in sorted(metrics["home"].items())},
+            },
+            {
+                "home_away": "away",
+                "team_id": row["away_team_id"],
+                "team_name": row["away_team"],
+                "metrics": {key: value["value"] for key, value in sorted(metrics["away"].items())},
+                "metric_units": {key: value["unit"] for key, value in sorted(metrics["away"].items())},
+            },
+        ]
+        row["metric_conflicts"] = conflicts
+        observations.append(row)
 
     export = {
         "schema_version": 1,
