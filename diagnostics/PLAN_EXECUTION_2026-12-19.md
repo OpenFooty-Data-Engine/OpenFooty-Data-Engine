@@ -150,9 +150,19 @@ Blockers in the current window:
 
 No threshold moved. No model skill is claimed.
 
+### Review follow-up
+
+- `created_team_count` now counts only teams created by the current ingestion
+  run. Re-running the same export reports zero created teams.
+- Standing duplicate comparison now includes `goal_difference`.
+- Empty-string scores are treated as missing, consistently with `None`.
+- StatsBomb accurate-pass logic is unchanged. StatsBomb omits `pass.outcome`
+  on completed passes; any present outcome marks an unsuccessful pass. A code
+  comment records that contract.
+
 ## Tests
 
-- `python -m pytest -q`: **2187 passed, 1 skipped, 93 subtests passed**.
+- `python -m pytest -q`: **2190 passed, 1 skipped, 93 subtests passed**.
 - `ruff check src tests scripts`: **All checks passed**.
 - Data consistency audit: **21,910 canonical statistics rows, 14 sources, all
   `CONSISTENT`**.

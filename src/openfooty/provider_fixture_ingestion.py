@@ -440,6 +440,7 @@ def ingest_provider_export(
             retrieved_at_utc=clean(observation.get("retrieved_at_utc")),
             competition_teams=competition_teams,
         )
+        teams_created += int(home_rule == "created_team")
         away_id, away_rule = _resolve_team(
             source_id=source_id,
             source_team_id=observation.get("away_team_id"),
@@ -454,6 +455,7 @@ def ingest_provider_export(
             retrieved_at_utc=clean(observation.get("retrieved_at_utc")),
             competition_teams=competition_teams,
         )
+        teams_created += int(away_rule == "created_team")
         if not home_id or not away_id:
             unmatched.append({
                 "source_record_id": clean(observation.get("source_record_id")),
@@ -582,7 +584,7 @@ def ingest_provider_export(
         if previous is None:
             standings[key] = row
             standings_written += 1
-        elif _same_values(previous, row, ("position", "played", "won", "drawn", "lost", "goals_for", "goals_against", "points")):
+        elif _same_values(previous, row, ("position", "played", "won", "drawn", "lost", "goals_for", "goals_against", "goal_difference", "points")):
             already_present += 1
         else:
             conflicts.append({
@@ -668,7 +670,7 @@ def ingest_provider_export(
         updates["competitions"] = list(competitions.values())
     if seasons_created:
         updates["seasons"] = list(seasons.values())
-    if teams_created := sum(1 for team in teams.values() if clean(team.get("source_id")) == source_id):
+    if teams_created:
         updates["teams"] = list(teams.values())
     if created_fixtures or updated_fixtures:
         updates["fixtures"] = fixtures

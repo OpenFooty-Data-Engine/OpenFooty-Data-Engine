@@ -203,6 +203,7 @@ def event_statistics(
                 counter["shots_on_target"] += 1
         elif event_type == "Pass":
             counter["passes"] += 1
+            # StatsBomb omits pass.outcome on completed passes; any outcome is unsuccessful.
             if not (event.get("pass") or {}).get("outcome"):
                 counter["accurate_passes"] += 1
         elif event_type == "Interception":

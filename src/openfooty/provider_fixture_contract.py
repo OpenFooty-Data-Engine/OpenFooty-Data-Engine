@@ -125,9 +125,9 @@ def ensure_export(payload: Mapping[str, Any], source_id: str) -> dict[str, Any]:
                 raise ValueError(f"Observation {index} is missing {field}")
         if not clean(row.get("kickoff_date")):
             raise ValueError(f"Observation {index} is missing kickoff_date")
-        if row.get("home_score") is not None and score(row.get("home_score")) is None:
+        if clean(row.get("home_score")) and score(row.get("home_score")) is None:
             raise ValueError(f"Observation {index} has an invalid home_score")
-        if row.get("away_score") is not None and score(row.get("away_score")) is None:
+        if clean(row.get("away_score")) and score(row.get("away_score")) is None:
             raise ValueError(f"Observation {index} has an invalid away_score")
     standings = payload.get("standings") or []
     if not isinstance(standings, list):

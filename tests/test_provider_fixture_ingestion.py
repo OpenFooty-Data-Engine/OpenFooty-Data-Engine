@@ -172,3 +172,62 @@ def test_unresolved_team_is_reported_not_guessed(tmp_path):
     assert report["matched_observation_count"] == 0
     assert report["unmatched_count"] == 1
     assert report["unmatched"][0]["reason"] == "unresolved_team_identity"
+
+def test_created_team_count_does_not_inflate_on_rerun(tmp_path):
+    store = CsvStore(tmp_path / "processed")
+    payload = _export(
+        create_missing_fixtures=True,
+        observations=[{
+            **_export()["observations"][0],
+            "season_id": "eng-pl:2015-16",
+            "season_name": "2015/16",
+            "home_team": "Gamma FC",
+            "away_team": "Delta FC",
+            "home_team_id": "30",
+            "away_team_id": "40",
+        }],
+        standings=[],
+    )
+    path = _write_export(tmp_path, payload)
+
+    first = ingest_provider_export(store, path)
+    second = ingest_provider_export(store, path)
+
+    assert first["created_team_count"] == 2
+    assert second["created_team_count"] == 0
+    assert second["created_fixture_count"] == 0
+
+
+def test_standing_goal_difference_difference_is_a_conflict(tmp_path):
+    store = _seed(tmp_path)
+    store.write("standings", [{
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "team_id": "openfootball:team:a",
+        "position": "1",
+        "played": "1",
+        "won": "1",
+        "drawn": "0",
+        "lost": "0",
+        "goals_for": "2",
+        "goals_against": "1",
+        "goal_difference": "99",
+        "points": "3",
+    }])
+    report = ingest_provider_export(store, _write_export(tmp_path, _export()))
+
+    assert report["standings_written"] == 0
+    assert report["conflict_count"] == 1
+    assert report["conflicts"][0]["reason"] == "standing_conflict"
+
+
+def test_empty_score_is_treated_as_missing(tmp_path):
+    store = _seed(tmp_path)
+    payload = _export(standings=[])
+    payload["observations"][0]["home_score"] = ""
+    payload["observations"][0]["away_score"] = ""
+    report = ingest_provider_export(store, _write_export(tmp_path, payload))
+
+    assert report["matched_observation_count"] == 1
+    assert report["results_written"] == 0
+    assert store.read("results") == []
