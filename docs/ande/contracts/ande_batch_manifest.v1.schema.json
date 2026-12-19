@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.example/schemas/ande_batch_manifest.v1.schema.json",
+  "title": "ANDE batch manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "contract_version",
+    "batch_id",
+    "created_at_utc",
+    "competition_id",
+    "season_id",
+    "perimeters",
+    "schema_versions",
+    "evidence_bundle_sha256",
+    "files",
+    "submission"
+  ],
+  "properties": {
+    "contract": { "const": "openfooty-ande-batch" },
+    "contract_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "batch_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{8,64}$" },
+    "created_at_utc": { "type": "string", "format": "date-time" },
+    "competition_id": { "type": "string", "minLength": 1 },
+    "season_id": { "type": "string", "minLength": 1 },
+    "perimeters": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "schema_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+    },
+    "evidence_bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "allow_new_records": { "const": false },
+    "allow_updates": { "const": false },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "sha256", "rows"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+\\.csv$" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "rows": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "allowed_columns", "forbidden_columns"],
+      "properties": {
+        "status": {
+          "enum": [
+            "GENERATED", "EXPORTED", "AWAITING_AI", "SUBMITTED",
+            "VALIDATING", "PARTIALLY_ACCEPTED", "ACCEPTED", "REJECTED", "CLOSED"
+          ]
+        },
+        "allowed_columns": {
+          "type": "array",
+          "const": ["entity_key", "field_name", "proposed_value", "evidence_id", "abstain_reason", "notes"]
+        },
+        "forbidden_columns": {
+          "type": "array",
+          "const": [
+            "source_url", "quoted_evidence", "validator_outcome", "evidence_verification",
+            "confidence", "candidate_id", "model_id", "prompt_sha256", "response_sha256",
+            "submission_source"
+          ]
+        }
+      }
+    }
+  }
+}

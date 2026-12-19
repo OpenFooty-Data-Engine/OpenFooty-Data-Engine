@@ -15,7 +15,13 @@ Read-only, repository-grounded audit of the proposed "OpenFooty AI-Native Data E
 | [ANDE_DATA_PERIMETER_MATRIX.csv](ANDE_DATA_PERIMETER_MATRIX.csv) | Per-perimeter status across the blueprint catalogue |
 | [ANDE_DEPENDENCY_GRAPH.md](ANDE_DEPENDENCY_GRAPH.md) | As-built and proposed dependency graphs |
 | [ANDE_IMPLEMENTATION_PLAN.md](ANDE_IMPLEMENTATION_PLAN.md) | Corrected phased plan and acceptance tests |
-| [ADR-002-ande-direction.md](ADR-002-ande-direction.md) | Decision record: additive extension, not a rewrite |
+| [ADR-002-ande-direction.md](ADR-002-ande-direction.md) | Decision record: additive extension, not a rewrite (approved) |
+| [ANDE_ADR001_RELATIONSHIP.md](ANDE_ADR001_RELATIONSHIP.md) | ADR-001 vs ADR-002 conflict, authority and consequences |
+| [ANDE_BATCH_CONTRACT.md](ANDE_BATCH_CONTRACT.md) | Versioned CSV batch contract (Phase 1) |
+| [ANDE_MARKET_SCHEMAS.md](ANDE_MARKET_SCHEMAS.md) | Per-market readiness schemas (Phase 1) |
+| [ANDE_G1_PIPELINE_TRACE.md](ANDE_G1_PIPELINE_TRACE.md) | How G1 connects to the existing pipeline |
+| [ANDE_EVIDENCE_INTEGRITY_REVIEW.md](ANDE_EVIDENCE_INTEGRITY_REVIEW.md) | Regression finding, reproduction, fix and tests |
+| [contracts/](contracts/) | Machine-readable manifest and market-requirement schemas |
 
 ## Headline conclusion
 
@@ -30,4 +36,6 @@ Four genuine gaps remain:
 
 ## Status
 
-Awaiting project-owner approval of `ADR-002` and `ANDE_IMPLEMENTATION_PLAN.md` before any code change. No production data, canonical rows, collectors or prediction code were modified.
+Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit) and Phase 1 (contracts), plus the blocking evidence-integrity fix and its regression tests. G1 code is designed but not implemented. Scheduled G1 execution remains disabled.
+
+No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2196 passed, 2 skipped, 93 subtests`.

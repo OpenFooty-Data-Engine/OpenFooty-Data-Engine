@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
-**Status:** Proposed. Awaiting owner approval. No code changed.
-**Baseline:** `main` @ `867e9e2`; local suite `2189 passed, 2 skipped, 93 subtests`.
+**Status:** Approved. Phase 0 complete; Phase 1 contracts drafted; evidence-integrity guard implemented. G1 code not started.
+**Baseline:** `main` @ `867e9e2`; local suite `2196 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard tests).
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
 ---
@@ -25,7 +25,7 @@
 
 Deliverables in this directory. No repository mutation beyond documentation.
 
-### Phase 1 — Contracts for the additive layer
+### Phase 1 — Contracts for the additive layer (DRAFTED)
 
 - Define the batch contract: `batch_id`, scope, schema versions, `allow_new_records`, `allow_updates`, `submission_status`.
 - Define `submission_manifest.csv` columns.
@@ -34,7 +34,7 @@ Deliverables in this directory. No repository mutation beyond documentation.
 
 **Do not** redefine the 18 existing dataset schemas. Reuse `schemas.py`.
 
-### Phase 2 — Manual CSV exchange (gap G1)
+### Phase 2 — Manual CSV exchange (gap G1, NOT STARTED)
 
 New package `src/openfooty/csv_exchange/`:
 
