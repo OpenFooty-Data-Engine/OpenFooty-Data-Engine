@@ -455,10 +455,14 @@ def _coverage(observations: list[dict[str, Any]]) -> dict[str, Any]:
 def _load_json(path: str | Path) -> dict[str, Any]:
     candidate = Path(path)
     if candidate.is_dir():
-        files = sorted(candidate.glob("*.json"))
-        if not files:
-            return {}
-        candidate = files[0]
+        preferred = candidate / "pitchapi_statistics.json"
+        files = [preferred] if preferred.is_file() else []
+        files.extend(sorted(item for item in candidate.glob("*.json") if item != preferred))
+        for item in files:
+            payload = json.loads(item.read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and isinstance(payload.get("observations"), list):
+                return payload
+        return {}
     if not candidate.is_file():
         return {}
     payload = json.loads(candidate.read_text(encoding="utf-8"))

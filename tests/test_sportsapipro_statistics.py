@@ -240,3 +240,18 @@ def test_competition_slug_collision_is_not_matched_without_the_configured_id(tmp
     assert report["status"] == "NO_TARGET_FIXTURES"
     assert report["target_fixtures_seen"] == 0
     assert report["observations_collected"] == 0
+
+
+def test_compare_artifact_directory_prefers_the_export_over_a_report(tmp_path):
+    from openfooty.adapters.sportsapipro import _load_json
+
+    artifact = tmp_path / "artifact"
+    artifact.mkdir()
+    (artifact / "pitchapi_collection_1.json").write_text(json.dumps({
+        "status": "COLLECTED", "rows_written": 1,
+    }), encoding="utf-8")
+    (artifact / "pitchapi_statistics.json").write_text(json.dumps({
+        "observations": [{"source_event_id": "p1"}],
+    }), encoding="utf-8")
+    loaded = _load_json(artifact)
+    assert loaded["observations"][0]["source_event_id"] == "p1"
