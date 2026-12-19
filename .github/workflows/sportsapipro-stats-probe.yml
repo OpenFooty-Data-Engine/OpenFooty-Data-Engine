@@ -1,6 +1,9 @@
 name: SportsAPI Pro stats probe
 
 on:
+  push:
+    branches:
+      - replace-datasportsapi-with-espn
   workflow_dispatch:
 
 permissions:
