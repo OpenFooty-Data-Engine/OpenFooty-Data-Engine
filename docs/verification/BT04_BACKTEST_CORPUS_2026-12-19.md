@@ -16,10 +16,10 @@ The included count matches the BT-01 evaluable universe: 216 plus 25.
 
 ## Corpus
 
-- Report: `diagnostics/backtest_corpus_18b68133cd48d674.json`
-- Rows: `diagnostics/backtest_corpus_18b68133cd48d674.jsonl`
-- Exclusions: `diagnostics/backtest_corpus_18b68133cd48d674_exclusions.json`
-- Corpus SHA-256: `18b68133cd48d67421ab60698304524075cb12f562c23a506557d59e50f4aa66`
+- Report: `diagnostics/backtest_corpus_d1fe488f49608d09.json`
+- Rows: `diagnostics/backtest_corpus_d1fe488f49608d09.jsonl`
+- Exclusions: `diagnostics/backtest_corpus_d1fe488f49608d09_exclusions.json`
+- Corpus SHA-256: `d1fe488f49608d09680f1afd03f2014cabf1ac7484916eeaf7aaeb3fd6234cae`
 - Horizon: seven days before kickoff
 - Availability policy: `availability-reconstruction-v1`
 - Temporal feature version: `pre-match-team-features-v1`

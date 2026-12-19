@@ -3,7 +3,7 @@
 ## Result
 
 The baseline report is published at
-`diagnostics/class_frequency_baseline_20ea0fe05f6faaad.json`.
+`diagnostics/class_frequency_baseline_c264e689a9859ae5.json`.
 
 | Season | Baseline source | Training matches | Holdout fixtures | Status |
 |---|---|---:|---:|---|
@@ -52,7 +52,7 @@ completed 2025/26 results.
 
 ```bash
 openfooty class-frequency-baseline \
-  --corpus diagnostics/backtest_corpus_18b68133cd48d674.json \
+  --corpus diagnostics/backtest_corpus_d1fe488f49608d09.json \
   --data-dir data/processed \
   --output diagnostics \
   --generated-at-utc 2026-12-19T13:00:00Z

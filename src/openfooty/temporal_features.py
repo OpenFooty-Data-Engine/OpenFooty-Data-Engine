@@ -224,6 +224,10 @@ def _team_match_view(match: dict[str, Any], team_id: str) -> dict[str, Any]:
         "retrieved_at_utc": match["retrieved_at_utc"],
         "availability_basis": match.get("availability_basis"),
         "availability_utc": match.get("availability_utc"),
+        "availability_policy_version": match.get("availability_policy_version"),
+        "reconstructed_at_utc": match.get("reconstructed_at_utc"),
+        "original_retrieved_at_utc": match.get("original_retrieved_at_utc"),
+        "applied_lag_hours": match.get("applied_lag_hours"),
     }
 
 
@@ -379,6 +383,12 @@ def _build_team_block(
                 "record_hash": row["record_hash"],
                 "source_url": row["source_url"],
                 "retrieved_at_utc": row["retrieved_at_utc"],
+                "availability_basis": row.get("availability_basis"),
+                "availability_utc": row.get("availability_utc"),
+                "availability_policy_version": row.get("availability_policy_version"),
+                "reconstructed_at_utc": row.get("reconstructed_at_utc"),
+                "original_retrieved_at_utc": row.get("original_retrieved_at_utc"),
+                "applied_lag_hours": row.get("applied_lag_hours"),
             }
             for row in rows
         ]

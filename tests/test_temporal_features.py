@@ -232,6 +232,7 @@ def test_provenance_and_retrieval_timestamp_are_preserved_for_each_history_match
     assert all(row["source_id"] == "test-source" for row in provenance)
     assert all(row["record_hash"].startswith("sha256-") for row in provenance)
     assert all(row["retrieved_at_utc"] == "2026-11-25T12:00:00Z" for row in provenance)
+    assert all("availability_basis" in row for row in provenance)
     assert result["history_policy"]["older_season_fallback"] is False
 
 

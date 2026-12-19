@@ -5,7 +5,7 @@
 - Method: `laplace_add_one_historical_class_frequency` (Laplace alpha 1.0)
 - Model predictions: `NO_MODEL_PREDICTIONS`
 - Model skill claim: `False`
-- Corpus SHA-256: `18b68133cd48d67421ab60698304524075cb12f562c23a506557d59e50f4aa66`
+- Corpus SHA-256: `d1fe488f49608d09680f1afd03f2014cabf1ac7484916eeaf7aaeb3fd6234cae`
 
 This is a reference point, not evidence that any prediction model has predictive skill.
 
