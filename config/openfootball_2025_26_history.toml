@@ -1,0 +1,80 @@
+# Historical OpenFootball 2025/26 collection for leakage-safe history.
+# The completed season supplies prior matches for the 2026/27 forward corpus.
+# It does not approve cross-provider identity mappings.
+
+source_id = "openfootball_football_json"
+repository = "openfootball/football.json"
+ref = "master"
+season = "2025-26"
+
+[[competitions]]
+competition_id = "eng-pl"
+name = "English Premier League"
+country = "England"
+timezone = "Europe/London"
+season_id = "eng-pl:2025-26"
+path = "2025-26/en.1.json"
+expected_match_count = 380
+
+[[competitions]]
+competition_id = "eng-championship"
+name = "English Championship"
+country = "England"
+timezone = "Europe/London"
+season_id = "eng-championship:2025-26"
+path = "2025-26/en.2.json"
+expected_match_count = 552
+
+[[competitions]]
+competition_id = "es-laliga"
+name = "Spanish La Liga"
+country = "Spain"
+timezone = "Europe/Madrid"
+season_id = "es-laliga:2025-26"
+path = "2025-26/es.1.json"
+expected_match_count = 380
+
+[[competitions]]
+competition_id = "it-serie-a"
+name = "Italian Serie A"
+country = "Italy"
+timezone = "Europe/Rome"
+season_id = "it-serie-a:2025-26"
+path = "2025-26/it.1.json"
+expected_match_count = 380
+
+[[competitions]]
+competition_id = "it-serie-b"
+name = "Italian Serie B"
+country = "Italy"
+timezone = "Europe/Rome"
+season_id = "it-serie-b:2025-26"
+path = "2025-26/it.2.json"
+expected_match_count = 380
+
+[[competitions]]
+competition_id = "nl-eredivisie"
+name = "Netherlands Eredivisie"
+country = "Netherlands"
+timezone = "Europe/Amsterdam"
+season_id = "nl-eredivisie:2025-26"
+path = "2025-26/nl.1.json"
+expected_match_count = 306
+
+[[competitions]]
+competition_id = "pt-primeira-liga"
+name = "Portuguese Primeira Liga"
+country = "Portugal"
+timezone = "Europe/Lisbon"
+season_id = "pt-primeira-liga:2025-26"
+path = "2025-26/pt.1.json"
+expected_match_count = 306
+
+[[competitions]]
+competition_id = "fr-ligue-1"
+name = "French Ligue 1"
+country = "France"
+timezone = "Europe/Paris"
+season_id = "fr-ligue-1:2025-26"
+path = "2025-26/fr.1.json"
+expected_match_count = 306

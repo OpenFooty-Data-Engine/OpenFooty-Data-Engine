@@ -770,6 +770,18 @@ def main() -> None:
     forward_parser.add_argument("--schedule-evidence", required=True)
     forward_parser.add_argument("--freshness-limit-hours", type=float, default=24)
 
+    forward_evidence_parser = subparsers.add_parser(
+        "build-forward-evidence",
+        help="Emit owner-approved fixture identity and schedule evidence registries",
+    )
+    forward_evidence_parser.add_argument("--data-dir", default="data/processed")
+    forward_evidence_parser.add_argument("--team-registry", required=True)
+    forward_evidence_parser.add_argument("--history-staging-dir", default=None)
+    forward_evidence_parser.add_argument("--now", required=True)
+    forward_evidence_parser.add_argument("--horizon-days", type=int, default=7)
+    forward_evidence_parser.add_argument("--competitions", default=None)
+    forward_evidence_parser.add_argument("--output", required=True)
+
     readiness_report_parser = subparsers.add_parser(
         "readiness-report",
         help="Publish one backtest and forward readiness table",
@@ -2492,6 +2504,22 @@ def main() -> None:
             "blocked_packages": report["blocked_packages"],
             "report": str(path),
         }, indent=2, sort_keys=True))
+    elif args.command == "build-forward-evidence":
+        from .forward_evidence import build_forward_evidence
+        competitions = (
+            [item.strip() for item in args.competitions.split(",") if item.strip()]
+            if args.competitions else None
+        )
+        summary = build_forward_evidence(
+            data_dir=args.data_dir,
+            team_registry_path=args.team_registry,
+            history_staging_dir=args.history_staging_dir,
+            now_utc=args.now,
+            output_dir=args.output,
+            horizon_days=args.horizon_days,
+            competitions=competitions,
+        )
+        print(json.dumps(summary, indent=2, sort_keys=True))
     elif args.command == "readiness-report":
         from .readiness_report import (
             build_readiness_report,

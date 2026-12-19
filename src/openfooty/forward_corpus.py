@@ -14,9 +14,21 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Mapping
 
+from .canonical_fixture_identity import (
+    FixtureIdentityError,
+    validate_fixture_identity_registry,
+)
+from .fixture_readiness_evidence import (
+    FixtureReadinessError,
+    validate_schedule_evidence_registry,
+)
+from .identity_registry import (
+    IDENTITY_REGISTRY_VERSION,
+    IdentityRegistryError,
+    validate_identity_registry_snapshot,
+)
 from .prediction_data_adapter import _kickoff_utc, _read_csv
 from .prediction_evidence_package import build_prediction_evidence_package
-from .prediction_readiness_diagnostics import history_feature_counts
 
 FORWARD_CORPUS_VERSION = "openfooty-forward-corpus-v1"
 FIXTURE_IDENTITY_REGISTRY_VERSION = "openfooty-fixture-identity-registry-v1"
@@ -61,35 +73,56 @@ def _slug(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", value).strip("_") or "fixture"
 
 
-def _registry_available(path: str | Path, version: str, records_key: str) -> bool:
+def _load_registry(
+    path: str | Path,
+    version: str,
+    records_key: str,
+    validator,
+) -> dict[str, Any] | None:
     target = Path(path)
     if not target.is_file():
-        return False
+        return None
     try:
         payload = json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return False
-    return (
-        isinstance(payload, dict)
-        and payload.get("registry_version") == version
-        and isinstance(payload.get(records_key), list)
-        and bool(payload.get(records_key))
-    )
+        if not isinstance(payload, dict) or payload.get("registry_version") != version:
+            return None
+        if not isinstance(payload.get(records_key), list) or not payload[records_key]:
+            return None
+        validator(payload)
+    except (
+        OSError,
+        json.JSONDecodeError,
+        ValueError,
+        FixtureIdentityError,
+        FixtureReadinessError,
+        IdentityRegistryError,
+    ):
+        return None
+    return payload
 
 
-def _team_names(data_dir: Path) -> tuple[dict[str, str], set[str]]:
+def _registry_index(payload: Mapping[str, Any] | None, key: str) -> dict[tuple[str, str], Mapping[str, Any]]:
+    if not payload:
+        return {}
+    return {
+        (_text(row.get("source_id")), _text(row.get("source_fixture_id"))): row
+        for row in payload.get(key) or []
+    }
+
+
+def _team_names(data_dir: Path) -> tuple[dict[str, str], set[tuple[str, str]]]:
     by_id: dict[str, str] = {}
-    seen: set[str] = set()
-    duplicates: set[str] = set()
+    seen: set[tuple[str, str]] = set()
+    duplicates: set[tuple[str, str]] = set()
     for row in _read_csv(data_dir, "teams"):
         team_id = _text(row.get("team_id"))
         name = _text(row.get("name"))
         if not team_id or not name:
             continue
-        folded = name.casefold()
-        if folded in seen:
-            duplicates.add(folded)
-        seen.add(folded)
+        key = (_text(row.get("source_id")), name.casefold())
+        if key in seen:
+            duplicates.add(key)
+        seen.add(key)
         by_id[team_id] = name
     return by_id, duplicates
 
@@ -124,21 +157,77 @@ def _active_seasons(data_dir: Path, competition_id: str, season_id: str) -> list
     return [season_id, next(iter(previous))] if len(previous) == 1 else [season_id]
 
 
+def _team_link_index(team_registry: Mapping[str, Any] | None) -> dict[tuple[str, str, str, str], str]:
+    if not team_registry:
+        return {}
+    teams = {
+        _text(row.get("canonical_team_id")): row
+        for row in team_registry.get("canonical_teams") or []
+    }
+    links: dict[tuple[str, str, str, str], str] = {}
+    for row in team_registry.get("source_links") or []:
+        if row.get("link_status") != "approved":
+            continue
+        team = teams.get(_text(row.get("canonical_team_id")))
+        if not team or team.get("identity_status") != "evidence_reviewed":
+            continue
+        links[(
+            _text(row.get("source_id")),
+            _text(row.get("source_team_id")),
+            _text(row.get("source_competition_id")),
+            _text(row.get("source_season_id")),
+        )] = _text(row.get("canonical_team_id"))
+    return links
+
+
 def _history_counts(
     data_dir: Path,
     fixtures: list[dict[str, str]],
     results: list[dict[str, str]],
     competition_id: str,
     season_ids: list[str],
+    team_links: Mapping[tuple[str, str, str, str], str] | None = None,
 ) -> dict[str, int]:
+    """Count prior verified matches per club using reviewed canonical identities."""
+    links = team_links or {}
+
+    def identity(row: Mapping[str, str], side: str) -> str:
+        source_id = _text(row.get("source_id"))
+        team_id = _text(row.get(f"{side}_team_id"))
+        key = (source_id, team_id, _text(row.get("competition_id")), _text(row.get("season_id")))
+        return links.get(key, f"{source_id}|{team_id}")
+
     active = set(season_ids)
-    scoped_fixtures = [
-        row for row in fixtures
-        if row.get("competition_id") == competition_id and row.get("season_id") in active
-    ]
-    scoped_ids = {row.get("fixture_id") for row in scoped_fixtures}
-    scoped_results = [row for row in results if row.get("fixture_id") in scoped_ids]
-    return history_feature_counts(scoped_fixtures, scoped_results)
+    by_id = {_text(row.get("fixture_id")): row for row in fixtures}
+    completed: dict[str, list[str]] = {}
+    for result in results:
+        if _text(result.get("result_status")).casefold() != "final":
+            continue
+        if not (_text(result.get("home_score")).isdigit() and _text(result.get("away_score")).isdigit()):
+            continue
+        fixture = by_id.get(_text(result.get("fixture_id")))
+        if fixture is None or _text(fixture.get("season_id")) not in active:
+            continue
+        date = _text(fixture.get("kickoff_date"))[:10]
+        if not date:
+            continue
+        for side in ("home", "away"):
+            completed.setdefault(identity(fixture, side), []).append(date)
+    for dates in completed.values():
+        dates.sort()
+
+    counts: dict[str, int] = {}
+    for fixture in fixtures:
+        fixture_id = _text(fixture.get("fixture_id"))
+        date = _text(fixture.get("kickoff_date"))[:10]
+        if not fixture_id or not date or _text(fixture.get("season_id")) not in active:
+            continue
+        prior = [
+            sum(1 for value in completed.get(identity(fixture, side), []) if value < date)
+            for side in ("home", "away")
+        ]
+        counts[fixture_id] = min(prior)
+    return counts
 
 
 def _write_frozen(path: Path, payload: Mapping[str, Any]) -> None:
@@ -152,17 +241,21 @@ def _request_for_fixture(
     fixture: Mapping[str, str],
     *,
     names: Mapping[str, str],
-    duplicates: set[str],
+    duplicates: set[tuple[str, str]],
     run_date: str,
 ) -> tuple[dict[str, str] | None, list[str]]:
     home_id = _text(fixture.get("home_team_id"))
     away_id = _text(fixture.get("away_team_id"))
     home_name = names.get(home_id, "") if home_id else ""
     away_name = names.get(away_id, "") if away_id else ""
+    source_id = _text(fixture.get("source_id"))
     blockers: list[str] = []
     if not home_name or not away_name:
         blockers.append("TEAM_IDENTITY_UNRESOLVED")
-    if home_name.casefold() in duplicates or away_name.casefold() in duplicates:
+    if (
+        (source_id, home_name.casefold()) in duplicates
+        or (source_id, away_name.casefold()) in duplicates
+    ):
         blockers.append("TEAM_NAME_NOT_UNIQUE")
     if blockers:
         return None, blockers
@@ -201,12 +294,29 @@ def build_forward_corpus(
     fixtures = _read_csv(root, "fixtures")
     results = _read_csv(root, "results")
     names, duplicate_names = _team_names(root)
-    fixture_registry_ready = _registry_available(
-        fixture_registry_path, FIXTURE_IDENTITY_REGISTRY_VERSION, "canonical_fixtures"
+    team_registry = _load_registry(
+        team_registry_path,
+        IDENTITY_REGISTRY_VERSION,
+        "canonical_teams",
+        validate_identity_registry_snapshot,
     )
-    schedule_registry_ready = _registry_available(
-        schedule_evidence_path, SCHEDULE_EVIDENCE_REGISTRY_VERSION, "schedule_evidence"
+    team_links = _team_link_index(team_registry)
+    fixture_registry = _load_registry(
+        fixture_registry_path,
+        FIXTURE_IDENTITY_REGISTRY_VERSION,
+        "canonical_fixtures",
+        validate_fixture_identity_registry,
     )
+    schedule_registry = _load_registry(
+        schedule_evidence_path,
+        SCHEDULE_EVIDENCE_REGISTRY_VERSION,
+        "schedule_evidence",
+        validate_schedule_evidence_registry,
+    )
+    fixture_identity = _registry_index(fixture_registry, "canonical_fixtures")
+    schedule_evidence = _registry_index(schedule_registry, "schedule_evidence")
+    fixture_registry_ready = fixture_registry is not None
+    schedule_registry_ready = schedule_registry is not None
 
     candidates: list[dict[str, Any]] = []
     excluded_by_status: Counter[str] = Counter()
@@ -248,12 +358,26 @@ def build_forward_corpus(
             block_reasons.append(f"LIFECYCLE_NOT_ELIGIBLE:{status or 'unknown'}")
         if item["kickoff_error"] or not item["kickoff_utc"]:
             block_reasons.append(f"KICKOFF_UNRESOLVED:{item['kickoff_error'] or 'missing'}")
-        if not fixture_registry_ready:
+        registry_key = (_text(fixture.get("source_id")), fixture_id)
+        identity_row = fixture_identity.get(registry_key)
+        if not fixture_registry_ready or identity_row is None:
             block_reasons.append("FIXTURE_IDENTITY_UNRESOLVED")
-        if not schedule_registry_ready:
+        elif identity_row.get("identity_status") != "evidence_reviewed":
+            block_reasons.append(
+                f"FIXTURE_IDENTITY_UNRESOLVED:{identity_row.get('identity_status') or 'unknown'}"
+            )
+        schedule_row = schedule_evidence.get(registry_key)
+        if not schedule_registry_ready or schedule_row is None:
+            block_reasons.append("SCHEDULE_UNCONFIRMED")
+        elif (
+            schedule_row.get("confirmation_status") != "confirmed"
+            or schedule_row.get("lifecycle_status") != "scheduled"
+        ):
             block_reasons.append("SCHEDULE_UNCONFIRMED")
         season_ids = _active_seasons(root, competition_id, season_id)
-        counts = _history_counts(root, fixtures, results, competition_id, season_ids)
+        counts = _history_counts(
+            root, fixtures, results, competition_id, season_ids, team_links
+        )
         prior = int(counts.get(fixture_id, 0))
         if prior < MINIMUM_HISTORY:
             block_reasons.append("INSUFFICIENT_HISTORY")

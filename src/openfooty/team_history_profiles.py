@@ -21,10 +21,17 @@ MINIMUM_HISTORY_MATCHES = 10
 
 
 def _history_provenance(row: dict[str, str]) -> dict[str, Any] | None:
-    """Require stable source identity, HTTPS location, retrieval time and row hash."""
+    """Require stable source identity, HTTPS location, retrieval time and row hash.
+
+    OpenFootball publishes no provider-native match ID, so its normalized
+    fixture ID is the stable record identifier. The kind is recorded explicitly
+    rather than presenting the normalized ID as a provider-native value.
+    """
     provenance = _provenance(row)
     record_hash = (row.get("record_hash") or "").strip().lower()
     source_record_id = (row.get("source_record_id") or "").strip()
+    if not source_record_id and row.get("source_id") == "openfootball_football_json":
+        source_record_id = (row.get("fixture_id") or "").strip()
     source_url = (row.get("source_url") or "").strip()
     if (
         provenance is None
@@ -35,6 +42,7 @@ def _history_provenance(row: dict[str, str]) -> dict[str, Any] | None:
         return None
     return {
         **provenance,
+        "source_record_id": source_record_id,
         "record_hash": record_hash,
         "payload_sha256": (row.get("payload_sha256") or "").strip() or None,
         "raw_evidence_ref": (row.get("raw_evidence_ref") or row.get("correction_ref") or "").strip() or None,

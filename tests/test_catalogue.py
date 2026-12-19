@@ -9,10 +9,10 @@ def test_load_registered_openfootball_competitions():
     project_root = Path(__file__).resolve().parents[1]
     catalogue = load_competitions(project_root / "config" / "openfootball_competitions.toml")
     entries = catalogue["competitions"]
-    assert len(entries) == 8
+    assert len(entries) == 9
     assert {entry["competition_id"] for entry in entries} == {
-        "eng-pl", "de-bundesliga", "es-laliga", "it-serie-a", "fr-ligue-1",
-        "eng-championship", "nl-eredivisie", "pt-primeira-liga",
+        "eng-pl", "de-bundesliga", "es-laliga", "it-serie-a", "it-serie-b",
+        "fr-ligue-1", "eng-championship", "nl-eredivisie", "pt-primeira-liga",
     }
 
 
