@@ -6347,25 +6347,23 @@
         "live_collection": "Not yet observed; first scheduled/manual run will produce measured coverage."
       },
       "implementation": {
-        "adapter": "Scheduled HTTPS collector for season indexes and per-match JSON/CSV statistics; append-only raw archive; source switch enabled.",
-        "qualification": "Offline importer for supplied per-match stats.csv and data.json; source-specific quarantine output only.",
+        "adapter": "src/openfooty/adapters/cornerflick.py",
+        "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
+        "implementation_status": "COLLECTION_IMPLEMENTED_ENABLED",
         "canonical_ingestion": false,
-        "network_requests": 0,
-        "status": "OFFLINE_QUARANTINE_IMPORTER_SAMPLE_VALIDATION_PENDING",
-        "implementation_status": "IMPLEMENTED_COLLECTION_ENABLED",
-        "canonical_promotion": "NOT_AUTOMATIC; existing statistics qualification and ST-06 owner approval remain required."
+        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner approval required."
       },
       "access_restrictions": [
-        "No automated network collector is included in this implementation.",
-        "Canonical match_statistics promotion remains subject to the existing per-competition/per-metric qualification and ST-06 owner-approval gate."
+        "Respect Cornerflick host and HTTP technical controls; no authentication or anti-bot bypass.",
+        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner approval."
       ],
       "freshness": {
-        "status": "NOT_MEASURED",
-        "evidence": "Input file last_updated_at and actual retrieval timestamps will be retained when supplied; no collection run has occurred."
+        "status": "NOT_YET_MEASURED",
+        "evidence": "Collector retains source last_updated_at and actual retrieval timestamps; first natural run establishes observed freshness."
       },
       "provenance": {
-        "status": "SOURCE_NATIVE_ID_AND_FILE_HASH_CAPTURED; UPSTREAM_LINEAGE_PARSING_REQUIRES_SAMPLE_VALIDATION",
-        "evidence": "Importer retains source match ID, source URL, input file SHA-256, retrieval timestamp and parsed upstream provider/record IDs where exposed."
+        "status": "SOURCE_NATIVE_IDS_HASHES_AND_UPSTREAM_LINEAGE_CAPTURED",
+        "evidence": "Collector retains permanent match ID, source URLs, data.json/stats.csv SHA-256 hashes, timestamps, and upstream provider/record IDs exposed in JSON."
       },
       "model_use": {
         "training": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
@@ -6374,12 +6372,11 @@
         "reason": "Owner authorization is recorded for publicly accessible Cornerflick files; technical readiness remains unqualified pending representative sample and lineage validation."
       },
       "next_evidence": [
-        "Run the importer against real Cornerflick data.json and stats.csv files.",
-        "Validate the actual CSV headers and JSON nesting, including metadata/provenance and last_updated_at fields.",
-        "Measure metric coverage and missingness by competition and season.",
-        "Reconcile match IDs to canonical fixtures using explicit reviewed mappings; preserve unmatched rows.",
-        "Compare values with ESPN and group shared API-Football lineage to avoid double-counting evidence.",
-        "Only then prepare per-competition/per-metric qualification evidence for the existing promotion gate."
+        "First scheduled/manual run: verify real season-index CSV and per-match file compatibility.",
+        "Measure metric coverage, missingness and freshness by competition/season.",
+        "Reconcile source-native match IDs to canonical fixtures without guessing; retain unmatched observations.",
+        "Compare metrics with ESPN and group shared API-Football lineage to prevent double-counting.",
+        "Qualify individual metrics and competitions before canonical promotion."
       ],
       "evidence_refs": [
         "https://cornerflick.com/data",
@@ -6387,7 +6384,7 @@
         "scripts/ingest_cornerflick_statistics.py",
         "docs/CORNERFLICK_STATISTICS_INGESTION.md"
       ],
-      "note": "Cornerflick is an additional statistics source, separate from PitchAPI. Offline import and quarantine only; no canonical promotion.",
+      "note": "Cornerflick is an enabled normal collection source, additional to existing statistics providers and separate from PitchAPI. Collection is active; canonical promotion remains quality- and owner-gated.",
       "source_declared_terms": [
         "CC BY 4.0 compilation attribution requested: Data by Cornerflick — cornerflick.com"
       ]
