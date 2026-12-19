@@ -80,4 +80,4 @@ Tests:
 PYTHONPATH=src python -m pytest -q tests/test_backtest_corpus.py
 ```
 
-The full suite remains `2387 passed, 1 skipped, 93 subtests passed`.
+The full suite remains `2391 passed, 1 skipped, 93 subtests passed`.
