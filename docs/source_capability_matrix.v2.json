@@ -6535,11 +6535,11 @@
         "qualification": "Scheduled HTTPS collection of competition season indexes and per-match data.json/stats.csv; append-only run archive.",
         "implementation_status": "COLLECTION_IMPLEMENTED_ENABLED",
         "canonical_ingestion": false,
-        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner approval required."
+        "canonical_promotion": "Existing per-competition/per-metric qualification and ST-06 owner sign-off required."
       },
       "access_restrictions": [
         "Respect Cornerflick host and HTTP technical controls; no authentication or anti-bot bypass.",
-        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner approval."
+        "Canonical match_statistics promotion remains behind existing qualification and ST-06 owner sign-off."
       ],
       "freshness": {
         "status": "NOT_YET_MEASURED",
