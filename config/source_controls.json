@@ -2581,7 +2581,7 @@
       "rights_status": "PROJECT_OWNER_PUBLIC_ACCESS_AUTHORIZED_ADP_08",
       "status": "QUARANTINE_ONLY",
       "notes": "Statistics-only offline artifact importer is implemented. Supplied Cornerflick data.json and stats.csv files can be parsed into source-specific quarantine. No network collector or scheduled retrieval is enabled in this implementation. This is an implementation-scope switch, not a legal or rights hold. Preserve source-native match IDs, per-file SHA-256, retrieval timestamps, metric units/periods and any reported upstream provider lineage. Missing values remain absent. Do not count Cornerflick as independent of a named upstream provider. Canonical match_statistics promotion remains subject to the existing statistics qualification and ST-06 owner-approval gate.",
-      "approved_use_scope": "Project-owner ADP-08 authorizes intended project use of publicly accessible source material. Technical access controls and record-level provenance, identity and data-quality gates remain enforced.",
+      "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, attribution, provenance and record-level quality gates remain enforced.",
       "source_register": {
         "source_family": "Cornerflick match statistics",
         "publisher_operator": "CornerFlick Media Company",
