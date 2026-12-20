@@ -201,7 +201,11 @@ def _team_evidence(
                 "validation_status": source.get("validation_status"),
                 "raw_evidence_ref": source.get("raw_evidence_ref"),
             })
-        if len(provenance) < 2 or any(source["source_id"] != target["source_id"] for source in provenance):
+        # Statistics may come from an independent approved source. Only the
+        # fixture and result rows must share the target fixture's source.
+        if len(provenance) < 2 or any(
+            source["source_id"] != target["source_id"] for source in provenance[:2]
+        ):
             raise HomeAwayEvidenceV2Error(
                 "fixture and result history provenance must come from the same source"
             )

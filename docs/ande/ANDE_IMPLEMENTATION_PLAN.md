@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `461b284`; schema v10; local suite `2313 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
+**Baseline:** `main` @ `461b284`; schema v10; local suite `2315 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
@@ -108,6 +108,14 @@ for the configured markets. Until then, early/updated predictions continue to
 report player availability as unknown.
 
 ### Phase 6 — Verification and rollout
+
+**History provenance scope (implemented):** the home/away evidence contract now
+requires only the fixture and result rows to share the target fixture's source.
+Independently sourced match statistics are preserved as separate evidence with
+their own source IDs and timestamps. This clears
+`home_away_evidence_failed_validation` for packages that combine OpenFootball
+fixtures/results with ESPN statistics. It does not relax chronology, identity or
+as-of-kickoff checks. Test: `tests/test_home_away_evidence_v2.py`.
 
 - Tooling is in place: `completion-queue`, `csv-export`, `csv-import`,
   `completion-validate`, `ande-market-readiness`, `ande-field-coverage`.

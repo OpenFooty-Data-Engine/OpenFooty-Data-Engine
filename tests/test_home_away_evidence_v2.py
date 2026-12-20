@@ -139,6 +139,40 @@ def test_rejects_out_of_scope_season_and_post_kickoff_provenance():
 
 
 
+def test_allows_independent_statistics_provenance_for_history_matches():
+    home = profile(HOME)
+    home["recent_matches"][0]["source_provenance"].append({
+        "source_id": "independent-stats",
+        "source_record_id": "match-0-possession",
+        "record_hash": "d" * 64,
+        "source_url": "https://stats.example.test/match-0",
+        "retrieved_at_utc": "2026-11-29T12:00:00Z",
+        "parser_version": "stats-v1",
+        "payload_sha256": None,
+        "validation_status": "accepted",
+        "raw_evidence_ref": None,
+    })
+
+    evidence = build(home=home)
+
+    sources = [
+        row["source_id"]
+        for row in evidence["home_team"]["matches"][0]["source_provenance"]
+    ]
+    assert sources == ["test-source", "test-source", "independent-stats"]
+
+
+def test_rejects_result_provenance_from_a_different_source_than_target():
+    home = profile(HOME)
+    home["recent_matches"][0]["source_provenance"][1]["source_id"] = "other-source"
+
+    with pytest.raises(
+        HomeAwayEvidenceV2Error,
+        match="fixture and result history provenance must come from the same source",
+    ):
+        build(home=home)
+
+
 def test_correction_lineage_is_preserved_and_regulation_score_orientation_is_checked():
     home = profile(HOME)
     first = home["recent_matches"][0]
