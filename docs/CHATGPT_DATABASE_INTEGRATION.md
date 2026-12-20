@@ -1,6 +1,6 @@
 # ChatGPT data integration — legacy and clean-slate paths
 
-**Status:** Transitional architecture. The existing direct interface remains CSV-backed; the new Neon ingestion service is implemented for development but is not exposed as a public API or connected to production.
+**Status:** Transitional architecture. The legacy direct interface remains CSV-backed; the new Neon ingestion service and automatic promotion function are implemented for development, but there is no public HTTP endpoint and no production connection.
 
 ## 1. Do not confuse the two interfaces
 
@@ -26,6 +26,9 @@ The additive migrations have been applied only to the isolated Neon child branch
 - `002`: initial canonical football data model.
 - `003`: evidence-bound provisional ingestion observations.
 - `004`: least-privilege `openfooty_ingest` NOLOGIN group role.
+- `005`: automatic source-host attribution.
+- `006`: controlled automatic promotion for the 16 packet perimeters.
+- `007`: read-only prediction views and app group role.
 
 The development database has the schema but no registered sources and no football records. The production/main branch has not been migrated.
 
@@ -35,20 +38,20 @@ The development database has the schema but no registered sources and no footbal
 - UUID batch identity and deterministic payload digest;
 - allowlisted data perimeter;
 - natural key and candidate payload;
-- registered source key and HTTPS evidence URL;
+- HTTPS evidence URL (source attribution is derived from its hostname);
 - source observation/retrieval timestamps;
 - structured evidence claim, method version and required evidence-content SHA-256.
 
 It uses parameterized SQL and a single database transaction. A repeated batch ID with the same digest is idempotent; the same ID with a different digest raises a conflict. Concurrent submissions for the same batch ID are serialized with a transaction advisory lock.
 
-The service stages each item in `openfooty.ingestion_item_observations`. All observations remain `provisional`. An `accepted` batch status means accepted into the ingestion ledger only; it does not mean accepted as canonical or prediction-ready.
+The service stages each item in `openfooty.ingestion_item_observations`, then invokes `openfooty.promote_ingestion_batch(UUID)` in the same transaction. Items that pass the implemented checks are promoted; unresolved dependencies and conflicts remain provisional/conflicted. An `accepted` batch means every item was promoted or already present. It does not mean the fixture is prediction-ready.
 
 ## 4. Security boundary
 
 - Database credentials are read server-side from `OPENFOOTY_CANONICAL_DATABASE_URL`.
 - The AI caller does not receive a database URL, password, arbitrary SQL access or database role.
 - The `openfooty_ingest` role is NOLOGIN and has only source/evidence/ingestion permissions.
-- Live development permission checks confirm it cannot read or insert canonical fixtures, promote observations, delete observations, or log in.
+- Live development permission checks confirm it cannot directly write canonical domain tables; it can execute the controlled promotion function. It cannot log in as the NOLOGIN group role.
 - A separate runtime login and secret must be provisioned through a secret manager before deployment.
 - No public endpoint is enabled. Authentication, rate limits, request logging/redaction, deployment controls and a runtime identity remain required.
 
@@ -56,15 +59,9 @@ The older `OPENFOOTY_DATABASE_URL` and migration 001 continue to support legacy 
 
 ## 5. Promotion and prediction
 
-There is deliberately no automatic promotion path in this stage. Before candidate data can enter typed canonical tables, a separate review/promotion workflow must enforce:
-- identity and natural-key resolution;
-- source lineage and independent-source reconciliation;
-- evidence classification and confidence policy;
-- domain-specific schema and cross-table invariants;
-- valid-time, recorded-time and prediction-cutoff checks;
-- conflict resolution and append-only change logging.
+Migration 006 provides automatic, controlled promotion for the 16 packet perimeters. It resolves dependencies and applies the structural/relational checks implemented in SQL. This does not independently verify the truth of an AI-researched claim, guarantee cross-source corroboration, or establish prediction readiness. Unresolved and conflicting items remain outside canonical prediction inputs.
 
-Prediction read views and a read-only prediction role are not yet deployed. The prediction application is not connected to the development branch.
+Migration 007 provides prediction-facing views and a separate NOLOGIN read-only group role. A runtime login and app secret are still required before the prediction application can connect.
 
 ## 6. Clean-slate and rollback rules
 
