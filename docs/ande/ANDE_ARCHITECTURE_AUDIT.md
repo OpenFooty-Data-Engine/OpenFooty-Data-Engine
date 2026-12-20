@@ -61,7 +61,7 @@ Scale (verified by file counts, excluding `.git`):
 
 - 229 Python source files, 79,485 lines under `src/`.
 - 309 test files.
-- 18 canonical CSV schemas (`SCHEMA_VERSION = "8"`).
+- 20 canonical CSV schemas (`SCHEMA_VERSION = "10"`), including the canonical `availability` contract added in Phase 5a.
 - 70 GitHub Actions workflows.
 - 37 configuration files.
 - 20 configured target competitions (`config/target_competitions.toml`).

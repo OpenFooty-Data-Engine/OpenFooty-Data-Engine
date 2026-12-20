@@ -2,7 +2,7 @@ from openfooty.schemas import SCHEMA_VERSION, SCHEMAS
 
 
 def test_all_datasets_have_unique_columns():
-    assert SCHEMA_VERSION == "9"
+    assert SCHEMA_VERSION == "10"
     assert SCHEMAS
     for columns in SCHEMAS.values():
         assert len(columns) == len(set(columns))
@@ -17,6 +17,22 @@ def test_completion_candidates_are_an_append_only_overlay():
     # The overlay must not become a canonical fixture/result writer input.
     assert "fixture_id" not in columns
     assert "home_score" not in columns
+
+
+def test_availability_is_a_canonical_dataset_with_evidence_columns():
+    columns = SCHEMAS["availability"]
+    for name in (
+        "fixture_id", "team_id", "player_id", "player_name", "availability",
+        "starting_xi", "goalkeeper", "importance", "reason",
+        "source_id", "source_url", "retrieved_at_utc", "record_hash",
+    ):
+        assert name in columns
+    assert columns == (
+        "fixture_id", "team_id", "player_id", "player_name", "availability",
+        "starting_xi", "goalkeeper", "importance", "reason",
+        "source_id", "source_record_id", "source_url", "retrieved_at_utc",
+        "record_hash", "parser_version",
+    )
 
 
 def test_provider_observations_are_separate_from_canonical_results():

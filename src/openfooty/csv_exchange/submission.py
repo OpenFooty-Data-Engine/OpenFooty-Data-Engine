@@ -63,6 +63,14 @@ def _envelope(
         "current_value": clean(requested.get("current_value")),
         "home_team_id": clean(requested.get("home_team_id")),
         "away_team_id": clean(requested.get("away_team_id")),
+        "fixture_id": clean(requested.get("fixture_id")),
+        "team_id": clean(requested.get("team_id")),
+        "player_id": clean(requested.get("player_id")),
+        "player_name": clean(requested.get("player_name")),
+        "importance": clean(requested.get("importance")),
+        "starting_xi": clean(requested.get("starting_xi")),
+        "goalkeeper": clean(requested.get("goalkeeper")),
+        "reason": clean(requested.get("reason")),
         "abstain_reason": abstain_reason,
     }
 

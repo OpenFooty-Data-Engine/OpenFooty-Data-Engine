@@ -23,6 +23,8 @@ CSV_FIELDS = (
     "availability",
     "starting_xi",
     "goalkeeper",
+    "importance",
+    "reason",
     "source_id",
     "source_record_id",
     "source_url",

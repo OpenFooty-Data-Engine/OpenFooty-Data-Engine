@@ -140,6 +140,52 @@ def test_import_accepts_supported_rows_without_touching_canonical(tmp_path):
     assert {row["validator_outcome"] for row in rows} == {"ACCEPT"}
 
 
+def test_availability_rows_export_and_import_through_the_evidence_gate(tmp_path):
+    queue = {
+        "items": [{
+            "dataset": "availability",
+            "entity_key": f"{FIXTURE}:team-a:player-1",
+            "field_name": "availability",
+            "state": "MISSING",
+            "current_value": "",
+            "fixture_id": FIXTURE,
+            "team_id": "team-a",
+            "player_id": "player-1",
+            "player_name": "Mikel Merino",
+            "importance": "75",
+            "evidence": [{
+                "evidence_id": "EV-AVAIL",
+                "source_id": "premierleague",
+                "source_name": "Premier League",
+                "url": "https://www.premierleague.com/players/1",
+                "quote": "Mikel Merino is out with a knee injury.",
+                "retrieved_at_utc": "2026-12-19T12:00:00Z",
+            }],
+        }]
+    }
+    exported = export_batch(
+        queue, tmp_path / "out",
+        competition_id="eng-premier-league", season_id="2026-27",
+    )
+    with zipfile.ZipFile(exported["package"]) as archive:
+        assert "availability.csv" in archive.namelist()
+    package = _rewrite(exported["package"], tmp_path / "returned.zip", {
+        "availability.csv": _fill(
+            read_package(exported["package"])["files"]["availability.csv"],
+            {(f"{FIXTURE}:team-a:player-1", "availability"): ("unavailable", "EV-AVAIL")},
+        ),
+    })
+    store = CsvStore(tmp_path / "data")
+    report = import_submission(package, store, output_dir=tmp_path / "data")
+    assert report["outcomes"] == {"ACCEPT": 1}
+    assert report["canonical_touched"] is False
+    assert not (tmp_path / "data" / "availability.csv").exists()
+    candidate = store.read("completion_candidates")[0]
+    assert candidate["dataset"] == "availability"
+    assert candidate["proposed_value"] == "unavailable"
+    assert candidate["validator_outcome"] == "ACCEPT"
+
+
 def test_blank_value_is_unknown_not_zero(tmp_path):
     result = _export(tmp_path)
     store = CsvStore(tmp_path / "data")

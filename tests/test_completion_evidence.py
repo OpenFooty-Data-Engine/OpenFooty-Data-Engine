@@ -99,6 +99,82 @@ def test_rejects_an_unknown_result_status():
     assert "UNKNOWN_RESULT_STATUS" in result.reasons
 
 
+def test_accepts_an_evidenced_player_availability_status():
+    result = validate_candidate(_candidate(
+        dataset="availability",
+        entity_key="f1:team-a:player-1",
+        field_name="availability",
+        proposed_value="unavailable",
+        quoted_evidence="Mikel Merino is out with a knee injury.",
+    ))
+    assert result.outcome == "ACCEPT"
+    assert result.normalized["dataset"] == "availability"
+
+
+def test_rejects_availability_without_supporting_language():
+    result = validate_candidate(_candidate(
+        dataset="availability",
+        entity_key="f1:team-a:player-1",
+        field_name="availability",
+        proposed_value="unavailable",
+        quoted_evidence="Mikel Merino trained with the squad.",
+    ))
+    assert result.outcome == "REJECT"
+    assert "QUOTE_DOES_NOT_SUPPORT_AVAILABILITY" in result.reasons
+
+
+def test_rejects_unknown_availability_status():
+    result = validate_candidate(_candidate(
+        dataset="availability",
+        entity_key="f1:team-a:player-1",
+        field_name="availability",
+        proposed_value="probably",
+        quoted_evidence="Mikel Merino is probably fit.",
+    ))
+    assert result.outcome == "REJECT"
+    assert "UNKNOWN_AVAILABILITY_STATUS" in result.reasons
+
+
+def test_validates_availability_flags_and_importance():
+    for field_name, value, reason in (
+        ("starting_xi", "maybe", "INVALID_STARTING_XI_FLAG"),
+        ("goalkeeper", "maybe", "INVALID_GOALKEEPER_FLAG"),
+        ("importance", "101", "IMPORTANCE_OUT_OF_RANGE"),
+        ("importance", "high", "IMPORTANCE_NOT_NUMERIC"),
+    ):
+        result = validate_candidate(_candidate(
+            dataset="availability",
+            entity_key="f1:team-a:player-1",
+            field_name=field_name,
+            proposed_value=value,
+            quoted_evidence="Mikel Merino is in the squad.",
+        ))
+        assert result.outcome == "REJECT"
+        assert reason in result.reasons
+
+
+def test_availability_envelope_preserves_player_context():
+    envelope = validate_envelope(_candidate(
+        dataset="availability",
+        entity_key="f1:team-a:player-1",
+        field_name="player_name",
+        proposed_value="Mikel Merino",
+        quoted_evidence="Mikel Merino is in the squad.",
+        player_id="player-1",
+        player_name="Mikel Merino",
+        importance="75",
+        starting_xi="true",
+        goalkeeper="false",
+        reason="returning from injury",
+    ))
+    assert envelope["player_id"] == "player-1"
+    assert envelope["player_name"] == "Mikel Merino"
+    assert envelope["importance"] == "75"
+    assert envelope["starting_xi"] == "true"
+    assert envelope["goalkeeper"] == "false"
+    assert envelope["reason"] == "returning from injury"
+
+
 def test_requires_adjudication_when_contradicting_an_observation():
     result = validate_candidate(_candidate(), contradicts_observation=True)
     assert result.outcome == "REJECT"

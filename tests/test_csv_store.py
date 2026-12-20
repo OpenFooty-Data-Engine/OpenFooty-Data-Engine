@@ -21,6 +21,33 @@ def test_write_deduplicates_identical_records(tmp_path):
     assert len(store.read("competitions")) == 1
 
 
+def test_availability_round_trips_with_evidence_and_player_context(tmp_path):
+    store = CsvStore(tmp_path)
+    row = {
+        "fixture_id": "fixture-1",
+        "team_id": "team-1",
+        "player_id": "player-1",
+        "player_name": "Mikel Merino",
+        "availability": "unavailable",
+        "starting_xi": "false",
+        "goalkeeper": "false",
+        "importance": "75",
+        "reason": "knee injury",
+        "source_id": "premierleague",
+        "source_record_id": "player-1",
+        "source_url": "https://www.premierleague.com/players/1",
+        "retrieved_at_utc": "2026-12-19T12:00:00Z",
+        "parser_version": "test-v1",
+    }
+    assert store.write("availability", [row]) == 1
+    saved = store.read("availability")[0]
+    assert saved["player_name"] == "Mikel Merino"
+    assert saved["availability"] == "unavailable"
+    assert saved["importance"] == "75"
+    assert len(saved["record_hash"]) == 64
+    assert list(saved) == list(SCHEMAS["availability"])
+
+
 def test_unknown_dataset_rejected(tmp_path):
     store = CsvStore(tmp_path)
     try:
