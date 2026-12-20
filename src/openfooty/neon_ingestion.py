@@ -151,10 +151,10 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             raise IngestionError("evidence.excerpt must be a string of at most 4000 characters")
         method_version = _text(evidence.get("method_version"), "evidence.method_version", 100)
         content_hash = evidence.get("content_sha256")
-        if content_hash is None:
-            content_hash = _sha256({"url": source_url, "claim": claim, "excerpt": excerpt})
         if not isinstance(content_hash, str) or not SHA256_RE.fullmatch(content_hash):
-            raise IngestionError("evidence.content_sha256 must be 64 lowercase hex characters")
+            raise IngestionError(
+                "evidence.content_sha256 is required and must be 64 lowercase hex characters"
+            )
         confidence = evidence.get("confidence")
         if confidence is not None and (
             not isinstance(confidence, (int, float)) or isinstance(confidence, bool)
