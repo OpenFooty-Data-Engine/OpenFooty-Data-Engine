@@ -15,7 +15,7 @@ There is no separate data-provider platform, queue platform, MCP server, agent s
 
 ## One record's path
 
-`Research → evidence-backed JSON → Neon provisional record → validation/review → canonical record → prediction app`
+`Research → evidence-backed JSON → Neon staging → automatic structural/relational promotion → prediction views → prediction app`
 
 - If the source cannot be checked, the fact is not submitted as verified.
 - If identity is uncertain, keep it provisional.
@@ -30,23 +30,13 @@ There is no separate data-provider platform, queue platform, MCP server, agent s
 
 There is no pre-approved provider list, source qualification, or manual source onboarding. For each researched fact, the AI supplies the exact HTTPS page URL and a short supporting excerpt/claim. Neon automatically records the URL's host as lightweight attribution metadata. This does not approve, certify, or restrict that website; it simply records where the research came from. The evidence-packet digest is generated automatically from the captured URL, excerpt, claim, and timestamps.
 
-## Validation and approval
+## Validation and promotion
 
-Keep one review gate between provisional submissions and canonical data:
+The ingestion service validates the packet shape, HTTPS evidence URL, timestamps, field types and perimeter-specific requirements. It then stages each item and calls the controlled `openfooty.promote_ingestion_batch(UUID)` function in the same database transaction.
 
-1. Validate the JSON contract, evidence URL, timestamps, and evidence-packet digest.
-2. Resolve the natural key against canonical identities. Never create a new team, player, or fixture just because a name looks similar.
-3. Apply the domain checks:
-   - fixtures: competition, season, home/away identity, schedule status and timezone;
-   - results: completed/abandoned status, score and result basis;
-   - statistics: metric definition, unit, entity and fixture;
-   - standings: competition/season/stage and snapshot time;
-   - tactics: named dimensions, evidence window and assessment label;
-   - availability: player/team identity and valid-time interval.
-4. Accept only evidence-supported, internally consistent records. Keep ambiguous or conflicting records out of canonical tables.
-5. Write the canonical row and its evidence/change-log reference in one transaction.
+The promotion function processes the 16 supported perimeters in dependency order. It resolves natural keys, checks implemented relational/domain constraints, and writes valid rows to canonical tables. Missing dependencies and conflicting identities remain provisional/conflicted with machine-readable outcomes. The ingestion login can execute the function but cannot directly write canonical domain tables.
 
-Initially, promotion is a reviewed operator action. AI cannot promote records and the ingestion role cannot write canonical tables. Automation of promotion is a later decision, not a prerequisite for this simple architecture.
+This is automatic structural and relational promotion, not an independent fact-checking or prediction-readiness guarantee. AI research must still avoid fabrication; prediction views and readiness checks determine whether data is usable downstream.
 
 ## Prediction app boundary
 
