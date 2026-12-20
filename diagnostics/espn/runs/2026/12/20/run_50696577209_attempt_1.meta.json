@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "workflow": "Layer 4 ESPN fixture quarantine",
+  "run_id": "50696577209",
+  "run_attempt": 1,
+  "commit_sha": "680bc0bea3bdaec7c06c0a01f50696f0768df689",
+  "event": "schedule",
+  "ref": "refs/heads/main",
+  "runner": {
+    "name": "blacksmith-2vcpu-ubuntu-2604-bfcgh477mgohrcdm",
+    "os": "Linux"
+  },
+  "python_version": "3.12.14",
+  "job_status": "success",
+  "collection_outcome": "success",
+  "overall_pass": true,
+  "report_file": "espn_fixtures.json",
+  "fixture_report_sha256": "38e81a9eb36cd0f656fa08059dd9d138629921ab2c8237530fedb47b2e67cb02",
+  "season": "2026/27",
+  "competition_slugs": [
+    "eng.1",
+    "fra.1",
+    "por.1",
+    "esp.2",
+    "ita.2",
+    "ger.1",
+    "uefa.champions"
+  ],
+  "competition_count": 7,
+  "request_count": 49,
+  "request_budget": {
+    "rolling_window_days": 7,
+    "hard_cap": 50,
+    "planned_max_per_collection": 49,
+    "requests_used": 49,
+    "policy": "durable rolling ledger; one weekly scheduled run; manual dispatch and reruns blocked"
+  },
+  "request_budget_reservation": {
+    "request_count": 49,
+    "reservation_status": "CHARGED_BEFORE_COLLECTION",
+    "reserved_at_utc": "2026-12-20T23:46:12.997807Z",
+    "run_id": "50696577209",
+    "window_days": 7
+  },
+  "fixture_count": 31,
+  "unique_source_event_ids": 31,
+  "duplicate_source_event_id_count": 0,
+  "duplicate_natural_key_count": 0,
+  "status_counts": {
+    "completed": 17,
+    "scheduled": 14
+  },
+  "snapshot_baseline": true,
+  "snapshot_diff_counts": null,
+  "snapshot_diff_reason": "No previous successful ESPN quarantine snapshot was available.",
+  "raw_payloads_retained": false,
+  "storage_boundary": "quarantine_only",
+  "canonical_ingestion": false,
+  "training_use": false,
+  "prediction_use": false,
+  "generated_at_utc": "2026-12-20T23:46:14.655042Z"
+}
