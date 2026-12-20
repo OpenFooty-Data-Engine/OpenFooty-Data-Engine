@@ -15,10 +15,10 @@ Defensive statistics,defensive_statistics.csv,match_statistics,PARTIAL,src/openf
 Goalkeeping statistics,goalkeeping_statistics.csv,match_statistics,PARTIAL,src/openfooty/schemas.py,"rows inside match_statistics; no dedicated schema"
 Disciplinary statistics,disciplinary_statistics.csv,match_statistics,PARTIAL,src/openfooty/schemas.py,"rows inside match_statistics; no dedicated schema"
 Set-piece statistics,set_piece_statistics.csv,match_statistics,PARTIAL,src/openfooty/schemas.py,"rows inside match_statistics; no dedicated schema"
-Players,players.csv,players,PARTIAL,src/openfooty/schemas.py; src/openfooty/espn_rosters.py,canonical schema v11 and deterministic ESPN roster normalization; no bulk canonical population yet
+Players,players.csv,players,PARTIAL,src/openfooty/schemas.py; src/openfooty/espn_rosters.py,canonical schema v12 and deterministic ESPN roster normalization; no bulk canonical population yet
 Player team history,player_team_history.csv,(none),ABSENT,(none),"no canonical dataset"
 Player match statistics,player_match_statistics.csv,player_statistics,ABSENT,src/openfooty/coverage.py,"coverage expects player_statistics but no canonical schema"
-Player availability,player_availability.csv,availability,PARTIAL,"src/openfooty/schemas.py; src/openfooty/espn_team_sheets.py; src/openfooty/completion_evidence.py","canonical schema v11 and CSV-exchange evidence gate added; player identity prerequisite now available; no canonical rows yet"
+Player availability,player_availability.csv,availability,PARTIAL,"src/openfooty/schemas.py; src/openfooty/espn_team_sheets.py; src/openfooty/completion_evidence.py","canonical schema v12 and CSV-exchange evidence gate added; player identity prerequisite now available; no canonical rows yet"
 Squad lineups,squad_lineups.csv,lineups,ABSENT,src/openfooty/espn_team_sheets.py,"coverage expects lineups; no canonical schema"
 Player positions,player_positions.csv,(none),ABSENT,(none),"no canonical dataset"
 Formations,formations.csv,(none),PARTIAL,"src/openfooty/espn_team_sheets.py; src/openfooty/tactical_features.py","not a canonical CSV"

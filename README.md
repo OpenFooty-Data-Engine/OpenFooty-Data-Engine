@@ -31,6 +31,27 @@ openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir dat
 
 The three completion commands are offline; they make no provider requests and do not write canonical datasets. `bootstrap-official-fixtures` is dry-run unless `--apply` is set; the nightly workflow reports candidates and only writes when `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true`. It only bootstraps competitions that are explicitly enabled and have no canonical fixtures. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
 
+## ChatGPT direct data interface
+
+ChatGPT can act as the primary football-data supplier through an authenticated
+JSON interface over the existing canonical store. It reads coverage, identifies
+missing fields, submits evidence-backed records, and verifies each write. Only
+`VERIFIED` evidence reaches canonical data; provisional or conflicting evidence
+stays in the append-only evidence and audit datasets.
+
+```bash
+export OPENFOOTY_CHATGPT_DATA_TOKEN='<long-random-token>'
+openfooty chatgpt-data serve --data-dir data/processed --host 127.0.0.1 --port 8765
+openfooty chatgpt-data missing --data-dir data/processed --competition-id es-laliga
+openfooty chatgpt-data submit --data-dir data/processed --file batch.json
+openfooty chatgpt-data verify --data-dir data/processed --batch-id CHATGPT-001
+```
+
+See [the direct data contract](docs/CHATGPT_DATA_CONTRACT.md), [the integration
+guide](docs/CHATGPT_DATABASE_INTEGRATION.md), and [the deployment
+guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The service writes the canonical CSV
+store; the PostgreSQL metadata database remains operational-only.
+
 ## Operating principles
 
 - No paid sports APIs or paid upgrades. Use public websites and free-tier APIs; credentialed free tiers must use GitHub Actions secrets and explicit source-level request/credit budgets.

@@ -1,0 +1,246 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenFooty ChatGPT Direct Data API",
+    "version": "chatgpt-direct-data-v1",
+    "description": "Authenticated read/write interface over the existing OpenFooty canonical store. Only VERIFIED evidence reaches canonical data."
+  },
+  "servers": [
+    {
+      "url": "https://replace-with-your-openfooty-data-host.example"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {"type": "string"},
+                    "api_version": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets": {
+      "get": {
+        "operationId": "listDatasets",
+        "summary": "List writable canonical datasets and natural keys",
+        "responses": {
+          "200": {
+            "description": "Supported datasets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "api_version": {"type": "string"},
+                    "datasets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "dataset": {"type": "string"},
+                          "key": {"type": "array", "items": {"type": "string"}}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/read": {
+      "post": {
+        "operationId": "readRecords",
+        "summary": "Read canonical or evidence records",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["dataset"],
+                "properties": {
+                  "dataset": {"type": "string"},
+                  "filters": {"type": "object", "additionalProperties": {"type": "string"}},
+                  "as_of_utc": {"type": "string", "format": "date-time"},
+                  "limit": {"type": "integer", "minimum": 1, "maximum": 5000},
+                  "offset": {"type": "integer", "minimum": 0}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Matching records"},
+          "400": {"description": "Invalid request"},
+          "401": {"description": "Unauthorized"}
+        }
+      }
+    },
+    "/v1/missing": {
+      "post": {
+        "operationId": "missingData",
+        "summary": "Report missing data for a competition and season",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "competition_id": {"type": "string"},
+                  "season_id": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Coverage report"},
+          "401": {"description": "Unauthorized"}
+        }
+      }
+    },
+    "/v1/submit": {
+      "post": {
+        "operationId": "submitBatch",
+        "summary": "Submit a batch of canonical records with evidence",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Submission"}
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Per-record outcomes"},
+          "401": {"description": "Unauthorized"},
+          "409": {"description": "Batch ID reused with a different payload"},
+          "422": {"description": "Evidence or update contract violation"}
+        }
+      }
+    },
+    "/v1/reconcile": {
+      "post": {
+        "operationId": "reconcileBatch",
+        "summary": "Dry-run a batch without writing",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Submission"}
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Dry-run outcomes"},
+          "401": {"description": "Unauthorized"},
+          "422": {"description": "Contract violation"}
+        }
+      }
+    },
+    "/v1/batches/{batch_id}": {
+      "get": {
+        "operationId": "verifyBatch",
+        "summary": "Verify a submitted batch by reading the records back",
+        "parameters": [
+          {
+            "name": "batch_id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {"description": "Verification result"},
+          "401": {"description": "Unauthorized"},
+          "404": {"description": "Batch not found"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Evidence": {
+        "type": "object",
+        "required": [
+          "source_name",
+          "source_url",
+          "retrieved_at_utc",
+          "quoted_evidence",
+          "classification"
+        ],
+        "properties": {
+          "source_name": {"type": "string"},
+          "source_url": {"type": "string", "format": "uri"},
+          "source_publication_date": {"type": "string", "format": "date"},
+          "retrieved_at_utc": {"type": "string", "format": "date-time"},
+          "observed_at_utc": {"type": "string", "format": "date-time"},
+          "quoted_evidence": {"type": "string"},
+          "classification": {
+            "type": "string",
+            "enum": ["VERIFIED", "PROVISIONAL", "CONFLICTED", "REJECTED", "UNKNOWN"]
+          },
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "source_record_id": {"type": "string"}
+        }
+      },
+      "Record": {
+        "type": "object",
+        "required": ["dataset", "operation", "values", "evidence"],
+        "properties": {
+          "dataset": {"type": "string"},
+          "operation": {"type": "string", "enum": ["insert", "update"]},
+          "values": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}},
+          "expected_current": {"type": "object", "additionalProperties": {"type": "string"}},
+          "evidence": {"$ref": "#/components/schemas/Evidence"},
+          "prediction_cutoff_utc": {"type": "string", "format": "date-time"}
+        }
+      },
+      "Submission": {
+        "type": "object",
+        "required": ["batch_id", "records"],
+        "properties": {
+          "batch_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+          "submitted_by": {"type": "string"},
+          "prediction_cutoff_utc": {"type": "string", "format": "date-time"},
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1000,
+            "items": {"$ref": "#/components/schemas/Record"}
+          }
+        }
+      }
+    }
+  }
+}

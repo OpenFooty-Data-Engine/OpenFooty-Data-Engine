@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -484,6 +485,38 @@ def main() -> None:
     availability_parser.add_argument("--retrieved-at-utc", required=True)
     availability_parser.add_argument("--data-dir", default="data/processed")
     availability_parser.add_argument("--output", default="data/processed")
+
+    chatgpt_data_parser = subparsers.add_parser(
+        "chatgpt-data",
+        help="Authenticated read/write interface for direct ChatGPT data submissions",
+    )
+    chatgpt_data_sub = chatgpt_data_parser.add_subparsers(
+        dest="chatgpt_data_command", required=True
+    )
+    chatgpt_serve = chatgpt_data_sub.add_parser("serve", help="Run the HTTPS/JSON API")
+    chatgpt_serve.add_argument("--data-dir", default="data/processed")
+    chatgpt_serve.add_argument("--host", default="127.0.0.1")
+    chatgpt_serve.add_argument("--port", type=int, default=8765)
+    chatgpt_read = chatgpt_data_sub.add_parser("read", help="Read canonical records")
+    chatgpt_read.add_argument("--data-dir", default="data/processed")
+    chatgpt_read.add_argument("--dataset", required=True)
+    chatgpt_read.add_argument("--filters", default="{}", help="JSON object of exact-match filters")
+    chatgpt_read.add_argument("--as-of-utc", default=None)
+    chatgpt_read.add_argument("--limit", type=int, default=100)
+    chatgpt_read.add_argument("--offset", type=int, default=0)
+    chatgpt_missing = chatgpt_data_sub.add_parser("missing", help="Report missing canonical data")
+    chatgpt_missing.add_argument("--data-dir", default="data/processed")
+    chatgpt_missing.add_argument("--competition-id", default="")
+    chatgpt_missing.add_argument("--season-id", default="")
+    chatgpt_submit = chatgpt_data_sub.add_parser("submit", help="Submit a JSON batch")
+    chatgpt_submit.add_argument("--data-dir", default="data/processed")
+    chatgpt_submit.add_argument("--file", required=True)
+    chatgpt_reconcile = chatgpt_data_sub.add_parser("reconcile", help="Dry-run a JSON batch")
+    chatgpt_reconcile.add_argument("--data-dir", default="data/processed")
+    chatgpt_reconcile.add_argument("--file", required=True)
+    chatgpt_verify = chatgpt_data_sub.add_parser("verify", help="Verify a submitted batch")
+    chatgpt_verify.add_argument("--data-dir", default="data/processed")
+    chatgpt_verify.add_argument("--batch-id", required=True)
 
     source_plan_parser = subparsers.add_parser(
         "ande-source-plan",
@@ -1589,7 +1622,6 @@ def main() -> None:
         )
         _write_json_report(args.output, report)
     elif args.command == "run-report":
-        import os
         from datetime import datetime, timezone
 
         from . import __version__
@@ -1933,6 +1965,48 @@ def main() -> None:
             "path": str(path),
             "fixture_id": args.fixture_id,
         }, indent=2, sort_keys=True))
+    elif args.command == "chatgpt-data":
+        from .chatgpt_data_contract import ContractError
+        from .chatgpt_data_interface import ChatGptDataError, ChatGptDataInterface
+
+        interface = ChatGptDataInterface(args.data_dir)
+        try:
+            if args.chatgpt_data_command == "serve":
+                from .chatgpt_data_api import serve
+
+                interface.authenticate(os.getenv("OPENFOOTY_CHATGPT_DATA_TOKEN"))
+                serve(interface, host=args.host, port=args.port)
+                return 0
+            interface.authenticate(os.getenv("OPENFOOTY_CHATGPT_DATA_TOKEN"))
+            if args.chatgpt_data_command == "read":
+                result = interface.read(
+                    args.dataset,
+                    filters=json.loads(args.filters),
+                    as_of_utc=args.as_of_utc,
+                    limit=args.limit,
+                    offset=args.offset,
+                )
+            elif args.chatgpt_data_command == "missing":
+                result = interface.missing(
+                    competition_id=args.competition_id,
+                    season_id=args.season_id,
+                )
+            elif args.chatgpt_data_command == "verify":
+                result = interface.verify(args.batch_id)
+            else:
+                envelope = json.loads(Path(args.file).read_text(encoding="utf-8"))
+                result = (
+                    interface.reconcile(envelope)
+                    if args.chatgpt_data_command == "reconcile"
+                    else interface.submit(envelope)
+                )
+            print(json.dumps(result, indent=2, sort_keys=True))
+        except PermissionError:
+            print(json.dumps({"error": {"code": "UNAUTHORIZED", "message": "Set OPENFOOTY_CHATGPT_DATA_TOKEN."}}))
+            return 2
+        except (ChatGptDataError, ContractError) as error:
+            print(json.dumps({"error": {"code": error.code, "message": str(error)}}))
+            return 2
     elif args.command == "ande-source-plan":
         from .research_source_registry import (
             ResearchRequest,

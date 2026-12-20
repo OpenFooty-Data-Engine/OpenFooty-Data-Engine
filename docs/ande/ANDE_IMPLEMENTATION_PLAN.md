@@ -95,7 +95,7 @@ Only if a configured market in Phase 3 declares a player or availability field a
 - Each row carries provenance and evidence like every other dataset.
 
 **Phase 5a — availability contract (implemented):** `availability` is now a
-canonical schema (`SCHEMA_VERSION = "11"`) with player identity, status,
+canonical schema (`SCHEMA_VERSION = "12"`) with player identity, status,
 starting-XI and goalkeeper flags, model importance, reason, and full provenance.
 The ANDE CSV exchange exports availability assignments and the evidence gate
 accepts only statuses whose quoted evidence contains supporting language. It

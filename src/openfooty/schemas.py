@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "11"
+SCHEMA_VERSION = "12"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -122,5 +122,25 @@ SCHEMAS = {
         "model_id", "prompt_sha256", "response_sha256", "confidence",
         "validator_outcome", "validator_reason", "reviewer_status",
         "created_at_utc", "evidence_id", "record_hash",
+    ),
+    # Direct ChatGPT submissions are evidence-first. A canonical row is written
+    # only when this registry records a VERIFIED observation for it.
+    "data_evidence": (
+        "evidence_id", "batch_id", "dataset", "entity_key", "field_name",
+        "observed_value", "source_name", "source_url", "source_publication_date",
+        "retrieved_at_utc", "observed_at_utc", "quoted_evidence", "evidence_sha256",
+        "classification", "confidence", "prediction_cutoff_utc", "created_at_utc",
+        "record_hash",
+    ),
+    "chatgpt_data_batches": (
+        "batch_id", "submitted_at_utc", "payload_sha256", "status",
+        "records_total", "records_inserted", "records_updated", "records_unchanged",
+        "records_provisional", "records_conflicted", "records_rejected",
+        "result_json", "record_hash",
+    ),
+    "chatgpt_data_audit": (
+        "audit_id", "batch_id", "event", "dataset", "entity_key", "field_name",
+        "outcome", "reason", "record_hash_before", "record_hash_after",
+        "evidence_id", "created_at_utc", "record_hash",
     ),
 }
