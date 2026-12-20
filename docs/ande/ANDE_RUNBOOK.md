@@ -107,6 +107,20 @@ field. `team_performance` and `standings` report
 Candidates are not canonical data. Promotion stays a separate, reviewed step
 (`promotion-*` commands). An AI submission never promotes itself.
 
+## Submission records
+
+Keep each completed exchange under `data/ande_submissions/<batch_id>/`:
+
+- `queue.json` — the engine request;
+- `export/<batch_id>.zip` — the empty template package;
+- `returned/<batch_id>.zip` — the filled package;
+- `package/` — extracted filled CSVs, manifest, README and evidence bundle;
+- `completion_candidates.csv` — the staged candidates;
+- `import_report.json` — the import ledger entry;
+- `SUBMISSION.md` — source, exact quotes, filled values and explicit unknowns.
+
+The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
+
 ## What the engine will refuse
 
 | Situation | Result |
