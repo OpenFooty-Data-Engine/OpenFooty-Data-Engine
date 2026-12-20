@@ -80,7 +80,7 @@ PERIMETER_CONTRACTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "venue": (("venue_key",), ("name",)),
     "player": (("player_key",), ("canonical_name",)),
     "player_team_spell": (("player_key", "team_key"), ("valid_from",)),
-    "fixture": (("season_key", "home_team_key", "away_team_key"), ()),
+    "fixture": (("fixture_key", "season_key", "home_team_key", "away_team_key"), ()),
     "fixture_schedule": (("fixture_key",), ("schedule_status",)),
     "result": (("fixture_key", "result_basis"), ("home_score", "away_score", "status")),
     "team_statistic": (("fixture_key", "team_key", "metric_key"), ("numeric_value",)),
@@ -389,14 +389,35 @@ class NeonIngestionService:
                         "status": "provisional",
                     })
                 cursor.execute(
-                    """UPDATE openfooty.ingestion_batches
-                       SET status = 'accepted' WHERE batch_id = %s""",
+                    "SELECT item_key, perimeter, promotion_status, outcome_code, outcome_detail "
+                    "FROM openfooty.promote_ingestion_batch(%s)",
                     (batch["batch_id"],),
                 )
+                promoted_rows = cursor.fetchall()
+                if promoted_rows:
+                    outcomes = [
+                        {
+                            "item_key": row[0],
+                            "perimeter": row[1],
+                            "status": row[2],
+                            "outcome_code": row[3],
+                            "detail": row[4],
+                        }
+                        for row in promoted_rows
+                    ]
+                all_promoted = bool(outcomes) and all(
+                    item["status"] in {"promoted", "unchanged"} for item in outcomes
+                )
+                batch_status = "accepted" if all_promoted else "partial"
         return {
-            "batch_id": batch["batch_id"], "status": "accepted",
+            "batch_id": batch["batch_id"], "status": batch_status,
             "item_count": len(outcomes), "replayed": False, "items": outcomes,
-            "note": "Accepted for ingestion only. All observations remain provisional.",
+            "note": (
+                "Validated records were automatically promoted to canonical tables. "
+                "Unresolved dependencies, unsupported perimeters, and conflicts remain staged."
+                if batch_status == "partial" else
+                "All submitted records were automatically promoted or already present."
+            ),
         }
 
     def verify(self, batch_id: str) -> dict[str, Any]:
