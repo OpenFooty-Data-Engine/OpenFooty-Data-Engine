@@ -15,6 +15,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Mapping
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 CONTRACT_VERSION = "neon-ai-ingestion-v1"
 MAX_ITEMS = 500
@@ -162,6 +163,27 @@ def _validate_perimeter_contract(
     if perimeter == "fixture_schedule" and payload.get("kickoff_utc") is not None:
         if not payload.get("local_kickoff") or not payload.get("timezone_name"):
             raise IngestionError(f"items[{index}] exact kickoff requires local_kickoff and timezone_name")
+        try:
+            local_clock = datetime.fromisoformat(str(payload["local_kickoff"]))
+            if local_clock.tzinfo is not None:
+                raise IngestionError(f"items[{index}].payload.local_kickoff must be local and timezone-naive")
+            zone = ZoneInfo(str(payload["timezone_name"]))
+            utc_clock = datetime.fromisoformat(str(payload["kickoff_utc"]).replace("Z", "+00:00"))
+            if utc_clock.tzinfo is None or utc_clock.utcoffset() is None:
+                raise IngestionError(f"items[{index}].payload.kickoff_utc must include a timezone")
+            fold_zero = local_clock.replace(tzinfo=zone, fold=0)
+            fold_one = local_clock.replace(tzinfo=zone, fold=1)
+            if fold_zero.utcoffset() != fold_one.utcoffset():
+                raise IngestionError(f"items[{index}] local kickoff is ambiguous in its timezone")
+            round_trip = fold_zero.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
+            if round_trip != local_clock:
+                raise IngestionError(f"items[{index}] local kickoff does not exist in its timezone")
+            if fold_zero.astimezone(timezone.utc) != utc_clock.astimezone(timezone.utc):
+                raise IngestionError(f"items[{index}] kickoff_utc does not match local_kickoff and timezone_name")
+        except ZoneInfoNotFoundError as exc:
+            raise IngestionError(f"items[{index}].payload.timezone_name must be a valid IANA timezone") from exc
+        except ValueError as exc:
+            raise IngestionError(f"items[{index}] kickoff timestamps must be valid ISO-8601 values") from exc
     if perimeter == "result":
         if payload["home_score"] > 32767 or payload["away_score"] > 32767:
             raise IngestionError(f"items[{index}] score exceeds the database smallint range")
@@ -215,6 +237,10 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
                 value, f"natural_key.{key}", 500
             )
         _validate_perimeter_contract(perimeter, normalized_key, payload, index)
+        if perimeter == "standing_snapshot":
+            normalized_key["as_of_at"] = _aware_timestamp(
+                normalized_key["as_of_at"], f"items[{index}].natural_key.as_of_at"
+            )
         source_url = _text(evidence.get("source_url"), "evidence.source_url", 2000)
         parsed_url = urlparse(source_url)
         if parsed_url.scheme != "https" or not parsed_url.hostname:
