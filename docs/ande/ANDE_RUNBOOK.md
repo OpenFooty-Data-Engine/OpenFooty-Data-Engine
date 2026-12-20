@@ -114,12 +114,20 @@ Keep each completed exchange under `data/ande_submissions/<batch_id>/`:
 - `queue.json` — the engine request;
 - `export/<batch_id>.zip` — the empty template package;
 - `returned/<batch_id>.zip` — the filled package;
-- `package/` — extracted filled CSVs, manifest, README and evidence bundle;
-- `completion_candidates.csv` — the staged candidates;
+- `package/` — extracted filled CSVs, manifest, README, evidence bundle and submission manifest;
+- `completion_candidates.csv` — the staged candidates produced by this batch only;
+- `identity_report.json` — the six-of-six MD1 gate and the per-batch identity checks;
 - `import_report.json` — the import ledger entry;
+- `reimport_report.json` — the idempotency check;
+- `validation_report.json` — re-validation of the staged candidates;
+- `promotion_decisions.json` — decision-only promotion gate results;
 - `SUBMISSION.md` — source, exact quotes, filled values and explicit unknowns.
 
 The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
+The offline builder for the next batches is `scripts/build_ande_batch.py`; it
+refuses to mint a fixture key unless the six known MD1 keys reproduce six-of-six.
+MD1B and MD2 records are `ANDE-ES-LALIGA-2026-27-MD1B` and
+`ANDE-ES-LALIGA-2026-27-MD2`. No `promotion-apply` is run for these records.
 
 ## Research source selection
 
