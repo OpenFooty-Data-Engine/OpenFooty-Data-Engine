@@ -13,6 +13,9 @@ BEGIN
     IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'SELECT') THEN
         RAISE EXCEPTION 'Ingestion role cannot read the source registry';
     END IF;
+    IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'INSERT') THEN
+        RAISE EXCEPTION 'Ingestion role cannot create automatic source attribution';
+    END IF;
     IF NOT has_table_privilege('openfooty_ingest', 'openfooty.evidence_records', 'INSERT') THEN
         RAISE EXCEPTION 'Ingestion role cannot insert evidence';
     END IF;
