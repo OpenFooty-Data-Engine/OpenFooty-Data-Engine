@@ -1905,7 +1905,11 @@ def main() -> None:
     elif args.command == "espn-availability":
         from .csv_store import CsvStore
         from .espn_rosters import canonical_player_map
-        from .espn_team_sheets import extract_starting_xis, write_availability_csv
+        from .espn_team_sheets import (
+            extract_starting_xis,
+            merge_availability,
+            write_availability_csv,
+        )
 
         summary = json.loads(Path(args.summary).read_text(encoding="utf-8"))
         registry = json.loads(Path(args.team_registry).read_text(encoding="utf-8"))
@@ -1918,11 +1922,14 @@ def main() -> None:
             source_url=args.source_url,
             player_registry=canonical_player_map(players),
         )
-        path = write_availability_csv(rows, Path(args.output) / "availability.csv")
+        store = CsvStore(args.output)
+        merged = merge_availability(store.read("availability"), rows)
+        path = write_availability_csv(merged, Path(args.output) / "availability.csv")
         print(json.dumps({
             "status": "AVAILABILITY_WRITTEN",
             "dataset": "availability",
-            "rows": len(rows),
+            "parsed": len(rows),
+            "written": len(merged),
             "path": str(path),
             "fixture_id": args.fixture_id,
         }, indent=2, sort_keys=True))

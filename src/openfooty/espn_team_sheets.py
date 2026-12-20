@@ -136,6 +136,35 @@ def extract_starting_xis(
     return rows
 
 
+def _availability_key(row: Mapping[str, Any]) -> tuple[str, str, str]:
+    fixture_id = str(row.get("fixture_id") or "").strip()
+    player_id = str(row.get("player_id") or "").strip()
+    source_id = str(row.get("source_id") or "").strip()
+    if not fixture_id or not player_id or not source_id:
+        raise TeamSheetError("Availability rows require fixture_id, player_id and source_id.")
+    return fixture_id, player_id, source_id
+
+
+def merge_availability(
+    existing: Iterable[Mapping[str, Any]],
+    incoming: Iterable[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Merge availability rows by fixture, player and source, preferring incoming."""
+    merged: dict[tuple[str, str, str], dict[str, Any]] = {}
+    order: list[tuple[str, str, str]] = []
+    for row in existing:
+        key = _availability_key(row)
+        if key not in merged:
+            order.append(key)
+        merged[key] = dict(row)
+    for row in incoming:
+        key = _availability_key(row)
+        if key not in merged:
+            order.append(key)
+        merged[key] = dict(row)
+    return [merged[key] for key in order]
+
+
 def write_availability_csv(
     rows: Iterable[Mapping[str, Any]], path: str | Path
 ) -> Path:

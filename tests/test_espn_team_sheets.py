@@ -7,6 +7,7 @@ import pytest
 from openfooty.espn_team_sheets import (
     TeamSheetError,
     extract_starting_xis,
+    merge_availability,
     write_availability_csv,
 )
 
@@ -131,10 +132,36 @@ def test_cli_writes_availability_with_canonical_player_ids(tmp_path, monkeypatch
     result = json.loads(capsys.readouterr().out)
 
     assert result["status"] == "AVAILABILITY_WRITTEN"
-    assert result["rows"] == 22
+    assert result["parsed"] == 22
+    assert result["written"] == 22
     availability = (tmp_path / "out" / "availability.csv").read_text(encoding="utf-8")
     assert "canonical-291609" in availability
     assert "canonical-fixture:291609" in availability
+
+    main()
+    again = json.loads(capsys.readouterr().out)
+    assert again["parsed"] == 22
+    assert again["written"] == 22
+    assert (tmp_path / "out" / "availability.csv").read_text(encoding="utf-8").count("\n") == 23
+
+
+def test_merge_availability_replaces_same_fixture_and_keeps_other_fixtures():
+    existing = [
+        {"fixture_id": "f1", "player_id": "p1", "source_id": "espn", "availability": "available"},
+        {"fixture_id": "f2", "player_id": "p1", "source_id": "espn", "availability": "available"},
+    ]
+    incoming = [
+        {"fixture_id": "f1", "player_id": "p1", "source_id": "espn", "availability": "injured"},
+        {"fixture_id": "f3", "player_id": "p1", "source_id": "espn", "availability": "available"},
+    ]
+
+    merged = merge_availability(existing, incoming)
+
+    assert len(merged) == 3
+    by_fixture = {row["fixture_id"]: row for row in merged}
+    assert by_fixture["f1"]["availability"] == "injured"
+    assert by_fixture["f2"]["availability"] == "available"
+    assert by_fixture["f3"]["availability"] == "available"
 
 
 def test_rejects_a_partial_roster():
