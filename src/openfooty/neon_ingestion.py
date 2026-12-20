@@ -39,10 +39,6 @@ class BatchConflict(IngestionError):
     """A batch ID was reused with a different payload."""
 
 
-class SourceNotRegistered(IngestionError):
-    """The evidence source is not in the controlled source registry."""
-
-
 def _canonical_json(value: Any) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
@@ -120,11 +116,12 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             normalized_key[_text(key, "natural_key field", 100)] = _text(
                 value, f"natural_key.{key}", 500
             )
-        source_key = _text(evidence.get("source_key"), "evidence.source_key", 120)
         source_url = _text(evidence.get("source_url"), "evidence.source_url", 2000)
         parsed_url = urlparse(source_url)
-        if parsed_url.scheme != "https" or not parsed_url.netloc:
+        if parsed_url.scheme != "https" or not parsed_url.hostname:
             raise IngestionError("evidence.source_url must be an absolute HTTPS URL")
+        # Attribution is derived from the evidence URL; no provider approval gate.
+        source_key = f"web:{parsed_url.hostname.lower()}"
         classification = _text(
             evidence.get("classification"), "evidence.classification", 20
         ).lower()
@@ -247,16 +244,20 @@ class NeonIngestionService:
                 outcomes = []
                 for item in batch["items"]:
                     evidence = item["evidence"]
+                    # Automatically create/reuse lightweight source attribution.
+                    parsed_source_url = urlparse(evidence["source_url"])
+                    host = parsed_source_url.hostname.lower()
+                    base_url = f"{parsed_source_url.scheme}://{host}"
                     cursor.execute(
-                        "SELECT source_id FROM openfooty.sources WHERE source_key = %s AND active",
-                        (evidence["source_key"],),
+                        """INSERT INTO openfooty.sources
+                           (source_key, display_name, publisher, source_type,
+                            source_family, base_url, active)
+                           VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
+                           ON CONFLICT (source_key) DO UPDATE SET active = TRUE
+                           RETURNING source_id""",
+                        (evidence["source_key"], host, host, base_url),
                     )
-                    source_row = cursor.fetchone()
-                    if not source_row:
-                        raise SourceNotRegistered(
-                            f"source_key is not registered or inactive: {evidence['source_key']}"
-                        )
-                    source_id = source_row[0]
+                    source_id = cursor.fetchone()[0]
                     cursor.execute(
                         """INSERT INTO openfooty.evidence_records
                            (source_id, source_url, source_native_id, published_at, observed_at,
