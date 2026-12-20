@@ -127,11 +127,61 @@ def test_batch_b_selects_exactly_ten_md2_fixtures():
     }
 
 
-def test_md3_to_md7_are_deferred():
+def test_md3_to_md7_are_selectable():
     data = _data()
     for round_name in ("Matchday 3", "Matchday 4", "Matchday 5", "Matchday 6", "Matchday 7"):
-        with pytest.raises(BatchBuildError):
-            select_fixtures(data, round_name)
+        assert len(select_fixtures(data, round_name)) == 10
+
+
+def test_md8_is_deferred():
+    data = _data()
+    with pytest.raises(BatchBuildError):
+        select_fixtures(data, "Matchday 8")
+
+
+def test_md4_and_md7_have_one_missing_kickoff_each():
+    data = _data()
+    for round_name in ("Matchday 4", "Matchday 7"):
+        fixtures = select_fixtures(data, round_name)
+        assert len([row for row in fixtures if not row["kickoff_time_local"]]) == 1
+
+
+def test_md6_missing_result_stays_blank(tmp_path: Path):
+    data = _data()
+    fixtures = select_fixtures(data, "Matchday 6")
+    result_ids = {row["fixture_id"] for row in data["results"]}
+    missing = [row for row in fixtures if row["fixture_id"] not in result_ids]
+    missing_kickoff = [row for row in fixtures if not row["kickoff_time_local"]]
+    assert len(missing) == 1
+    assert len(missing_kickoff) == 1
+    batch = build_batch(
+        round_name="Matchday 6",
+        batch_id="ANDE-ES-LALIGA-2026-27-MD6",
+        output=tmp_path / "md6",
+        created_at_utc="2026-12-20T00:00:00Z",
+        data_dir=tmp_path / "data",
+        submissions_dir=tmp_path / "subs",
+        fill=True,
+        import_now=True,
+    )
+    assert batch["completed"] == 43
+    assert batch["unresolved"] == 27
+    root = Path(batch["returned"]).parent.parent
+    rows = list(csv.DictReader(open(root / "package" / "results.csv")))
+    missing_rows = [row for row in rows if row["entity_key"] == missing[0]["fixture_id"]]
+    assert len(missing_rows) == 4
+    assert all(row["proposed_value"] == "" for row in missing_rows)
+    fixture_rows = list(csv.DictReader(open(root / "package" / "fixtures.csv")))
+    kickoff_rows = [
+        row for row in fixture_rows
+        if row["entity_key"] == missing_kickoff[0]["fixture_id"]
+        and row["field_name"] == "kickoff_time_local"
+    ]
+    assert len(kickoff_rows) == 1
+    assert kickoff_rows[0]["proposed_value"] == ""
+    text = (root / "SUBMISSION.md").read_text(encoding="utf-8")
+    assert "`fixtures.kickoff_time_local`" in text
+    assert "`results.home_score` / `results.away_score`" in text
 
 
 def test_duplicate_and_existing_keys_are_rejected():

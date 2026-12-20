@@ -36,7 +36,7 @@ SOURCE_NAME = "OpenFootball España 2026/27 (CC0)"
 COMPETITION_ID = "es-la-liga"
 SEASON_ID = "2026-27"
 IDENTITY_SEASON_ID = "es-la-liga:2026-27"
-SUPPORTED_ROUNDS = frozenset({"Matchday 1", "Matchday 2"})
+SUPPORTED_ROUNDS = frozenset(f"Matchday {number}" for number in range(1, 8))
 QUEUE_FIELDS = (
     ("fixtures", "kickoff_time_local"),
     ("fixtures", "kickoff_timezone"),
@@ -715,12 +715,17 @@ def _submission_markdown(
     lines += ["", "## Evidence", "", "| Evidence | Exact source line |", "| --- | --- |"]
     for row in rows:
         lines.append(f"| {_evidence_id(row.fixture_id)} | `{row.quote}` |")
+    kickoff_unknown = sum(1 for row in rows if not row.kickoff_time_local)
     venue_unknown = sum(1 for row in rows if not row.venue)
     timezone_unknown = sum(1 for row in rows if not row.kickoff_timezone)
+    result_unknown = sum(1 for row in rows if row.fixture_id not in result_by_fixture)
     half_time_unknown = sum(
         1 for row in rows
-        if not clean(result_by_fixture.get(row.fixture_id, {}).get("half_time_home_score"))
-        or not clean(result_by_fixture.get(row.fixture_id, {}).get("half_time_away_score"))
+        if row.fixture_id in result_by_fixture
+        and (
+            not clean(result_by_fixture[row.fixture_id].get("half_time_home_score"))
+            or not clean(result_by_fixture[row.fixture_id].get("half_time_away_score"))
+        )
     )
     lines += [
         "",
@@ -728,12 +733,22 @@ def _submission_markdown(
         "",
         "| Field | Rows | Why it stays blank |",
         "| --- | --- | --- |",
+    ]
+    if kickoff_unknown:
+        lines.append(
+            f"| `fixtures.kickoff_time_local` | {kickoff_unknown} | The source does not publish a kickoff clock for these fixtures. |"
+        )
+    lines += [
         f"| `fixtures.venue` | {venue_unknown} | The source lists fixtures and scores, not stadiums. |",
         f"| `fixtures.kickoff_timezone` | {timezone_unknown} | The source gives a local clock but no timezone. The engine refuses to assume one. |",
     ]
-    if half_time_unknown:
+    if result_unknown:
         lines.append(
-            f"| `results.half_time_*` | {half_time_unknown * 2} | The source has no half-time score for these fixtures. |"
+            f"| `results.home_score` / `results.away_score` | {result_unknown * 2} | The source does not publish a result for these fixtures. |"
+        )
+    if result_unknown or half_time_unknown:
+        lines.append(
+            f"| `results.half_time_*` | {(result_unknown + half_time_unknown) * 2} | The source has no half-time score for these fixtures. |"
         )
     lines += [
         "",
