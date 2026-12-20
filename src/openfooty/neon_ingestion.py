@@ -1,9 +1,9 @@
 """Evidence-bound ingestion service for the Neon canonical store.
 
-This module accepts structured AI research submissions into an append-only
-provisional observation layer. It never executes submitted SQL, never receives
-database credentials from the caller, and never promotes observations into
-prediction-canonical tables.
+This module validates structured AI research submissions, stages evidence-bound
+observations, and invokes the controlled database promotion function in the same
+transaction. It never executes submitted SQL or exposes database credentials to
+the AI caller.
 """
 from __future__ import annotations
 
@@ -378,7 +378,7 @@ class NeonIngestionService:
                        VALUES (%s, %s, %s, %s, 'received', TRUE, %s, %s::jsonb)""",
                     (batch["batch_id"], batch["contract_version"], payload_hash,
                      batch["submitted_by"], len(batch["items"]),
-                     _canonical_json({"promotion_policy": "manual_review_only"})),
+                     _canonical_json({"promotion_policy": "automatic_structural_relational"})),
                 )
                 outcomes = []
                 for item in batch["items"]:
