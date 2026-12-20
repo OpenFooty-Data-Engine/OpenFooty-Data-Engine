@@ -1,0 +1,252 @@
+{
+  "competitions": [
+    {
+      "code": "PL",
+      "competition_id": "eng-pl",
+      "matches": 380
+    },
+    {
+      "code": "ELC",
+      "competition_id": "eng-championship",
+      "matches": 552
+    },
+    {
+      "code": "PD",
+      "competition_id": "es-laliga",
+      "matches": 380
+    },
+    {
+      "code": "BL1",
+      "competition_id": "de-bundesliga",
+      "matches": 306
+    },
+    {
+      "code": "SA",
+      "competition_id": "it-serie-a",
+      "matches": 380
+    },
+    {
+      "code": "FL1",
+      "competition_id": "fr-ligue-1",
+      "matches": 306
+    },
+    {
+      "code": "DED",
+      "competition_id": "nl-eredivisie",
+      "matches": 306
+    },
+    {
+      "code": "PPL",
+      "competition_id": "pt-primeira-liga",
+      "matches": 306
+    }
+  ],
+  "errors": [],
+  "export": "diagnostics/football_data_org_fixture_export.json",
+  "export_sha256": "87efc8a019dc66741dd810183c6afd2b473901e3d77a46377430c0c7334441c8",
+  "fixture_observations": 2916,
+  "request_cap": 18,
+  "requests_attempted": 16,
+  "responses": [
+    {
+      "body_bytes": 375414,
+      "http_status": 200,
+      "name": "matches_PL",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_PL.json",
+      "retrieved_at_utc": "2026-12-20T10:52:30.567055Z",
+      "sha256": "fc7f8cbdeb0c320eefd1e94cb86aeb05aee30a7adbd7ee89c4e31137e0124d31",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PL/matches?season=2026"
+    },
+    {
+      "body_bytes": 16424,
+      "http_status": 200,
+      "name": "standings_PL",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_PL.json",
+      "retrieved_at_utc": "2026-12-20T10:52:35.949887Z",
+      "sha256": "3c6205362daa6692abea94456f178f077f5beb87e44d9bfa3eaecf25e67d4b05",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PL/standings?season=2026"
+    },
+    {
+      "body_bytes": 550127,
+      "http_status": 200,
+      "name": "matches_ELC",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_ELC.json",
+      "retrieved_at_utc": "2026-12-20T10:52:42.854402Z",
+      "sha256": "512ea3c9c161da8f55ce042205fceab75842c3fe9654409075100e51c7438232",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/ELC/matches?season=2026"
+    },
+    {
+      "body_bytes": 19562,
+      "http_status": 200,
+      "name": "standings_ELC",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_ELC.json",
+      "retrieved_at_utc": "2026-12-20T10:52:48.194454Z",
+      "sha256": "646b8037419faad7d0c4cfee317c45b3236e9a1969ca5d87631490b176946664",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/ELC/standings?season=2026"
+    },
+    {
+      "body_bytes": 377218,
+      "http_status": 200,
+      "name": "matches_PD",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_PD.json",
+      "retrieved_at_utc": "2026-12-20T10:52:54.923294Z",
+      "sha256": "d4a95eb453bf2740ffaa5467ced1d206383e7bfdd41b16b6a9bbd45b2cf3f3c3",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PD/matches?season=2026"
+    },
+    {
+      "body_bytes": 16361,
+      "http_status": 200,
+      "name": "standings_PD",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_PD.json",
+      "retrieved_at_utc": "2026-12-20T10:53:00.356386Z",
+      "sha256": "3035f4cd56e27f0926c0949f8ba89abb5656edf430ffbb3e79b5a222c6186e71",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PD/standings?season=2026"
+    },
+    {
+      "body_bytes": 300483,
+      "http_status": 200,
+      "name": "matches_BL1",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_BL1.json",
+      "retrieved_at_utc": "2026-12-20T10:53:07.126473Z",
+      "sha256": "ed267230c0e9122ab17458d01546583d5134ae06fc633fb9da617dc5f390efc9",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/BL1/matches?season=2026"
+    },
+    {
+      "body_bytes": 14672,
+      "http_status": 200,
+      "name": "standings_BL1",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_BL1.json",
+      "retrieved_at_utc": "2026-12-20T10:53:12.548445Z",
+      "sha256": "85d22fdc38b5b4694bde31c1478da4078ab1bfa59c92102d64994a310646a7aa",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/BL1/standings?season=2026"
+    },
+    {
+      "body_bytes": 369235,
+      "http_status": 200,
+      "name": "matches_SA",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_SA.json",
+      "retrieved_at_utc": "2026-12-20T10:53:19.569065Z",
+      "sha256": "1be0d654d18e1614703202afcaf7c80358afc9fb98d0209ab0cefc4c2dd095d4",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/SA/matches?season=2026"
+    },
+    {
+      "body_bytes": 16105,
+      "http_status": 200,
+      "name": "standings_SA",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_SA.json",
+      "retrieved_at_utc": "2026-12-20T10:53:24.749903Z",
+      "sha256": "ef2492334193a5908e35b7a7bedc483da5cd5cc248dfecd5f6f8d387b4f91782",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/SA/standings?season=2026"
+    },
+    {
+      "body_bytes": 299629,
+      "http_status": 200,
+      "name": "matches_FL1",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_FL1.json",
+      "retrieved_at_utc": "2026-12-20T10:53:31.373616Z",
+      "sha256": "588f0a156d959f9ecc70b3e4f3be729005c685f28f6b06200a5471f8098b947f",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/FL1/matches?season=2026"
+    },
+    {
+      "body_bytes": 14664,
+      "http_status": 200,
+      "name": "standings_FL1",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_FL1.json",
+      "retrieved_at_utc": "2026-12-20T10:53:36.948569Z",
+      "sha256": "f254cf963289dc52641472bc6122b4efd66f632ba91ec2443b2cdf7f18e030f1",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/FL1/standings?season=2026"
+    },
+    {
+      "body_bytes": 302581,
+      "http_status": 200,
+      "name": "matches_DED",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_DED.json",
+      "retrieved_at_utc": "2026-12-20T10:53:43.671630Z",
+      "sha256": "a40782750e213668dac040fad98301c9cc77b29a93c93fb850a8d43963e1dbdd",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/DED/matches?season=2026"
+    },
+    {
+      "body_bytes": 14581,
+      "http_status": 200,
+      "name": "standings_DED",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_DED.json",
+      "retrieved_at_utc": "2026-12-20T10:53:49.151706Z",
+      "sha256": "46b527e4371e28ec108afaaf49fdfe2fed5c4a1a0ae4d0224d1443ce0cd35dd6",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/DED/standings?season=2026"
+    },
+    {
+      "body_bytes": 304124,
+      "http_status": 200,
+      "name": "matches_PPL",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/matches_PPL.json",
+      "retrieved_at_utc": "2026-12-20T10:53:55.872037Z",
+      "sha256": "34e62b016c3fae59c9704d5ffc5c10e05b0c311cc246ef6d61cdb2a3dadb1511",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PPL/matches?season=2026"
+    },
+    {
+      "body_bytes": 14859,
+      "http_status": 200,
+      "name": "standings_PPL",
+      "raw_file": "/home/runner/work/_temp/football-data-org-archive/raw/standings_PPL.json",
+      "retrieved_at_utc": "2026-12-20T10:54:01.542980Z",
+      "sha256": "f6e8a3e7529c62a9e356379454a220600c7ceb26ca4456de84bfbca9b107d3bb",
+      "transport_error": "",
+      "url": "https://api.football-data.org/v4/competitions/PPL/standings?season=2026"
+    }
+  ],
+  "source_id": "football-data-org",
+  "source_permission": {
+    "activity_permissions": {
+      "analytics": true,
+      "canonical_ingestion": true,
+      "collection_retention": true,
+      "commercial_use": true,
+      "discovery": true,
+      "evaluation": true,
+      "prediction": false,
+      "quarantine_retention": true,
+      "redistribution": true,
+      "technical_evaluation": true,
+      "training": false
+    },
+    "approved_use_scope": "Project owner authorizes redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources where public_access_evidence is recorded. Technical access controls, source switches, explicit excluded_operations, attribution, provenance and record-level quality gates remain enforced.",
+    "excluded_operations": [
+      "training",
+      "prediction"
+    ],
+    "global_enabled": true,
+    "model_readiness": {
+      "prediction": false,
+      "training": false
+    },
+    "owner_authorized_use": true,
+    "project_owner_public_use_authorization": {
+      "authorization_date": "2026-11-30",
+      "authorized": true,
+      "scope": "Project-owner authorization for redistribution, public release, resale, sublicensing and commercial use of data from publicly accessible sources used by OpenFooty. Applies only where the source register records public_access_evidence; does not override technical access restrictions, explicit excluded_operations, source switches, attribution/provenance requirements or record-level quality gates."
+    },
+    "public_access_evidence_present": true,
+    "rights_status": "PROJECT_OWNER_PUBLIC_USE_AUTHORIZED",
+    "source_enabled": true,
+    "source_id": "football-data-org",
+    "status": "DOWNSTREAM_USE_APPROVED"
+  },
+  "standing_observations": 156,
+  "status": "COMPLETED",
+  "stop_reason": ""
+}
