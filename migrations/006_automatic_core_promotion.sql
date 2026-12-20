@@ -40,6 +40,7 @@ DECLARE
     v_promoted INTEGER := 0;
     v_blocked INTEGER := 0;
 BEGIN
+    PERFORM pg_advisory_xact_lock(hashtextextended(p_batch_id::text, 0));
     IF NOT EXISTS (SELECT 1 FROM openfooty.ingestion_batches b WHERE b.batch_id = p_batch_id) THEN
         RAISE EXCEPTION 'ingestion batch not found';
     END IF;
