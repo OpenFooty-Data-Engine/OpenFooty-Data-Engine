@@ -8,7 +8,6 @@ CREATE SCHEMA IF NOT EXISTS openfooty;
 CREATE TABLE IF NOT EXISTS openfooty.schema_migrations (
     version TEXT PRIMARY KEY,
     description TEXT NOT NULL,
-    checksum_sha256 CHAR(64) NOT NULL CHECK (checksum_sha256 ~ '^[0-9a-f]{64}$'),
     applied_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -461,8 +460,8 @@ CREATE TABLE IF NOT EXISTS openfooty.canonical_change_log (
 );
 CREATE INDEX IF NOT EXISTS canonical_change_log_entity_idx ON openfooty.canonical_change_log(perimeter, changed_at DESC);
 
-INSERT INTO openfooty.schema_migrations(version, description, checksum_sha256)
-VALUES ('002', 'Initial canonical football data model', 'PENDING_CHECKSUM_REPLACE')
+INSERT INTO openfooty.schema_migrations(version, description)
+VALUES ('002', 'Initial canonical football data model')
 ON CONFLICT (version) DO NOTHING;
 
 COMMIT;
