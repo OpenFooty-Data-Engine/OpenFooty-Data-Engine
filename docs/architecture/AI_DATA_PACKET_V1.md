@@ -1,6 +1,6 @@
 # AI Football Data Packet — v1
 
-**Status:** Target packet contract; automatic canonical promotion is not implemented yet  
+**Status:** Implemented packet contract for the development ingestion path  
 **Owner:** OpenFooty  
 **Scope:** AI research/fill → Neon → read-only prediction app
 
@@ -130,7 +130,7 @@ Neon performs basic automatic checks:
 5. Natural-key uniqueness and duplicate/replay detection.
 6. Evidence linkage and batch/item integrity.
 
-Valid, uniquely resolvable core identity/fixture records (competitions, seasons, teams, venues, players, fixtures, schedules and results) are automatically written to canonical tables by migration 006. Other perimeters remain staged until their matching promoter is implemented. Invalid or ambiguous records are retained with a machine-readable reason and do not enter prediction-facing views. No human provider approval is required.
+Migration 006 contains promotion handlers for all 16 listed perimeters. The ingestion service invokes this function automatically within the submission transaction. A record is written to canonical tables only when its perimeter handler can resolve dependencies and satisfy its implemented database checks. Unresolved dependencies and conflicts remain provisional/conflicted; they are not silently filled. Promotion is not the same as prediction readiness: the prediction views apply their own input-presence checks. No human provider approval is required.
 
 The prediction app reads only versioned prediction views through a read-only database role. It does not read provisional ingestion tables or write to Neon.
 
