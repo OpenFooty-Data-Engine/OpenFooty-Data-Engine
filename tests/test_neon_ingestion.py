@@ -118,7 +118,7 @@ class FakeCursor:
         elif "insert into openfooty.ingestion_batches" in normalized:
             self.state["batch"] = (params[2], "received", params[4])
         elif "select source_id from openfooty.sources" in normalized:
-            self.row = ("source-id",)
+            self.row = ("source-id",) if self.state.get("source_available", True) else None
         elif "insert into openfooty.evidence_records" in normalized:
             self.row = ("evidence-id",)
         elif "insert into openfooty.ingestion_batch_items" in normalized:
@@ -135,12 +135,17 @@ class FakeCursor:
 
 class FakeConnection:
     def __init__(self):
-        self.state = {}
+        self.state = {"source_available": True}
+        self._snapshot = None
 
     def __enter__(self):
+        self._snapshot = dict(self.state)
         return self
 
-    def __exit__(self, *_args):
+    def __exit__(self, exc_type, _exc, _traceback):
+        if exc_type is not None and self._snapshot is not None:
+            self.state.clear()
+            self.state.update(self._snapshot)
         return False
 
     def cursor(self):
@@ -191,3 +196,17 @@ def test_rejects_malformed_evidence_content_digest():
     batch["items"][0]["evidence"]["content_sha256"] = "not-a-sha256"
     with pytest.raises(IngestionError, match="content_sha256 is required"):
         validate_submission(batch, now=NOW)
+
+
+
+def test_unregistered_source_rolls_back_entire_batch():
+    from openfooty.neon_ingestion import NeonIngestionService, SourceNotRegistered
+
+    connection = FakeConnection()
+    connection.state["source_available"] = False
+    service = NeonIngestionService(connect=lambda: connection)
+
+    with pytest.raises(SourceNotRegistered, match="not registered or inactive"):
+        service.submit(sample_batch())
+
+    assert "batch" not in connection.state
