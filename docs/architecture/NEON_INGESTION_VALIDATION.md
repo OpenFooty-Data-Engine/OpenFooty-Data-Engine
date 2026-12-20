@@ -9,9 +9,9 @@
 - `002` — canonical football data model (34 tables, 56 foreign keys).
 - `003` — evidence-bound provisional AI ingestion observations.
 - `004` — least-privilege `openfooty_ingest` NOLOGIN group role.
-- `005` — permits automatic source attribution from each evidence URL; no provider approval is required.\n- `006` — canonical entity-key registry and automatic promotion for all 16 supported perimeters.
+- `005` — permits automatic source attribution from each evidence URL; no provider approval is required.\n- `006` — canonical entity-key registry and automatic promotion for all 16 supported perimeters.\n- `007` — prediction-facing read views and a separate NOLOGIN read-only application role.
 
-All five migration versions (002–006) are present in `openfooty.schema_migrations`.
+All six migration versions (002–007) are present in `openfooty.schema_migrations`.
 
 ## Permission verification
 
@@ -53,7 +53,7 @@ Added `tests/test_neon_ingestion.py` for valid normalization, URL validation, ti
 
 Earlier baseline GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipped, 93 subtests passed**; Ruff completed successfully with no lint findings. The automatic-attribution and evidence-digest changes are awaiting the current CI run.
 
-## Live development promotion test\n\nOn the isolated development branch, a synthetic dependency chain was submitted: one competition, one season, two teams and one fixture. All five records were promoted and appeared in `canonical_entity_keys`. A second synthetic batch exercised the remaining 11 perimeters (aliases, player registration, schedule, result, team/player statistics, standings, tactical assessment/profile and availability); all 11 promoted successfully. These are explicitly synthetic test records, not real football data.\n\nThe development branch therefore confirms all 16 perimeter promotion branches execute. The ingestion group role has `EXECUTE` on the function but no direct canonical-table INSERT/UPDATE privileges.\n\n## Data and safety status
+## Live development promotion test\n\nOn the isolated development branch, a synthetic dependency chain was submitted: one competition, one season, two teams and one fixture. All five records were promoted and appeared in `canonical_entity_keys`. A second synthetic batch exercised the remaining 11 perimeters (aliases, player registration, schedule, result, team/player statistics, standings, tactical assessment/profile and availability); all 11 promoted successfully. These are explicitly synthetic test records, not real football data.\n\nThe development branch therefore confirms all 16 perimeter promotion branches execute. The ingestion group role has `EXECUTE` on the function but no direct canonical-table INSERT/UPDATE privileges. The app group role can SELECT the prediction views but cannot SELECT or write the underlying canonical tables.\n\n## Prediction read model\n\nMigration 007 created `v_prediction_fixtures`, `v_prediction_results`, team/player statistic views, standings, tactical profiles/assessments, availability and `v_prediction_data_readiness`. A live query returned the synthetic fixture with exact kickoff, accepted result, team/player statistics and tactical coverage flags. The readiness view correctly reported `missing_tactical_profile` because the away team had no profile; it does not label the fixture prediction-ready merely because a row exists.\n\nThe `openfooty_app_readonly` role is NOLOGIN and has SELECT on these views only. No app login or connection secret was created.\n\n## Data and safety status
 
 - No source attribution rows have been created yet; they will be generated automatically when AI research packets are submitted.
 - Only synthetic test evidence, batches, observations and canonical test records have been inserted into the development branch. No real football data or historical CSV data has been imported.
