@@ -72,6 +72,64 @@ def _aware_timestamp(value: Any, field: str, *, optional: bool = False) -> str |
     return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+PERIMETER_CONTRACTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
+    "competition": (("competition_key",), ("name",)),
+    "season": (("competition_key", "season_key"), ("display_name",)),
+    "team": (("team_key",), ("canonical_name",)),
+    "team_alias": (("team_key", "alias"), ()),
+    "venue": (("venue_key",), ("name",)),
+    "player": (("player_key",), ("canonical_name",)),
+    "player_team_spell": (("player_key", "team_key"), ("valid_from",)),
+    "fixture": (("season_key", "home_team_key", "away_team_key"), ()),
+    "fixture_schedule": (("fixture_key",), ("schedule_status",)),
+    "result": (("fixture_key", "result_basis"), ("home_score", "away_score", "status")),
+    "team_statistic": (("fixture_key", "team_key", "metric_key"), ("numeric_value",)),
+    "player_statistic": (("fixture_key", "player_key", "metric_key"), ("numeric_value",)),
+    "standing_snapshot": (("season_key", "as_of_at", "snapshot_kind"), ()),
+    "tactical_assessment": (("team_key", "dimension_key"), ("assessment_value", "method_version", "assessor")),
+    "tactical_profile": (("team_key", "profile_version"), ("profile",)),
+    "availability": (("player_key", "event_type"), ("availability_status",)),
+}
+
+
+def _validate_perimeter_contract(
+    perimeter: str, natural_key: Mapping[str, str], payload: Mapping[str, Any], index: int
+) -> None:
+    required_keys, required_payload = PERIMETER_CONTRACTS[perimeter]
+    missing_keys = [key for key in required_keys if key not in natural_key]
+    missing_payload = [key for key in required_payload if key not in payload]
+    if missing_keys:
+        raise IngestionError(
+            f"items[{index}].natural_key missing required fields: {', '.join(missing_keys)}"
+        )
+    if missing_payload:
+        raise IngestionError(
+            f"items[{index}].payload missing required fields: {', '.join(missing_payload)}"
+        )
+    if perimeter == "fixture":
+        if not natural_key.get("round_label") and not natural_key.get("source_native_id"):
+            raise IngestionError(
+                f"items[{index}].natural_key requires round_label or source_native_id for fixture identity"
+            )
+        if natural_key["home_team_key"] == natural_key["away_team_key"]:
+            raise IngestionError(f"items[{index}] fixture home and away teams must differ")
+    if perimeter == "result":
+        for field in ("home_score", "away_score"):
+            value = payload[field]
+            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                raise IngestionError(f"items[{index}].payload.{field} must be a non-negative integer")
+    if perimeter in {"team_statistic", "player_statistic"}:
+        value = payload["numeric_value"]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise IngestionError(f"items[{index}].payload.numeric_value must be numeric")
+    if perimeter == "fixture_schedule":
+        if payload["schedule_status"] not in {"scheduled", "postponed", "cancelled", "abandoned", "unknown"}:
+            raise IngestionError(f"items[{index}].payload.schedule_status is unsupported")
+    if perimeter == "availability":
+        if payload["availability_status"] not in {"confirmed_out", "doubtful", "available", "returned", "unknown"}:
+            raise IngestionError(f"items[{index}].payload.availability_status is unsupported")
+
+
 def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str, Any]:
     """Validate and normalize a complete atomic ingestion batch."""
     if not isinstance(raw, Mapping):
@@ -116,6 +174,7 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             normalized_key[_text(key, "natural_key field", 100)] = _text(
                 value, f"natural_key.{key}", 500
             )
+        _validate_perimeter_contract(perimeter, normalized_key, payload, index)
         source_url = _text(evidence.get("source_url"), "evidence.source_url", 2000)
         parsed_url = urlparse(source_url)
         if parsed_url.scheme != "https" or not parsed_url.hostname:
