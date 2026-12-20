@@ -16,6 +16,14 @@ BEGIN
     IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'INSERT') THEN
         RAISE EXCEPTION 'Ingestion role cannot create automatic source attribution';
     END IF;
+    IF NOT has_function_privilege('openfooty_ingest', 'openfooty.promote_ingestion_batch(uuid)', 'EXECUTE') THEN
+        RAISE EXCEPTION 'Ingestion role cannot execute the controlled promotion function';
+    END IF;
+    IF has_table_privilege('openfooty_ingest', 'openfooty.canonical_entity_keys', 'INSERT')
+       OR has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'INSERT')
+       OR has_table_privilege('openfooty_ingest', 'openfooty.fixtures', 'UPDATE') THEN
+        RAISE EXCEPTION 'Ingestion role has direct canonical write privileges';
+    END IF;
     IF NOT has_table_privilege('openfooty_ingest', 'openfooty.evidence_records', 'INSERT') THEN
         RAISE EXCEPTION 'Ingestion role cannot insert evidence';
     END IF;
