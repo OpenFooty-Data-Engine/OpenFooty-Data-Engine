@@ -439,12 +439,21 @@ BEGIN
                         ELSE
                             SELECT entity_id INTO v_away_id FROM openfooty.canonical_entity_keys
                              WHERE entity_type='team' AND entity_key=v_item.candidate_payload->>'team_key';
-                            INSERT INTO openfooty.fixture_player_statistics(fixture_id,player_id,team_id,statistic_id,evidence_id,numeric_value,status)
-                            VALUES(v_fixture_id,v_home_id,v_away_id,v_id,v_item.evidence_id,
-                                (v_item.candidate_payload->>'numeric_value')::numeric,'accepted')
-                            RETURNING player_stat_id INTO v_id;
-                            INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
-                            VALUES('player_statistic',v_key,v_id,v_item.payload_sha256);
+                            IF NULLIF(v_item.candidate_payload->>'team_key','') IS NOT NULL AND v_away_id IS NULL THEN
+                                v_status:='provisional'; v_detail:='DEPENDENCY_PLAYER_TEAM_NOT_FOUND';
+                            ELSIF v_away_id IS NOT NULL AND NOT EXISTS (
+                                SELECT 1 FROM openfooty.fixtures f WHERE f.fixture_id=v_fixture_id
+                                  AND v_away_id IN (f.home_team_id,f.away_team_id)
+                            ) THEN
+                                v_status:='conflicted'; v_detail:='PLAYER_STATISTIC_TEAM_NOT_FIXTURE_PARTICIPANT';
+                            ELSE
+                                INSERT INTO openfooty.fixture_player_statistics(fixture_id,player_id,team_id,statistic_id,evidence_id,numeric_value,status)
+                                VALUES(v_fixture_id,v_home_id,v_away_id,v_id,v_item.evidence_id,
+                                    (v_item.candidate_payload->>'numeric_value')::numeric,'accepted')
+                                RETURNING player_stat_id INTO v_id;
+                                INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                                VALUES('player_statistic',v_key,v_id,v_item.payload_sha256);
+                            END IF;
                         END IF;
                     END IF;
                 END IF;
