@@ -267,7 +267,7 @@ BEGIN
                 END IF;
 
             WHEN 'team_alias' THEN
-                v_key := v_item.natural_key->>'team_key' || '|' || lower(v_item.natural_key->>'alias')
+                v_key := (v_item.natural_key->>'team_key') || '|' || lower(v_item.natural_key->>'alias')
                          || '|' || COALESCE(v_item.candidate_payload->>'source_native_id','');
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='team_alias' AND entity_key=v_key;
@@ -292,8 +292,8 @@ BEGIN
                 END IF;
 
             WHEN 'player_team_spell' THEN
-                v_key := v_item.natural_key->>'player_key' || '|' || v_item.natural_key->>'team_key'
-                         || '|' || v_item.candidate_payload->>'valid_from';
+                v_key := (v_item.natural_key->>'player_key') || '|' || (v_item.natural_key->>'team_key')
+                         || '|' || (v_item.candidate_payload->>'valid_from');
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='player_team_spell' AND entity_key=v_key;
                 IF v_existing IS NOT NULL THEN
@@ -319,8 +319,8 @@ BEGIN
                 END IF;
 
             WHEN 'team_statistic' THEN
-                v_key := v_item.natural_key->>'fixture_key' || '|' || v_item.natural_key->>'team_key'
-                         || '|' || v_item.natural_key->>'metric_key' || '|' || v_item.evidence_id::text;
+                v_key := (v_item.natural_key->>'fixture_key') || '|' || (v_item.natural_key->>'team_key')
+                         || '|' || (v_item.natural_key->>'metric_key') || '|' || v_item.evidence_id::text;
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='team_statistic' AND entity_key=v_key;
                 IF v_existing IS NOT NULL THEN
@@ -364,8 +364,8 @@ BEGIN
                 END IF;
 
             WHEN 'player_statistic' THEN
-                v_key := v_item.natural_key->>'fixture_key' || '|' || v_item.natural_key->>'player_key'
-                         || '|' || v_item.natural_key->>'metric_key' || '|' || v_item.evidence_id::text;
+                v_key := (v_item.natural_key->>'fixture_key') || '|' || (v_item.natural_key->>'player_key')
+                         || '|' || (v_item.natural_key->>'metric_key') || '|' || v_item.evidence_id::text;
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='player_statistic' AND entity_key=v_key;
                 IF v_existing IS NOT NULL THEN
@@ -407,8 +407,8 @@ BEGIN
                 END IF;
 
             WHEN 'standing_snapshot' THEN
-                v_key := v_item.natural_key->>'season_key' || '|' || v_item.natural_key->>'as_of_at'
-                         || '|' || v_item.natural_key->>'snapshot_kind';
+                v_key := (v_item.natural_key->>'season_key') || '|' || (v_item.natural_key->>'as_of_at')
+                         || '|' || (v_item.natural_key->>'snapshot_kind');
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='standing_snapshot' AND entity_key=v_key;
                 IF v_existing IS NOT NULL THEN
@@ -447,7 +447,7 @@ BEGIN
                 END IF;
 
             WHEN 'tactical_assessment' THEN
-                v_key := v_item.natural_key->>'team_key' || '|' || v_item.natural_key->>'dimension_key'
+                v_key := (v_item.natural_key->>'team_key') || '|' || (v_item.natural_key->>'dimension_key')
                          || '|' || COALESCE(v_item.natural_key->>'fixture_key','') || '|'
                          || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
@@ -489,8 +489,8 @@ BEGIN
                 END IF;
 
             WHEN 'tactical_profile' THEN
-                v_key := v_item.natural_key->>'team_key' || '|' || COALESCE(v_item.natural_key->>'season_key','')
-                         || '|' || v_item.natural_key->>'profile_version' || '|'
+                v_key := (v_item.natural_key->>'team_key') || '|' || COALESCE(v_item.natural_key->>'season_key','')
+                         || '|' || (v_item.natural_key->>'profile_version') || '|'
                          || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='tactical_profile' AND entity_key=v_key;
@@ -521,7 +521,7 @@ BEGIN
                 END IF;
 
             WHEN 'availability' THEN
-                v_key := v_item.natural_key->>'player_key' || '|' || v_item.natural_key->>'event_type'
+                v_key := (v_item.natural_key->>'player_key') || '|' || (v_item.natural_key->>'event_type')
                          || '|' || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
                 SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
                   FROM openfooty.canonical_entity_keys WHERE entity_type='availability' AND entity_key=v_key;
