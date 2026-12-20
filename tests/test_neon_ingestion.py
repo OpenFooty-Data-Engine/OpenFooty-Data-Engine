@@ -22,9 +22,10 @@ def sample_batch():
         "items": [{
             "item_key": "fixture-001",
             "perimeter": "fixture",
-            "natural_key": {"competition": "test-league", "home": "Team A",
-                            "away": "Team B", "season": "2026"},
-            "payload": {"kickoff_utc": "2026-12-21T15:00:00Z", "status": "scheduled"},
+            "natural_key": {"season_key": "test-league:2026",
+                            "home_team_key": "team-a", "away_team_key": "team-b",
+                            "round_label": "Matchweek 1"},
+            "payload": {"lifecycle_status": "scheduled"},
             "evidence": {
                 "source_key": "league-official",
                 "source_url": "https://example.org/fixtures/1",
@@ -40,6 +41,38 @@ def sample_batch():
         }],
     }
 
+
+
+def test_fixture_requires_stable_round_or_source_identity():
+    batch = sample_batch()
+    del batch["items"][0]["natural_key"]["round_label"]
+    with pytest.raises(IngestionError, match="round_label or source_native_id"):
+        validate_submission(batch, now=NOW)
+
+
+def test_fixture_rejects_same_home_and_away_team_key():
+    batch = sample_batch()
+    batch["items"][0]["natural_key"]["away_team_key"] = "team-a"
+    with pytest.raises(IngestionError, match="must differ"):
+        validate_submission(batch, now=NOW)
+
+
+def test_result_requires_non_negative_integer_scores():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "result"
+    item["natural_key"] = {"fixture_key": "epl:2026:arsenal-chelsea", "result_basis": "regulation"}
+    item["payload"] = {"home_score": 2.5, "away_score": 1, "status": "accepted"}
+    with pytest.raises(IngestionError, match="home_score must be a non-negative integer"):
+        validate_submission(batch, now=NOW)
+
+
+def test_packet_requires_perimeter_specific_payload_fields():
+    batch = sample_batch()
+    batch["items"][0]["perimeter"] = "team"
+    batch["items"][0]["natural_key"] = {"team_key": "arsenal"}
+    with pytest.raises(IngestionError, match="canonical_name"):
+        validate_submission(batch, now=NOW)
 
 def test_valid_submission_is_normalized_and_hashed():
     batch = validate_submission(sample_batch(), now=NOW)
