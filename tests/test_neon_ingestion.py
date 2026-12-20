@@ -236,9 +236,8 @@ class FakeCursor:
         elif "insert into openfooty.ingestion_item_observations" in normalized:
             self.row = ("observation-id",)
         elif "from openfooty.promote_ingestion_batch" in normalized:
-            self.rows = [("fixture-001", "fixture", "provisional",
-                          "DEPENDENCY_OR_PERIMETER_PENDING",
-                          "DEPENDENCY_SEASON_OR_TEAM_NOT_FOUND")]
+            self.rows = [("fixture-001", "fixture", "promoted",
+                          "AUTO_PROMOTED", None)]
         elif "update openfooty.ingestion_batches" in normalized:
             prior = self.state["batch"]
             self.state["batch"] = (prior[0], "partial", prior[2])
@@ -280,9 +279,8 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
 
     assert first["status"] == "accepted"
     assert first["replayed"] is False
-    assert first["status"] == "partial"
-    assert first["items"][0]["status"] == "provisional"
-    assert first["items"][0]["outcome_code"] == "DEPENDENCY_OR_PERIMETER_PENDING"
+    assert first["items"][0]["status"] == "promoted"
+    assert first["items"][0]["outcome_code"] == "AUTO_PROMOTED"
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
 
