@@ -33,6 +33,40 @@ The genuine gaps are: a manual CSV batch exchange (G1), a per-market readiness r
 5. **Preserve the evidence rule:** AI may select an `evidence_id`; it may not author its own URL or quote.
 6. **Build only G1–G4**, in that order, behind acceptance tests.
 
+## Phase 1 amendment: venue classification (2026-12-20)
+
+A fixture's venue is not the home team's ground by default. The contract now
+requires an explicit classification:
+
+| Classification | Meaning |
+| --- | --- |
+| HOME | The match is at the home team's registered home ground. |
+| AWAY | The match is at the away team's registered home ground. |
+| SECONDARY | Neither team's registered home ground: neutral, alternative or relocated. |
+
+`fixtures` gains `venue_id`, `venue_name`, `venue_classification`,
+`venue_owner_team_id`, `is_neutral_venue`, `venue_source_id` and
+`venue_verification_status`. A new `team_home_venues` dataset records each
+team's PRIMARY and SECONDARY grounds per season, with validity dates.
+
+Rules:
+
+- `HOME` requires `venue_owner_team_id == home_team_id`.
+- `AWAY` requires `venue_owner_team_id == away_team_id`.
+- `SECONDARY` requires an owner or `is_neutral_venue = true`; it is never the
+  default for an unknown venue.
+- `is_neutral_venue = true` requires `SECONDARY`; `SECONDARY` does not imply
+  neutral.
+- Unknown venue, unknown owner or an ambiguous shared ground stays unresolved.
+- Two teams claiming the same PRIMARY ground in one season is flagged as
+  `SHARED_PRIMARY_GROUND_REQUIRES_VERIFICATION`; it is not rejected automatically.
+- Venue classification and kickoff timezone are independent. A classified venue
+  does not establish the venue's timezone.
+
+Schema version is 9. The importer flags owner/classification contradictions in
+`venue_conflicts` and shared primary grounds in `team_home_venue_conflicts`; it
+does not silently overwrite them.
+
 ## Consequences
 
 Positive:
@@ -75,7 +109,7 @@ ADR-001 remains **authoritative for storage**: canonical data stays in versioned
 - Evidence-integrity regression: reproduced, fixed, regression-tested (`ANDE_EVIDENCE_INTEGRITY_REVIEW.md`).
 - G1 adapter: implemented (`src/openfooty/csv_exchange/`, `openfooty csv-export` / `csv-import`; see `ANDE_CSV_EXCHANGE_USAGE.md`).
 - G1 scheduling: remains **disabled** pending explicit threshold evaluation.
-- Full suite: `2208 passed, 2 skipped, 93 subtests passed`.
+- Full suite: `2268 passed, 2 skipped, 93 subtests passed`.
 
 ## Follow-up
 

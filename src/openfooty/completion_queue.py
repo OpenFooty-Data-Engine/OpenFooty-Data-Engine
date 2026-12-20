@@ -33,6 +33,11 @@ FIXTURE_FIELDS = (
     "kickoff_time_local",
     "kickoff_timezone",
     "venue",
+    "venue_id",
+    "venue_name",
+    "venue_classification",
+    "venue_owner_team_id",
+    "is_neutral_venue",
     "round",
     "status",
 )
@@ -42,6 +47,15 @@ RESULT_FIELDS = (
     "half_time_home_score",
     "half_time_away_score",
     "result_status",
+)
+TEAM_HOME_VENUE_FIELDS = (
+    "team_id",
+    "season_id",
+    "venue_id",
+    "venue_name",
+    "ground_type",
+    "valid_from",
+    "valid_to",
 )
 
 # These fields cannot be inferred from the local calendar alone. They remain

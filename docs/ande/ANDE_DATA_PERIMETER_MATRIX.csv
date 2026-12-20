@@ -41,3 +41,5 @@ Model feature additions,derived_features.csv,model_feature_fixture_additions,OVE
 Model feature observations,derived_features.csv,model_feature_match_observations,OVERLAY,src/openfooty/model_feature_record.py,"additive model feature overlay"
 Collection runs,(none),collection_runs,CANONICAL,src/openfooty/schemas.py,"operational run ledger"
 Provider observations,(none),provider_match_observations,OVERLAY,src/openfooty/schemas.py,"provider-native compatibility export"
+Venue classification,fixtures.csv,fixtures,CANONICAL,"src/openfooty/schemas.py; src/openfooty/venue_classification.py","venue_id/name/classification/owner/neutral; HOME/AWAY/SECONDARY"
+Team home venues,team_home_venues.csv,team_home_venues,CANONICAL,"src/openfooty/schemas.py; src/openfooty/venue_classification.py","PRIMARY/SECONDARY grounds per season with validity dates"

@@ -18,7 +18,12 @@ openfooty discover-evidence --queue data/processed/completion_queue_<hash>.json 
   --output data/processed
 ```
 
-Use the enriched queue that contains `evidence[]` per item.
+Use the enriched queue that contains `evidence[]` per item. Supported datasets:
+`fixtures`, `results` and `team_home_venues`. Fixture venue fields
+(`venue_id`, `venue_name`, `venue_classification`, `venue_owner_team_id`,
+`is_neutral_venue`) and `team_home_venues` rows follow the classification
+contract in `ANDE_BATCH_CONTRACT.md`; a venue classification never fills
+`kickoff_timezone`.
 
 ## 2. Export a batch
 
