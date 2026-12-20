@@ -1,5 +1,7 @@
 # OpenFooty Data Engine
 
+> **Clean-slate rebuild notice:** The new system is AI research and evidence preparation → Neon canonical database → read-only Football Prediction App. This is the only approved target architecture for the rebuild. Older CSV commands, provider workflows, coverage reports, and scope statements below describe the legacy system; they are not active instructions for the new dataset. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md).
+
 An independent football data collection system. It gathers publicly accessible football information from public websites and free-tier APIs, normalizes it, and stores auditable datasets for downstream analysis and prediction.
 
 ## Project governance
@@ -8,7 +10,7 @@ An independent football data collection system. It gathers publicly accessible f
 - [Layer Progress Tracker](docs/PROGRESS_TRACKER.md) — evidence-based status for all 12 development layers and immediate priorities.
 - [Public accessibility collection policy](docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) — governing private-use rule and operational safeguards.
 
-## Binding data scope
+## Legacy data scope (not yet re-approved for the rebuild)
 
 OpenFooty actively collects and uses only the current season and immediately preceding season. The current season supplies future/completed fixtures, results, standings and available statistics; the previous season supplies completed results and performance baselines. The model's last-10 form window remains latest five weighted 60% and preceding five weighted 40%. Older retained records are preserved for audit but are not expanded or included in active scope. See [the binding project scope](config/project_scope.json) and [Project Guidelines](PROJECT_GUIDELINES.md).
 
@@ -31,13 +33,9 @@ openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir dat
 
 The three completion commands are offline; they make no provider requests and do not write canonical datasets. `bootstrap-official-fixtures` is dry-run unless `--apply` is set; the nightly workflow reports candidates and only writes when `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true`. It only bootstraps competitions that are explicitly enabled and have no canonical fixtures. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
 
-## ChatGPT direct data interface
+## Legacy CSV-based ChatGPT data interface (not part of the rebuild)
 
-ChatGPT can act as the primary football-data supplier through an authenticated
-JSON interface over the existing canonical store. It reads coverage, identifies
-missing fields, submits evidence-backed records, and verifies each write. Only
-`VERIFIED` evidence reaches canonical data; provisional or conflicting evidence
-stays in the append-only evidence and audit datasets.
+This interface writes to the legacy CSV store. It must not be used to populate the new Neon canonical database. The rebuild uses the separate Neon ingestion contract and least-privilege service described in [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md).
 
 ```bash
 export OPENFOOTY_CHATGPT_DATA_TOKEN='<long-random-token>'
@@ -49,8 +47,13 @@ openfooty chatgpt-data verify --data-dir data/processed --batch-id CHATGPT-001
 
 See [the direct data contract](docs/CHATGPT_DATA_CONTRACT.md), [the integration
 guide](docs/CHATGPT_DATABASE_INTEGRATION.md), and [the deployment
-guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The service writes the canonical CSV
-store; the PostgreSQL metadata database remains operational-only.
+guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The legacy service writes the existing CSV
+store; it is **not** the clean-slate Neon ingestion path. Do not use it to
+populate the new database. The new `NeonIngestionService` stages evidence-bound
+provisional observations in the isolated development Neon branch and has no
+public HTTP endpoint yet. See
+[`docs/CHATGPT_DATABASE_INTEGRATION.md`](docs/CHATGPT_DATABASE_INTEGRATION.md)
+for the distinction and current safety boundaries.
 
 ## Operating principles
 

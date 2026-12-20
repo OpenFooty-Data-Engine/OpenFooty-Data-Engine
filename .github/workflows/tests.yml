@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, 'priority1/**']
+    branches: [main, 'priority1/**', 'rebuild/**']
   pull_request:
     branches: [main]
 
