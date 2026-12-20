@@ -117,8 +117,9 @@ class FakeCursor:
             self.row = self.state.get("batch")
         elif "insert into openfooty.ingestion_batches" in normalized:
             self.state["batch"] = (params[2], "received", params[4])
-        elif "select source_id from openfooty.sources" in normalized:
-            self.row = ("source-id",) if self.state.get("source_available", True) else None
+        elif "insert into openfooty.sources" in normalized:
+            self.row = ("source-id",)
+            self.state["source_auto_registered"] = True
         elif "insert into openfooty.evidence_records" in normalized:
             self.row = ("evidence-id",)
         elif "insert into openfooty.ingestion_batch_items" in normalized:
@@ -199,8 +200,16 @@ def test_rejects_malformed_evidence_content_digest():
 
 
 
-def test_unregistered_source_rolls_back_entire_batch():
-    from openfooty.neon_ingestion import NeonIngestionService, SourceNotRegistered
+def test_service_automatically_attributes_unregistered_research_source():
+    from openfooty.neon_ingestion import NeonIngestionService
+
+    connection = FakeConnection()
+    connection.state["source_available"] = False
+    service = NeonIngestionService(connect=lambda: connection)
+    result = service.submit(sample_batch())
+
+    assert result["status"] == "accepted"
+    assert connection.state["source_auto_registered"] is True
 
     connection = FakeConnection()
     connection.state["source_available"] = False
