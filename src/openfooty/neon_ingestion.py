@@ -265,11 +265,18 @@ class NeonIngestionService:
                            (source_key, display_name, publisher, source_type,
                             source_family, base_url, active)
                            VALUES (%s, %s, %s, 'other', 'ai_research', %s, TRUE)
-                           ON CONFLICT (source_key) DO UPDATE SET active = TRUE
+                           ON CONFLICT (source_key) DO NOTHING
                            RETURNING source_id""",
                         (evidence["source_key"], host, host, base_url),
                     )
-                    source_id = cursor.fetchone()[0]
+                    source_row = cursor.fetchone()
+                    if source_row is None:
+                        cursor.execute(
+                            "SELECT source_id FROM openfooty.sources WHERE source_key = %s",
+                            (evidence["source_key"],),
+                        )
+                        source_row = cursor.fetchone()
+                    source_id = source_row[0]
                     cursor.execute(
                         """INSERT INTO openfooty.evidence_records
                            (source_id, source_url, source_native_id, published_at, observed_at,
