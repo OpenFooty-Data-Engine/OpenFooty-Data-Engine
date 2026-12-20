@@ -378,6 +378,13 @@ BEGIN
                          WHERE metric_key=v_item.natural_key->>'metric_key'
                            AND version=COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1)
                            AND scope='team';
+                        IF v_id IS NOT NULL AND NOT EXISTS (
+                            SELECT 1 FROM openfooty.statistic_definitions d WHERE d.statistic_id=v_id
+                              AND d.display_name=v_item.candidate_payload->>'metric_name'
+                              AND d.value_type=v_item.candidate_payload->>'value_type'
+                              AND d.unit=v_item.candidate_payload->>'unit'
+                              AND d.semantics=v_item.candidate_payload->>'semantics'
+                        ) THEN v_id := NULL; END IF;
                         IF v_id IS NULL THEN
                             v_status:='conflicted'; v_detail:='STATISTIC_DEFINITION_SCOPE_CONFLICT';
                         ELSE
@@ -420,6 +427,13 @@ BEGIN
                          WHERE metric_key=v_item.natural_key->>'metric_key'
                            AND version=COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1)
                            AND scope='player';
+                        IF v_id IS NOT NULL AND NOT EXISTS (
+                            SELECT 1 FROM openfooty.statistic_definitions d WHERE d.statistic_id=v_id
+                              AND d.display_name=v_item.candidate_payload->>'metric_name'
+                              AND d.value_type=v_item.candidate_payload->>'value_type'
+                              AND d.unit=v_item.candidate_payload->>'unit'
+                              AND d.semantics=v_item.candidate_payload->>'semantics'
+                        ) THEN v_id := NULL; END IF;
                         IF v_id IS NULL THEN
                             v_status:='conflicted'; v_detail:='STATISTIC_DEFINITION_SCOPE_CONFLICT';
                         ELSE
