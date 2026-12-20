@@ -1,146 +1,74 @@
-# ChatGPT Database Integration
+# ChatGPT data integration — legacy and clean-slate paths
 
-**Status:** Implemented against the existing canonical store
-**Date:** 2026-12-19
+**Status:** Transitional architecture. The existing direct interface remains CSV-backed; the new Neon ingestion service is implemented for development but is not exposed as a public API or connected to production.
 
-## 1. What "database" means here
+## 1. Do not confuse the two interfaces
 
-The repository's authoritative football data is the versioned CSV store under
-`data/processed/`. The PostgreSQL instance configured by
-`OPENFOOTY_DATABASE_URL` is operational metadata only. No canonical database
-migration is introduced by this change.
+There are two separate implementations in this repository:
 
-The direct interface therefore provides database-like operations over the
-official canonical store:
+| Interface | Module | Storage | Status |
+|---|---|---|---|
+| Legacy ChatGPT direct-data API | `chatgpt_data_api.py`, `chatgpt_data_interface.py` | `data/processed/*.csv` | Existing code; retained for compatibility and isolated from the clean-slate rebuild |
+| New Neon AI ingestion service | `neon_ingestion.py` | Neon `openfooty` schema, provisional observation layer | Development implementation; no public HTTP endpoint |
 
-| Operation | Implementation |
-|---|---|
-| Read | `ChatGptDataInterface.read()` and `POST /v1/read` |
-| Identify missing data | `ChatGptDataInterface.missing()` and `POST /v1/missing` |
-| Insert | `POST /v1/submit` with `operation: insert` |
-| Update | `POST /v1/submit` with `operation: update` and `expected_current` |
-| Verify | `GET /v1/batches/{batch_id}` |
-| Reconcile | `POST /v1/reconcile` (dry run) |
+**Do not use the legacy CSV API to populate the clean-slate Neon database.** No historical CSV datasets are imported or treated as canonical data in the new architecture.
 
-## 2. Storage layout
+## 2. Neon development state
 
-| File | Purpose |
-|---|---|
-| `data/processed/<dataset>.csv` | Existing canonical datasets |
-| `data/processed/data_evidence.csv` | Append-only evidence registry |
-| `data/processed/chatgpt_data_batches.csv` | Batch ledger and idempotency hashes |
-| `data/processed/chatgpt_data_audit.csv` | Per-record write and rejection audit |
+The proposed canonical architecture is recorded in:
+- [ADR-002 — Neon canonical data store](architecture/ADR-002-neon-canonical-data-store.md)
+- [Canonical data model v1](architecture/CANONICAL_DATA_MODEL_V1.md)
+- [Neon AI ingestion contract v1](architecture/NEON_AI_INGESTION_CONTRACT_V1.md)
+- [Neon ingestion permissions](architecture/NEON_INGESTION_PERMISSIONS.md)
 
-All four are managed by `CsvStore`. A batch that touches canonical data writes
-the canonical datasets, evidence, audit and batch ledger in one recoverable
-transaction through `CsvStore.write_many_atomic()`.
+The additive migrations have been applied only to the isolated Neon child branch `rebuild-schema-dev`:
 
-## 3. Write path
+- `002`: initial canonical football data model.
+- `003`: evidence-bound provisional ingestion observations.
+- `004`: least-privilege `openfooty_ingest` NOLOGIN group role.
 
-```text
-POST /v1/submit
-  -> validate batch header
-  -> validate each record independently
-  -> reject unsupported datasets and missing evidence
-  -> classify evidence
-  -> VERIFIED only: insert/update canonical row
-  -> append evidence rows
-  -> append audit rows
-  -> append batch ledger row
-  -> one atomic multi-file write
-  -> return per-record outcomes
-```
+The development database has the schema but no registered sources and no football records. The production/main branch has not been migrated.
 
-A malformed record does not roll back valid records in the same batch. The
-response reports each failure separately. A storage failure aborts the whole
-transaction and is returned as an internal error without partial visibility.
+## 3. New ingestion path
 
-## 4. Read path
+`NeonIngestionService.submit()` accepts a JSON batch containing:
+- UUID batch identity and deterministic payload digest;
+- allowlisted data perimeter;
+- natural key and candidate payload;
+- registered source key and HTTPS evidence URL;
+- source observation/retrieval timestamps;
+- structured evidence claim, method version and required evidence-content SHA-256.
 
-```text
-POST /v1/read or GET /v1/read
-  -> authenticate bearer token
-  -> load one canonical or evidence dataset
-  -> apply exact-match filters
-  -> optional as_of_utc cutoff
-  -> paginate
-```
+It uses parameterized SQL and a single database transaction. A repeated batch ID with the same digest is idempotent; the same ID with a different digest raises a conflict. Concurrent submissions for the same batch ID are serialized with a transaction advisory lock.
 
-`as_of_utc` compares the row's retrieval timestamp. Rows retrieved after the
-cutoff are excluded. This is the historical-leakage guard used by backtests.
+The service stages each item in `openfooty.ingestion_item_observations`. All observations remain `provisional`. An `accepted` batch status means accepted into the ingestion ledger only; it does not mean accepted as canonical or prediction-ready.
 
-## 5. Verification path
+## 4. Security boundary
 
-`GET /v1/batches/{batch_id}`:
+- Database credentials are read server-side from `OPENFOOTY_CANONICAL_DATABASE_URL`.
+- The AI caller does not receive a database URL, password, arbitrary SQL access or database role.
+- The `openfooty_ingest` role is NOLOGIN and has only source/evidence/ingestion permissions.
+- Live development permission checks confirm it cannot read or insert canonical fixtures, promote observations, delete observations, or log in.
+- A separate runtime login and secret must be provisioned through a secret manager before deployment.
+- No public endpoint is enabled. Authentication, rate limits, request logging/redaction, deployment controls and a runtime identity remain required.
 
-1. Loads the batch ledger row.
-2. Loads audit rows for the batch.
-3. Re-reads each canonical record by its natural key.
-4. Recomputes the record hash.
-5. Confirms the evidence ID exists in `data_evidence`.
-6. Returns `verified: true` only when every canonical audit row still matches.
+The older `OPENFOOTY_DATABASE_URL` and migration 001 continue to support legacy operational metadata only. They are not the new canonical data connection.
 
-A successful HTTP 200 from `POST /v1/submit` is therefore not the only proof of
-a write. Verification is a separate read-back operation.
+## 5. Promotion and prediction
 
-## 6. Evidence and classification
+There is deliberately no automatic promotion path in this stage. Before candidate data can enter typed canonical tables, a separate review/promotion workflow must enforce:
+- identity and natural-key resolution;
+- source lineage and independent-source reconciliation;
+- evidence classification and confidence policy;
+- domain-specific schema and cross-table invariants;
+- valid-time, recorded-time and prediction-cutoff checks;
+- conflict resolution and append-only change logging.
 
-Only `VERIFIED` evidence reaches canonical data.
+Prediction read views and a read-only prediction role are not yet deployed. The prediction application is not connected to the development branch.
 
-- `PROVISIONAL` is retained in `data_evidence` and audit only.
-- `CONFLICTED`, `REJECTED` and `UNKNOWN` are retained in audit and evidence but
-  never canonicalized.
-- Missing evidence rejects the record.
+## 6. Clean-slate and rollback rules
 
-A tactical assessment must be labelled as an analytical observation in
-`quoted_evidence` and `source_name`; it is not converted into an objective
-statistic.
-
-## 7. Prediction compatibility
-
-The prediction adapter reads the same canonical files as before. No prediction
-weights, feature definitions or readiness thresholds change.
-
-- A ChatGPT-submitted result or statistic is visible to
-  `build_stored_prediction_response()` after the atomic write.
-- A provisional value is invisible to the adapter.
-- Existing readiness rules still decide whether a fixture is prediction-ready.
-- Missing values remain missing; no zero is synthesized.
-
-## 8. Security boundaries
-
-- The API accepts only a bearer token. It never accepts database credentials.
-- The token is read from `OPENFOOTY_CHATGPT_DATA_TOKEN`.
-- The API does not accept SQL, file paths, Python or shell commands.
-- The API validates dataset names against `SCHEMAS`.
-- Body size is limited to 5 MB and batches to 1,000 records.
-- Responses never include the token or `OPENFOOTY_DATABASE_URL`.
-- The operational PostgreSQL database is not reachable through this API.
-
-## 9. Failure handling
-
-| Failure | Result |
-|---|---|
-| Missing token | HTTP 401 |
-| Unknown dataset | `UNSUPPORTED_DATASET` |
-| Missing evidence | Record `REJECTED`; batch `PARTIAL` or `REJECTED` |
-| Evidence after cutoff | Record `REJECTED` with `EVIDENCE_AFTER_CUTOFF` |
-| Update without `expected_current` | Record `REJECTED` |
-| Existing value differs | Record `CONFLICT`; canonical value unchanged |
-| Duplicate batch and payload | Stored result returned with `idempotent: true` |
-| Reused batch ID with new payload | HTTP 409 `BATCH_CONFLICT` |
-| Storage failure | HTTP 500; no partial write is left visible |
-
-## 10. Rollback
-
-Because writes are atomic CSV replacements, rollback is a restore of the prior
-CSV files from the repository or backup. The batch ledger and audit rows identify
-what changed. Evidence and audit rows are append-only; do not delete them to
-"undo" a value. Correct the value with a new verified submission.
-
-## 11. Operational database
-
-The PostgreSQL metadata store remains unchanged. It is not used for canonical
-writes, and this change adds no migration to it. If a future decision moves
-canonical data into PostgreSQL, that requires a separate ADR, migration,
-prediction-application change and rollback plan.
+- No previous CSV data, provider observations, readiness reports or backtest corpora are imported.
+- Legacy files and tables are preserved; no destructive cleanup has been authorized.
+- Development migrations are additive and isolated from production.
+- Do not merge ADR-002 or migrate production until the owner has reviewed the implementation and approved the production rollout.
