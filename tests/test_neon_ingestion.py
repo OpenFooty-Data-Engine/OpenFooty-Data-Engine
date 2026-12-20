@@ -35,6 +35,7 @@ def sample_batch():
                 "method_version": "test-parser-v1",
                 "classification": "provisional",
                 "confidence": 0.8,
+                "content_sha256": "a".repeat(64),
             },
         }],
     }
@@ -175,3 +176,18 @@ def test_service_rejects_batch_id_reuse_with_different_payload():
 
     with pytest.raises(BatchConflict, match="different payload"):
         service.submit(changed)
+
+
+
+def test_rejects_missing_evidence_content_digest():
+    batch = sample_batch()
+    del batch["items"][0]["evidence"]["content_sha256"]
+    with pytest.raises(IngestionError, match="content_sha256 is required"):
+        validate_submission(batch, now=NOW)
+
+
+def test_rejects_malformed_evidence_content_digest():
+    batch = sample_batch()
+    batch["items"][0]["evidence"]["content_sha256"] = "not-a-sha256"
+    with pytest.raises(IngestionError, match="content_sha256 is required"):
+        validate_submission(batch, now=NOW)
