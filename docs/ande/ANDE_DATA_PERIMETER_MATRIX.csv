@@ -18,7 +18,7 @@ Set-piece statistics,set_piece_statistics.csv,match_statistics,PARTIAL,src/openf
 Players,players.csv,(none),ABSENT,(none),"no canonical players dataset"
 Player team history,player_team_history.csv,(none),ABSENT,(none),"no canonical dataset"
 Player match statistics,player_match_statistics.csv,player_statistics,ABSENT,src/openfooty/coverage.py,"coverage expects player_statistics but no canonical schema"
-Player availability,player_availability.csv,(none),PARTIAL,"src/openfooty/fpl_pre_match_availability.py; src/openfooty/layer8_prematch_availability.py","modules exist; no canonical dataset"
+Player availability,player_availability.csv,availability,PARTIAL,"src/openfooty/schemas.py; src/openfooty/espn_team_sheets.py; src/openfooty/completion_evidence.py","canonical schema v10 and CSV-exchange evidence gate added; no canonical rows yet"
 Squad lineups,squad_lineups.csv,lineups,ABSENT,src/openfooty/espn_team_sheets.py,"coverage expects lineups; no canonical schema"
 Player positions,player_positions.csv,(none),ABSENT,(none),"no canonical dataset"
 Formations,formations.csv,(none),PARTIAL,"src/openfooty/espn_team_sheets.py; src/openfooty/tactical_features.py","not a canonical CSV"

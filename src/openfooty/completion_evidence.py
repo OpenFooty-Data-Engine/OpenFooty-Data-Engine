@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .completion_queue import (
+    AVAILABILITY_FIELDS,
     FIXTURE_FIELDS,
     LOCAL_INFERENCE_PROHIBITED as HARD_ABSTENTIONS,
     RESULT_FIELDS,
@@ -40,6 +41,7 @@ DATASET_FIELDS = {
     "fixtures": FIXTURE_FIELDS,
     "results": RESULT_FIELDS,
     "team_home_venues": TEAM_HOME_VENUE_FIELDS,
+    "availability": AVAILABILITY_FIELDS,
 }
 
 # Values that are identities, enums or derived from other rows rather than
@@ -56,6 +58,21 @@ _QUOTE_EXEMPT_FIELDS = {
     "ground_type",
     "valid_from",
     "valid_to",
+    "player_id",
+    "fixture_id",
+    "availability",
+    "starting_xi",
+    "goalkeeper",
+    "importance",
+    "reason",
+}
+
+_AVAILABILITY_STATUSES = {"available", "unavailable", "doubtful", "unknown"}
+_AVAILABILITY_TOKENS = {
+    "available": ("available", "fit", "in contention", "returns", "returned"),
+    "unavailable": ("out", "injured", "injury", "suspended", "unavailable", "ruled out", "miss"),
+    "doubtful": ("doubtful", "doubt", "fitness test", "questionable"),
+    "unknown": ("unknown", "unclear", "not confirmed"),
 }
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -272,6 +289,12 @@ def validate_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
         "current_value": _clean(envelope.get("current_value")),
         "home_team_id": _clean(envelope.get("home_team_id")),
         "away_team_id": _clean(envelope.get("away_team_id")),
+        "player_id": _clean(envelope.get("player_id")),
+        "player_name": _clean(envelope.get("player_name")),
+        "importance": _clean(envelope.get("importance")),
+        "starting_xi": _clean(envelope.get("starting_xi")),
+        "goalkeeper": _clean(envelope.get("goalkeeper")),
+        "reason": _clean(envelope.get("reason")),
         "venue_classification": _clean(envelope.get("venue_classification")),
         "is_neutral_venue": _clean(envelope.get("is_neutral_venue")),
         "venue_owner_team_id": _clean(envelope.get("venue_owner_team_id")),
@@ -532,6 +555,32 @@ def validate_candidate(
         reasons.extend(_validate_result_status(value))
         if _DATE_ONLY.fullmatch(quote.strip()):
             reasons.append("STATUS_INFERRED_FROM_DATE")
+    elif field_name == "availability":
+        status = value.casefold()
+        if status not in _AVAILABILITY_STATUSES:
+            reasons.append("UNKNOWN_AVAILABILITY_STATUS")
+        elif not any(token in quote.casefold() for token in _AVAILABILITY_TOKENS[status]):
+            reasons.append("QUOTE_DOES_NOT_SUPPORT_AVAILABILITY")
+    elif field_name in {"starting_xi", "goalkeeper"}:
+        if not normalize_bool(value):
+            reasons.append(f"INVALID_{field_name.upper()}_FLAG")
+    elif field_name == "importance":
+        try:
+            importance = float(value)
+        except ValueError:
+            reasons.append("IMPORTANCE_NOT_NUMERIC")
+        else:
+            if not 0.0 <= importance <= 100.0:
+                reasons.append("IMPORTANCE_OUT_OF_RANGE")
+    elif field_name == "player_name":
+        if len(value) > 200:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name in {"player_id", "fixture_id", "team_id"}:
+        if len(value) > 120:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name == "reason":
+        if len(value) > 500:
+            reasons.append("VALUE_TOO_LONG")
     elif field_name == "venue_classification":
         venue_class = normalize_classification(value)
         if venue_class not in VENUE_CLASSIFICATIONS:

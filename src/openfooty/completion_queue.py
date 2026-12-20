@@ -57,6 +57,14 @@ TEAM_HOME_VENUE_FIELDS = (
     "valid_from",
     "valid_to",
 )
+AVAILABILITY_FIELDS = (
+    "player_name",
+    "availability",
+    "starting_xi",
+    "goalkeeper",
+    "importance",
+    "reason",
+)
 
 # These fields cannot be inferred from the local calendar alone. They remain
 # eligible for grounded investigation; the warning tells the operator (and the

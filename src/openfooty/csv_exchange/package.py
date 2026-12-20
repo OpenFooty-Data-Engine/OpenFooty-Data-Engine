@@ -39,7 +39,7 @@ MAX_TOTAL_BYTES = 8_000_000
 MAX_MEMBERS = 20
 MAX_ROWS = 5_000
 
-DATASETS = ("fixtures", "results", "team_home_venues")
+DATASETS = ("fixtures", "results", "team_home_venues", "availability")
 RESERVED = {"manifest.json", "README.txt", "submission_manifest.csv", "evidence_bundle.csv"}
 ALLOWED_MEMBERS = RESERVED | {f"{dataset}.csv" for dataset in DATASETS}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -81,6 +81,14 @@ def _requested_rows(items: list[Mapping[str, Any]]) -> list[dict[str, str]]:
             "current_value": clean(item.get("current_value")),
             "home_team_id": clean(item.get("home_team_id")),
             "away_team_id": clean(item.get("away_team_id")),
+            "fixture_id": clean(item.get("fixture_id")),
+            "team_id": clean(item.get("team_id")),
+            "player_id": clean(item.get("player_id")),
+            "player_name": clean(item.get("player_name")),
+            "importance": clean(item.get("importance")),
+            "starting_xi": clean(item.get("starting_xi")),
+            "goalkeeper": clean(item.get("goalkeeper")),
+            "reason": clean(item.get("reason")),
         })
     return [rows[key] for key in sorted(rows)]
 

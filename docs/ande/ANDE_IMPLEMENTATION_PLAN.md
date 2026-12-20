@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `d925424`; schema v9; local suite `2287 passed, 2 skipped, 93 subtests`.
+**Baseline:** `main` @ `461b284`; schema v10; local suite `2313 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
@@ -93,6 +93,19 @@ Only if a configured market in Phase 3 declares a player or availability field a
 - Add canonical schemas for `players`, `player_statistics`, `lineups`, `injuries`, `suspensions` (the 10 datasets `coverage.py` already expects).
 - Backfill from existing modules (`espn_team_sheets`, `fpl_pre_match_availability`, `layer8_*`).
 - Each row carries provenance and evidence like every other dataset.
+
+**Phase 5a — availability contract (implemented):** `availability` is now a
+canonical schema (`SCHEMA_VERSION = "10"`) with player identity, status,
+starting-XI and goalkeeper flags, model importance, reason, and full provenance.
+The ANDE CSV exchange exports availability assignments and the evidence gate
+accepts only statuses whose quoted evidence contains supporting language. It
+does not write canonical rows; accepted values remain completion candidates.
+Tests: `tests/test_schemas.py`, `tests/test_csv_store.py`,
+`tests/test_completion_evidence.py`, `tests/test_csv_exchange.py`.
+
+Remaining G4 work: populate player identities and evidence-backed availability
+for the configured markets. Until then, early/updated predictions continue to
+report player availability as unknown.
 
 ### Phase 6 — Verification and rollout
 
