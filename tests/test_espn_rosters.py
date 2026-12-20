@@ -8,6 +8,7 @@ import pytest
 from openfooty.csv_store import CsvStore
 from openfooty.espn_rosters import (
     EspnRosterError,
+    canonical_player_map,
     merge_players,
     parse_espn_roster,
     player_id_for,
@@ -182,3 +183,17 @@ def test_merge_players_prefers_new_rows_by_player_id():
     by_id = {row["player_id"]: row for row in merged}
     assert by_id[old[0]["player_id"]]["player_name"] == "Player One Updated"
     assert by_id[old[0]["player_id"]]["roster_status"] == "inactive"
+
+
+def test_canonical_player_map_uses_source_record_id_and_rejects_conflicts():
+    rows = [
+        {"player_id": "canonical-a", "source_id": "espn", "source_record_id": "1001"},
+        {"player_id": "canonical-b", "source_id": "other", "source_record_id": "2002"},
+    ]
+
+    assert canonical_player_map(rows) == {"1001": "canonical-a"}
+
+    with pytest.raises(EspnRosterError, match="Conflicting canonical player mapping"):
+        canonical_player_map(rows + [
+            {"player_id": "canonical-c", "source_id": "espn", "source_record_id": "1001"},
+        ])

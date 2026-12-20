@@ -70,8 +70,14 @@ def extract_starting_xis(
     fixture_id: str,
     retrieved_at_utc: str,
     source_url: str,
+    player_registry: Mapping[str, str] | None = None,
 ) -> list[dict[str, str]]:
-    """Return one confirmed-availability row per starting player."""
+    """Return one confirmed-availability row per starting player.
+
+    When ``player_registry`` is supplied it must map every ESPN athlete ID to a
+    canonical player ID. The parser fails closed rather than emitting an
+    unlinked player identity.
+    """
     rosters = summary.get("rosters") or []
     if len(rosters) != 2:
         raise TeamSheetError("ESPN summary must contain exactly two rosters.")
@@ -98,9 +104,16 @@ def extract_starting_xis(
             raise TeamSheetError(f"{side} roster has {len(goalkeepers)} starting goalkeepers, not 1.")
         for athlete in starters:
             player = athlete.get("athlete") or {}
-            player_id = str(player.get("id") or "").strip()
-            if not player_id:
+            source_player_id = str(player.get("id") or "").strip()
+            if not source_player_id:
                 raise TeamSheetError(f"{side} starter has no ESPN athlete ID.")
+            player_id = source_player_id
+            if player_registry is not None:
+                player_id = str(player_registry.get(source_player_id) or "").strip()
+                if not player_id:
+                    raise TeamSheetError(
+                        f"{side} starter {source_player_id!r} has no canonical player link."
+                    )
             position = str((athlete.get("position") or {}).get("abbreviation") or "").upper()
             row = {
                 "fixture_id": fixture_id,
@@ -111,7 +124,7 @@ def extract_starting_xis(
                 "starting_xi": "true",
                 "goalkeeper": "true" if position == "G" else "false",
                 "source_id": SOURCE_ID,
-                "source_record_id": f"{fixture_id}:{player_id}",
+                "source_record_id": f"{fixture_id}:{source_player_id}",
                 "source_url": source_url,
                 "retrieved_at_utc": retrieved_at_utc,
                 "parser_version": PARSER_VERSION,

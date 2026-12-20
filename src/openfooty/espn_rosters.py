@@ -146,6 +146,25 @@ def parse_espn_roster(
     return rows
 
 
+def canonical_player_map(rows: Iterable[Mapping[str, Any]]) -> dict[str, str]:
+    """Map ESPN athlete IDs to canonical player IDs, rejecting conflicts."""
+    mapping: dict[str, str] = {}
+    for row in rows:
+        if _clean(row.get("source_id")).casefold() != SOURCE_ID:
+            continue
+        source_record_id = _clean(row.get("source_record_id"))
+        player_id = _clean(row.get("player_id"))
+        if not source_record_id or not player_id:
+            continue
+        existing = mapping.get(source_record_id)
+        if existing and existing != player_id:
+            raise EspnRosterError(
+                f"Conflicting canonical player mapping for ESPN athlete {source_record_id}."
+            )
+        mapping[source_record_id] = player_id
+    return mapping
+
+
 def merge_players(
     existing: Iterable[Mapping[str, Any]],
     incoming: Iterable[Mapping[str, Any]],
