@@ -35,7 +35,7 @@ def sample_batch():
                 "method_version": "test-parser-v1",
                 "classification": "provisional",
                 "confidence": 0.8,
-                "content_sha256": "a".repeat(64),
+                "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             },
         }],
     }
