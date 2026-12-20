@@ -227,43 +227,62 @@ BEGIN
                 END IF;
 
             WHEN 'fixture_schedule' THEN
-                v_key := v_item.natural_key->>'fixture_key';
-                SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
-                 WHERE entity_type='fixture' AND entity_key=v_key;
-                IF v_fixture_id IS NULL THEN
-                    v_status := 'provisional'; v_detail := 'DEPENDENCY_FIXTURE_NOT_FOUND';
+                v_key := (v_item.natural_key->>'fixture_key') || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='fixture_schedule' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='FIXTURE_SCHEDULE_EVIDENCE_CONFLICT'; END IF;
                 ELSE
-                    v_local := NULLIF(v_item.candidate_payload->>'local_kickoff','')::timestamp;
-                    v_kickoff := NULLIF(v_item.candidate_payload->>'kickoff_utc','')::timestamptz;
-                    UPDATE openfooty.fixture_schedule_observations
-                       SET is_current=FALSE, valid_to=COALESCE(valid_to,now())
-                     WHERE fixture_id=v_fixture_id AND is_current=TRUE;
-                    INSERT INTO openfooty.fixture_schedule_observations
-                        (fixture_id,evidence_id,local_kickoff,timezone_name,kickoff_utc,
-                         schedule_status,observed_at,valid_from,is_current)
-                    VALUES (v_fixture_id,v_item.evidence_id,v_local,
-                        v_item.candidate_payload->>'timezone_name',v_kickoff,
-                        v_item.candidate_payload->>'schedule_status',
-                        (SELECT observed_at FROM openfooty.evidence_records WHERE evidence_id=v_item.evidence_id),
-                        NULLIF(v_item.candidate_payload->>'valid_from','')::timestamptz,TRUE)
-                    RETURNING schedule_observation_id INTO v_id;
+                    SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
+                    IF v_fixture_id IS NULL THEN
+                        v_status := 'provisional'; v_detail := 'DEPENDENCY_FIXTURE_NOT_FOUND';
+                    ELSE
+                        v_local := NULLIF(v_item.candidate_payload->>'local_kickoff','')::timestamp;
+                        v_kickoff := NULLIF(v_item.candidate_payload->>'kickoff_utc','')::timestamptz;
+                        UPDATE openfooty.fixture_schedule_observations
+                           SET is_current=FALSE, valid_to=COALESCE(valid_to,now())
+                         WHERE fixture_id=v_fixture_id AND is_current=TRUE;
+                        INSERT INTO openfooty.fixture_schedule_observations
+                            (fixture_id,evidence_id,local_kickoff,timezone_name,kickoff_utc,
+                             schedule_status,observed_at,valid_from,is_current)
+                        VALUES (v_fixture_id,v_item.evidence_id,v_local,
+                            v_item.candidate_payload->>'timezone_name',v_kickoff,
+                            v_item.candidate_payload->>'schedule_status',
+                            (SELECT observed_at FROM openfooty.evidence_records WHERE evidence_id=v_item.evidence_id),
+                            NULLIF(v_item.candidate_payload->>'valid_from','')::timestamptz,TRUE)
+                        RETURNING schedule_observation_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('fixture_schedule',v_key,v_id,v_item.payload_sha256);
+                    END IF;
                 END IF;
 
             WHEN 'result' THEN
-                v_key := v_item.natural_key->>'fixture_key';
-                SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
-                 WHERE entity_type='fixture' AND entity_key=v_key;
-                IF v_fixture_id IS NULL THEN
-                    v_status := 'provisional'; v_detail := 'DEPENDENCY_FIXTURE_NOT_FOUND';
+                v_key := (v_item.natural_key->>'fixture_key') || '|' ||
+                         (v_item.natural_key->>'result_basis') || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='result' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='RESULT_EVIDENCE_CONFLICT'; END IF;
                 ELSE
-                    INSERT INTO openfooty.fixture_results
-                        (fixture_id,evidence_id,home_score,away_score,result_basis,status,valid_at)
-                    VALUES (v_fixture_id,v_item.evidence_id,
-                        (v_item.candidate_payload->>'home_score')::smallint,
-                        (v_item.candidate_payload->>'away_score')::smallint,
-                        v_item.natural_key->>'result_basis','accepted',
-                        NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz)
-                    RETURNING result_id INTO v_id;
+                    SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
+                    IF v_fixture_id IS NULL THEN
+                        v_status := 'provisional'; v_detail := 'DEPENDENCY_FIXTURE_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.fixture_results
+                            (fixture_id,evidence_id,home_score,away_score,result_basis,status,valid_at)
+                        VALUES (v_fixture_id,v_item.evidence_id,
+                            (v_item.candidate_payload->>'home_score')::smallint,
+                            (v_item.candidate_payload->>'away_score')::smallint,
+                            v_item.natural_key->>'result_basis','accepted',
+                            NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz)
+                        RETURNING result_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('result',v_key,v_id,v_item.payload_sha256);
+                    END IF;
                 END IF;
 
             WHEN 'team_alias' THEN
