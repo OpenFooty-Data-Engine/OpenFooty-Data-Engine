@@ -103,6 +103,17 @@ Only if a configured market in Phase 3 declares a player or availability field a
 - Scheduled promotion stays disabled until the parallel run is signed off.
 - First manual batch: `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`
   (6 fixtures, 30 accepted values, 12 explicitly unknown, canonical untouched).
+- Closing Matchday 1: `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1B`
+  (4 postponed fixtures, 20 accepted values, 8 explicitly unknown, canonical
+  untouched).
+- Matchday 2: `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD2`
+  (10 fixtures, 46 accepted values, 24 explicitly unknown, canonical untouched).
+- The offline builder is `scripts/build_ande_batch.py`; it reproduces the six
+  known MD1 fixture keys six-of-six under one parameterization before minting any
+  new key. MD3-MD7 remain deferred.
+- Venue and kickoff-timezone discovery is a design-only follow-up in
+  `docs/ande/ANDE_VENUE_TIMEZONE_PLAN.md`; no network call or allowlist change was
+  made.
 
 See `docs/ande/ANDE_RUNBOOK.md` for the full export → research → import → report cycle.
 
