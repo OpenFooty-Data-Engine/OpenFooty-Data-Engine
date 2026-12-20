@@ -420,9 +420,9 @@ BEGIN
                     IF v_season_id IS NULL THEN
                         v_status:='provisional'; v_detail:='DEPENDENCY_SEASON_NOT_FOUND';
                     ELSIF jsonb_typeof(v_item.candidate_payload->'rows') <> 'array' OR
-                          EXISTS (SELECT 1 FROM jsonb_array_elements(v_item.candidate_payload->'rows') r
+                          EXISTS (SELECT 1 FROM jsonb_array_elements(v_item.candidate_payload->'rows') AS x(row_data)
                                   WHERE NOT EXISTS (SELECT 1 FROM openfooty.canonical_entity_keys k
-                                      WHERE k.entity_type='team' AND k.entity_key=r->>'team_key')) THEN
+                                      WHERE k.entity_type='team' AND k.entity_key=x.row_data->>'team_key')) THEN
                         v_status:='provisional'; v_detail:='STANDING_ROWS_HAVE_UNRESOLVED_TEAM_KEYS';
                     ELSE
                         INSERT INTO openfooty.standings_snapshots(season_id,as_of_at,source_evidence_id,snapshot_kind,ruleset_version)
