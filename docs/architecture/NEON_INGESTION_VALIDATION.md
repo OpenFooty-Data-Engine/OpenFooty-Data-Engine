@@ -9,9 +9,9 @@
 - `002` — canonical football data model (34 tables, 56 foreign keys).
 - `003` — evidence-bound provisional AI ingestion observations.
 - `004` — least-privilege `openfooty_ingest` NOLOGIN group role.
-- `005` — permits automatic source attribution from each evidence URL; no provider approval is required.
+- `005` — permits automatic source attribution from each evidence URL; no provider approval is required.\n- `006` — canonical entity-key registry and automatic promotion for all 16 supported perimeters.
 
-All four migration versions (002–005) are present in `openfooty.schema_migrations`.
+All five migration versions (002–006) are present in `openfooty.schema_migrations`.
 
 ## Permission verification
 
@@ -45,7 +45,7 @@ Added `src/openfooty/neon_ingestion.py` with:
 - same-ID/same-payload replay handling;
 - same-ID/different-payload conflict rejection;
 - atomic database transaction across the batch;
-- provisional-only staging, with no automatic promotion.
+- automatic canonical promotion through the restricted migration 006 database function; unresolved dependencies remain provisional, conflicting duplicate identities are recorded as conflicts.
 
 ## Test coverage
 
@@ -53,10 +53,10 @@ Added `tests/test_neon_ingestion.py` for valid normalization, URL validation, ti
 
 Earlier baseline GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipped, 93 subtests passed**; Ruff completed successfully with no lint findings. The automatic-attribution and evidence-digest changes are awaiting the current CI run.
 
-## Data and safety status
+## Live development promotion test\n\nOn the isolated development branch, a synthetic dependency chain was submitted: one competition, one season, two teams and one fixture. All five records were promoted and appeared in `canonical_entity_keys`. A second synthetic batch exercised the remaining 11 perimeters (aliases, player registration, schedule, result, team/player statistics, standings, tactical assessment/profile and availability); all 11 promoted successfully. These are explicitly synthetic test records, not real football data.\n\nThe development branch therefore confirms all 16 perimeter promotion branches execute. The ingestion group role has `EXECUTE` on the function but no direct canonical-table INSERT/UPDATE privileges.\n\n## Data and safety status
 
 - No source attribution rows have been created yet; they will be generated automatically when AI research packets are submitted.
-- No evidence, batches, observations, fixtures or other football data have been inserted.
+- Only synthetic test evidence, batches, observations and canonical test records have been inserted into the development branch. No real football data or historical CSV data has been imported.
 - No public API endpoint has been exposed.
 - No runtime login or password has been created.
 - No production/main Neon branch has been changed.
