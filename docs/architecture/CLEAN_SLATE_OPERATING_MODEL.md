@@ -26,25 +26,15 @@ There is no separate data-provider platform, queue platform, MCP server, agent s
 - Tactical assessments must be labelled as analysis, not presented as objective match facts.
 - Availability and all time-sensitive facts must retain when they were valid and when they became known.
 
-## Simple source registry
+## Source attribution (no provider approval)
 
-The existing `openfooty.sources` table is the registry. A source is added by an owner-controlled setup operation only after its identity and intended use have been checked.
-
-For each source, record only:
-- stable `source_key`;
-- publisher/display name and source type;
-- canonical homepage/base URL;
-- active or inactive status.
-
-Do not pre-populate guessed sources or mark an entire website as suitable for every data type. Source-specific scope can be added only when an actual limitation requires it. Each submitted fact still carries its exact evidence URL and captured-content SHA-256.
-
-The AI submission role can read the registry but cannot create or activate sources. No source is registered by this change, and no collection starts automatically.
+There is no pre-approved provider list, source qualification, or manual source onboarding. For each researched fact, the AI supplies the exact HTTPS page URL and a short supporting excerpt/claim. Neon automatically records the URL's host as lightweight attribution metadata. This does not approve, certify, or restrict that website; it simply records where the research came from. The evidence-packet digest is generated automatically from the captured URL, excerpt, claim, and timestamps.
 
 ## Validation and approval
 
 Keep one review gate between provisional submissions and canonical data:
 
-1. Validate the JSON contract, evidence link, timestamps, hash, and registered active source.
+1. Validate the JSON contract, evidence URL, timestamps, and evidence-packet digest.
 2. Resolve the natural key against canonical identities. Never create a new team, player, or fixture just because a name looks similar.
 3. Apply the domain checks:
    - fixtures: competition, season, home/away identity, schedule status and timezone;
@@ -74,13 +64,13 @@ Keep the existing model formula and weights unchanged during the data-store rebu
 - Preserve legacy files and operational tables; do not mass-delete them as part of this work.
 - Build and test on the Neon child development branch.
 - Do not create production credentials, expose a public endpoint, or change the main Neon branch without a separate explicit approval.
-- Do not seed source rows or football records until the source and competition scope has been verified.
+- No provider registry setup is required. Competition and entity identities still need basic consistency checks before data is used for predictions.
 
 ## Completion definition
 
 The foundation is ready for the next controlled data-loading stage when:
 - the same batch can be safely replayed;
-- invalid/unregistered sources fail closed;
+- malformed data packets fail closed;
 - provisional submissions cannot write canonical tables;
 - each approved canonical fact has evidence and a change-log trail;
 - the app's read-only boundary is tested;
