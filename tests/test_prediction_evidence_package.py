@@ -313,8 +313,16 @@ def test_package_assembles_full_evidence_and_reports_limited_availability(tmp_pa
         assert coverage["recent_matches"] == 10
         assert coverage["rated_opponents"] == 10
         assert coverage["full_rated_opponents"] == 10
-        assert coverage["tactical_matches"] == 10
-        assert coverage["tactical_status"] == "provisional"
+        assert coverage["tactical_matches"] >= 3
+        assert coverage["tactical_status"] == "rule_scored"
+        tactics = package["response_v2"]["team_profiles"][side]["tactics"]
+        assert tactics["assessment_basis"] == "rule_scored"
+        assert tactics["matches_reviewed"] == coverage["tactical_matches"]
+        for name in (
+            "playing_style", "defensive_structure", "attacking_approach",
+            "tactical_compatibility",
+        ):
+            assert 0 <= tactics[name] <= 100
         assert coverage["availability_status"] == "unknown"
         assert coverage["missing_results"] == 0
     assert package["readiness"]["status"] == "LIMITED"
@@ -410,6 +418,21 @@ def test_unknown_kickoff_timezone_blocks_the_package(tmp_path):
 
     assert package["fixture"]["kickoff_at_utc"] is None
     assert package["readiness"]["status"] == "BLOCKED"
+
+
+def test_rule_scored_tactics_exclude_statistics_retrieved_after_as_of(tmp_path):
+    data, paths = _snapshot(tmp_path)
+    statistics_path = data / "match_statistics.csv"
+    rows = list(csv.DictReader(statistics_path.open(encoding="utf-8")))
+    for row in rows:
+        row["retrieved_at_utc"] = "2026-12-02T00:00:00Z"
+    _write_csv(statistics_path, rows, list(rows[0].keys()))
+
+    package = _build(data, paths, as_of_utc="2026-12-01T00:00:00Z")
+
+    for side in ("home", "away"):
+        assert "tactics" not in package["response_v2"]["team_profiles"][side]
+        assert package["coverage"][side]["tactical_status"] != "rule_scored"
 
 
 def test_as_of_excludes_results_retrieved_after_the_forecast(tmp_path):

@@ -28,6 +28,7 @@ from .prediction_response_v2 import (
     build_prediction_response_v2,
 )
 from .strength_of_schedule import build_strength_of_schedule_features
+from .tactical_rule_score import build_rule_scored_tactics, v3_tactics_block
 
 PACKAGE_VERSION = "openfooty-prediction-evidence-package-v1"
 COMPLETED_STATUSES = frozenset(
@@ -107,6 +108,153 @@ def _source_to_canonical(
             continue
         mapping[source_team_id] = canonical_team_id
     return mapping
+
+
+def _optional_csv(root: Path, name: str) -> list[dict[str, str]]:
+    path = root / f"{name}.csv"
+    if not path.is_file():
+        return []
+    return _read_csv(root, name)
+
+
+def _rule_scored_tactics_assessment(
+    root: Path,
+    *,
+    team_registry_path: str | Path,
+    competition_id: str,
+    season_id: str,
+    home_team_id: str,
+    away_team_id: str,
+    target_kickoff_utc: str,
+    as_of_utc: str,
+) -> dict[str, Any] | None:
+    """Return a pre-kickoff, as-of rule-scored assessment or None.
+
+    Only canonical statistics observed before the target kickoff and retrieved
+    by the forecast cutoff are used. A team with fewer than three reviewed
+    matches is not ranked, and no missing metric is replaced with a neutral
+    value.
+    """
+    try:
+        target_kickoff = datetime.fromisoformat(target_kickoff_utc.replace("Z", "+00:00"))
+    except (AttributeError, TypeError, ValueError):
+        return None
+    if target_kickoff.tzinfo is None:
+        return None
+    cutoff = _utc(as_of_utc, "as_of_utc")
+    if cutoff is None:
+        return None
+
+    fixtures = _optional_csv(root, "fixtures")
+    statistics = _optional_csv(root, "match_statistics")
+    if not fixtures or not statistics:
+        return None
+    source_to_canonical = _source_to_canonical(
+        team_registry_path,
+        competition_id=competition_id,
+        season_ids=[season_id],
+    )
+    if not source_to_canonical:
+        return None
+
+    eligible_fixtures: dict[str, dict[str, str]] = {}
+    for row in fixtures:
+        if str(row.get("competition_id") or "") != competition_id:
+            continue
+        if str(row.get("season_id") or "") != season_id:
+            continue
+        kickoff, _ = _kickoff_utc(row)
+        if kickoff is None:
+            continue
+        try:
+            kickoff_at = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if kickoff_at >= target_kickoff:
+            continue
+        eligible_fixtures[str(row.get("fixture_id") or "")] = row
+
+    stats_by_fixture: dict[str, dict[str, dict[str, float]]] = {}
+    for row in statistics:
+        fixture_id = str(row.get("fixture_id") or "")
+        if fixture_id not in eligible_fixtures:
+            continue
+        metric = str(row.get("statistic") or "")
+        if metric not in {"shots", "shots_on_target"}:
+            continue
+        retrieved = _utc(row.get("retrieved_at_utc"), "retrieved_at_utc")
+        if retrieved is None or retrieved > cutoff:
+            continue
+        try:
+            value = float(str(row.get("value") or ""))
+        except ValueError:
+            continue
+        team_id = str(row.get("team_id") or "")
+        stats_by_fixture.setdefault(fixture_id, {}).setdefault(team_id, {})[metric] = value
+
+    totals: dict[str, dict[str, float]] = {}
+    matches: dict[str, set[str]] = {}
+    for fixture_id, teams in stats_by_fixture.items():
+        fixture = eligible_fixtures[fixture_id]
+        home_source = str(fixture.get("home_team_id") or "")
+        away_source = str(fixture.get("away_team_id") or "")
+        if home_source not in teams or away_source not in teams:
+            continue
+        home_canonical = source_to_canonical.get(home_source)
+        away_canonical = source_to_canonical.get(away_source)
+        if not home_canonical or not away_canonical:
+            continue
+        home_stats = teams[home_source]
+        away_stats = teams[away_source]
+        required = {"shots", "shots_on_target"}
+        if not required.issubset(home_stats) or not required.issubset(away_stats):
+            continue
+        for canonical, own, opponent in (
+            (home_canonical, home_stats, away_stats),
+            (away_canonical, away_stats, home_stats),
+        ):
+            bucket = totals.setdefault(
+                canonical,
+                {
+                    "shots_for": 0.0,
+                    "shots_against": 0.0,
+                    "sot_for": 0.0,
+                    "sot_against": 0.0,
+                },
+            )
+            bucket["shots_for"] += own["shots"]
+            bucket["shots_against"] += opponent["shots"]
+            bucket["sot_for"] += own["shots_on_target"]
+            bucket["sot_against"] += opponent["shots_on_target"]
+            matches.setdefault(canonical, set()).add(fixture_id)
+
+    team_rates: dict[str, dict[str, float]] = {}
+    for canonical, bucket in totals.items():
+        count = len(matches.get(canonical, set()))
+        total_shots = bucket["shots_for"] + bucket["shots_against"]
+        if count < 3 or total_shots <= 0:
+            continue
+        team_rates[canonical] = {
+            "shot_share": bucket["shots_for"] / total_shots,
+            "shots_on_target_for_per_match": bucket["sot_for"] / count,
+            "shots_on_target_against_per_match": bucket["sot_against"] / count,
+        }
+    if home_team_id not in team_rates or away_team_id not in team_rates:
+        return None
+    matches_reviewed = min(
+        len(matches[home_team_id]),
+        len(matches[away_team_id]),
+    )
+    if matches_reviewed < 3:
+        return None
+    assessment = build_rule_scored_tactics(
+        home_team_id=home_team_id,
+        away_team_id=away_team_id,
+        team_rates=team_rates,
+        matches_reviewed=matches_reviewed,
+        cross_division=False,
+    )
+    return assessment if assessment.get("available") is True else None
 
 
 def _history_rows(
@@ -419,6 +567,25 @@ def _availability_evidence(
 
 
 def _tactical_coverage(profile: Mapping[str, Any] | None) -> tuple[int, str]:
+    tactics = profile.get("tactics") if isinstance(profile, Mapping) else None
+    if isinstance(tactics, Mapping) and tactics.get("assessment_basis") == "rule_scored":
+        reviewed = tactics.get("matches_reviewed")
+        values = [tactics.get(name) for name in (
+            "playing_style", "defensive_structure", "attacking_approach",
+            "tactical_compatibility",
+        )]
+        if (
+            isinstance(reviewed, int)
+            and not isinstance(reviewed, bool)
+            and reviewed >= 3
+            and all(
+                isinstance(value, (int, float))
+                and not isinstance(value, bool)
+                and 0 <= value <= 100
+                for value in values
+            )
+        ):
+            return reviewed, "rule_scored"
     matches = profile.get("recent_matches", []) if isinstance(profile, Mapping) else []
     reviewed = sum(bool(match.get("statistics")) for match in matches)
     if reviewed < 3:
@@ -627,6 +794,22 @@ def build_prediction_evidence_package(
         },
         "freshness": dict(fixture.get("freshness") or {}),
     }
+
+    tactical_assessment = _rule_scored_tactics_assessment(
+        root,
+        team_registry_path=team_registry_path,
+        competition_id=str(fixture.get("competition_id") or ""),
+        season_id=str(fixture.get("season_id") or ""),
+        home_team_id=str(identity.get("home_team_id") or ""),
+        away_team_id=str(identity.get("away_team_id") or ""),
+        target_kickoff_utc=str(kickoff or ""),
+        as_of_utc=str(as_of_utc or response["generated_at_utc"]),
+    )
+    if tactical_assessment is not None:
+        for side in ("home", "away"):
+            profile = (response.get("team_profiles") or {}).get(side)
+            if isinstance(profile, dict):
+                profile["tactics"] = v3_tactics_block(tactical_assessment, side)
 
     sos, sos_missing, sos_blockers, missing_results = build_strength_of_schedule_evidence(
         response, data_dir=root, team_registry_path=team_registry_path,
