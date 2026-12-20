@@ -67,6 +67,40 @@ Schema version is 9. The importer flags owner/classification contradictions in
 `venue_conflicts` and shared primary grounds in `team_home_venue_conflicts`; it
 does not silently overwrite them.
 
+## Phase 1 amendment: research source registry (2026-12-20)
+
+ANDE now has a versioned research source catalogue. It is a superset of
+`config/evidence_sources.json`, not a replacement for the evidence allowlist.
+
+| Deliverable | Purpose |
+| --- | --- |
+| `ANDE_SOURCE_REGISTRY.csv` | Master source directory. |
+| `ANDE_SOURCE_COVERAGE.csv` | Competition × season × perimeter × metric coverage. |
+| `ANDE_SOURCE_QUALIFICATION.csv` | Qualification decisions, reviewers and limitations. |
+| `ANDE_SOURCE_INDEPENDENCE.csv` | Independence groups and known shared lineage. |
+| `ANDE_RESEARCH_POLICIES.md` | Research, evidence, independence and cutoff rules. |
+| `ANDE_SOURCE_GAPS.csv` | Fields with insufficient source coverage. |
+
+`src/openfooty/research_source_registry.py` provides the loader, validator and
+multi-source planner. `plan_research` selects sources by field, competition,
+season and evidence standard, and reports `READY`,
+`NEEDS_INDEPENDENT_SOURCE`, `NO_EVIDENCE_ELIGIBLE_SOURCE`,
+`COVERAGE_NOT_VERIFIED`, `KNOWN_GAP_UNRESOLVED` or `NO_SOURCE_REGISTERED`.
+`discover_candidate_source` can propose a new source only as `CANDIDATE`; it
+cannot qualify or promote it.
+
+Rules:
+
+- Existing evidence and approved provider sources are registered first.
+- A source is evidence-eligible only when it is `QUALIFIED`, allowlisted,
+  non-aggregator and has a `PRIMARY` or `CORROBORATING` evidence role.
+- New sources enter as `CANDIDATE`; no candidate is evidence-eligible, whatever its intended role.
+- Two sources in one independence group count as one lineage.
+- Missing coverage is `NOT_ASSESSED`, never "covered".
+- The simulated 2026/27 LaLiga venue and kickoff-timezone gaps remain
+  unresolved; the planner reports `KNOWN_GAP_UNRESOLVED` instead of inventing
+  a value.
+
 ## Consequences
 
 Positive:
@@ -106,10 +140,11 @@ ADR-001 remains **authoritative for storage**: canonical data stays in versioned
 
 - Phase 0 audit: complete (`ANDE_ARCHITECTURE_AUDIT.md` and supporting deliverables).
 - Phase 1 contracts: delivered (`ANDE_BATCH_CONTRACT.md`, `ANDE_MARKET_SCHEMAS.md`, `contracts/`).
+- Phase 1 research source registry: delivered (`ANDE_SOURCE_*.csv`, `ANDE_RESEARCH_POLICIES.md`, `research_source_registry.py`).
 - Evidence-integrity regression: reproduced, fixed, regression-tested (`ANDE_EVIDENCE_INTEGRITY_REVIEW.md`).
 - G1 adapter: implemented (`src/openfooty/csv_exchange/`, `openfooty csv-export` / `csv-import`; see `ANDE_CSV_EXCHANGE_USAGE.md`).
 - G1 scheduling: remains **disabled** pending explicit threshold evaluation.
-- Full suite: `2268 passed, 2 skipped, 93 subtests passed`.
+- Full suite: `2287 passed, 2 skipped, 93 subtests passed`.
 
 ## Follow-up
 

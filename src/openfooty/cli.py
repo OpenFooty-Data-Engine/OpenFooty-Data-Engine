@@ -461,6 +461,19 @@ def main() -> None:
     csv_import_parser.add_argument("package")
     csv_import_parser.add_argument("--output", default="data/processed")
 
+    source_plan_parser = subparsers.add_parser(
+        "ande-source-plan",
+        help="Plan multi-source research for one missing ANDE field",
+    )
+    source_plan_parser.add_argument("--field", required=True)
+    source_plan_parser.add_argument("--competition", required=True)
+    source_plan_parser.add_argument("--season", required=True)
+    source_plan_parser.add_argument("--perimeter", default="")
+    source_plan_parser.add_argument("--entity", default="")
+    source_plan_parser.add_argument("--evidence-standard", default="PRIMARY_OR_INDEPENDENT")
+    source_plan_parser.add_argument("--cutoff", default="")
+    source_plan_parser.add_argument("--output")
+
     completion_report_parser = subparsers.add_parser(
         "completion-report",
         help="Write a before/after completeness report from a queue and candidate artifact",
@@ -1841,6 +1854,36 @@ def main() -> None:
 
         result = import_submission(args.package, CsvStore(args.output), output_dir=args.output)
         print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "ande-source-plan":
+        from .research_source_registry import (
+            ResearchRequest,
+            load_coverage,
+            load_gaps,
+            load_source_registry,
+            plan_research,
+        )
+
+        plan = plan_research(
+            ResearchRequest(
+                field_name=args.field,
+                competition_id=args.competition,
+                season_id=args.season,
+                perimeter=args.perimeter,
+                entity_key=args.entity,
+                evidence_standard=args.evidence_standard,
+                prediction_cutoff=args.cutoff,
+            ),
+            registry=load_source_registry(),
+            coverage=load_coverage(),
+            gaps=load_gaps(),
+        )
+        payload = plan.to_dict()
+        text = json.dumps(payload, indent=2, sort_keys=True)
+        if args.output:
+            target = Path(args.output)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text + "\n", encoding="utf-8")
+        print(text)
     elif args.command == "completion-report":
         from .completion_report import (
             build_completion_report, write_completion_report,
