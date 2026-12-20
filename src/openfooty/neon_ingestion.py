@@ -135,7 +135,7 @@ def _validate_perimeter_contract(
             raise IngestionError(f"items[{index}].payload.rows must be a non-empty array")
         if any(not isinstance(row, Mapping) or not isinstance(row.get("team_key"), str) for row in rows):
             raise IngestionError(f"items[{index}].payload.rows must contain objects with team_key")
-    if perimeter == "standing_snapshot" and payload.get("snapshot_kind") is not None:
+    if perimeter == "standing_snapshot":
         if natural_key["snapshot_kind"] not in {"official", "reconstructed"}:
             raise IngestionError(f"items[{index}].natural_key.snapshot_kind is unsupported")
     if perimeter == "result" and natural_key["result_basis"] not in {"regulation", "extra_time", "penalties", "awarded", "other"}:
