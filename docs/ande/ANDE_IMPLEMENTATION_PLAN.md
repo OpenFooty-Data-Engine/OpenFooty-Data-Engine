@@ -111,9 +111,17 @@ without inventing missing fields. `openfooty espn-rosters` merges rows by
 canonical player ID and preserves source provenance. Tests:
 `tests/test_espn_rosters.py`, `tests/test_schemas.py`.
 
-Remaining G4 work: populate player identities for the configured clubs and add
-evidence-backed availability. Until then, early/updated predictions continue to
-report player availability as unknown.
+**Phase 5b — canonical team-sheet availability (implemented):**
+`extract_starting_xis` accepts an optional ESPN-athlete-to-canonical-player
+registry and fails closed when a starter has no canonical link. `openfooty
+espn-availability` reads the canonical `players` dataset, resolves every
+starting XI, and writes availability rows with canonical `player_id` while
+preserving the ESPN source record ID. Tests:
+`tests/test_espn_team_sheets.py`.
+
+Remaining G4 work: populate player identities and team sheets for the configured
+clubs and add injury/suspension availability. Until then, early/updated
+predictions continue to report player availability as unknown.
 
 ### Phase 6 — Verification and rollout
 

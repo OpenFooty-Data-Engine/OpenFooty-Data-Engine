@@ -55,6 +55,88 @@ def test_extracts_eleven_starters_and_one_goalkeeper_per_side(tmp_path):
     assert path.read_text(encoding="utf-8").count("\n") == 23
 
 
+def _starter_ids():
+    return [
+        str((athlete.get("athlete") or {}).get("id"))
+        for roster in _summary()["rosters"]
+        for athlete in roster["roster"]
+        if athlete.get("starter") is True
+    ]
+
+
+def test_uses_canonical_player_ids_when_registry_is_supplied():
+    mapping = {athlete_id: f"canonical-{athlete_id}" for athlete_id in _starter_ids()}
+
+    rows = extract_starting_xis(
+        _summary(),
+        REGISTRY,
+        fixture_id="canonical-fixture",
+        retrieved_at_utc="2025-11-01T13:00:00Z",
+        source_url="https://example.test/summary",
+        player_registry=mapping,
+    )
+
+    assert {row["player_id"] for row in rows} == set(mapping.values())
+    assert all(row["source_record_id"].startswith("canonical-fixture:") for row in rows)
+
+
+def test_rejects_a_starter_without_a_canonical_player_link():
+    mapping = {athlete_id: f"canonical-{athlete_id}" for athlete_id in _starter_ids()[:-1]}
+
+    with pytest.raises(TeamSheetError, match="no canonical player link"):
+        extract_starting_xis(
+            _summary(),
+            REGISTRY,
+            fixture_id="canonical-fixture",
+            retrieved_at_utc="2025-11-01T13:00:00Z",
+            source_url="https://example.test/summary",
+            player_registry=mapping,
+        )
+
+
+def test_cli_writes_availability_with_canonical_player_ids(tmp_path, monkeypatch, capsys):
+    import sys
+
+    from openfooty.cli import main
+    from openfooty.csv_store import CsvStore
+
+    data_dir = tmp_path / "data"
+    player_rows = [
+        {
+            "player_id": f"canonical-{athlete_id}",
+            "player_name": f"Player {athlete_id}",
+            "source_id": "espn",
+            "source_record_id": athlete_id,
+        }
+        for athlete_id in _starter_ids()
+    ]
+    CsvStore(data_dir).write("players", player_rows)
+
+    summary_path = tmp_path / "summary.json"
+    summary_path.write_text(json.dumps(_summary()), encoding="utf-8")
+    registry_path = tmp_path / "registry.json"
+    registry_path.write_text(json.dumps(REGISTRY), encoding="utf-8")
+
+    monkeypatch.setattr(sys, "argv", [
+        "openfooty", "espn-availability",
+        "--summary", str(summary_path),
+        "--team-registry", str(registry_path),
+        "--fixture-id", "canonical-fixture",
+        "--source-url", "https://example.test/summary",
+        "--retrieved-at-utc", "2025-11-01T13:00:00Z",
+        "--data-dir", str(data_dir),
+        "--output", str(tmp_path / "out"),
+    ])
+    main()
+    result = json.loads(capsys.readouterr().out)
+
+    assert result["status"] == "AVAILABILITY_WRITTEN"
+    assert result["rows"] == 22
+    availability = (tmp_path / "out" / "availability.csv").read_text(encoding="utf-8")
+    assert "canonical-291609" in availability
+    assert "canonical-fixture:291609" in availability
+
+
 def test_rejects_a_partial_roster():
     summary = _summary()
     summary["rosters"][0]["roster"] = [

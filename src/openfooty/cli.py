@@ -473,6 +473,18 @@ def main() -> None:
     roster_parser.add_argument("--output", default="data/processed")
     roster_parser.add_argument("--strict", action="store_true")
 
+    availability_parser = subparsers.add_parser(
+        "espn-availability",
+        help="Write canonical player availability from one ESPN team-sheet summary",
+    )
+    availability_parser.add_argument("--summary", required=True)
+    availability_parser.add_argument("--team-registry", required=True)
+    availability_parser.add_argument("--fixture-id", required=True)
+    availability_parser.add_argument("--source-url", required=True)
+    availability_parser.add_argument("--retrieved-at-utc", required=True)
+    availability_parser.add_argument("--data-dir", default="data/processed")
+    availability_parser.add_argument("--output", default="data/processed")
+
     source_plan_parser = subparsers.add_parser(
         "ande-source-plan",
         help="Plan multi-source research for one missing ANDE field",
@@ -1889,6 +1901,30 @@ def main() -> None:
             "written": written,
             "team_id": args.team_id,
             "season_id": args.season,
+        }, indent=2, sort_keys=True))
+    elif args.command == "espn-availability":
+        from .csv_store import CsvStore
+        from .espn_rosters import canonical_player_map
+        from .espn_team_sheets import extract_starting_xis, write_availability_csv
+
+        summary = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+        registry = json.loads(Path(args.team_registry).read_text(encoding="utf-8"))
+        players = CsvStore(args.data_dir).read("players")
+        rows = extract_starting_xis(
+            summary,
+            registry,
+            fixture_id=args.fixture_id,
+            retrieved_at_utc=args.retrieved_at_utc,
+            source_url=args.source_url,
+            player_registry=canonical_player_map(players),
+        )
+        path = write_availability_csv(rows, Path(args.output) / "availability.csv")
+        print(json.dumps({
+            "status": "AVAILABILITY_WRITTEN",
+            "dataset": "availability",
+            "rows": len(rows),
+            "path": str(path),
+            "fixture_id": args.fixture_id,
         }, indent=2, sort_keys=True))
     elif args.command == "ande-source-plan":
         from .research_source_registry import (
