@@ -116,7 +116,9 @@ canonical player ID and preserves source provenance. Tests:
 registry and fails closed when a starter has no canonical link. `openfooty
 espn-availability` reads the canonical `players` dataset, resolves every
 starting XI, and writes availability rows with canonical `player_id` while
-preserving the ESPN source record ID. Tests:
+preserving the ESPN source record ID. Availability writes merge by
+`(fixture_id, player_id, source_id)`, so adding another fixture does not erase
+earlier team sheets and rerunning the same fixture is idempotent. Tests:
 `tests/test_espn_team_sheets.py`.
 
 Remaining G4 work: populate player identities and team sheets for the configured
