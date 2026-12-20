@@ -185,17 +185,19 @@ def test_service_rejects_batch_id_reuse_with_different_payload():
 
 
 
-def test_rejects_missing_evidence_content_digest():
+def test_missing_evidence_digest_is_generated_from_captured_packet():
     batch = sample_batch()
     del batch["items"][0]["evidence"]["content_sha256"]
-    with pytest.raises(IngestionError, match="content_sha256 is required"):
-        validate_submission(batch, now=NOW)
+    normalized = validate_submission(batch, now=NOW)
+    digest = normalized["items"][0]["evidence"]["content_sha256"]
+    assert len(digest) == 64
+    assert all(char in "0123456789abcdef" for char in digest)
 
 
-def test_rejects_malformed_evidence_content_digest():
+def test_rejects_malformed_supplied_evidence_content_digest():
     batch = sample_batch()
     batch["items"][0]["evidence"]["content_sha256"] = "not-a-sha256"
-    with pytest.raises(IngestionError, match="content_sha256 is required"):
+    with pytest.raises(IngestionError, match="content_sha256 must be 64 lowercase hex"):
         validate_submission(batch, now=NOW)
 
 
