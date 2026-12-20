@@ -93,3 +93,85 @@ def test_batch_digest_is_deterministic():
         "submitted_by": batch["submitted_by"],
         "items": batch["items"],
     })
+
+
+
+class FakeCursor:
+    def __init__(self, state):
+        self.state = state
+        self.row = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def execute(self, query, params=()):
+        normalized = " ".join(query.lower().split())
+        self.row = None
+        if "pg_advisory_xact_lock" in normalized:
+            return
+        if "select payload_sha256, status, item_count" in normalized:
+            self.row = self.state.get("batch")
+        elif "insert into openfooty.ingestion_batches" in normalized:
+            self.state["batch"] = (params[2], "received", params[4])
+        elif "select source_id from openfooty.sources" in normalized:
+            self.row = ("source-id",)
+        elif "insert into openfooty.evidence_records" in normalized:
+            self.row = ("evidence-id",)
+        elif "insert into openfooty.ingestion_batch_items" in normalized:
+            self.row = ("batch-item-id",)
+        elif "insert into openfooty.ingestion_item_observations" in normalized:
+            self.row = ("observation-id",)
+        elif "update openfooty.ingestion_batches" in normalized:
+            prior = self.state["batch"]
+            self.state["batch"] = (prior[0], "accepted", prior[2])
+
+    def fetchone(self):
+        return self.row
+
+
+class FakeConnection:
+    def __init__(self):
+        self.state = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def cursor(self):
+        return FakeCursor(self.state)
+
+
+def test_service_submit_and_same_payload_replay_are_idempotent():
+    from openfooty.neon_ingestion import NeonIngestionService
+
+    connection = FakeConnection()
+    service = NeonIngestionService(connect=lambda: connection)
+    raw = sample_batch()
+    first = service.submit(raw)
+    second = service.submit(raw)
+
+    assert first["status"] == "accepted"
+    assert first["replayed"] is False
+    assert first["items"][0]["status"] == "provisional"
+    assert second["replayed"] is True
+    assert second["batch_id"] == first["batch_id"]
+
+
+def test_service_rejects_batch_id_reuse_with_different_payload():
+    from openfooty.neon_ingestion import BatchConflict, NeonIngestionService
+
+    connection = FakeConnection()
+    service = NeonIngestionService(connect=lambda: connection)
+    raw = sample_batch()
+    service.submit(raw)
+    changed = sample_batch()
+    changed["batch_id"] = raw["batch_id"]
+    changed["items"][0]["payload"]["kickoff_utc"] = "2026-12-22T15:00:00Z"
+
+    with pytest.raises(BatchConflict, match="different payload"):
+        service.submit(changed)
