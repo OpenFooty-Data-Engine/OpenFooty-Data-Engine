@@ -76,7 +76,7 @@ Use stable slugs/keys for cross-references. Prefer a source-native ID when it is
 | `venue` | `venue_key` | `name`, optional `city`, `country_code`, `timezone_name`, `capacity` |
 | `player` | `player_key` | `canonical_name`, optional `date_of_birth`, `nationality_code` |
 | `player_team_spell` | `player_key`, `team_key` | `valid_from`, optional `valid_to`, `shirt_number`, `position_label` |
-| `fixture` | `season_key`, `home_team_key`, `away_team_key`, plus `round_label` or source-native fixture ID | optional `stage_key`, `venue_key`, `neutral_venue`, `lifecycle_status` |
+| `fixture` | `fixture_key`, `season_key`, `home_team_key`, `away_team_key`, plus `round_label` or source-native fixture ID | optional `stage_key`, `venue_key`, `neutral_venue`, `lifecycle_status` |
 | `fixture_schedule` | `fixture_key` | `schedule_status`, optional `local_kickoff`, `timezone_name`, `kickoff_utc`, `valid_from`, `valid_to`; observation time comes from `evidence.observed_at` |
 | `result` | `fixture_key`, `result_basis` | `home_score`, `away_score`, `status`, optional `valid_at` |
 | `team_statistic` | `fixture_key`, `team_key`, `metric_key` | `numeric_value`, optional `valid_at` |
@@ -92,7 +92,7 @@ These are logical packet keys. They are not permission to infer missing identiti
 
 ### Fixtures and schedules
 - A fixture must identify one season and two distinct teams.
-- A fixture key must distinguish repeat meetings in the same season; use a stable source-native fixture ID where possible, otherwise include the round/stage and the home/away pairing.
+- A fixture key must be supplied and distinguish repeat meetings in the same season; use a stable source-native fixture ID where possible, otherwise derive a stable key from season, teams and round/stage. The same key is used by schedule and result items.
 - A date-only value is not an exact kickoff. Do not synthesize a time or timezone.
 - Store the originally reported local kickoff and timezone alongside normalized UTC when both are known.
 - Postponed/rescheduled information is a new schedule observation, not an overwrite of history.
@@ -130,7 +130,7 @@ Neon performs basic automatic checks:
 5. Natural-key uniqueness and duplicate/replay detection.
 6. Evidence linkage and batch/item integrity.
 
-Valid, uniquely resolvable records are automatically written to canonical tables. Invalid or ambiguous records are retained with a machine-readable reason and do not enter prediction-facing views. No human provider approval is required.
+Valid, uniquely resolvable core identity/fixture records (competitions, seasons, teams, venues, players, fixtures, schedules and results) are automatically written to canonical tables by migration 006. Other perimeters remain staged until their matching promoter is implemented. Invalid or ambiguous records are retained with a machine-readable reason and do not enter prediction-facing views. No human provider approval is required.
 
 The prediction app reads only versioned prediction views through a read-only database role. It does not read provisional ingestion tables or write to Neon.
 
