@@ -1,0 +1,144 @@
+# ANDE operator runbook
+
+The AI-Native Data Engine exchanges data with an AI provider through versioned CSV
+packages. The engine decides what is missing, exports empty templates, validates
+what comes back, and stages accepted values as completion candidates. It never
+writes canonical data from a submission.
+
+This runbook is the zero-cost, manual-provider path. It needs no paid API and no
+network access from the engine.
+
+## Prerequisites
+
+```bash
+python3 -m pip install -e ".[dev]"
+export PYTHONPATH=src:.
+```
+
+Canonical CSVs live in `data/processed`. The queue, reports and import ledgers are
+written there too.
+
+## The cycle
+
+### 1. Build the completion queue
+
+```bash
+openfooty completion-queue \
+  --data-dir data/processed \
+  --season 2026-27 \
+  --output data/processed
+```
+
+The queue lists every missing or conflicting field the engine knows about. It does
+not call a provider. It is written as `data/processed/completion_queue_<digest>.json`.
+
+### 2. Export an empty research batch
+
+```bash
+QUEUE=$(ls -t data/processed/completion_queue_*.json | head -1)
+openfooty csv-export \
+  --queue "$QUEUE" \
+  --output data/processed \
+  --competition eng-premier-league \
+  --season 2026-27
+```
+
+This writes `data/processed/<batch_id>.zip` containing `manifest.json`,
+`README.txt`, `submission_manifest.csv`, `evidence_bundle.csv` and one empty CSV
+per requested dataset. Keep the batch ID; the AI must not change it.
+
+### 3. Research and fill the package
+
+Upload the ZIP to the AI provider. The README restates the protocol:
+
+- fill only the requested rows; keep every supplied ID and column;
+- attach one `evidence_id` per factual value from `evidence_bundle.csv`;
+- never invent a value; leave unsupported values blank;
+- flag contradictions instead of choosing a winner;
+- return every original file, including empty ones.
+
+Small batches are easier to verify. Start with 50-100 fixtures or 20-50 matches.
+
+### 4. Import the returned package
+
+```bash
+openfooty csv-import data/processed/<batch_id>.zip --output data/processed
+```
+
+The report shows `outcomes` (`ACCEPT`, `REJECT`, `ABSTAIN`), `unresolved`, and
+`canonical_touched: false`. Re-importing the same package returns
+`ALREADY_IMPORTED` and writes nothing new. Accepted rows land in
+`completion_candidates.csv` with the engine-supplied `evidence_id`, source URL,
+quoted evidence and SHA-256 digests.
+
+### 5. Validate candidates
+
+```bash
+openfooty completion-validate \
+  data/processed/completion_candidates.csv \
+  --queue "$QUEUE" \
+  --output data/processed
+```
+
+### 6. Write readiness and coverage reports
+
+```bash
+openfooty ande-market-readiness \
+  --data-dir data/processed \
+  --season 2026-27 \
+  --freshness-hours 168 \
+  --output data/processed/ande_market_readiness.json
+
+openfooty ande-field-coverage \
+  --data-dir data/processed \
+  --season 2026-27 \
+  --cutoff-hours 168 \
+  --output data/processed/ande_field_coverage.json
+```
+
+`ande-market-readiness` reports each configured market as `CORE_READY`,
+`ENHANCED_READY`, `FULL_READY` or `NOT_READY`, with the missing inputs listed.
+`ande-field-coverage` reports `raw`, `verified`, `fresh` and `model_eligible` per
+field. `team_performance` and `standings` report
+`verification_supported: false` because no verification path exists for them.
+
+### 7. Promote through the controlled path
+
+Candidates are not canonical data. Promotion stays a separate, reviewed step
+(`promotion-*` commands). An AI submission never promotes itself.
+
+## What the engine will refuse
+
+| Situation | Result |
+| --- | --- |
+| Value without `evidence_id` | `REJECT` |
+| `evidence_id` not in the batch bundle | `REJECT` |
+| Value starting with `=`, `+`, `-`, `@` | `REJECT` |
+| Conflicting observation without adjudication | `REJECT` with `CONTRADICTION_REQUIRES_ADJUDICATION` |
+| Blank value | left unresolved, never stored as zero |
+| Tampered evidence bundle or submission manifest | package rejected before import |
+| Same package imported twice | `ALREADY_IMPORTED`, no duplicate rows |
+
+## Evidence rules
+
+- The source URL must be HTTPS and on the allowlist in
+  `completion_evidence.py` / `config/completion_evidence_hosts.json`.
+- The quoted text must contain the proposed value.
+- A conflict needs adjudication with at least two HTTPS sources, one of them
+  official.
+- A kickoff time without an explicit timezone is not treated as UTC.
+
+## Offline guarantee
+
+The whole cycle is local. `tests/test_ande_acceptance.py::test_at14...` blocks
+`socket.connect` and `socket.create_connection` and still runs export, import,
+coverage and readiness, so a hidden provider dependency fails CI.
+
+## Limits
+
+- The engine does not search the web for you; the AI provider does.
+- A filled CSV is a submission, not a verified fact.
+- Missing optional data does not block a prediction; missing mandatory model
+  inputs do.
+- Historical backtests must use only information available at the prediction
+  cutoff.

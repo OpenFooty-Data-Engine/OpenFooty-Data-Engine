@@ -498,6 +498,7 @@ def test_at15_manual_workflow_is_traceable_and_never_writes_canonical(tmp_path):
     assert report["status"] == "IMPORTED"
     assert row["validator_outcome"] == "ACCEPT"
     assert row["model_id"] == "external_csv"
+    assert row["evidence_id"] == "EV-VENUE"
     assert row["source_url"].startswith("https://www.premierleague.com/")
     assert len(row["evidence_sha256"]) == 64
     assert len(row["prompt_sha256"]) == 64
