@@ -201,7 +201,25 @@ def _team_evidence(
                 "validation_status": source.get("validation_status"),
                 "raw_evidence_ref": source.get("raw_evidence_ref"),
             })
-        if len(provenance) < 2 or any(source["source_id"] != target["source_id"] for source in provenance):
+        # Statistics may come from an independent approved source. The profile
+        # contract still requires exactly one fixture and one result row, first,
+        # and both must share the target fixture's source.
+        roles = [source["evidence_role"] for source in provenance]
+        fixture_result_rows = [
+            source for source in provenance
+            if source["evidence_role"] in {"fixture", "result"}
+        ]
+        if (
+            len(fixture_result_rows) != 2
+            or roles[:2] != ["fixture", "result"]
+        ):
+            raise HomeAwayEvidenceV2Error(
+                "history provenance must contain exactly one fixture and one result row, first"
+            )
+        if any(
+            source["source_id"] != target["source_id"]
+            for source in fixture_result_rows
+        ):
             raise HomeAwayEvidenceV2Error(
                 "fixture and result history provenance must come from the same source"
             )
