@@ -1,0 +1,349 @@
+"""Evidence-bound ingestion service for the Neon canonical store.
+
+This module accepts structured AI research submissions into an append-only
+provisional observation layer. It never executes submitted SQL, never receives
+database credentials from the caller, and never promotes observations into
+prediction-canonical tables.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import uuid
+from datetime import datetime, timezone
+from typing import Any, Mapping
+from urllib.parse import urlparse
+
+CONTRACT_VERSION = "neon-ai-ingestion-v1"
+MAX_ITEMS = 500
+MAX_JSON_BYTES = 2_000_000
+ALLOWED_PERIMETERS = frozenset({
+    "competition", "season", "team", "team_alias", "venue", "player",
+    "player_team_spell", "fixture", "fixture_schedule", "result",
+    "team_statistic", "player_statistic", "standing_snapshot",
+    "tactical_assessment", "tactical_profile", "availability",
+})
+EVIDENCE_CLASSIFICATIONS = frozenset({
+    "verified", "provisional", "conflicted", "rejected", "unknown",
+})
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+
+class IngestionError(ValueError):
+    """Base error for rejected ingestion submissions."""
+
+
+class BatchConflict(IngestionError):
+    """A batch ID was reused with a different payload."""
+
+
+class SourceNotRegistered(IngestionError):
+    """The evidence source is not in the controlled source registry."""
+
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _sha256(value: Any) -> str:
+    return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
+
+
+def _text(value: Any, field: str, limit: int = 2000) -> str:
+    if not isinstance(value, str):
+        raise IngestionError(f"{field} must be a string")
+    value = value.strip()
+    if not value or len(value) > limit:
+        raise IngestionError(f"{field} must contain 1-{limit} characters")
+    return value
+
+
+def _aware_timestamp(value: Any, field: str, *, optional: bool = False) -> str | None:
+    if value is None and optional:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        if optional:
+            return None
+        raise IngestionError(f"{field} is required and must be timezone-aware ISO-8601")
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise IngestionError(f"{field} must be ISO-8601") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise IngestionError(f"{field} must include a timezone")
+    return parsed.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str, Any]:
+    """Validate and normalize a complete atomic ingestion batch."""
+    if not isinstance(raw, Mapping):
+        raise IngestionError("submission must be a JSON object")
+    try:
+        batch_id = str(uuid.UUID(_text(raw.get("batch_id"), "batch_id", 36)))
+    except (ValueError, AttributeError) as exc:
+        raise IngestionError("batch_id must be a UUID") from exc
+    submitted_by = _text(raw.get("submitted_by", "ai-research-agent"), "submitted_by", 100)
+    items = raw.get("items")
+    if not isinstance(items, list) or not items:
+        raise IngestionError("items must be a non-empty array")
+    if len(items) > MAX_ITEMS:
+        raise IngestionError(f"items cannot exceed {MAX_ITEMS}")
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None or current.utcoffset() is None:
+        raise IngestionError("validation clock must be timezone-aware")
+    current = current.astimezone(timezone.utc)
+    normalized: list[dict[str, Any]] = []
+    seen_item_keys: set[str] = set()
+    for index, item in enumerate(items):
+        if not isinstance(item, Mapping):
+            raise IngestionError(f"items[{index}] must be an object")
+        item_key = _text(item.get("item_key"), f"items[{index}].item_key", 160)
+        if item_key in seen_item_keys:
+            raise IngestionError(f"duplicate item_key: {item_key}")
+        seen_item_keys.add(item_key)
+        perimeter = _text(item.get("perimeter"), f"items[{index}].perimeter", 50)
+        if perimeter not in ALLOWED_PERIMETERS:
+            raise IngestionError(f"unsupported perimeter: {perimeter}")
+        natural_key = item.get("natural_key")
+        payload = item.get("payload")
+        evidence = item.get("evidence")
+        if not isinstance(natural_key, Mapping) or not natural_key:
+            raise IngestionError(f"items[{index}].natural_key must be a non-empty object")
+        if not isinstance(payload, Mapping) or not payload:
+            raise IngestionError(f"items[{index}].payload must be a non-empty object")
+        if not isinstance(evidence, Mapping):
+            raise IngestionError(f"items[{index}].evidence must be an object")
+        normalized_key: dict[str, str] = {}
+        for key, value in natural_key.items():
+            normalized_key[_text(key, "natural_key field", 100)] = _text(
+                value, f"natural_key.{key}", 500
+            )
+        source_key = _text(evidence.get("source_key"), "evidence.source_key", 120)
+        source_url = _text(evidence.get("source_url"), "evidence.source_url", 2000)
+        parsed_url = urlparse(source_url)
+        if parsed_url.scheme != "https" or not parsed_url.netloc:
+            raise IngestionError("evidence.source_url must be an absolute HTTPS URL")
+        classification = _text(
+            evidence.get("classification"), "evidence.classification", 20
+        ).lower()
+        if classification not in EVIDENCE_CLASSIFICATIONS:
+            raise IngestionError("unsupported evidence classification")
+        retrieved_at = _aware_timestamp(evidence.get("retrieved_at"), "evidence.retrieved_at")
+        observed_at = _aware_timestamp(
+            evidence.get("observed_at"), "evidence.observed_at", optional=True
+        ) or retrieved_at
+        published_at = _aware_timestamp(
+            evidence.get("published_at"), "evidence.published_at", optional=True
+        )
+        retrieved_dt = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+        observed_dt = datetime.fromisoformat(observed_at.replace("Z", "+00:00"))
+        if retrieved_dt > current:
+            raise IngestionError("evidence.retrieved_at cannot be in the future")
+        if observed_dt > current:
+            raise IngestionError("evidence.observed_at cannot be in the future")
+        claim = evidence.get("claim")
+        if not isinstance(claim, Mapping) or not claim:
+            raise IngestionError("evidence.claim must be a non-empty structured object")
+        excerpt = evidence.get("excerpt", "")
+        if not isinstance(excerpt, str) or len(excerpt) > 4000:
+            raise IngestionError("evidence.excerpt must be a string of at most 4000 characters")
+        method_version = _text(evidence.get("method_version"), "evidence.method_version", 100)
+        content_hash = evidence.get("content_sha256")
+        if content_hash is None:
+            content_hash = _sha256({"url": source_url, "claim": claim, "excerpt": excerpt})
+        if not isinstance(content_hash, str) or not SHA256_RE.fullmatch(content_hash):
+            raise IngestionError("evidence.content_sha256 must be 64 lowercase hex characters")
+        confidence = evidence.get("confidence")
+        if confidence is not None and (
+            not isinstance(confidence, (int, float)) or isinstance(confidence, bool)
+            or confidence < 0 or confidence > 1
+        ):
+            raise IngestionError("evidence.confidence must be between 0 and 1")
+        normalized.append({
+            "item_key": item_key,
+            "perimeter": perimeter,
+            "natural_key": normalized_key,
+            "payload": dict(payload),
+            "evidence": {
+                "source_key": source_key,
+                "source_url": source_url,
+                "source_native_id": evidence.get("source_native_id"),
+                "published_at": published_at,
+                "observed_at": observed_at,
+                "retrieved_at": retrieved_at,
+                "excerpt": excerpt,
+                "claim": dict(claim),
+                "content_sha256": content_hash,
+                "method_version": method_version,
+                "classification": classification,
+                "confidence": confidence,
+            },
+        })
+    result = {
+        "contract_version": CONTRACT_VERSION,
+        "batch_id": batch_id,
+        "submitted_by": submitted_by,
+        "items": normalized,
+    }
+    if len(_canonical_json(result).encode("utf-8")) > MAX_JSON_BYTES:
+        raise IngestionError("normalized batch exceeds 2 MB")
+    result["payload_sha256"] = _sha256(result)
+    return result
+
+
+class NeonIngestionService:
+    """Parameterized PostgreSQL writer. The DB URL is read only server-side."""
+
+    def __init__(self, *, connect=None):
+        self._connect_factory = connect
+
+    def _connect(self):
+        if self._connect_factory is not None:
+            return self._connect_factory()
+        try:
+            import psycopg
+        except ImportError as exc:
+            raise RuntimeError("Install database extras: pip install -e '.[database]'") from exc
+        database_url = os.getenv("OPENFOOTY_CANONICAL_DATABASE_URL")
+        if not database_url:
+            raise RuntimeError("OPENFOOTY_CANONICAL_DATABASE_URL is not configured")
+        return psycopg.connect(database_url)
+
+    def submit(self, raw: object) -> dict[str, Any]:
+        batch = validate_submission(raw)
+        payload_hash = batch["payload_sha256"]
+        with self._connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """SELECT payload_sha256, status, item_count
+                       FROM openfooty.ingestion_batches WHERE batch_id = %s FOR UPDATE""",
+                    (batch["batch_id"],),
+                )
+                prior = cursor.fetchone()
+                if prior:
+                    if prior[0] != payload_hash:
+                        raise BatchConflict("batch_id already exists with a different payload")
+                    return {
+                        "batch_id": batch["batch_id"], "status": prior[1],
+                        "item_count": prior[2], "replayed": True,
+                    }
+                cursor.execute(
+                    """INSERT INTO openfooty.ingestion_batches
+                       (batch_id, contract_version, payload_sha256, submitted_by,
+                        status, atomic_mode, item_count, metadata)
+                       VALUES (%s, %s, %s, %s, 'received', TRUE, %s, %s::jsonb)""",
+                    (batch["batch_id"], batch["contract_version"], payload_hash,
+                     batch["submitted_by"], len(batch["items"]),
+                     _canonical_json({"promotion_policy": "manual_review_only"})),
+                )
+                outcomes = []
+                for item in batch["items"]:
+                    evidence = item["evidence"]
+                    cursor.execute(
+                        "SELECT source_id FROM openfooty.sources WHERE source_key = %s AND active",
+                        (evidence["source_key"],),
+                    )
+                    source_row = cursor.fetchone()
+                    if not source_row:
+                        raise SourceNotRegistered(
+                            f"source_key is not registered or inactive: {evidence['source_key']}"
+                        )
+                    source_id = source_row[0]
+                    cursor.execute(
+                        """INSERT INTO openfooty.evidence_records
+                           (source_id, source_url, source_native_id, published_at, observed_at,
+                            retrieved_at, excerpt, structured_claim, content_sha256,
+                            method_version, classification, confidence)
+                           VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s, %s, %s)
+                           ON CONFLICT (source_id, source_url, content_sha256)
+                           DO UPDATE SET content_sha256 = EXCLUDED.content_sha256
+                           RETURNING evidence_id""",
+                        (source_id, evidence["source_url"], evidence["source_native_id"],
+                         evidence["published_at"], evidence["observed_at"],
+                         evidence["retrieved_at"], evidence["excerpt"],
+                         _canonical_json(evidence["claim"]), evidence["content_sha256"],
+                         evidence["method_version"], evidence["classification"],
+                         evidence["confidence"]),
+                    )
+                    evidence_id = cursor.fetchone()[0]
+                    item_hash = _sha256({
+                        "perimeter": item["perimeter"],
+                        "natural_key": item["natural_key"],
+                        "payload": item["payload"],
+                        "evidence_id": str(evidence_id),
+                    })
+                    cursor.execute(
+                        """INSERT INTO openfooty.ingestion_batch_items
+                           (batch_id, item_key, perimeter, natural_key, item_sha256,
+                            status, outcome_code, outcome_detail)
+                           VALUES (%s, %s, %s, %s::jsonb, %s, 'provisional',
+                                   'STAGED_FOR_REVIEW', 'Evidence-bound observation; not promoted')
+                           RETURNING batch_item_id""",
+                        (batch["batch_id"], item["item_key"], item["perimeter"],
+                         _canonical_json(item["natural_key"]), item_hash),
+                    )
+                    batch_item_id = cursor.fetchone()[0]
+                    candidate_hash = _sha256(item["payload"])
+                    cursor.execute(
+                        """INSERT INTO openfooty.ingestion_item_observations
+                           (batch_item_id, evidence_id, perimeter, natural_key,
+                            candidate_payload, payload_sha256, promotion_status)
+                           VALUES (%s, %s, %s, %s::jsonb, %s::jsonb, %s, 'provisional')
+                           RETURNING observation_id""",
+                        (batch_item_id, evidence_id, item["perimeter"],
+                         _canonical_json(item["natural_key"]),
+                         _canonical_json(item["payload"]), candidate_hash),
+                    )
+                    observation_id = cursor.fetchone()[0]
+                    outcomes.append({
+                        "item_key": item["item_key"],
+                        "batch_item_id": str(batch_item_id),
+                        "observation_id": str(observation_id),
+                        "status": "provisional",
+                    })
+                cursor.execute(
+                    """UPDATE openfooty.ingestion_batches
+                       SET status = 'accepted' WHERE batch_id = %s""",
+                    (batch["batch_id"],),
+                )
+        return {
+            "batch_id": batch["batch_id"], "status": "accepted",
+            "item_count": len(outcomes), "replayed": False, "items": outcomes,
+            "note": "Accepted for ingestion only. All observations remain provisional.",
+        }
+
+    def verify(self, batch_id: str) -> dict[str, Any]:
+        try:
+            normalized_id = str(uuid.UUID(batch_id))
+        except (ValueError, AttributeError) as exc:
+            raise IngestionError("batch_id must be a UUID") from exc
+        with self._connect() as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """SELECT batch_id, status, item_count, payload_sha256, submitted_at
+                       FROM openfooty.ingestion_batches WHERE batch_id = %s""",
+                    (normalized_id,),
+                )
+                row = cursor.fetchone()
+                if not row:
+                    raise IngestionError("batch not found")
+                cursor.execute(
+                    """SELECT i.item_key, i.status, o.promotion_status, o.observation_id
+                       FROM openfooty.ingestion_batch_items i
+                       LEFT JOIN openfooty.ingestion_item_observations o
+                         ON o.batch_item_id = i.batch_item_id
+                       WHERE i.batch_id = %s ORDER BY i.item_key""",
+                    (normalized_id,),
+                )
+                items = [
+                    {"item_key": r[0], "ingestion_status": r[1],
+                     "promotion_status": r[2], "observation_id": str(r[3]) if r[3] else None}
+                    for r in cursor.fetchall()
+                ]
+        return {
+            "batch_id": str(row[0]), "status": row[1], "item_count": row[2],
+            "payload_sha256": row[3], "submitted_at": row[4].isoformat(),
+            "items": items,
+        }
