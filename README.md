@@ -49,8 +49,13 @@ openfooty chatgpt-data verify --data-dir data/processed --batch-id CHATGPT-001
 
 See [the direct data contract](docs/CHATGPT_DATA_CONTRACT.md), [the integration
 guide](docs/CHATGPT_DATABASE_INTEGRATION.md), and [the deployment
-guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The service writes the canonical CSV
-store; the PostgreSQL metadata database remains operational-only.
+guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The legacy service writes the existing CSV
+store; it is **not** the clean-slate Neon ingestion path. Do not use it to
+populate the new database. The new `NeonIngestionService` stages evidence-bound
+provisional observations in the isolated development Neon branch and has no
+public HTTP endpoint yet. See
+[`docs/CHATGPT_DATABASE_INTEGRATION.md`](docs/CHATGPT_DATABASE_INTEGRATION.md)
+for the distinction and current safety boundaries.
 
 ## Operating principles
 
