@@ -11,7 +11,7 @@ This is the new clean-slate AI submission path. It is intentionally separate fro
 - Callers submit JSON only. All SQL is parameterized and table/column names are fixed in reviewed code.
 - The database connection must use a least-privilege ingestion role when one is provisioned; until then, development testing uses the branch-scoped owner connection. Do not deploy this owner connection to an externally reachable service.
 - Only registered, active `source_key` values may be used. Source registration is a controlled setup task, not an arbitrary AI write.
-- HTTPS evidence URL, source identity, retrieval/observation times, structured claim, method version and SHA-256 are mandatory.
+- HTTPS evidence URL, source identity, retrieval/observation times, structured claim, method version and a caller-supplied SHA-256 of the captured source content/evidence snapshot are mandatory. The service does not invent a source-content digest from the claim text.
 - The evidence URL is recorded, not fetched by this service. Fetching/research is a separate agent action and must comply with the project's access policy.
 - Unknown, provisional or conflicted facts remain provisional. No AI submission is automatically promoted into canonical typed domain tables.
 
@@ -45,7 +45,7 @@ This is the new clean-slate AI submission path. It is intentionally separate fro
       "method_version": "official-page-parser-v1",
       "classification": "provisional",
       "confidence": 0.8,
-      "content_sha256": "optional 64-character lowercase SHA-256"
+      "content_sha256": "required SHA-256 of the captured source content or normalized evidence snapshot"
     }
   }]
 }
