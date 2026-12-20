@@ -95,6 +95,36 @@ def test_team_statistics_require_metric_semantics_and_valid_integer_values():
         validate_submission(batch, now=NOW)
 
 
+def test_fixture_schedule_rejects_local_utc_mismatch():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "fixture_schedule"
+    item["natural_key"] = {"fixture_key": "league:fixture-1"}
+    item["payload"] = {
+        "schedule_status": "scheduled",
+        "local_kickoff": "2026-12-21T15:00:00",
+        "timezone_name": "Europe/London",
+        "kickoff_utc": "2026-12-21T16:00:00Z",
+    }
+    with pytest.raises(IngestionError, match="does not match"):
+        validate_submission(batch, now=NOW)
+
+
+def test_fixture_schedule_rejects_ambiguous_dst_clock():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "fixture_schedule"
+    item["natural_key"] = {"fixture_key": "league:fixture-1"}
+    item["payload"] = {
+        "schedule_status": "scheduled",
+        "local_kickoff": "2026-10-25T01:30:00",
+        "timezone_name": "Europe/London",
+        "kickoff_utc": "2026-10-25T00:30:00Z",
+    }
+    with pytest.raises(IngestionError, match="ambiguous"):
+        validate_submission(batch, now=NOW)
+
+
 def test_standing_snapshot_requires_resolvable_team_key_shape():
     batch = sample_batch()
     item = batch["items"][0]
