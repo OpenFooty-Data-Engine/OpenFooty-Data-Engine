@@ -1,6 +1,6 @@
 # AI Football Data Packet — v1
 
-**Status:** Implementation contract for the clean-slate Neon ingestion path  
+**Status:** Target packet contract; automatic canonical promotion is not implemented yet  
 **Owner:** OpenFooty  
 **Scope:** AI research/fill → Neon → read-only prediction app
 
