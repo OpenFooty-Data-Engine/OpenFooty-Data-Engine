@@ -103,6 +103,6 @@ SCHEMAS = {
         "timezone_source",
         "model_id", "prompt_sha256", "response_sha256", "confidence",
         "validator_outcome", "validator_reason", "reviewer_status",
-        "created_at_utc", "record_hash",
+        "created_at_utc", "evidence_id", "record_hash",
     ),
 }

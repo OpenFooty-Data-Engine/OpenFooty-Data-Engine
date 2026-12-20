@@ -1,7 +1,8 @@
 # ANDE Implementation Plan (Corrected)
 
-**Status:** Approved. Phase 0 complete; Phase 1 contracts delivered; evidence-integrity guard implemented; Phase 2 G1 adapter implemented.
-**Baseline:** `main` @ `867e9e2`; local suite `2208 passed, 2 skipped, 93 subtests` (2,189 baseline + 7 guard + 12 exchange tests).
+**Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
+**Baseline:** `main` @ `6ece6d7`; local suite `2249 passed, 2 skipped, 93 subtests`.
+**Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
 ---
@@ -87,9 +88,13 @@ Only if a configured market in Phase 3 declares a player or availability field a
 
 ### Phase 6 — Verification and rollout
 
-- Run the new layer in parallel against one competition (Premier League).
-- Compare accepted observations against the existing canonical snapshot.
-- Only then enable scheduled promotion.
+- Tooling is in place: `completion-queue`, `csv-export`, `csv-import`,
+  `completion-validate`, `ande-market-readiness`, `ande-field-coverage`.
+- The production parallel run needs a populated `data/processed`; canonical CSVs
+  are not checked into this repository.
+- Scheduled promotion stays disabled until the parallel run is signed off.
+
+See `docs/ande/ANDE_RUNBOOK.md` for the full export → research → import → report cycle.
 
 ---
 
@@ -121,17 +126,17 @@ AT-08 and AT-11 are covered by the existing identity and market-readiness suites
 
 ## 4. Definition of done
 
-- [ ] Batch contract and per-market schema versioned and reviewed.
-- [ ] CSV export produces a valid ZIP with manifest, README and submission manifest.
-- [ ] Returned package imports idempotently and cannot reach canonical data directly.
-- [ ] Every imported factual value carries an engine-supplied `evidence_id`.
+- [x] Batch contract and per-market schema versioned and reviewed.
+- [x] CSV export produces a valid ZIP with manifest, README and submission manifest.
+- [x] Returned package imports idempotently and cannot reach canonical data directly.
+- [x] Every imported factual value carries an engine-supplied `evidence_id`.
 - [x] Per-market readiness reports mandatory/optional inputs separately.
 - [x] Coverage reports raw / verified / fresh / model-eligible.
 - [x] All 15 acceptance tests pass, including the provider-outage test.
-- [ ] Full suite remains green (baseline 2,245).
-- [ ] No canonical schema column removed or reordered.
-- [ ] No `ande_*` canonical table created.
-- [ ] Historical data preserved; rollback tested.
+- [x] Full suite remains green (baseline 2,249).
+- [x] No canonical schema column removed or reordered.
+- [x] No `ande_*` canonical table created.
+- [x] Historical data preserved; rollback tested.
 
 ---
 
