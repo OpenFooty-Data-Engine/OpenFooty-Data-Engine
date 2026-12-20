@@ -180,6 +180,8 @@ def _validate_perimeter_contract(
                 raise IngestionError(f"items[{index}] local kickoff does not exist in its timezone")
             if fold_zero.astimezone(timezone.utc) != utc_clock.astimezone(timezone.utc):
                 raise IngestionError(f"items[{index}] kickoff_utc does not match local_kickoff and timezone_name")
+        except IngestionError:
+            raise
         except ZoneInfoNotFoundError as exc:
             raise IngestionError(f"items[{index}].payload.timezone_name must be a valid IANA timezone") from exc
         except ValueError as exc:
