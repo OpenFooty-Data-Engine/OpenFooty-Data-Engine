@@ -173,6 +173,28 @@ def test_rejects_result_provenance_from_a_different_source_than_target():
         build(home=home)
 
 
+def test_rejects_a_second_explicit_fixture_role_from_an_independent_source():
+    home = profile(HOME)
+    home["recent_matches"][0]["source_provenance"].append({
+        "source_id": "other-source",
+        "source_record_id": "fixture-duplicate",
+        "evidence_role": "fixture",
+        "record_hash": "e" * 64,
+        "source_url": "https://other.example.test/fixture",
+        "retrieved_at_utc": "2026-11-29T12:00:00Z",
+        "parser_version": "other-v1",
+        "payload_sha256": None,
+        "validation_status": "accepted",
+        "raw_evidence_ref": None,
+    })
+
+    with pytest.raises(
+        HomeAwayEvidenceV2Error,
+        match="exactly one fixture and one result row",
+    ):
+        build(home=home)
+
+
 def test_correction_lineage_is_preserved_and_regulation_score_orientation_is_checked():
     home = profile(HOME)
     first = home["recent_matches"][0]

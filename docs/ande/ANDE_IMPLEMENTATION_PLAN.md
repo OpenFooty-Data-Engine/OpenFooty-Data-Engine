@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `461b284`; schema v10; local suite `2315 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
+**Baseline:** `main` @ `461b284`; schema v10; local suite `2316 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
