@@ -93,6 +93,8 @@ Only if a configured market in Phase 3 declares a player or availability field a
 - The production parallel run needs a populated `data/processed`; canonical CSVs
   are not checked into this repository.
 - Scheduled promotion stays disabled until the parallel run is signed off.
+- First manual batch: `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`
+  (6 fixtures, 30 accepted values, 12 explicitly unknown, canonical untouched).
 
 See `docs/ande/ANDE_RUNBOOK.md` for the full export → research → import → report cycle.
 

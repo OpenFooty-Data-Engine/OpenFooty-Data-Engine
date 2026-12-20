@@ -1,0 +1,350 @@
+{
+  "allow_new_records": false,
+  "allow_updates": false,
+  "batch_id": "ANDE-ES-LALIGA-2026-27-MD1",
+  "competition_id": "es-la-liga",
+  "contract": "openfooty-ande-batch",
+  "contract_version": "1.0.0",
+  "created_at_utc": "2026-12-19T00:00:00Z",
+  "evidence_bundle_sha256": "b2f2e40fcf8baa0b2b951508d4171113a84c66fde526895c6493317387d2ab99",
+  "files": [
+    {
+      "name": "fixtures.csv",
+      "rows": 18,
+      "sha256": "ba931bd8ab02cd5ec6ac430f0e6b8f80bc403eba8490093986751b439a98b683"
+    },
+    {
+      "name": "results.csv",
+      "rows": 24,
+      "sha256": "87764c56291b50305210ecf9e99ba4ccf6bf5f661fccf62826d5ce4db04b50f3"
+    }
+  ],
+  "perimeters": [
+    "fixtures",
+    "results"
+  ],
+  "requested": [
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "kickoff_time_local",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "kickoff_timezone",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "fixtures",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "venue",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:3ea4079a1f3e791c0723",
+      "field_name": "home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:a4a84cff0b5400bab284",
+      "field_name": "home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:b28fec382779df5a6b55",
+      "field_name": "home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c3d9063999c7dceeeb53",
+      "field_name": "home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:c872ab9c23b510ccc570",
+      "field_name": "home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "half_time_away_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "half_time_home_score",
+      "state": "MISSING"
+    },
+    {
+      "current_value": "",
+      "dataset": "results",
+      "entity_key": "openfootball:fixture:de4eceee1e860a71897e",
+      "field_name": "home_score",
+      "state": "MISSING"
+    }
+  ],
+  "schema_versions": {
+    "fixtures": "1.0.0",
+    "results": "1.0.0"
+  },
+  "season_id": "2026-27",
+  "submission": {
+    "allowed_columns": [
+      "entity_key",
+      "field_name",
+      "proposed_value",
+      "evidence_id",
+      "abstain_reason",
+      "notes"
+    ],
+    "forbidden_columns": [
+      "source_url",
+      "quoted_evidence",
+      "validator_outcome",
+      "evidence_verification",
+      "confidence",
+      "candidate_id",
+      "model_id",
+      "prompt_sha256",
+      "response_sha256",
+      "submission_source"
+    ],
+    "status": "GENERATED"
+  }
+}
