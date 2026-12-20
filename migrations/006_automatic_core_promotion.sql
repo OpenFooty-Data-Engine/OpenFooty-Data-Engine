@@ -37,6 +37,7 @@ DECLARE
     v_kickoff TIMESTAMPTZ;
     v_status TEXT;
     v_detail TEXT;
+    v_row JSONB;
     v_promoted INTEGER := 0;
     v_blocked INTEGER := 0;
 BEGIN
@@ -263,6 +264,290 @@ BEGIN
                         v_item.natural_key->>'result_basis','accepted',
                         NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz)
                     RETURNING result_id INTO v_id;
+                END IF;
+
+            WHEN 'team_alias' THEN
+                v_key := v_item.natural_key->>'team_key' || '|' || lower(v_item.natural_key->>'alias')
+                         || '|' || COALESCE(v_item.candidate_payload->>'source_native_id','');
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='team_alias' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='TEAM_ALIAS_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.natural_key->>'team_key';
+                    IF v_id IS NULL THEN v_status:='provisional'; v_detail:='DEPENDENCY_TEAM_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.team_aliases(team_id,source_id,alias,source_native_id,
+                            valid_from,valid_to)
+                        VALUES(v_id,v_item.source_id,v_item.natural_key->>'alias',
+                            NULLIF(v_item.candidate_payload->>'source_native_id',''),
+                            NULLIF(v_item.candidate_payload->>'valid_from','')::date,
+                            NULLIF(v_item.candidate_payload->>'valid_to','')::date)
+                        RETURNING team_alias_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('team_alias',v_key,v_id,v_item.payload_sha256);
+                    END IF;
+                END IF;
+
+            WHEN 'player_team_spell' THEN
+                v_key := v_item.natural_key->>'player_key' || '|' || v_item.natural_key->>'team_key'
+                         || '|' || v_item.candidate_payload->>'valid_from';
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='player_team_spell' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='PLAYER_TEAM_SPELL_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='player' AND entity_key=v_item.natural_key->>'player_key';
+                    SELECT entity_id INTO v_away_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.natural_key->>'team_key';
+                    IF v_home_id IS NULL OR v_away_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_PLAYER_OR_TEAM_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.player_team_spells(player_id,team_id,valid_from,valid_to,shirt_number,position_label)
+                        VALUES(v_home_id,v_away_id,(v_item.candidate_payload->>'valid_from')::date,
+                            NULLIF(v_item.candidate_payload->>'valid_to','')::date,
+                            NULLIF(v_item.candidate_payload->>'shirt_number','')::smallint,
+                            v_item.candidate_payload->>'position_label')
+                        RETURNING spell_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('player_team_spell',v_key,v_id,v_item.payload_sha256);
+                    END IF;
+                END IF;
+
+            WHEN 'team_statistic' THEN
+                v_key := v_item.natural_key->>'fixture_key' || '|' || v_item.natural_key->>'team_key'
+                         || '|' || v_item.natural_key->>'metric_key' || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='team_statistic' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='TEAM_STATISTIC_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.natural_key->>'team_key';
+                    IF v_fixture_id IS NULL OR v_home_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_FIXTURE_OR_TEAM_NOT_FOUND';
+                    ELSIF NOT EXISTS (SELECT 1 FROM openfooty.fixtures f WHERE f.fixture_id=v_fixture_id
+                                      AND v_home_id IN (f.home_team_id,f.away_team_id)) THEN
+                        v_status:='conflicted'; v_detail:='STATISTIC_TEAM_NOT_FIXTURE_PARTICIPANT';
+                    ELSE
+                        INSERT INTO openfooty.statistic_definitions(metric_key,version,display_name,scope,value_type,unit,semantics,provider_defined)
+                        VALUES(v_item.natural_key->>'metric_key',
+                            COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1),
+                            v_item.candidate_payload->>'metric_name','team',
+                            v_item.candidate_payload->>'value_type',v_item.candidate_payload->>'unit',
+                            v_item.candidate_payload->>'semantics',
+                            COALESCE((v_item.candidate_payload->>'provider_defined')::boolean,false))
+                        ON CONFLICT(metric_key,version) DO NOTHING;
+                        SELECT statistic_id INTO v_id FROM openfooty.statistic_definitions
+                         WHERE metric_key=v_item.natural_key->>'metric_key'
+                           AND version=COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1)
+                           AND scope='team';
+                        IF v_id IS NULL THEN
+                            v_status:='conflicted'; v_detail:='STATISTIC_DEFINITION_SCOPE_CONFLICT';
+                        ELSE
+                            INSERT INTO openfooty.fixture_team_statistics(fixture_id,team_id,statistic_id,evidence_id,numeric_value,valid_at,status)
+                            VALUES(v_fixture_id,v_home_id,v_id,v_item.evidence_id,
+                                (v_item.candidate_payload->>'numeric_value')::numeric,
+                                NULLIF(v_item.candidate_payload->>'valid_at','')::timestamptz,'accepted')
+                            RETURNING team_stat_id INTO v_id;
+                            INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                            VALUES('team_statistic',v_key,v_id,v_item.payload_sha256);
+                        END IF;
+                    END IF;
+                END IF;
+
+            WHEN 'player_statistic' THEN
+                v_key := v_item.natural_key->>'fixture_key' || '|' || v_item.natural_key->>'player_key'
+                         || '|' || v_item.natural_key->>'metric_key' || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='player_statistic' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='PLAYER_STATISTIC_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='player' AND entity_key=v_item.natural_key->>'player_key';
+                    IF v_fixture_id IS NULL OR v_home_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_FIXTURE_OR_PLAYER_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.statistic_definitions(metric_key,version,display_name,scope,value_type,unit,semantics,provider_defined)
+                        VALUES(v_item.natural_key->>'metric_key',
+                            COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1),
+                            v_item.candidate_payload->>'metric_name','player',
+                            v_item.candidate_payload->>'value_type',v_item.candidate_payload->>'unit',
+                            v_item.candidate_payload->>'semantics',
+                            COALESCE((v_item.candidate_payload->>'provider_defined')::boolean,false))
+                        ON CONFLICT(metric_key,version) DO NOTHING;
+                        SELECT statistic_id INTO v_id FROM openfooty.statistic_definitions
+                         WHERE metric_key=v_item.natural_key->>'metric_key'
+                           AND version=COALESCE(NULLIF(v_item.candidate_payload->>'version','')::integer,1)
+                           AND scope='player';
+                        IF v_id IS NULL THEN
+                            v_status:='conflicted'; v_detail:='STATISTIC_DEFINITION_SCOPE_CONFLICT';
+                        ELSE
+                            SELECT entity_id INTO v_away_id FROM openfooty.canonical_entity_keys
+                             WHERE entity_type='team' AND entity_key=v_item.candidate_payload->>'team_key';
+                            INSERT INTO openfooty.fixture_player_statistics(fixture_id,player_id,team_id,statistic_id,evidence_id,numeric_value,status)
+                            VALUES(v_fixture_id,v_home_id,v_away_id,v_id,v_item.evidence_id,
+                                (v_item.candidate_payload->>'numeric_value')::numeric,'accepted')
+                            RETURNING player_stat_id INTO v_id;
+                            INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                            VALUES('player_statistic',v_key,v_id,v_item.payload_sha256);
+                        END IF;
+                    END IF;
+                END IF;
+
+            WHEN 'standing_snapshot' THEN
+                v_key := v_item.natural_key->>'season_key' || '|' || v_item.natural_key->>'as_of_at'
+                         || '|' || v_item.natural_key->>'snapshot_kind';
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='standing_snapshot' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='STANDING_SNAPSHOT_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_season_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='season' AND entity_key=v_item.natural_key->>'season_key';
+                    IF v_season_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_SEASON_NOT_FOUND';
+                    ELSIF jsonb_typeof(v_item.candidate_payload->'rows') <> 'array' OR
+                          EXISTS (SELECT 1 FROM jsonb_array_elements(v_item.candidate_payload->'rows') r
+                                  WHERE NOT EXISTS (SELECT 1 FROM openfooty.canonical_entity_keys k
+                                      WHERE k.entity_type='team' AND k.entity_key=r->>'team_key')) THEN
+                        v_status:='provisional'; v_detail:='STANDING_ROWS_HAVE_UNRESOLVED_TEAM_KEYS';
+                    ELSE
+                        INSERT INTO openfooty.standings_snapshots(season_id,as_of_at,source_evidence_id,snapshot_kind,ruleset_version)
+                        VALUES(v_season_id,(v_item.natural_key->>'as_of_at')::timestamptz,v_item.evidence_id,
+                            v_item.natural_key->>'snapshot_kind',v_item.candidate_payload->>'ruleset_version')
+                        RETURNING snapshot_id INTO v_id;
+                        FOR v_row IN SELECT value FROM jsonb_array_elements(v_item.candidate_payload->'rows') LOOP
+                            SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                             WHERE entity_type='team' AND entity_key=v_row->>'team_key';
+                            INSERT INTO openfooty.standing_rows(snapshot_id,team_id,played,won,drawn,lost,goals_for,
+                                goals_against,goal_difference,points,official_rank,reconstructed_rank)
+                            VALUES(v_id,v_home_id,
+                                NULLIF(v_row->>'played','')::smallint,NULLIF(v_row->>'won','')::smallint,
+                                NULLIF(v_row->>'drawn','')::smallint,NULLIF(v_row->>'lost','')::smallint,
+                                NULLIF(v_row->>'goals_for','')::smallint,NULLIF(v_row->>'goals_against','')::smallint,
+                                NULLIF(v_row->>'goal_difference','')::integer,NULLIF(v_row->>'points','')::numeric,
+                                NULLIF(v_row->>'official_rank','')::smallint,NULLIF(v_row->>'reconstructed_rank','')::smallint);
+                        END LOOP;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('standing_snapshot',v_key,v_id,v_item.payload_sha256);
+                    END IF;
+                END IF;
+
+            WHEN 'tactical_assessment' THEN
+                v_key := v_item.natural_key->>'team_key' || '|' || v_item.natural_key->>'dimension_key'
+                         || '|' || COALESCE(v_item.natural_key->>'fixture_key','') || '|'
+                         || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='tactical_assessment' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='TACTICAL_ASSESSMENT_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.natural_key->>'team_key';
+                    IF v_home_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_TEAM_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.tactical_dimensions(dimension_key,display_name,description)
+                        VALUES(v_item.natural_key->>'dimension_key',
+                            COALESCE(v_item.candidate_payload->>'dimension_name',v_item.natural_key->>'dimension_key'),
+                            v_item.candidate_payload->>'dimension_description')
+                        ON CONFLICT(dimension_key) DO NOTHING;
+                        SELECT dimension_id INTO v_away_id FROM openfooty.tactical_dimensions
+                         WHERE dimension_key=v_item.natural_key->>'dimension_key';
+                        SELECT entity_id INTO v_fixture_id FROM openfooty.canonical_entity_keys
+                         WHERE entity_type='fixture' AND entity_key=v_item.natural_key->>'fixture_key';
+                        IF v_item.natural_key ? 'fixture_key' AND v_fixture_id IS NULL THEN
+                            v_status:='provisional'; v_detail:='DEPENDENCY_FIXTURE_NOT_FOUND';
+                        ELSE
+                            INSERT INTO openfooty.tactical_assessments(team_id,fixture_id,dimension_id,evidence_id,
+                                assessment_value,confidence,method_version,assessor,valid_from,valid_to,status)
+                            VALUES(v_home_id,v_fixture_id,v_away_id,v_item.evidence_id,
+                                v_item.candidate_payload->'assessment_value',
+                                NULLIF(v_item.candidate_payload->>'confidence','')::numeric,
+                                v_item.candidate_payload->>'method_version',v_item.candidate_payload->>'assessor',
+                                NULLIF(v_item.candidate_payload->>'valid_from','')::timestamptz,
+                                NULLIF(v_item.candidate_payload->>'valid_to','')::timestamptz,'accepted')
+                            RETURNING assessment_id INTO v_id;
+                            INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                            VALUES('tactical_assessment',v_key,v_id,v_item.payload_sha256);
+                        END IF;
+                    END IF;
+                END IF;
+
+            WHEN 'tactical_profile' THEN
+                v_key := v_item.natural_key->>'team_key' || '|' || COALESCE(v_item.natural_key->>'season_key','')
+                         || '|' || v_item.natural_key->>'profile_version' || '|'
+                         || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='tactical_profile' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='TACTICAL_PROFILE_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.natural_key->>'team_key';
+                    SELECT entity_id INTO v_season_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='season' AND entity_key=v_item.natural_key->>'season_key';
+                    IF v_home_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_TEAM_NOT_FOUND';
+                    ELSIF v_item.natural_key ? 'season_key' AND v_season_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_SEASON_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.team_tactical_profiles(team_id,season_id,profile_version,profile,evidence_id,
+                            confidence,valid_from,valid_to,status)
+                        VALUES(v_home_id,v_season_id,v_item.natural_key->>'profile_version',
+                            v_item.candidate_payload->'profile',v_item.evidence_id,
+                            NULLIF(v_item.candidate_payload->>'confidence','')::numeric,
+                            NULLIF(v_item.candidate_payload->>'valid_from','')::timestamptz,
+                            NULLIF(v_item.candidate_payload->>'valid_to','')::timestamptz,'accepted')
+                        RETURNING profile_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('tactical_profile',v_key,v_id,v_item.payload_sha256);
+                    END IF;
+                END IF;
+
+            WHEN 'availability' THEN
+                v_key := v_item.natural_key->>'player_key' || '|' || v_item.natural_key->>'event_type'
+                         || '|' || COALESCE(v_item.candidate_payload->>'valid_from','') || '|' || v_item.evidence_id::text;
+                SELECT entity_id,payload_sha256 INTO v_existing,v_existing_hash
+                  FROM openfooty.canonical_entity_keys WHERE entity_type='availability' AND entity_key=v_key;
+                IF v_existing IS NOT NULL THEN
+                    IF v_existing_hash=v_item.payload_sha256 THEN v_status:='unchanged'; v_id:=v_existing;
+                    ELSE v_status:='conflicted'; v_detail:='AVAILABILITY_PAYLOAD_CONFLICT'; END IF;
+                ELSE
+                    SELECT entity_id INTO v_home_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='player' AND entity_key=v_item.natural_key->>'player_key';
+                    SELECT entity_id INTO v_away_id FROM openfooty.canonical_entity_keys
+                     WHERE entity_type='team' AND entity_key=v_item.candidate_payload->>'team_key';
+                    IF v_home_id IS NULL THEN
+                        v_status:='provisional'; v_detail:='DEPENDENCY_PLAYER_NOT_FOUND';
+                    ELSE
+                        INSERT INTO openfooty.availability_events(player_id,team_id,evidence_id,event_type,
+                            availability_status,reason,expected_return_from,expected_return_to,valid_from,valid_to)
+                        VALUES(v_home_id,v_away_id,v_item.evidence_id,v_item.natural_key->>'event_type',
+                            v_item.candidate_payload->>'availability_status',v_item.candidate_payload->>'reason',
+                            NULLIF(v_item.candidate_payload->>'expected_return_from','')::date,
+                            NULLIF(v_item.candidate_payload->>'expected_return_to','')::date,
+                            NULLIF(v_item.candidate_payload->>'valid_from','')::timestamptz,
+                            NULLIF(v_item.candidate_payload->>'valid_to','')::timestamptz)
+                        RETURNING availability_event_id INTO v_id;
+                        INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
+                        VALUES('availability',v_key,v_id,v_item.payload_sha256);
+                    END IF;
                 END IF;
 
             ELSE
