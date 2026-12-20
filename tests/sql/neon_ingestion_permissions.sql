@@ -7,7 +7,17 @@ BEGIN
     IF (SELECT rolcanlogin FROM pg_roles WHERE rolname = 'openfooty_ingest') THEN
         RAISE EXCEPTION 'openfooty_ingest must remain NOLOGIN';
     END IF;
-    IF NOT has_schema_privilege('openfooty_app_readonly', 'openfooty', 'USAGE') THEN\n        RAISE EXCEPTION 'Read-only app role lacks schema USAGE';\n    END IF;\n    IF NOT has_table_privilege('openfooty_app_readonly', 'openfooty.v_prediction_fixtures', 'SELECT') THEN\n        RAISE EXCEPTION 'Read-only app role cannot select prediction views';\n    END IF;\n    IF has_table_privilege('openfooty_app_readonly', 'openfooty.fixtures', 'SELECT')\n       OR has_table_privilege('openfooty_app_readonly', 'openfooty.fixtures', 'INSERT') THEN\n        RAISE EXCEPTION 'Read-only app role has direct canonical table access';\n    END IF;\n    IF NOT has_schema_privilege('openfooty_ingest', 'openfooty', 'USAGE') THEN
+    IF NOT has_schema_privilege('openfooty_app_readonly', 'openfooty', 'USAGE') THEN
+        RAISE EXCEPTION 'Read-only app role lacks schema USAGE';
+    END IF;
+    IF NOT has_table_privilege('openfooty_app_readonly', 'openfooty.v_prediction_fixtures', 'SELECT') THEN
+        RAISE EXCEPTION 'Read-only app role cannot select prediction views';
+    END IF;
+    IF has_table_privilege('openfooty_app_readonly', 'openfooty.fixtures', 'SELECT')
+       OR has_table_privilege('openfooty_app_readonly', 'openfooty.fixtures', 'INSERT') THEN
+        RAISE EXCEPTION 'Read-only app role has direct canonical table access';
+    END IF;
+    IF NOT has_schema_privilege('openfooty_ingest', 'openfooty', 'USAGE') THEN
         RAISE EXCEPTION 'Ingestion role lacks schema USAGE';
     END IF;
     IF NOT has_table_privilege('openfooty_ingest', 'openfooty.sources', 'SELECT') THEN
