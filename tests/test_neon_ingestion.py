@@ -6,7 +6,6 @@ from uuid import uuid4
 import pytest
 
 from openfooty.neon_ingestion import (
-    BatchConflict,
     IngestionError,
     validate_submission,
     _sha256,
