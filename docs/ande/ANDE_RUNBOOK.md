@@ -121,6 +121,24 @@ Keep each completed exchange under `data/ande_submissions/<batch_id>/`:
 
 The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
 
+## Research source selection
+
+Before assigning a missing field, call `research_source_registry.plan_research`
+with the field, competition, season and evidence standard. Treat
+`KNOWN_GAP_UNRESOLVED`, `NO_EVIDENCE_ELIGIBLE_SOURCE`,
+`COVERAGE_NOT_VERIFIED` and `NEEDS_INDEPENDENT_SOURCE` as research warnings, not
+permission to guess. New sources remain `CANDIDATE` until an operator qualifies
+them and the host is allowlisted.
+
+Two sources in the same `independence_group` count as one lineage. A
+`RESEARCH_ONLY` source can inform a research note but cannot supply the evidence
+row for a factual observation.
+
+```bash
+openfooty ande-source-plan --field venue_classification \
+  --competition esp-laliga --season 2026-27
+```
+
 ## Venue classification
 
 A fixture venue is not assumed to be the home team's ground. The batch asks for

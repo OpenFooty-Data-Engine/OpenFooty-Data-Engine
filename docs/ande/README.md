@@ -23,6 +23,12 @@ Read-only, repository-grounded audit of the proposed "OpenFooty AI-Native Data E
 | [ANDE_CSV_EXCHANGE_USAGE.md](ANDE_CSV_EXCHANGE_USAGE.md) | Operator workflow for export/import |
 | [ANDE_EVIDENCE_INTEGRITY_REVIEW.md](ANDE_EVIDENCE_INTEGRITY_REVIEW.md) | Regression finding, reproduction, fix and tests |
 | [contracts/](contracts/) | Machine-readable manifest and market-requirement schemas |
+| [ANDE_SOURCE_REGISTRY.csv](ANDE_SOURCE_REGISTRY.csv) | Versioned research source directory |
+| [ANDE_SOURCE_COVERAGE.csv](ANDE_SOURCE_COVERAGE.csv) | Competition × season × perimeter × metric coverage |
+| [ANDE_SOURCE_QUALIFICATION.csv](ANDE_SOURCE_QUALIFICATION.csv) | Qualification decisions and limitations |
+| [ANDE_SOURCE_INDEPENDENCE.csv](ANDE_SOURCE_INDEPENDENCE.csv) | Independence groups and shared lineage |
+| [ANDE_SOURCE_GAPS.csv](ANDE_SOURCE_GAPS.csv) | Fields with insufficient source coverage |
+| [ANDE_RESEARCH_POLICIES.md](ANDE_RESEARCH_POLICIES.md) | Research and evidence rules |
 
 ## Headline conclusion
 
@@ -37,6 +43,6 @@ Four genuine gaps remain:
 
 ## Status
 
-Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit), Phase 1 (contracts), the blocking evidence-integrity fix, and the Phase 2 G1 CSV exchange adapter (`openfooty csv-export` / `csv-import`). Scheduled G1 execution remains disabled.
+Owner approved ADR-002 on 2026-12-19. This PR delivers Phase 0 (audit), Phase 1 (contracts and the research source registry), the blocking evidence-integrity fix, and the Phase 2 G1 CSV exchange adapter (`openfooty csv-export` / `csv-import`). Scheduled G1 execution remains disabled.
 
-No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2268 passed, 2 skipped, 93 subtests`.
+No production data, canonical rows, collectors or prediction code were modified. The full suite is green at `2287 passed, 2 skipped, 93 subtests`.

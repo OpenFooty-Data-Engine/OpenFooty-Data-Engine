@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `7e99219`; schema v9; local suite `2268 passed, 2 skipped, 93 subtests`.
+**Baseline:** `main` @ `d925424`; schema v9; local suite `2287 passed, 2 skipped, 93 subtests`.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
@@ -33,6 +33,7 @@ Deliverables in this directory. No repository mutation beyond documentation.
 - Define the per-market requirement schema (`market`, `mandatory_fields`, `optional_fields`, `min_history`, `freshness_hours`, `cutoff_hours`).
 - Venue classification contract (schema v9): fixture fields `venue_id`, `venue_name`, `venue_classification`, `venue_owner_team_id`, `is_neutral_venue`, `venue_source_id`, `venue_verification_status`; a `team_home_venues` dataset for PRIMARY/SECONDARY grounds; HOME/AWAY/SECONDARY rules in `venue_classification.py`; `venue_conflicts` in the import report.
 - Version both as `1.0.0`.
+- Research source registry: `ANDE_SOURCE_REGISTRY.csv`, `ANDE_SOURCE_COVERAGE.csv`, `ANDE_SOURCE_QUALIFICATION.csv`, `ANDE_SOURCE_INDEPENDENCE.csv`, `ANDE_SOURCE_GAPS.csv` and `ANDE_RESEARCH_POLICIES.md`; `research_source_registry.py` selects sources by field, competition, season and evidence standard.
 
 **Do not** redefine the 19 existing dataset schemas. Reuse `schemas.py`.
 
@@ -56,6 +57,10 @@ Constraints:
 - A blank cell is unknown, never zero.
 - ZIP path traversal, oversized files and unexpected members are rejected.
 - No spreadsheet formula injection: values beginning `= + - @` are escaped on export.
+
+### Phase 1b — Research source registry (IMPLEMENTED)
+
+The registry is a superset of `config/evidence_sources.json`. Existing sources are registered first; new sources stay `CANDIDATE` and are never evidence-eligible until qualified. `plan_research` reports `READY`, `NEEDS_INDEPENDENT_SOURCE`, `NO_EVIDENCE_ELIGIBLE_SOURCE`, `COVERAGE_NOT_VERIFIED`, `KNOWN_GAP_UNRESOLVED` or `NO_SOURCE_REGISTERED`. `discover_candidate_source` cannot qualify or promote a source. The evidence allowlist and canonical promotion gate are unchanged.
 
 ### Phase 3 — Per-market readiness (gap G2)
 
@@ -138,7 +143,7 @@ AT-08 and AT-11 are covered by the existing identity and market-readiness suites
 - [x] Per-market readiness reports mandatory/optional inputs separately.
 - [x] Coverage reports raw / verified / fresh / model-eligible.
 - [x] All 15 acceptance tests pass, including the provider-outage test.
-- [x] Full suite remains green (baseline 2,268).
+- [x] Full suite remains green (baseline 2,287).
 - [x] No canonical schema column removed; the venue block is additive.
 - [x] No `ande_*` canonical table created.
 - [x] Historical data preserved; rollback tested.
