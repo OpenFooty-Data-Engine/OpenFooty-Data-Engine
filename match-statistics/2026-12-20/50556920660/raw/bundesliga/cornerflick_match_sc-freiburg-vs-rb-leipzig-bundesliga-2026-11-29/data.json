@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-freiburg-vs-rb-leipzig-bundesliga-2026-11-29",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-rb-leipzig-bundesliga-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:19:54+00:00",
+    "last_updated_at": "2026-12-02T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-freiburg-vs-rb-leipzig-bundesliga-2026-11-29",
+    "slug": "sc-freiburg-vs-rb-leipzig-bundesliga-2026-11-29",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-29T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Europa-Park-Stadion",
+      "city": "Freiburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robin Braun"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    },
+    "away": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-igor-matanovic",
+      "anchor": "e-11-0-goal-igor-matanovic",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanović",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-penalty-maximilian-eggestein",
+      "anchor": "e-43-0-penalty-maximilian-eggestein",
+      "minute": 43,
+      "clock": "43'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-penalty-christopher-nkunku",
+      "anchor": "e-53-0-penalty-christopher-nkunku",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-christoph-baumgartner",
+      "anchor": "e-90-3-goal-christoph-baumgartner",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner",
+      "assist": "Tidiam Gomis",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-igor-matanovic",
+      "anchor": "e-11-0-goal-igor-matanovic",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanović",
+      "assist": "Derry Lionel Scherhant",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-yellow_card-neil-el-aynaoui",
+      "anchor": "e-23-0-yellow-card-neil-el-aynaoui",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Neil El Aynaoui"
+    },
+    {
+      "id": "38-0-yellow_card-ezechiel-banzuzi",
+      "anchor": "e-38-0-yellow-card-ezechiel-banzuzi",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi"
+    },
+    {
+      "id": "40-0-var-maximilian-eggestein",
+      "anchor": "e-40-0-var-maximilian-eggestein",
+      "minute": 40,
+      "clock": "40'",
+      "type": "var",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "43-0-penalty-maximilian-eggestein",
+      "anchor": "e-43-0-penalty-maximilian-eggestein",
+      "minute": 43,
+      "clock": "43'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Maximilian Eggestein",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-neil-el-aynaoui",
+      "anchor": "e-45-0-substitution-neil-el-aynaoui",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Neil El Aynaoui",
+      "detail": "On: Nicolas Seiwald"
+    },
+    {
+      "id": "49-0-var-benjamin-henrichs",
+      "anchor": "e-49-0-var-benjamin-henrichs",
+      "minute": 49,
+      "clock": "49'",
+      "type": "var",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Benjamin Henrichs",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "53-0-penalty-christopher-nkunku",
+      "anchor": "e-53-0-penalty-christopher-nkunku",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-yellow_card-brajan-gruda",
+      "anchor": "e-61-0-yellow-card-brajan-gruda",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Brajan Gruda"
+    },
+    {
+      "id": "66-0-substitution-ezechiel-banzuzi",
+      "anchor": "e-66-0-substitution-ezechiel-banzuzi",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi",
+      "detail": "On: Christoph Baumgartner"
+    },
+    {
+      "id": "70-0-substitution-igor-matanovic",
+      "anchor": "e-70-0-substitution-igor-matanovic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Igor Matanović",
+      "detail": "On: Lucas Höler"
+    },
+    {
+      "id": "76-0-substitution-brajan-gruda",
+      "anchor": "e-76-0-substitution-brajan-gruda",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Brajan Gruda",
+      "detail": "On: Tidiam Gomis"
+    },
+    {
+      "id": "76-0-substitution-christopher-nkunku",
+      "anchor": "e-76-0-substitution-christopher-nkunku",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "detail": "On: Rocco Reitz"
+    },
+    {
+      "id": "78-0-substitution-lukas-kubler",
+      "anchor": "e-78-0-substitution-lukas-kubler",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lukas Kübler",
+      "detail": "On: Maximilian Rosenfelder"
+    },
+    {
+      "id": "78-0-substitution-yuito-suzuki",
+      "anchor": "e-78-0-substitution-yuito-suzuki",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "detail": "On: Keisuke Goto"
+    },
+    {
+      "id": "84-0-substitution-jan-niklas-beste",
+      "anchor": "e-84-0-substitution-jan-niklas-beste",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "85-0-substitution-benjamin-henrichs",
+      "anchor": "e-85-0-substitution-benjamin-henrichs",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Benjamin Henrichs",
+      "detail": "On: Ridle Baku"
+    },
+    {
+      "id": "90-3-goal-christoph-baumgartner",
+      "anchor": "e-90-3-goal-christoph-baumgartner",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner",
+      "assist": "Tidiam Gomis",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF",
+          "slug": "p-treu"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF",
+          "slug": "y-engelhardt"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 7,
+          "name": "D. Scherhant",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 5,
+          "name": "A. Jung",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF",
+          "slug": "m-rosenfelder"
+        },
+        {
+          "number": 20,
+          "name": "R. Yamamoto",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-2-3-1",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK",
+          "slug": "maarten-vandevoordt"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "MF",
+          "slug": "antonio-nusa"
+        },
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF",
+          "slug": "nicolas-seiwald"
+        },
+        {
+          "number": 20,
+          "name": "R. Reitz",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        },
+        {
+          "number": 2,
+          "name": "A. Koné",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "C. Baumgartner",
+          "position": "MF",
+          "slug": "c-baumgartner"
+        },
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.17,
+      "away": 1.77,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 443,
+      "away": 504,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "I. Matanović",
+      "slug": "igor-matanovic",
+      "number": 31,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 70,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Baumgartner",
+      "slug": "c-baumgartner",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Scherhant",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Nkunku",
+      "number": 28,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 76,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Cyriaque Kalou Irié",
+      "slug": "cyriaque-kalou-irie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "M. Estève",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Eggestein",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Backhaus",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Treu",
+      "slug": "p-treu",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Orbán",
+      "slug": "w-orban",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beste",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ginter",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gomis",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 14,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Seiwald",
+      "slug": "nicolas-seiwald",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Engelhardt",
+      "slug": "y-engelhardt",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Suzuki",
+      "slug": "yuito-suzuki",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "Rômulo",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Goto",
+      "slug": "keisuke-goto",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "M. Vandevoordt",
+      "slug": "maarten-vandevoordt",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kübler",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "R. Reitz",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "P. Lienhart",
+      "slug": "philipp-lienhart",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Gruda",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "D. Raum",
+      "slug": "david-raum",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Höler",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rosenfelder",
+      "slug": "m-rosenfelder",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "B. Henrichs",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "E. Banzuzi",
+      "slug": "e-banzuzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "A. Nusa",
+      "slug": "antonio-nusa",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. El Aynaoui",
+      "slug": "neil-el-aynaoui",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Baku",
+      "number": 17,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "V. Grifo",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Günter",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Jung",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Müller",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Yamamoto",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Finkgräfe",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Koné",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. MaksimoviÄ",
+      "slug": "a-maksimovia",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ø. Nyland",
+      "slug": "orjan-nyland",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

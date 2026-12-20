@@ -1,0 +1,939 @@
+{
+  "meta": {
+    "id": "cornerflick:match:chelsea-vs-crystal-palace-premier-league-2026-12-02",
+    "url": "https://cornerflick.com/football/premier-league/matches/chelsea-vs-crystal-palace-premier-league-2026-12-02",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:44+00:00",
+    "last_updated_at": "2026-12-05T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:chelsea-vs-crystal-palace-premier-league-2026-12-02",
+    "slug": "chelsea-vs-crystal-palace-premier-league-2026-12-02",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-02T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stamford Bridge",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Kirk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Chelsea",
+      "slug": "chelsea",
+      "code": "CHE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/chelsea"
+    },
+    "away": {
+      "name": "Crystal Palace",
+      "slug": "crystal-palace",
+      "code": "CRY",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/crystal-palace"
+    }
+  },
+  "goals": [
+    {
+      "id": "49-0-goal-jean-philippe-mateta",
+      "anchor": "e-49-0-goal-jean-philippe-mateta",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-4-goal-levi-colwill",
+      "anchor": "e-90-4-goal-levi-colwill",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Levi Colwill",
+      "assist": "Josh Acheampong",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-goal-estevao-willian-almeida-de-oliveira-goncalves",
+      "anchor": "e-90-6-goal-estevao-willian-almeida-de-oliveira-goncalves",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Estêvão Willian Almeida de Oliveira Gonçalves",
+      "assist": "Valentin Barco",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-yellow_card-adam-wharton",
+      "anchor": "e-28-0-yellow-card-adam-wharton",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Adam Wharton"
+    },
+    {
+      "id": "43-0-yellow_card-chris-richards",
+      "anchor": "e-43-0-yellow-card-chris-richards",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Chris Richards"
+    },
+    {
+      "id": "49-0-goal-jean-philippe-mateta",
+      "anchor": "e-49-0-goal-jean-philippe-mateta",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-substitution-tyrick-mitchell",
+      "anchor": "e-50-0-substitution-tyrick-mitchell",
+      "minute": 50,
+      "clock": "50'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Tyrick Mitchell",
+      "detail": "On: Ben Chilwell"
+    },
+    {
+      "id": "62-0-substitution-jordan-henderson",
+      "anchor": "e-62-0-substitution-jordan-henderson",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Jordan Henderson",
+      "detail": "On: Josh Acheampong"
+    },
+    {
+      "id": "62-0-substitution-malo-gusto",
+      "anchor": "e-62-0-substitution-malo-gusto",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Malo Gusto",
+      "detail": "On: Estêvão Willian Almeida de Oliveira Gonçalves"
+    },
+    {
+      "id": "68-0-yellow_card-moises-caicedo",
+      "anchor": "e-68-0-yellow-card-moises-caicedo",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Moises Caicedo"
+    },
+    {
+      "id": "69-0-substitution-yeremy-pino",
+      "anchor": "e-69-0-substitution-yeremy-pino",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "detail": "On: Quinten Timber"
+    },
+    {
+      "id": "69-0-substitution-jean-philippe-mateta",
+      "anchor": "e-69-0-substitution-jean-philippe-mateta",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jean-Philippe Mateta",
+      "detail": "On: Jörgen Strand Larsen"
+    },
+    {
+      "id": "76-0-substitution-romeo-lavia",
+      "anchor": "e-76-0-substitution-romeo-lavia",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Romeo Lavia",
+      "detail": "On: Danny Welbeck"
+    },
+    {
+      "id": "84-0-substitution-pep-chavarria",
+      "anchor": "e-84-0-substitution-pep-chavarria",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Pep Chavarria",
+      "detail": "On: Valentin Barco"
+    },
+    {
+      "id": "86-0-yellow_card-ben-chilwell",
+      "anchor": "e-86-0-yellow-card-ben-chilwell",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Ben Chilwell"
+    },
+    {
+      "id": "86-0-substitution-dwight-mcneil",
+      "anchor": "e-86-0-substitution-dwight-mcneil",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Dwight McNeil",
+      "detail": "On: Will Hughes"
+    },
+    {
+      "id": "90-0-yellow_card-jorgen-strand-larsen",
+      "anchor": "e-90-0-yellow-card-jorgen-strand-larsen",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jörgen Strand Larsen"
+    },
+    {
+      "id": "90-4-goal-levi-colwill",
+      "anchor": "e-90-4-goal-levi-colwill",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Levi Colwill",
+      "assist": "Josh Acheampong",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-goal-estevao-willian-almeida-de-oliveira-goncalves",
+      "anchor": "e-90-6-goal-estevao-willian-almeida-de-oliveira-goncalves",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Chelsea",
+      "player": "Estêvão Willian Almeida de Oliveira Gonçalves",
+      "assist": "Valentin Barco",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Chelsea",
+      "team_slug": "chelsea",
+      "formation": "4-2-3-1",
+      "coach": "Xabi Alonso",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Martínez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. Gusto",
+          "position": "DF",
+          "slug": "malo-gusto"
+        },
+        {
+          "number": 25,
+          "name": "M. Caicedo",
+          "position": "DF",
+          "slug": "moises-caicedo"
+        },
+        {
+          "number": 6,
+          "name": "L. Colwill",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Pep Chavarría",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "R. Lavia",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Henderson",
+          "position": "MF",
+          "slug": "jordan-henderson"
+        },
+        {
+          "number": 7,
+          "name": "Pedro Neto",
+          "position": "MF",
+          "slug": "pedro-neto"
+        },
+        {
+          "number": 10,
+          "name": "C. Palmer",
+          "position": "MF",
+          "slug": "c-palmer"
+        },
+        {
+          "number": 17,
+          "name": "M. Rogers",
+          "position": "MF",
+          "slug": "morgan-rogers"
+        },
+        {
+          "number": 22,
+          "name": "E. Emegha",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "D. Welbeck",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Geovany Tcherno Quenda",
+          "position": "MF",
+          "slug": "geovany-tcherno-quenda"
+        },
+        {
+          "number": 41,
+          "name": "Estêvão",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "M. Nicoll-Jazuli",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "V. Barco",
+          "position": "MF",
+          "slug": "valentin-barco"
+        },
+        {
+          "number": 2,
+          "name": "M. Palestra",
+          "position": "DF",
+          "slug": "m-palestra"
+        },
+        {
+          "number": 3,
+          "name": "W. Fofana",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "M. Penders",
+          "position": "GK",
+          "slug": "mike-penders"
+        },
+        {
+          "number": 34,
+          "name": "Joshua Kofi Acheampong",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Crystal Palace",
+      "team_slug": "crystal-palace",
+      "formation": "3-4-2-1",
+      "coach": "T. Frank",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Henderson",
+          "position": "GK",
+          "slug": "dean-henderson"
+        },
+        {
+          "number": 6,
+          "name": "J. Canvot",
+          "position": "DF",
+          "slug": "j-canvot"
+        },
+        {
+          "number": 26,
+          "name": "C. Richards",
+          "position": "DF",
+          "slug": "chris-richards"
+        },
+        {
+          "number": 8,
+          "name": "J. Lerma",
+          "position": "DF",
+          "slug": "jefferson-lerma"
+        },
+        {
+          "number": 25,
+          "name": "A. Khalaili",
+          "position": "MF",
+          "slug": "a-khalaili"
+        },
+        {
+          "number": 18,
+          "name": "D. Kamada",
+          "position": "MF",
+          "slug": "daichi-kamada"
+        },
+        {
+          "number": 20,
+          "name": "A. Wharton",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "T. Mitchell",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. McNeil",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Yeremy Pino",
+          "position": "MF",
+          "slug": "yeremy-pino"
+        },
+        {
+          "number": 14,
+          "name": "J. Mateta",
+          "position": "FW",
+          "slug": "jean-philippe-mateta"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "E. Nketiah",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "J. Strand Larsen",
+          "position": "FW",
+          "slug": "jorgen-strand-larsen"
+        },
+        {
+          "number": 24,
+          "name": "D. Osorio",
+          "position": "MF",
+          "slug": "d-osorio"
+        },
+        {
+          "number": 23,
+          "name": "Q. Timber",
+          "position": "MF",
+          "slug": "quinten-timber"
+        },
+        {
+          "number": 19,
+          "name": "W. Hughes",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Óscar Mingueza",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "B. Chilwell",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "H. Ahanor",
+          "position": "DF",
+          "slug": "h-ahanor"
+        },
+        {
+          "number": 44,
+          "name": "W. Benítez",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 74,
+      "away": 26,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.84,
+      "away": 1.28,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 12,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 715,
+      "away": 263,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Estêvão",
+      "number": 41,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 28,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Colwill",
+      "number": 6,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Mateta",
+      "slug": "jean-philippe-mateta",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Joshua Kofi Acheampong",
+      "number": 34,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 28,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Palmer",
+      "slug": "c-palmer",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Neto",
+      "slug": "pedro-neto",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Henderson",
+      "slug": "dean-henderson",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rogers",
+      "slug": "morgan-rogers",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pep Chavarría",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gusto",
+      "slug": "malo-gusto",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "M. Caicedo",
+      "slug": "moises-caicedo",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Q. Timber",
+      "slug": "quinten-timber",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "E. Martínez",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Lavia",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "W. Hughes",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "D. Welbeck",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Yeremy Pino",
+      "slug": "yeremy-pino",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "E. Emegha",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Barco",
+      "slug": "valentin-barco",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "D. Kamada",
+      "slug": "daichi-kamada",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Khalaili",
+      "slug": "a-khalaili",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Henderson",
+      "slug": "jordan-henderson",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "C. Richards",
+      "slug": "chris-richards",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lerma",
+      "slug": "jefferson-lerma",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Mitchell",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 50
+    },
+    {
+      "team_side": "away",
+      "name": "B. Chilwell",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 40
+    },
+    {
+      "team_side": "away",
+      "name": "J. Strand Larsen",
+      "slug": "jorgen-strand-larsen",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "J. Canvot",
+      "slug": "j-canvot",
+      "number": 6,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. McNeil",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "A. Wharton",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Geovany Tcherno Quenda",
+      "slug": "geovany-tcherno-quenda",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Nicoll-Jazuli",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Palestra",
+      "slug": "m-palestra",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "W. Fofana",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Penders",
+      "slug": "mike-penders",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Nketiah",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Osorio",
+      "slug": "d-osorio",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Óscar Mingueza",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ahanor",
+      "slug": "h-ahanor",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Benítez",
+      "number": 44,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

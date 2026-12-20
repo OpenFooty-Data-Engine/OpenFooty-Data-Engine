@@ -1,0 +1,914 @@
+{
+  "meta": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-werder-bremen-bundesliga-2026-12-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/eintracht-frankfurt-vs-werder-bremen-bundesliga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:40+00:00",
+    "last_updated_at": "2026-12-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:eintracht-frankfurt-vs-werder-bremen-bundesliga-2026-12-05",
+    "slug": "eintracht-frankfurt-vs-werder-bremen-bundesliga-2026-12-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-12-05T17:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Deutsche Bank Park",
+      "city": "Frankfurt"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robin Braun"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    },
+    "away": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-mick-schmetgens",
+      "anchor": "e-20-0-goal-mick-schmetgens",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Mick Schmetgens",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-own_goal-marco-friedl",
+      "anchor": "e-29-0-own-goal-marco-friedl",
+      "minute": 29,
+      "clock": "29'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Marco Friedl",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-fares-chaibi",
+      "anchor": "e-64-0-goal-fares-chaibi",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Farès Chaïbi",
+      "assist": "Younes Ebnoutalib",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-yellow_card-olivier-deman",
+      "anchor": "e-11-0-yellow-card-olivier-deman",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman"
+    },
+    {
+      "id": "14-0-yellow_card-can-yilmaz-uzun",
+      "anchor": "e-14-0-yellow-card-can-yilmaz-uzun",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Can Yilmaz Uzun"
+    },
+    {
+      "id": "20-0-goal-mick-schmetgens",
+      "anchor": "e-20-0-goal-mick-schmetgens",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Mick Schmetgens",
+      "assist": "Iván San José Cantalejo",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-own_goal-marco-friedl",
+      "anchor": "e-29-0-own-goal-marco-friedl",
+      "minute": 29,
+      "clock": "29'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Marco Friedl",
+      "credited_side": "home"
+    },
+    {
+      "id": "33-0-substitution-robin-koch",
+      "anchor": "e-33-0-substitution-robin-koch",
+      "minute": 33,
+      "clock": "33'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Robin Koch",
+      "detail": "On: Jeremiaha Maluze"
+    },
+    {
+      "id": "45-0-substitution-mitchell-weiser",
+      "anchor": "e-45-0-substitution-mitchell-weiser",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Mitchell Weiser",
+      "detail": "On: Marco Grüll"
+    },
+    {
+      "id": "62-0-substitution-ivan-san-jose-cantalejo",
+      "anchor": "e-62-0-substitution-ivan-san-jose-cantalejo",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo",
+      "detail": "On: Senne Lynen"
+    },
+    {
+      "id": "64-0-goal-fares-chaibi",
+      "anchor": "e-64-0-goal-fares-chaibi",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Farès Chaïbi",
+      "assist": "Younes Ebnoutalib",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-yellow_card-amos-pieper",
+      "anchor": "e-71-0-yellow-card-amos-pieper",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Amos Pieper"
+    },
+    {
+      "id": "74-0-substitution-mario-gotze",
+      "anchor": "e-74-0-substitution-mario-gotze",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Mario Götze",
+      "detail": "On: Noel Aseko"
+    },
+    {
+      "id": "74-0-substitution-younes-ebnoutalib",
+      "anchor": "e-74-0-substitution-younes-ebnoutalib",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Younes Ebnoutalib",
+      "detail": "On: Ayoube Amaimouni-Echghouyab"
+    },
+    {
+      "id": "78-0-substitution-olivier-deman",
+      "anchor": "e-78-0-substitution-olivier-deman",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman",
+      "detail": "On: Cédric Itten"
+    },
+    {
+      "id": "81-0-yellow_card-mick-schmetgens",
+      "anchor": "e-81-0-yellow-card-mick-schmetgens",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Mick Schmetgens"
+    },
+    {
+      "id": "88-0-substitution-eren-dinkci",
+      "anchor": "e-88-0-substitution-eren-dinkci",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "detail": "On: Paul Erevbenagie"
+    },
+    {
+      "id": "89-0-substitution-youri-regeer",
+      "anchor": "e-89-0-substitution-youri-regeer",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Werder Bremen",
+      "player": "Youri Regeer",
+      "detail": "On: Dariusz Stalmach"
+    },
+    {
+      "id": "90-1-substitution-jonathan-burkardt",
+      "anchor": "e-90-1-substitution-jonathan-burkardt",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "detail": "On: Malik Pimpong"
+    },
+    {
+      "id": "90-1-substitution-fares-chaibi",
+      "anchor": "e-90-1-substitution-fares-chaibi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Eintracht Frankfurt",
+      "player": "Farès Chaïbi",
+      "detail": "On: Niko Iličević"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "4-4-2",
+      "coach": "A. Hütter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Atubolu",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "A. Knauff",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Koch",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Brassier",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "MF",
+          "slug": "can-uzun"
+        },
+        {
+          "number": 27,
+          "name": "M. Götze",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF",
+          "slug": "r-onyedika"
+        },
+        {
+          "number": 8,
+          "name": "F. Chaïbi",
+          "position": "MF",
+          "slug": "fares-chaibi"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW",
+          "slug": "y-ebnoutalib"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Chandler",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "N. Ilicevic",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "N. Collins",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "J. Maluze",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Kosugi",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Amaimouni",
+          "position": "FW",
+          "slug": "ayoube-amaimouni-echghouyab"
+        }
+      ]
+    },
+    "away": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-2-3-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF",
+          "slug": "mick-schmetgens"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF",
+          "slug": "marco-friedl"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Weiser",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "M. Grüll",
+          "position": "FW",
+          "slug": "m-grull"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW",
+          "slug": "cedric-itten"
+        },
+        {
+          "number": 14,
+          "name": "S. Lynen",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK",
+          "slug": "alexander-schlager"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "S. Alvero",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF",
+          "slug": "o-wojcik"
+        },
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 27,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.24,
+      "away": 0.96,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 576,
+      "away": 323,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "F. Chaïbi",
+      "slug": "fares-chaibi",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 91,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Chuky San José",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 62,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Onyedika",
+      "slug": "r-onyedika",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mick Schmetgens",
+      "slug": "mick-schmetgens",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Ebnoutalib",
+      "slug": "y-ebnoutalib",
+      "number": 11,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 74,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Koch",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "Elias Baum",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Brassier",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Maluze",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "C. Uzun",
+      "slug": "can-uzun",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Füllkrug",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Atubolu",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lynen",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "N. Aséko Nkili",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. Burkardt",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 91
+    },
+    {
+      "team_side": "away",
+      "name": "P. Erevbenagie",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "A. Knauff",
+      "number": 7,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Grüll",
+      "slug": "m-grull",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "C. Itten",
+      "slug": "cedric-itten",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "A. Amaimouni",
+      "slug": "ayoube-amaimouni-echghouyab",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "M. Götze",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Regeer",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "K. Hein",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pieper",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Dariusz Stalmach",
+      "number": 23,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Weiser",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "L. Reis",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Dinkçi",
+      "number": 18,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "O. Deman",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "M. Friedl",
+      "slug": "marco-friedl",
+      "number": 32,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Kauã Santos",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Ilicevic",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Collins",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Chandler",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Kosugi",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pimpong",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Wójcik",
+      "slug": "o-wojcik",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Alvero",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Schlager",
+      "slug": "alexander-schlager",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "id": "cornerflick:match:aston-villa-vs-paris-saint-germain-champions-league-2026-12-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/aston-villa-vs-paris-saint-germain-champions-league-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:50+00:00",
+    "last_updated_at": "2026-12-11T23:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:aston-villa-vs-paris-saint-germain-champions-league-2026-12-08",
+    "slug": "aston-villa-vs-paris-saint-germain-champions-league-2026-12-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-12-08T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Villa Park",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Alejandro Hernandez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Aston Villa",
+      "slug": "aston-villa",
+      "code": "AST",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/aston-villa"
+    },
+    "away": {
+      "name": "Paris Saint Germain",
+      "slug": "paris-saint-germain",
+      "code": "PAR",
+      "country_code": "FA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/paris-saint-germain"
+    }
+  },
+  "goals": [
+    {
+      "id": "35-0-goal-leon-goretzka",
+      "anchor": "e-35-0-goal-leon-goretzka",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Leon Goretzka",
+      "assist": "Johan Manzambi",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-willian-pacho",
+      "anchor": "e-88-0-goal-willian-pacho",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Willian Pacho",
+      "assist": "Vitinha",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "35-0-goal-leon-goretzka",
+      "anchor": "e-35-0-goal-leon-goretzka",
+      "minute": 35,
+      "clock": "35'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Leon Goretzka",
+      "assist": "Johan Manzambi",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-maghnes-akliouche",
+      "anchor": "e-45-0-substitution-maghnes-akliouche",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Maghnes Akliouche",
+      "detail": "On: Ferrán Torres"
+    },
+    {
+      "id": "60-0-yellow_card-willian-pacho",
+      "anchor": "e-60-0-yellow-card-willian-pacho",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Willian Pacho"
+    },
+    {
+      "id": "61-0-substitution-senny-mayulu",
+      "anchor": "e-61-0-substitution-senny-mayulu",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Senny Mayulu",
+      "detail": "On: Mika Godts"
+    },
+    {
+      "id": "65-0-yellow_card-john-mcginn",
+      "anchor": "e-65-0-yellow-card-john-mcginn",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "John McGinn"
+    },
+    {
+      "id": "73-0-substitution-johan-manzambi",
+      "anchor": "e-73-0-substitution-johan-manzambi",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Johan Manzambi",
+      "detail": "On: George Hemmings"
+    },
+    {
+      "id": "73-0-substitution-john-mcginn",
+      "anchor": "e-73-0-substitution-john-mcginn",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "John McGinn",
+      "detail": "On: Emiliano Buendía"
+    },
+    {
+      "id": "74-0-substitution-nuno-mendes",
+      "anchor": "e-74-0-substitution-nuno-mendes",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Nuno Mendes",
+      "detail": "On: Lucas Hernández"
+    },
+    {
+      "id": "74-0-substitution-ousmane-dembele",
+      "anchor": "e-74-0-substitution-ousmane-dembele",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Ousmane Dembélé",
+      "detail": "On: Quentin Ndjantou"
+    },
+    {
+      "id": "79-0-substitution-leon-goretzka",
+      "anchor": "e-79-0-substitution-leon-goretzka",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Leon Goretzka",
+      "detail": "On: João Gomes"
+    },
+    {
+      "id": "79-0-substitution-ibrahim-mbaye",
+      "anchor": "e-79-0-substitution-ibrahim-mbaye",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Ibrahim Mbaye",
+      "detail": "On:  Alysson Edward Franco da Rocha"
+    },
+    {
+      "id": "88-0-goal-willian-pacho",
+      "anchor": "e-88-0-goal-willian-pacho",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Paris Saint Germain",
+      "player": "Willian Pacho",
+      "assist": "Vitinha",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-yellow_card-boubacar-kamara",
+      "anchor": "e-90-0-yellow-card-boubacar-kamara",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Aston Villa",
+      "player": "Boubacar Kamara"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Aston Villa",
+      "team_slug": "aston-villa",
+      "formation": "4-2-3-1",
+      "coach": "Unai Emery",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Z. Suzuki",
+          "position": "GK",
+          "slug": "zion-suzuki"
+        },
+        {
+          "number": 4,
+          "name": "T. Harwood-Bellis",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "V. Lindelöf",
+          "position": "DF",
+          "slug": "victor-lindelof"
+        },
+        {
+          "number": 14,
+          "name": "Pau Torres",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "I. Maatsen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "B. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. Goretzka",
+          "position": "MF",
+          "slug": "leon-goretzka"
+        },
+        {
+          "number": 19,
+          "name": "I. Mbaye",
+          "position": "MF",
+          "slug": "i-mbaye"
+        },
+        {
+          "number": 7,
+          "name": "J.  McGinn",
+          "position": "MF",
+          "slug": "john-mcginn"
+        },
+        {
+          "number": 44,
+          "name": "J. Manzambi",
+          "position": "MF",
+          "slug": "johan-manzambi"
+        },
+        {
+          "number": 11,
+          "name": "N. Jackson",
+          "position": "FW",
+          "slug": "nicolas-jackson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "J. Wright",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "T. Abraham",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Alysson Edward",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "R. Barkley",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "M. Bizot",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "L. Bogarde",
+          "position": "MF",
+          "slug": "l-bogarde"
+        },
+        {
+          "number": 10,
+          "name": "E. Buendía",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "M. Cash",
+          "position": "DF",
+          "slug": "m-cash"
+        },
+        {
+          "number": 53,
+          "name": "George Hemmings",
+          "position": "MF",
+          "slug": "george-hemmings"
+        },
+        {
+          "number": 35,
+          "name": "João Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "T. Mings",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "A. Wan-Bissaka",
+          "position": "DF",
+          "slug": "aaron-wan-bissaka"
+        }
+      ]
+    },
+    "away": {
+      "team": "Paris Saint Germain",
+      "team_slug": "paris-saint-germain",
+      "formation": "4-3-3",
+      "coach": "Luis Enrique",
+      "starting_xi": [
+        {
+          "number": 39,
+          "name": "M. Safonov",
+          "position": "GK",
+          "slug": "m-safonov"
+        },
+        {
+          "number": 2,
+          "name": "A. Hakimi",
+          "position": "DF",
+          "slug": "achraf-hakimi"
+        },
+        {
+          "number": 6,
+          "name": "I. Zabarnyi",
+          "position": "DF",
+          "slug": "i-zabarnyi"
+        },
+        {
+          "number": 51,
+          "name": "W. Pacho",
+          "position": "DF",
+          "slug": "willian-pacho"
+        },
+        {
+          "number": 25,
+          "name": "Nuno Mendes",
+          "position": "DF",
+          "slug": "nuno-mendes"
+        },
+        {
+          "number": 33,
+          "name": "W. Zaïre-Emery",
+          "position": "MF",
+          "slug": "warren-zaire-emery"
+        },
+        {
+          "number": 17,
+          "name": "Vitinha",
+          "position": "MF",
+          "slug": "vitinha"
+        },
+        {
+          "number": 87,
+          "name": "João Neves",
+          "position": "MF",
+          "slug": "joao-neves"
+        },
+        {
+          "number": 11,
+          "name": "M. Akliouche",
+          "position": "FW",
+          "slug": "maghnes-akliouche"
+        },
+        {
+          "number": 10,
+          "name": "O. Dembélé",
+          "position": "FW",
+          "slug": "ousmane-dembele"
+        },
+        {
+          "number": 24,
+          "name": "Senny Mayulu",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Ferran Torres",
+          "position": "FW",
+          "slug": "ferran-torres"
+        },
+        {
+          "number": 47,
+          "name": "Quentin Ndjantou Mbitcha",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "Marquinhos",
+          "position": "DF",
+          "slug": "marquinhos"
+        },
+        {
+          "number": 21,
+          "name": "L. Hernández",
+          "position": "DF",
+          "slug": "lucas-hernandez"
+        },
+        {
+          "number": 22,
+          "name": "M. Godts",
+          "position": "FW",
+          "slug": "mika-godts"
+        },
+        {
+          "number": 27,
+          "name": "Pedro Fernández",
+          "position": "MF",
+          "slug": "pedro-fernandez"
+        },
+        {
+          "number": 12,
+          "name": "L. Digne",
+          "position": "DF",
+          "slug": "lucas-digne"
+        },
+        {
+          "number": 30,
+          "name": "L. Chevalier",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "D. Boly",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Beraldo",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Arthur Bar",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.82,
+      "away": 1.65,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 338,
+      "away": 590,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Goretzka",
+      "slug": "leon-goretzka",
+      "number": 27,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Safonov",
+      "slug": "m-safonov",
+      "number": 39,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Manzambi",
+      "slug": "johan-manzambi",
+      "number": 44,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 73,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Vitinha",
+      "slug": "vitinha",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "W. Pacho",
+      "slug": "willian-pacho",
+      "number": 51,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "V. Lindelöf",
+      "slug": "victor-lindelof",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "João Neves",
+      "slug": "joao-neves",
+      "number": 87,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pau Torres",
+      "number": 14,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Quentin Ndjantou Mbitcha",
+      "number": 47,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "T. Harwood-Bellis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Zabarnyi",
+      "slug": "i-zabarnyi",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Jackson",
+      "slug": "nicolas-jackson",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kamara",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Maatsen",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Mbaye",
+      "slug": "i-mbaye",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "W. Zaïre-Emery",
+      "slug": "warren-zaire-emery",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Alysson Edward",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "E. Buendía",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "George Hemmings",
+      "slug": "george-hemmings",
+      "number": 53,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hakimi",
+      "slug": "achraf-hakimi",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Nuno Mendes",
+      "slug": "nuno-mendes",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "M. Godts",
+      "slug": "mika-godts",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "João Gomes",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "O. Dembélé",
+      "slug": "ousmane-dembele",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Senny Mayulu",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "J.  McGinn",
+      "slug": "john-mcginn",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "M. Akliouche",
+      "slug": "maghnes-akliouche",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "L. Hernández",
+      "slug": "lucas-hernandez",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Ferran Torres",
+      "slug": "ferran-torres",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Suzuki",
+      "slug": "zion-suzuki",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Wright",
+      "number": 42,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Abraham",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Barkley",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bizot",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bogarde",
+      "slug": "l-bogarde",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cash",
+      "slug": "m-cash",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Mings",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Wan-Bissaka",
+      "slug": "aaron-wan-bissaka",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Arthur Bar",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Beraldo",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Boly",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Chevalier",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Digne",
+      "slug": "lucas-digne",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Fernández",
+      "slug": "pedro-fernandez",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Marquinhos",
+      "slug": "marquinhos",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

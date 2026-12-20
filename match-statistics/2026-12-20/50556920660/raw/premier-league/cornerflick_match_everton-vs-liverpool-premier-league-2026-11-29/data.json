@@ -1,0 +1,911 @@
+{
+  "meta": {
+    "id": "cornerflick:match:everton-vs-liverpool-premier-league-2026-11-29",
+    "url": "https://cornerflick.com/football/premier-league/matches/everton-vs-liverpool-premier-league-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:46+00:00",
+    "last_updated_at": "2026-12-02T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:everton-vs-liverpool-premier-league-2026-11-29",
+    "slug": "everton-vs-liverpool-premier-league-2026-11-29",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-29T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Hill Dickinson Stadium",
+      "city": "Liverpool"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Oliver"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/everton"
+    },
+    "away": {
+      "name": "Liverpool",
+      "slug": "liverpool",
+      "code": "LIV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/liverpool"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-dominik-szoboszlai",
+      "anchor": "e-5-0-goal-dominik-szoboszlai",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Dominik Szoboszlai",
+      "assist": "Florian Wirtz",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-own_goal-jeremie-frimpong",
+      "anchor": "e-25-0-own-goal-jeremie-frimpong",
+      "minute": 25,
+      "clock": "25'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Jeremie Frimpong",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-dominik-szoboszlai",
+      "anchor": "e-5-0-goal-dominik-szoboszlai",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Dominik Szoboszlai",
+      "assist": "Florian Wirtz",
+      "credited_side": "away"
+    },
+    {
+      "id": "25-0-own_goal-jeremie-frimpong",
+      "anchor": "e-25-0-own-goal-jeremie-frimpong",
+      "minute": 25,
+      "clock": "25'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Jeremie Frimpong",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-rio-ngumoha",
+      "anchor": "e-59-0-substitution-rio-ngumoha",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Rio Ngumoha",
+      "detail": "On: Treymaurice Nyoni"
+    },
+    {
+      "id": "70-0-yellow_card-jack-grealish",
+      "anchor": "e-70-0-yellow-card-jack-grealish",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Jack Grealish"
+    },
+    {
+      "id": "73-0-substitution-hayden-hackney",
+      "anchor": "e-73-0-substitution-hayden-hackney",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Hayden Hackney",
+      "detail": "On: Harrison Armstrong"
+    },
+    {
+      "id": "74-0-substitution-tyler-dibling",
+      "anchor": "e-74-0-substitution-tyler-dibling",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Tyler Dibling",
+      "detail": "On: Tyrique George"
+    },
+    {
+      "id": "74-0-substitution-jeremie-frimpong",
+      "anchor": "e-74-0-substitution-jeremie-frimpong",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Jeremie Frimpong",
+      "detail": "On: Víctor Muñoz"
+    },
+    {
+      "id": "74-0-substitution-bradley-barcola",
+      "anchor": "e-74-0-substitution-bradley-barcola",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Bradley Barcola",
+      "detail": "On: Ronald Araujo"
+    },
+    {
+      "id": "78-0-yellow_card-vitaliy-mykolenko",
+      "anchor": "e-78-0-yellow-card-vitaliy-mykolenko",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Vitaliy Mykolenko"
+    },
+    {
+      "id": "88-0-yellow_card-treymaurice-nyoni",
+      "anchor": "e-88-0-yellow-card-treymaurice-nyoni",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Treymaurice Nyoni"
+    },
+    {
+      "id": "89-0-substitution-kiernan-dewsbury-hall",
+      "anchor": "e-89-0-substitution-kiernan-dewsbury-hall",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Kiernan Dewsbury-Hall",
+      "detail": "On: Charly Alcaraz"
+    },
+    {
+      "id": "89-0-substitution-florian-wirtz",
+      "anchor": "e-89-0-substitution-florian-wirtz",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Liverpool",
+      "player": "Florian Wirtz",
+      "detail": "On: Lewis Koumas"
+    },
+    {
+      "id": "89-0-substitution-jack-grealish",
+      "anchor": "e-89-0-substitution-jack-grealish",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Jack Grealish",
+      "detail": "On: Brennan Johnson"
+    },
+    {
+      "id": "90-3-substitution-thierno-barry",
+      "anchor": "e-90-3-substitution-thierno-barry",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "detail": "On: Merlin Röhl"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK",
+          "slug": "jordan-pickford"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF",
+          "slug": "j-oaposbrien"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF",
+          "slug": "jarrad-branthwaite"
+        },
+        {
+          "number": 16,
+          "name": "V. Mykolenko",
+          "position": "DF",
+          "slug": "v-mykolenko"
+        },
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF",
+          "slug": "james-garner"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK",
+          "slug": "m-travers"
+        },
+        {
+          "number": 34,
+          "name": "M. Röhl",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "T. King",
+          "position": "GK",
+          "slug": "t-king"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "FW"
+        },
+        {
+          "number": 58,
+          "name": "B. Graham",
+          "position": "FW",
+          "slug": "b-graham"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF",
+          "slug": "h-armstrong"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Liverpool",
+      "team_slug": "liverpool",
+      "formation": "4-2-3-1",
+      "coach": "Andoni Iraola",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Alisson Becker",
+          "position": "GK",
+          "slug": "alisson-becker"
+        },
+        {
+          "number": 30,
+          "name": "J. Frimpong",
+          "position": "DF",
+          "slug": "jeremie-frimpong"
+        },
+        {
+          "number": 5,
+          "name": "J. Jacquet",
+          "position": "DF",
+          "slug": "jeremy-jacquet"
+        },
+        {
+          "number": 4,
+          "name": "V. van Dijk",
+          "position": "DF",
+          "slug": "virgil-van-dijk"
+        },
+        {
+          "number": 6,
+          "name": "M. Kerkez",
+          "position": "DF",
+          "slug": "m-kerkez"
+        },
+        {
+          "number": 8,
+          "name": "D. Szoboszlai",
+          "position": "MF",
+          "slug": "d-szoboszlai"
+        },
+        {
+          "number": 10,
+          "name": "A. Mac Allister",
+          "position": "MF",
+          "slug": "alexis-mac-allister"
+        },
+        {
+          "number": 29,
+          "name": "B. Barcola",
+          "position": "MF",
+          "slug": "bradley-barcola"
+        },
+        {
+          "number": 7,
+          "name": "F. Wirtz",
+          "position": "MF",
+          "slug": "florian-wirtz"
+        },
+        {
+          "number": 73,
+          "name": "R. Ngumoha",
+          "position": "MF",
+          "slug": "rio-ngumoha"
+        },
+        {
+          "number": 9,
+          "name": "A. Isak",
+          "position": "FW",
+          "slug": "alexander-isak"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "T. Nyoni",
+          "position": "MF",
+          "slug": "t-nyoni"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Muñoz",
+          "position": "FW",
+          "slug": "victor-munoz"
+        },
+        {
+          "number": 53,
+          "name": "J. McConnell",
+          "position": "MF",
+          "slug": "j-mcconnell"
+        },
+        {
+          "number": 25,
+          "name": "G. Mamardashvili",
+          "position": "GK",
+          "slug": "g-mamardashvili"
+        },
+        {
+          "number": 67,
+          "name": "L. Koumas",
+          "position": "FW",
+          "slug": "l-koumas"
+        },
+        {
+          "number": 2,
+          "name": "J. Gomez",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "F. Chiesa",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "R. Araújo",
+          "position": "DF",
+          "slug": "ronald-araujo"
+        },
+        {
+          "number": 21,
+          "name": "K. Tsimikas",
+          "position": "DF",
+          "slug": "k-tsimikas"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 36,
+      "away": 64,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.74,
+      "away": 1.51,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 324,
+      "away": 575,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "D. Szoboszlai",
+      "slug": "d-szoboszlai",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Wirtz",
+      "slug": "florian-wirtz",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 89,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kerkez",
+      "slug": "m-kerkez",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Nyoni",
+      "slug": "t-nyoni",
+      "number": 42,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "V. van Dijk",
+      "slug": "virgil-van-dijk",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alisson Becker",
+      "slug": "alisson-becker",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Armstrong",
+      "slug": "h-armstrong",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "J. Jacquet",
+      "slug": "jeremy-jacquet",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Hackney",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "Tyrique George",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. Grealish",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "B. Barcola",
+      "slug": "bradley-barcola",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "J. Pickford",
+      "slug": "jordan-pickford",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Branthwaite",
+      "slug": "jarrad-branthwaite",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mac Allister",
+      "slug": "alexis-mac-allister",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Víctor Muñoz",
+      "slug": "victor-munoz",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "V. Mykolenko",
+      "slug": "v-mykolenko",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Garner",
+      "slug": "james-garner",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Araújo",
+      "slug": "ronald-araujo",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. O&apos;Brien",
+      "slug": "j-oaposbrien",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Keane",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Isak",
+      "slug": "alexander-isak",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Johnson",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Koumas",
+      "slug": "l-koumas",
+      "number": 67,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Dewsbury-Hall",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "T. Barry",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Alcaraz",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ngumoha",
+      "slug": "rio-ngumoha",
+      "number": 73,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "J. Frimpong",
+      "slug": "jeremie-frimpong",
+      "number": 30,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "T. Dibling",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "M. Travers",
+      "slug": "m-travers",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Röhl",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Maitland-Niles",
+      "number": 2,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. King",
+      "slug": "t-king",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Graham",
+      "slug": "b-graham",
+      "number": 58,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. McConnell",
+      "slug": "j-mcconnell",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mamardashvili",
+      "slug": "g-mamardashvili",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gomez",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Chiesa",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Tsimikas",
+      "slug": "k-tsimikas",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

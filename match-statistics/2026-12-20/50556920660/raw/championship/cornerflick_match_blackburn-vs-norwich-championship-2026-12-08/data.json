@@ -1,0 +1,952 @@
+{
+  "meta": {
+    "id": "cornerflick:match:blackburn-vs-norwich-championship-2026-12-08",
+    "url": "https://cornerflick.com/football/championship/matches/blackburn-vs-norwich-championship-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:54+00:00",
+    "last_updated_at": "2026-12-11T23:01:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:blackburn-vs-norwich-championship-2026-12-08",
+    "slug": "blackburn-vs-norwich-championship-2026-12-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Ewood Park",
+      "city": "Blackburn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Farai Hallam"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    },
+    "away": {
+      "name": "Norwich",
+      "slug": "norwich",
+      "code": "NOR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/norwich"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-harry-darling",
+      "anchor": "e-5-0-goal-harry-darling",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Harry Darling",
+      "assist": "Kenny McLean",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-kenny-mclean",
+      "anchor": "e-50-0-goal-kenny-mclean",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Kenny McLean",
+      "assist": "Benjamin Chrisene",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-goal-yuki-ohashi",
+      "anchor": "e-70-0-goal-yuki-ohashi",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Yuki Ohashi",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-moussabaradji",
+      "anchor": "e-72-0-goal-moussabaradji",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Moussa·Baradji",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-harry-darling",
+      "anchor": "e-5-0-goal-harry-darling",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Harry Darling",
+      "assist": "Kenny McLean",
+      "credited_side": "away"
+    },
+    {
+      "id": "22-0-yellow_card-jacob-wright",
+      "anchor": "e-22-0-yellow-card-jacob-wright",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Jacob Wright"
+    },
+    {
+      "id": "23-0-yellow_card-moussabaradji",
+      "anchor": "e-23-0-yellow-card-moussabaradji",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Moussa·Baradji"
+    },
+    {
+      "id": "50-0-goal-kenny-mclean",
+      "anchor": "e-50-0-goal-kenny-mclean",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Kenny McLean",
+      "assist": "Benjamin Chrisene",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-augustus-kargbo",
+      "anchor": "e-57-0-substitution-augustus-kargbo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Augustus Kargbo",
+      "detail": "On: Ryoya Morishita"
+    },
+    {
+      "id": "57-0-substitution-harry-pickering",
+      "anchor": "e-57-0-substitution-harry-pickering",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Harry Pickering",
+      "detail": "On: Yuri Ribeiro"
+    },
+    {
+      "id": "60-0-substitution-anthony-musaba",
+      "anchor": "e-60-0-substitution-anthony-musaba",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Anthony Musaba",
+      "detail": "On: Darlin Yongwa"
+    },
+    {
+      "id": "61-0-substitution-mathias-kvistgaarden",
+      "anchor": "e-61-0-substitution-mathias-kvistgaarden",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "detail": "On: J. Makama"
+    },
+    {
+      "id": "61-0-yellow_card-mathias-kvistgaarden",
+      "anchor": "e-61-0-yellow-card-mathias-kvistgaarden",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden"
+    },
+    {
+      "id": "67-0-substitution-jayden-fevrier",
+      "anchor": "e-67-0-substitution-jayden-fevrier",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Jayden Fevrier",
+      "detail": "On: Yuki Ohashi"
+    },
+    {
+      "id": "67-0-substitution-paris-maghoma",
+      "anchor": "e-67-0-substitution-paris-maghoma",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Paris Maghoma",
+      "detail": "On: Anis Ben Slimane"
+    },
+    {
+      "id": "67-0-substitution-andre-brooks",
+      "anchor": "e-67-0-substitution-andre-brooks",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Andre Brooks",
+      "detail": "On: Ante Crnac"
+    },
+    {
+      "id": "70-0-goal-yuki-ohashi",
+      "anchor": "e-70-0-goal-yuki-ohashi",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Yuki Ohashi",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-moussabaradji",
+      "anchor": "e-72-0-goal-moussabaradji",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Moussa·Baradji",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-jacob-wright",
+      "anchor": "e-76-0-substitution-jacob-wright",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Jacob Wright",
+      "detail": "On: Samuel Field"
+    },
+    {
+      "id": "79-0-substitution-matthew-litherland",
+      "anchor": "e-79-0-substitution-matthew-litherland",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Matthew Litherland",
+      "detail": "On: Jake Garrett"
+    },
+    {
+      "id": "84-0-yellow_card-jack-stacey",
+      "anchor": "e-84-0-yellow-card-jack-stacey",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Jack Stacey"
+    },
+    {
+      "id": "90-4-yellow_card-jake-garrett",
+      "anchor": "e-90-4-yellow-card-jake-garrett",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Jake Garrett"
+    },
+    {
+      "id": "90-4-yellow_card-andri-gudjohnsen",
+      "anchor": "e-90-4-yellow-card-andri-gudjohnsen",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Blackburn",
+      "player": "Andri Gudjohnsen"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "4-2-3-1",
+      "coach": "D. Johnson",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Litherland",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF",
+          "slug": "kristi-montgomery"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Kargbo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "I. Dunn",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Felix Goddard",
+          "position": "GK"
+        },
+        {
+          "number": 46,
+          "name": "M. Decandia",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "Harvey Higgins",
+          "position": "MF",
+          "slug": "harvey-higgins"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Y. Ohashi",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Norwich",
+      "team_slug": "norwich",
+      "formation": "4-2-3-1",
+      "coach": "P. Clement",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "D. Grimshaw",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "J. Stacey",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "H. Darling",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Córdoba",
+          "position": "DF",
+          "slug": "jose-cordoba"
+        },
+        {
+          "number": 14,
+          "name": "B. Chrisene",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "K. McLean",
+          "position": "MF",
+          "slug": "kenny-mclean"
+        },
+        {
+          "number": 16,
+          "name": "Jacob Wright",
+          "position": "MF",
+          "slug": "jacob-wright"
+        },
+        {
+          "number": 11,
+          "name": "A. Brooks",
+          "position": "MF",
+          "slug": "a-brooks"
+        },
+        {
+          "number": 25,
+          "name": "P. Maghoma",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "A. Musaba",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Kvistgaarden",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "Bruno Alves",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Crnac",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "S. Field",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "K. Fisher",
+          "position": "DF",
+          "slug": "k-fisher"
+        },
+        {
+          "number": 1,
+          "name": "V. Kovačević",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Mahovo",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Makama",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "A. Ben Slimane",
+          "position": "MF",
+          "slug": "anis-slimane"
+        },
+        {
+          "number": 13,
+          "name": "D. Yongwa",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.79,
+      "away": 1.14,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 417,
+      "away": 449,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "K. McLean",
+      "slug": "kenny-mclean",
+      "number": 23,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Darling",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Ohashi",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 23,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Baradji",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. Chrisene",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Yongwa",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "Kristi Montgomery",
+      "slug": "kristi-montgomery",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jacob Wright",
+      "slug": "jacob-wright",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "J. Córdoba",
+      "slug": "jose-cordoba",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Litherland",
+      "number": 40,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "A. Crnac",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "T. Cantwell",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Pickering",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "J. Makama",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "P. Maghoma",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "A. Pears",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. McLoughlin",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Yuri Ribeiro",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "R. Morishita",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "S. Field",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ben Slimane",
+      "slug": "anis-slimane",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "A. Guðjohnsen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kvistgaarden",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "A. Brooks",
+      "slug": "a-brooks",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fevrier",
+      "number": 11,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "Gady Beyuku",
+      "number": 27,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stacey",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Grimshaw",
+      "number": 32,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Garrett",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kargbo",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "A. Musaba",
+      "number": 49,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "Harvey Higgins",
+      "slug": "harvey-higgins",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Felix Goddard",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Dunn",
+      "number": 48,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. De Neve",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Decandia",
+      "number": 46,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Bruno Alves",
+      "number": 28,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Fisher",
+      "slug": "k-fisher",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Kovačević",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Mahovo",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

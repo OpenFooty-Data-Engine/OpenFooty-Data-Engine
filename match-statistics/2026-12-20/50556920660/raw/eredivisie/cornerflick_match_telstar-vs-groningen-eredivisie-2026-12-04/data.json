@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "id": "cornerflick:match:telstar-vs-groningen-eredivisie-2026-12-04",
+    "url": "https://cornerflick.com/football/eredivisie/matches/telstar-vs-groningen-eredivisie-2026-12-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:24:11+00:00",
+    "last_updated_at": "2026-12-07T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:telstar-vs-groningen-eredivisie-2026-12-04",
+    "slug": "telstar-vs-groningen-eredivisie-2026-12-04",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-04T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Sportpark Schoonenberg",
+      "city": "Felsen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marc Nagtegaal"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Telstar",
+      "slug": "telstar",
+      "code": "TEL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/telstar"
+    },
+    "away": {
+      "name": "Groningen",
+      "slug": "groningen",
+      "code": "GRO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/groningen"
+    }
+  },
+  "goals": [
+    {
+      "id": "33-0-goal-brynjolfur-darri-willumsson",
+      "anchor": "e-33-0-goal-brynjolfur-darri-willumsson",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Brynjólfur Darri Willumsson",
+      "assist": "Pelle Clement",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-rui-mendes",
+      "anchor": "e-76-0-goal-rui-mendes",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Rui Mendes",
+      "assist": "Abdelnour Soualhia",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-yellow_card-isaiah-ahmed",
+      "anchor": "e-19-0-yellow-card-isaiah-ahmed",
+      "minute": 19,
+      "clock": "19'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Isaiah Ahmed"
+    },
+    {
+      "id": "33-0-goal-brynjolfur-darri-willumsson",
+      "anchor": "e-33-0-goal-brynjolfur-darri-willumsson",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Brynjólfur Darri Willumsson",
+      "assist": "Pelle Clement",
+      "credited_side": "away"
+    },
+    {
+      "id": "38-0-yellow_card-wouter-prins",
+      "anchor": "e-38-0-yellow-card-wouter-prins",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Wouter Prins"
+    },
+    {
+      "id": "45-0-substitution-david-van-der-werff",
+      "anchor": "e-45-0-substitution-david-van-der-werff",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "David van der Werff",
+      "detail": "On: Jacob Ondrejka"
+    },
+    {
+      "id": "59-0-substitution-wouter-prins",
+      "anchor": "e-59-0-substitution-wouter-prins",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Wouter Prins",
+      "detail": "On: Tyrique Mercera"
+    },
+    {
+      "id": "73-0-substitution-nokkvi-theyr-thorisson",
+      "anchor": "e-73-0-substitution-nokkvi-theyr-thorisson",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Nökkvi Þeyr Þórisson",
+      "detail": "On: Rui Mendes"
+    },
+    {
+      "id": "76-0-goal-rui-mendes",
+      "anchor": "e-76-0-goal-rui-mendes",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Rui Mendes",
+      "assist": "Abdelnour Soualhia",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-tygo-land",
+      "anchor": "e-79-0-substitution-tygo-land",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Tygo Land",
+      "detail": "On: Marco Rente"
+    },
+    {
+      "id": "86-0-yellow_card-thom-van-bergen",
+      "anchor": "e-86-0-yellow-card-thom-van-bergen",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Groningen",
+      "player": "Thom Van Bergen"
+    },
+    {
+      "id": "89-0-substitution-marvin-peersman",
+      "anchor": "e-89-0-substitution-marvin-peersman",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Marvin Peersman",
+      "detail": "On: Prince Aning"
+    },
+    {
+      "id": "90-4-yellow_card-arjany-martha",
+      "anchor": "e-90-4-yellow-card-arjany-martha",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Telstar",
+      "player": "Ar'jany Martha"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Telstar",
+      "team_slug": "telstar",
+      "formation": "3-4-2-1",
+      "coach": "H. Brugge",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Koeman",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "A. Soualhia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "S. Valk",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "M. Peersman",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Gerald Alders",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Isaiah Ahmed",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "N. Rossen",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "J. Hardeveld",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "A. Martha",
+          "position": "MF",
+          "slug": "arjany-martha"
+        },
+        {
+          "number": 27,
+          "name": "P. Brouwer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Þórisson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "P. Aning",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "H. Kuster",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Rui Mendes",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Finn Mulder",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "D. Reiziger",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "F. Rust",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Shenkman",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "F. Turay",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Justin Peterson",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "N. Nwankwo",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Amine Mahdar",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Groningen",
+      "team_slug": "groningen",
+      "formation": "4-2-3-1",
+      "coach": "D. Lukkien",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Vaessen",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "J. Schreuders",
+          "position": "DF",
+          "slug": "j-schreuders"
+        },
+        {
+          "number": 3,
+          "name": "T. Blokzijl",
+          "position": "DF",
+          "slug": "t-blokzijl"
+        },
+        {
+          "number": 33,
+          "name": "H. Hateboer",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Wouter Prins",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "T. Land",
+          "position": "MF",
+          "slug": "t-land"
+        },
+        {
+          "number": 8,
+          "name": "T. de Jonge",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. van der Werff",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "T. van Bergen",
+          "position": "MF",
+          "slug": "t-van-bergen"
+        },
+        {
+          "number": 24,
+          "name": "P. Clement",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "B. Willumsson",
+          "position": "FW",
+          "slug": "b-willumsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "M. Rente",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Ondrejka",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "A. Nordin",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "J. Mosselaar",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Tyrique Mercera",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "M. Brandis",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "P. Boevink",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "L. Štubljar",
+          "position": "GK",
+          "slug": "l-stubljar"
+        },
+        {
+          "number": 15,
+          "name": "E. van der Laan",
+          "position": "DF",
+          "slug": "e-van-der-laan"
+        },
+        {
+          "number": 19,
+          "name": "O. Zawada",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.97,
+      "away": 1.9,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 381,
+      "away": 531,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "B. Willumsson",
+      "slug": "b-willumsson",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rui Mendes",
+      "number": 7,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 17,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Schreuders",
+      "slug": "j-schreuders",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Blokzijl",
+      "slug": "t-blokzijl",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Clement",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Koeman",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Hateboer",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Land",
+      "slug": "t-land",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "A. Soualhia",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. van der Werff",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. de Jonge",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ondrejka",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrique Mercera",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "M. Rente",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "Isaiah Ahmed",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Peersman",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "E. Vaessen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Valk",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gerald Alders",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Brouwer",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. van Bergen",
+      "slug": "t-van-bergen",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hardeveld",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Martha",
+      "slug": "arjany-martha",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Aning",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Rossen",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Wouter Prins",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "N. Þórisson",
+      "number": 11,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "F. Turay",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Shenkman",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rust",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Reiziger",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Finn Mulder",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Kuster",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Justin Peterson",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Nwankwo",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Amine Mahdar",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Zawada",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. van der Laan",
+      "slug": "e-van-der-laan",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Štubljar",
+      "slug": "l-stubljar",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Nordin",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Mosselaar",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Brandis",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Boevink",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

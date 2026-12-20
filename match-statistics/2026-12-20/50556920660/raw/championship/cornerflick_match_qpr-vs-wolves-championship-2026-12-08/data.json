@@ -1,0 +1,831 @@
+{
+  "meta": {
+    "id": "cornerflick:match:qpr-vs-wolves-championship-2026-12-08",
+    "url": "https://cornerflick.com/football/championship/matches/qpr-vs-wolves-championship-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:53+00:00",
+    "last_updated_at": "2026-12-11T23:01:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:qpr-vs-wolves-championship-2026-12-08",
+    "slug": "qpr-vs-wolves-championship-2026-12-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Loftus Road",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Adam Herczeg"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    },
+    "away": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    }
+  },
+  "goals": [
+    {
+      "id": "81-0-goal-ladislav-krejci",
+      "anchor": "e-81-0-goal-ladislav-krejci",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Ladislav Krejčí",
+      "assist": "Kieran Trippier",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "62-0-substitution-rafiki-said-ahamada",
+      "anchor": "e-62-0-substitution-rafiki-said-ahamada",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rafiki Said Ahamada",
+      "detail": "On: Rodrigo Gomes"
+    },
+    {
+      "id": "62-0-substitution-fer-lopez",
+      "anchor": "e-62-0-substitution-fer-lopez",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Fer López",
+      "detail": "On: Jean-Ricner Bellegarde"
+    },
+    {
+      "id": "68-0-substitution-paul-smyth",
+      "anchor": "e-68-0-substitution-paul-smyth",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Rayan Jawad Kolli"
+    },
+    {
+      "id": "68-0-substitution-rumarn-burrell",
+      "anchor": "e-68-0-substitution-rumarn-burrell",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Rumarn Burrell",
+      "detail": "On: Richard Kone"
+    },
+    {
+      "id": "73-0-substitution-thomas-doyle",
+      "anchor": "e-73-0-substitution-thomas-doyle",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Thomas Doyle",
+      "detail": "On: Marshall Munetsi"
+    },
+    {
+      "id": "73-0-substitution-jonathan-varane",
+      "anchor": "e-73-0-substitution-jonathan-varane",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Jonathan Varane",
+      "detail": "On: Ilias Chair"
+    },
+    {
+      "id": "81-0-goal-ladislav-krejci",
+      "anchor": "e-81-0-goal-ladislav-krejci",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Ladislav Krejčí",
+      "assist": "Kieran Trippier",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-boy-kemper",
+      "anchor": "e-82-0-substitution-boy-kemper",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "QPR",
+      "player": "Boy Kemper",
+      "detail": "On: Tariq Lamptey"
+    },
+    {
+      "id": "83-0-substitution-andre",
+      "anchor": "e-83-0-substitution-andre",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "André",
+      "detail": "On: Boubacar Traore"
+    },
+    {
+      "id": "84-0-substitution-hugo-bueno",
+      "anchor": "e-84-0-substitution-hugo-bueno",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Hugo Bueno",
+      "detail": "On: Toti Gomes"
+    },
+    {
+      "id": "90-3-yellow_card-rodrigo-gomes",
+      "anchor": "e-90-3-yellow-card-rodrigo-gomes",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rodrigo Gomes"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-4-2",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Kemper",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "MF",
+          "slug": "p-smyth"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "R. Burrell",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 48,
+          "name": "T. Lamptey",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "R. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Rayan Jawad Kolli",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "K. Dembélé",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "I. Chair",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "I. Alemayehu",
+          "position": "MF",
+          "slug": "i-alemayehu"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "Cory Adjetey-Brew",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Armstrong",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 21,
+          "name": "Rodrigo Gomes",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Y. Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Traoré",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.58,
+      "away": 1.11,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 493,
+      "away": 386,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 8.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Trippier",
+      "number": 2,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Morrison",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Djiga",
+      "number": 34,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "R. Edwards",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Vale",
+      "slug": "h-vale",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Toti Gomes",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "P. Charles",
+      "slug": "p-charles",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kemper",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "T. Lamptey",
+      "number": 48,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "B. Traoré",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "K. Adamson",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Madsen",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "J. Varane",
+      "number": 40,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "I. Chair",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "P. Smyth",
+      "slug": "p-smyth",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Armstrong",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Gomes",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "G. Kamara",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kone",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan Jawad Kolli",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "R. Burrell",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "K. Dembélé",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Alemayehu",
+      "slug": "i-alemayehu",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Saito",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ward",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cory Adjetey-Brew",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Mosquera",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

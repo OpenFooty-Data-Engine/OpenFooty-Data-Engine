@@ -1,0 +1,909 @@
+{
+  "meta": {
+    "id": "cornerflick:match:angers-vs-strasbourg-ligue-1-2026-12-12",
+    "url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-strasbourg-ligue-1-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:36:30+00:00",
+    "last_updated_at": "2026-12-15T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:angers-vs-strasbourg-ligue-1-2026-12-12",
+    "slug": "angers-vs-strasbourg-ligue-1-2026-12-12",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-12T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stade Raymond Kopa",
+      "city": "Angers"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremie Pignard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/angers"
+    },
+    "away": {
+      "name": "Strasbourg",
+      "slug": "strasbourg",
+      "code": "STR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/strasbourg"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-1-goal-amine-el-ouazzani",
+      "anchor": "e-45-1-goal-amine-el-ouazzani",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "assist": "Amine Sbaï",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-yellow_card-emmanuel-biumla",
+      "anchor": "e-9-0-yellow-card-emmanuel-biumla",
+      "minute": 9,
+      "clock": "9'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Emmanuel Biumla"
+    },
+    {
+      "id": "28-0-substitution-emmanuel-biumla",
+      "anchor": "e-28-0-substitution-emmanuel-biumla",
+      "minute": 28,
+      "clock": "28'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Emmanuel Biumla",
+      "detail": "On: Marius Louer"
+    },
+    {
+      "id": "31-0-yellow_card-jordan-lefort",
+      "anchor": "e-31-0-yellow-card-jordan-lefort",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Jordan Lefort"
+    },
+    {
+      "id": "37-0-yellow_card-marius-louer",
+      "anchor": "e-37-0-yellow-card-marius-louer",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Marius Louer"
+    },
+    {
+      "id": "45-4-yellow_card-mateo-del-blanco",
+      "anchor": "e-45-4-yellow-card-mateo-del-blanco",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Mateo Del Blanco"
+    },
+    {
+      "id": "45-1-goal-amine-el-ouazzani",
+      "anchor": "e-45-1-goal-amine-el-ouazzani",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "assist": "Amine Sbaï",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-yellow_card-carlens-arcus",
+      "anchor": "e-45-4-yellow-card-carlens-arcus",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus"
+    },
+    {
+      "id": "45-0-substitution-mateo-del-blanco",
+      "anchor": "e-45-0-substitution-mateo-del-blanco",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Mateo Del Blanco",
+      "detail": "On: Joaquín Martínez Gauna"
+    },
+    {
+      "id": "66-0-substitution-giovanni-reyna",
+      "anchor": "e-66-0-substitution-giovanni-reyna",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Giovanni Reyna",
+      "detail": "On: Sebastian Nanasi"
+    },
+    {
+      "id": "66-0-substitution-pape-demba-diop",
+      "anchor": "e-66-0-substitution-pape-demba-diop",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Pape Demba Diop",
+      "detail": "On: Diogo Sousa"
+    },
+    {
+      "id": "67-0-substitution-amine-sbai",
+      "anchor": "e-67-0-substitution-amine-sbai",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine Sbaï",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "67-0-substitution-amine-el-ouazzani",
+      "anchor": "e-67-0-substitution-amine-el-ouazzani",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "detail": "On: Prosper Peter"
+    },
+    {
+      "id": "80-0-yellow_card-jeyland-mitchell",
+      "anchor": "e-80-0-yellow-card-jeyland-mitchell",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Jeyland Mitchell"
+    },
+    {
+      "id": "80-0-yellow_card-joaquin-martinez-gauna",
+      "anchor": "e-80-0-yellow-card-joaquin-martinez-gauna",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Joaquín Martínez Gauna"
+    },
+    {
+      "id": "84-0-substitution-martial-godo",
+      "anchor": "e-84-0-substitution-martial-godo",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Martial Godo",
+      "detail": "On: Jacobo Ortega"
+    },
+    {
+      "id": "87-0-substitution-gessime-yassine",
+      "anchor": "e-87-0-substitution-gessime-yassine",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Strasbourg",
+      "player": "Gessime Yassine",
+      "detail": "On: Samuel Amo-Ameyaw"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "4-2-3-1",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF",
+          "slug": "j-lefort"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 93,
+          "name": "H. Belkebla",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "MF",
+          "slug": "carlens-arcus"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF",
+          "slug": "a-sbai"
+        },
+        {
+          "number": 19,
+          "name": "A. El Ouazzani",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Mamadou Diallo",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "U. Simbakoli",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "L. Mouton",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Oumar Pona",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Strasbourg",
+      "team_slug": "strasbourg",
+      "formation": "4-2-3-1",
+      "coach": "Vítor Matos",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Jörgensen",
+          "position": "GK",
+          "slug": "f-jorgensen"
+        },
+        {
+          "number": 24,
+          "name": "L. Høgsberg",
+          "position": "DF",
+          "slug": "l-hogsberg"
+        },
+        {
+          "number": 4,
+          "name": "J. Mitchell",
+          "position": "DF",
+          "slug": "j-mitchell"
+        },
+        {
+          "number": 31,
+          "name": "Abdoul Karim Coulibaly",
+          "position": "DF",
+          "slug": "abdoul-karim-coulibaly"
+        },
+        {
+          "number": 15,
+          "name": "M. Del Blanco",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "S. El Mourabet",
+          "position": "MF",
+          "slug": "samir-el-mourabet"
+        },
+        {
+          "number": 21,
+          "name": "P. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Gessime Yassine",
+          "position": "MF",
+          "slug": "gessime-yassine"
+        },
+        {
+          "number": 10,
+          "name": "G. Reyna",
+          "position": "MF",
+          "slug": "giovanni-reyna"
+        },
+        {
+          "number": 20,
+          "name": "M. Godo",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "C. Harder",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "B. Brantlind",
+          "position": "MF",
+          "slug": "b-brantlind"
+        },
+        {
+          "number": 26,
+          "name": "O. Kellyman",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Diogo Sousa",
+          "position": "MF",
+          "slug": "diogo-sousa"
+        },
+        {
+          "number": 36,
+          "name": "Oso",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "S. Nanasi",
+          "position": "MF",
+          "slug": "sebastian-nanasi"
+        },
+        {
+          "number": 28,
+          "name": "Tyrese Noubissie",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ortega",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "S. Amo-Ameyaw",
+          "position": "FW",
+          "slug": "s-amo-ameyaw"
+        },
+        {
+          "number": 12,
+          "name": "M. Piekutowski",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 29,
+      "away": 71,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 2,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.53,
+      "away": 0.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 256,
+      "away": 631,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Anthony Lopes",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. El Ouazzani",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 67,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Camara",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Høgsberg",
+      "slug": "l-hogsberg",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Diop",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sbaï",
+      "slug": "a-sbai",
+      "number": 10,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 67,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. El Mourabet",
+      "slug": "samir-el-mourabet",
+      "number": 29,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Marius Louër",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 62,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Reyna",
+      "slug": "giovanni-reyna",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "J. Lefort",
+      "slug": "j-lefort",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Del Blanco",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "E. Biumla",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "C. Arcus",
+      "slug": "carlens-arcus",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Sousa",
+      "slug": "diogo-sousa",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 24,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Gessime Yassine",
+      "slug": "gessime-yassine",
+      "number": 80,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "Djibirin Harouna",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 23,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kalulu",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Belkebla",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Nanasi",
+      "slug": "sebastian-nanasi",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 24,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Mitchell",
+      "slug": "j-mitchell",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Belkhdim",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Oso",
+      "number": 36,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "F. Jörgensen",
+      "slug": "f-jorgensen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Peter",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 23,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Harder",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Amo-Ameyaw",
+      "slug": "s-amo-ameyaw",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 3,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ortega",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "B. van den Boomen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Abdoul Karim Coulibaly",
+      "slug": "abdoul-karim-coulibaly",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Godo",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "L. Rao-Lisoa",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Oumar Pona",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mouton",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "U. Simbakoli",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bermont",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Mamadou Diallo",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Piekutowski",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Brantlind",
+      "slug": "b-brantlind",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "O. Kellyman",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrese Noubissie",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

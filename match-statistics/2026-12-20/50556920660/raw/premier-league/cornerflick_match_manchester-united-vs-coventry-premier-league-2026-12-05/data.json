@@ -1,0 +1,957 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-coventry-premier-league-2026-12-05",
+    "url": "https://cornerflick.com/football/premier-league/matches/manchester-united-vs-coventry-premier-league-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:45+00:00",
+    "last_updated_at": "2026-12-08T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-coventry-premier-league-2026-12-05",
+    "slug": "manchester-united-vs-coventry-premier-league-2026-12-05",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-05T16:35:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Old Trafford",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andy Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "Coventry",
+      "slug": "coventry",
+      "code": "COV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/coventry"
+    }
+  },
+  "goals": [
+    {
+      "id": "8-0-goal-matheus-cunha",
+      "anchor": "e-8-0-goal-matheus-cunha",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-matheus-cunha",
+      "anchor": "e-10-0-goal-matheus-cunha",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-bruno-fernandes",
+      "anchor": "e-30-0-goal-bruno-fernandes",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "assist": "Diogo Dalot",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-penalty-jack-rudoni",
+      "anchor": "e-53-0-penalty-jack-rudoni",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Jack Rudoni",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-substitution-leny-yoro",
+      "anchor": "e-4-0-substitution-leny-yoro",
+      "minute": 4,
+      "clock": "4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Leny Yoro",
+      "detail": "On: Matthijs De Ligt"
+    },
+    {
+      "id": "8-0-goal-matheus-cunha",
+      "anchor": "e-8-0-goal-matheus-cunha",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "10-0-goal-matheus-cunha",
+      "anchor": "e-10-0-goal-matheus-cunha",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "assist": "Bruno Fernandes",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-goal-bruno-fernandes",
+      "anchor": "e-30-0-goal-bruno-fernandes",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bruno Fernandes",
+      "assist": "Diogo Dalot",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-yann-gboho",
+      "anchor": "e-45-0-substitution-yann-gboho",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Yann Gboho",
+      "detail": "On: Jay Dasilva"
+    },
+    {
+      "id": "45-0-substitution-luke-shaw",
+      "anchor": "e-45-0-substitution-luke-shaw",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Luke Shaw",
+      "detail": "On: Ayden Heaven"
+    },
+    {
+      "id": "53-0-penalty-jack-rudoni",
+      "anchor": "e-53-0-penalty-jack-rudoni",
+      "minute": 53,
+      "clock": "53'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Jack Rudoni",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-substitution-matt-grimes",
+      "anchor": "e-62-0-substitution-matt-grimes",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Matt Grimes",
+      "detail": "On: Gustavo Hamer"
+    },
+    {
+      "id": "62-0-substitution-milan-van-ewijk",
+      "anchor": "e-62-0-substitution-milan-van-ewijk",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Milan van Ewijk",
+      "detail": "On: Ephron Mason-Clark"
+    },
+    {
+      "id": "67-0-yellow_card-ethan-pinnock",
+      "anchor": "e-67-0-yellow-card-ethan-pinnock",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Ethan Pinnock"
+    },
+    {
+      "id": "69-0-substitution-matheus-cunha",
+      "anchor": "e-69-0-substitution-matheus-cunha",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "detail": "On: Patrick Dorgu"
+    },
+    {
+      "id": "76-0-substitution-harry-maguire",
+      "anchor": "e-76-0-substitution-harry-maguire",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Harry Maguire",
+      "detail": "On: Noussair Mazraoui"
+    },
+    {
+      "id": "76-0-substitution-bryan-mbeumo",
+      "anchor": "e-76-0-substitution-bryan-mbeumo",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Bryan Mbeumo",
+      "detail": "On: Joshua Zirkzee"
+    },
+    {
+      "id": "78-0-yellow_card-mauricio-roberto-pochettino-trossero",
+      "anchor": "e-78-0-yellow-card-mauricio-roberto-pochettino-trossero",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Mauricio Roberto Pochettino Trossero"
+    },
+    {
+      "id": "79-0-substitution-brandon-thomas-asante",
+      "anchor": "e-79-0-substitution-brandon-thomas-asante",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Brandon Thomas-Asante",
+      "detail": "On: Sidiki Cherif"
+    },
+    {
+      "id": "90-2-yellow_card-gustavo-hamer",
+      "anchor": "e-90-2-yellow-card-gustavo-hamer",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Coventry",
+      "player": "Gustavo Hamer"
+    },
+    {
+      "id": "90-5-yellow_card-patrick-dorgu",
+      "anchor": "e-90-5-yellow-card-patrick-dorgu",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Patrick Dorgu"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Pochettino",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 15,
+          "name": "L. Yoro",
+          "position": "DF",
+          "slug": "l-yoro"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "L. Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Y. Tielemans",
+          "position": "MF",
+          "slug": "youri-tielemans"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "FW",
+          "slug": "estevao"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "M. de Ligt",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 16,
+          "name": "A. Diallo",
+          "position": "FW",
+          "slug": "a-diallo"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 39,
+          "name": "T. Fletcher",
+          "position": "MF",
+          "slug": "t-fletcher"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Coventry",
+      "team_slug": "coventry",
+      "formation": "4-2-3-1",
+      "coach": "F. Lampard",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "C. Rushworth",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. van Ewijk",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Thomas",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "E. Pinnock",
+          "position": "DF",
+          "slug": "e-pinnock"
+        },
+        {
+          "number": 12,
+          "name": "S. Mfuni",
+          "position": "DF",
+          "slug": "s-mfuni"
+        },
+        {
+          "number": 6,
+          "name": "M. Grimes",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "V. Torp",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Sakamoto",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Rudoni",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Y. Gboho",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "B. Thomas-Asante",
+          "position": "FW",
+          "slug": "brandon-thomas-asante"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "S. Cherif",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Dasilva",
+          "position": "DF",
+          "slug": "j-dasilva"
+        },
+        {
+          "number": 38,
+          "name": "G. Hamer",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "J. Latibeaudiere",
+          "position": "DF",
+          "slug": "j-latibeaudiere"
+        },
+        {
+          "number": 10,
+          "name": "E. Mason-Clark",
+          "position": "MF",
+          "slug": "e-mason-clark"
+        },
+        {
+          "number": 16,
+          "name": "F. Onyeka",
+          "position": "MF",
+          "slug": "f-onyeka"
+        },
+        {
+          "number": 9,
+          "name": "E. Simms",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "D. Bentley",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "L. Tchaouna",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 24,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.25,
+      "away": 1.26,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 528,
+      "away": 381,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Bruno Fernandes",
+      "slug": "bruno-fernandes",
+      "number": 8,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Matheus Cunha",
+      "slug": "estevao",
+      "number": 10,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 69,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lammens",
+      "slug": "senne-lammens",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Dalot",
+      "slug": "diogo-dalot",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "H. Maguire",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Andrey Santos",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Ligt",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Tielemans",
+      "slug": "youri-tielemans",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Dorgu",
+      "slug": "p-dorgu",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "J. Zirkzee",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mazraoui",
+      "slug": "noussair-mazraoui",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "A. Heaven",
+      "slug": "a-heaven",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mount",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Sakamoto",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Yoro",
+      "slug": "l-yoro",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "C. Rushworth",
+      "number": 19,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Thomas",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Shaw",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "B. Mbeumo",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "S. Cherif",
+      "number": 49,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mfuni",
+      "slug": "s-mfuni",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Grimes",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "B. Thomas-Asante",
+      "slug": "brandon-thomas-asante",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "V. Torp",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dasilva",
+      "slug": "j-dasilva",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. van Ewijk",
+      "number": 27,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "J. Rudoni",
+      "number": 5,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "E. Mason-Clark",
+      "slug": "e-mason-clark",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "E. Pinnock",
+      "slug": "e-pinnock",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Hamer",
+      "number": 38,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Gboho",
+      "number": 34,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lacey",
+      "number": 31,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fletcher",
+      "slug": "t-fletcher",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Darlow",
+      "slug": "k-darlow",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Diallo",
+      "slug": "a-diallo",
+      "number": 16,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Tchaouna",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bentley",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Latibeaudiere",
+      "slug": "j-latibeaudiere",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Onyeka",
+      "slug": "f-onyeka",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Simms",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

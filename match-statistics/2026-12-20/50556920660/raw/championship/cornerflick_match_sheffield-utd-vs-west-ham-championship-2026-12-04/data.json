@@ -1,0 +1,905 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sheffield-utd-vs-west-ham-championship-2026-12-04",
+    "url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-west-ham-championship-2026-12-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:09+00:00",
+    "last_updated_at": "2026-12-07T23:01:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sheffield-utd-vs-west-ham-championship-2026-12-04",
+    "slug": "sheffield-utd-vs-west-ham-championship-2026-12-04",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 19",
+    "matchday": 19,
+    "kickoff_at": "2026-12-04T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Bramall Lane",
+      "city": "Sheffield"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sam Allison"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    },
+    "away": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    }
+  },
+  "goals": [
+    {
+      "id": "12-0-goal-patrick-bamford",
+      "anchor": "e-12-0-goal-patrick-bamford",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Patrick Bamford",
+      "assist": "Ben Brereton",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-tomas-soucek",
+      "anchor": "e-55-0-goal-tomas-soucek",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Tomáš Souček",
+      "assist": "Arne Engels",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-goal-patrick-bamford",
+      "anchor": "e-12-0-goal-patrick-bamford",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Patrick Bamford",
+      "assist": "Ben Brereton",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-yellow_card-arne-engels",
+      "anchor": "e-45-2-yellow-card-arne-engels",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Arne Engels"
+    },
+    {
+      "id": "55-0-goal-tomas-soucek",
+      "anchor": "e-55-0-goal-tomas-soucek",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Tomáš Souček",
+      "assist": "Arne Engels",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-mohamadou-kante",
+      "anchor": "e-57-0-substitution-mohamadou-kante",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Mohamadou Kante",
+      "detail": "On: Divine Mukasa"
+    },
+    {
+      "id": "57-0-substitution-edvin-austbo",
+      "anchor": "e-57-0-substitution-edvin-austbo",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Edvin Austbö",
+      "detail": "On: Manor Solomon"
+    },
+    {
+      "id": "59-0-yellow_card-konstantinos-mavropanos",
+      "anchor": "e-59-0-yellow-card-konstantinos-mavropanos",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos"
+    },
+    {
+      "id": "64-0-substitution-sam-mccallum",
+      "anchor": "e-64-0-substitution-sam-mccallum",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Sam McCallum",
+      "detail": "On: Thomas Cannon"
+    },
+    {
+      "id": "64-0-substitution-joel-piroe",
+      "anchor": "e-64-0-substitution-joel-piroe",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Joel Piroe",
+      "detail": "On: Taty Castellanos"
+    },
+    {
+      "id": "68-0-yellow_card-kalvin-phillips",
+      "anchor": "e-68-0-yellow-card-kalvin-phillips",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Kalvin Phillips"
+    },
+    {
+      "id": "70-0-yellow_card-pablo-felipe-pereira-de-jesus",
+      "anchor": "e-70-0-yellow-card-pablo-felipe-pereira-de-jesus",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Pablo Felipe Pereira de Jesus"
+    },
+    {
+      "id": "70-0-red_card-japhet-tanganga",
+      "anchor": "e-70-0-red-card-japhet-tanganga",
+      "minute": 70,
+      "clock": "70'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Japhet Tanganga"
+    },
+    {
+      "id": "78-0-substitution-patrick-bamford",
+      "anchor": "e-78-0-substitution-patrick-bamford",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Patrick Bamford",
+      "detail": "On: Mark McGuinness"
+    },
+    {
+      "id": "78-0-substitution-liam-kitching",
+      "anchor": "e-78-0-substitution-liam-kitching",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Liam Kitching",
+      "detail": "On: Jaïro Riedewald"
+    },
+    {
+      "id": "81-0-yellow_card-oliver-arblaster",
+      "anchor": "e-81-0-yellow-card-oliver-arblaster",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster"
+    },
+    {
+      "id": "82-0-yellow_card-manor-solomon",
+      "anchor": "e-82-0-yellow-card-manor-solomon",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Ham",
+      "player": "Manor Solomon"
+    },
+    {
+      "id": "88-0-substitution-ben-brereton",
+      "anchor": "e-88-0-substitution-ben-brereton",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Ben Brereton",
+      "detail": "On: Rhys Norrington-Davies"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "DF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Kitching",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "MF",
+          "slug": "b-brereton"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "H. Burrows",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        },
+        {
+          "number": 45,
+          "name": "P. Bamford",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 36,
+          "name": "H. McGlinchey",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "L. Sidibe",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-2-3-1",
+      "coach": "S. Parker",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 27,
+          "name": "S. Magassa",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. Souček",
+          "position": "MF",
+          "slug": "t-soucek"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "MF",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "F. Herrick",
+          "position": "GK",
+          "slug": "f-herrick"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 63,
+          "name": "Ezra Mayers",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "FW",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 34,
+          "name": "J. Veltman",
+          "position": "DF"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        },
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 34,
+      "away": 66,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 6,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.97,
+      "away": 0.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 288,
+      "away": 547,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "P. Bamford",
+      "number": 45,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Souček",
+      "slug": "t-soucek",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Engels",
+      "number": 7,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Magassa",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Scarles",
+      "slug": "o-scarles",
+      "number": 30,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Morato",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Brereton",
+      "slug": "b-brereton",
+      "number": 22,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mukasa",
+      "slug": "d-mukasa",
+      "number": 14,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "E. Austbö",
+      "slug": "e-austbo",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "K. Mavropanos",
+      "slug": "k-mavropanos",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Phillips",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. Castellanos",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "M. Solomon",
+      "slug": "m-solomon",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "T. Cannon",
+      "slug": "t-cannon",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "O. Arblaster",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Burrows",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kitching",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "M. McGuinness",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hermansen",
+      "slug": "m-hermansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cooper",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ayew",
+      "slug": "jordan-ayew",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Choudhury",
+      "slug": "h-choudhury",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kanté",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. McCallum",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "J. Piroe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "R. Norrington-Davies",
+      "slug": "r-norrington-davies",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "J. Riedewald",
+      "number": 44,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tanganga",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "J. Baptiste",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Campbell",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Davies",
+      "number": 17,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. McGlinchey",
+      "number": 36,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Sidibe",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Golambeckis",
+      "slug": "a-golambeckis",
+      "number": 58,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Herrick",
+      "slug": "f-herrick",
+      "number": 49,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kilman",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ezra Mayers",
+      "number": 63,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Orford",
+      "slug": "l-orford",
+      "number": 61,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Veltman",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,900 @@
+{
+  "meta": {
+    "id": "cornerflick:match:derby-vs-lincoln-championship-2026-12-19",
+    "url": "https://cornerflick.com/football/championship/matches/derby-vs-lincoln-championship-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:02:12+00:00",
+    "last_updated_at": "2026-12-20T00:01:12+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:derby-vs-lincoln-championship-2026-12-19",
+    "slug": "derby-vs-lincoln-championship-2026-12-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 22",
+    "matchday": 22,
+    "kickoff_at": "2026-12-19T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Pride Park Stadium",
+      "city": "Derby"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Steve Martin"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/derby"
+    },
+    "away": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    }
+  },
+  "goals": [
+    {
+      "id": "64-0-goal-reeco-hackett-fairchild",
+      "anchor": "e-64-0-goal-reeco-hackett-fairchild",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-goal-lars-jorgen-salvesen",
+      "anchor": "e-90-1-goal-lars-jorgen-salvesen",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Lars-Jørgen Salvesen",
+      "assist": "Corey Blackett-Taylor",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-yellow_card-bobby-clark",
+      "anchor": "e-20-0-yellow-card-bobby-clark",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark"
+    },
+    {
+      "id": "24-0-yellow_card-oscar-fraulo",
+      "anchor": "e-24-0-yellow-card-oscar-fraulo",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Oscar Fraulo"
+    },
+    {
+      "id": "31-0-yellow_card-ivan-varfolomeev",
+      "anchor": "e-31-0-yellow-card-ivan-varfolomeev",
+      "minute": 31,
+      "clock": "31'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ivan Varfolomeev"
+    },
+    {
+      "id": "45-1-substitution-matthew-clarke",
+      "anchor": "e-45-1-substitution-matthew-clarke",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Matthew Clarke",
+      "detail": "On: Jack Robinson"
+    },
+    {
+      "id": "54-0-yellow_card-tom-bayliss",
+      "anchor": "e-54-0-yellow-card-tom-bayliss",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Tom Bayliss"
+    },
+    {
+      "id": "58-0-substitution-tom-bayliss",
+      "anchor": "e-58-0-substitution-tom-bayliss",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Tom Bayliss",
+      "detail": "On: Dom Jefferies"
+    },
+    {
+      "id": "60-0-substitution-carlton-morris",
+      "anchor": "e-60-0-substitution-carlton-morris",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Carlton Morris",
+      "detail": "On: Lars-Jørgen Salvesen"
+    },
+    {
+      "id": "64-0-goal-reeco-hackett-fairchild",
+      "anchor": "e-64-0-goal-reeco-hackett-fairchild",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-reeco-hackett-fairchild",
+      "anchor": "e-71-0-substitution-reeco-hackett-fairchild",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "detail": "On: Robert Nicholas Street"
+    },
+    {
+      "id": "81-0-substitution-ivan-varfolomeev",
+      "anchor": "e-81-0-substitution-ivan-varfolomeev",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ivan Varfolomeev",
+      "detail": "On: Joshua Honohan"
+    },
+    {
+      "id": "81-0-substitution-f-draper",
+      "anchor": "e-81-0-substitution-f-draper",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "F. Draper",
+      "detail": "On: Callum Elder"
+    },
+    {
+      "id": "82-0-substitution-alex-mowatt",
+      "anchor": "e-82-0-substitution-alex-mowatt",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Alex Mowatt",
+      "detail": "On: Corey Blackett-Taylor"
+    },
+    {
+      "id": "82-0-substitution-dion-sanderson",
+      "anchor": "e-82-0-substitution-dion-sanderson",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Dion Sanderson",
+      "detail": "On: Rhian Brewster"
+    },
+    {
+      "id": "90-1-goal-lars-jorgen-salvesen",
+      "anchor": "e-90-1-goal-lars-jorgen-salvesen",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Lars-Jørgen Salvesen",
+      "assist": "Corey Blackett-Taylor",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-ryan-hedges",
+      "anchor": "e-90-3-yellow-card-ryan-hedges",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Ryan Hedges"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Derby",
+      "team_slug": "derby",
+      "formation": "5-3-2",
+      "coach": "J. Eustace",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Widell Zetterström",
+          "position": "GK",
+          "slug": "jacob-widell-zetterstrom"
+        },
+        {
+          "number": 23,
+          "name": "J. Ward",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "D. Sanderson",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "S. Duffy",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Clarke",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "R. Hedges",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "O. Fraulo",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mowatt",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Clark",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Szmodics",
+          "position": "FW",
+          "slug": "s-szmodics"
+        },
+        {
+          "number": 9,
+          "name": "C. Morris",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "J. Vickers",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "L. Salvesen",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "J. Robinson",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Johnston",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "E. Cashin",
+          "position": "DF",
+          "slug": "e-cashin"
+        },
+        {
+          "number": 10,
+          "name": "R. Brewster",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "C. Blackett-Taylor",
+          "position": "FW"
+        },
+        {
+          "number": 48,
+          "name": "Oliver Lukic",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "C. Smith",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "3-4-2-1",
+      "coach": "A. Sheehan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Hamer",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "J. Honohan",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Melia",
+          "position": "FW",
+          "slug": "m-melia"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.16,
+      "away": 0.95,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 417,
+      "away": 308,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Salvesen",
+      "number": 15,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 30,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Duffy",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Robinson",
+      "number": 14,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sanderson",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "C. Blackett-Taylor",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 8,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 9,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hedges",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Clarke",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mowatt",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "R. Street",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Honohan",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 9,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "B. Clark",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Brewster",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 32,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ward",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Hamer",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Widell Zetterström",
+      "slug": "jacob-widell-zetterstrom",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. House",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Szmodics",
+      "slug": "s-szmodics",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Fraulo",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Morris",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Draper",
+      "number": 34,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vickers",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Johnston",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "E. Cashin",
+      "slug": "e-cashin",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Oliver Lukic",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "C. Smith",
+      "number": 41,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Melia",
+      "slug": "m-melia",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

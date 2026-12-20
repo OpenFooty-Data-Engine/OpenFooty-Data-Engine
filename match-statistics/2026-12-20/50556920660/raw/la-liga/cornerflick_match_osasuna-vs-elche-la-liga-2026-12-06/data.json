@@ -1,0 +1,951 @@
+{
+  "meta": {
+    "id": "cornerflick:match:osasuna-vs-elche-la-liga-2026-12-06",
+    "url": "https://cornerflick.com/football/la-liga/matches/osasuna-vs-elche-la-liga-2026-12-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:19:09+00:00",
+    "last_updated_at": "2026-12-09T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:osasuna-vs-elche-la-liga-2026-12-06",
+    "slug": "osasuna-vs-elche-la-liga-2026-12-06",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-06T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Estadio El Sadar",
+      "city": "Pamplona"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Mateo Busquets Ferrer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Osasuna",
+      "slug": "osasuna",
+      "code": "OSA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/osasuna"
+    },
+    "away": {
+      "name": "Elche",
+      "slug": "elche",
+      "code": "ELC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/elche"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-aimar-oroz",
+      "anchor": "e-3-0-goal-aimar-oroz",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Aimar Oroz",
+      "assist": "Raul Moro",
+      "credited_side": "home"
+    },
+    {
+      "id": "50-0-penalty-ante-budimir",
+      "anchor": "e-50-0-penalty-ante-budimir",
+      "minute": 50,
+      "clock": "50'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Ante Budimir",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-aimar-oroz",
+      "anchor": "e-3-0-goal-aimar-oroz",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Aimar Oroz",
+      "assist": "Raul Moro",
+      "credited_side": "home"
+    },
+    {
+      "id": "5-0-var-aimar-oroz",
+      "anchor": "e-5-0-var-aimar-oroz",
+      "minute": 5,
+      "clock": "5'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Aimar Oroz",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "20-0-yellow_card-javier-morcillo-rodrigalvarez",
+      "anchor": "e-20-0-yellow-card-javier-morcillo-rodrigalvarez",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Javier Morcillo Rodrigálvarez"
+    },
+    {
+      "id": "33-0-yellow_card-lucas-torro",
+      "anchor": "e-33-0-yellow-card-lucas-torro",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Lucas Torró"
+    },
+    {
+      "id": "45-0-substitution-lucas-torro",
+      "anchor": "e-45-0-substitution-lucas-torro",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Lucas Torró",
+      "detail": "On: Iker Muñoz Cameros"
+    },
+    {
+      "id": "48-0-var-raul-moro",
+      "anchor": "e-48-0-var-raul-moro",
+      "minute": 48,
+      "clock": "48'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Raul Moro",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "50-0-penalty-ante-budimir",
+      "anchor": "e-50-0-penalty-ante-budimir",
+      "minute": 50,
+      "clock": "50'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Ante Budimir",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-javier-morcillo-rodrigalvarez",
+      "anchor": "e-59-0-substitution-javier-morcillo-rodrigalvarez",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Javier Morcillo Rodrigálvarez",
+      "detail": "On: Thomas Lemar"
+    },
+    {
+      "id": "59-0-substitution-lucas-cepeda",
+      "anchor": "e-59-0-substitution-lucas-cepeda",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Lucas Cepeda",
+      "detail": "On: Grady Diangana"
+    },
+    {
+      "id": "73-0-substitution-ruben-garcia",
+      "anchor": "e-73-0-substitution-ruben-garcia",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Rubén García",
+      "detail": "On: Romain Del Castillo"
+    },
+    {
+      "id": "73-0-substitution-martim-neto",
+      "anchor": "e-73-0-substitution-martim-neto",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Martim Neto",
+      "detail": "On: Ezequiel Ponce"
+    },
+    {
+      "id": "73-0-substitution-ante-budimir",
+      "anchor": "e-73-0-substitution-ante-budimir",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Ante Budimir",
+      "detail": "On: Raul García"
+    },
+    {
+      "id": "80-0-substitution-raul-moro",
+      "anchor": "e-80-0-substitution-raul-moro",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Raul Moro",
+      "detail": "On: Enrique Barja Alfonso"
+    },
+    {
+      "id": "83-0-substitution-gonzalo-villar",
+      "anchor": "e-83-0-substitution-gonzalo-villar",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Gonzalo Villar",
+      "detail": "On: Marc Aguado"
+    },
+    {
+      "id": "83-0-substitution-federico-redondo-solari",
+      "anchor": "e-83-0-substitution-federico-redondo-solari",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Elche",
+      "player": "Federico Redondo Solari",
+      "detail": "On: José Antonio Ferrández Pomares"
+    },
+    {
+      "id": "86-0-substitution-aimar-oroz",
+      "anchor": "e-86-0-substitution-aimar-oroz",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Osasuna",
+      "player": "Aimar Oroz",
+      "detail": "On: Asier Osambela"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Osasuna",
+      "team_slug": "osasuna",
+      "formation": "4-2-3-1",
+      "coach": "Arrasate",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Sergio Herrera",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "V. Rosier",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Catena",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "F. Boyomo",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Diego Rico",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Moncayola",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Lucas Torró",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Rubén García",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Aimar Oroz",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Raul Moro",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Budimir",
+          "position": "FW",
+          "slug": "ante-budimir"
+        }
+      ],
+      "bench": [
+        {
+          "number": 5,
+          "name": "Jorge Herrando",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "U. Santos",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Mauro Echegoyen",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Jonathan Dubasin",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "R. Del Castillo",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Kike Barja",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Íñigo Arguibide",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "Rafa Fernández",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "Raúl García",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Iker Muñoz",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Asier Osambela",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Elche",
+      "team_slug": "elche",
+      "formation": "4-3-3",
+      "coach": "M. Anselmi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Dituro",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Buba Sangaré",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Redondo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Chust",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Revivo",
+          "position": "DF",
+          "slug": "r-revivo"
+        },
+        {
+          "number": 12,
+          "name": "Gonzalo Villar",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "J. Morcillo",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Martim Neto",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Cepeda",
+          "position": "FW",
+          "slug": "l-cepeda"
+        },
+        {
+          "number": 14,
+          "name": "Fer Niño",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Germán Valera",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "Matia Barzic Gutiérrez",
+          "position": "DF",
+          "slug": "matia-barzic-gutierrez"
+        },
+        {
+          "number": 8,
+          "name": "Marc Aguado",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Bigas",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "G. Diangana",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Ali Houary",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Alejandro Iturbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Josan",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Lemar",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "K. Lomónaco",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Osorio",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Ponce",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Juan Piera",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 29,
+      "away": 71,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.82,
+      "away": 1.41,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 241,
+      "away": 619,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Aimar Oroz",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Sergio Herrera",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Catena",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Raul Moro",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 80,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Budimir",
+      "slug": "ante-budimir",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 73,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Iker Muñoz",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "F. Boyomo",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Rosier",
+      "number": 19,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Moncayola",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Rico",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Martim Neto",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "Asier Osambela",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "Kike Barja",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Germán Valera",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Del Castillo",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "Víctor Chust",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Lemar",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "Raúl García",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Torró",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Gonzalo Villar",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "G. Diangana",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "Rubén García",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "Buba Sangaré",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Cepeda",
+      "slug": "l-cepeda",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "Fer Niño",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Morcillo",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dituro",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Redondo",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Josan",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "R. Revivo",
+      "slug": "r-revivo",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Marc Aguado",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "E. Ponce",
+      "number": 9,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "U. Santos",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rafa Fernández",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jorge Herrando",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mauro Echegoyen",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jonathan Dubasin",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Íñigo Arguibide",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Matia Barzic Gutiérrez",
+      "slug": "matia-barzic-gutierrez",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Bigas",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ali Houary",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alejandro Iturbe",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lomónaco",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Osorio",
+      "number": 24,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Juan Piera",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-betis-vs-racing-santander-la-liga-2026-12-12",
+    "url": "https://cornerflick.com/football/la-liga/matches/real-betis-vs-racing-santander-la-liga-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:51:27+00:00",
+    "last_updated_at": "2026-12-15T23:00:04+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-betis-vs-racing-santander-la-liga-2026-12-12",
+    "slug": "real-betis-vs-racing-santander-la-liga-2026-12-12",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-12-12T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio de la Cartuja",
+      "city": "Seville"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Miguel Angel Ortiz Arias"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    },
+    "away": {
+      "name": "Racing Santander",
+      "slug": "racing-santander",
+      "code": "RAC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/racing-santander"
+    }
+  },
+  "goals": [
+    {
+      "id": "30-0-goal-yassir-zabiri",
+      "anchor": "e-30-0-goal-yassir-zabiri",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "assist": "Iñigo Vicente",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-goal-isco",
+      "anchor": "e-66-0-goal-isco",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "assist": "Aitor Ruibal",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-facundo-gonzalez",
+      "anchor": "e-18-0-yellow-card-facundo-gonzalez",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Facundo González"
+    },
+    {
+      "id": "30-0-goal-yassir-zabiri",
+      "anchor": "e-30-0-goal-yassir-zabiri",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "assist": "Iñigo Vicente",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-angel-ortiz",
+      "anchor": "e-60-0-substitution-angel-ortiz",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Ángel Ortiz",
+      "detail": "On: Héctor Bellerín"
+    },
+    {
+      "id": "60-0-substitution-rodrigo-riquelme",
+      "anchor": "e-60-0-substitution-rodrigo-riquelme",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme",
+      "detail": "On: Aitor Ruibal"
+    },
+    {
+      "id": "66-0-goal-isco",
+      "anchor": "e-66-0-goal-isco",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Isco",
+      "assist": "Aitor Ruibal",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-sergio-canales",
+      "anchor": "e-78-0-substitution-sergio-canales",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Sergio Canales",
+      "detail": "On: Iván Martín"
+    },
+    {
+      "id": "79-0-substitution-nelson-deossa",
+      "anchor": "e-79-0-substitution-nelson-deossa",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Nelson Deossa",
+      "detail": "On: Álvaro Fidalgo"
+    },
+    {
+      "id": "79-0-substitution-cucho-hernandez",
+      "anchor": "e-79-0-substitution-cucho-hernandez",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Betis",
+      "player": "Cucho Hernández",
+      "detail": "On: Troy Parrott"
+    },
+    {
+      "id": "87-0-substitution-iker-luque",
+      "anchor": "e-87-0-substitution-iker-luque",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Iker Luque",
+      "detail": "On: Hugo Pérez Sañudo"
+    },
+    {
+      "id": "87-0-substitution-facundo-gonzalez",
+      "anchor": "e-87-0-substitution-facundo-gonzalez",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Facundo González",
+      "detail": "On: Jeanuël Belocian"
+    },
+    {
+      "id": "90-2-substitution-inigo-vicente",
+      "anchor": "e-90-2-substitution-inigo-vicente",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Iñigo Vicente",
+      "detail": "On: Íñigo Sáinz-Maza"
+    },
+    {
+      "id": "90-2-substitution-yassir-zabiri",
+      "anchor": "e-90-2-substitution-yassir-zabiri",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Racing Santander",
+      "player": "Yassir Zabiri",
+      "detail": "On: Asier Villalibre"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 9,
+          "name": "C. Hernández",
+          "position": "FW",
+          "slug": "cucho-hernandez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "Aitor Ruibal",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 13,
+          "name": "Diego Conde",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "F. Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF",
+          "slug": "junior-firpo"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK",
+          "slug": "manu-gonzalez"
+        },
+        {
+          "number": 14,
+          "name": "Iker Losada",
+          "position": "FW",
+          "slug": "iker-losada"
+        },
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW",
+          "slug": "j-a-morante"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        }
+      ]
+    },
+    "away": {
+      "team": "Racing Santander",
+      "team_slug": "racing-santander",
+      "formation": "4-2-3-1",
+      "coach": "José Alberto López",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Julen Agirrezabala",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Jorge Salinas",
+          "position": "DF",
+          "slug": "jorge-salinas"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Felipe",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Facundo González",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Aarón Martín",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "M. Prati",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "André Almeida",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Iker Luque",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Sergio Canales",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Iñigo Vicente",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "M. Zabiri",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 24,
+          "name": "J. Belocian",
+          "position": "DF",
+          "slug": "j-belocian"
+        },
+        {
+          "number": 33,
+          "name": "J. Castellanos",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "S. Eriksson",
+          "position": "GK",
+          "slug": "s-eriksson"
+        },
+        {
+          "number": 7,
+          "name": "G. Guliashvili",
+          "position": "FW",
+          "slug": "g-guliashvili"
+        },
+        {
+          "number": 4,
+          "name": "Manu Hernando",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Iván Martín",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "H. Perez",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Íñigo Sainz-Maza",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Asier Villalibre",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Juan Carlos Arana",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.91,
+      "away": 1.45,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 659,
+      "away": 468,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Isco",
+      "number": 22,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Zabiri",
+      "number": 21,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 92,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Iñigo Vicente",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 92,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Riquelme",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "Fran García",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Bartra",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Deossa",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Julen Agirrezabala",
+      "number": 13,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Aitor Ruibal",
+      "number": 24,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 30,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Iker Luque",
+      "number": 19,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "Ángel Ortiz",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Roca",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Sergio Canales",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Llorente",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Vallés",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "André Almeida",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Perez",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 3,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Aarón Martín",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Parrott",
+      "slug": "t-parrott",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ezzalzouli",
+      "slug": "abde-ezzalzouli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Belocian",
+      "slug": "j-belocian",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 3,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Iván Martín",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Felipe",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Hernández",
+      "slug": "cucho-hernandez",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Héctor Bellerín",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 30,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Álvaro Fidalgo",
+      "slug": "alvaro-fidalgo",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Jorge Salinas",
+      "slug": "jorge-salinas",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Facundo González",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "M. Prati",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. A. Morante",
+      "slug": "j-a-morante",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Iker Losada",
+      "slug": "iker-losada",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Manu González",
+      "slug": "manu-gonzalez",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Junior Firpo",
+      "slug": "junior-firpo",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bernal",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Conde",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Juan Carlos Arana",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Castellanos",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Eriksson",
+      "slug": "s-eriksson",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Guliashvili",
+      "slug": "g-guliashvili",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Manu Hernando",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Íñigo Sainz-Maza",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Asier Villalibre",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

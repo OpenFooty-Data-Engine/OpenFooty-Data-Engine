@@ -1,0 +1,925 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lincoln-vs-norwich-championship-2026-12-13",
+    "url": "https://cornerflick.com/football/championship/matches/lincoln-vs-norwich-championship-2026-12-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:02:40+00:00",
+    "last_updated_at": "2026-12-16T23:00:55+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lincoln-vs-norwich-championship-2026-12-13",
+    "slug": "lincoln-vs-norwich-championship-2026-12-13",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 21",
+    "matchday": 21,
+    "kickoff_at": "2026-12-13T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Sincil Bank",
+      "city": "Lincoln"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Lewis Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    },
+    "away": {
+      "name": "Norwich",
+      "slug": "norwich",
+      "code": "NOR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/norwich"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-mathias-kvistgaarden",
+      "anchor": "e-5-0-goal-mathias-kvistgaarden",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "assist": "Jacob Wright",
+      "credited_side": "away"
+    },
+    {
+      "id": "10-0-goal-f-draper",
+      "anchor": "e-10-0-goal-f-draper",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "F. Draper",
+      "assist": "Adam Reach",
+      "credited_side": "home"
+    },
+    {
+      "id": "37-0-goal-reeco-hackett-fairchild",
+      "anchor": "e-37-0-goal-reeco-hackett-fairchild",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-anthony-musaba",
+      "anchor": "e-64-0-goal-anthony-musaba",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Anthony Musaba",
+      "assist": "Mathias Kvistgaarden",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-mathias-kvistgaarden",
+      "anchor": "e-5-0-goal-mathias-kvistgaarden",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "assist": "Jacob Wright",
+      "credited_side": "away"
+    },
+    {
+      "id": "10-0-goal-f-draper",
+      "anchor": "e-10-0-goal-f-draper",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "F. Draper",
+      "assist": "Adam Reach",
+      "credited_side": "home"
+    },
+    {
+      "id": "37-0-goal-reeco-hackett-fairchild",
+      "anchor": "e-37-0-goal-reeco-hackett-fairchild",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-f-draper",
+      "anchor": "e-61-0-substitution-f-draper",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "F. Draper",
+      "detail": "On: Robert Nicholas Street"
+    },
+    {
+      "id": "64-0-goal-anthony-musaba",
+      "anchor": "e-64-0-goal-anthony-musaba",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Anthony Musaba",
+      "assist": "Mathias Kvistgaarden",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-substitution-andre-brooks",
+      "anchor": "e-65-0-substitution-andre-brooks",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Andre Brooks",
+      "detail": "On: Paris Maghoma"
+    },
+    {
+      "id": "68-0-substitution-ivan-varfolomeev",
+      "anchor": "e-68-0-substitution-ivan-varfolomeev",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Ivan Varfolomeev",
+      "detail": "On: Yunus Konak"
+    },
+    {
+      "id": "68-0-substitution-tom-bayliss",
+      "anchor": "e-68-0-substitution-tom-bayliss",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Tom Bayliss",
+      "detail": "On: Chiedozie Ogbene"
+    },
+    {
+      "id": "79-0-yellow_card-reeco-hackett-fairchild",
+      "anchor": "e-79-0-yellow-card-reeco-hackett-fairchild",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild"
+    },
+    {
+      "id": "80-0-substitution-reeco-hackett-fairchild",
+      "anchor": "e-80-0-substitution-reeco-hackett-fairchild",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lincoln",
+      "player": "Reeco Hackett-Fairchild",
+      "detail": "On: Mikkel Ladefoged"
+    },
+    {
+      "id": "84-0-yellow_card-jack-stacey",
+      "anchor": "e-84-0-yellow-card-jack-stacey",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Jack Stacey"
+    },
+    {
+      "id": "84-0-substitution-mathias-kvistgaarden",
+      "anchor": "e-84-0-substitution-mathias-kvistgaarden",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "detail": "On: J. Makama"
+    },
+    {
+      "id": "85-0-substitution-jacob-wright",
+      "anchor": "e-85-0-substitution-jacob-wright",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Jacob Wright",
+      "detail": "On: Anis Ben Slimane"
+    },
+    {
+      "id": "90-5-substitution-anis-ben-slimane",
+      "anchor": "e-90-5-substitution-anis-ben-slimane",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Norwich",
+      "player": "Anis Ben Slimane",
+      "detail": "On: Ante Crnac"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "4-2-3-1",
+      "coach": "A. Sheehan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Hamer",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "J. Honohan",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Norwich",
+      "team_slug": "norwich",
+      "formation": "4-2-3-1",
+      "coach": "P. Clement",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "D. Grimshaw",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "J. Stacey",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "H. Darling",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Córdoba",
+          "position": "DF",
+          "slug": "jose-cordoba"
+        },
+        {
+          "number": 14,
+          "name": "B. Chrisene",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "K. McLean",
+          "position": "MF",
+          "slug": "kenny-mclean"
+        },
+        {
+          "number": 26,
+          "name": "S. Field",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Brooks",
+          "position": "MF",
+          "slug": "a-brooks"
+        },
+        {
+          "number": 16,
+          "name": "Jacob Wright",
+          "position": "MF",
+          "slug": "jacob-wright"
+        },
+        {
+          "number": 49,
+          "name": "A. Musaba",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Kvistgaarden",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "A. Ben Slimane",
+          "position": "MF",
+          "slug": "anis-slimane"
+        },
+        {
+          "number": 22,
+          "name": "M. Topić",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "D. Yongwa",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Makama",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "P. Maghoma",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "V. Kovačević",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "K. Fisher",
+          "position": "DF",
+          "slug": "k-fisher"
+        },
+        {
+          "number": 17,
+          "name": "A. Crnac",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Bruno Alves",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.96,
+      "away": 1.11,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 298,
+      "away": 508,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Kvistgaarden",
+      "number": 30,
+      "position": "FW",
+      "rating": 8.7,
+      "minutes": 84,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Draper",
+      "number": 34,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Jacob Wright",
+      "slug": "jacob-wright",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 85,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Darling",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Musaba",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. Chrisene",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Makama",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 22,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Brooks",
+      "slug": "a-brooks",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "K. McLean",
+      "slug": "kenny-mclean",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Street",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 29,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Field",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. House",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Córdoba",
+      "slug": "jose-cordoba",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stacey",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 22,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "P. Maghoma",
+      "number": 25,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 25,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ben Slimane",
+      "slug": "anis-slimane",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "T. Hamer",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Grimshaw",
+      "number": 32,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Honohan",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Towler",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Bruno Alves",
+      "number": 28,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Crnac",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Fisher",
+      "slug": "k-fisher",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "V. Kovačević",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Topić",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Yongwa",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

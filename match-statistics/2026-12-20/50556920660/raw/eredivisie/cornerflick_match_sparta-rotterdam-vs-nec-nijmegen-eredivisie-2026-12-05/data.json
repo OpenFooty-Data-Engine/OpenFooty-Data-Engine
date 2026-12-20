@@ -1,0 +1,938 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sparta-rotterdam-vs-nec-nijmegen-eredivisie-2026-12-05",
+    "url": "https://cornerflick.com/football/eredivisie/matches/sparta-rotterdam-vs-nec-nijmegen-eredivisie-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:37+00:00",
+    "last_updated_at": "2026-12-08T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sparta-rotterdam-vs-nec-nijmegen-eredivisie-2026-12-05",
+    "slug": "sparta-rotterdam-vs-nec-nijmegen-eredivisie-2026-12-05",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-05T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 3
+    },
+    "venue": {
+      "name": "Sparta Stadium Het Kasteel",
+      "city": "Rotterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jannick van der Laan"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sparta Rotterdam",
+      "slug": "sparta-rotterdam",
+      "code": "SPA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sparta-rotterdam"
+    },
+    "away": {
+      "name": "NEC Nijmegen",
+      "slug": "nec-nijmegen",
+      "code": "NEC",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/nec-nijmegen"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-clement-bischoff",
+      "anchor": "e-15-0-goal-clement-bischoff",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-clement-bischoff",
+      "anchor": "e-29-0-goal-clement-bischoff",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "credited_side": "away"
+    },
+    {
+      "id": "32-0-goal-jamiro-monteiro",
+      "anchor": "e-32-0-goal-jamiro-monteiro",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Jamiro Monteiro",
+      "assist": "Dušan Tadić",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-goal-clement-bischoff",
+      "anchor": "e-15-0-goal-clement-bischoff",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-goal-clement-bischoff",
+      "anchor": "e-29-0-goal-clement-bischoff",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "credited_side": "away"
+    },
+    {
+      "id": "32-0-goal-jamiro-monteiro",
+      "anchor": "e-32-0-goal-jamiro-monteiro",
+      "minute": 32,
+      "clock": "32'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Jamiro Monteiro",
+      "assist": "Dušan Tadić",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-bruno-martins-indi",
+      "anchor": "e-45-0-substitution-bruno-martins-indi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Bruno Martins Indi",
+      "detail": "On: Joel Ideho"
+    },
+    {
+      "id": "45-0-substitution-milan-zonneveld",
+      "anchor": "e-45-0-substitution-milan-zonneveld",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Milan Zonneveld",
+      "detail": "On: Andrej Kostić"
+    },
+    {
+      "id": "45-0-substitution-cedric-hatenboer",
+      "anchor": "e-45-0-substitution-cedric-hatenboer",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Cedric Hatenboer",
+      "detail": "On: Alwande Benedict Roaldsøy"
+    },
+    {
+      "id": "61-0-yellow_card-nick-verschuren",
+      "anchor": "e-61-0-yellow-card-nick-verschuren",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Nick Verschuren"
+    },
+    {
+      "id": "64-0-yellow_card-bas-kuipers",
+      "anchor": "e-64-0-yellow-card-bas-kuipers",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Bas Kuipers"
+    },
+    {
+      "id": "69-0-substitution-shunsuke-mito",
+      "anchor": "e-69-0-substitution-shunsuke-mito",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sparta Rotterdam",
+      "player": "Shunsuke Mito",
+      "detail": "On: Robin van Cruijsen"
+    },
+    {
+      "id": "70-0-substitution-kaj-sierhuis",
+      "anchor": "e-70-0-substitution-kaj-sierhuis",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Kaj Sierhuis",
+      "detail": "On: Dennis Geiger"
+    },
+    {
+      "id": "82-0-substitution-clement-bischoff",
+      "anchor": "e-82-0-substitution-clement-bischoff",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Clement Bischoff",
+      "detail": "On: Kevin Kers"
+    },
+    {
+      "id": "87-0-substitution-adam-tahaui",
+      "anchor": "e-87-0-substitution-adam-tahaui",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Adam Tahaui",
+      "detail": "On: Willum Thor Willumsson"
+    },
+    {
+      "id": "87-0-substitution-noe-lebreton",
+      "anchor": "e-87-0-substitution-noe-lebreton",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Noe Lebreton",
+      "detail": "On: Isak Hansen Aaröen"
+    },
+    {
+      "id": "89-0-yellow_card-ahmetcan-kaplan",
+      "anchor": "e-89-0-yellow-card-ahmetcan-kaplan",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "NEC Nijmegen",
+      "player": "Ahmetcan Kaplan"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sparta Rotterdam",
+      "team_slug": "sparta-rotterdam",
+      "formation": "5-4-1",
+      "coach": "R. Meijer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Bednarek",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "B. Reith",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "M. Young",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Martins Indi",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "N. Verschuren",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Kuipers",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "M. van Bergen",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Baas",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Cedric Hatenboer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Mito",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Zonneveld",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "C. Terho",
+          "position": "FW",
+          "slug": "c-terho"
+        },
+        {
+          "number": 30,
+          "name": "R. Suur",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Robin van Cruijsen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Toornstra",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Babadi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "D. Giersthove",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Joel Ideho",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "A. Kostić",
+          "position": "FW",
+          "slug": "a-kostic"
+        },
+        {
+          "number": 20,
+          "name": "P. Kuiper",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "L. Martes",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Roaldsøy",
+          "position": "MF",
+          "slug": "a-roaldsoy"
+        },
+        {
+          "number": 14,
+          "name": "G. Vianello",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "NEC Nijmegen",
+      "team_slug": "nec-nijmegen",
+      "formation": "3-4-2-1",
+      "coach": "Dick Schreuder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Crettaz",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "M. Bakker",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "A. Kaplan",
+          "position": "DF",
+          "slug": "a-kaplan"
+        },
+        {
+          "number": 24,
+          "name": "Deveron Fonville",
+          "position": "DF",
+          "slug": "deveron-fonville"
+        },
+        {
+          "number": 19,
+          "name": "Adam Tahaui",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Jamiro Monteiro",
+          "position": "MF",
+          "slug": "jamiro-monteiro"
+        },
+        {
+          "number": 6,
+          "name": "D. Nejašmić",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Clement Bischoff",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "N. Lebreton",
+          "position": "MF",
+          "slug": "n-lebreton"
+        },
+        {
+          "number": 10,
+          "name": "D. Tadić",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "K. Sierhuis",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "W. Willumsson",
+          "position": "MF",
+          "slug": "w-willumsson"
+        },
+        {
+          "number": 42,
+          "name": "Y. Moslih",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Kevin Kers",
+          "position": "FW"
+        },
+        {
+          "number": 66,
+          "name": "Almugera Raouf Mohammed Kabar",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "I. Hansen-Aarøen",
+          "position": "MF",
+          "slug": "i-hansen-aaroen"
+        },
+        {
+          "number": 18,
+          "name": "D. Geiger",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Freek Entius",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Chery",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Gabriel Brás",
+          "position": "DF",
+          "slug": "gabriel-bras"
+        },
+        {
+          "number": 12,
+          "name": "N. Polster",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 33,
+      "away": 67,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 5,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.33,
+      "away": 1.47,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 331,
+      "away": 671,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Clement Bischoff",
+      "number": 99,
+      "position": "MF",
+      "rating": 9.7,
+      "minutes": 82,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Jamiro Monteiro",
+      "slug": "jamiro-monteiro",
+      "number": 35,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bakker",
+      "number": 5,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Tadić",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Crettaz",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kaplan",
+      "slug": "a-kaplan",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Deveron Fonville",
+      "slug": "deveron-fonville",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Adam Tahaui",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "W. Willumsson",
+      "slug": "w-willumsson",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "I. Hansen-Aarøen",
+      "slug": "i-hansen-aaroen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "Kevin Kers",
+      "number": 34,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "D. Nejašmić",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Reith",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Geiger",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "N. Lebreton",
+      "slug": "n-lebreton",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "M. Zonneveld",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bednarek",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Joel Ideho",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sierhuis",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kostić",
+      "slug": "a-kostic",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kuipers",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mito",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "B. Martins Indi",
+      "number": 4,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Robin van Cruijsen",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "A. Roaldsøy",
+      "slug": "a-roaldsoy",
+      "number": 16,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "N. Verschuren",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. van Bergen",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Young",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Cedric Hatenboer",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Baas",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Vianello",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Toornstra",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Terho",
+      "slug": "c-terho",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Suur",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Martes",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Kuiper",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Giersthove",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Babadi",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Polster",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Moslih",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Almugera Raouf Mohammed Kabar",
+      "number": 66,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Freek Entius",
+      "number": 36,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chery",
+      "number": 9,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Gabriel Brás",
+      "slug": "gabriel-bras",
+      "number": 73,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "meta": {
+    "id": "cornerflick:match:middlesbrough-vs-derby-championship-2026-12-05",
+    "url": "https://cornerflick.com/football/championship/matches/middlesbrough-vs-derby-championship-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:03+00:00",
+    "last_updated_at": "2026-12-08T23:01:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:middlesbrough-vs-derby-championship-2026-12-05",
+    "slug": "middlesbrough-vs-derby-championship-2026-12-05",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 19",
+    "matchday": 19,
+    "kickoff_at": "2026-12-05T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Riverside Stadium",
+      "city": "Middlesbrough"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tim Robinson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Middlesbrough",
+      "slug": "middlesbrough",
+      "code": "MID",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/middlesbrough"
+    },
+    "away": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/derby"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-rhian-brewster",
+      "anchor": "e-3-0-goal-rhian-brewster",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Rhian Brewster",
+      "assist": "Bobby Clark",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-goal-will-lankshear",
+      "anchor": "e-88-0-goal-will-lankshear",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "will lankshear",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-rhian-brewster",
+      "anchor": "e-3-0-goal-rhian-brewster",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Rhian Brewster",
+      "assist": "Bobby Clark",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-yellow_card-d-ozoh",
+      "anchor": "e-16-0-yellow-card-d-ozoh",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "D. Ozoh"
+    },
+    {
+      "id": "17-0-substitution-d-ozoh",
+      "anchor": "e-17-0-substitution-d-ozoh",
+      "minute": 17,
+      "clock": "17'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "D. Ozoh",
+      "detail": "On: Alex Mowatt"
+    },
+    {
+      "id": "45-4-yellow_card-tommy-conway",
+      "anchor": "e-45-4-yellow-card-tommy-conway",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Tommy Conway"
+    },
+    {
+      "id": "45-0-substitution-tommy-conway",
+      "anchor": "e-45-0-substitution-tommy-conway",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Tommy Conway",
+      "detail": "On: Jeremy Sarmiento"
+    },
+    {
+      "id": "45-0-substitution-sam-byram",
+      "anchor": "e-45-0-substitution-sam-byram",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Sam Byram",
+      "detail": "On: Myles Peart-Harris"
+    },
+    {
+      "id": "54-0-yellow_card-bobby-clark",
+      "anchor": "e-54-0-yellow-card-bobby-clark",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Bobby Clark"
+    },
+    {
+      "id": "62-0-substitution-rhian-brewster",
+      "anchor": "e-62-0-substitution-rhian-brewster",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Rhian Brewster",
+      "detail": "On: Patrick Agyemang"
+    },
+    {
+      "id": "72-0-substitution-david-strelec",
+      "anchor": "e-72-0-substitution-david-strelec",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "David Strelec",
+      "detail": "On: Kyle Joseph"
+    },
+    {
+      "id": "76-0-substitution-neto-borges",
+      "anchor": "e-76-0-substitution-neto-borges",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Neto Borges",
+      "detail": "On: Max Arfsten"
+    },
+    {
+      "id": "84-0-substitution-ryan-nyambe",
+      "anchor": "e-84-0-substitution-ryan-nyambe",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Ryan Nyambe",
+      "detail": "On: Shane Duffy"
+    },
+    {
+      "id": "84-0-substitution-bobby-clark",
+      "anchor": "e-84-0-substitution-bobby-clark",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "detail": "On: Sammie Szmodics"
+    },
+    {
+      "id": "85-0-substitution-sebastian-berhalter",
+      "anchor": "e-85-0-substitution-sebastian-berhalter",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Sebastian Berhalter",
+      "detail": "On: Leo Castledine"
+    },
+    {
+      "id": "85-0-yellow_card-john-eustace",
+      "anchor": "e-85-0-yellow-card-john-eustace",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Derby",
+      "player": "John Eustace"
+    },
+    {
+      "id": "88-0-goal-will-lankshear",
+      "anchor": "e-88-0-goal-will-lankshear",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "will lankshear",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-yellow_card-myles-peart-harris",
+      "anchor": "e-90-1-yellow-card-myles-peart-harris",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Middlesbrough",
+      "player": "Myles Peart-Harris"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Middlesbrough",
+      "team_slug": "middlesbrough",
+      "formation": "4-2-3-1",
+      "coach": "K. Hellberg",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "R. Vítek",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Brittain",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "A. Phillips",
+          "position": "DF",
+          "slug": "a-phillips"
+        },
+        {
+          "number": 29,
+          "name": "A. Malanda",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. Byram",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Berhalter",
+          "position": "MF",
+          "slug": "sebastian-berhalter"
+        },
+        {
+          "number": 30,
+          "name": "Neto Borges",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Cozier-Duberry",
+          "position": "MF",
+          "slug": "a-cozier-duberry"
+        },
+        {
+          "number": 13,
+          "name": "D. Strelec",
+          "position": "MF",
+          "slug": "d-strelec"
+        },
+        {
+          "number": 9,
+          "name": "T. Conway",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "W. Lankshear",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 48,
+          "name": "I. Greenup",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Edmundson",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "S. Brynn",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "M. Arfsten",
+          "position": "DF",
+          "slug": "max-arfsten"
+        },
+        {
+          "number": 19,
+          "name": "Leo Castledine",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "C. Ibeh",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Peart-Harris",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "J. Sarmiento",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "K. Joseph",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Derby",
+      "team_slug": "derby",
+      "formation": "4-2-3-1",
+      "coach": "J. Eustace",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Widell Zetterström",
+          "position": "GK",
+          "slug": "jacob-widell-zetterstrom"
+        },
+        {
+          "number": 14,
+          "name": "J. Robinson",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "D. Sanderson",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Clarke",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "E. Cashin",
+          "position": "DF",
+          "slug": "e-cashin"
+        },
+        {
+          "number": 29,
+          "name": "O. Fraulo",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "D. Ozoh",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "R. Nyambe",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Clark",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Brewster",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Morris",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "P. Agyemang",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "F. Bilbija",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "C. Blackett-Taylor",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "S. Duffy",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Johnston",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mowatt",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "S. Szmodics",
+          "position": "FW",
+          "slug": "s-szmodics"
+        },
+        {
+          "number": 31,
+          "name": "J. Vickers",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 67,
+      "away": 33,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.43,
+      "away": 0.56,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 545,
+      "away": 266,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "W. Lankshear",
+      "number": 7,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Brewster",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 62,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Malanda",
+      "number": 29,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Byram",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "S. Berhalter",
+      "slug": "sebastian-berhalter",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Neto Borges",
+      "number": 30,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nyambe",
+      "number": 24,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "M. Clarke",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Brittain",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Phillips",
+      "slug": "a-phillips",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Sanderson",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cozier-Duberry",
+      "slug": "a-cozier-duberry",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Robinson",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Sarmiento",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "A. Mowatt",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "S. Duffy",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vítek",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Strelec",
+      "slug": "d-strelec",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "S. Szmodics",
+      "slug": "s-szmodics",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "B. Clark",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Joseph",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "E. Cashin",
+      "slug": "e-cashin",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Morris",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Peart-Harris",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "M. Arfsten",
+      "slug": "max-arfsten",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "P. Agyemang",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Leo Castledine",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ozoh",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "T. Conway",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "J. Widell Zetterström",
+      "slug": "jacob-widell-zetterstrom",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Fraulo",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ibeh",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Greenup",
+      "number": 48,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Edmundson",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Brynn",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vickers",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Johnston",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Blackett-Taylor",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Bilbija",
+      "number": 13,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

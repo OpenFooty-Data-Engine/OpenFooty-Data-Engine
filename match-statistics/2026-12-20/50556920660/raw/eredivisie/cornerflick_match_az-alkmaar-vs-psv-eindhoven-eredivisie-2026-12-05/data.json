@@ -1,0 +1,1065 @@
+{
+  "meta": {
+    "id": "cornerflick:match:az-alkmaar-vs-psv-eindhoven-eredivisie-2026-12-05",
+    "url": "https://cornerflick.com/football/eredivisie/matches/az-alkmaar-vs-psv-eindhoven-eredivisie-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:06:03+00:00",
+    "last_updated_at": "2026-12-08T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:az-alkmaar-vs-psv-eindhoven-eredivisie-2026-12-05",
+    "slug": "az-alkmaar-vs-psv-eindhoven-eredivisie-2026-12-05",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-05T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "AFAS Stadion（Alkmaar）",
+      "city": "Alkmaar"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Serdar Gozubuyuk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AZ Alkmaar",
+      "slug": "az-alkmaar",
+      "code": "AZA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/az-alkmaar"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "9-0-goal-sven-mijnans",
+      "anchor": "e-9-0-goal-sven-mijnans",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Ruben van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-goal-mexx-meerdink",
+      "anchor": "e-90-1-goal-mexx-meerdink",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Peer Koopmeiners",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-8-goal-lutsharel-geertruida",
+      "anchor": "e-90-8-goal-lutsharel-geertruida",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "9-0-goal-sven-mijnans",
+      "anchor": "e-9-0-goal-sven-mijnans",
+      "minute": 9,
+      "clock": "9'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "assist": "Ruben van Bommel",
+      "credited_side": "away"
+    },
+    {
+      "id": "17-0-substitution-sven-mijnans",
+      "anchor": "e-17-0-substitution-sven-mijnans",
+      "minute": 17,
+      "clock": "17'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sven Mijnans",
+      "detail": "On: Ricardo Pepi"
+    },
+    {
+      "id": "33-0-yellow_card-jordy-clasie",
+      "anchor": "e-33-0-yellow-card-jordy-clasie",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Jordy Clasie"
+    },
+    {
+      "id": "33-0-yellow_card-lee-roy-echteld",
+      "anchor": "e-33-0-yellow-card-lee-roy-echteld",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Lee-Roy Echteld"
+    },
+    {
+      "id": "45-0-yellow_card-guus-til",
+      "anchor": "e-45-0-yellow-card-guus-til",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Guus Til"
+    },
+    {
+      "id": "52-0-yellow_card-peer-koopmeiners",
+      "anchor": "e-52-0-yellow-card-peer-koopmeiners",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Peer Koopmeiners"
+    },
+    {
+      "id": "54-0-yellow_card-filip-kostic",
+      "anchor": "e-54-0-yellow-card-filip-kostic",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić"
+    },
+    {
+      "id": "60-0-substitution-ayoub-oufkir",
+      "anchor": "e-60-0-substitution-ayoub-oufkir",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Ayoub Oufkir",
+      "detail": "On: Calvin Stengs"
+    },
+    {
+      "id": "68-0-substitution-filip-kostic",
+      "anchor": "e-68-0-substitution-filip-kostic",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Filip Kostić",
+      "detail": "On: Kiliann Sildillia"
+    },
+    {
+      "id": "71-0-substitution-elijah-dijkstra",
+      "anchor": "e-71-0-substitution-elijah-dijkstra",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Elijah Dijkstra",
+      "detail": "On: Mees de Wit"
+    },
+    {
+      "id": "71-0-substitution-mateo-chavez",
+      "anchor": "e-71-0-substitution-mateo-chavez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mateo Chávez",
+      "detail": "On: Denso Kasius"
+    },
+    {
+      "id": "76-0-var-wouter-goes",
+      "anchor": "e-76-0-var-wouter-goes",
+      "minute": 76,
+      "clock": "76'",
+      "type": "var",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Wouter Goes",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "81-0-substitution-ruben-van-bommel",
+      "anchor": "e-81-0-substitution-ruben-van-bommel",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ruben van Bommel",
+      "detail": "On: Ayoni Santos"
+    },
+    {
+      "id": "81-0-substitution-ivan-perisic",
+      "anchor": "e-81-0-substitution-ivan-perisic",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Ivan Perišić",
+      "detail": "On: Esmir Bajraktarević"
+    },
+    {
+      "id": "81-0-substitution-paul-wanner",
+      "anchor": "e-81-0-substitution-paul-wanner",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Paul Wanner",
+      "detail": "On: Ryan Flamingo"
+    },
+    {
+      "id": "84-0-substitution-wouter-goes",
+      "anchor": "e-84-0-substitution-wouter-goes",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Wouter Goes",
+      "detail": "On: Bendegúz Kovács"
+    },
+    {
+      "id": "85-0-yellow_card-sergino-dest",
+      "anchor": "e-85-0-yellow-card-sergino-dest",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Sergiño Dest"
+    },
+    {
+      "id": "87-0-yellow_card-esmir-bajraktarevic",
+      "anchor": "e-87-0-yellow-card-esmir-bajraktarevic",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Esmir Bajraktarević"
+    },
+    {
+      "id": "90-1-goal-mexx-meerdink",
+      "anchor": "e-90-1-goal-mexx-meerdink",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Mexx Meerdink",
+      "assist": "Peer Koopmeiners",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-denso-kasius",
+      "anchor": "e-90-3-yellow-card-denso-kasius",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Denso Kasius"
+    },
+    {
+      "id": "90-5-yellow_card-wesley-hoedt",
+      "anchor": "e-90-5-yellow-card-wesley-hoedt",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Wesley Hoedt"
+    },
+    {
+      "id": "90-8-goal-lutsharel-geertruida",
+      "anchor": "e-90-8-goal-lutsharel-geertruida",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "Lutsharel Geertruida",
+      "assist": "Esmir Bajraktarević",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-10-red_card-lee-roy-echteld",
+      "anchor": "e-90-10-red-card-lee-roy-echteld",
+      "minute": 90,
+      "extra": 10,
+      "clock": "90+10'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "AZ Alkmaar",
+      "player": "Lee-Roy Echteld"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AZ Alkmaar",
+      "team_slug": "az-alkmaar",
+      "formation": "4-3-3",
+      "coach": "L. Echteld",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "J. De Busser",
+          "position": "GK",
+          "slug": "jari-de-busser"
+        },
+        {
+          "number": 22,
+          "name": "E. Dijkstra",
+          "position": "DF",
+          "slug": "e-dijkstra"
+        },
+        {
+          "number": 3,
+          "name": "W. Goes",
+          "position": "DF",
+          "slug": "w-goes"
+        },
+        {
+          "number": 29,
+          "name": "W. Hoedt",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Chávez",
+          "position": "DF",
+          "slug": "mateo-chavez"
+        },
+        {
+          "number": 21,
+          "name": "D. Kwakman",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Clasie",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "P. Koopmeiners",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "A. Oufkir",
+          "position": "FW",
+          "slug": "a-oufkir"
+        },
+        {
+          "number": 9,
+          "name": "M. Meerdink",
+          "position": "FW",
+          "slug": "mexx-meerdink"
+        },
+        {
+          "number": 11,
+          "name": "R. Daal",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "M. de Wit",
+          "position": "DF"
+        },
+        {
+          "number": 63,
+          "name": "J. Hartog",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "R. Ichihara",
+          "position": "DF",
+          "slug": "r-ichihara"
+        },
+        {
+          "number": 30,
+          "name": "D. Kasius",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "B. Kovacs",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "S. Maikuma",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Natali",
+          "position": "DF",
+          "slug": "a-natali"
+        },
+        {
+          "number": 1,
+          "name": "R. Owusu-Oduro",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "C. Stengs",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "V. Byskov",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "H. Verhulst",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "coach": "P. Bosz",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "M. Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "S. Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "L. Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 4,
+          "name": "A. Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 18,
+          "name": "F. Kostić",
+          "position": "DF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 24,
+          "name": "K. Sano",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Wanner",
+          "position": "MF",
+          "slug": "paul-wanner"
+        },
+        {
+          "number": 5,
+          "name": "I. Perišić",
+          "position": "MF",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 21,
+          "name": "S. Mijnans",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "R. van Bommel",
+          "position": "MF",
+          "slug": "ruben-van-bommel"
+        },
+        {
+          "number": 20,
+          "name": "G. Til",
+          "position": "FW",
+          "slug": "guus-til"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 51,
+          "name": "T. Smolenaars",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "K. Sildillia",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "A. Santos",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Pepi",
+          "position": "FW",
+          "slug": "ricardo-pepi"
+        },
+        {
+          "number": 1,
+          "name": "N. Olij",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "D. Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 29,
+          "name": "S. Lammers",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "R. Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "N. Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "E. Bajraktarevic",
+          "position": "FW",
+          "slug": "esmir-bajraktarevic"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.67,
+      "away": 0.79,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 431,
+      "away": 460,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Meerdink",
+      "slug": "mexx-meerdink",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Geertruida",
+      "slug": "l-geertruida",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mijnans",
+      "number": 21,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 17,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kovář",
+      "slug": "m-kovar",
+      "number": 32,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Koopmeiners",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Obispo",
+      "slug": "armando-obispo",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. van Bommel",
+      "slug": "ruben-van-bommel",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 81,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Oufkir",
+      "slug": "a-oufkir",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "W. Goes",
+      "slug": "w-goes",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "R. Flamingo",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "C. Stengs",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "E. Dijkstra",
+      "slug": "e-dijkstra",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sano",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Wanner",
+      "slug": "paul-wanner",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sildillia",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 22
+    },
+    {
+      "team_side": "away",
+      "name": "S. Dest",
+      "slug": "sergino-dest",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Bajraktarevic",
+      "slug": "esmir-bajraktarevic",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kwakman",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Daal",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Perišić",
+      "slug": "ivan-perisic",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "G. Til",
+      "slug": "guus-til",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Wit",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "R. Pepi",
+      "slug": "ricardo-pepi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kovacs",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "M. Chávez",
+      "slug": "mateo-chavez",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kostić",
+      "slug": "f-kostic",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "W. Hoedt",
+      "number": 29,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Santos",
+      "number": 35,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "J. Clasie",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kasius",
+      "number": 30,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "J. De Busser",
+      "slug": "jari-de-busser",
+      "number": 28,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Verhulst",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hartog",
+      "number": 63,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ichihara",
+      "slug": "r-ichihara",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Maikuma",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Natali",
+      "slug": "a-natali",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Owusu-Oduro",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Byskov",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yarek Gasiorowski",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fernandez",
+      "number": 31,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lammers",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Man",
+      "slug": "d-man",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Olij",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Smolenaars",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

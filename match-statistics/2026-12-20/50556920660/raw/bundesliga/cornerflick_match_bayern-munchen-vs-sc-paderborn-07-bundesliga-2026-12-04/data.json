@@ -1,0 +1,843 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bayern-munchen-vs-sc-paderborn-07-bundesliga-2026-12-04",
+    "url": "https://cornerflick.com/football/bundesliga/matches/bayern-munchen-vs-sc-paderborn-07-bundesliga-2026-12-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:24:11+00:00",
+    "last_updated_at": "2026-12-07T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bayern-munchen-vs-sc-paderborn-07-bundesliga-2026-12-04",
+    "slug": "bayern-munchen-vs-sc-paderborn-07-bundesliga-2026-12-04",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-12-04T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Allianz Arena",
+      "city": "Munich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Christian Dingert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    },
+    "away": {
+      "name": "SC Paderborn 07",
+      "slug": "sc-paderborn-07",
+      "code": "SCP",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sc-paderborn-07"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-michael-olise",
+      "anchor": "e-11-0-goal-michael-olise",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "assist": "Lennart Karl",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-michael-olise",
+      "anchor": "e-11-0-goal-michael-olise",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "assist": "Lennart Karl",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-substitution-ruben-muller",
+      "anchor": "e-59-0-substitution-ruben-muller",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Ruben Müller",
+      "detail": "On: Laurin Ulrich"
+    },
+    {
+      "id": "59-0-substitution-stefano-marino",
+      "anchor": "e-59-0-substitution-stefano-marino",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Stefano Marino",
+      "detail": "On: Steffen Tigges"
+    },
+    {
+      "id": "59-0-substitution-lennart-karl",
+      "anchor": "e-59-0-substitution-lennart-karl",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "detail": "On: Luis Díaz"
+    },
+    {
+      "id": "69-0-substitution-deniz-zeitler",
+      "anchor": "e-69-0-substitution-deniz-zeitler",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Deniz Zeitler",
+      "detail": "On: Oliver Batista Meier"
+    },
+    {
+      "id": "76-0-yellow_card-mattes-hansen",
+      "anchor": "e-76-0-yellow-card-mattes-hansen",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Mattes Hansen"
+    },
+    {
+      "id": "78-0-substitution-tom-baack",
+      "anchor": "e-78-0-substitution-tom-baack",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Tom Baack",
+      "detail": "On: Niklas Mohr"
+    },
+    {
+      "id": "78-0-substitution-clemens-lippmann",
+      "anchor": "e-78-0-substitution-clemens-lippmann",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Clemens Lippmann",
+      "detail": "On: Rayan Philippe"
+    },
+    {
+      "id": "85-0-yellow_card-michael-olise",
+      "anchor": "e-85-0-yellow-card-michael-olise",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise"
+    },
+    {
+      "id": "85-0-substitution-nathaniel-brown",
+      "anchor": "e-85-0-substitution-nathaniel-brown",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "detail": "On: Hiroki Ito"
+    },
+    {
+      "id": "90-2-substitution-michael-olise",
+      "anchor": "e-90-2-substitution-michael-olise",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Michael Olise",
+      "detail": "On: Bara Sapoko Ndiaye"
+    },
+    {
+      "id": "90-3-yellow_card-josip-stanisic",
+      "anchor": "e-90-3-yellow-card-josip-stanisic",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bayern München",
+      "player": "Josip Stanišić"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "S. Ulreich",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Olise",
+          "position": "MF",
+          "slug": "michael-olise"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "MF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 36,
+          "name": "N. Codjo-Evora",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Bara Ndiaye",
+          "position": "MF",
+          "slug": "bara-ndiaye"
+        },
+        {
+          "number": 38,
+          "name": "D. Podar-Stiube",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "FW",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 47,
+          "name": "David Daiber",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "M. Cardozo",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "T. Binder",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Jannis Bärtl",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "B. Assomo",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Paderborn 07",
+      "team_slug": "sc-paderborn-07",
+      "formation": "3-4-2-1",
+      "coach": "R. Kettemann",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "N. Noll",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "T. Scheller",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "F. Götze",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Hansen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "L. Curda",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "S. Castañeda",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Baack",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "C. Lippmann",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "Ruben Müller",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Marino",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "D. Zeitler",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "L. Ulrich",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "O. Batista Meier",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Hoffmeier",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Mohr",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "R. Philippe",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Pieringer",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "M. Schubert",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Jonah Benedict Sticker",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "S. Tigges",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.65,
+      "away": 2.16,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 728,
+      "away": 490,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "S. Ulreich",
+      "number": 26,
+      "position": "GK",
+      "rating": 9.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Noll",
+      "number": 15,
+      "position": "GK",
+      "rating": 8.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Olise",
+      "slug": "michael-olise",
+      "number": 17,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 92,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Kim Min-Jae",
+      "slug": "kim-min-jae",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stanišić",
+      "slug": "josip-stanisic",
+      "number": 44,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tah",
+      "slug": "jonathan-tah",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Boey",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Karl",
+      "slug": "l-karl",
+      "number": 42,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 59,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Scheller",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bischof",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Brown",
+      "slug": "nathaniel-brown",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "O. Batista Meier",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "A. Pavlović",
+      "slug": "aleksandar-pavlovic",
+      "number": 45,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Götze",
+      "number": 20,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Codjo-Evora",
+      "number": 36,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ito",
+      "slug": "hiroki-ito",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "S. Castañeda",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Marino",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "L. Curda",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Philippe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "L. Díaz",
+      "slug": "luis-diaz",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "D. Zeitler",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben Müller",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hansen",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lippmann",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ulrich",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mohr",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tigges",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "T. Baack",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "Bara Ndiaye",
+      "slug": "bara-ndiaye",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Podar-Stiube",
+      "number": 38,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "David Daiber",
+      "number": 47,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cardozo",
+      "number": 49,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Binder",
+      "number": 46,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jannis Bärtl",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Assomo",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hoffmeier",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pieringer",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Schubert",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jonah Benedict Sticker",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

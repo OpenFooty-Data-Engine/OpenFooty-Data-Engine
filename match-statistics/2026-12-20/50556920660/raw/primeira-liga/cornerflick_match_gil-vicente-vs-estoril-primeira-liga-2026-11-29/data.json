@@ -1,0 +1,1026 @@
+{
+  "meta": {
+    "id": "cornerflick:match:gil-vicente-vs-estoril-primeira-liga-2026-11-29",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/gil-vicente-vs-estoril-primeira-liga-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:36+00:00",
+    "last_updated_at": "2026-12-02T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:gil-vicente-vs-estoril-primeira-liga-2026-11-29",
+    "slug": "gil-vicente-vs-estoril-primeira-liga-2026-11-29",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-29T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Cidade de Barcelos",
+      "city": "Barcelos"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anzhony Rodrigues"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "GIL Vicente",
+      "slug": "gil-vicente",
+      "code": "GIL",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/gil-vicente"
+    },
+    "away": {
+      "name": "Estoril",
+      "slug": "estoril",
+      "code": "EST",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/estoril"
+    }
+  },
+  "goals": [
+    {
+      "id": "30-0-goal-walace-franca",
+      "anchor": "e-30-0-goal-walace-franca",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Walace França",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-murilo-souza",
+      "anchor": "e-51-0-goal-murilo-souza",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "assist": "David Moreira",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-yanis-begraoui",
+      "anchor": "e-53-0-goal-yanis-begraoui",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Yanis Begraoui",
+      "assist": "André Lacximicant",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-goal-hector-hernandez",
+      "anchor": "e-71-0-goal-hector-hernandez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-santiago-garcia-gonzalez",
+      "anchor": "e-75-0-goal-santiago-garcia-gonzalez",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Santiago García González",
+      "assist": "Murilo Souza",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-yellow_card-jonathan-buatu",
+      "anchor": "e-21-0-yellow-card-jonathan-buatu",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Jonathan Buatu"
+    },
+    {
+      "id": "26-0-yellow_card-walace-franca",
+      "anchor": "e-26-0-yellow-card-walace-franca",
+      "minute": 26,
+      "clock": "26'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Walace França"
+    },
+    {
+      "id": "30-0-goal-walace-franca",
+      "anchor": "e-30-0-goal-walace-franca",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Walace França",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-francisco-reis-ferreira",
+      "anchor": "e-40-0-yellow-card-francisco-reis-ferreira",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Francisco Reis Ferreira"
+    },
+    {
+      "id": "51-0-goal-murilo-souza",
+      "anchor": "e-51-0-goal-murilo-souza",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "assist": "David Moreira",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-goal-yanis-begraoui",
+      "anchor": "e-53-0-goal-yanis-begraoui",
+      "minute": 53,
+      "clock": "53'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Yanis Begraoui",
+      "assist": "André Lacximicant",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-red_card-luis-miguel-correia-pinto",
+      "anchor": "e-56-0-red-card-luis-miguel-correia-pinto",
+      "minute": 56,
+      "clock": "56'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Luís Miguel Correia Pinto"
+    },
+    {
+      "id": "57-0-yellow_card-diogo-prioste",
+      "anchor": "e-57-0-yellow-card-diogo-prioste",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Diogo Prioste"
+    },
+    {
+      "id": "61-0-substitution-francisco-reis-ferreira",
+      "anchor": "e-61-0-substitution-francisco-reis-ferreira",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Francisco Reis Ferreira",
+      "detail": "On: Roko Jurišić"
+    },
+    {
+      "id": "63-0-substitution-diogo-prioste",
+      "anchor": "e-63-0-substitution-diogo-prioste",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Diogo Prioste",
+      "detail": "On: Jose Carlos Natario Ferreira"
+    },
+    {
+      "id": "70-0-substitution-walace-franca",
+      "anchor": "e-70-0-substitution-walace-franca",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Walace França",
+      "detail": "On: Hector Hernandez"
+    },
+    {
+      "id": "70-0-substitution-david-moreira",
+      "anchor": "e-70-0-substitution-david-moreira",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "David Moreira",
+      "detail": "On: Weverson"
+    },
+    {
+      "id": "70-0-substitution-andre-lacximicant",
+      "anchor": "e-70-0-substitution-andre-lacximicant",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "André Lacximicant",
+      "detail": "On: André Tiago Ramos das Neves"
+    },
+    {
+      "id": "70-0-substitution-pedro-carvalho",
+      "anchor": "e-70-0-substitution-pedro-carvalho",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Pedro Carvalho",
+      "detail": "On: Axel Camblan"
+    },
+    {
+      "id": "71-0-goal-hector-hernandez",
+      "anchor": "e-71-0-goal-hector-hernandez",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Hector Hernandez",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-santiago-garcia-gonzalez",
+      "anchor": "e-75-0-goal-santiago-garcia-gonzalez",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Santiago García González",
+      "assist": "Murilo Souza",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-substitution-jordan-holsgrove",
+      "anchor": "e-80-0-substitution-jordan-holsgrove",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Jordan Holsgrove",
+      "detail": "On: Tiago Brito"
+    },
+    {
+      "id": "80-0-substitution-yanis-begraoui",
+      "anchor": "e-80-0-substitution-yanis-begraoui",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Estoril",
+      "player": "Yanis Begraoui",
+      "detail": "On: Nail Omerovic"
+    },
+    {
+      "id": "87-0-substitution-murilo-souza",
+      "anchor": "e-87-0-substitution-murilo-souza",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Murilo Souza",
+      "detail": "On: Martin Fernandez"
+    },
+    {
+      "id": "88-0-substitution-gil-pinto-martins",
+      "anchor": "e-88-0-substitution-gil-pinto-martins",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "GIL Vicente",
+      "player": "Gil Pinto Martins",
+      "detail": "On: Agustín Moreira"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "GIL Vicente",
+      "team_slug": "gil-vicente",
+      "formation": "4-2-3-1",
+      "coach": "Luís Pinto",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Lucão",
+          "position": "GK"
+        },
+        {
+          "number": 47,
+          "name": "Ricardo Esgaio",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Espigares",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "Jonathan Buatu",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "David Moreira",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "A. Lausen",
+          "position": "MF"
+        },
+        {
+          "number": 86,
+          "name": "Diogo Ferreira Prioste",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Murilo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Santi García",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Gil Pinto Martins",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Walace",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "Joelson Fernandes",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Mohamed Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "M. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Guilherme",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Héctor Hernández",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "M. Kaba",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "A. Moreira",
+          "position": "FW"
+        },
+        {
+          "number": 94,
+          "name": "Samuel",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "José Silva",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "T. Touré",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Weverson",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Zé Carlos",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Estoril",
+      "team_slug": "estoril",
+      "formation": "3-4-2-1",
+      "coach": "João Gião",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "M. Turk",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Ferro",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Tsoungui",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "S. Andreou",
+          "position": "DF",
+          "slug": "s-andreou"
+        },
+        {
+          "number": 22,
+          "name": "Pedro Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "M. Robin",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Holsgrove",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "João Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "R. Guitane",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "André Lacximicant",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Begraoui",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 43,
+          "name": "fletcher lowe",
+          "position": "GK"
+        },
+        {
+          "number": 80,
+          "name": "Luís Maria Viegas Abreu Campos Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "R. Jurišić",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Fernando Medrano",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Omerović",
+          "position": "FW",
+          "slug": "nail-omerovic"
+        },
+        {
+          "number": 17,
+          "name": "Peixinho",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "Joel Robles",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Isma Sierra",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Xavi Sintes",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Tiago Brito",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Camblan",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.17,
+      "away": 1.23,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 432,
+      "away": 429,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Murilo",
+      "number": 77,
+      "position": "MF",
+      "rating": 8.4,
+      "minutes": 87,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Santi García",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Begraoui",
+      "number": 14,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 80,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Walace",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 70,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "David Moreira",
+      "number": 45,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 70,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Héctor Hernández",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 20,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "André Lacximicant",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 70,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Espigares",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lucão",
+      "number": 30,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ricardo Esgaio",
+      "number": 47,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Moreira",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "A. Lausen",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jonathan Buatu",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Zé Carlos",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "J. Holsgrove",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "M. Fernández",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Ferreira Prioste",
+      "number": 86,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "A. Camblan",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "Gil Pinto Martins",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "N. Omerović",
+      "slug": "nail-omerovic",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Peixinho",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "Weverson",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "Pedro Carvalho",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "S. Andreou",
+      "slug": "s-andreou",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "João Carvalho",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Robin",
+      "number": 44,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Guitane",
+      "number": 99,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Jurišić",
+      "number": 21,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "Tiago Brito",
+      "number": 90,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "M. Turk",
+      "number": 16,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Tsoungui",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ferro",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "T. Touré",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "José Silva",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Samuel",
+      "number": 94,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kaba",
+      "number": 99,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Guilherme",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Joelson Fernandes",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mohamed Bamba",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "fletcher lowe",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Luís Maria Viegas Abreu Campos Gomes",
+      "number": 80,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Fernando Medrano",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Joel Robles",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Isma Sierra",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Xavi Sintes",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

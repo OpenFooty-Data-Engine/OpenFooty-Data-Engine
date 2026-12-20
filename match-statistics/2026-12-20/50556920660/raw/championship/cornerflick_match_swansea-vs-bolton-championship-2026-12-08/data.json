@@ -1,0 +1,886 @@
+{
+  "meta": {
+    "id": "cornerflick:match:swansea-vs-bolton-championship-2026-12-08",
+    "url": "https://cornerflick.com/football/championship/matches/swansea-vs-bolton-championship-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:52+00:00",
+    "last_updated_at": "2026-12-11T23:01:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:swansea-vs-bolton-championship-2026-12-08",
+    "slug": "swansea-vs-bolton-championship-2026-12-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Swansea.com Stadium",
+      "city": "Swansea"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Oliver Langford"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Swansea",
+      "slug": "swansea",
+      "code": "SWA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/swansea"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "26-0-goal-gaizka-larrazabal",
+      "anchor": "e-26-0-goal-gaizka-larrazabal",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal",
+      "assist": "Thelonius Bair",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-goal-ryan-hardie",
+      "anchor": "e-79-0-goal-ryan-hardie",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ryan Hardie",
+      "assist": "Xavier Simons",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-penalty-ross-stewart",
+      "anchor": "e-88-0-penalty-ross-stewart",
+      "minute": 88,
+      "clock": "88'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Ross Stewart",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "26-0-goal-gaizka-larrazabal",
+      "anchor": "e-26-0-goal-gaizka-larrazabal",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal",
+      "assist": "Thelonius Bair",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-yellow_card-thelonius-bair",
+      "anchor": "e-30-0-yellow-card-thelonius-bair",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thelonius Bair"
+    },
+    {
+      "id": "45-0-substitution-jay-fulton",
+      "anchor": "e-45-0-substitution-jay-fulton",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Jay Fulton",
+      "detail": "On: Marko Stamenić"
+    },
+    {
+      "id": "57-0-substitution-filip-lissah",
+      "anchor": "e-57-0-substitution-filip-lissah",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Filip Lissah",
+      "detail": "On: Josh Key"
+    },
+    {
+      "id": "57-0-substitution-zan-vipotnik",
+      "anchor": "e-57-0-substitution-zan-vipotnik",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Zan Vipotnik",
+      "detail": "On: Ross Stewart"
+    },
+    {
+      "id": "73-0-yellow_card-samuel-iling",
+      "anchor": "e-73-0-yellow-card-samuel-iling",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Samuel Iling"
+    },
+    {
+      "id": "74-0-substitution-elijah-just",
+      "anchor": "e-74-0-substitution-elijah-just",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Elijah Just",
+      "detail": "On: Stephen Eustáquio"
+    },
+    {
+      "id": "74-0-substitution-thelonius-bair",
+      "anchor": "e-74-0-substitution-thelonius-bair",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thelonius Bair",
+      "detail": "On: Ryan Hardie"
+    },
+    {
+      "id": "78-0-yellow_card-akin-famewo",
+      "anchor": "e-78-0-yellow-card-akin-famewo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Akin Famewo"
+    },
+    {
+      "id": "79-0-goal-ryan-hardie",
+      "anchor": "e-79-0-goal-ryan-hardie",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ryan Hardie",
+      "assist": "Xavier Simons",
+      "credited_side": "away"
+    },
+    {
+      "id": "80-0-substitution-atsuki-ito",
+      "anchor": "e-80-0-substitution-atsuki-ito",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Atsuki Ito",
+      "detail": "On: Ethan Erhahon"
+    },
+    {
+      "id": "81-0-substitution-joseph-amankwaah-opoku",
+      "anchor": "e-81-0-substitution-joseph-amankwaah-opoku",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Joseph Amankwaah Opoku",
+      "detail": "On: Ronald Pereira Martins"
+    },
+    {
+      "id": "88-0-penalty-ross-stewart",
+      "anchor": "e-88-0-penalty-ross-stewart",
+      "minute": 88,
+      "clock": "88'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Ross Stewart",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-substitution-ruben-rodrigues",
+      "anchor": "e-88-0-substitution-ruben-rodrigues",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "detail": "On: David Watson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Swansea",
+      "team_slug": "swansea",
+      "formation": "4-3-3",
+      "coach": "Freyr Alexandersson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Vigouroux",
+          "position": "GK",
+          "slug": "l-vigouroux"
+        },
+        {
+          "number": 26,
+          "name": "F. Lissah",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Cabango",
+          "position": "DF",
+          "slug": "b-cabango"
+        },
+        {
+          "number": 23,
+          "name": "S. Welsh",
+          "position": "DF",
+          "slug": "stephen-welsh"
+        },
+        {
+          "number": 14,
+          "name": "J. Tymon",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "E. Just",
+          "position": "MF",
+          "slug": "elijah-just"
+        },
+        {
+          "number": 4,
+          "name": "J. Fulton",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Widell",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "Joseph Okopu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Z. Vipotnik",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Eom Ji-Sung",
+          "position": "FW",
+          "slug": "eom-ji-sung"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "R. Stewart",
+          "position": "FW",
+          "slug": "ross-stewart"
+        },
+        {
+          "number": 6,
+          "name": "M. Stamenić",
+          "position": "MF",
+          "slug": "marko-stamenic"
+        },
+        {
+          "number": 3,
+          "name": "J. Seelt",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Ronald",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "J. Monga",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "J. Key",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Tom Iorpenda",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Fisher",
+          "position": "GK"
+        },
+        {
+          "number": 46,
+          "name": "S. Eustáquio",
+          "position": "MF",
+          "slug": "stephen-eustaquio"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Luca Stephenson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "D. Watson",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Toal",
+          "position": "DF",
+          "slug": "e-toal"
+        },
+        {
+          "number": 26,
+          "name": "J. Nelson",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "R. Hardie",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "E. Erhahon",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.67,
+      "away": 1.14,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 544,
+      "away": 244,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Stewart",
+      "slug": "ross-stewart",
+      "number": 31,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 33,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hardie",
+      "number": 39,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 16,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cabango",
+      "slug": "b-cabango",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Forino-Joseph",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Erhahon",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "S. Welsh",
+      "slug": "stephen-welsh",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Vigouroux",
+      "slug": "l-vigouroux",
+      "number": 22,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Lissah",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "A. Famewo",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "D. Watson",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Eom Ji-Sung",
+      "slug": "eom-ji-sung",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Stamenić",
+      "slug": "marko-stamenic",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Vipotnik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "Ronald",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "G. Bazunu",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Widell",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Joseph Okopu",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "Luca Stephenson",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Eustáquio",
+      "slug": "stephen-eustaquio",
+      "number": 46,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tymon",
+      "number": 14,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Just",
+      "slug": "elijah-just",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 74,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fulton",
+      "number": 4,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Key",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "J. Seelt",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Monga",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tom Iorpenda",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Fisher",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Toal",
+      "slug": "e-toal",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Nelson",
+      "number": 26,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Lott",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,901 @@
+{
+  "meta": {
+    "id": "cornerflick:match:union-berlin-vs-hamburger-sv-bundesliga-2026-12-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/union-berlin-vs-hamburger-sv-bundesliga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:19:54+00:00",
+    "last_updated_at": "2026-12-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:union-berlin-vs-hamburger-sv-bundesliga-2026-12-05",
+    "slug": "union-berlin-vs-hamburger-sv-bundesliga-2026-12-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-12-05T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "An der Alten Försterei",
+      "city": "Berlin"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robert Schröder"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    },
+    "away": {
+      "name": "Hamburger SV",
+      "slug": "hamburger-sv",
+      "code": "HAM",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/hamburger-sv"
+    }
+  },
+  "goals": [
+    {
+      "id": "17-0-penalty-fabio-vieira",
+      "anchor": "e-17-0-penalty-fabio-vieira",
+      "minute": 17,
+      "clock": "17'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Fábio Vieira",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-andrej-ilic",
+      "anchor": "e-20-0-goal-andrej-ilic",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Andrej Ilić",
+      "assist": "Emmanuel Latte Lath",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-nicolas-capaldo",
+      "anchor": "e-90-2-goal-nicolas-capaldo",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Nicolás Capaldo",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-var-zakaria-el-ouahdi",
+      "anchor": "e-16-0-var-zakaria-el-ouahdi",
+      "minute": 16,
+      "clock": "16'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Zakaria El Ouahdi",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "17-0-penalty-fabio-vieira",
+      "anchor": "e-17-0-penalty-fabio-vieira",
+      "minute": 17,
+      "clock": "17'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Fábio Vieira",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-andrej-ilic",
+      "anchor": "e-20-0-goal-andrej-ilic",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Andrej Ilić",
+      "assist": "Emmanuel Latte Lath",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-missed_penalty-fabio-vieira",
+      "anchor": "e-40-0-missed-penalty-fabio-vieira",
+      "minute": 40,
+      "clock": "40'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Fábio Vieira"
+    },
+    {
+      "id": "67-0-substitution-emmanuel-latte-lath",
+      "anchor": "e-67-0-substitution-emmanuel-latte-lath",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "detail": "On: Oliver Burke"
+    },
+    {
+      "id": "73-0-yellow_card-alexander-rossing-lelesiit",
+      "anchor": "e-73-0-yellow-card-alexander-rossing-lelesiit",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Alexander Rossing-Lelesiit"
+    },
+    {
+      "id": "73-0-yellow_card-janik-haberer",
+      "anchor": "e-73-0-yellow-card-janik-haberer",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer"
+    },
+    {
+      "id": "74-0-substitution-patson-daka",
+      "anchor": "e-74-0-substitution-patson-daka",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Patson Daka",
+      "detail": "On: Terem Moffi"
+    },
+    {
+      "id": "79-0-substitution-andras-schafer",
+      "anchor": "e-79-0-substitution-andras-schafer",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "András Schäfer",
+      "detail": "On: Kastriot Imeri"
+    },
+    {
+      "id": "79-0-substitution-woo-yeong-jeong",
+      "anchor": "e-79-0-substitution-woo-yeong-jeong",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong",
+      "detail": "On: Livan Burcu"
+    },
+    {
+      "id": "79-0-substitution-alexander-rossing-lelesiit",
+      "anchor": "e-79-0-substitution-alexander-rossing-lelesiit",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Alexander Rossing-Lelesiit",
+      "detail": "On: Nicolás Capaldo"
+    },
+    {
+      "id": "88-0-substitution-janik-haberer",
+      "anchor": "e-88-0-substitution-janik-haberer",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "detail": "On: Christopher Trimmel"
+    },
+    {
+      "id": "88-0-substitution-andrej-ilic",
+      "anchor": "e-88-0-substitution-andrej-ilic",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Andrej Ilić",
+      "detail": "On: Marin Ljubičić"
+    },
+    {
+      "id": "89-0-yellow_card-michel-aebischer",
+      "anchor": "e-89-0-yellow-card-michel-aebischer",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer"
+    },
+    {
+      "id": "90-2-goal-nicolas-capaldo",
+      "anchor": "e-90-2-goal-nicolas-capaldo",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Nicolás Capaldo",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "3-4-2-1",
+      "coach": "J. Thorup",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Ilić",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "FW",
+          "slug": "livan-burcu"
+        },
+        {
+          "number": 7,
+          "name": "O. Burke",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "M. Friedrich",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "K. Imeri",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hamburger SV",
+      "team_slug": "hamburger-sv",
+      "formation": "3-1-4-2",
+      "coach": "M. Polzin",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Heuer Fernandes",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "S. Bornauw",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Mario Vušković",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "W. Omari",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Adeline",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Ouahdi",
+          "position": "MF",
+          "slug": "zakaria-el-ouahdi"
+        },
+        {
+          "number": 11,
+          "name": "A. Grønbæk",
+          "position": "MF",
+          "slug": "a-gronbaek"
+        },
+        {
+          "number": 20,
+          "name": "Fábio Vieira",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "D. Møller Wolfe",
+          "position": "MF",
+          "slug": "david-moller-wolfe"
+        },
+        {
+          "number": 27,
+          "name": "P. Daka",
+          "position": "FW",
+          "slug": "p-daka"
+        },
+        {
+          "number": 38,
+          "name": "Alexander Røssing-Lelesiit",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "Otto Emerson Stange",
+          "position": "FW",
+          "slug": "otto-emerson-stange"
+        },
+        {
+          "number": 12,
+          "name": "N. Holm",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "J. Torunarigha",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "S. Nandja",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "T. Moffi",
+          "position": "FW",
+          "slug": "t-moffi"
+        },
+        {
+          "number": 37,
+          "name": "L. Lemke",
+          "position": "DF",
+          "slug": "l-lemke"
+        },
+        {
+          "number": 18,
+          "name": "B. Jatta",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "N. Capaldo",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "J. Bissi Mouelle",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.76,
+      "away": 2.92,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 394,
+      "away": 428,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Ilić",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 88,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Capaldo",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 11,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Fábio Vieira",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Adeline",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alexander Røssing-Lelesiit",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "D. Köhn",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. LjubiÄiÄ",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "W. Omari",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Livan Burcu",
+      "slug": "livan-burcu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Mario Vušković",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schäfer",
+      "slug": "a-schafer",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rønnow",
+      "slug": "f-ronnow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Burke",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Van Den Bosch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jeong Woo-Yeong",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Z. El Ouahdi",
+      "slug": "zakaria-el-ouahdi",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Heuer Fernandes",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Aebischer",
+      "slug": "michel-aebischer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Latte Lath",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 67,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Møller Wolfe",
+      "slug": "david-moller-wolfe",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Rothe",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Daka",
+      "slug": "p-daka",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "A. Grønbæk",
+      "slug": "a-gronbaek",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Imeri",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "C. Trimmel",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "T. Moffi",
+      "slug": "t-moffi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "J. Haberer",
+      "number": 19,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bornauw",
+      "number": 33,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Querfeld",
+      "number": 14,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Friedrich",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kemlein",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Raab",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Skarke",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bissi Mouelle",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Jatta",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lemke",
+      "slug": "l-lemke",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Nandja",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Otto Emerson Stange",
+      "slug": "otto-emerson-stange",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Holm",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Torunarigha",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

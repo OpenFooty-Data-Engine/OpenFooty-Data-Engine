@@ -1,0 +1,989 @@
+{
+  "meta": {
+    "id": "cornerflick:match:norwich-vs-wolves-championship-2026-12-19",
+    "url": "https://cornerflick.com/football/championship/matches/norwich-vs-wolves-championship-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:02:10+00:00",
+    "last_updated_at": "2026-12-20T00:01:12+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:norwich-vs-wolves-championship-2026-12-19",
+    "slug": "norwich-vs-wolves-championship-2026-12-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 22",
+    "matchday": 22,
+    "kickoff_at": "2026-12-19T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Carrow Road",
+      "city": "Norwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Kirk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Norwich",
+      "slug": "norwich",
+      "code": "NOR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/norwich"
+    },
+    "away": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-rodrigo-gomes",
+      "anchor": "e-3-0-goal-rodrigo-gomes",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rodrigo Gomes",
+      "credited_side": "away"
+    },
+    {
+      "id": "39-0-goal-andre-brooks",
+      "anchor": "e-39-0-goal-andre-brooks",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Andre Brooks",
+      "assist": "Jacob Wright",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-goal-jacob-wright",
+      "anchor": "e-51-0-goal-jacob-wright",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Jacob Wright",
+      "assist": "Jose Cordoba",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-goal-mathias-kvistgaarden",
+      "anchor": "e-78-0-goal-mathias-kvistgaarden",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-rodrigo-gomes",
+      "anchor": "e-3-0-goal-rodrigo-gomes",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rodrigo Gomes",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-yellow_card-benjamin-chrisene",
+      "anchor": "e-20-0-yellow-card-benjamin-chrisene",
+      "minute": 20,
+      "clock": "20'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Benjamin Chrisene"
+    },
+    {
+      "id": "39-0-goal-andre-brooks",
+      "anchor": "e-39-0-goal-andre-brooks",
+      "minute": 39,
+      "clock": "39'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Andre Brooks",
+      "assist": "Jacob Wright",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-yellow_card-ladislav-krejci",
+      "anchor": "e-45-2-yellow-card-ladislav-krejci",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Ladislav Krejčí"
+    },
+    {
+      "id": "45-3-red_card-kenny-mclean",
+      "anchor": "e-45-3-red-card-kenny-mclean",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Kenny McLean"
+    },
+    {
+      "id": "45-3-var-kenny-mclean",
+      "anchor": "e-45-3-var-kenny-mclean",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Kenny McLean",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "51-0-goal-jacob-wright",
+      "anchor": "e-51-0-goal-jacob-wright",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Jacob Wright",
+      "assist": "Jose Cordoba",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-andre",
+      "anchor": "e-61-0-substitution-andre",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "André",
+      "detail": "On: Jean-Ricner Bellegarde"
+    },
+    {
+      "id": "61-0-substitution-rodrigo-gomes",
+      "anchor": "e-61-0-substitution-rodrigo-gomes",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Rodrigo Gomes",
+      "detail": "On: Rafiki Said Ahamada"
+    },
+    {
+      "id": "69-0-substitution-andre-brooks",
+      "anchor": "e-69-0-substitution-andre-brooks",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Andre Brooks",
+      "detail": "On: Kellen Fisher"
+    },
+    {
+      "id": "69-0-substitution-thomas-doyle",
+      "anchor": "e-69-0-substitution-thomas-doyle",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Thomas Doyle",
+      "detail": "On: Sean Neave"
+    },
+    {
+      "id": "69-0-substitution-yacouba-nasser-djiga",
+      "anchor": "e-69-0-substitution-yacouba-nasser-djiga",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Yacouba Nasser Djiga",
+      "detail": "On: Yerson Mosquera"
+    },
+    {
+      "id": "74-0-yellow_card-jacob-wright",
+      "anchor": "e-74-0-yellow-card-jacob-wright",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Jacob Wright"
+    },
+    {
+      "id": "77-0-yellow_card-yerson-mosquera",
+      "anchor": "e-77-0-yellow-card-yerson-mosquera",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Yerson Mosquera"
+    },
+    {
+      "id": "77-0-yellow_card-mathias-kvistgaarden",
+      "anchor": "e-77-0-yellow-card-mathias-kvistgaarden",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden"
+    },
+    {
+      "id": "78-0-substitution-anthony-musaba",
+      "anchor": "e-78-0-substitution-anthony-musaba",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Anthony Musaba",
+      "detail": "On: Darlin Yongwa"
+    },
+    {
+      "id": "78-0-substitution-jacob-wright",
+      "anchor": "e-78-0-substitution-jacob-wright",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Jacob Wright",
+      "detail": "On: Pelle Mattsson"
+    },
+    {
+      "id": "78-0-goal-mathias-kvistgaarden",
+      "anchor": "e-78-0-goal-mathias-kvistgaarden",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-substitution-hugo-bueno",
+      "anchor": "e-80-0-substitution-hugo-bueno",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Wolves",
+      "player": "Hugo Bueno",
+      "detail": "On: Tawanda Chirewa"
+    },
+    {
+      "id": "81-0-red_card-mathias-kvistgaarden",
+      "anchor": "e-81-0-red-card-mathias-kvistgaarden",
+      "minute": 81,
+      "clock": "81'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Norwich",
+      "player": "Mathias Kvistgaarden"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Norwich",
+      "team_slug": "norwich",
+      "formation": "4-2-3-1",
+      "coach": "P. Clement",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "D. Grimshaw",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "B. Chrisene",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "J. Córdoba",
+          "position": "DF",
+          "slug": "jose-cordoba"
+        },
+        {
+          "number": 6,
+          "name": "H. Darling",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Stacey",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "S. Field",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "K. McLean",
+          "position": "MF",
+          "slug": "kenny-mclean"
+        },
+        {
+          "number": 49,
+          "name": "A. Musaba",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Jacob Wright",
+          "position": "MF",
+          "slug": "jacob-wright"
+        },
+        {
+          "number": 11,
+          "name": "A. Brooks",
+          "position": "MF",
+          "slug": "a-brooks"
+        },
+        {
+          "number": 30,
+          "name": "M. Kvistgaarden",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "A. Crnac",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "K. Fisher",
+          "position": "DF",
+          "slug": "k-fisher"
+        },
+        {
+          "number": 7,
+          "name": "P. Mattsson",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. Makama",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "P. Maghoma",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "M. Topić",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "D. Yongwa",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "V. Kovačević",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Bruno Alves",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 34,
+          "name": "N. Djiga",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Rodrigo Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Armstrong",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "T. Chirewa",
+          "position": "FW",
+          "slug": "t-chirewa"
+        },
+        {
+          "number": 15,
+          "name": "Y. Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Traoré",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 29,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.96,
+      "away": 2.62,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 279,
+      "away": 461,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Jacob Wright",
+      "slug": "jacob-wright",
+      "number": 16,
+      "position": "MF",
+      "rating": 8.3,
+      "minutes": 78,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Brooks",
+      "slug": "a-brooks",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Gomes",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Grimshaw",
+      "number": 32,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Córdoba",
+      "slug": "jose-cordoba",
+      "number": 33,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kvistgaarden",
+      "number": 30,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 81,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "H. Darling",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Field",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 29,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Musaba",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 29,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chirewa",
+      "slug": "t-chirewa",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Trippier",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 21,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Mattsson",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "K. Fisher",
+      "slug": "k-fisher",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 21,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Armstrong",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Djiga",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "D. Yongwa",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Mosquera",
+      "number": 15,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 21,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stacey",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Chrisene",
+      "number": 14,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. McLean",
+      "slug": "kenny-mclean",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 48
+    },
+    {
+      "team_side": "away",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "M. Topić",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Makama",
+      "number": 24,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Maghoma",
+      "number": 25,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "V. Kovačević",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Crnac",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Bruno Alves",
+      "number": 28,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Traoré",
+      "number": 12,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

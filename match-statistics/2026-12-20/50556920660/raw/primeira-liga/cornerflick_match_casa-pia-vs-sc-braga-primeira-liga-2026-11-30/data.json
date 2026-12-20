@@ -1,0 +1,990 @@
+{
+  "meta": {
+    "id": "cornerflick:match:casa-pia-vs-sc-braga-primeira-liga-2026-11-30",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/casa-pia-vs-sc-braga-primeira-liga-2026-11-30",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:25+00:00",
+    "last_updated_at": "2026-12-03T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:casa-pia-vs-sc-braga-primeira-liga-2026-11-30",
+    "slug": "casa-pia-vs-sc-braga-primeira-liga-2026-11-30",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-30T20:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Municipal de Rio Maior",
+      "city": "Rio Mayor"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Antonio Nobre"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Casa Pia",
+      "slug": "casa-pia",
+      "code": "CAS",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/casa-pia"
+    },
+    "away": {
+      "name": "SC Braga",
+      "slug": "sc-braga",
+      "code": "SCB",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sc-braga"
+    }
+  },
+  "goals": [
+    {
+      "id": "41-0-goal-mohamed-salah-el-boukammiri",
+      "anchor": "e-41-0-goal-mohamed-salah-el-boukammiri",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Mohamed Salah El Boukammiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-gustaf-lagerbielke",
+      "anchor": "e-90-4-goal-gustaf-lagerbielke",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Gustaf Lagerbielke",
+      "assist": "Flinto Augusto Patrão Da Costa",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-yellow_card-domingos-jose-gabriel-bandeira",
+      "anchor": "e-28-0-yellow-card-domingos-jose-gabriel-bandeira",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Domingos José Gabriel Bandeira"
+    },
+    {
+      "id": "41-0-goal-mohamed-salah-el-boukammiri",
+      "anchor": "e-41-0-goal-mohamed-salah-el-boukammiri",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Mohamed Salah El Boukammiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-diogo-martins-travassos",
+      "anchor": "e-45-0-yellow-card-diogo-martins-travassos",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Diogo Martins Travassos"
+    },
+    {
+      "id": "45-2-var-joao-moutinho",
+      "anchor": "e-45-2-var-joao-moutinho",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "var",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "João Moutinho",
+      "detail": "Original decision changed"
+    },
+    {
+      "id": "52-0-missed_penalty-ricardo-horta",
+      "anchor": "e-52-0-missed-penalty-ricardo-horta",
+      "minute": 52,
+      "clock": "52'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Ricardo Horta"
+    },
+    {
+      "id": "60-0-substitution-joao-moutinho",
+      "anchor": "e-60-0-substitution-joao-moutinho",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "João Moutinho",
+      "detail": "On: Demir Ege Tıknaz"
+    },
+    {
+      "id": "60-0-substitution-gabriel-martinez-aguilera",
+      "anchor": "e-60-0-substitution-gabriel-martinez-aguilera",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Gabriel Martínez Aguilera",
+      "detail": "On: Mario Dorgeles"
+    },
+    {
+      "id": "60-0-substitution-fra-navarro",
+      "anchor": "e-60-0-substitution-fra-navarro",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Fra Navarro",
+      "detail": "On: Jovan Milosevic"
+    },
+    {
+      "id": "61-0-red_card-domingos-jose-gabriel-bandeira",
+      "anchor": "e-61-0-red-card-domingos-jose-gabriel-bandeira",
+      "minute": 61,
+      "clock": "61'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Domingos José Gabriel Bandeira"
+    },
+    {
+      "id": "63-0-substitution-henrique-araujo",
+      "anchor": "e-63-0-substitution-henrique-araujo",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Henrique Araújo",
+      "detail": "On: João Goulart"
+    },
+    {
+      "id": "69-0-red_card-diogo-martins-travassos",
+      "anchor": "e-69-0-red-card-diogo-martins-travassos",
+      "minute": 69,
+      "clock": "69'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Diogo Martins Travassos"
+    },
+    {
+      "id": "73-0-substitution-pau-victor",
+      "anchor": "e-73-0-substitution-pau-victor",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Pau Victor",
+      "detail": "On: Jonas Wind"
+    },
+    {
+      "id": "73-0-substitution-jean-baptiste-gorby",
+      "anchor": "e-73-0-substitution-jean-baptiste-gorby",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Jean-Baptiste Gorby",
+      "detail": "On: Flinto Augusto Patrão Da Costa"
+    },
+    {
+      "id": "76-0-substitution-sebastian-perez",
+      "anchor": "e-76-0-substitution-sebastian-perez",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Sebastián Pérez",
+      "detail": "On: Lawrence Ofori"
+    },
+    {
+      "id": "85-0-substitution-mohamed-salah-el-boukammiri",
+      "anchor": "e-85-0-substitution-mohamed-salah-el-boukammiri",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Mohamed Salah El Boukammiri",
+      "detail": "On:  Márcio Gabriel Ferreira Pereira"
+    },
+    {
+      "id": "85-0-substitution-jeremy-livolant",
+      "anchor": "e-85-0-substitution-jeremy-livolant",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Jérémy Livolant",
+      "detail": "On: Evans Maurin"
+    },
+    {
+      "id": "90-4-goal-gustaf-lagerbielke",
+      "anchor": "e-90-4-goal-gustaf-lagerbielke",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Braga",
+      "player": "Gustaf Lagerbielke",
+      "assist": "Flinto Augusto Patrão Da Costa",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-yellow_card-selvi-clua",
+      "anchor": "e-90-6-yellow-card-selvi-clua",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Casa Pia",
+      "player": "Selvi Clua"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Casa Pia",
+      "team_slug": "casa-pia",
+      "formation": "4-3-3",
+      "coach": "Filipe Coelho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Sequeira",
+          "position": "GK",
+          "slug": "p-sequeira"
+        },
+        {
+          "number": 18,
+          "name": "Geraldes",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "David Sousa",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Kaly",
+          "position": "DF"
+        },
+        {
+          "number": 75,
+          "name": "Pedro Rosas",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "João Pedro Seno Luís Rêgo",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "S. Pérez",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Silvi",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. El Boukammiri",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Henrique Araújo",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "J. Livolant",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 59,
+          "name": "Abdu Dafe",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Rochinha",
+          "position": "FW"
+        },
+        {
+          "number": 90,
+          "name": "Cassiano",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Gabi Pereira",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Felipe Silva",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "João Goulart",
+          "position": "DF"
+        },
+        {
+          "number": 95,
+          "name": "Ivan Mandić",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "E. Maurin",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "L. Ofori",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "B. Pauwels",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "K. Prieto",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "A. Zouin",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Braga",
+      "team_slug": "sc-braga",
+      "formation": "4-2-3-1",
+      "coach": "Franclim Carvalho",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Bernardo Fontes",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Víctor Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "A. Barišić",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Lagerbielke",
+          "position": "DF",
+          "slug": "gustaf-lagerbielke"
+        },
+        {
+          "number": 7,
+          "name": "Diogo Travassos",
+          "position": "DF",
+          "slug": "diogo-travassos"
+        },
+        {
+          "number": 29,
+          "name": "J. Gorby",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "João Moutinho",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Ricardo Horta",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Pau Victor",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "Gabri Martínez",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Fran Navarro",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "A. Bajrami",
+          "position": "DF",
+          "slug": "adrian-bajrami"
+        },
+        {
+          "number": 20,
+          "name": "M. Dorgeles",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Gabriel Silva",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Huseinbašić",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Tomás Marqués",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Milošević",
+          "position": "FW",
+          "slug": "j-milosevic"
+        },
+        {
+          "number": 50,
+          "name": "Diego Rodrigues",
+          "position": "MF",
+          "slug": "diego-rodrigues"
+        },
+        {
+          "number": 12,
+          "name": "Tiago Sá",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Sergio Barcia",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "E. Tıknaz",
+          "position": "MF",
+          "slug": "e-tiknaz"
+        },
+        {
+          "number": 19,
+          "name": "J. Wind",
+          "position": "FW"
+        },
+        {
+          "number": 98,
+          "name": "Flinto Augusto Patrão Da Costa",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.78,
+      "away": 2.42,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 316,
+      "away": 488,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. El Boukammiri",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Lagerbielke",
+      "slug": "gustaf-lagerbielke",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "E. Tıknaz",
+      "slug": "e-tiknaz",
+      "number": 34,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "João Moutinho",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "J. Milošević",
+      "slug": "j-milosevic",
+      "number": 17,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "P. Sequeira",
+      "slug": "p-sequeira",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Flinto Augusto Patrão Da Costa",
+      "rating": 6.9,
+      "minutes": 17,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Henrique Araújo",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "Pau Victor",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "Silvi",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Bernardo Fontes",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Barišić",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Maurin",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Rosas",
+      "number": 75,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Livolant",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Ricardo Horta",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "João Goulart",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "Víctor Gómez",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Fran Navarro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ofori",
+      "number": 80,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Gabi Pereira",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gorby",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "David Sousa",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Wind",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "S. Pérez",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Geraldes",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Kaly",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Gabri Martínez",
+      "number": 77,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dorgeles",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "João Pedro Seno Luís Rêgo",
+      "number": 70,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Travassos",
+      "slug": "diogo-travassos",
+      "number": 7,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Rochinha",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Zouin",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Prieto",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Pauwels",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ivan Mandić",
+      "number": 95,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Felipe Silva",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cassiano",
+      "number": 90,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Abdu Dafe",
+      "number": 59,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bajrami",
+      "slug": "adrian-bajrami",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Gabriel Silva",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Huseinbašić",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tomás Marqués",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Diego Rodrigues",
+      "slug": "diego-rodrigues",
+      "number": 50,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tiago Sá",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Sergio Barcia",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

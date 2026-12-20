@@ -1,0 +1,988 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-eintracht-frankfurt-bundesliga-2026-12-19",
+    "url": "https://cornerflick.com/football/bundesliga/matches/bayer-leverkusen-vs-eintracht-frankfurt-bundesliga-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:51:24+00:00",
+    "last_updated_at": "2026-12-19T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bayer-leverkusen-vs-eintracht-frankfurt-bundesliga-2026-12-19",
+    "slug": "bayer-leverkusen-vs-eintracht-frankfurt-bundesliga-2026-12-19",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-19T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "BayArena",
+      "city": "Bayer Leverkusen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniel Siebert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bayer Leverkusen",
+      "slug": "bayer-leverkusen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/bayer-leverkusen"
+    },
+    "away": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-afonso-moreira",
+      "anchor": "e-11-0-goal-afonso-moreira",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "assist": "Moussa Diaby",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-penalty-patrik-schick",
+      "anchor": "e-83-0-penalty-patrik-schick",
+      "minute": 83,
+      "clock": "83'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-afonso-moreira",
+      "anchor": "e-88-0-goal-afonso-moreira",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "assist": "Malik Tillman",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-malik-pimpong",
+      "anchor": "e-90-0-goal-malik-pimpong",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Malik Pimpong",
+      "assist": "Can Yilmaz Uzun",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-nathan-tella",
+      "anchor": "e-90-2-goal-nathan-tella",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Nathan Tella",
+      "assist": "Ibrahim Maza",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-afonso-moreira",
+      "anchor": "e-11-0-goal-afonso-moreira",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "assist": "Moussa Diaby",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-2-yellow_card-equi-fernandez",
+      "anchor": "e-45-2-yellow-card-equi-fernandez",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Equi Fernández"
+    },
+    {
+      "id": "56-0-yellow_card-ritsu-doan",
+      "anchor": "e-56-0-yellow-card-ritsu-doan",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Ritsu Doan"
+    },
+    {
+      "id": "63-0-red_card-elias-niklas-baum",
+      "anchor": "e-63-0-red-card-elias-niklas-baum",
+      "minute": 63,
+      "clock": "63'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Elias Niklas Baum"
+    },
+    {
+      "id": "71-0-substitution-ritsu-doan",
+      "anchor": "e-71-0-substitution-ritsu-doan",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Ritsu Doan",
+      "detail": "On: Keita Kosugi"
+    },
+    {
+      "id": "71-0-substitution-moussa-diaby",
+      "anchor": "e-71-0-substitution-moussa-diaby",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Moussa Diaby",
+      "detail": "On: Malik Tillman"
+    },
+    {
+      "id": "74-0-substitution-fares-chaibi",
+      "anchor": "e-74-0-substitution-fares-chaibi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Farès Chaïbi",
+      "detail": "On: Ayoube Amaimouni-Echghouyab"
+    },
+    {
+      "id": "81-0-yellow_card-raphael-onyedika-nwadike",
+      "anchor": "e-81-0-yellow-card-raphael-onyedika-nwadike",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Raphael Onyedika Nwadike"
+    },
+    {
+      "id": "83-0-penalty-patrik-schick",
+      "anchor": "e-83-0-penalty-patrik-schick",
+      "minute": 83,
+      "clock": "83'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-jonathan-burkardt",
+      "anchor": "e-84-0-substitution-jonathan-burkardt",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "detail": "On: Younes Ebnoutalib"
+    },
+    {
+      "id": "84-0-substitution-noel-aseko",
+      "anchor": "e-84-0-substitution-noel-aseko",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Noel Aseko",
+      "detail": "On: Malik Pimpong"
+    },
+    {
+      "id": "84-0-substitution-patrik-schick",
+      "anchor": "e-84-0-substitution-patrik-schick",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "detail": "On: Christian Kofane"
+    },
+    {
+      "id": "88-0-goal-afonso-moreira",
+      "anchor": "e-88-0-goal-afonso-moreira",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "assist": "Malik Tillman",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-afonso-moreira",
+      "anchor": "e-89-0-substitution-afonso-moreira",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira",
+      "detail": "On: Nathan Tella"
+    },
+    {
+      "id": "89-0-substitution-miguel-gutierrez",
+      "anchor": "e-89-0-substitution-miguel-gutierrez",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Miguel Gutiérrez",
+      "detail": "On: Guéla Doué"
+    },
+    {
+      "id": "90-0-goal-malik-pimpong",
+      "anchor": "e-90-0-goal-malik-pimpong",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Malik Pimpong",
+      "assist": "Can Yilmaz Uzun",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-nathan-tella",
+      "anchor": "e-90-2-goal-nathan-tella",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bayer Leverkusen",
+      "player": "Nathan Tella",
+      "assist": "Ibrahim Maza",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bayer Leverkusen",
+      "team_slug": "bayer-leverkusen",
+      "formation": "4-2-3-1",
+      "coach": "Carles Martínez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Flekken",
+          "position": "GK",
+          "slug": "mark-flekken"
+        },
+        {
+          "number": 4,
+          "name": "J. Quansah",
+          "position": "DF",
+          "slug": "jarell-quansah"
+        },
+        {
+          "number": 12,
+          "name": "E. Tapsoba",
+          "position": "DF",
+          "slug": "e-tapsoba"
+        },
+        {
+          "number": 2,
+          "name": "F. Medina",
+          "position": "DF",
+          "slug": "facundo-medina"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Gutiérrez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Aleix García",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "M. Diaby",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "I. Maza",
+          "position": "MF",
+          "slug": "ibrahim-maza"
+        },
+        {
+          "number": 9,
+          "name": "Afonso Moreira",
+          "position": "MF",
+          "slug": "afonso-moreira"
+        },
+        {
+          "number": 14,
+          "name": "P. Schick",
+          "position": "FW",
+          "slug": "p-schick"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "M. Tillman",
+          "position": "MF",
+          "slug": "malik-tillman"
+        },
+        {
+          "number": 5,
+          "name": "L. Badé",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Lucas Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "J. Blaswich",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "M. Culbreath",
+          "position": "MF",
+          "slug": "m-culbreath"
+        },
+        {
+          "number": 20,
+          "name": "G. Doué",
+          "position": "DF",
+          "slug": "g-doue"
+        },
+        {
+          "number": 7,
+          "name": "J. Hofmann",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Christian Kofane",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Tella",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "4-4-2",
+      "coach": "A. Hütter",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "A. Knauff",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "J. Maluze",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Brassier",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Dōan",
+          "position": "MF",
+          "slug": "ritsu-doan"
+        },
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF",
+          "slug": "r-onyedika"
+        },
+        {
+          "number": 8,
+          "name": "F. Chaïbi",
+          "position": "MF",
+          "slug": "fares-chaibi"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "FW",
+          "slug": "can-uzun"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "A. Amaimouni",
+          "position": "FW",
+          "slug": "ayoube-amaimouni-echghouyab"
+        },
+        {
+          "number": 31,
+          "name": "L. Arrhov",
+          "position": "MF",
+          "slug": "l-arrhov"
+        },
+        {
+          "number": 34,
+          "name": "N. Collins",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW",
+          "slug": "y-ebnoutalib"
+        },
+        {
+          "number": 33,
+          "name": "J. Grahl",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "O. HÃ¸jlund",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "N. Ilicevic",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "K. Kosugi",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.02,
+      "away": 1.32,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 429,
+      "away": 437,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Afonso Moreira",
+      "slug": "afonso-moreira",
+      "number": 9,
+      "position": "MF",
+      "rating": 8.8,
+      "minutes": 89,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tella",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 1,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Schick",
+      "slug": "p-schick",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 84,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Diaby",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 71,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pimpong",
+      "number": 35,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 6,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Medina",
+      "slug": "facundo-medina",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Tapsoba",
+      "slug": "e-tapsoba",
+      "number": 12,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Miguel Gutiérrez",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "C. Uzun",
+      "slug": "can-uzun",
+      "number": 42,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Aleix García",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Tillman",
+      "slug": "malik-tillman",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 19,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Quansah",
+      "slug": "jarell-quansah",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Christian Kofane",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Flekken",
+      "slug": "mark-flekken",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Doué",
+      "slug": "g-doue",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "I. Maza",
+      "slug": "ibrahim-maza",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Onyedika",
+      "slug": "r-onyedika",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Burkardt",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "E. Fernández",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Amaimouni",
+      "slug": "ayoube-amaimouni-echghouyab",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "F. Chaïbi",
+      "slug": "fares-chaibi",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ebnoutalib",
+      "slug": "y-ebnoutalib",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Aséko Nkili",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brassier",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Knauff",
+      "number": 7,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Kosugi",
+      "number": 26,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Maluze",
+      "number": 37,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Dōan",
+      "slug": "ritsu-doan",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Kauã Santos",
+      "number": 40,
+      "position": "GK",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Elias Baum",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hofmann",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Culbreath",
+      "slug": "m-culbreath",
+      "number": 42,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Blaswich",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Badé",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Vázquez",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Arrhov",
+      "slug": "l-arrhov",
+      "number": 31,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Collins",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Grahl",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "O. HÃ¸jlund",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ilicevic",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

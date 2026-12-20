@@ -1,0 +1,930 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lorient-vs-lille-ligue-1-2026-12-13",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lorient-vs-lille-ligue-1-2026-12-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:36:29+00:00",
+    "last_updated_at": "2026-12-16T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lorient-vs-lille-ligue-1-2026-12-13",
+    "slug": "lorient-vs-lille-ligue-1-2026-12-13",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-13T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stade du Moustoir",
+      "city": "Lorient"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremy Stinat"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lorient",
+      "slug": "lorient",
+      "code": "LOR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lorient"
+    },
+    "away": {
+      "name": "Lille",
+      "slug": "lille",
+      "code": "LIL",
+      "country_code": "FR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lille"
+    }
+  },
+  "goals": [
+    {
+      "id": "84-0-goal-noah-mbamba",
+      "anchor": "e-84-0-goal-noah-mbamba",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Mbamba",
+      "assist": "Aiyegun Tosin",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-penalty-gabin-bernardeau",
+      "anchor": "e-90-0-penalty-gabin-bernardeau",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-red_card-ngalayel-mukau",
+      "anchor": "e-18-0-red-card-ngalayel-mukau",
+      "minute": 18,
+      "clock": "18'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ngal'ayel Mukau"
+    },
+    {
+      "id": "63-0-substitution-souleymane-faye",
+      "anchor": "e-63-0-substitution-souleymane-faye",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Souleymane Faye",
+      "detail": "On: Isak Jensen"
+    },
+    {
+      "id": "63-0-substitution-theo-le-bris",
+      "anchor": "e-63-0-substitution-theo-le-bris",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Théo Le Bris",
+      "detail": "On: Arsène Kouassi"
+    },
+    {
+      "id": "64-0-substitution-soriba-diaoune",
+      "anchor": "e-64-0-substitution-soriba-diaoune",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Soriba Diaoune",
+      "detail": "On: Gaëtan Perrin"
+    },
+    {
+      "id": "64-0-substitution-hakon-arnar-haraldsson",
+      "anchor": "e-64-0-substitution-hakon-arnar-haraldsson",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Hákon Arnar Haraldsson",
+      "detail": "On: Dilane Bakwa"
+    },
+    {
+      "id": "73-0-yellow_card-alexsandro",
+      "anchor": "e-73-0-yellow-card-alexsandro",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Alexsandro"
+    },
+    {
+      "id": "74-0-substitution-jean-victor-makengo",
+      "anchor": "e-74-0-substitution-jean-victor-makengo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Jean-Victor Makengo",
+      "detail": "On: Noah Mbamba"
+    },
+    {
+      "id": "74-0-substitution-noah-cadiou",
+      "anchor": "e-74-0-substitution-noah-cadiou",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Cadiou",
+      "detail": "On: Gabin Bernardeau"
+    },
+    {
+      "id": "78-0-substitution-ayase-ueda",
+      "anchor": "e-78-0-substitution-ayase-ueda",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "detail": "On: Olivier Giroud"
+    },
+    {
+      "id": "78-0-substitution-calvin-verdonk",
+      "anchor": "e-78-0-substitution-calvin-verdonk",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Calvin Verdonk",
+      "detail": "On: Romain Perraud"
+    },
+    {
+      "id": "83-0-substitution-mamadou-kone",
+      "anchor": "e-83-0-substitution-mamadou-kone",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Mamadou Kone",
+      "detail": "On: Aiyegun Tosin"
+    },
+    {
+      "id": "84-0-goal-noah-mbamba",
+      "anchor": "e-84-0-goal-noah-mbamba",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Noah Mbamba",
+      "assist": "Aiyegun Tosin",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-yellow_card-isaac-cossier",
+      "anchor": "e-87-0-yellow-card-isaac-cossier",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Isaac Cossier"
+    },
+    {
+      "id": "88-0-var-arthur-avom",
+      "anchor": "e-88-0-var-arthur-avom",
+      "minute": 88,
+      "clock": "88'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Arthur Avom"
+    },
+    {
+      "id": "90-0-substitution-nathan-ngoy",
+      "anchor": "e-90-0-substitution-nathan-ngoy",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lille",
+      "player": "Nathan Ngoy",
+      "detail": "On: Osame Sahraoui"
+    },
+    {
+      "id": "90-0-penalty-gabin-bernardeau",
+      "anchor": "e-90-0-penalty-gabin-bernardeau",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-yellow_card-gabin-bernardeau",
+      "anchor": "e-90-2-yellow-card-gabin-bernardeau",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lorient",
+      "player": "Gabin Bernardeau"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lorient",
+      "team_slug": "lorient",
+      "formation": "3-4-2-1",
+      "coach": "A. Dujeux",
+      "starting_xi": [
+        {
+          "number": 38,
+          "name": "Y. Mvogo",
+          "position": "GK",
+          "slug": "yvon-mvogo"
+        },
+        {
+          "number": 30,
+          "name": "S. Kuzmić",
+          "position": "DF",
+          "slug": "s-kuzmic"
+        },
+        {
+          "number": 3,
+          "name": "M. Talbi",
+          "position": "DF",
+          "slug": "montassar-talbi"
+        },
+        {
+          "number": 95,
+          "name": "S. Touré",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "D. Sylla",
+          "position": "MF"
+        },
+        {
+          "number": 62,
+          "name": "A. Avom",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Cadiou",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Le Bris",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Makengo",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "S. Faye",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "M. Kone",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "A. Tosin",
+          "position": "FW",
+          "slug": "a-tosin"
+        },
+        {
+          "number": 33,
+          "name": "G. Bernardeau",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "A. Georgen",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "B. Kamara",
+          "position": "GK"
+        },
+        {
+          "number": 77,
+          "name": "P. Katseris",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "K. Kouassi",
+          "position": "DF",
+          "slug": "k-kouassi"
+        },
+        {
+          "number": 72,
+          "name": "N. Mbamba",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "N. Obaretin",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "I. Jensen",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lille",
+      "team_slug": "lille",
+      "formation": "4-1-4-1",
+      "coach": "Davide Ancelotti",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Özer",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "N. Ngoy",
+          "position": "DF",
+          "slug": "nathan-ngoy"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "I. Cossier",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "C. Verdonk",
+          "position": "DF",
+          "slug": "c-verdonk"
+        },
+        {
+          "number": 6,
+          "name": "N. Bentaleb",
+          "position": "MF",
+          "slug": "nabil-bentaleb"
+        },
+        {
+          "number": 17,
+          "name": "N. Mukau",
+          "position": "MF",
+          "slug": "ngalayel-mukau"
+        },
+        {
+          "number": 10,
+          "name": "H. Haraldsson",
+          "position": "MF",
+          "slug": "h-haraldsson"
+        },
+        {
+          "number": 21,
+          "name": "B. André",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "S. Diaoune",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "A. Ueda",
+          "position": "FW",
+          "slug": "ayase-ueda"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "O. Sahraoui",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "D. Bakwa",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "G. Perrin",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "R. Perraud",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "M. Kjærgaard",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "M. Goffi",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "O. Giroud",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "O. Gill",
+          "position": "GK",
+          "slug": "o-gill"
+        },
+        {
+          "number": 2,
+          "name": "L. Srdanovic",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 34,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.96,
+      "away": 0.53,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 545,
+      "away": 482,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "N. Mbamba",
+      "number": 72,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 16,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "S. Touré",
+      "number": 95,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Bernardeau",
+      "number": 33,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 16,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Talbi",
+      "slug": "montassar-talbi",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Avom",
+      "number": 62,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Mvogo",
+      "slug": "yvon-mvogo",
+      "number": 38,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Özer",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Jensen",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "N. Cadiou",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "J. Makengo",
+      "number": 17,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sylla",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kone",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kuzmić",
+      "slug": "s-kuzmic",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Verdonk",
+      "slug": "c-verdonk",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "N. Bentaleb",
+      "slug": "nabil-bentaleb",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Kouassi",
+      "slug": "k-kouassi",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Tosin",
+      "slug": "a-tosin",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 7,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ueda",
+      "slug": "ayase-ueda",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "T. Le Bris",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "H. Haraldsson",
+      "slug": "h-haraldsson",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "S. Faye",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bakwa",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ngoy",
+      "slug": "nathan-ngoy",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "Alexsandro Ribeiro",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Sahraoui",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "O. Giroud",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Perrin",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "I. Cossier",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Perraud",
+      "number": 15,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. André",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Diaoune",
+      "number": 35,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mukau",
+      "slug": "ngalayel-mukau",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.2,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "N. Obaretin",
+      "number": 55,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Katseris",
+      "number": 77,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "B. Kamara",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Georgen",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Srdanovic",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "O. Gill",
+      "slug": "o-gill",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Goffi",
+      "number": 38,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kjærgaard",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

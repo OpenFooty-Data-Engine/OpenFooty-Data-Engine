@@ -1,0 +1,964 @@
+{
+  "meta": {
+    "id": "cornerflick:match:cardiff-vs-southampton-championship-2026-12-12",
+    "url": "https://cornerflick.com/football/championship/matches/cardiff-vs-southampton-championship-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:13+00:00",
+    "last_updated_at": "2026-12-15T23:00:58+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:cardiff-vs-southampton-championship-2026-12-12",
+    "slug": "cardiff-vs-southampton-championship-2026-12-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 21",
+    "matchday": 21,
+    "kickoff_at": "2026-12-12T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Cardiff City Stadium",
+      "city": "Cardiff"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Craig Pawson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    },
+    "away": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    }
+  },
+  "goals": [
+    {
+      "id": "49-0-penalty-jack-moylan",
+      "anchor": "e-49-0-penalty-jack-moylan",
+      "minute": 49,
+      "clock": "49'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-christopher-willock",
+      "anchor": "e-66-0-goal-christopher-willock",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "assist": "Calum Scanlon",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-jack-moylan",
+      "anchor": "e-70-0-goal-jack-moylan",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-goal-cyle-larin",
+      "anchor": "e-74-0-goal-cyle-larin",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-1-goal-yousef-salech",
+      "anchor": "e-90-1-goal-yousef-salech",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Yousef Salech",
+      "assist": "Ollie·Tanner",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-yellow_card-caspar-jander",
+      "anchor": "e-21-0-yellow-card-caspar-jander",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Caspar Jander"
+    },
+    {
+      "id": "24-0-red_card-caspar-jander",
+      "anchor": "e-24-0-red-card-caspar-jander",
+      "minute": 24,
+      "clock": "24'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Caspar Jander"
+    },
+    {
+      "id": "49-0-penalty-jack-moylan",
+      "anchor": "e-49-0-penalty-jack-moylan",
+      "minute": 49,
+      "clock": "49'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-kuryu-matsuki",
+      "anchor": "e-56-0-substitution-kuryu-matsuki",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "detail": "On: Léo Scienza"
+    },
+    {
+      "id": "59-0-yellow_card-joel-colwill",
+      "anchor": "e-59-0-yellow-card-joel-colwill",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Joel Colwill"
+    },
+    {
+      "id": "66-0-goal-christopher-willock",
+      "anchor": "e-66-0-goal-christopher-willock",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "assist": "Calum Scanlon",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-jack-moylan",
+      "anchor": "e-70-0-goal-jack-moylan",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "C. Ashford",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-mads-roerslev",
+      "anchor": "e-71-0-substitution-mads-roerslev",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Mads Roerslev",
+      "detail": "On: Samuel Edozie"
+    },
+    {
+      "id": "71-0-substitution-lewis-dobbin",
+      "anchor": "e-71-0-substitution-lewis-dobbin",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "detail": "On: Welington"
+    },
+    {
+      "id": "74-0-goal-cyle-larin",
+      "anchor": "e-74-0-goal-cyle-larin",
+      "minute": 74,
+      "clock": "74'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "credited_side": "away"
+    },
+    {
+      "id": "75-0-substitution-joel-colwill",
+      "anchor": "e-75-0-substitution-joel-colwill",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "detail": "On: Ronan Kpakio"
+    },
+    {
+      "id": "76-0-substitution-christopher-willock",
+      "anchor": "e-76-0-substitution-christopher-willock",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "detail": "On: Ollie·Tanner"
+    },
+    {
+      "id": "85-0-substitution-david-turnbull",
+      "anchor": "e-85-0-substitution-david-turnbull",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "David Turnbull",
+      "detail": "On: Alexander Sean Pablo Robertson"
+    },
+    {
+      "id": "86-0-yellow_card-krystian-bielik",
+      "anchor": "e-86-0-yellow-card-krystian-bielik",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Krystian Bielik"
+    },
+    {
+      "id": "90-1-goal-yousef-salech",
+      "anchor": "e-90-1-goal-yousef-salech",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Yousef Salech",
+      "assist": "Ollie·Tanner",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-6-substitution-c-ashford",
+      "anchor": "e-90-6-substitution-c-ashford",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "C. Ashford",
+      "detail": "On: jake davies"
+    },
+    {
+      "id": "90-6-substitution-jack-moylan",
+      "anchor": "e-90-6-substitution-jack-moylan",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "detail": "On: Troy perrett"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-1-4-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "DF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 5,
+          "name": "K. Bielik",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Colwill",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "MF",
+          "slug": "j-moylan"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Salech",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "R. Tankiewicz",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "A. Robertson",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Perrett",
+          "position": "MF",
+          "slug": "t-perrett"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 53,
+          "name": "jake davies",
+          "position": "MF"
+        },
+        {
+          "number": 54,
+          "name": "J Thomas",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "Charlie Holt",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 2,
+          "name": "M. Roerslev",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Jander",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Larin",
+          "position": "FW",
+          "slug": "cyle-larin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW",
+          "slug": "d-mubama"
+        },
+        {
+          "number": 7,
+          "name": "Léo Scienza",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 35,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 18,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 5.37,
+      "away": 0.64,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 15,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 541,
+      "away": 288,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Moylan",
+      "slug": "j-moylan",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 96,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "C. Willock",
+      "number": 16,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 76,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Salech",
+      "number": 9,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Cian Ashford",
+      "number": 45,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 96,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Larin",
+      "slug": "cyle-larin",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Scanlon",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Turnbull",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bagan",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Tanner",
+      "number": 11,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 14,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "N. Trott",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Bielik",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Colwill",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Robertson",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 5,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Colwill",
+      "slug": "j-colwill",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kpakio",
+      "slug": "r-kpakio",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 15,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Schlotterbeck",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Léo Scienza",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 34,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Matsuki",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Roerslev",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Jander",
+      "number": 8,
+      "position": "MF",
+      "rating": 5,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "H. Tyrer",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Tankiewicz",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "T. Perrett",
+      "slug": "t-perrett",
+      "number": 52,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "jake davies",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J Thomas",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Charlie Holt",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Wood-Gordon",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mubama",
+      "slug": "d-mubama",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

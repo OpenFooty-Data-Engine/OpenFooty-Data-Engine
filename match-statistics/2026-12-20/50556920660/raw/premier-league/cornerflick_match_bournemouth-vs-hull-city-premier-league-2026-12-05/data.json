@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bournemouth-vs-hull-city-premier-league-2026-12-05",
+    "url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-hull-city-premier-league-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:49+00:00",
+    "last_updated_at": "2026-12-08T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bournemouth-vs-hull-city-premier-league-2026-12-05",
+    "slug": "bournemouth-vs-hull-city-premier-league-2026-12-05",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-05T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Vitality Stadium",
+      "city": "Bournemouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "John Brooks"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bournemouth",
+      "slug": "bournemouth",
+      "code": "BOU",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bournemouth"
+    },
+    "away": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-lucas-gourna-douath",
+      "anchor": "e-29-0-goal-lucas-gourna-douath",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Lucas Gourna-Douath",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-goal-mohamed-belloumi",
+      "anchor": "e-67-0-goal-mohamed-belloumi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-yellow_card-lucas-gourna-douath",
+      "anchor": "e-11-0-yellow-card-lucas-gourna-douath",
+      "minute": 11,
+      "clock": "11'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Lucas Gourna-Douath"
+    },
+    {
+      "id": "29-0-goal-lucas-gourna-douath",
+      "anchor": "e-29-0-goal-lucas-gourna-douath",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Lucas Gourna-Douath",
+      "credited_side": "away"
+    },
+    {
+      "id": "52-0-yellow_card-alex-scott",
+      "anchor": "e-52-0-yellow-card-alex-scott",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Alex Scott"
+    },
+    {
+      "id": "63-0-substitution-rayan-vitor-simplicio-rocha",
+      "anchor": "e-63-0-substitution-rayan-vitor-simplicio-rocha",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Rayan Vitor Simplício Rocha",
+      "detail": "On: Eli Kroupi"
+    },
+    {
+      "id": "63-0-substitution-tyler-adams",
+      "anchor": "e-63-0-substitution-tyler-adams",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Tyler Adams",
+      "detail": "On: Ryan Christie"
+    },
+    {
+      "id": "63-0-substitution-alex-scott",
+      "anchor": "e-63-0-substitution-alex-scott",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Alex Scott",
+      "detail": "On: Lewis Cook"
+    },
+    {
+      "id": "64-0-substitution-mohamed-ali-cho",
+      "anchor": "e-64-0-substitution-mohamed-ali-cho",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Ali Cho",
+      "detail": "On: Mohamed Belloumi"
+    },
+    {
+      "id": "64-0-substitution-lucas-gourna-douath",
+      "anchor": "e-64-0-substitution-lucas-gourna-douath",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Lucas Gourna-Douath",
+      "detail": "On: Jens Hjertø-Dahl"
+    },
+    {
+      "id": "67-0-goal-mohamed-belloumi",
+      "anchor": "e-67-0-goal-mohamed-belloumi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-substitution-sorba-thomas",
+      "anchor": "e-71-0-substitution-sorba-thomas",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Sorba Thomas",
+      "detail": "On: Ilyas Ansah"
+    },
+    {
+      "id": "71-0-substitution-brooke-norton-cuffy",
+      "anchor": "e-71-0-substitution-brooke-norton-cuffy",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Brooke Norton-Cuffy",
+      "detail": "On: Lewie Coyle"
+    },
+    {
+      "id": "71-0-substitution-adam-smith",
+      "anchor": "e-71-0-substitution-adam-smith",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Adam Smith",
+      "detail": "On: David Brooks"
+    },
+    {
+      "id": "73-0-yellow_card-matt-crooks",
+      "anchor": "e-73-0-yellow-card-matt-crooks",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Matt Crooks"
+    },
+    {
+      "id": "76-0-substitution-marcus-tavernier",
+      "anchor": "e-76-0-substitution-marcus-tavernier",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Marcus Tavernier",
+      "detail": "On: Amine Adli"
+    },
+    {
+      "id": "82-0-var-justin-kluivert",
+      "anchor": "e-82-0-var-justin-kluivert",
+      "minute": 82,
+      "clock": "82'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "88-0-var-amine-adli",
+      "anchor": "e-88-0-var-amine-adli",
+      "minute": 88,
+      "clock": "88'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Amine Adli",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "89-0-substitution-ryan-giles",
+      "anchor": "e-89-0-substitution-ryan-giles",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hull City",
+      "player": "Ryan Giles",
+      "detail": "On: Paddy McNair"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bournemouth",
+      "team_slug": "bournemouth",
+      "formation": "4-2-3-1",
+      "coach": "M. Rose",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Đ. Petrović",
+          "position": "GK",
+          "slug": "d-petrovic"
+        },
+        {
+          "number": 15,
+          "name": "A. Smith",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Hill",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "António Silva",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Truffert",
+          "position": "DF",
+          "slug": "adrien-truffert"
+        },
+        {
+          "number": 12,
+          "name": "T. Adams",
+          "position": "MF",
+          "slug": "tyler-adams"
+        },
+        {
+          "number": 8,
+          "name": "A. Scott",
+          "position": "MF",
+          "slug": "alex-scott"
+        },
+        {
+          "number": 37,
+          "name": "Rayan",
+          "position": "MF",
+          "slug": "vinicius-jr"
+        },
+        {
+          "number": 19,
+          "name": "J. Kluivert",
+          "position": "MF",
+          "slug": "justin-kluivert"
+        },
+        {
+          "number": 16,
+          "name": "M. Tavernier",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Evanilson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "R. Christie",
+          "position": "MF",
+          "slug": "ryan-christie"
+        },
+        {
+          "number": 21,
+          "name": "A. Adli",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Á. Rodríguez",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "E. Kroupi",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "M. Di Gregorio",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "J. Soler",
+          "position": "DF",
+          "slug": "j-soler"
+        },
+        {
+          "number": 18,
+          "name": "B. Diakité",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Cook",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "D. Brooks",
+          "position": "MF",
+          "slug": "d-brooks"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 18,
+          "name": "B. Norton-Cuffy",
+          "position": "DF",
+          "slug": "b-norton-cuffy"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 32,
+          "name": "N. Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Gourna-Douath",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "MF",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 50,
+          "name": "M. Cho",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "P. McNair",
+          "position": "DF",
+          "slug": "p-mcnair"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "J. Hjertø-Dahl",
+          "position": "MF",
+          "slug": "j-hjerto-dahl"
+        },
+        {
+          "number": 36,
+          "name": "C. Mouzakitis",
+          "position": "MF",
+          "slug": "c-mouzakitis"
+        },
+        {
+          "number": 1,
+          "name": "J. Butland",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Ilyas  Ansah",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 73,
+      "away": 27,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.41,
+      "away": 0.94,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 13,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 597,
+      "away": 220,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "K. Tzolakis",
+      "slug": "k-tzolakis",
+      "number": 19,
+      "position": "GK",
+      "rating": 8.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Gourna-Douath",
+      "number": 29,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 64,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Belloumi",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 26,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. Norton-Cuffy",
+      "slug": "b-norton-cuffy",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "R. Giles",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "J. Egan",
+      "slug": "j-egan",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Coyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "P. McNair",
+      "slug": "p-mcnair",
+      "number": 17,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mendy",
+      "number": 32,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "António Silva",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ajayi",
+      "slug": "s-ajayi",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Truffert",
+      "slug": "adrien-truffert",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Hjertø-Dahl",
+      "slug": "j-hjerto-dahl",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kroupi",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hill",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan",
+      "slug": "vinicius-jr",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "S. Thomas",
+      "slug": "s-thomas",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Evanilson",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kluivert",
+      "slug": "justin-kluivert",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ilyas  Ansah",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "A. Smith",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "A. Adli",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cho",
+      "number": 50,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "R. Slater",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Cook",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crooks",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Brooks",
+      "slug": "d-brooks",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Đ. Petrović",
+      "slug": "d-petrovic",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Tavernier",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "T. Adams",
+      "slug": "tyler-adams",
+      "number": 12,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "R. Christie",
+      "slug": "ryan-christie",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "A. Scott",
+      "slug": "alex-scott",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "B. Diakité",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Soler",
+      "slug": "j-soler",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Di Gregorio",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Á. Rodríguez",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Butland",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Hughes",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Herrington",
+      "slug": "lucas-herrington",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mouzakitis",
+      "slug": "c-mouzakitis",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

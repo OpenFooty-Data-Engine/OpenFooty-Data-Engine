@@ -1,0 +1,975 @@
+{
+  "meta": {
+    "id": "cornerflick:match:vfb-stuttgart-vs-union-berlin-bundesliga-2026-12-12",
+    "url": "https://cornerflick.com/football/bundesliga/matches/vfb-stuttgart-vs-union-berlin-bundesliga-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:51:28+00:00",
+    "last_updated_at": "2026-12-15T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:vfb-stuttgart-vs-union-berlin-bundesliga-2026-12-12",
+    "slug": "vfb-stuttgart-vs-union-berlin-bundesliga-2026-12-12",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-12T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "MHP Arena",
+      "city": "Stuttgart"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matthias Jollenbeck"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "VfB Stuttgart",
+      "slug": "vfb-stuttgart",
+      "code": "VFB",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/vfb-stuttgart"
+    },
+    "away": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    }
+  },
+  "goals": [
+    {
+      "id": "37-0-goal-chris-fuhrich",
+      "anchor": "e-37-0-goal-chris-fuhrich",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-goal-bilal-el-khannouss",
+      "anchor": "e-65-0-goal-bilal-el-khannouss",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-tom-rothe",
+      "anchor": "e-75-0-goal-tom-rothe",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Tom Rothe",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "34-0-yellow_card-derrick-kohn",
+      "anchor": "e-34-0-yellow-card-derrick-kohn",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Derrick Köhn"
+    },
+    {
+      "id": "36-0-red_card-derrick-kohn",
+      "anchor": "e-36-0-red-card-derrick-kohn",
+      "minute": 36,
+      "clock": "36'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Derrick Köhn"
+    },
+    {
+      "id": "37-0-goal-chris-fuhrich",
+      "anchor": "e-37-0-goal-chris-fuhrich",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-substitution-emmanuel-latte-lath",
+      "anchor": "e-41-0-substitution-emmanuel-latte-lath",
+      "minute": 41,
+      "clock": "41'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Emmanuel Latte Lath",
+      "detail": "On: Zeno Van Den Bosch"
+    },
+    {
+      "id": "44-0-yellow_card-woo-yeong-jeong",
+      "anchor": "e-44-0-yellow-card-woo-yeong-jeong",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong"
+    },
+    {
+      "id": "56-0-substitution-nikolas-nartey",
+      "anchor": "e-56-0-substitution-nikolas-nartey",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Nikolas Nartey",
+      "detail": "On: Maximilian Mittelstädt"
+    },
+    {
+      "id": "63-0-substitution-andrej-ilic",
+      "anchor": "e-63-0-substitution-andrej-ilic",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Andrej Ilić",
+      "detail": "On: Oliver Burke"
+    },
+    {
+      "id": "63-0-substitution-andras-schafer",
+      "anchor": "e-63-0-substitution-andras-schafer",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "András Schäfer",
+      "detail": "On: Aljoscha Kemlein"
+    },
+    {
+      "id": "65-0-goal-bilal-el-khannouss",
+      "anchor": "e-65-0-goal-bilal-el-khannouss",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-dan-axel-zagadou",
+      "anchor": "e-70-0-substitution-dan-axel-zagadou",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Dan-Axel Zagadou",
+      "detail": "On: Luca Jaquez"
+    },
+    {
+      "id": "70-0-substitution-tiago-tomas",
+      "anchor": "e-70-0-substitution-tiago-tomas",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Tiago Tomás",
+      "detail": "On: Ermedin Demirović"
+    },
+    {
+      "id": "71-0-substitution-chris-fuhrich",
+      "anchor": "e-71-0-substitution-chris-fuhrich",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "detail": "On: Jamie Leweling"
+    },
+    {
+      "id": "75-0-goal-tom-rothe",
+      "anchor": "e-75-0-goal-tom-rothe",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Tom Rothe",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-substitution-woo-yeong-jeong",
+      "anchor": "e-79-0-substitution-woo-yeong-jeong",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong",
+      "detail": "On: Tim Skarke"
+    },
+    {
+      "id": "79-0-substitution-michel-aebischer",
+      "anchor": "e-79-0-substitution-michel-aebischer",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Michel Aebischer",
+      "detail": "On: Livan Burcu"
+    },
+    {
+      "id": "87-0-var-lorenz-assignon",
+      "anchor": "e-87-0-var-lorenz-assignon",
+      "minute": 87,
+      "clock": "87'",
+      "type": "var",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Lorenz Assignon",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "90-1-yellow_card-tim-skarke",
+      "anchor": "e-90-1-yellow-card-tim-skarke",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Tim Skarke"
+    },
+    {
+      "id": "90-2-yellow_card-tom-rothe",
+      "anchor": "e-90-2-yellow-card-tom-rothe",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Tom Rothe"
+    },
+    {
+      "id": "90-3-yellow_card-fabian-bredlow",
+      "anchor": "e-90-3-yellow-card-fabian-bredlow",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Fabian Bredlow"
+    },
+    {
+      "id": "90-4-substitution-bilal-el-khannouss",
+      "anchor": "e-90-4-substitution-bilal-el-khannouss",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "detail": "On: Grischa Prömel"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "VfB Stuttgart",
+      "team_slug": "vfb-stuttgart",
+      "formation": "4-2-3-1",
+      "coach": "S. Hoeneb",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Bredlow",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "L. Assignon",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Finn Jeltsch",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "D. Zagadou",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "N. Nartey",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Karazor",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Stiller",
+          "position": "MF",
+          "slug": "angelo-stiller"
+        },
+        {
+          "number": 8,
+          "name": "Tiago Tomás",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "B. El Khannouss",
+          "position": "MF",
+          "slug": "bilal-el-khannouss"
+        },
+        {
+          "number": 10,
+          "name": "C. Führich",
+          "position": "MF",
+          "slug": "c-fuhrich"
+        },
+        {
+          "number": 17,
+          "name": "D. Pejčinović",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "E. Demirović",
+          "position": "FW",
+          "slug": "ermedin-demirovic"
+        },
+        {
+          "number": 33,
+          "name": "M. Funk",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "L. Jaquez",
+          "position": "DF",
+          "slug": "luca-jaquez"
+        },
+        {
+          "number": 18,
+          "name": "J. Leweling",
+          "position": "FW",
+          "slug": "jamie-leweling"
+        },
+        {
+          "number": 7,
+          "name": "M. Mittelstädt",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "G. Prömel",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "L. Stergiou",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "D. Undav",
+          "position": "FW",
+          "slug": "deniz-undav"
+        },
+        {
+          "number": 4,
+          "name": "J. Vagnoman",
+          "position": "DF",
+          "slug": "j-vagnoman"
+        }
+      ]
+    },
+    "away": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "3-5-2",
+      "coach": "J. Thorup",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 5,
+          "name": "M. Friedrich",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Ilić",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Z. Van Den Bosch",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "Linus Guther",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "O. Burke",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Livan Burcu",
+          "position": "FW",
+          "slug": "livan-burcu"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 27,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.54,
+      "away": 0.35,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 629,
+      "away": 325,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "B. El Khannouss",
+      "slug": "bilal-el-khannouss",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 94,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Führich",
+      "slug": "c-fuhrich",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Stiller",
+      "slug": "angelo-stiller",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zagadou",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "L. Assignon",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Finn Jeltsch",
+      "number": 29,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Nartey",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mittelstädt",
+      "number": 7,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 34,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Leweling",
+      "slug": "jamie-leweling",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "F. Rønnow",
+      "slug": "f-ronnow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Karazor",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Jaquez",
+      "slug": "luca-jaquez",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Livan Burcu",
+      "slug": "livan-burcu",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "D. Pejčinović",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Demirović",
+      "slug": "ermedin-demirovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Van Den Bosch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 49,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Tiago Tomás",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "M. Aebischer",
+      "slug": "michel-aebischer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "O. Burke",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "E. Latte Lath",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 41
+    },
+    {
+      "team_side": "away",
+      "name": "A. Schäfer",
+      "slug": "a-schafer",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "J. Haberer",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bredlow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kemlein",
+      "number": 6,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Jeong Woo-Yeong",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "L. Querfeld",
+      "number": 14,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ilić",
+      "number": 23,
+      "position": "FW",
+      "rating": 5.8,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "T. Rothe",
+      "number": 15,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Friedrich",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Skarke",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.4,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Köhn",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.2,
+      "minutes": 36
+    },
+    {
+      "team_side": "home",
+      "name": "M. Funk",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "G. Prömel",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Stergiou",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "D. Undav",
+      "slug": "deniz-undav",
+      "number": 26,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vagnoman",
+      "slug": "j-vagnoman",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Linus Guther",
+      "number": 49,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. LjubiÄiÄ",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Raab",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Trimmel",
+      "number": 28,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

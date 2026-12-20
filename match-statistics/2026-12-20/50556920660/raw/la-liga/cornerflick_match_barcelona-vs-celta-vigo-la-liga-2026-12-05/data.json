@@ -1,0 +1,1093 @@
+{
+  "meta": {
+    "id": "cornerflick:match:barcelona-vs-celta-vigo-la-liga-2026-12-05",
+    "url": "https://cornerflick.com/football/la-liga/matches/barcelona-vs-celta-vigo-la-liga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:19:10+00:00",
+    "last_updated_at": "2026-12-08T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:barcelona-vs-celta-vigo-la-liga-2026-12-05",
+    "slug": "barcelona-vs-celta-vigo-la-liga-2026-12-05",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-05T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Camp Nou",
+      "city": "Barcelona"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "José María Sánchez Martínez"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Barcelona",
+      "slug": "barcelona",
+      "code": "BAR",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/barcelona"
+    },
+    "away": {
+      "name": "Celta Vigo",
+      "slug": "celta-vigo",
+      "code": "CEL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/celta-vigo"
+    }
+  },
+  "goals": [
+    {
+      "id": "42-0-goal-pablo-martin-paez-gavira",
+      "anchor": "e-42-0-goal-pablo-martin-paez-gavira",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Pablo Martín Páez Gavira",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-anthony-gordon",
+      "anchor": "e-57-0-goal-anthony-gordon",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Anthony Gordon",
+      "assist": "João Cancelo",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-raphael-dias-belloli",
+      "anchor": "e-68-0-goal-raphael-dias-belloli",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Fermín López",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-raphael-dias-belloli",
+      "anchor": "e-81-0-goal-raphael-dias-belloli",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Karim Adeyemi",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-goal-williot-swedberg",
+      "anchor": "e-89-0-goal-williot-swedberg",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Williot Swedberg",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-var-karim-adeyemi",
+      "anchor": "e-4-0-var-karim-adeyemi",
+      "minute": 4,
+      "clock": "4'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Karim Adeyemi",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "42-0-goal-pablo-martin-paez-gavira",
+      "anchor": "e-42-0-goal-pablo-martin-paez-gavira",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Pablo Martín Páez Gavira",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-4-yellow_card-marcos-alonso",
+      "anchor": "e-45-4-yellow-card-marcos-alonso",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Marcos Alonso"
+    },
+    {
+      "id": "45-0-substitution-marcos-alonso",
+      "anchor": "e-45-0-substitution-marcos-alonso",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Marcos Alonso",
+      "detail": "On: Javi Galán"
+    },
+    {
+      "id": "45-0-substitution-couhaib-driouech",
+      "anchor": "e-45-0-substitution-couhaib-driouech",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Couhaib Driouech",
+      "detail": "On: Hugo Alvarez Antunez"
+    },
+    {
+      "id": "45-0-substitution-alvaro-nunez",
+      "anchor": "e-45-0-substitution-alvaro-nunez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Álvaro Núñez",
+      "detail": "On: Williot Swedberg"
+    },
+    {
+      "id": "56-0-substitution-gabriel-jesus",
+      "anchor": "e-56-0-substitution-gabriel-jesus",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Gabriel Jesus",
+      "detail": "On: Raphael Dias Belloli"
+    },
+    {
+      "id": "56-0-substitution-pablo-martin-paez-gavira",
+      "anchor": "e-56-0-substitution-pablo-martin-paez-gavira",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Pablo Martín Páez Gavira",
+      "detail": "On: Pedri"
+    },
+    {
+      "id": "57-0-goal-anthony-gordon",
+      "anchor": "e-57-0-goal-anthony-gordon",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Anthony Gordon",
+      "assist": "João Cancelo",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-substitution-andres-antanon-vieites",
+      "anchor": "e-58-0-substitution-andres-antanon-vieites",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Andrés Antañón Vieites",
+      "detail": "On: Hugo Burcio"
+    },
+    {
+      "id": "65-0-yellow_card-javi-galan",
+      "anchor": "e-65-0-yellow-card-javi-galan",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Javi Galán"
+    },
+    {
+      "id": "67-0-yellow_card-hugo-burcio",
+      "anchor": "e-67-0-yellow-card-hugo-burcio",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Hugo Burcio"
+    },
+    {
+      "id": "68-0-goal-raphael-dias-belloli",
+      "anchor": "e-68-0-goal-raphael-dias-belloli",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Fermín López",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-substitution-anthony-gordon",
+      "anchor": "e-72-0-substitution-anthony-gordon",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Anthony Gordon",
+      "detail": "On: Daniel Olmo Carvajal"
+    },
+    {
+      "id": "72-0-substitution-rodrigo-hernandez-cascante",
+      "anchor": "e-72-0-substitution-rodrigo-hernandez-cascante",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Rodrigo Hernandez Cascante",
+      "detail": "On: Gerard Martín"
+    },
+    {
+      "id": "73-0-substitution-pablo-duran-fernandez",
+      "anchor": "e-73-0-substitution-pablo-duran-fernandez",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Pablo Durán Fernández",
+      "detail": "On: Iago Aspas"
+    },
+    {
+      "id": "76-0-yellow_card-javier-rueda-garcia",
+      "anchor": "e-76-0-yellow-card-javier-rueda-garcia",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Javier Rueda García"
+    },
+    {
+      "id": "80-0-substitution-eric-garcia",
+      "anchor": "e-80-0-substitution-eric-garcia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Eric García",
+      "detail": "On: Brian Farinas"
+    },
+    {
+      "id": "81-0-goal-raphael-dias-belloli",
+      "anchor": "e-81-0-goal-raphael-dias-belloli",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Raphael Dias Belloli",
+      "assist": "Karim Adeyemi",
+      "credited_side": "home"
+    },
+    {
+      "id": "83-0-yellow_card-fermin-lopez",
+      "anchor": "e-83-0-yellow-card-fermin-lopez",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Barcelona",
+      "player": "Fermín López"
+    },
+    {
+      "id": "84-0-yellow_card-ilaix-moriba",
+      "anchor": "e-84-0-yellow-card-ilaix-moriba",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Ilaix Moriba"
+    },
+    {
+      "id": "89-0-goal-williot-swedberg",
+      "anchor": "e-89-0-goal-williot-swedberg",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Celta Vigo",
+      "player": "Williot Swedberg",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Barcelona",
+      "team_slug": "barcelona",
+      "formation": "4-3-3",
+      "coach": "H. Flick",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Joan García",
+          "position": "GK",
+          "slug": "joan-garcia"
+        },
+        {
+          "number": 23,
+          "name": "J. Koundé",
+          "position": "DF",
+          "slug": "jules-kounde"
+        },
+        {
+          "number": 5,
+          "name": "Pau Cubarsí Paredes",
+          "position": "DF",
+          "slug": "pau-cubarsi"
+        },
+        {
+          "number": 24,
+          "name": "Eric García",
+          "position": "DF",
+          "slug": "eric-garcia"
+        },
+        {
+          "number": 2,
+          "name": "João Cancelo",
+          "position": "DF",
+          "slug": "joao-cancelo"
+        },
+        {
+          "number": 6,
+          "name": "Gavi",
+          "position": "MF",
+          "slug": "gavi"
+        },
+        {
+          "number": 16,
+          "name": "Rodri",
+          "position": "MF",
+          "slug": "rodri"
+        },
+        {
+          "number": 7,
+          "name": "Fermín",
+          "position": "MF",
+          "slug": "fermin-lopez"
+        },
+        {
+          "number": 14,
+          "name": "K. Adeyemi",
+          "position": "FW",
+          "slug": "k-adeyemi"
+        },
+        {
+          "number": 9,
+          "name": "Gabriel Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Gordon",
+          "position": "FW",
+          "slug": "anthony-gordon"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "Alejandro Balde",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "J. Bisiwu",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "A. Campos",
+          "position": "DF",
+          "slug": "a-campos"
+        },
+        {
+          "number": 4,
+          "name": "B. Farinas",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "O. Goren",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Gerard Martín",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Dani Olmo",
+          "position": "MF",
+          "slug": "dani-olmo"
+        },
+        {
+          "number": 8,
+          "name": "Pedri",
+          "position": "MF",
+          "slug": "pedri"
+        },
+        {
+          "number": 11,
+          "name": "Raphinha",
+          "position": "FW",
+          "slug": "raphinha"
+        },
+        {
+          "number": 13,
+          "name": "W. Szczęsny",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "D. Livaković",
+          "position": "GK",
+          "slug": "dominik-livakovic"
+        }
+      ]
+    },
+    "away": {
+      "team": "Celta Vigo",
+      "team_slug": "celta-vigo",
+      "formation": "3-4-3",
+      "coach": "Claudio Giráldez",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "I. Radu",
+          "position": "GK",
+          "slug": "i-radu"
+        },
+        {
+          "number": 20,
+          "name": "Javi Rodríguez",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "S. Cáceres",
+          "position": "DF",
+          "slug": "sebastian-caceres"
+        },
+        {
+          "number": 3,
+          "name": "Marcos Alonso",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Núñez",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Andrés Antañón",
+          "position": "MF",
+          "slug": "andres-antanon"
+        },
+        {
+          "number": 6,
+          "name": "I. Moriba",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Sergio Carreira",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Javi Rueda",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Pablo Durán",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "C. Driouech",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "Iago Aspas",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Hugo Álvarez",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Bayındır",
+          "position": "GK",
+          "slug": "altay-bayindir"
+        },
+        {
+          "number": 30,
+          "name": "Hugo Burcio",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "J. El Abdellaoui",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Aleix Febas",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Javi Galán",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Borja Iglesias",
+          "position": "FW",
+          "slug": "borja-iglesias"
+        },
+        {
+          "number": 9,
+          "name": "Ferran Jutglà",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Yoel Lago",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Starfelt",
+          "position": "DF",
+          "slug": "carl-starfelt"
+        },
+        {
+          "number": 19,
+          "name": "W. Swedberg",
+          "position": "FW",
+          "slug": "w-swedberg"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.79,
+      "away": 1.05,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 662,
+      "away": 351,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Raphinha",
+      "slug": "raphinha",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.3,
+      "minutes": 34,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Gavi",
+      "slug": "gavi",
+      "number": 6,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 56,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "W. Swedberg",
+      "slug": "w-swedberg",
+      "number": 19,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Gordon",
+      "slug": "anthony-gordon",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 72,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Joan García",
+      "slug": "joan-garcia",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Fermín",
+      "slug": "fermin-lopez",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Adeyemi",
+      "slug": "k-adeyemi",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "João Cancelo",
+      "slug": "joao-cancelo",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rodri",
+      "slug": "rodri",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "Gerard Martín",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "Eric García",
+      "slug": "eric-garcia",
+      "number": 24,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Pedri",
+      "slug": "pedri",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 34
+    },
+    {
+      "team_side": "home",
+      "name": "J. Koundé",
+      "slug": "jules-kounde",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pau Cubarsí Paredes",
+      "slug": "pau-cubarsi",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Dani Olmo",
+      "slug": "dani-olmo",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "Javi Rodríguez",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Farinas",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Javi Rueda",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Driouech",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Sergio Carreira",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Iago Aspas",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "Gabriel Jesus",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "S. Cáceres",
+      "slug": "sebastian-caceres",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo Durán",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "I. Radu",
+      "slug": "i-radu",
+      "number": 13,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Moriba",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Hugo Burcio",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "Andrés Antañón",
+      "slug": "andres-antanon",
+      "number": 28,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "Hugo Álvarez",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Núñez",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Marcos Alonso",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Javi Galán",
+      "number": 22,
+      "position": "DF",
+      "rating": 4.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "D. Livaković",
+      "slug": "dominik-livakovic",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "W. Szczęsny",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Goren",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Campos",
+      "slug": "a-campos",
+      "number": 41,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bisiwu",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alejandro Balde",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bayındır",
+      "slug": "altay-bayindir",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. El Abdellaoui",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Aleix Febas",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Borja Iglesias",
+      "slug": "borja-iglesias",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ferran Jutglà",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yoel Lago",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Starfelt",
+      "slug": "carl-starfelt",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

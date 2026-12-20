@@ -1,0 +1,949 @@
+{
+  "meta": {
+    "id": "cornerflick:match:feyenoord-vs-ajax-eredivisie-2026-11-29",
+    "url": "https://cornerflick.com/football/eredivisie/matches/feyenoord-vs-ajax-eredivisie-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:51+00:00",
+    "last_updated_at": "2026-12-02T23:00:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:feyenoord-vs-ajax-eredivisie-2026-11-29",
+    "slug": "feyenoord-vs-ajax-eredivisie-2026-11-29",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-11-29T13:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadion Feijenoord",
+      "city": "Rotterdam"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Allard Lindhout"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Feyenoord",
+      "slug": "feyenoord",
+      "code": "FEY",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/feyenoord"
+    },
+    "away": {
+      "name": "Ajax",
+      "slug": "ajax",
+      "code": "AJA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/ajax"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-goal-julian-brandt",
+      "anchor": "e-4-0-goal-julian-brandt",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Steven Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-goal-luciano-valente",
+      "anchor": "e-8-0-goal-luciano-valente",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-goal-julian-brandt",
+      "anchor": "e-4-0-goal-julian-brandt",
+      "minute": 4,
+      "clock": "4'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "assist": "Steven Berghuis",
+      "credited_side": "away"
+    },
+    {
+      "id": "8-0-goal-luciano-valente",
+      "anchor": "e-8-0-goal-luciano-valente",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Luciano Valente",
+      "credited_side": "home"
+    },
+    {
+      "id": "21-0-substitution-gjivai-zechiel",
+      "anchor": "e-21-0-substitution-gjivai-zechiel",
+      "minute": 21,
+      "clock": "21'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Gjivai Zechiel",
+      "detail": "On: Tobias van den Elshout"
+    },
+    {
+      "id": "33-0-yellow_card-yves-bissouma",
+      "anchor": "e-33-0-yellow-card-yves-bissouma",
+      "minute": 33,
+      "clock": "33'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Yves Bissouma"
+    },
+    {
+      "id": "56-0-substitution-davy-klaassen",
+      "anchor": "e-56-0-substitution-davy-klaassen",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Davy Klaassen",
+      "detail": "On: Sofyan Amrabat"
+    },
+    {
+      "id": "56-0-substitution-steven-berghuis",
+      "anchor": "e-56-0-substitution-steven-berghuis",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Steven Berghuis",
+      "detail": "On: Rayane Bounida"
+    },
+    {
+      "id": "67-0-missed_penalty-nacho-ferri",
+      "anchor": "e-67-0-missed-penalty-nacho-ferri",
+      "minute": 67,
+      "clock": "67'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri"
+    },
+    {
+      "id": "68-0-substitution-tolu-arokodare",
+      "anchor": "e-68-0-substitution-tolu-arokodare",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Tolu Arokodare",
+      "detail": "On: Marcos Leonardo Santos Almeida"
+    },
+    {
+      "id": "68-0-substitution-yves-bissouma",
+      "anchor": "e-68-0-substitution-yves-bissouma",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Yves Bissouma",
+      "detail": "On: Dies Janse"
+    },
+    {
+      "id": "74-0-substitution-julian-brandt",
+      "anchor": "e-74-0-substitution-julian-brandt",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ajax",
+      "player": "Julian Brandt",
+      "detail": "On: Oliver Valaker Edvardsen"
+    },
+    {
+      "id": "80-0-substitution-nacho-ferri",
+      "anchor": "e-80-0-substitution-nacho-ferri",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Nacho Ferri",
+      "detail": "On: Shaqueel Van Persie"
+    },
+    {
+      "id": "80-0-substitution-javi-lopez",
+      "anchor": "e-80-0-substitution-javi-lopez",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Javi López",
+      "detail": "On: Tsuyoshi Watanabe"
+    },
+    {
+      "id": "85-0-substitution-charles-vanhoutte",
+      "anchor": "e-85-0-substitution-charles-vanhoutte",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Feyenoord",
+      "player": "Charles Vanhoutte",
+      "detail": "On: Reiss Nelson"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Feyenoord",
+      "team_slug": "feyenoord",
+      "formation": "4-3-3",
+      "coach": "G. van Bronckhorst",
+      "starting_xi": [
+        {
+          "number": 33,
+          "name": "F. Kastenmeier",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "G. Read",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Kraaijeveld",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Mika Màrmol",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Javi López",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "C. Vanhoutte",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "G. Zechiël",
+          "position": "MF",
+          "slug": "g-zechiel"
+        },
+        {
+          "number": 28,
+          "name": "O. Targhalline",
+          "position": "MF",
+          "slug": "o-targhalline"
+        },
+        {
+          "number": 23,
+          "name": "A. Hadj-Moussa",
+          "position": "FW",
+          "slug": "anis-hadj-moussa"
+        },
+        {
+          "number": 19,
+          "name": "Nacho Ferri",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Valente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "M. Deijl",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Watanabe",
+          "position": "DF",
+          "slug": "tsuyoshi-watanabe"
+        },
+        {
+          "number": 49,
+          "name": "S. van Persie",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "T. van den Elshout",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Steijn",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "G. Smal",
+          "position": "DF"
+        },
+        {
+          "number": 57,
+          "name": "J. Schaken",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "L. Bossin",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "G. Diarra",
+          "position": "FW",
+          "slug": "g-diarra"
+        },
+        {
+          "number": 1,
+          "name": "T. Ernst",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "J. Moder",
+          "position": "MF",
+          "slug": "j-moder"
+        },
+        {
+          "number": 17,
+          "name": "R. Nelson",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Ajax",
+      "team_slug": "ajax",
+      "formation": "4-3-3",
+      "coach": "Míchel",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Paes",
+          "position": "GK",
+          "slug": "m-paes"
+        },
+        {
+          "number": 2,
+          "name": "Lucas Rosa",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "A. Bouwman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Baas",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "O. Wijndal",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "D. Klaassen",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "Y. Bissouma",
+          "position": "MF",
+          "slug": "y-bissouma"
+        },
+        {
+          "number": 8,
+          "name": "J. Brandt",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Berghuis",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "T. Arokodare",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "O. Gloukh",
+          "position": "FW",
+          "slug": "o-gloukh"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "Jofre Torrents",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "S. Amrabat",
+          "position": "MF",
+          "slug": "sofyan-amrabat"
+        },
+        {
+          "number": 68,
+          "name": "A. Ouazane",
+          "position": "MF",
+          "slug": "a-ouazane"
+        },
+        {
+          "number": 38,
+          "name": "Marcos Leonardo",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "T. Kehrer",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "D. Janse",
+          "position": "DF",
+          "slug": "d-janse"
+        },
+        {
+          "number": 22,
+          "name": "J. Heerkens",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Gaaei",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "O. Edvardsen",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "Rayane Bounida",
+          "position": "FW",
+          "slug": "rayane-bounida"
+        },
+        {
+          "number": 17,
+          "name": "D. Blind",
+          "position": "DF"
+        },
+        {
+          "number": 67,
+          "name": "Mohamed Abdalla",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 58,
+      "away": 42,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 16,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.85,
+      "away": 0.62,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 560,
+      "away": 405,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Valente",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Kastenmeier",
+      "number": 33,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Berghuis",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 56,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Brandt",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 74,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Targhalline",
+      "slug": "o-targhalline",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Marcos Leonardo",
+      "number": 38,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "T. Kraaijeveld",
+      "number": 24,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Read",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Edvardsen",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "Mika Màrmol",
+      "number": 35,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Paes",
+      "slug": "m-paes",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nelson",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Baas",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Amrabat",
+      "slug": "sofyan-amrabat",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 34
+    },
+    {
+      "team_side": "home",
+      "name": "Javi López",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "Rayane Bounida",
+      "slug": "rayane-bounida",
+      "number": 43,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 34
+    },
+    {
+      "team_side": "home",
+      "name": "C. Vanhoutte",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hadj-Moussa",
+      "slug": "anis-hadj-moussa",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bouwman",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Janse",
+      "slug": "d-janse",
+      "number": 36,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Nacho Ferri",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "O. Wijndal",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Lucas Rosa",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Zechiël",
+      "slug": "g-zechiel",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "T. Watanabe",
+      "slug": "tsuyoshi-watanabe",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "S. van Persie",
+      "number": 49,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "O. Gloukh",
+      "slug": "o-gloukh",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Arokodare",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Bissouma",
+      "slug": "y-bissouma",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "T. van den Elshout",
+      "number": 22,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "D. Klaassen",
+      "number": 18,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "M. Deijl",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Steijn",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Smal",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schaken",
+      "number": 57,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bossin",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Diarra",
+      "slug": "g-diarra",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Ernst",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Moder",
+      "slug": "j-moder",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jofre Torrents",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ouazane",
+      "slug": "a-ouazane",
+      "number": 68,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Kehrer",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Heerkens",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Gaaei",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Blind",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Mohamed Abdalla",
+      "number": 67,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

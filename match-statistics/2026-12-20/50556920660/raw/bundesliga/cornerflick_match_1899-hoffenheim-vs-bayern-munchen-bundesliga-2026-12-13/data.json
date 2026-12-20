@@ -1,0 +1,985 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-bayern-munchen-bundesliga-2026-12-13",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1899-hoffenheim-vs-bayern-munchen-bundesliga-2026-12-13",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:36:29+00:00",
+    "last_updated_at": "2026-12-16T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-bayern-munchen-bundesliga-2026-12-13",
+    "slug": "1899-hoffenheim-vs-bayern-munchen-bundesliga-2026-12-13",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-13T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Prezero Arena",
+      "city": "Sinsheim"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Felix Zwayer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "1899 Hoffenheim",
+      "slug": "1899-hoffenheim",
+      "code": "189",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/1899-hoffenheim"
+    },
+    "away": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-penalty-adam-hlozek",
+      "anchor": "e-19-0-penalty-adam-hlozek",
+      "minute": 19,
+      "clock": "19'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-nathaniel-brown",
+      "anchor": "e-29-0-goal-nathaniel-brown",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "assist": "Lennart Karl",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-goal-adam-hlozek",
+      "anchor": "e-65-0-goal-adam-hlozek",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "assist": "Wouter Burger",
+      "credited_side": "home"
+    },
+    {
+      "id": "85-0-goal-fisnik-asllani",
+      "anchor": "e-85-0-goal-fisnik-asllani",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "assist": "Tim Lemperle",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-penalty-adam-hlozek",
+      "anchor": "e-19-0-penalty-adam-hlozek",
+      "minute": 19,
+      "clock": "19'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-goal-nathaniel-brown",
+      "anchor": "e-29-0-goal-nathaniel-brown",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Nathaniel Brown",
+      "assist": "Lennart Karl",
+      "credited_side": "away"
+    },
+    {
+      "id": "32-0-missed_penalty-fisnik-asllani",
+      "anchor": "e-32-0-missed-penalty-fisnik-asllani",
+      "minute": 32,
+      "clock": "32'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani"
+    },
+    {
+      "id": "45-0-substitution-alexander-prass",
+      "anchor": "e-45-0-substitution-alexander-prass",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Alexander Prass",
+      "detail": "On: Wouter Burger"
+    },
+    {
+      "id": "45-0-substitution-noah-codjo-evora",
+      "anchor": "e-45-0-substitution-noah-codjo-evora",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Noah Codjo-Evora",
+      "detail": "On: Alphonso Davies"
+    },
+    {
+      "id": "55-0-yellow_card-leon-avdullahu",
+      "anchor": "e-55-0-yellow-card-leon-avdullahu",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Leon Avdullahu"
+    },
+    {
+      "id": "64-0-substitution-bambase-conte",
+      "anchor": "e-64-0-substitution-bambase-conte",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Bambasé Conté",
+      "detail": "On: Patrick Wimmer"
+    },
+    {
+      "id": "65-0-goal-adam-hlozek",
+      "anchor": "e-65-0-goal-adam-hlozek",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "assist": "Wouter Burger",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-josip-stanisic",
+      "anchor": "e-70-0-substitution-josip-stanisic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Josip Stanišić",
+      "detail": "On: Sacha Boey"
+    },
+    {
+      "id": "71-0-substitution-hiroki-ito",
+      "anchor": "e-71-0-substitution-hiroki-ito",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Hiroki Ito",
+      "detail": "On: Serge Gnabry"
+    },
+    {
+      "id": "78-0-substitution-adam-hlozek",
+      "anchor": "e-78-0-substitution-adam-hlozek",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Hložek",
+      "detail": "On: Tim Lemperle"
+    },
+    {
+      "id": "81-0-yellow_card-tim-lemperle",
+      "anchor": "e-81-0-yellow-card-tim-lemperle",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Tim Lemperle"
+    },
+    {
+      "id": "84-0-substitution-lennart-karl",
+      "anchor": "e-84-0-substitution-lennart-karl",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "detail": "On: Tim Binder"
+    },
+    {
+      "id": "85-0-goal-fisnik-asllani",
+      "anchor": "e-85-0-goal-fisnik-asllani",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "assist": "Tim Lemperle",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-substitution-fisnik-asllani",
+      "anchor": "e-88-0-substitution-fisnik-asllani",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "detail": "On: Natnael Abraha"
+    },
+    {
+      "id": "88-0-substitution-adam-daghim",
+      "anchor": "e-88-0-substitution-adam-daghim",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Adam Daghim",
+      "detail": "On: Andrej Kramarić"
+    },
+    {
+      "id": "90-3-yellow_card-wouter-burger",
+      "anchor": "e-90-3-yellow-card-wouter-burger",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Wouter Burger"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1899 Hoffenheim",
+      "team_slug": "1899-hoffenheim",
+      "formation": "4-2-2-2",
+      "coach": "C. Ilzer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Baumann",
+          "position": "GK",
+          "slug": "oliver-baumann"
+        },
+        {
+          "number": 34,
+          "name": "V. Coufal",
+          "position": "DF",
+          "slug": "v-coufal"
+        },
+        {
+          "number": 2,
+          "name": "R. Hranáč",
+          "position": "DF",
+          "slug": "r-hranac"
+        },
+        {
+          "number": 28,
+          "name": "K. Machida",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "M. Rots",
+          "position": "DF",
+          "slug": "m-rots"
+        },
+        {
+          "number": 7,
+          "name": "L. Avdullahu",
+          "position": "MF",
+          "slug": "l-avdullahu"
+        },
+        {
+          "number": 22,
+          "name": "A. Prass",
+          "position": "MF",
+          "slug": "alexander-prass"
+        },
+        {
+          "number": 20,
+          "name": "B. Conté",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "A. Daghim",
+          "position": "MF",
+          "slug": "a-daghim"
+        },
+        {
+          "number": 11,
+          "name": "F. Asllani",
+          "position": "FW",
+          "slug": "f-asllani"
+        },
+        {
+          "number": 10,
+          "name": "A. Hložek",
+          "position": "FW",
+          "slug": "a-hlozek"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "Natnael Abraha",
+          "position": "DF",
+          "slug": "natnael-abraha"
+        },
+        {
+          "number": 18,
+          "name": "W. Burger",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "A. Kramarić",
+          "position": "FW",
+          "slug": "andrej-kramaric"
+        },
+        {
+          "number": 47,
+          "name": "V. Lässig",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Lemperle",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "Cajetan Benjamin Lenz",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Max Moerstedt",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Philipp",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "P. Wimmer",
+          "position": "MF",
+          "slug": "patrick-wimmer"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "S. Ulreich",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "MF",
+          "slug": "l-karl"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "MF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "MF",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 36,
+          "name": "N. Codjo-Evora",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Bara Ndiaye",
+          "position": "MF",
+          "slug": "bara-ndiaye"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 30,
+          "name": "Cassiano Kiala",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "S. Gnabry",
+          "position": "FW",
+          "slug": "s-gnabry"
+        },
+        {
+          "number": 38,
+          "name": "D. Podar-Stiube",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "A. Davies",
+          "position": "DF",
+          "slug": "alphonso-davies"
+        },
+        {
+          "number": 49,
+          "name": "M. Cardozo",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "T. Binder",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 4.15,
+      "away": 1.09,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 400,
+      "away": 663,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Hložek",
+      "slug": "a-hlozek",
+      "number": 10,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 78,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "N. Brown",
+      "slug": "nathaniel-brown",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Asllani",
+      "slug": "f-asllani",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 88,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rots",
+      "slug": "m-rots",
+      "number": 39,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Coufal",
+      "slug": "v-coufal",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karl",
+      "slug": "l-karl",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Lemperle",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 12,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bischof",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Machida",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pavlović",
+      "slug": "aleksandar-pavlovic",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Natnael Abraha",
+      "slug": "natnael-abraha",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 2,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gnabry",
+      "slug": "s-gnabry",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Avdullahu",
+      "slug": "l-avdullahu",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Conté",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ulreich",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Davies",
+      "slug": "alphonso-davies",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 45,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hranáč",
+      "slug": "r-hranac",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Burger",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 45,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kramarić",
+      "slug": "andrej-kramaric",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 2,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Codjo-Evora",
+      "number": 36,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 45
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stanišić",
+      "slug": "josip-stanisic",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "A. Daghim",
+      "slug": "a-daghim",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "A. Prass",
+      "slug": "alexander-prass",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 45
+    },
+    {
+      "team_side": "away",
+      "name": "D. Upamecano",
+      "slug": "dayot-upamecano",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Baumann",
+      "slug": "oliver-baumann",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tah",
+      "slug": "jonathan-tah",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Boey",
+      "number": 23,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Wimmer",
+      "slug": "patrick-wimmer",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Binder",
+      "number": 46,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Díaz",
+      "slug": "luis-diaz",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ito",
+      "slug": "hiroki-ito",
+      "number": 21,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "V. Lässig",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Cajetan Benjamin Lenz",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Max Moerstedt",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Philipp",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cardozo",
+      "number": 49,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Cassiano Kiala",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Kim Min-Jae",
+      "slug": "kim-min-jae",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Podar-Stiube",
+      "number": 38,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Bara Ndiaye",
+      "slug": "bara-ndiaye",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

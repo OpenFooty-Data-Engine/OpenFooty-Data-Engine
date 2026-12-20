@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-fc-augsburg-bundesliga-2026-11-29",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1899-hoffenheim-vs-fc-augsburg-bundesliga-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:19:55+00:00",
+    "last_updated_at": "2026-12-02T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-fc-augsburg-bundesliga-2026-11-29",
+    "slug": "1899-hoffenheim-vs-fc-augsburg-bundesliga-2026-11-29",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-29T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 4
+    },
+    "venue": {
+      "name": "Prezero Arena",
+      "city": "Sinsheim"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Matthias Jollenbeck"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "1899 Hoffenheim",
+      "slug": "1899-hoffenheim",
+      "code": "189",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/1899-hoffenheim"
+    },
+    "away": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    }
+  },
+  "goals": [
+    {
+      "id": "12-0-goal-yannik-keitel",
+      "anchor": "e-12-0-goal-yannik-keitel",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Yannik Keitel",
+      "assist": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "23-0-goal-fabian-rieder",
+      "anchor": "e-23-0-goal-fabian-rieder",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-goal-marius-wolf",
+      "anchor": "e-34-0-goal-marius-wolf",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-7-goal-juma-bah",
+      "anchor": "e-45-7-goal-juma-bah",
+      "minute": 45,
+      "extra": 7,
+      "clock": "45+7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Juma Bah",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-goal-yannik-keitel",
+      "anchor": "e-12-0-goal-yannik-keitel",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Yannik Keitel",
+      "assist": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "18-0-yellow_card-juma-bah",
+      "anchor": "e-18-0-yellow-card-juma-bah",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Juma Bah"
+    },
+    {
+      "id": "20-0-red_card-mats-rots",
+      "anchor": "e-20-0-red-card-mats-rots",
+      "minute": 20,
+      "clock": "20'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Mats Rots"
+    },
+    {
+      "id": "23-0-goal-fabian-rieder",
+      "anchor": "e-23-0-goal-fabian-rieder",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder",
+      "credited_side": "away"
+    },
+    {
+      "id": "28-0-var-andrej-kramaric",
+      "anchor": "e-28-0-var-andrej-kramaric",
+      "minute": 28,
+      "clock": "28'",
+      "type": "var",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Andrej Kramarić",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "34-0-goal-marius-wolf",
+      "anchor": "e-34-0-goal-marius-wolf",
+      "minute": 34,
+      "clock": "34'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-7-goal-juma-bah",
+      "anchor": "e-45-7-goal-juma-bah",
+      "minute": 45,
+      "extra": 7,
+      "clock": "45+7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Juma Bah",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-bambase-conte",
+      "anchor": "e-45-0-substitution-bambase-conte",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Bambasé Conté",
+      "detail": "On: Bernardo Fernandes da Silva Junior"
+    },
+    {
+      "id": "45-0-substitution-juma-bah",
+      "anchor": "e-45-0-substitution-juma-bah",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Juma Bah",
+      "detail": "On: Tim Schnitzer"
+    },
+    {
+      "id": "56-0-yellow_card-hennes-behrens",
+      "anchor": "e-56-0-yellow-card-hennes-behrens",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens"
+    },
+    {
+      "id": "57-0-substitution-michael-gregoritsch",
+      "anchor": "e-57-0-substitution-michael-gregoritsch",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "detail": "On: Rodrigo Ribeiro"
+    },
+    {
+      "id": "57-0-substitution-alexis-claude-maurice",
+      "anchor": "e-57-0-substitution-alexis-claude-maurice",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "detail": "On: Arijon Ibrahimovic"
+    },
+    {
+      "id": "61-0-substitution-patrick-wimmer",
+      "anchor": "e-61-0-substitution-patrick-wimmer",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Patrick Wimmer",
+      "detail": "On: Fisnik Asllani"
+    },
+    {
+      "id": "61-0-substitution-tim-lemperle",
+      "anchor": "e-61-0-substitution-tim-lemperle",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Tim Lemperle",
+      "detail": "On: Adam Hložek"
+    },
+    {
+      "id": "71-0-substitution-andrej-kramaric",
+      "anchor": "e-71-0-substitution-andrej-kramaric",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Andrej Kramarić",
+      "detail": "On: Max Moerstedt"
+    },
+    {
+      "id": "75-0-substitution-hennes-behrens",
+      "anchor": "e-75-0-substitution-hennes-behrens",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens",
+      "detail": "On: Loris Husic"
+    },
+    {
+      "id": "83-0-substitution-leon-avdullahu",
+      "anchor": "e-83-0-substitution-leon-avdullahu",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Leon Avdullahu",
+      "detail": "On: Cajetan Benjamin Lenz"
+    },
+    {
+      "id": "84-0-substitution-calvin-marc-brackelmann",
+      "anchor": "e-84-0-substitution-calvin-marc-brackelmann",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "detail": "On: Seol Young-woo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1899 Hoffenheim",
+      "team_slug": "1899-hoffenheim",
+      "formation": "3-5-2",
+      "coach": "C. Ilzer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Baumann",
+          "position": "GK",
+          "slug": "oliver-baumann"
+        },
+        {
+          "number": 34,
+          "name": "V. Coufal",
+          "position": "DF",
+          "slug": "v-coufal"
+        },
+        {
+          "number": 28,
+          "name": "K. Machida",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "M. Rots",
+          "position": "DF",
+          "slug": "m-rots"
+        },
+        {
+          "number": 20,
+          "name": "B. Conté",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "P. Wimmer",
+          "position": "MF",
+          "slug": "patrick-wimmer"
+        },
+        {
+          "number": 7,
+          "name": "L. Avdullahu",
+          "position": "MF",
+          "slug": "l-avdullahu"
+        },
+        {
+          "number": 22,
+          "name": "A. Prass",
+          "position": "MF",
+          "slug": "alexander-prass"
+        },
+        {
+          "number": 14,
+          "name": "A. Daghim",
+          "position": "MF",
+          "slug": "a-daghim"
+        },
+        {
+          "number": 19,
+          "name": "T. Lemperle",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "A. Kramarić",
+          "position": "FW",
+          "slug": "andrej-kramaric"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "F. Asllani",
+          "position": "FW",
+          "slug": "f-asllani"
+        },
+        {
+          "number": 29,
+          "name": "Natnael Abraha",
+          "position": "DF",
+          "slug": "natnael-abraha"
+        },
+        {
+          "number": 10,
+          "name": "A. Hložek",
+          "position": "FW",
+          "slug": "a-hlozek"
+        },
+        {
+          "number": 32,
+          "name": "Cajetan Benjamin Lenz",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "K. Gjasula",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Bernardo",
+          "position": "DF"
+        },
+        {
+          "number": 47,
+          "name": "V. Lässig",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Max Moerstedt",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Philipp",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK",
+          "slug": "f-dahmen"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF",
+          "slug": "h-behrens"
+        },
+        {
+          "number": 30,
+          "name": "A. Kade",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Claude-Maurice",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "Loris Husic",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        },
+        {
+          "number": 37,
+          "name": "T. Schnitzer",
+          "position": "MF",
+          "slug": "t-schnitzer"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF",
+          "slug": "seol-young-woo"
+        },
+        {
+          "number": 8,
+          "name": "K. Suso",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.25,
+      "away": 2.07,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 436,
+      "away": 490,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "F. Rieder",
+      "slug": "fabian-rieder",
+      "number": 32,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Wolf",
+      "number": 27,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Keitel",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Claude-Maurice",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 57,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Dahmen",
+      "slug": "f-dahmen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Abdulay Bah",
+      "slug": "abdulay-bah",
+      "number": 35,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 46,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Schnitzer",
+      "slug": "t-schnitzer",
+      "number": 37,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ibrahimović",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Ribeiro",
+      "slug": "rodrigo-ribeiro",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "C. Brackelmann",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "V. Coufal",
+      "slug": "v-coufal",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Avdullahu",
+      "slug": "l-avdullahu",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "A. Prass",
+      "slug": "alexander-prass",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kade",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gregoritsch",
+      "slug": "michael-gregoritsch",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "Seol Young-Woo",
+      "slug": "seol-young-woo",
+      "number": 7,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "Loris Husic",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "F. Asllani",
+      "slug": "f-asllani",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "T. Lemperle",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hložek",
+      "slug": "a-hlozek",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "Max Moerstedt",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "R. Fellhauer",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Machida",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Wimmer",
+      "slug": "patrick-wimmer",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Hennes Behrens",
+      "slug": "h-behrens",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "A. Daghim",
+      "slug": "a-daghim",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Baumann",
+      "slug": "oliver-baumann",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Cajetan Benjamin Lenz",
+      "number": 32,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Bernardo",
+      "number": 13,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kramarić",
+      "slug": "andrej-kramaric",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "B. Conté",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rots",
+      "slug": "m-rots",
+      "number": 39,
+      "position": "DF",
+      "rating": 4.7,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "K. Gjasula",
+      "number": 52,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Natnael Abraha",
+      "slug": "natnael-abraha",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Lässig",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Philipp",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kömür",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Labrović",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "U. Ogundu",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Suso",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "meta": {
+    "id": "cornerflick:match:southampton-vs-blackburn-championship-2026-12-19",
+    "url": "https://cornerflick.com/football/championship/matches/southampton-vs-blackburn-championship-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:02:14+00:00",
+    "last_updated_at": "2026-12-20T00:01:12+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:southampton-vs-blackburn-championship-2026-12-19",
+    "slug": "southampton-vs-blackburn-championship-2026-12-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 22",
+    "matchday": 22,
+    "kickoff_at": "2026-12-19T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "St. Mary's Stadium",
+      "city": "Southampton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Stuart Attwell"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    },
+    "away": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-gady-beyuku",
+      "anchor": "e-11-0-goal-gady-beyuku",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Gady Beyuku",
+      "assist": "Yuki Ohashi",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-goal-cyle-larin",
+      "anchor": "e-15-0-goal-cyle-larin",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Finn Azaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-goal-kuryu-matsuki",
+      "anchor": "e-52-0-goal-kuryu-matsuki",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-goal-todd-cantwell",
+      "anchor": "e-63-0-goal-todd-cantwell",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "assist": "Moussa·Baradji",
+      "credited_side": "away"
+    },
+    {
+      "id": "68-0-penalty-cyle-larin",
+      "anchor": "e-68-0-penalty-cyle-larin",
+      "minute": 68,
+      "clock": "68'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-gady-beyuku",
+      "anchor": "e-11-0-goal-gady-beyuku",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Gady Beyuku",
+      "assist": "Yuki Ohashi",
+      "credited_side": "away"
+    },
+    {
+      "id": "15-0-goal-cyle-larin",
+      "anchor": "e-15-0-goal-cyle-larin",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "assist": "Finn Azaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-substitution-welington",
+      "anchor": "e-30-0-substitution-welington",
+      "minute": 30,
+      "clock": "30'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Welington",
+      "detail": "On: Mads Roerslev"
+    },
+    {
+      "id": "43-0-yellow_card-harry-pickering",
+      "anchor": "e-43-0-yellow-card-harry-pickering",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Harry Pickering"
+    },
+    {
+      "id": "52-0-goal-kuryu-matsuki",
+      "anchor": "e-52-0-goal-kuryu-matsuki",
+      "minute": 52,
+      "clock": "52'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "assist": "Ryan Manning",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-yellow_card-james-ward-prowse",
+      "anchor": "e-58-0-yellow-card-james-ward-prowse",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "James Ward-Prowse"
+    },
+    {
+      "id": "62-0-substitution-lewis-dobbin",
+      "anchor": "e-62-0-substitution-lewis-dobbin",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "detail": "On: Léo Scienza"
+    },
+    {
+      "id": "62-0-substitution-matthew-litherland",
+      "anchor": "e-62-0-substitution-matthew-litherland",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Matthew Litherland",
+      "detail": "On: Oladapo Afolayan"
+    },
+    {
+      "id": "63-0-goal-todd-cantwell",
+      "anchor": "e-63-0-goal-todd-cantwell",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "assist": "Moussa·Baradji",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-yellow_card-todd-cantwell",
+      "anchor": "e-65-0-yellow-card-todd-cantwell",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell"
+    },
+    {
+      "id": "67-0-yellow_card-gady-beyuku",
+      "anchor": "e-67-0-yellow-card-gady-beyuku",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Gady Beyuku"
+    },
+    {
+      "id": "68-0-penalty-cyle-larin",
+      "anchor": "e-68-0-penalty-cyle-larin",
+      "minute": 68,
+      "clock": "68'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-jayden-fevrier",
+      "anchor": "e-76-0-substitution-jayden-fevrier",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Jayden Fevrier",
+      "detail": "On: Augustus Kargbo"
+    },
+    {
+      "id": "78-0-yellow_card-jake-garrett",
+      "anchor": "e-78-0-yellow-card-jake-garrett",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Jake Garrett"
+    },
+    {
+      "id": "84-0-substitution-jake-garrett",
+      "anchor": "e-84-0-substitution-jake-garrett",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Jake Garrett",
+      "detail": "On: Isaac Dunn"
+    },
+    {
+      "id": "85-0-red_card-gady-beyuku",
+      "anchor": "e-85-0-red-card-gady-beyuku",
+      "minute": 85,
+      "clock": "85'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Gady Beyuku"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Larin",
+          "position": "FW",
+          "slug": "cyle-larin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 53,
+          "name": "Barnaby Williams",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Princewill  Ehibhatiomhan",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "M. Roerslev",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Léo Scienza",
+          "position": "MF"
+        },
+        {
+          "number": 54,
+          "name": "Max Little",
+          "position": "MF",
+          "slug": "max-little"
+        }
+      ]
+    },
+    "away": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "3-4-1-2",
+      "coach": "D. Johnson",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "M. Litherland",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Y. Ohashi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "A. Kargbo",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "Harvey Higgins",
+          "position": "MF",
+          "slug": "harvey-higgins"
+        },
+        {
+          "number": 37,
+          "name": "Felix Goddard",
+          "position": "GK"
+        },
+        {
+          "number": 48,
+          "name": "I. Dunn",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "M. Decandia",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "FW"
+        },
+        {
+          "number": 52,
+          "name": "A. Rice",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "H. Pates",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 26,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.43,
+      "away": 1.29,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 515,
+      "away": 403,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 16,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "K. Matsuki",
+      "number": 27,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Larin",
+      "slug": "cyle-larin",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "T. Cantwell",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ohashi",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Baradji",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Gady Beyuku",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. McLoughlin",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Schlotterbeck",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Afolayan",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 28,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "J. Fevrier",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kargbo",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 14,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pears",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Litherland",
+      "number": 40,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "Yuri Ribeiro",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Roerslev",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 60,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Léo Scienza",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 28,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "H. Pickering",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Garrett",
+      "number": 30,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "I. Dunn",
+      "number": 48,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Barnaby Williams",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Princewill  Ehibhatiomhan",
+      "number": 40,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Max Little",
+      "slug": "max-little",
+      "number": 54,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Harvey Higgins",
+      "slug": "harvey-higgins",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Felix Goddard",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. De Neve",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Decandia",
+      "number": 46,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Rice",
+      "number": 52,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "H. Pates",
+      "number": 39,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

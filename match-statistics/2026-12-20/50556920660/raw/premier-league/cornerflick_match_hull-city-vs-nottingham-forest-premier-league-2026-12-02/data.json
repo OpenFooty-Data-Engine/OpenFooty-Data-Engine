@@ -1,0 +1,881 @@
+{
+  "meta": {
+    "id": "cornerflick:match:hull-city-vs-nottingham-forest-premier-league-2026-12-02",
+    "url": "https://cornerflick.com/football/premier-league/matches/hull-city-vs-nottingham-forest-premier-league-2026-12-02",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:42+00:00",
+    "last_updated_at": "2026-12-05T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:hull-city-vs-nottingham-forest-premier-league-2026-12-02",
+    "slug": "hull-city-vs-nottingham-forest-premier-league-2026-12-02",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-02T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "MKM Stadium",
+      "city": "Hull"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Craig Pawson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Hull City",
+      "slug": "hull-city",
+      "code": "HUL",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/hull-city"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "43-0-goal-ryan-yates",
+      "anchor": "e-43-0-goal-ryan-yates",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ryan Yates",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-10-penalty-oliver-mcburnie",
+      "anchor": "e-45-10-penalty-oliver-mcburnie",
+      "minute": 45,
+      "extra": 10,
+      "clock": "45+10'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "43-0-goal-ryan-yates",
+      "anchor": "e-43-0-goal-ryan-yates",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ryan Yates",
+      "assist": "Morgan Gibbs-White",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-yellow_card-nobel-mendy",
+      "anchor": "e-45-3-yellow-card-nobel-mendy",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Nobel Mendy"
+    },
+    {
+      "id": "45-10-yellow_card-liam-delap",
+      "anchor": "e-45-10-yellow-card-liam-delap",
+      "minute": 45,
+      "extra": 10,
+      "clock": "45+10'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap"
+    },
+    {
+      "id": "45-10-penalty-oliver-mcburnie",
+      "anchor": "e-45-10-penalty-oliver-mcburnie",
+      "minute": 45,
+      "extra": 10,
+      "clock": "45+10'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-elliot-stroud",
+      "anchor": "e-45-0-substitution-elliot-stroud",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Elliot Stroud",
+      "detail": "On: Ryan Giles"
+    },
+    {
+      "id": "48-0-yellow_card-matt-crooks",
+      "anchor": "e-48-0-yellow-card-matt-crooks",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Matt Crooks"
+    },
+    {
+      "id": "60-0-substitution-liam-delap",
+      "anchor": "e-60-0-substitution-liam-delap",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "62-0-yellow_card-oliver-mcburnie",
+      "anchor": "e-62-0-yellow-card-oliver-mcburnie",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Oliver McBurnie"
+    },
+    {
+      "id": "70-0-substitution-matt-crooks",
+      "anchor": "e-70-0-substitution-matt-crooks",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Matt Crooks",
+      "detail": "On: Lucas Gourna-Douath"
+    },
+    {
+      "id": "73-0-substitution-igor-jesus",
+      "anchor": "e-73-0-substitution-igor-jesus",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Igor Jesus",
+      "detail": "On: Arnaud Kalimuendo"
+    },
+    {
+      "id": "76-0-substitution-mohamed-belloumi",
+      "anchor": "e-76-0-substitution-mohamed-belloumi",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Mohamed Belloumi",
+      "detail": "On: Brooke Norton-Cuffy"
+    },
+    {
+      "id": "76-0-substitution-lewie-coyle",
+      "anchor": "e-76-0-substitution-lewie-coyle",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hull City",
+      "player": "Lewie Coyle",
+      "detail": "On: Mohamed Ali Cho"
+    },
+    {
+      "id": "82-0-substitution-ryan-yates",
+      "anchor": "e-82-0-substitution-ryan-yates",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ryan Yates",
+      "detail": "On: Ibrahim Sangaré"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Hull City",
+      "team_slug": "hull-city",
+      "formation": "5-4-1",
+      "coach": "S. Jakirović",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "K. Tzolakis",
+          "position": "GK",
+          "slug": "k-tzolakis"
+        },
+        {
+          "number": 2,
+          "name": "L. Coyle",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Ajayi",
+          "position": "DF",
+          "slug": "s-ajayi"
+        },
+        {
+          "number": 22,
+          "name": "L. Herrington",
+          "position": "DF",
+          "slug": "lucas-herrington"
+        },
+        {
+          "number": 32,
+          "name": "N. Mendy",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "S. Thomas",
+          "position": "DF",
+          "slug": "s-thomas"
+        },
+        {
+          "number": 10,
+          "name": "M. Belloumi",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "M. Crooks",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "R. Slater",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "E. Stroud",
+          "position": "MF",
+          "slug": "elliot-stroud"
+        },
+        {
+          "number": 9,
+          "name": "O. McBurnie",
+          "position": "FW",
+          "slug": "oliver-mcburnie"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "B. Norton-Cuffy",
+          "position": "DF",
+          "slug": "b-norton-cuffy"
+        },
+        {
+          "number": 17,
+          "name": "P. McNair",
+          "position": "DF",
+          "slug": "p-mcnair"
+        },
+        {
+          "number": 14,
+          "name": "J. Hjertø-Dahl",
+          "position": "MF",
+          "slug": "j-hjerto-dahl"
+        },
+        {
+          "number": 29,
+          "name": "L. Gourna-Douath",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "R. Giles",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "J. Egan",
+          "position": "DF",
+          "slug": "j-egan"
+        },
+        {
+          "number": 50,
+          "name": "M. Cho",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "J. Butland",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "Ilyas  Ansah",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF",
+          "slug": "morgan-gibbs-white"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "FW",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 37,
+      "away": 63,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.07,
+      "away": 0.87,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 320,
+      "away": 561,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "R. Yates",
+      "number": 22,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gibbs-White",
+      "slug": "morgan-gibbs-white",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sels",
+      "number": 26,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jair",
+      "slug": "jair",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Ajayi",
+      "slug": "s-ajayi",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Coyle",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tzolakis",
+      "slug": "k-tzolakis",
+      "number": 19,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. McBurnie",
+      "slug": "oliver-mcburnie",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Thomas",
+      "slug": "s-thomas",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diomande",
+      "slug": "o-diomande",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wood",
+      "slug": "chris-wood",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "D. Muñoz",
+      "slug": "daniel-munoz",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cho",
+      "number": 50,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "L. Herrington",
+      "slug": "lucas-herrington",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Slater",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "X. Schlager",
+      "slug": "xaver-schlager",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Murillo",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crooks",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "L. Gourna-Douath",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kalimuendo",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "N. Williams",
+      "slug": "n-williams",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Stroud",
+      "slug": "elliot-stroud",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "B. Norton-Cuffy",
+      "slug": "b-norton-cuffy",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "R. Giles",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "I. Sangaré",
+      "slug": "i-sangare",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "M. Belloumi",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "Igor Jesus",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "L. Delap",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mendy",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. McNair",
+      "slug": "p-mcnair",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hjertø-Dahl",
+      "slug": "j-hjerto-dahl",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Egan",
+      "slug": "j-egan",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Butland",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ilyas  Ansah",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Netz",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ndoye",
+      "slug": "dan-ndoye",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "John",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Hudson-Odoi",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aina",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Benda",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

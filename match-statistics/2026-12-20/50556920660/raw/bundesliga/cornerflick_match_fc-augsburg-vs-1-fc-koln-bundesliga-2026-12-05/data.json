@@ -1,0 +1,909 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-augsburg-vs-1-fc-koln-bundesliga-2026-12-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-1-fc-koln-bundesliga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:57+00:00",
+    "last_updated_at": "2026-12-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-augsburg-vs-1-fc-koln-bundesliga-2026-12-05",
+    "slug": "fc-augsburg-vs-1-fc-koln-bundesliga-2026-12-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-12-05T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "WWK Arena",
+      "city": "Augsburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tobias Reichel"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    },
+    "away": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    }
+  },
+  "goals": [
+    {
+      "id": "75-0-own_goal-borna-sosa",
+      "anchor": "e-75-0-own-goal-borna-sosa",
+      "minute": 75,
+      "clock": "75'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Borna Sosa",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-1-own_goal-jahmai-simpson-pusey",
+      "anchor": "e-90-1-own-goal-jahmai-simpson-pusey",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Jahmai Simpson-Pusey",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "39-0-yellow_card-rene-wagner",
+      "anchor": "e-39-0-yellow-card-rene-wagner",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "René Wagner"
+    },
+    {
+      "id": "67-0-substitution-marius-bulter",
+      "anchor": "e-67-0-substitution-marius-bulter",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Marius Bülter",
+      "detail": "On: Ragnar Ache"
+    },
+    {
+      "id": "67-0-substitution-mikey-moore",
+      "anchor": "e-67-0-substitution-mikey-moore",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Mikey Moore",
+      "detail": "On: Linton Maina"
+    },
+    {
+      "id": "71-0-substitution-hennes-behrens",
+      "anchor": "e-71-0-substitution-hennes-behrens",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens",
+      "detail": "On: Seol Young-woo"
+    },
+    {
+      "id": "71-0-substitution-rodrigo-ribeiro",
+      "anchor": "e-71-0-substitution-rodrigo-ribeiro",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Rodrigo Ribeiro",
+      "detail": "On: Michael Gregoritsch"
+    },
+    {
+      "id": "71-0-substitution-anton-kade",
+      "anchor": "e-71-0-substitution-anton-kade",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Anton Kade",
+      "detail": "On: Uchenna Ogundu"
+    },
+    {
+      "id": "75-0-own_goal-borna-sosa",
+      "anchor": "e-75-0-own-goal-borna-sosa",
+      "minute": 75,
+      "clock": "75'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Borna Sosa",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-jan-thielmann",
+      "anchor": "e-76-0-substitution-jan-thielmann",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Jan Thielmann",
+      "detail": "On: Tom Krauß"
+    },
+    {
+      "id": "78-0-yellow_card-calvin-marc-brackelmann",
+      "anchor": "e-78-0-yellow-card-calvin-marc-brackelmann",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann"
+    },
+    {
+      "id": "78-0-substitution-calvin-marc-brackelmann",
+      "anchor": "e-78-0-substitution-calvin-marc-brackelmann",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Calvin Marc Brackelmann",
+      "detail": "On: Tim Schnitzer"
+    },
+    {
+      "id": "83-0-substitution-paul-okon-engstler",
+      "anchor": "e-83-0-substitution-paul-okon-engstler",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Paul Okon-Engstler",
+      "detail": "On: Malek El Mala"
+    },
+    {
+      "id": "84-0-substitution-sebastian-soraas-sebulonsen",
+      "anchor": "e-84-0-substitution-sebastian-soraas-sebulonsen",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Sebastian Soraas Sebulonsen",
+      "detail": "On: Luca Waldschmidt"
+    },
+    {
+      "id": "87-0-yellow_card-malek-el-mala",
+      "anchor": "e-87-0-yellow-card-malek-el-mala",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Malek El Mala"
+    },
+    {
+      "id": "88-0-substitution-alexis-claude-maurice",
+      "anchor": "e-88-0-substitution-alexis-claude-maurice",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "detail": "On: Mert Kömür"
+    },
+    {
+      "id": "90-1-own_goal-jahmai-simpson-pusey",
+      "anchor": "e-90-1-own-goal-jahmai-simpson-pusey",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Jahmai Simpson-Pusey",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-yellow_card-said-el-mala",
+      "anchor": "e-90-4-yellow-card-said-el-mala",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "1. FC Köln",
+      "player": "Said El Mala"
+    },
+    {
+      "id": "90-4-yellow_card-fabian-rieder",
+      "anchor": "e-90-4-yellow-card-fabian-rieder",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Fabian Rieder"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK",
+          "slug": "f-dahmen"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF",
+          "slug": "h-behrens"
+        },
+        {
+          "number": 30,
+          "name": "A. Kade",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Claude-Maurice",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Loris Husic",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        },
+        {
+          "number": 37,
+          "name": "T. Schnitzer",
+          "position": "MF",
+          "slug": "t-schnitzer"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF",
+          "slug": "seol-young-woo"
+        }
+      ]
+    },
+    "away": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "4-4-2",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "S. Sebulonsen",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF",
+          "slug": "l-lochoshvili"
+        },
+        {
+          "number": 3,
+          "name": "B. Sosa",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF",
+          "slug": "i-bergmann-johannesson"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF",
+          "slug": "paul-okon-engstler"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. El Mala",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "R. Ache",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Reigan Heskey",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF",
+          "slug": "gideon-mensah"
+        },
+        {
+          "number": 7,
+          "name": "L. Waldschmidt",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "M. El Mala",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "Luis Magnus Stapelmann",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.1,
+      "away": 1.05,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 436,
+      "away": 540,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Schwäbe",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Abdulay Bah",
+      "slug": "abdulay-bah",
+      "number": 35,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Keitel",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rieder",
+      "slug": "fabian-rieder",
+      "number": 32,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Seol Young-Woo",
+      "slug": "seol-young-woo",
+      "number": 7,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "F. Dahmen",
+      "slug": "f-dahmen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Sebulonsen",
+      "number": 28,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "A. Claude-Maurice",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lochoshvili",
+      "slug": "l-lochoshvili",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kömür",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Schnitzer",
+      "slug": "t-schnitzer",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "Jahmai Simpson-Pusey",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kade",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gregoritsch",
+      "slug": "michael-gregoritsch",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "T. Krauß",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "M. Wolf",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Maina",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "C. Brackelmann",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "R. Fellhauer",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Ache",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "Hennes Behrens",
+      "slug": "h-behrens",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Í. Bergmann Jóhannesson",
+      "slug": "i-bergmann-johannesson",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. El Mala",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "U. Ogundu",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "J. Thielmann",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bülter",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "L. Waldschmidt",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Ribeiro",
+      "slug": "rodrigo-ribeiro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Paul Michael Junior Okon-Engstler",
+      "slug": "paul-okon-engstler",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "M. Moore",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "M. El Mala",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "B. Sosa",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Massengo",
+      "number": 4,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Labrović",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ibrahimović",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Loris Husic",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Zieler",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Reigan Heskey",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mensah",
+      "slug": "gideon-mensah",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Luis Magnus Stapelmann",
+      "number": 38,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

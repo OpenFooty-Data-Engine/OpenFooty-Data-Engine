@@ -1,0 +1,955 @@
+{
+  "meta": {
+    "id": "cornerflick:match:heerenveen-vs-cambuur-eredivisie-2026-12-06",
+    "url": "https://cornerflick.com/football/eredivisie/matches/heerenveen-vs-cambuur-eredivisie-2026-12-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:26+00:00",
+    "last_updated_at": "2026-12-09T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:heerenveen-vs-cambuur-eredivisie-2026-12-06",
+    "slug": "heerenveen-vs-cambuur-eredivisie-2026-12-06",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-06T11:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Abe Lenstra Stadion",
+      "city": "Heerenveen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Danny Makkelie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Heerenveen",
+      "slug": "heerenveen",
+      "code": "HEE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/heerenveen"
+    },
+    "away": {
+      "name": "Cambuur",
+      "slug": "cambuur",
+      "code": "CAM",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cambuur"
+    }
+  },
+  "goals": [
+    {
+      "id": "54-0-goal-rafik-el-arguioui",
+      "anchor": "e-54-0-goal-rafik-el-arguioui",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Rafik El Arguioui",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-goal-dylan-vente",
+      "anchor": "e-79-0-goal-dylan-vente",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Dylan Vente",
+      "assist": "Levi Smans",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-maxence-rivera",
+      "anchor": "e-82-0-goal-maxence-rivera",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Maxence Rivera",
+      "assist": "Jacob Trenskow",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-yellow_card-mathieu-maertens",
+      "anchor": "e-13-0-yellow-card-mathieu-maertens",
+      "minute": 13,
+      "clock": "13'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Mathieu Maertens"
+    },
+    {
+      "id": "35-0-yellow_card-vasilios-zagaritis",
+      "anchor": "e-35-0-yellow-card-vasilios-zagaritis",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Vasilios Zagaritis"
+    },
+    {
+      "id": "54-0-goal-rafik-el-arguioui",
+      "anchor": "e-54-0-goal-rafik-el-arguioui",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Rafik El Arguioui",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-nolhan-courtens",
+      "anchor": "e-57-0-substitution-nolhan-courtens",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Nolhan courtens",
+      "detail": "On: Dirk Proper"
+    },
+    {
+      "id": "58-0-substitution-ringo-meerveld",
+      "anchor": "e-58-0-substitution-ringo-meerveld",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Ringo Meerveld",
+      "detail": "On: Maxence Rivera"
+    },
+    {
+      "id": "71-0-substitution-mathieu-maertens",
+      "anchor": "e-71-0-substitution-mathieu-maertens",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Mathieu Maertens",
+      "detail": "On: Wout Asselman"
+    },
+    {
+      "id": "78-0-yellow_card-jason-ceka",
+      "anchor": "e-78-0-yellow-card-jason-ceka",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Jason Ceka"
+    },
+    {
+      "id": "79-0-goal-dylan-vente",
+      "anchor": "e-79-0-goal-dylan-vente",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Dylan Vente",
+      "assist": "Levi Smans",
+      "credited_side": "home"
+    },
+    {
+      "id": "79-0-substitution-marcus-linday",
+      "anchor": "e-79-0-substitution-marcus-linday",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "marcus linday",
+      "detail": "On: Luca Oyen"
+    },
+    {
+      "id": "79-0-substitution-mees-hilgers",
+      "anchor": "e-79-0-substitution-mees-hilgers",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Mees Hilgers",
+      "detail": "On: Roberts Uldriķis"
+    },
+    {
+      "id": "79-0-yellow_card-devid-eugene-bouah",
+      "anchor": "e-79-0-yellow-card-devid-eugene-bouah",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Devid Eugene Bouah"
+    },
+    {
+      "id": "82-0-goal-maxence-rivera",
+      "anchor": "e-82-0-goal-maxence-rivera",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Maxence Rivera",
+      "assist": "Jacob Trenskow",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-substitution-dylan-vente",
+      "anchor": "e-84-0-substitution-dylan-vente",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Heerenveen",
+      "player": "Dylan Vente",
+      "detail": "On: Hristiyan Petrov"
+    },
+    {
+      "id": "84-0-substitution-nicky-souren",
+      "anchor": "e-84-0-substitution-nicky-souren",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Nicky Souren",
+      "detail": "On: Sami Bouhoudane"
+    },
+    {
+      "id": "85-0-substitution-devid-eugene-bouah",
+      "anchor": "e-85-0-substitution-devid-eugene-bouah",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cambuur",
+      "player": "Devid Eugene Bouah",
+      "detail": "On: Iwan Henstra"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Heerenveen",
+      "team_slug": "heerenveen",
+      "formation": "4-2-3-1",
+      "coach": "R. Veldeman",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Klaverboer",
+          "position": "GK",
+          "slug": "b-klaverboer"
+        },
+        {
+          "number": 45,
+          "name": "O. Braude",
+          "position": "DF",
+          "slug": "o-braude"
+        },
+        {
+          "number": 4,
+          "name": "S. Kersten",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "M. Hilgers",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "V. Zagaritis",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "M. Linday",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "N. Courtens",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "J. Trenskow",
+          "position": "MF",
+          "slug": "j-trenskow"
+        },
+        {
+          "number": 14,
+          "name": "L. Smans",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Meerveld",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "D. Vente",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "M. Farji",
+          "position": "FW",
+          "slug": "marko-farji"
+        },
+        {
+          "number": 23,
+          "name": "D. Bladi",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "H. Petrov",
+          "position": "DF",
+          "slug": "h-petrov"
+        },
+        {
+          "number": 29,
+          "name": "L. Machine",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "M. Egbring",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "A. Noppert",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "L. Oyen",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "D. Proper",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Rivera",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "T. Schreuder",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "R. Uldriķis",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cambuur",
+      "team_slug": "cambuur",
+      "formation": "4-2-3-1",
+      "coach": "J. Plat",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "T. Jansen",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "D. Bouah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "I. Baouf",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "B. van Duijl",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Costarelli",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "N. Souren",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Maertens",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Çeka",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. El Arguioui",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "I. Hamache",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Binder",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "L. Plogmann",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "R. Mulders",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "F. Kvam",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "W. Kooistra",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "M. Kalisvaart",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "L. Jetten",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Iwan Henstra",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "S. Bouhoudane",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Berkhout",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "W. Asselman",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Ethan Apkakou",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Daan Visser",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.32,
+      "away": 1.73,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 378,
+      "away": 310,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "D. Vente",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 84,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rivera",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 32,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Smans",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. El Arguioui",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Jansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hilgers",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "J. Trenskow",
+      "slug": "j-trenskow",
+      "number": 20,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Meerveld",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "R. Uldriķis",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "B. Klaverboer",
+      "slug": "b-klaverboer",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kersten",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Linday",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "M. Costarelli",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Oyen",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Iwan Henstra",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "B. van Duijl",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Proper",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "H. Petrov",
+      "slug": "h-petrov",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "V. Zagaritis",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Baouf",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bouhoudane",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "N. Souren",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "O. Braude",
+      "slug": "o-braude",
+      "number": 45,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Courtens",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "M. Maertens",
+      "number": 33,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "N. Binder",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Asselman",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bouah",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "I. Hamache",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Çeka",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Farji",
+      "slug": "marko-farji",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Schreuder",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Noppert",
+      "number": 44,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Egbring",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Machine",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bladi",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ethan Apkakou",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Berkhout",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jetten",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kalisvaart",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Kooistra",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kvam",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Mulders",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Plogmann",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Daan Visser",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

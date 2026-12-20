@@ -1,0 +1,1101 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sporting-cp-vs-maritimo-primeira-liga-2026-12-04",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/sporting-cp-vs-maritimo-primeira-liga-2026-12-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:24:13+00:00",
+    "last_updated_at": "2026-12-07T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sporting-cp-vs-maritimo-primeira-liga-2026-12-04",
+    "slug": "sporting-cp-vs-maritimo-primeira-liga-2026-12-04",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-04T20:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estádio José Alvalade",
+      "city": "Lisbon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luis Miguel Branco Godinho"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sporting CP",
+      "slug": "sporting-cp",
+      "code": "SPO",
+      "country_code": "PR",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/sporting-cp"
+    },
+    "away": {
+      "name": "Maritimo",
+      "slug": "maritimo",
+      "code": "MAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/maritimo"
+    }
+  },
+  "goals": [
+    {
+      "id": "21-0-goal-luis-guilherme",
+      "anchor": "e-21-0-goal-luis-guilherme",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luís Guilherme",
+      "assist": "Sergi Altimira",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-own_goal-ivan-fresneda",
+      "anchor": "e-35-0-own-goal-ivan-fresneda",
+      "minute": 35,
+      "clock": "35'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Iván Fresneda",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-penalty-vladan-danilovic",
+      "anchor": "e-45-0-penalty-vladan-danilovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "credited_side": "away"
+    },
+    {
+      "id": "54-0-goal-luis-guilherme",
+      "anchor": "e-54-0-goal-luis-guilherme",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luís Guilherme",
+      "assist": "João Simões",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-maximiliano-araujo",
+      "anchor": "e-60-0-goal-maximiliano-araujo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Maximiliano Araujo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "21-0-goal-luis-guilherme",
+      "anchor": "e-21-0-goal-luis-guilherme",
+      "minute": 21,
+      "clock": "21'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luís Guilherme",
+      "assist": "Sergi Altimira",
+      "credited_side": "home"
+    },
+    {
+      "id": "35-0-own_goal-ivan-fresneda",
+      "anchor": "e-35-0-own-goal-ivan-fresneda",
+      "minute": 35,
+      "clock": "35'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Iván Fresneda",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-var-martin-tejon",
+      "anchor": "e-42-0-var-martin-tejon",
+      "minute": 42,
+      "clock": "42'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "44-0-yellow_card-goncalo-inacio",
+      "anchor": "e-44-0-yellow-card-goncalo-inacio",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Gonçalo Inácio"
+    },
+    {
+      "id": "45-0-penalty-vladan-danilovic",
+      "anchor": "e-45-0-penalty-vladan-danilovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-5-red_card-eduardo-quaresma",
+      "anchor": "e-45-5-red-card-eduardo-quaresma",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Eduardo Quaresma"
+    },
+    {
+      "id": "46-0-yellow_card-martin-tejon",
+      "anchor": "e-46-0-yellow-card-martin-tejon",
+      "minute": 46,
+      "clock": "46'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón"
+    },
+    {
+      "id": "54-0-goal-luis-guilherme",
+      "anchor": "e-54-0-goal-luis-guilherme",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luís Guilherme",
+      "assist": "João Simões",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-joao-simoes",
+      "anchor": "e-56-0-substitution-joao-simoes",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "João Simões",
+      "detail": "On: Pedro Lima Barros"
+    },
+    {
+      "id": "60-0-goal-maximiliano-araujo",
+      "anchor": "e-60-0-goal-maximiliano-araujo",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Maximiliano Araujo",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-adrian-butzke",
+      "anchor": "e-60-0-substitution-adrian-butzke",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Adrián Butzke",
+      "detail": "On: Maurice Boakye"
+    },
+    {
+      "id": "62-0-yellow_card-rodri-andrade",
+      "anchor": "e-62-0-yellow-card-rodri-andrade",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade"
+    },
+    {
+      "id": "70-0-yellow_card-gabor-szalai",
+      "anchor": "e-70-0-yellow-card-gabor-szalai",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Gábor Szalai"
+    },
+    {
+      "id": "70-0-var-tomas-tavares",
+      "anchor": "e-70-0-var-tomas-tavares",
+      "minute": 70,
+      "clock": "70'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Tomas Tavares",
+      "detail": "Original decision changed"
+    },
+    {
+      "id": "73-0-substitution-tomas-tavares",
+      "anchor": "e-73-0-substitution-tomas-tavares",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Tomas Tavares",
+      "detail": "On: Maxime Dominguez"
+    },
+    {
+      "id": "73-0-substitution-rodri-andrade",
+      "anchor": "e-73-0-substitution-rodri-andrade",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Rodri Andrade",
+      "detail": "On: Simo Bouzaidi"
+    },
+    {
+      "id": "73-0-yellow_card-samuel-bamba",
+      "anchor": "e-73-0-yellow-card-samuel-bamba",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Samuel Bamba"
+    },
+    {
+      "id": "77-0-var-vladan-danilovic",
+      "anchor": "e-77-0-var-vladan-danilovic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "detail": "Original decision changed"
+    },
+    {
+      "id": "78-0-yellow_card-vladan-danilovic",
+      "anchor": "e-78-0-yellow-card-vladan-danilovic",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović"
+    },
+    {
+      "id": "79-0-substitution-flavio-goncalves",
+      "anchor": "e-79-0-substitution-flavio-goncalves",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Flávio Gonçalves",
+      "detail": "On: Nestory Irankunda"
+    },
+    {
+      "id": "81-0-yellow_card-igor-juliao",
+      "anchor": "e-81-0-yellow-card-igor-juliao",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Igor Julião"
+    },
+    {
+      "id": "82-0-substitution-vladan-danilovic",
+      "anchor": "e-82-0-substitution-vladan-danilovic",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Vladan Danilović",
+      "detail": "On: Mons Rogeani Bassouamina"
+    },
+    {
+      "id": "82-0-substitution-samuel-bamba",
+      "anchor": "e-82-0-substitution-samuel-bamba",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Samuel Bamba",
+      "detail": "On: Israel Isaac Ayuma"
+    },
+    {
+      "id": "89-0-substitution-luis-guilherme",
+      "anchor": "e-89-0-substitution-luis-guilherme",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luís Guilherme",
+      "detail": "On: Geny Catamo"
+    },
+    {
+      "id": "89-0-substitution-luis-suarez",
+      "anchor": "e-89-0-substitution-luis-suarez",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sporting CP",
+      "player": "Luis Suárez",
+      "detail": "On: Ibrahima Ba"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sporting CP",
+      "team_slug": "sporting-cp",
+      "formation": "4-3-3",
+      "coach": "Paulo Fonseca",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Kaique",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Iván Fresneda",
+          "position": "DF",
+          "slug": "ivan-fresneda"
+        },
+        {
+          "number": 72,
+          "name": "Eduardo Quaresma",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Gonçalo Inácio",
+          "position": "DF",
+          "slug": "goncalo-inacio"
+        },
+        {
+          "number": 20,
+          "name": "M. Araújo",
+          "position": "DF",
+          "slug": "maxi-araujo"
+        },
+        {
+          "number": 4,
+          "name": "S. Andersen",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Sergi Altimira",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "João Simões",
+          "position": "MF",
+          "slug": "joao-simoes"
+        },
+        {
+          "number": 31,
+          "name": "Luis Guilherme",
+          "position": "FW"
+        },
+        {
+          "number": 97,
+          "name": "L. Suárez",
+          "position": "FW",
+          "slug": "luis-suarez"
+        },
+        {
+          "number": 58,
+          "name": "Flávio Gonçalves",
+          "position": "FW",
+          "slug": "flavio-goncalves"
+        }
+      ],
+      "bench": [
+        {
+          "number": 55,
+          "name": "Ibrahima Ba",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "R. Zalazar",
+          "position": "MF",
+          "slug": "rodrigo-zalazar"
+        },
+        {
+          "number": 10,
+          "name": "Geny Catamo",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Debast",
+          "position": "DF",
+          "slug": "zeno-debast"
+        },
+        {
+          "number": 28,
+          "name": "J. Derry",
+          "position": "FW",
+          "slug": "j-derry"
+        },
+        {
+          "number": 77,
+          "name": "I. Doumbia",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Eduardo Felicíssimo",
+          "position": "MF",
+          "slug": "eduardo-felicissimo"
+        },
+        {
+          "number": 19,
+          "name": "N. Irankunda",
+          "position": "FW",
+          "slug": "nestory-irankunda"
+        },
+        {
+          "number": 9,
+          "name": "Rafael Ferreira Nel",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "Pedro Lima",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Rui Silva",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "G. Vagiannidis",
+          "position": "DF",
+          "slug": "g-vagiannidis"
+        }
+      ]
+    },
+    "away": {
+      "team": "Maritimo",
+      "team_slug": "maritimo",
+      "formation": "4-2-3-1",
+      "coach": "M. van der Gaag",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Fran Vieites",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Igor Julião",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "G. Szalai",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paulo Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Nilton Varela",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Rodrigo Andrade",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "V. Danilović",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Tomás Tavares",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Martín Tejón",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Adrián Butzke",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 66,
+          "name": "I. Ayuma",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Gonçalo Tabuaço",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Alfonso Pastor",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "N. Ogbeta",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "B. Limbombe",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "M. Dominguez",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Diouri",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "M. Bassouamina",
+          "position": "FW"
+        },
+        {
+          "number": 68,
+          "name": "N. Batista",
+          "position": "MF",
+          "slug": "n-batista"
+        },
+        {
+          "number": 16,
+          "name": "F. Silva",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "Maurice Osei Boakye",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 68,
+      "away": 32,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 23,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.47,
+      "away": 1.34,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 493,
+      "away": 238,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Luis Guilherme",
+      "number": 31,
+      "position": "FW",
+      "rating": 9.2,
+      "minutes": 89,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Araújo",
+      "slug": "maxi-araujo",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Sergi Altimira",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Irankunda",
+      "slug": "nestory-irankunda",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "João Simões",
+      "slug": "joao-simoes",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 56,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Fran Vieites",
+      "number": 30,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dominguez",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "L. Suárez",
+      "slug": "luis-suarez",
+      "number": 97,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "Maurice Osei Boakye",
+      "number": 90,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "Flávio Gonçalves",
+      "slug": "flavio-goncalves",
+      "number": 58,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Kaique",
+      "number": 30,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Lima",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "M. Diouri",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "S. Andersen",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bassouamina",
+      "number": 12,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Adrián Butzke",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "Paulo Henrique",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ibrahima Ba",
+      "number": 55,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Iván Fresneda",
+      "slug": "ivan-fresneda",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Nilton Varela",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Geny Catamo",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "V. Danilović",
+      "number": 18,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Inácio",
+      "slug": "goncalo-inacio",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Ayuma",
+      "number": 66,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Andrade",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "Tomás Tavares",
+      "number": 15,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bamba",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Igor Julião",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Martín Tejón",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Eduardo Quaresma",
+      "number": 72,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 50
+    },
+    {
+      "team_side": "away",
+      "name": "G. Szalai",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Zalazar",
+      "slug": "rodrigo-zalazar",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Debast",
+      "slug": "zeno-debast",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Derry",
+      "slug": "j-derry",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Doumbia",
+      "number": 77,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Eduardo Felicíssimo",
+      "slug": "eduardo-felicissimo",
+      "number": 73,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rafael Ferreira Nel",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rui Silva",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Vagiannidis",
+      "slug": "g-vagiannidis",
+      "number": 13,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Limbombe",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ogbeta",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alfonso Pastor",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Gonçalo Tabuaço",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Batista",
+      "slug": "n-batista",
+      "number": 68,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Silva",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

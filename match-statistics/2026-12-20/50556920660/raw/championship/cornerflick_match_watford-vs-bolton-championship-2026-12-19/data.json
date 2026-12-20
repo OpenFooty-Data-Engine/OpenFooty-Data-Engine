@@ -1,0 +1,987 @@
+{
+  "meta": {
+    "id": "cornerflick:match:watford-vs-bolton-championship-2026-12-19",
+    "url": "https://cornerflick.com/football/championship/matches/watford-vs-bolton-championship-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:02:25+00:00",
+    "last_updated_at": "2026-12-20T00:01:12+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:watford-vs-bolton-championship-2026-12-19",
+    "slug": "watford-vs-bolton-championship-2026-12-19",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 22",
+    "matchday": 22,
+    "kickoff_at": "2026-12-19T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Vicarage Road",
+      "city": "Watford"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Edward Duckworth"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Watford",
+      "slug": "watford",
+      "code": "WAT",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/watford"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-myron-boadu",
+      "anchor": "e-7-0-goal-myron-boadu",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Myron Boadu",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-iker-bravo",
+      "anchor": "e-17-0-goal-iker-bravo",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "assist": "Kwadwo Baah",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-goal-iker-bravo",
+      "anchor": "e-36-0-goal-iker-bravo",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "assist": "Edo Kayembe",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-goal-ruben-rodrigues",
+      "anchor": "e-41-0-goal-ruben-rodrigues",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-luca-stephenson",
+      "anchor": "e-56-0-goal-luca-stephenson",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Luca Stephenson",
+      "assist": "Ruben Rodrigues",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "-5-0-yellow_card-edward-iordanescu",
+      "anchor": "e-5-0-yellow-card-edward-iordanescu",
+      "minute": -5,
+      "clock": "-5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Edward Iordănescu"
+    },
+    {
+      "id": "6-0-yellow_card-ruben-rodrigues",
+      "anchor": "e-6-0-yellow-card-ruben-rodrigues",
+      "minute": 6,
+      "clock": "6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues"
+    },
+    {
+      "id": "7-0-goal-myron-boadu",
+      "anchor": "e-7-0-goal-myron-boadu",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Myron Boadu",
+      "credited_side": "home"
+    },
+    {
+      "id": "17-0-goal-iker-bravo",
+      "anchor": "e-17-0-goal-iker-bravo",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "assist": "Kwadwo Baah",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-goal-iker-bravo",
+      "anchor": "e-36-0-goal-iker-bravo",
+      "minute": 36,
+      "clock": "36'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Iker Bravo",
+      "assist": "Edo Kayembe",
+      "credited_side": "home"
+    },
+    {
+      "id": "41-0-goal-ruben-rodrigues",
+      "anchor": "e-41-0-goal-ruben-rodrigues",
+      "minute": 41,
+      "clock": "41'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "56-0-goal-luca-stephenson",
+      "anchor": "e-56-0-goal-luca-stephenson",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Luca Stephenson",
+      "assist": "Ruben Rodrigues",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-substitution-stephy-mavididi",
+      "anchor": "e-57-0-substitution-stephy-mavididi",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Stephy Mavididi",
+      "detail": "On: Rocco Vata"
+    },
+    {
+      "id": "63-0-substitution-jeremy-ngakia",
+      "anchor": "e-63-0-substitution-jeremy-ngakia",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Jeremy Ngakia",
+      "detail": "On: Haktab Omar Traore"
+    },
+    {
+      "id": "63-0-substitution-kwadwo-baah",
+      "anchor": "e-63-0-substitution-kwadwo-baah",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Kwadwo Baah",
+      "detail": "On: Kevin Keben"
+    },
+    {
+      "id": "63-0-substitution-xavier-simons",
+      "anchor": "e-63-0-substitution-xavier-simons",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Xavier Simons",
+      "detail": "On: Atsuki Ito"
+    },
+    {
+      "id": "67-0-red_card-gaizka-larrazabal",
+      "anchor": "e-67-0-red-card-gaizka-larrazabal",
+      "minute": 67,
+      "clock": "67'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal"
+    },
+    {
+      "id": "71-0-substitution-thelonius-bair",
+      "anchor": "e-71-0-substitution-thelonius-bair",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thelonius Bair",
+      "detail": "On: Ryan Hardie"
+    },
+    {
+      "id": "79-0-substitution-edoardo-bove",
+      "anchor": "e-79-0-substitution-edoardo-bove",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Edoardo Bove",
+      "detail": "On: Martin Payero"
+    },
+    {
+      "id": "79-0-substitution-myron-boadu",
+      "anchor": "e-79-0-substitution-myron-boadu",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Myron Boadu",
+      "detail": "On: Mamadou Doumbia"
+    },
+    {
+      "id": "79-0-substitution-ben-davies",
+      "anchor": "e-79-0-substitution-ben-davies",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ben Davies",
+      "detail": "On: Lewis Brunt"
+    },
+    {
+      "id": "80-0-substitution-samuel-iling",
+      "anchor": "e-80-0-substitution-samuel-iling",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Jayden Nelson"
+    },
+    {
+      "id": "80-0-yellow_card-mamadou-doumbia",
+      "anchor": "e-80-0-yellow-card-mamadou-doumbia",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Mamadou Doumbia"
+    },
+    {
+      "id": "88-0-yellow_card-federico-ravaglia",
+      "anchor": "e-88-0-yellow-card-federico-ravaglia",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Watford",
+      "player": "Federico Ravaglia"
+    },
+    {
+      "id": "90-4-yellow_card-josh-sheehan",
+      "anchor": "e-90-4-yellow-card-josh-sheehan",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Josh Sheehan"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Watford",
+      "team_slug": "watford",
+      "formation": "4-2-3-1",
+      "coach": "E. Iordănescu",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Ravaglia",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Ngakia",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "M. Pollock",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Branimir Mlačić",
+          "position": "DF",
+          "slug": "branimir-mlacic"
+        },
+        {
+          "number": 39,
+          "name": "E. Kayembe",
+          "position": "DF",
+          "slug": "edo-kayembe"
+        },
+        {
+          "number": 8,
+          "name": "E. Bove",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "H. Kyprianou",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "K. Baah",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Iker Bravo",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "S. Mavididi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Boadu",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "M. Antonio",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "D. Bachmann",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "M. Doumbia",
+          "position": "FW",
+          "slug": "m-doumbia"
+        },
+        {
+          "number": 43,
+          "name": "J. Grieves",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "K. Keben",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Amin Nabizada",
+          "position": "FW",
+          "slug": "amin-nabizada"
+        },
+        {
+          "number": 22,
+          "name": "M. Payero",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "O. Traoré",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "R. Vata",
+          "position": "FW",
+          "slug": "r-vata"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Luca Stephenson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "E. Erhahon",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "R. Hardie",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "J. Nelson",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "E. Toal",
+          "position": "DF",
+          "slug": "e-toal"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 34,
+      "away": 66,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.71,
+      "away": 0.7,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 263,
+      "away": 530,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Iker Bravo",
+      "number": 17,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Boadu",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Luca Stephenson",
+      "number": 27,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Vata",
+      "slug": "r-vata",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 33,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "K. Baah",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Sheehan",
+      "slug": "j-sheehan",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pollock",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Davies",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "G. Bazunu",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Branimir Mlačić",
+      "slug": "branimir-mlacic",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "M. Payero",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Doumbia",
+      "slug": "m-doumbia",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ngakia",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kayembe",
+      "slug": "edo-kayembe",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hardie",
+      "number": 39,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Ravaglia",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Bove",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "J. Nelson",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Forino-Joseph",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Traoré",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "K. Keben",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mavididi",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "H. Kyprianou",
+      "number": 5,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 27,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "MF",
+      "rating": 5,
+      "minutes": 67,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Amin Nabizada",
+      "slug": "amin-nabizada",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Grieves",
+      "number": 43,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bachmann",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Antonio",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "E. Erhahon",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "E. Toal",
+      "slug": "e-toal",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Max Lott",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

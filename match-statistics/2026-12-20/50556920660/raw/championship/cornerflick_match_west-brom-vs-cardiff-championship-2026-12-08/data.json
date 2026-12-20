@@ -1,0 +1,848 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-brom-vs-cardiff-championship-2026-12-08",
+    "url": "https://cornerflick.com/football/championship/matches/west-brom-vs-cardiff-championship-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:55+00:00",
+    "last_updated_at": "2026-12-11T23:01:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-brom-vs-cardiff-championship-2026-12-08",
+    "slug": "west-brom-vs-cardiff-championship-2026-12-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "The Hawthorns",
+      "city": "West Bromwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Edward Duckworth"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    },
+    "away": {
+      "name": "Cardiff",
+      "slug": "cardiff",
+      "code": "CAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/cardiff"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-aune-heggebo",
+      "anchor": "e-18-0-goal-aune-heggebo",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-jack-moylan",
+      "anchor": "e-57-0-goal-jack-moylan",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "Yousef Salech",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-aune-heggebo",
+      "anchor": "e-18-0-goal-aune-heggebo",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-goal-jack-moylan",
+      "anchor": "e-57-0-goal-jack-moylan",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Jack Moylan",
+      "assist": "Yousef Salech",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-yellow_card-krystian-bielik",
+      "anchor": "e-59-0-yellow-card-krystian-bielik",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Krystian Bielik"
+    },
+    {
+      "id": "63-0-substitution-felix-horn-myhre",
+      "anchor": "e-63-0-substitution-felix-horn-myhre",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "detail": "On: Tammer Bany Odeh"
+    },
+    {
+      "id": "63-0-substitution-kareem-tunde",
+      "anchor": "e-63-0-substitution-kareem-tunde",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Kareem Tunde",
+      "detail": "On: Toby Collyer"
+    },
+    {
+      "id": "72-0-substitution-j-morgan",
+      "anchor": "e-72-0-substitution-j-morgan",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "detail": "On: Barney Stewart"
+    },
+    {
+      "id": "79-0-substitution-toby-collyer",
+      "anchor": "e-79-0-substitution-toby-collyer",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Toby Collyer",
+      "detail": "On: Conor Townsend"
+    },
+    {
+      "id": "79-0-substitution-aune-heggebo",
+      "anchor": "e-79-0-substitution-aune-heggebo",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "detail": "On: Michael Johnston"
+    },
+    {
+      "id": "79-0-substitution-joel-colwill",
+      "anchor": "e-79-0-substitution-joel-colwill",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Joel Colwill",
+      "detail": "On: Ronan Kpakio"
+    },
+    {
+      "id": "85-0-substitution-christopher-willock",
+      "anchor": "e-85-0-substitution-christopher-willock",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "Christopher Willock",
+      "detail": "On: Ollie·Tanner"
+    },
+    {
+      "id": "90-5-substitution-david-turnbull",
+      "anchor": "e-90-5-substitution-david-turnbull",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Cardiff",
+      "player": "David Turnbull",
+      "detail": "On: Rob Tankiewicz"
+    },
+    {
+      "id": "90-7-yellow_card-nathaniel-phillips",
+      "anchor": "e-90-7-yellow-card-nathaniel-phillips",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Nathaniel Phillips"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-4-2",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "DF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 26,
+          "name": "K. Tunde",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Nzingoula",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Johnston",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Tobias Christopher Collyer",
+          "position": "MF",
+          "slug": "tobias-christopher-collyer"
+        },
+        {
+          "number": 23,
+          "name": "T. Bany",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "A. Maughan",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Cardiff",
+      "team_slug": "cardiff",
+      "formation": "4-2-3-1",
+      "coach": "B. Barry-Murphy",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Trott",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "J. Colwill",
+          "position": "DF",
+          "slug": "j-colwill"
+        },
+        {
+          "number": 5,
+          "name": "K. Bielik",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "J. Bagan",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Scanlon",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "R. Colwill",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Turnbull",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "Cian Ashford",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Moylan",
+          "position": "MF",
+          "slug": "j-moylan"
+        },
+        {
+          "number": 16,
+          "name": "C. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Salech",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "H. Tyrer",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "O. Tanner",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "R. Tankiewicz",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Perrett",
+          "position": "MF",
+          "slug": "t-perrett"
+        },
+        {
+          "number": 43,
+          "name": "P. Moreno",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "R. Kpakio",
+          "position": "DF",
+          "slug": "r-kpakio"
+        },
+        {
+          "number": 53,
+          "name": "jake davies",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "Charlie Holt",
+          "position": "MF"
+        },
+        {
+          "number": 54,
+          "name": "J Thomas",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.25,
+      "away": 0.73,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 522,
+      "away": 493,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Heggebø",
+      "number": 19,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Trott",
+      "number": 1,
+      "position": "GK",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bany",
+      "number": 23,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "J. Moylan",
+      "slug": "j-moylan",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Scanlon",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Styles",
+      "slug": "c-styles",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Johnston",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "C. Townsend",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Salech",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bagan",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Molumby",
+      "slug": "j-molumby",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Campbell",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Cian Ashford",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Mepham",
+      "slug": "c-mepham",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Colwill",
+      "slug": "j-colwill",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "M. O’Leary",
+      "slug": "m-oleary",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Phillips",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Turnbull",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 95
+    },
+    {
+      "team_side": "home",
+      "name": "J. Morgan",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "B. Stewart",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "C. Willock",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "R. Colwill",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Tanner",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nzingoula",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tunde",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "F. Myhre",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kpakio",
+      "slug": "r-kpakio",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "K. Bielik",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Tobias Christopher Collyer",
+      "slug": "tobias-christopher-collyer",
+      "number": 15,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "Harry Whitwell",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ingram",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Maughan",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crowther",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Tyrer",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Tankiewicz",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Perrett",
+      "slug": "t-perrett",
+      "number": 52,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Moreno",
+      "number": 43,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "jake davies",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Charlie Holt",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J Thomas",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

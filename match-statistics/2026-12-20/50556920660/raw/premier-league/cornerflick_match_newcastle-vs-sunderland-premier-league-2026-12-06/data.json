@@ -1,0 +1,891 @@
+{
+  "meta": {
+    "id": "cornerflick:match:newcastle-vs-sunderland-premier-league-2026-12-06",
+    "url": "https://cornerflick.com/football/premier-league/matches/newcastle-vs-sunderland-premier-league-2026-12-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:44+00:00",
+    "last_updated_at": "2026-12-09T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:newcastle-vs-sunderland-premier-league-2026-12-06",
+    "slug": "newcastle-vs-sunderland-premier-league-2026-12-06",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-06T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "St James' Park",
+      "city": "Newcastle upon Tyne"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Paul Tierney"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Newcastle",
+      "slug": "newcastle",
+      "code": "NEW",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/newcastle"
+    },
+    "away": {
+      "name": "Sunderland",
+      "slug": "sunderland",
+      "code": "SUN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sunderland"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-5-penalty-trai-hume",
+      "anchor": "e-45-5-penalty-trai-hume",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Trai Hume",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-substitution-valentino-livramento",
+      "anchor": "e-22-0-substitution-valentino-livramento",
+      "minute": 22,
+      "clock": "22'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Valentino Livramento",
+      "detail": "On: Amar Dedić"
+    },
+    {
+      "id": "45-5-penalty-trai-hume",
+      "anchor": "e-45-5-penalty-trai-hume",
+      "minute": 45,
+      "extra": 5,
+      "clock": "45+5'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Trai Hume",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-6-yellow_card-nordi-mukiele",
+      "anchor": "e-45-6-yellow-card-nordi-mukiele",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Nordi Mukiele"
+    },
+    {
+      "id": "45-7-red_card-amar-dedic",
+      "anchor": "e-45-7-red-card-amar-dedic",
+      "minute": 45,
+      "extra": 7,
+      "clock": "45+7'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Amar Dedić"
+    },
+    {
+      "id": "45-4-yellow_card-amar-dedic",
+      "anchor": "e-45-4-yellow-card-amar-dedic",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Amar Dedić"
+    },
+    {
+      "id": "45-0-var-wilson-isidor",
+      "anchor": "e-45-0-var-wilson-isidor",
+      "minute": 45,
+      "clock": "45'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Wilson Isidor",
+      "detail": "Penalty confirmed"
+    },
+    {
+      "id": "63-0-substitution-chemsdine-talbi",
+      "anchor": "e-63-0-substitution-chemsdine-talbi",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Chemsdine Talbi",
+      "detail": "On: Nilson Angulo"
+    },
+    {
+      "id": "63-0-substitution-joe-willock",
+      "anchor": "e-63-0-substitution-joe-willock",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Joe Willock",
+      "detail": "On: Joelinton"
+    },
+    {
+      "id": "64-0-yellow_card-kevin-danso",
+      "anchor": "e-64-0-yellow-card-kevin-danso",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Kevin Danso"
+    },
+    {
+      "id": "80-0-substitution-jacob-ramsey",
+      "anchor": "e-80-0-substitution-jacob-ramsey",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Jacob Ramsey",
+      "detail": "On: Nico González"
+    },
+    {
+      "id": "80-0-substitution-anthony-elanga",
+      "anchor": "e-80-0-substitution-anthony-elanga",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Anthony Elanga",
+      "detail": "On: Jacob Murphy"
+    },
+    {
+      "id": "80-0-substitution-william-osula",
+      "anchor": "e-80-0-substitution-william-osula",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "William Osula",
+      "detail": "On: Matias Fernandez-Pardo"
+    },
+    {
+      "id": "81-0-substitution-wilson-isidor",
+      "anchor": "e-81-0-substitution-wilson-isidor",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Wilson Isidor",
+      "detail": "On: Timur Tutierov"
+    },
+    {
+      "id": "89-0-yellow_card-dan-burn",
+      "anchor": "e-89-0-yellow-card-dan-burn",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Newcastle",
+      "player": "Dan Burn"
+    },
+    {
+      "id": "89-0-yellow_card-trai-hume",
+      "anchor": "e-89-0-yellow-card-trai-hume",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sunderland",
+      "player": "Trai Hume"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Newcastle",
+      "team_slug": "newcastle",
+      "formation": "4-2-3-1",
+      "coach": "M. Jaissle",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Horníček",
+          "position": "GK",
+          "slug": "l-hornicek"
+        },
+        {
+          "number": 2,
+          "name": "T. Livramento",
+          "position": "DF",
+          "slug": "tino-livramento"
+        },
+        {
+          "number": 12,
+          "name": "M. Thiaw",
+          "position": "DF",
+          "slug": "malick-thiaw"
+        },
+        {
+          "number": 33,
+          "name": "D. Burn",
+          "position": "DF",
+          "slug": "dan-burn"
+        },
+        {
+          "number": 3,
+          "name": "L. Hall",
+          "position": "DF",
+          "slug": "lewis-hall"
+        },
+        {
+          "number": 67,
+          "name": "L. Miley",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "J. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Elanga",
+          "position": "MF",
+          "slug": "anthony-elanga"
+        },
+        {
+          "number": 28,
+          "name": "J. Willock",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "H. Barnes",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "W. Osula",
+          "position": "FW",
+          "slug": "w-osula"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "N. Pope",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "S. Botman",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Schär",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "A. Dedić",
+          "position": "DF",
+          "slug": "amar-dedic"
+        },
+        {
+          "number": 6,
+          "name": "Nico González",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Joelinton",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Y. Wissa",
+          "position": "FW",
+          "slug": "yoane-wissa"
+        },
+        {
+          "number": 20,
+          "name": "M. Fernandez-Pardo",
+          "position": "FW",
+          "slug": "matias-fernandez-pardo"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sunderland",
+      "team_slug": "sunderland",
+      "formation": "4-2-3-1",
+      "coach": "R. Le Bris",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "R. Roefs",
+          "position": "GK",
+          "slug": "robin-roefs"
+        },
+        {
+          "number": 20,
+          "name": "N. Mukiele",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "K. Danso",
+          "position": "DF",
+          "slug": "kevin-danso"
+        },
+        {
+          "number": 13,
+          "name": "L. O&apos;Nien",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Reinildo",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Jules Ahoka",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "N. Sadiki",
+          "position": "MF",
+          "slug": "noah-sadiki"
+        },
+        {
+          "number": 32,
+          "name": "T. Hume",
+          "position": "MF",
+          "slug": "t-hume"
+        },
+        {
+          "number": 11,
+          "name": "C. Rigg",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "C. Talbi",
+          "position": "MF",
+          "slug": "chemsdine-talbi"
+        },
+        {
+          "number": 18,
+          "name": "W. Isidor",
+          "position": "FW",
+          "slug": "wilson-isidor"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "M. Ellborg",
+          "position": "GK",
+          "slug": "m-ellborg"
+        },
+        {
+          "number": 6,
+          "name": "D. Methalie",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "J. Bi",
+          "position": "FW"
+        },
+        {
+          "number": 39,
+          "name": "M. Fofana",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "N. Angulo",
+          "position": "FW",
+          "slug": "nilson-angulo"
+        },
+        {
+          "number": 50,
+          "name": "J. Angulo",
+          "position": "FW"
+        },
+        {
+          "number": 57,
+          "name": "Timur Tuterov",
+          "position": "FW"
+        },
+        {
+          "number": 48,
+          "name": "Jenson Jones",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "T. Proctor",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 69,
+      "away": 31,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.21,
+      "away": 1.04,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 16,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 486,
+      "away": 231,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "R. Roefs",
+      "slug": "robin-roefs",
+      "number": 22,
+      "position": "GK",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. O&apos;Nien",
+      "number": 13,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Reinildo",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Danso",
+      "slug": "kevin-danso",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Barnes",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Willock",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "A. Elanga",
+      "slug": "anthony-elanga",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ramsey",
+      "number": 41,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "C. Rigg",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Hume",
+      "slug": "t-hume",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Thiaw",
+      "slug": "malick-thiaw",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Talbi",
+      "slug": "chemsdine-talbi",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "L. Miley",
+      "number": 67,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Mukiele",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Timur Tuterov",
+      "number": 57,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "T. Livramento",
+      "slug": "tino-livramento",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Joelinton",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "J. Murphy",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "N. Sadiki",
+      "slug": "noah-sadiki",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Angulo",
+      "slug": "nilson-angulo",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "M. Fernandez-Pardo",
+      "slug": "matias-fernandez-pardo",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "Jules Ahoka",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Nico González",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "W. Osula",
+      "slug": "w-osula",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "L. Hall",
+      "slug": "lewis-hall",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Isidor",
+      "slug": "wilson-isidor",
+      "number": 18,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "D. Burn",
+      "slug": "dan-burn",
+      "number": 33,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Horníček",
+      "slug": "l-hornicek",
+      "number": 21,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Dedić",
+      "slug": "amar-dedic",
+      "number": 37,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Wissa",
+      "slug": "yoane-wissa",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Schär",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Botman",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pope",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ellborg",
+      "slug": "m-ellborg",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Methalie",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bi",
+      "number": 37,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Fofana",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Angulo",
+      "number": 50,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jenson Jones",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Proctor",
+      "number": 77,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

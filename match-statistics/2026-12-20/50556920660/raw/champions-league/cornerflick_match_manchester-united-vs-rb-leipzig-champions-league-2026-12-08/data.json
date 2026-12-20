@@ -1,0 +1,972 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-united-vs-rb-leipzig-champions-league-2026-12-08",
+    "url": "https://cornerflick.com/football/champions-league/matches/manchester-united-vs-rb-leipzig-champions-league-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:51+00:00",
+    "last_updated_at": "2026-12-11T23:00:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-united-vs-rb-leipzig-champions-league-2026-12-08",
+    "slug": "manchester-united-vs-rb-leipzig-champions-league-2026-12-08",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 6",
+    "matchday": 6,
+    "kickoff_at": "2026-12-08T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Old Trafford",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Davide Massa"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester United",
+      "slug": "manchester-united",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/manchester-united"
+    },
+    "away": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    }
+  },
+  "goals": [
+    {
+      "id": "33-0-goal-mason-mount",
+      "anchor": "e-33-0-goal-mason-mount",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Mason Mount",
+      "assist": "Joshua Zirkzee",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-goal-ridle-baku",
+      "anchor": "e-63-0-goal-ridle-baku",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "assist": "Brajan Gruda",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "33-0-goal-mason-mount",
+      "anchor": "e-33-0-goal-mason-mount",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Mason Mount",
+      "assist": "Joshua Zirkzee",
+      "credited_side": "home"
+    },
+    {
+      "id": "52-0-yellow_card-luke-shaw",
+      "anchor": "e-52-0-yellow-card-luke-shaw",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Luke Shaw"
+    },
+    {
+      "id": "53-0-substitution-luke-shaw",
+      "anchor": "e-53-0-substitution-luke-shaw",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Luke Shaw",
+      "detail": "On: Diogo Dalot"
+    },
+    {
+      "id": "53-0-substitution-joshua-zirkzee",
+      "anchor": "e-53-0-substitution-joshua-zirkzee",
+      "minute": 53,
+      "clock": "53'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Joshua Zirkzee",
+      "detail": "On: Patrick Dorgu"
+    },
+    {
+      "id": "56-0-yellow_card-noussair-mazraoui",
+      "anchor": "e-56-0-yellow-card-noussair-mazraoui",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Noussair Mazraoui"
+    },
+    {
+      "id": "63-0-goal-ridle-baku",
+      "anchor": "e-63-0-goal-ridle-baku",
+      "minute": 63,
+      "clock": "63'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "assist": "Brajan Gruda",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-yellow_card-ezechiel-banzuzi",
+      "anchor": "e-64-0-yellow-card-ezechiel-banzuzi",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi"
+    },
+    {
+      "id": "67-0-substitution-romulo-jose-cardoso-da-cruz",
+      "anchor": "e-67-0-substitution-romulo-jose-cardoso-da-cruz",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Rômulo José Cardoso da Cruz",
+      "detail": "On: Tidiam Gomis"
+    },
+    {
+      "id": "75-0-substitution-noussair-mazraoui",
+      "anchor": "e-75-0-substitution-noussair-mazraoui",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Noussair Mazraoui",
+      "detail": "On: Harry Maguire"
+    },
+    {
+      "id": "75-0-substitution-matheus-cunha",
+      "anchor": "e-75-0-substitution-matheus-cunha",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Matheus Cunha",
+      "detail": "On: Tyler Fletcher"
+    },
+    {
+      "id": "79-0-yellow_card-christoph-baumgartner",
+      "anchor": "e-79-0-yellow-card-christoph-baumgartner",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner"
+    },
+    {
+      "id": "81-0-substitution-ezechiel-banzuzi",
+      "anchor": "e-81-0-substitution-ezechiel-banzuzi",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ezechiel Banzuzi",
+      "detail": "On: Christopher Nkunku"
+    },
+    {
+      "id": "81-0-substitution-christoph-baumgartner",
+      "anchor": "e-81-0-substitution-christoph-baumgartner",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Christoph Baumgartner",
+      "detail": "On: Rocco Reitz"
+    },
+    {
+      "id": "86-0-yellow_card-david-raum",
+      "anchor": "e-86-0-yellow-card-david-raum",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "David Raum"
+    },
+    {
+      "id": "87-0-substitution-mason-mount",
+      "anchor": "e-87-0-substitution-mason-mount",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester United",
+      "player": "Mason Mount",
+      "detail": "On: Shea Lacey"
+    },
+    {
+      "id": "87-0-substitution-ridle-baku",
+      "anchor": "e-87-0-substitution-ridle-baku",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "RB Leipzig",
+      "player": "Ridle Baku",
+      "detail": "On: Benjamin Henrichs"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester United",
+      "team_slug": "manchester-united",
+      "formation": "4-2-3-1",
+      "coach": "M. Pochettino",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Lammens",
+          "position": "GK",
+          "slug": "senne-lammens"
+        },
+        {
+          "number": 3,
+          "name": "N. Mazraoui",
+          "position": "DF",
+          "slug": "noussair-mazraoui"
+        },
+        {
+          "number": 4,
+          "name": "M. de Ligt",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Heaven",
+          "position": "DF",
+          "slug": "a-heaven"
+        },
+        {
+          "number": 23,
+          "name": "L. Shaw",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Andrey Santos",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Mount",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Mbeumo",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "Bruno Fernandes",
+          "position": "MF",
+          "slug": "bruno-fernandes"
+        },
+        {
+          "number": 10,
+          "name": "Matheus Cunha",
+          "position": "MF",
+          "slug": "estevao"
+        },
+        {
+          "number": 11,
+          "name": "J. Zirkzee",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "A. Diallo",
+          "position": "FW",
+          "slug": "a-diallo"
+        },
+        {
+          "number": 12,
+          "name": "K. Darlow",
+          "position": "GK",
+          "slug": "k-darlow"
+        },
+        {
+          "number": 31,
+          "name": "S. Lacey",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "T. Heaton",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "H. Maguire",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "T. Fletcher",
+          "position": "MF",
+          "slug": "t-fletcher"
+        },
+        {
+          "number": 55,
+          "name": "R. Munro",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "P. Dorgu",
+          "position": "DF",
+          "slug": "p-dorgu"
+        },
+        {
+          "number": 41,
+          "name": "H. Amass",
+          "position": "DF",
+          "slug": "h-amass"
+        },
+        {
+          "number": 57,
+          "name": "Daniel Armer",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Diogo Dalot",
+          "position": "DF",
+          "slug": "diogo-dalot"
+        },
+        {
+          "number": 51,
+          "name": "J. Thwaites",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-3-3",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK",
+          "slug": "maarten-vandevoordt"
+        },
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 23,
+          "name": "C. Lukeba",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 14,
+          "name": "C. Baumgartner",
+          "position": "MF",
+          "slug": "c-baumgartner"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "FW",
+          "slug": "antonio-nusa"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "R. Reitz",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Koné",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "L. Klostermann",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "J. Bakayoko",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 28,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.71,
+      "away": 2.38,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 479,
+      "away": 449,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Mount",
+      "number": 7,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lammens",
+      "slug": "senne-lammens",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Gruda",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Baku",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Vandevoordt",
+      "slug": "maarten-vandevoordt",
+      "number": 26,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Maguire",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "J. Zirkzee",
+      "number": 11,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 53,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Nkunku",
+      "number": 28,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Ligt",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mazraoui",
+      "slug": "noussair-mazraoui",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "Rômulo",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lukeba",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Orbán",
+      "slug": "w-orban",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Dalot",
+      "slug": "diogo-dalot",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 37
+    },
+    {
+      "team_side": "home",
+      "name": "P. Dorgu",
+      "slug": "p-dorgu",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 37
+    },
+    {
+      "team_side": "home",
+      "name": "A. Heaven",
+      "slug": "a-heaven",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gomis",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "N. El Aynaoui",
+      "slug": "neil-el-aynaoui",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Lacey",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "B. Mbeumo",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Banzuzi",
+      "slug": "e-banzuzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Matheus Cunha",
+      "slug": "estevao",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "Bruno Fernandes",
+      "slug": "bruno-fernandes",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Reitz",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "D. Raum",
+      "slug": "david-raum",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Fletcher",
+      "slug": "t-fletcher",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "B. Henrichs",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "C. Baumgartner",
+      "slug": "c-baumgartner",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Andrey Santos",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Shaw",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 53
+    },
+    {
+      "team_side": "away",
+      "name": "A. Nusa",
+      "slug": "antonio-nusa",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Thwaites",
+      "number": 51,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Munro",
+      "number": 55,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Heaton",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Diallo",
+      "slug": "a-diallo",
+      "number": 16,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Darlow",
+      "slug": "k-darlow",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Armer",
+      "number": 57,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Amass",
+      "slug": "h-amass",
+      "number": 41,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ø. Nyland",
+      "slug": "orjan-nyland",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. MaksimoviÄ",
+      "slug": "a-maksimovia",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Koné",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Klostermann",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Finkgräfe",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bakayoko",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,954 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-sheffield-utd-championship-2026-12-08",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-sheffield-utd-championship-2026-12-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:56+00:00",
+    "last_updated_at": "2026-12-11T23:01:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-sheffield-utd-championship-2026-12-08",
+    "slug": "millwall-vs-sheffield-utd-championship-2026-12-08",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "The Den",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Webb"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-luke-cundle",
+      "anchor": "e-11-0-goal-luke-cundle",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Luke Cundle",
+      "assist": "Romain Esse",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-goal-m-servais",
+      "anchor": "e-72-0-goal-m-servais",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "M. Servais",
+      "assist": "Mark Sykes",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-oliver-arblaster",
+      "anchor": "e-84-0-goal-oliver-arblaster",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster",
+      "assist": "Harrison Burrows",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-japhet-tanganga",
+      "anchor": "e-90-3-goal-japhet-tanganga",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Japhet Tanganga",
+      "assist": "Kalvin Phillips",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-luke-cundle",
+      "anchor": "e-11-0-goal-luke-cundle",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Luke Cundle",
+      "assist": "Romain Esse",
+      "credited_side": "home"
+    },
+    {
+      "id": "19-0-substitution-d-kelly",
+      "anchor": "e-19-0-substitution-d-kelly",
+      "minute": 19,
+      "clock": "19'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "D. Kelly",
+      "detail": "On: Jenson Metcalfe"
+    },
+    {
+      "id": "58-0-substitution-mark-mcguinness",
+      "anchor": "e-58-0-substitution-mark-mcguinness",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Mark McGuinness",
+      "detail": "On: Sam McCallum"
+    },
+    {
+      "id": "58-0-substitution-jairo-riedewald",
+      "anchor": "e-58-0-substitution-jairo-riedewald",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Jaïro Riedewald",
+      "detail": "On: Kalvin Phillips"
+    },
+    {
+      "id": "61-0-yellow_card-jake-cooper",
+      "anchor": "e-61-0-yellow-card-jake-cooper",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jake Cooper"
+    },
+    {
+      "id": "65-0-substitution-romain-esse",
+      "anchor": "e-65-0-substitution-romain-esse",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Romain Esse",
+      "detail": "On: M. Servais"
+    },
+    {
+      "id": "66-0-substitution-luke-cundle",
+      "anchor": "e-66-0-substitution-luke-cundle",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Luke Cundle",
+      "detail": "On: Tristan Crama"
+    },
+    {
+      "id": "72-0-goal-m-servais",
+      "anchor": "e-72-0-goal-m-servais",
+      "minute": 72,
+      "clock": "72'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "M. Servais",
+      "assist": "Mark Sykes",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-substitution-hamza-choudhury",
+      "anchor": "e-74-0-substitution-hamza-choudhury",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Hamza Choudhury",
+      "detail": "On: Tyrese Campbell"
+    },
+    {
+      "id": "76-0-yellow_card-caleb-taylor",
+      "anchor": "e-76-0-yellow-card-caleb-taylor",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor"
+    },
+    {
+      "id": "77-0-substitution-casper-de-norre",
+      "anchor": "e-77-0-substitution-casper-de-norre",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Casper De Norre",
+      "detail": "On: Derek Mazou Sacko"
+    },
+    {
+      "id": "77-0-substitution-josh-coburn",
+      "anchor": "e-77-0-substitution-josh-coburn",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Josh Coburn",
+      "detail": "On: Mihailo·Ivanovic"
+    },
+    {
+      "id": "79-0-yellow_card-jenson-metcalfe",
+      "anchor": "e-79-0-yellow-card-jenson-metcalfe",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe"
+    },
+    {
+      "id": "84-0-goal-oliver-arblaster",
+      "anchor": "e-84-0-goal-oliver-arblaster",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster",
+      "assist": "Harrison Burrows",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-yellow_card-alex-neil",
+      "anchor": "e-90-0-yellow-card-alex-neil",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Alex Neil"
+    },
+    {
+      "id": "90-0-yellow_card-harrison-burrows",
+      "anchor": "e-90-0-yellow-card-harrison-burrows",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Harrison Burrows"
+    },
+    {
+      "id": "90-3-goal-japhet-tanganga",
+      "anchor": "e-90-3-goal-japhet-tanganga",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Sheffield Utd",
+      "player": "Japhet Tanganga",
+      "assist": "Kalvin Phillips",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-yellow_card-m-servais",
+      "anchor": "e-90-5-yellow-card-m-servais",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "M. Servais"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Jensen",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "C. De Norre",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Esse",
+          "position": "MF",
+          "slug": "r-esse"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 19,
+          "name": "J. Coburn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 4,
+          "name": "T. Crama",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        },
+        {
+          "number": 9,
+          "name": "M. Ivanović",
+          "position": "FW",
+          "slug": "m-ivanovic"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "FW"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "M. Servais",
+          "position": "MF",
+          "slug": "m-servais"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Tanganga",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Kitching",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "H. Burrows",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "MF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF",
+          "slug": "sydie-peck"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        },
+        {
+          "number": 22,
+          "name": "B. Brereton",
+          "position": "FW",
+          "slug": "b-brereton"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 47,
+          "name": "Alfie Hough",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "L. Sidibe",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 39,
+      "away": 61,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.94,
+      "away": 1.12,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 304,
+      "away": 485,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Cundle",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 66,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "O. Arblaster",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tanganga",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Esse",
+      "slug": "r-esse",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. De Norre",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "M. Servais",
+      "slug": "m-servais",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 25,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Campbell",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "K. Phillips",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 32,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Jensen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Brereton",
+      "slug": "b-brereton",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Taylor",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Burrows",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ivanović",
+      "slug": "m-ivanovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "C. Neghli",
+      "slug": "c-neghli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Riedewald",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "M. McGuinness",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "Jenson Metcalfe",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "T. Crama",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "S. McCallum",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "L. Kitching",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Cooper",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Sydie Peck",
+      "slug": "sydie-peck",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Choudhury",
+      "slug": "h-choudhury",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mazou-Sacko",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sykes",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ayew",
+      "slug": "jordan-ayew",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Coburn",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kelly",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Zak Norton Sturge",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cooper",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lisbie",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Dykes",
+      "slug": "lyndon-dykes",
+      "number": 13,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crocombe",
+      "slug": "max-crocombe",
+      "number": 15,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Baggott",
+      "slug": "e-baggott",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Baptiste",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Cannon",
+      "slug": "t-cannon",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Davies",
+      "number": 17,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alfie Hough",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Norrington-Davies",
+      "slug": "r-norrington-davies",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sidibe",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

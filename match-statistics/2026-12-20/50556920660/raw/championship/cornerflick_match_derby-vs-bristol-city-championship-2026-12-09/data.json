@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "id": "cornerflick:match:derby-vs-bristol-city-championship-2026-12-09",
+    "url": "https://cornerflick.com/football/championship/matches/derby-vs-bristol-city-championship-2026-12-09",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:38+00:00",
+    "last_updated_at": "2026-12-12T23:01:22+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:derby-vs-bristol-city-championship-2026-12-09",
+    "slug": "derby-vs-bristol-city-championship-2026-12-09",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 20",
+    "matchday": 20,
+    "kickoff_at": "2026-12-09T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "Pride Park Stadium",
+      "city": "Derby"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anthony Backhouse"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/derby"
+    },
+    "away": {
+      "name": "Bristol City",
+      "slug": "bristol-city",
+      "code": "BRI",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bristol-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-oscar-fraulo",
+      "anchor": "e-19-0-goal-oscar-fraulo",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Oscar Fraulo",
+      "assist": "Dion Sanderson",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-bobby-clark",
+      "anchor": "e-64-0-goal-bobby-clark",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "assist": "Joe Ward",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-sammie-szmodics",
+      "anchor": "e-88-0-goal-sammie-szmodics",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Sammie Szmodics",
+      "assist": "Oscar Fraulo",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-oscar-fraulo",
+      "anchor": "e-19-0-goal-oscar-fraulo",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Oscar Fraulo",
+      "assist": "Dion Sanderson",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-yellow_card-neile",
+      "anchor": "e-42-0-yellow-card-neile",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "N.Eile"
+    },
+    {
+      "id": "61-0-substitution-elijah-adebayo",
+      "anchor": "e-61-0-substitution-elijah-adebayo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Elijah Adebayo",
+      "detail": "On: Sam Bellis"
+    },
+    {
+      "id": "61-0-substitution-gibson-osahumen-yah",
+      "anchor": "e-61-0-substitution-gibson-osahumen-yah",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Gibson Osahumen Yah",
+      "detail": "On: Brian de Keersmaecker"
+    },
+    {
+      "id": "64-0-goal-bobby-clark",
+      "anchor": "e-64-0-goal-bobby-clark",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "assist": "Joe Ward",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-substitution-patrick-agyemang",
+      "anchor": "e-65-0-substitution-patrick-agyemang",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Patrick Agyemang",
+      "detail": "On: Rhian Brewster"
+    },
+    {
+      "id": "70-0-substitution-robert-dickie",
+      "anchor": "e-70-0-substitution-robert-dickie",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Robert Dickie",
+      "detail": "On: Jed Wallace"
+    },
+    {
+      "id": "71-0-substitution-scott-twine",
+      "anchor": "e-71-0-substitution-scott-twine",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Scott Twine",
+      "detail": "On: Sam Greenwood"
+    },
+    {
+      "id": "73-0-substitution-carlton-morris",
+      "anchor": "e-73-0-substitution-carlton-morris",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Carlton Morris",
+      "detail": "On: Sammie Szmodics"
+    },
+    {
+      "id": "85-0-substitution-bobby-clark",
+      "anchor": "e-85-0-substitution-bobby-clark",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Bobby Clark",
+      "detail": "On: Lars-Jørgen Salvesen"
+    },
+    {
+      "id": "85-0-substitution-ryan-hedges",
+      "anchor": "e-85-0-substitution-ryan-hedges",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Ryan Hedges",
+      "detail": "On: Eiran Joe Cashin"
+    },
+    {
+      "id": "85-0-substitution-george-tanner",
+      "anchor": "e-85-0-substitution-george-tanner",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "George Tanner",
+      "detail": "On: Yu Hirakawa"
+    },
+    {
+      "id": "88-0-goal-sammie-szmodics",
+      "anchor": "e-88-0-goal-sammie-szmodics",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Sammie Szmodics",
+      "assist": "Oscar Fraulo",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Derby",
+      "team_slug": "derby",
+      "formation": "4-2-3-1",
+      "coach": "J. Eustace",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Widell Zetterström",
+          "position": "GK",
+          "slug": "jacob-widell-zetterstrom"
+        },
+        {
+          "number": 23,
+          "name": "J. Ward",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "D. Sanderson",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Clarke",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Robinson",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "O. Fraulo",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mowatt",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "R. Hedges",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Clark",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "P. Agyemang",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Morris",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "J. Vickers",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "R. Brewster",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "C. Blackett-Taylor",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "F. Bilbija",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "E. Cashin",
+          "position": "DF",
+          "slug": "e-cashin"
+        },
+        {
+          "number": 25,
+          "name": "S. Duffy",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Johnston",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Salvesen",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "S. Szmodics",
+          "position": "FW",
+          "slug": "s-szmodics"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bristol City",
+      "team_slug": "bristol-city",
+      "formation": "4-2-3-1",
+      "coach": "M. Skubala",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "S. Tickle",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "G. Tanner",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "N. Eile",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Atkinson",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "R. Dickie",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "J. Knight",
+          "position": "MF",
+          "slug": "j-knight"
+        },
+        {
+          "number": 27,
+          "name": "G. Yah",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Rio Cardines",
+          "position": "MF",
+          "slug": "rio-cardines"
+        },
+        {
+          "number": 45,
+          "name": "E. Adebayo",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Twine",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Ballard",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "S. Bell",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "B. Collins",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "B. De Keersmaecker",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "L. Eissat",
+          "position": "DF",
+          "slug": "l-eissat"
+        },
+        {
+          "number": 20,
+          "name": "S. Greenwood",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Y. Hirakawa",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "A. Randell",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Wallace",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Williams",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.62,
+      "away": 1.04,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 441,
+      "away": 484,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "O. Fraulo",
+      "number": 29,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 88,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Widell Zetterström",
+      "slug": "jacob-widell-zetterstrom",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.2,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "B. Clark",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sanderson",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Szmodics",
+      "slug": "s-szmodics",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 15,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Clarke",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ward",
+      "number": 23,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Robinson",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hedges",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mowatt",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "E. Cashin",
+      "slug": "e-cashin",
+      "number": 44,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "Rio Cardines",
+      "slug": "rio-cardines",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "S. Twine",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "J. Knight",
+      "slug": "j-knight",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "L. Salvesen",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "P. Agyemang",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "R. Brewster",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "C. Morris",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "E. Adebayo",
+      "number": 45,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "R. Dickie",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "R. Atkinson",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ballard",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bell",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "G. Yah",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "J. Wallace",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "N. Eile",
+      "number": 38,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "G. Tanner",
+      "number": 19,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "B. De Keersmaecker",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "S. Greenwood",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Hirakawa",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tickle",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vickers",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Johnston",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Duffy",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bilbija",
+      "number": 13,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Blackett-Taylor",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Collins",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Eissat",
+      "slug": "l-eissat",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Randell",
+      "number": 4,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Williams",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "id": "cornerflick:match:charlton-vs-swansea-championship-2026-12-12",
+    "url": "https://cornerflick.com/football/championship/matches/charlton-vs-swansea-championship-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:09+00:00",
+    "last_updated_at": "2026-12-15T23:00:58+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:charlton-vs-swansea-championship-2026-12-12",
+    "slug": "charlton-vs-swansea-championship-2026-12-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 21",
+    "matchday": 21,
+    "kickoff_at": "2026-12-12T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "The Valley",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "David Webb"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Charlton",
+      "slug": "charlton",
+      "code": "CHA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/charlton"
+    },
+    "away": {
+      "name": "Swansea",
+      "slug": "swansea",
+      "code": "SWA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/swansea"
+    }
+  },
+  "goals": [
+    {
+      "id": "40-0-goal-karlan-grant",
+      "anchor": "e-40-0-goal-karlan-grant",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Karlan Grant",
+      "assist": "Matty Godden",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-eom-ji-sung",
+      "anchor": "e-68-0-goal-eom-ji-sung",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Eom Ji-Sung",
+      "assist": "Marko Stamenić",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-yellow_card-joe-rankin-costello",
+      "anchor": "e-30-0-yellow-card-joe-rankin-costello",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Joe Rankin-Costello"
+    },
+    {
+      "id": "40-0-goal-karlan-grant",
+      "anchor": "e-40-0-goal-karlan-grant",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Karlan Grant",
+      "assist": "Matty Godden",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-yellow_card-tyler-bindon",
+      "anchor": "e-61-0-yellow-card-tyler-bindon",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyler Bindon"
+    },
+    {
+      "id": "64-0-substitution-joe-rankin-costello",
+      "anchor": "e-64-0-substitution-joe-rankin-costello",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Joe Rankin-Costello",
+      "detail": "On: Alan Mwamba"
+    },
+    {
+      "id": "64-0-substitution-ross-stewart",
+      "anchor": "e-64-0-substitution-ross-stewart",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Ross Stewart",
+      "detail": "On: Zan Vipotnik"
+    },
+    {
+      "id": "64-0-substitution-joseph-amankwaah-opoku",
+      "anchor": "e-64-0-substitution-joseph-amankwaah-opoku",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Joseph Amankwaah Opoku",
+      "detail": "On: Elijah Just"
+    },
+    {
+      "id": "68-0-goal-eom-ji-sung",
+      "anchor": "e-68-0-goal-eom-ji-sung",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Eom Ji-Sung",
+      "assist": "Marko Stamenić",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-yellow_card-tyreece-campbell",
+      "anchor": "e-71-0-yellow-card-tyreece-campbell",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyreece Campbell"
+    },
+    {
+      "id": "73-0-yellow_card-josh-tymon",
+      "anchor": "e-73-0-yellow-card-josh-tymon",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Josh Tymon"
+    },
+    {
+      "id": "81-0-substitution-stephen-eustaquio",
+      "anchor": "e-81-0-substitution-stephen-eustaquio",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Eustáquio",
+      "detail": "On: Jeremy Monga"
+    },
+    {
+      "id": "81-0-substitution-stephen-welsh",
+      "anchor": "e-81-0-substitution-stephen-welsh",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Stephen Welsh",
+      "detail": "On: Jenson Seelt"
+    },
+    {
+      "id": "82-0-substitution-matty-godden",
+      "anchor": "e-82-0-substitution-matty-godden",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Matty Godden",
+      "detail": "On: Charlie Kelman"
+    },
+    {
+      "id": "82-0-substitution-dan-mcnamara",
+      "anchor": "e-82-0-substitution-dan-mcnamara",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Dan McNamara",
+      "detail": "On: Kayne Ramsay"
+    },
+    {
+      "id": "82-0-substitution-tyreece-campbell",
+      "anchor": "e-82-0-substitution-tyreece-campbell",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "detail": "On: Millenic Alli"
+    },
+    {
+      "id": "89-0-substitution-josh-key",
+      "anchor": "e-89-0-substitution-josh-key",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Josh Key",
+      "detail": "On: Ronald Pereira Martins"
+    },
+    {
+      "id": "90-5-substitution-sonny-carey",
+      "anchor": "e-90-5-substitution-sonny-carey",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "sonny carey",
+      "detail": "On: Lloyd Jones"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Charlton",
+      "team_slug": "charlton",
+      "formation": "4-2-3-1",
+      "coach": "N. Jones",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "A. Okonkwo",
+          "position": "GK",
+          "slug": "a-okonkwo"
+        },
+        {
+          "number": 20,
+          "name": "D. McNamara",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tyler Bindon",
+          "position": "DF",
+          "slug": "tyler-bindon"
+        },
+        {
+          "number": 12,
+          "name": "Billy Dawson Koumetio",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "I. Mesík",
+          "position": "DF",
+          "slug": "i-mesik"
+        },
+        {
+          "number": 6,
+          "name": "C. Coventry",
+          "position": "MF",
+          "slug": "c-coventry"
+        },
+        {
+          "number": 26,
+          "name": "J. Rankin-Costello",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "K. Ahearne-Grant",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Carey",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Campbell",
+          "position": "MF",
+          "slug": "t-campbell"
+        },
+        {
+          "number": 24,
+          "name": "M. Godden",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "M. Alli",
+          "position": "FW",
+          "slug": "m-alli"
+        },
+        {
+          "number": 21,
+          "name": "T. Brooks",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "J. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Jones",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Kelman",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "A. Mwamba",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "K. Ramsay",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "O. Skipp",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "R. Nkeng",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Swansea",
+      "team_slug": "swansea",
+      "formation": "4-3-3",
+      "coach": "Freyr Alexandersson",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Vigouroux",
+          "position": "GK",
+          "slug": "l-vigouroux"
+        },
+        {
+          "number": 2,
+          "name": "J. Key",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Cabango",
+          "position": "DF",
+          "slug": "b-cabango"
+        },
+        {
+          "number": 23,
+          "name": "S. Welsh",
+          "position": "DF",
+          "slug": "stephen-welsh"
+        },
+        {
+          "number": 14,
+          "name": "J. Tymon",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "M. Widell",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "M. Stamenić",
+          "position": "MF",
+          "slug": "marko-stamenic"
+        },
+        {
+          "number": 46,
+          "name": "S. Eustáquio",
+          "position": "MF",
+          "slug": "stephen-eustaquio"
+        },
+        {
+          "number": 30,
+          "name": "Joseph Okopu",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "R. Stewart",
+          "position": "FW",
+          "slug": "ross-stewart"
+        },
+        {
+          "number": 10,
+          "name": "Eom Ji-Sung",
+          "position": "FW",
+          "slug": "eom-ji-sung"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Tom Iorpenda",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Just",
+          "position": "FW",
+          "slug": "elijah-just"
+        },
+        {
+          "number": 12,
+          "name": "J. Monga",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Ronald",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Seelt",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Z. Vipotnik",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "T. Woodward",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "C. Heywood",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "P. Farman",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.07,
+      "away": 1.12,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 318,
+      "away": 500,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Eom Ji-Sung",
+      "slug": "eom-ji-sung",
+      "number": 10,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ahearne-Grant",
+      "number": 9,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Godden",
+      "number": 24,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 82,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vigouroux",
+      "slug": "l-vigouroux",
+      "number": 22,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Just",
+      "slug": "elijah-just",
+      "number": 8,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Okonkwo",
+      "slug": "a-okonkwo",
+      "number": 13,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Cabango",
+      "slug": "b-cabango",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Billy Dawson Koumetio",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Eustáquio",
+      "slug": "stephen-eustaquio",
+      "number": 46,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "M. Stamenić",
+      "slug": "marko-stamenic",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Kelman",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Joseph Okopu",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "S. Welsh",
+      "slug": "stephen-welsh",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "Tyler Bindon",
+      "slug": "tyler-bindon",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Monga",
+      "number": 12,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 9,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Alli",
+      "slug": "m-alli",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mwamba",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "R. Stewart",
+      "slug": "ross-stewart",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "Ronald",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "C. Coventry",
+      "slug": "c-coventry",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. McNamara",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "M. Widell",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tymon",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Seelt",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 9,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rankin-Costello",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "S. Carey",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Campbell",
+      "slug": "t-campbell",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "J. Key",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Vipotnik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ramsay",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "I. Mesík",
+      "slug": "i-mesik",
+      "number": 18,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Brooks",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Edwards",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Jones",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "O. Skipp",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nkeng",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "P. Farman",
+      "number": 29,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Heywood",
+      "number": 50,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Tom Iorpenda",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Woodward",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

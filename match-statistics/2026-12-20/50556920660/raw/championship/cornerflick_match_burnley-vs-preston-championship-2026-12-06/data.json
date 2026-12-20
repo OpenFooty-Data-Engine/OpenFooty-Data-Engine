@@ -1,0 +1,877 @@
+{
+  "meta": {
+    "id": "cornerflick:match:burnley-vs-preston-championship-2026-12-06",
+    "url": "https://cornerflick.com/football/championship/matches/burnley-vs-preston-championship-2026-12-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:24+00:00",
+    "last_updated_at": "2026-12-09T23:00:59+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:burnley-vs-preston-championship-2026-12-06",
+    "slug": "burnley-vs-preston-championship-2026-12-06",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 19",
+    "matchday": 19,
+    "kickoff_at": "2026-12-06T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Turf Moor",
+      "city": "Burnley"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bobby Madley"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    },
+    "away": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/preston"
+    }
+  },
+  "goals": [
+    {
+      "id": "17-0-goal-reo-hatate",
+      "anchor": "e-17-0-goal-reo-hatate",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "assist": "Lucas Pires Silva",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-penalty-alfie-devine",
+      "anchor": "e-66-0-penalty-alfie-devine",
+      "minute": 66,
+      "clock": "66'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Alfie Devine",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-yellow_card-andrija-vukcevic",
+      "anchor": "e-16-0-yellow-card-andrija-vukcevic",
+      "minute": 16,
+      "clock": "16'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrija Vukčević"
+    },
+    {
+      "id": "17-0-goal-reo-hatate",
+      "anchor": "e-17-0-goal-reo-hatate",
+      "minute": 17,
+      "clock": "17'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "assist": "Lucas Pires Silva",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-substitution-hjalmar-ekdal",
+      "anchor": "e-26-0-substitution-hjalmar-ekdal",
+      "minute": 26,
+      "clock": "26'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Hjalmar Ekdal",
+      "detail": "On: Bashir Humphreys"
+    },
+    {
+      "id": "40-0-yellow_card-jordan-thompson",
+      "anchor": "e-40-0-yellow-card-jordan-thompson",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Jordan Thompson"
+    },
+    {
+      "id": "45-1-yellow_card-andrew-moran",
+      "anchor": "e-45-1-yellow-card-andrew-moran",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrew Moran"
+    },
+    {
+      "id": "51-0-yellow_card-josh-cullen",
+      "anchor": "e-51-0-yellow-card-josh-cullen",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Josh Cullen"
+    },
+    {
+      "id": "58-0-substitution-andreas-hountondji",
+      "anchor": "e-58-0-substitution-andreas-hountondji",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Andréas Hountondji",
+      "detail": "On: Zeki Amdouni"
+    },
+    {
+      "id": "63-0-yellow_card-reo-hatate",
+      "anchor": "e-63-0-yellow-card-reo-hatate",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate"
+    },
+    {
+      "id": "66-0-penalty-alfie-devine",
+      "anchor": "e-66-0-penalty-alfie-devine",
+      "minute": 66,
+      "clock": "66'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Alfie Devine",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-yellow_card-andrew-hughes",
+      "anchor": "e-67-0-yellow-card-andrew-hughes",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrew Hughes"
+    },
+    {
+      "id": "73-0-substitution-jaydon-banel",
+      "anchor": "e-73-0-substitution-jaydon-banel",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jaydon Banel",
+      "detail": "On: Aaron Ramsey"
+    },
+    {
+      "id": "73-0-substitution-reo-hatate",
+      "anchor": "e-73-0-substitution-reo-hatate",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "detail": "On: Jamie Vardy"
+    },
+    {
+      "id": "81-0-substitution-harry-clarke",
+      "anchor": "e-81-0-substitution-harry-clarke",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Harry Clarke",
+      "detail": "On: Ed Nolan"
+    },
+    {
+      "id": "83-0-substitution-alfie-devine",
+      "anchor": "e-83-0-substitution-alfie-devine",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Alfie Devine",
+      "detail": "On: Cathal O'Sullivan"
+    },
+    {
+      "id": "90-0-yellow_card-greg-docherty",
+      "anchor": "e-90-0-yellow-card-greg-docherty",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Greg Docherty"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "F. Celestini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Ahmedhodžić",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 23,
+          "name": "Lucas Pires",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "J. Cullen",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "J. Banel",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 48,
+          "name": "E. Agyei",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "DF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 11,
+          "name": "Z. Amdouni",
+          "position": "FW",
+          "slug": "zeki-amdouni"
+        },
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "B. Humphreys",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 9,
+          "name": "J. Vardy",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "3-4-2-1",
+      "coach": "G. Alexander",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "H. Clarke",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "DF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "G. Docherty",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Cathal O'Sullivan",
+          "position": "MF",
+          "slug": "cathal-osullivan"
+        },
+        {
+          "number": 44,
+          "name": "B. Potts",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "C. Wiley",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "G. Gryba",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "L. Gibson",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Ed Nolan",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.7,
+      "away": 1.36,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 528,
+      "away": 296,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 73,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Amdouni",
+      "slug": "zeki-amdouni",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ahmedhodžić",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Pires",
+      "number": 23,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Nicholls",
+      "number": 21,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Humphreys",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "T. Small",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Cullen",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Thompson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ramsey",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "D. Burgzorg",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Clarke",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vardy",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "G. Docherty",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Cathal O'Sullivan",
+      "slug": "cathal-osullivan",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "Ed Nolan",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "J. Banel",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "A. Devine",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hughes",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vukčević",
+      "slug": "a-vukcevic",
+      "number": 3,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Offiah",
+      "number": 24,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Moran",
+      "slug": "a-moran",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Agyei",
+      "number": 48,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Gibson",
+      "number": 19,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Gryba",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Iversen",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Leroy",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Potts",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Storey",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wiley",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

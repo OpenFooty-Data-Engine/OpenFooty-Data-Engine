@@ -1,0 +1,985 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-augsburg-vs-sc-paderborn-07-bundesliga-2026-12-19",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fc-augsburg-vs-sc-paderborn-07-bundesliga-2026-12-19",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:01:00+00:00",
+    "last_updated_at": "2026-12-20T00:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-augsburg-vs-sc-paderborn-07-bundesliga-2026-12-19",
+    "slug": "fc-augsburg-vs-sc-paderborn-07-bundesliga-2026-12-19",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-19T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "WWK Arena",
+      "city": "Augsburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Harm Osmers"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FC Augsburg",
+      "slug": "fc-augsburg",
+      "code": "FCA",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fc-augsburg"
+    },
+    "away": {
+      "name": "SC Paderborn 07",
+      "slug": "sc-paderborn-07",
+      "code": "SCP",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-paderborn-07"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-steffen-tigges",
+      "anchor": "e-20-0-goal-steffen-tigges",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Steffen Tigges",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-michael-gregoritsch",
+      "anchor": "e-62-0-goal-michael-gregoritsch",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-own_goal-jano-ter-horst",
+      "anchor": "e-71-0-own-goal-jano-ter-horst",
+      "minute": 71,
+      "clock": "71'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Jano ter Horst",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-alexis-claude-maurice",
+      "anchor": "e-75-0-goal-alexis-claude-maurice",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-marvin-pieringer",
+      "anchor": "e-82-0-goal-marvin-pieringer",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Marvin Pieringer",
+      "assist": "Rayan Philippe",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "-5-0-yellow_card-hennes-behrens",
+      "anchor": "e-5-0-yellow-card-hennes-behrens",
+      "minute": -5,
+      "clock": "-5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Hennes Behrens"
+    },
+    {
+      "id": "-5-0-red_card-stefano-marino",
+      "anchor": "e-5-0-red-card-stefano-marino",
+      "minute": -5,
+      "clock": "-5'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Stefano Marino"
+    },
+    {
+      "id": "20-0-goal-steffen-tigges",
+      "anchor": "e-20-0-goal-steffen-tigges",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Steffen Tigges",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-substitution-steffen-tigges",
+      "anchor": "e-40-0-substitution-steffen-tigges",
+      "minute": 40,
+      "clock": "40'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Steffen Tigges",
+      "detail": "On: Marvin Pieringer"
+    },
+    {
+      "id": "51-0-yellow_card-stefano-marino",
+      "anchor": "e-51-0-yellow-card-stefano-marino",
+      "minute": 51,
+      "clock": "51'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Stefano Marino"
+    },
+    {
+      "id": "52-0-yellow_card-han-noah-massengo",
+      "anchor": "e-52-0-yellow-card-han-noah-massengo",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Han-Noah Massengo"
+    },
+    {
+      "id": "61-0-substitution-han-noah-massengo",
+      "anchor": "e-61-0-substitution-han-noah-massengo",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Han-Noah Massengo",
+      "detail": "On: Robin Fellhauer"
+    },
+    {
+      "id": "62-0-goal-michael-gregoritsch",
+      "anchor": "e-62-0-goal-michael-gregoritsch",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "assist": "Alexis Claude-Maurice",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-deniz-zeitler",
+      "anchor": "e-62-0-substitution-deniz-zeitler",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Deniz Zeitler",
+      "detail": "On: Oliver Batista Meier"
+    },
+    {
+      "id": "62-0-substitution-stefano-marino",
+      "anchor": "e-62-0-substitution-stefano-marino",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Stefano Marino",
+      "detail": "On: Gabriel Vidović"
+    },
+    {
+      "id": "71-0-own_goal-jano-ter-horst",
+      "anchor": "e-71-0-own-goal-jano-ter-horst",
+      "minute": 71,
+      "clock": "71'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Jano ter Horst",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-alexis-claude-maurice",
+      "anchor": "e-75-0-goal-alexis-claude-maurice",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-alexis-claude-maurice",
+      "anchor": "e-78-0-substitution-alexis-claude-maurice",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Alexis Claude-Maurice",
+      "detail": "On: Mert Kömür"
+    },
+    {
+      "id": "78-0-substitution-marius-wolf",
+      "anchor": "e-78-0-substitution-marius-wolf",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Marius Wolf",
+      "detail": "On: Seol Young-woo"
+    },
+    {
+      "id": "78-0-substitution-tom-baack",
+      "anchor": "e-78-0-substitution-tom-baack",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Tom Baack",
+      "detail": "On: Rayan Philippe"
+    },
+    {
+      "id": "78-0-substitution-jonah-sticker",
+      "anchor": "e-78-0-substitution-jonah-sticker",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Jonah Sticker",
+      "detail": "On: Laurin Ulrich"
+    },
+    {
+      "id": "82-0-goal-marvin-pieringer",
+      "anchor": "e-82-0-goal-marvin-pieringer",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "SC Paderborn 07",
+      "player": "Marvin Pieringer",
+      "assist": "Rayan Philippe",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-yannik-keitel",
+      "anchor": "e-86-0-substitution-yannik-keitel",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Yannik Keitel",
+      "detail": "On: Jeffrey Gouweleeuw"
+    },
+    {
+      "id": "86-0-substitution-michael-gregoritsch",
+      "anchor": "e-86-0-substitution-michael-gregoritsch",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Augsburg",
+      "player": "Michael Gregoritsch",
+      "detail": "On: Rodrigo Ribeiro"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Augsburg",
+      "team_slug": "fc-augsburg",
+      "formation": "3-4-2-1",
+      "coach": "M. Baum",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Dahmen",
+          "position": "GK",
+          "slug": "f-dahmen"
+        },
+        {
+          "number": 35,
+          "name": "Abdulay Bah",
+          "position": "DF",
+          "slug": "abdulay-bah"
+        },
+        {
+          "number": 14,
+          "name": "Y. Keitel",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Brackelmann",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "M. Wolf",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "H. Massengo",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "F. Rieder",
+          "position": "MF",
+          "slug": "fabian-rieder"
+        },
+        {
+          "number": 16,
+          "name": "Hennes Behrens",
+          "position": "MF",
+          "slug": "h-behrens"
+        },
+        {
+          "number": 30,
+          "name": "A. Kade",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "A. Claude-Maurice",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Gregoritsch",
+          "position": "FW",
+          "slug": "michael-gregoritsch"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "R. Fellhauer",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Gouweleeuw",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "A. Ibrahimović",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Kömür",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "N. Labrović",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "U. Ogundu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Rodrigo Ribeiro",
+          "position": "FW",
+          "slug": "rodrigo-ribeiro"
+        },
+        {
+          "number": 37,
+          "name": "T. Schnitzer",
+          "position": "MF",
+          "slug": "t-schnitzer"
+        },
+        {
+          "number": 7,
+          "name": "Seol Young-Woo",
+          "position": "DF",
+          "slug": "seol-young-woo"
+        }
+      ]
+    },
+    "away": {
+      "team": "SC Paderborn 07",
+      "team_slug": "sc-paderborn-07",
+      "formation": "3-4-2-1",
+      "coach": "R. Kettemann",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "N. Noll",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "F. Götze",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "T. Scheller",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Jonah Benedict Sticker",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. ter Horst",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "S. Castañeda",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Baack",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "R. Obermair",
+          "position": "MF",
+          "slug": "r-obermair"
+        },
+        {
+          "number": 38,
+          "name": "D. Zeitler",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Marino",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Tigges",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "O. Batista Meier",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "M. Hoffmeier",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "C. Lippmann",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Ruben Müller",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "R. Philippe",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Pieringer",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "M. Schubert",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "L. Ulrich",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "G. Vidović",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.23,
+      "away": 1.49,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 462,
+      "away": 510,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Claude-Maurice",
+      "number": 20,
+      "position": "MF",
+      "rating": 9,
+      "minutes": 78,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tigges",
+      "number": 27,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 40,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gregoritsch",
+      "slug": "michael-gregoritsch",
+      "number": 11,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pieringer",
+      "number": 18,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 50,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "C. Brackelmann",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Abdulay Bah",
+      "slug": "abdulay-bah",
+      "number": 35,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Noll",
+      "number": 15,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Dahmen",
+      "slug": "f-dahmen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Obermair",
+      "slug": "r-obermair",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Philippe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 12,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Keitel",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Ribeiro",
+      "slug": "rodrigo-ribeiro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Castañeda",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jonah Benedict Sticker",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "T. Scheller",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Hennes Behrens",
+      "slug": "h-behrens",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Vidović",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 28,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gouweleeuw",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 4,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Rieder",
+      "slug": "fabian-rieder",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Seol Young-Woo",
+      "slug": "seol-young-woo",
+      "number": 7,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kömür",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Fellhauer",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 29,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Baack",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "H. Massengo",
+      "number": 4,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "F. Götze",
+      "number": 20,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ulrich",
+      "number": 28,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kade",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Zeitler",
+      "number": 38,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "O. Batista Meier",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 28,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Wolf",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "S. Marino",
+      "number": 30,
+      "position": "MF",
+      "rating": 5,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "J. ter Horst",
+      "number": 21,
+      "position": "MF",
+      "rating": 4.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Schnitzer",
+      "slug": "t-schnitzer",
+      "number": 37,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "U. Ogundu",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "N. Labrović",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ibrahimović",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Hoffmeier",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lippmann",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben Müller",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Schubert",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

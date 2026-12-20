@@ -1,0 +1,846 @@
+{
+  "meta": {
+    "id": "cornerflick:match:portsmouth-vs-birmingham-championship-2026-12-12",
+    "url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-birmingham-championship-2026-12-12",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:03:08+00:00",
+    "last_updated_at": "2026-12-15T23:00:58+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:portsmouth-vs-birmingham-championship-2026-12-12",
+    "slug": "portsmouth-vs-birmingham-championship-2026-12-12",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 21",
+    "matchday": 21,
+    "kickoff_at": "2026-12-12T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Fratton Park",
+      "city": "Portsmouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Josh Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    },
+    "away": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    }
+  },
+  "goals": [
+    {
+      "id": "85-0-own_goal-zak-swanson",
+      "anchor": "e-85-0-own-goal-zak-swanson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Zak Swanson",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "50-0-substitution-tomoki-iwata",
+      "anchor": "e-50-0-substitution-tomoki-iwata",
+      "minute": 50,
+      "clock": "50'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Tomoki Iwata",
+      "detail": "On: Patrick Roberts"
+    },
+    {
+      "id": "70-0-substitution-eoin-kenny",
+      "anchor": "e-70-0-substitution-eoin-kenny",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Eoin Kenny",
+      "detail": "On: Adrian Segecic"
+    },
+    {
+      "id": "72-0-yellow_card-terry-devlin",
+      "anchor": "e-72-0-yellow-card-terry-devlin",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Terry Devlin"
+    },
+    {
+      "id": "76-0-yellow_card-jay-stansfield",
+      "anchor": "e-76-0-yellow-card-jay-stansfield",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Jay Stansfield"
+    },
+    {
+      "id": "81-0-substitution-odin-bailey",
+      "anchor": "e-81-0-substitution-odin-bailey",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Odin Bailey",
+      "detail": "On: Rocco Robert Shein"
+    },
+    {
+      "id": "83-0-substitution-august-priske",
+      "anchor": "e-83-0-substitution-august-priske",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "August Priske",
+      "detail": "On: Luis Vasquez"
+    },
+    {
+      "id": "83-0-substitution-liam-millar",
+      "anchor": "e-83-0-substitution-liam-millar",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "detail": "On: Carlos Vicente"
+    },
+    {
+      "id": "85-0-own_goal-zak-swanson",
+      "anchor": "e-85-0-own-goal-zak-swanson",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Zak Swanson",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-jay-stansfield",
+      "anchor": "e-86-0-substitution-jay-stansfield",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "detail": "On: Paik Seung-Ho"
+    },
+    {
+      "id": "90-0-substitution-madiodio-dia",
+      "anchor": "e-90-0-substitution-madiodio-dia",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Madiodio Dia",
+      "detail": "On: Franco Umeh-Chibueze"
+    },
+    {
+      "id": "90-0-substitution-ebou-adams",
+      "anchor": "e-90-0-substitution-ebou-adams",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Ebou Adams",
+      "detail": "On: Ryan Kavuma-McQueen"
+    },
+    {
+      "id": "90-1-yellow_card-iyad-mohamed",
+      "anchor": "e-90-1-yellow-card-iyad-mohamed",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Iyad Mohamed"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "DF",
+          "slug": "t-devlin"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "M. Dia",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "E. Adams",
+          "position": "MF",
+          "slug": "e-adams"
+        },
+        {
+          "number": 37,
+          "name": "I. Mohamed",
+          "position": "MF",
+          "slug": "i-mohamed"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "E. Kenny",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "T. Shade",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "FW",
+          "slug": "r-kavuma-mcqueen"
+        },
+        {
+          "number": 30,
+          "name": "B. Killip",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Swift",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "F. Umeh",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "Ashton Sizer",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Brandon Downey",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Beadle",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Bird",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 9,
+          "name": "A. Priske",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Paik Seung-Ho",
+          "position": "MF",
+          "slug": "paik-seung-ho"
+        },
+        {
+          "number": 25,
+          "name": "K. Lund",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "D. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "T. Gardner-Hickman",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.86,
+      "away": 0.36,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 360,
+      "away": 326,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "C. Klarer",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dia",
+      "number": 55,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Neumann",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bird",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Solis",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Roberts",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 40,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Osayi-Samuel",
+      "slug": "b-osayi-samuel",
+      "number": 26,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Shein",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 9,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "I. Mohamed",
+      "slug": "i-mohamed",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Iwata",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 50
+    },
+    {
+      "team_side": "away",
+      "name": "Paik Seung-Ho",
+      "slug": "paik-seung-ho",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 4,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vázquez",
+      "number": 32,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 7,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "O. Bailey",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "T. Devlin",
+      "slug": "t-devlin",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Poole",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos Vicente",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 7,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Millar",
+      "slug": "liam-millar",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "N. Schmid",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Segecic",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stansfield",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "A. Priske",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cochrane",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Adams",
+      "slug": "e-adams",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Swanson",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Shade",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kamara",
+      "number": 11,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kenny",
+      "number": 32,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "J. Beadle",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kavuma McQueen",
+      "slug": "r-kavuma-mcqueen",
+      "number": 25,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "B. Killip",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pack",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Swift",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Umeh",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Ashton Sizer",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Brandon Downey",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "R. Allsop",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Fry",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gardner-Hickman",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Gray",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lund",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

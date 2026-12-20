@@ -1,0 +1,928 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lyon-vs-monaco-ligue-1-2026-11-29",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lyon-vs-monaco-ligue-1-2026-11-29",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:05:33+00:00",
+    "last_updated_at": "2026-12-02T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lyon-vs-monaco-ligue-1-2026-11-29",
+    "slug": "lyon-vs-monaco-ligue-1-2026-11-29",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-29T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Groupama Stadium",
+      "city": "Lyon"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jerome Brisard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lyon",
+      "slug": "lyon",
+      "code": "LYO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lyon"
+    },
+    "away": {
+      "name": "Monaco",
+      "slug": "monaco",
+      "code": "MON",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/monaco"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-keito-nakamura",
+      "anchor": "e-15-0-goal-keito-nakamura",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Keito Nakamura",
+      "assist": "Abner Vinicius",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-goal-matthis-abline",
+      "anchor": "e-23-0-goal-matthis-abline",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-goal-vanderson",
+      "anchor": "e-71-0-goal-vanderson",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Vanderson",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-10-goal-folarin-balogun",
+      "anchor": "e-90-10-goal-folarin-balogun",
+      "minute": 90,
+      "extra": 10,
+      "clock": "90+10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Folarin Balogun",
+      "assist": "Flavio Nazinho",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-goal-keito-nakamura",
+      "anchor": "e-15-0-goal-keito-nakamura",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Keito Nakamura",
+      "assist": "Abner Vinicius",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-goal-matthis-abline",
+      "anchor": "e-23-0-goal-matthis-abline",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-yellow_card-vanderson",
+      "anchor": "e-34-0-yellow-card-vanderson",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Vanderson"
+    },
+    {
+      "id": "58-0-yellow_card-eric-dier",
+      "anchor": "e-58-0-yellow-card-eric-dier",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Eric Dier"
+    },
+    {
+      "id": "64-0-yellow_card-ernest-nuamah",
+      "anchor": "e-64-0-yellow-card-ernest-nuamah",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah"
+    },
+    {
+      "id": "71-0-goal-vanderson",
+      "anchor": "e-71-0-goal-vanderson",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Vanderson",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-ernest-nuamah",
+      "anchor": "e-73-0-substitution-ernest-nuamah",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Ernest Nuamah",
+      "detail": "On: Kail Boudache"
+    },
+    {
+      "id": "73-0-substitution-khalis-merah",
+      "anchor": "e-73-0-substitution-khalis-merah",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Khalis Merah",
+      "detail": "On: Alejandro Gomes Rodríguez"
+    },
+    {
+      "id": "77-0-substitution-vanderson",
+      "anchor": "e-77-0-substitution-vanderson",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Vanderson",
+      "detail": "On: Flavio Nazinho"
+    },
+    {
+      "id": "79-0-substitution-felix-bacher",
+      "anchor": "e-79-0-substitution-felix-bacher",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Felix Bacher",
+      "detail": "On: Nicolás Tagliafico"
+    },
+    {
+      "id": "81-0-substitution-matthis-abline",
+      "anchor": "e-81-0-substitution-matthis-abline",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Matthis Abline",
+      "detail": "On: Edan Diop"
+    },
+    {
+      "id": "85-0-substitution-takumi-minamino",
+      "anchor": "e-85-0-substitution-takumi-minamino",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Takumi Minamino",
+      "detail": "On: Anis Soubeir"
+    },
+    {
+      "id": "86-0-substitution-keito-nakamura",
+      "anchor": "e-86-0-substitution-keito-nakamura",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Keito Nakamura",
+      "detail": "On: Noah Teye Nartey"
+    },
+    {
+      "id": "87-0-yellow_card-kail-boudache",
+      "anchor": "e-87-0-yellow-card-kail-boudache",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Kail Boudache"
+    },
+    {
+      "id": "90-1-var-nicolas-tagliafico",
+      "anchor": "e-90-1-var-nicolas-tagliafico",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Lyon",
+      "player": "Nicolás Tagliafico",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "90-10-goal-folarin-balogun",
+      "anchor": "e-90-10-goal-folarin-balogun",
+      "minute": 90,
+      "extra": 10,
+      "clock": "90+10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Monaco",
+      "player": "Folarin Balogun",
+      "assist": "Flavio Nazinho",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lyon",
+      "team_slug": "lyon",
+      "formation": "3-4-3",
+      "coach": "Carlos Vicens",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Greif",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "R. Kluivert",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "F. Bacher",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "M. Niakhaté",
+          "position": "DF",
+          "slug": "moussa-niakhate"
+        },
+        {
+          "number": 13,
+          "name": "Z. Athekame",
+          "position": "MF",
+          "slug": "zachary-athekame"
+        },
+        {
+          "number": 6,
+          "name": "T. Tessmann",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "C. Tolisso",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Abner",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "E. Nuamah",
+          "position": "FW",
+          "slug": "ernest-nuamah"
+        },
+        {
+          "number": 18,
+          "name": "K. Merah",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Keito Nakamura",
+          "position": "FW",
+          "slug": "keito-nakamura"
+        }
+      ],
+      "bench": [
+        {
+          "number": 3,
+          "name": "N. Tagliafico",
+          "position": "DF",
+          "slug": "nicolas-tagliafico"
+        },
+        {
+          "number": 37,
+          "name": "Steeve Kango",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Boudache",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "R. Descamps",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "Alejandro Gomes Rodriguez",
+          "position": "FW",
+          "slug": "alejandro-gomes-rodriguez"
+        },
+        {
+          "number": 44,
+          "name": "A. Hamdani",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "R. Himbert",
+          "position": "FW"
+        },
+        {
+          "number": 85,
+          "name": "N. Kamara",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "N. Nartey",
+          "position": "MF",
+          "slug": "n-nartey"
+        }
+      ]
+    },
+    "away": {
+      "team": "Monaco",
+      "team_slug": "monaco",
+      "formation": "3-4-2-1",
+      "coach": "Filipe Luís",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Hrádecký",
+          "position": "GK",
+          "slug": "l-hradecky"
+        },
+        {
+          "number": 4,
+          "name": "J. Teze",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "E. Dier",
+          "position": "DF"
+        },
+        {
+          "number": 72,
+          "name": "Sadibou Sané",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Vanderson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "L. Camara",
+          "position": "MF",
+          "slug": "lamine-camara"
+        },
+        {
+          "number": 6,
+          "name": "D. Zakaria",
+          "position": "MF",
+          "slug": "denis-zakaria"
+        },
+        {
+          "number": 13,
+          "name": "C. Mawissa Elebi",
+          "position": "MF",
+          "slug": "c-mawissa-elebi"
+        },
+        {
+          "number": 18,
+          "name": "T. Minamino",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Abline",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "F. Balogun",
+          "position": "FW",
+          "slug": "folarin-balogun"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "I. Touré",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Flávio Nazinho",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "Ilies Belmokhtar",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "S. Benzahra",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "M. Biereth",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Detourbet",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "E. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "A. Soubeir",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "J. Stawiecki",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.19,
+      "away": 1.71,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 609,
+      "away": 412,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Abline",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 81,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Keito Nakamura",
+      "slug": "keito-nakamura",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Vanderson",
+      "number": 2,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Abner",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Tessmann",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Tolisso",
+      "number": 8,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Athekame",
+      "slug": "zachary-athekame",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Greif",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Sadibou Sané",
+      "number": 72,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Zakaria",
+      "slug": "denis-zakaria",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Niakhaté",
+      "slug": "moussa-niakhate",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Diop",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kluivert",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bacher",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "A. Soubeir",
+      "number": 46,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "K. Merah",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "J. Teze",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Camara",
+      "slug": "lamine-camara",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Hrádecký",
+      "slug": "l-hradecky",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Dier",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Flávio Nazinho",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "Alejandro Gomes Rodriguez",
+      "slug": "alejandro-gomes-rodriguez",
+      "number": 32,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "K. Boudache",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mawissa Elebi",
+      "slug": "c-mawissa-elebi",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tagliafico",
+      "slug": "nicolas-tagliafico",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "T. Minamino",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "N. Nartey",
+      "slug": "n-nartey",
+      "number": 99,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "F. Balogun",
+      "slug": "folarin-balogun",
+      "number": 9,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Nuamah",
+      "slug": "ernest-nuamah",
+      "number": 7,
+      "position": "FW",
+      "rating": 5.8,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "N. Kamara",
+      "number": 85,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Himbert",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hamdani",
+      "number": 44,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Descamps",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Steeve Kango",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Touré",
+      "number": 49,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ilies Belmokhtar",
+      "number": 48,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Benzahra",
+      "number": 47,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Biereth",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Detourbet",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stawiecki",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

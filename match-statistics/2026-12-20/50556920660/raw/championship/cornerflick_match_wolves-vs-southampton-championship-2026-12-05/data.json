@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "id": "cornerflick:match:wolves-vs-southampton-championship-2026-12-05",
+    "url": "https://cornerflick.com/football/championship/matches/wolves-vs-southampton-championship-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:54+00:00",
+    "last_updated_at": "2026-12-08T23:01:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:wolves-vs-southampton-championship-2026-12-05",
+    "slug": "wolves-vs-southampton-championship-2026-12-05",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 19",
+    "matchday": 19,
+    "kickoff_at": "2026-12-05T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Molineux Stadium",
+      "city": "Wolverhampton"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Robert Jones"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Wolves",
+      "slug": "wolves",
+      "code": "WOL",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/wolves"
+    },
+    "away": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-own_goal-jack-stephens",
+      "anchor": "e-15-0-own-goal-jack-stephens",
+      "minute": 15,
+      "clock": "15'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jack Stephens",
+      "credited_side": "home"
+    },
+    {
+      "id": "24-0-goal-mateus-mane",
+      "anchor": "e-24-0-goal-mateus-mane",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane",
+      "assist": "Adam Armstrong",
+      "credited_side": "home"
+    },
+    {
+      "id": "46-0-goal-adam-armstrong",
+      "anchor": "e-46-0-goal-adam-armstrong",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Adam Armstrong",
+      "assist": "Thomas Doyle",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-fer-lopez",
+      "anchor": "e-54-0-goal-fer-lopez",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Fer López",
+      "assist": "André",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-finn-azaz",
+      "anchor": "e-90-0-goal-finn-azaz",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Finn Azaz",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-own_goal-jack-stephens",
+      "anchor": "e-15-0-own-goal-jack-stephens",
+      "minute": 15,
+      "clock": "15'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jack Stephens",
+      "credited_side": "home"
+    },
+    {
+      "id": "24-0-goal-mateus-mane",
+      "anchor": "e-24-0-goal-mateus-mane",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane",
+      "assist": "Adam Armstrong",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-andre",
+      "anchor": "e-36-0-yellow-card-andre",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "André"
+    },
+    {
+      "id": "45-0-substitution-tom-fellows",
+      "anchor": "e-45-0-substitution-tom-fellows",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Tom Fellows",
+      "detail": "On: Lewis Dobbin"
+    },
+    {
+      "id": "45-0-substitution-cameron-bragg",
+      "anchor": "e-45-0-substitution-cameron-bragg",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cameron Bragg",
+      "detail": "On: Caspar Jander"
+    },
+    {
+      "id": "45-0-substitution-jordan-james",
+      "anchor": "e-45-0-substitution-jordan-james",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Jordan James",
+      "detail": "On: Fer López"
+    },
+    {
+      "id": "46-0-goal-adam-armstrong",
+      "anchor": "e-46-0-goal-adam-armstrong",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Adam Armstrong",
+      "assist": "Thomas Doyle",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-fer-lopez",
+      "anchor": "e-54-0-goal-fer-lopez",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Fer López",
+      "assist": "André",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-rafiki-said-ahamada",
+      "anchor": "e-63-0-substitution-rafiki-said-ahamada",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Rafiki Said Ahamada",
+      "detail": "On: Rodrigo Gomes"
+    },
+    {
+      "id": "63-0-substitution-andre",
+      "anchor": "e-63-0-substitution-andre",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "André",
+      "detail": "On: Marshall Munetsi"
+    },
+    {
+      "id": "67-0-substitution-cyle-larin",
+      "anchor": "e-67-0-substitution-cyle-larin",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cyle Larin",
+      "detail": "On: Divin Mubama"
+    },
+    {
+      "id": "67-0-substitution-james-bree",
+      "anchor": "e-67-0-substitution-james-bree",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "James Bree",
+      "detail": "On: Mads Roerslev"
+    },
+    {
+      "id": "71-0-yellow_card-ryan-manning",
+      "anchor": "e-71-0-yellow-card-ryan-manning",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Ryan Manning"
+    },
+    {
+      "id": "74-0-yellow_card-james-ward-prowse",
+      "anchor": "e-74-0-yellow-card-james-ward-prowse",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "James Ward-Prowse"
+    },
+    {
+      "id": "75-0-substitution-mateus-mane",
+      "anchor": "e-75-0-substitution-mateus-mane",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Mateus Mane",
+      "detail": "On: Bertrand Traoré"
+    },
+    {
+      "id": "76-0-substitution-samuel-edozie",
+      "anchor": "e-76-0-substitution-samuel-edozie",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Samuel Edozie",
+      "detail": "On: Welington"
+    },
+    {
+      "id": "80-0-substitution-kieran-trippier",
+      "anchor": "e-80-0-substitution-kieran-trippier",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Wolves",
+      "player": "Kieran Trippier",
+      "detail": "On: Jackson Tchatchoua"
+    },
+    {
+      "id": "90-0-goal-finn-azaz",
+      "anchor": "e-90-0-goal-finn-azaz",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Finn Azaz",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Wolves",
+      "team_slug": "wolves",
+      "formation": "4-2-3-1",
+      "coach": "César Peixoto",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "José Sá",
+          "position": "GK",
+          "slug": "jose-sa"
+        },
+        {
+          "number": 2,
+          "name": "K. Trippier",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Y. Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Krejčí",
+          "position": "DF",
+          "slug": "l-krejci"
+        },
+        {
+          "number": 3,
+          "name": "Hugo Bueno",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "André",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. James",
+          "position": "MF",
+          "slug": "j-james"
+        },
+        {
+          "number": 36,
+          "name": "M. Mane",
+          "position": "MF",
+          "slug": "m-mane"
+        },
+        {
+          "number": 20,
+          "name": "T. Doyle",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "R. Saïd",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Armstrong",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "J. Bellegarde",
+          "position": "MF",
+          "slug": "jean-ricner-bellegarde"
+        },
+        {
+          "number": 21,
+          "name": "Rodrigo Gomes",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "Fer López",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Munetsi",
+          "position": "MF",
+          "slug": "m-munetsi"
+        },
+        {
+          "number": 14,
+          "name": "S. Neave",
+          "position": "FW",
+          "slug": "s-neave"
+        },
+        {
+          "number": 38,
+          "name": "J. Tchatchoua",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Toti Gomes",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "B. Traoré",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "João Virgínia",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 14,
+          "name": "J. Bree",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "K. Schlotterbeck",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Larin",
+          "position": "FW",
+          "slug": "cyle-larin"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "C. Jander",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW",
+          "slug": "d-mubama"
+        },
+        {
+          "number": 2,
+          "name": "M. Roerslev",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Barnaby Williams",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 59,
+      "away": 41,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 10,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.2,
+      "away": 0.67,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 448,
+      "away": 440,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 20,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Armstrong",
+      "number": 10,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mane",
+      "slug": "m-mane",
+      "number": 36,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Doyle",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "André",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Fer López",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Mosquera",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Trippier",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Hugo Bueno",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Traoré",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "L. Krejčí",
+      "slug": "l-krejci",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tchatchoua",
+      "number": 38,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mubama",
+      "slug": "d-mubama",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "J. James",
+      "slug": "j-james",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Gomes",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "C. Larin",
+      "slug": "cyle-larin",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Saïd",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "C. Jander",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Munetsi",
+      "slug": "m-munetsi",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "José Sá",
+      "slug": "jose-sa",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bree",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "K. Schlotterbeck",
+      "number": 13,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Roerslev",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bellegarde",
+      "slug": "jean-ricner-bellegarde",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Neave",
+      "slug": "s-neave",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Toti Gomes",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "João Virgínia",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Barnaby Williams",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Wood-Gordon",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

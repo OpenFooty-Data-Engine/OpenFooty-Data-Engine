@@ -1,0 +1,1047 @@
+{
+  "meta": {
+    "id": "cornerflick:match:santa-clara-vs-fc-porto-primeira-liga-2026-12-05",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/santa-clara-vs-fc-porto-primeira-liga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T23:37:50+00:00",
+    "last_updated_at": "2026-12-08T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:santa-clara-vs-fc-porto-primeira-liga-2026-12-05",
+    "slug": "santa-clara-vs-fc-porto-primeira-liga-2026-12-05",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-05T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estádio de São Miguel",
+      "city": "Ponta Delgada"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Antonio Nobre"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Santa Clara",
+      "slug": "santa-clara",
+      "code": "SAN",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/santa-clara"
+    },
+    "away": {
+      "name": "FC Porto",
+      "slug": "fc-porto",
+      "code": "FCP",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fc-porto"
+    }
+  },
+  "goals": [
+    {
+      "id": "47-0-goal-gabri-veiga",
+      "anchor": "e-47-0-goal-gabri-veiga",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "assist": "Samuel Aghehowa",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-goal-borja-sainz",
+      "anchor": "e-78-0-goal-borja-sainz",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Borja Sainz",
+      "assist": "Victor Froholdt",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-leo-jaco",
+      "anchor": "e-85-0-goal-leo-jaco",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Léo Jacó",
+      "assist": "José Tavares",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-8-goal-welinton-torrao",
+      "anchor": "e-90-8-goal-welinton-torrao",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Welinton Torrão",
+      "assist": "Joao Vasconcelos",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "22-0-substitution-lucas-soares",
+      "anchor": "e-22-0-substitution-lucas-soares",
+      "minute": 22,
+      "clock": "22'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Lucas Soares",
+      "detail": "On: Tiago Duarte"
+    },
+    {
+      "id": "37-0-yellow_card-vinicius-lopes",
+      "anchor": "e-37-0-yellow-card-vinicius-lopes",
+      "minute": 37,
+      "clock": "37'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes"
+    },
+    {
+      "id": "45-0-substitution-william-gomes",
+      "anchor": "e-45-0-substitution-william-gomes",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "William Gomes",
+      "detail": "On: Oskar Pietuszewski"
+    },
+    {
+      "id": "47-0-goal-gabri-veiga",
+      "anchor": "e-47-0-goal-gabri-veiga",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "assist": "Samuel Aghehowa",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-yellow_card-gabri-veiga",
+      "anchor": "e-60-0-yellow-card-gabri-veiga",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Gabri Veiga"
+    },
+    {
+      "id": "61-0-substitution-samuel-aghehowa",
+      "anchor": "e-61-0-substitution-samuel-aghehowa",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Samuel Aghehowa",
+      "detail": "On: Santiago Giménez"
+    },
+    {
+      "id": "61-0-substitution-goncalo-paciencia",
+      "anchor": "e-61-0-substitution-goncalo-paciencia",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Gonçalo Paciência",
+      "detail": "On: Léo Jacó"
+    },
+    {
+      "id": "61-0-substitution-eduardo-gabriel-aquino-cossa",
+      "anchor": "e-61-0-substitution-eduardo-gabriel-aquino-cossa",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Eduardo Gabriel Aquino Cossa",
+      "detail": "On: Borja Sainz"
+    },
+    {
+      "id": "61-0-substitution-gabri-veiga",
+      "anchor": "e-61-0-substitution-gabri-veiga",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "detail": "On: Hwang In-Beom"
+    },
+    {
+      "id": "62-0-substitution-dani-borges",
+      "anchor": "e-62-0-substitution-dani-borges",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Dani Borges",
+      "detail": "On: Joao Vasconcelos"
+    },
+    {
+      "id": "70-0-substitution-vinicius-lopes",
+      "anchor": "e-70-0-substitution-vinicius-lopes",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Vinicius lopes",
+      "detail": "On: Luiz Fernando Salles De Castro"
+    },
+    {
+      "id": "70-0-substitution-brenner-lucas-goncalves-santos",
+      "anchor": "e-70-0-substitution-brenner-lucas-goncalves-santos",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Brenner Lucas Goncalves Santos",
+      "detail": "On: Welinton Torrão"
+    },
+    {
+      "id": "76-0-substitution-martim-fernandes",
+      "anchor": "e-76-0-substitution-martim-fernandes",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Martim Fernandes",
+      "detail": "On: Alberto Costa"
+    },
+    {
+      "id": "78-0-goal-borja-sainz",
+      "anchor": "e-78-0-goal-borja-sainz",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Borja Sainz",
+      "assist": "Victor Froholdt",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-yellow_card-joao-vasconcelos",
+      "anchor": "e-82-0-yellow-card-joao-vasconcelos",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Joao Vasconcelos"
+    },
+    {
+      "id": "85-0-goal-leo-jaco",
+      "anchor": "e-85-0-goal-leo-jaco",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Léo Jacó",
+      "assist": "José Tavares",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-yellow_card-victor-froholdt",
+      "anchor": "e-88-0-yellow-card-victor-froholdt",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Victor Froholdt"
+    },
+    {
+      "id": "90-8-goal-welinton-torrao",
+      "anchor": "e-90-8-goal-welinton-torrao",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Welinton Torrão",
+      "assist": "Joao Vasconcelos",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-7-yellow_card-borja-sainz",
+      "anchor": "e-90-7-yellow-card-borja-sainz",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Porto",
+      "player": "Borja Sainz"
+    },
+    {
+      "id": "90-6-yellow_card-luiz-fernando-salles-de-castro",
+      "anchor": "e-90-6-yellow-card-luiz-fernando-salles-de-castro",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Santa Clara",
+      "player": "Luiz Fernando Salles De Castro"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Santa Clara",
+      "team_slug": "santa-clara",
+      "formation": "4-2-3-1",
+      "coach": "Petit",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Lucas França",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "Lucas Soares",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Pedro Pacheco",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Emanuel Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Guilherme Romão",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "José Luís Rocha Tavares",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Pedro Ferreira",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Vinícius Lopes",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "Daniel Borges",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Brenner Lucas Gonçalves Santos",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Paciência",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 80,
+          "name": "Tiago Duarte",
+          "position": "FW"
+        },
+        {
+          "number": 81,
+          "name": "Seydou Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "Léo Jacó",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "Neneca",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Henrique Silva",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Sorriso",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "JoÃ£o Vasconcelos",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Vitinho",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Welinton Torrão",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Ythallo",
+          "position": "DF"
+        },
+        {
+          "number": 85,
+          "name": "A. Infante",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "A. Duarte",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Porto",
+      "team_slug": "fc-porto",
+      "formation": "4-3-3",
+      "coach": "F. Farioli",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "Diogo Costa",
+          "position": "GK",
+          "slug": "diogo-costa"
+        },
+        {
+          "number": 52,
+          "name": "Martim Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Bednarek",
+          "position": "DF",
+          "slug": "j-bednarek"
+        },
+        {
+          "number": 4,
+          "name": "J. Kiwior",
+          "position": "DF",
+          "slug": "j-kiwior"
+        },
+        {
+          "number": 12,
+          "name": "Z. Sanusi",
+          "position": "DF",
+          "slug": "z-sanusi"
+        },
+        {
+          "number": 8,
+          "name": "Victor Mow Froholdt",
+          "position": "MF",
+          "slug": "victor-mow-froholdt"
+        },
+        {
+          "number": 13,
+          "name": "P. Rosario",
+          "position": "MF",
+          "slug": "p-rosario"
+        },
+        {
+          "number": 10,
+          "name": "Gabri Veiga",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "William",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Samu",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Pepê Aquino",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "A. Varela",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Alberto Baio",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "S. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "S. Giménez",
+          "position": "FW",
+          "slug": "santiago-gimenez"
+        },
+        {
+          "number": 16,
+          "name": "Hwang In-Beom",
+          "position": "MF",
+          "slug": "hwang-in-beom"
+        },
+        {
+          "number": 74,
+          "name": "Francisco Moura",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "N. Pérez",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "O. Pietuszewski",
+          "position": "FW",
+          "slug": "o-pietuszewski"
+        },
+        {
+          "number": 17,
+          "name": "Borja Sainz",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Souza",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Cláudio Ramos",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "André Silva",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.62,
+      "away": 1.02,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 318,
+      "away": 376,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Gabri Veiga",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 61,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Samu",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 61,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Victor Mow Froholdt",
+      "slug": "victor-mow-froholdt",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Léo Jacó",
+      "number": 73,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 29,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Borja Sainz",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 29,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kiwior",
+      "slug": "j-kiwior",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Pacheco",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bednarek",
+      "slug": "j-bednarek",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Martim Fernandes",
+      "number": 52,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Brenner Lucas Gonçalves Santos",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "José Luís Rocha Tavares",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "William",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Sanusi",
+      "slug": "z-sanusi",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas França",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alberto Baio",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Welinton Torrão",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "Emanuel Fernandes",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Hwang In-Beom",
+      "slug": "hwang-in-beom",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "O. Pietuszewski",
+      "slug": "o-pietuszewski",
+      "number": 77,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Tiago Duarte",
+      "rating": 6.4,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "Pedro Ferreira",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Giménez",
+      "slug": "santiago-gimenez",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 29
+    },
+    {
+      "team_side": "away",
+      "name": "Pepê Aquino",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "P. Rosario",
+      "slug": "p-rosario",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Soares",
+      "number": 42,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Sorriso",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "Guilherme Romão",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Costa",
+      "slug": "diogo-costa",
+      "number": 99,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Paciência",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "JoÃ£o Vasconcelos",
+      "number": 17,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Borges",
+      "number": 41,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "Vinícius Lopes",
+      "number": 70,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "Ythallo",
+      "number": 19,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Vitinho",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Henrique Silva",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Neneca",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Seydou Fofana",
+      "number": 81,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Infante",
+      "number": 85,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Duarte",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Cláudio Ramos",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Varela",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Fofana",
+      "number": 42,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Francisco Moura",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Pérez",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Souza",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "André Silva",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

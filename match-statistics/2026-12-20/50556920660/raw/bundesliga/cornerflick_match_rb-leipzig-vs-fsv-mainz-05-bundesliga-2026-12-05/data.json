@@ -1,0 +1,943 @@
+{
+  "meta": {
+    "id": "cornerflick:match:rb-leipzig-vs-fsv-mainz-05-bundesliga-2026-12-05",
+    "url": "https://cornerflick.com/football/bundesliga/matches/rb-leipzig-vs-fsv-mainz-05-bundesliga-2026-12-05",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T00:04:56+00:00",
+    "last_updated_at": "2026-12-08T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:rb-leipzig-vs-fsv-mainz-05-bundesliga-2026-12-05",
+    "slug": "rb-leipzig-vs-fsv-mainz-05-bundesliga-2026-12-05",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-12-05T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 3
+    },
+    "venue": {
+      "name": "Leipzig Red Bull Arena",
+      "city": "Leipzig"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniel Siebert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "RB Leipzig",
+      "slug": "rb-leipzig",
+      "code": "RBL",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/rb-leipzig"
+    },
+    "away": {
+      "name": "FSV Mainz 05",
+      "slug": "fsv-mainz-05",
+      "code": "FSV",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/fsv-mainz-05"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-phillip-tietz",
+      "anchor": "e-2-0-goal-phillip-tietz",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Phillip Tietz",
+      "assist": "Stefan Posch",
+      "credited_side": "away"
+    },
+    {
+      "id": "10-0-goal-rocco-reitz",
+      "anchor": "e-10-0-goal-rocco-reitz",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rocco Reitz",
+      "assist": "Andrija Maksimović",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-lee-jae-sung",
+      "anchor": "e-82-0-goal-lee-jae-sung",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Lee Jae-Sung",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-own_goal-max-finkgrafe",
+      "anchor": "e-85-0-own-goal-max-finkgrafe",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Max Finkgräfe",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-phillip-tietz",
+      "anchor": "e-2-0-goal-phillip-tietz",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Phillip Tietz",
+      "assist": "Stefan Posch",
+      "credited_side": "away"
+    },
+    {
+      "id": "10-0-goal-rocco-reitz",
+      "anchor": "e-10-0-goal-rocco-reitz",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Rocco Reitz",
+      "assist": "Andrija Maksimović",
+      "credited_side": "home"
+    },
+    {
+      "id": "23-0-yellow_card-danny-da-costa",
+      "anchor": "e-23-0-yellow-card-danny-da-costa",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Danny da Costa"
+    },
+    {
+      "id": "45-0-substitution-nicolas-seiwald",
+      "anchor": "e-45-0-substitution-nicolas-seiwald",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Nicolas Seiwald",
+      "detail": "On: Neil El Aynaoui"
+    },
+    {
+      "id": "55-0-substitution-maxime-esteve",
+      "anchor": "e-55-0-substitution-maxime-esteve",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Maxime Estève",
+      "detail": "On: Castello Junior Lukeba"
+    },
+    {
+      "id": "56-0-substitution-andrija-maksimovic",
+      "anchor": "e-56-0-substitution-andrija-maksimovic",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Andrija Maksimović",
+      "detail": "On: Brajan Gruda"
+    },
+    {
+      "id": "56-0-substitution-tidiam-gomis",
+      "anchor": "e-56-0-substitution-tidiam-gomis",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Tidiam Gomis",
+      "detail": "On: Antonio Nusa"
+    },
+    {
+      "id": "71-0-substitution-ransford-konigsdorffer",
+      "anchor": "e-71-0-substitution-ransford-konigsdorffer",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Ransford Königsdörffer",
+      "detail": "On: Sheraldo Becker"
+    },
+    {
+      "id": "74-0-substitution-christopher-nkunku",
+      "anchor": "e-74-0-substitution-christopher-nkunku",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "RB Leipzig",
+      "player": "Christopher Nkunku",
+      "detail": "On: Christoph Baumgartner"
+    },
+    {
+      "id": "79-0-substitution-nadiem-amiri",
+      "anchor": "e-79-0-substitution-nadiem-amiri",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Nadiem Amiri",
+      "detail": "On: Lee Jae-Sung"
+    },
+    {
+      "id": "82-0-goal-lee-jae-sung",
+      "anchor": "e-82-0-goal-lee-jae-sung",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Lee Jae-Sung",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-own_goal-max-finkgrafe",
+      "anchor": "e-85-0-own-goal-max-finkgrafe",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Max Finkgräfe",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-yellow_card-eric-martel",
+      "anchor": "e-87-0-yellow-card-eric-martel",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Eric Martel"
+    },
+    {
+      "id": "90-2-substitution-silvan-widmer",
+      "anchor": "e-90-2-substitution-silvan-widmer",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Silvan Widmer",
+      "detail": "On: Phillipp Mwene"
+    },
+    {
+      "id": "90-2-substitution-kaishu-sano",
+      "anchor": "e-90-2-substitution-kaishu-sano",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Kaishu Sano",
+      "detail": "On: Lennard Maloney"
+    },
+    {
+      "id": "90-2-substitution-phillip-tietz",
+      "anchor": "e-90-2-substitution-phillip-tietz",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FSV Mainz 05",
+      "player": "Phillip Tietz",
+      "detail": "On: Benedict Hollerbach"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "RB Leipzig",
+      "team_slug": "rb-leipzig",
+      "formation": "4-2-3-1",
+      "coach": "M. Demichelis",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Ø. Nyland",
+          "position": "GK",
+          "slug": "orjan-nyland"
+        },
+        {
+          "number": 39,
+          "name": "B. Henrichs",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "W. Orbán",
+          "position": "DF",
+          "slug": "w-orban"
+        },
+        {
+          "number": 3,
+          "name": "M. Estève",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Max Finkgräfe",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "R. Reitz",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "N. Seiwald",
+          "position": "MF",
+          "slug": "nicolas-seiwald"
+        },
+        {
+          "number": 30,
+          "name": "A. MaksimoviÄ",
+          "position": "MF",
+          "slug": "a-maksimovia"
+        },
+        {
+          "number": 28,
+          "name": "C. Nkunku",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "T. Gomis",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Rômulo",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "R. Baku",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Banzuzi",
+          "position": "MF",
+          "slug": "e-banzuzi"
+        },
+        {
+          "number": 14,
+          "name": "C. Baumgartner",
+          "position": "MF",
+          "slug": "c-baumgartner"
+        },
+        {
+          "number": 21,
+          "name": "N. El Aynaoui",
+          "position": "MF",
+          "slug": "neil-el-aynaoui"
+        },
+        {
+          "number": 10,
+          "name": "B. Gruda",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "C. Lukeba",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "A. Nusa",
+          "position": "MF",
+          "slug": "antonio-nusa"
+        },
+        {
+          "number": 22,
+          "name": "D. Raum",
+          "position": "DF",
+          "slug": "david-raum"
+        },
+        {
+          "number": 26,
+          "name": "M. Vandevoordt",
+          "position": "GK",
+          "slug": "maarten-vandevoordt"
+        }
+      ]
+    },
+    "away": {
+      "team": "FSV Mainz 05",
+      "team_slug": "fsv-mainz-05",
+      "formation": "3-4-2-1",
+      "coach": "U. Fischer",
+      "starting_xi": [
+        {
+          "number": 27,
+          "name": "R. Zentner",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "D. da Costa",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "F. Gruber",
+          "position": "DF",
+          "slug": "f-gruber"
+        },
+        {
+          "number": 4,
+          "name": "S. Posch",
+          "position": "DF",
+          "slug": "stefan-posch"
+        },
+        {
+          "number": 19,
+          "name": "A. Caci",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "K. Sano",
+          "position": "MF",
+          "slug": "kaishu-sano"
+        },
+        {
+          "number": 5,
+          "name": "E. Martel",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "S. Widmer",
+          "position": "MF",
+          "slug": "silvan-widmer"
+        },
+        {
+          "number": 11,
+          "name": "R. Königsdörffer",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Amiri",
+          "position": "MF",
+          "slug": "nadiem-amiri"
+        },
+        {
+          "number": 9,
+          "name": "P. Tietz",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "Lee Jae-Sung",
+          "position": "MF",
+          "slug": "lee-jae-sung"
+        },
+        {
+          "number": 15,
+          "name": "L. Maloney",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "P. Mwene",
+          "position": "DF",
+          "slug": "p-mwene"
+        },
+        {
+          "number": 47,
+          "name": "R. Nakuzola",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "P. Nebel",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "M. Kinzig",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "B. Hollerbach",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "S. Bell",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. Becker",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.03,
+      "away": 2.12,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 596,
+      "away": 347,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "P. Tietz",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 92,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Reitz",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Lee Jae-Sung",
+      "slug": "lee-jae-sung",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 11,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Posch",
+      "slug": "stefan-posch",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. MaksimoviÄ",
+      "slug": "a-maksimovia",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 56,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Gruber",
+      "slug": "f-gruber",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rômulo",
+      "number": 40,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. da Costa",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Zentner",
+      "number": 27,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Becker",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "Ø. Nyland",
+      "slug": "orjan-nyland",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Seiwald",
+      "slug": "nicolas-seiwald",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "B. Henrichs",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Caci",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Orbán",
+      "slug": "w-orban",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Gruda",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "R. Königsdörffer",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sano",
+      "slug": "kaishu-sano",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 92
+    },
+    {
+      "team_side": "home",
+      "name": "M. Estève",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 55
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lukeba",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 35
+    },
+    {
+      "team_side": "away",
+      "name": "N. Amiri",
+      "slug": "nadiem-amiri",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "S. Widmer",
+      "slug": "silvan-widmer",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 92
+    },
+    {
+      "team_side": "away",
+      "name": "E. Martel",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gomis",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "C. Nkunku",
+      "number": 28,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "C. Baumgartner",
+      "slug": "c-baumgartner",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "N. El Aynaoui",
+      "slug": "neil-el-aynaoui",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "A. Nusa",
+      "slug": "antonio-nusa",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 34
+    },
+    {
+      "team_side": "home",
+      "name": "Max Finkgräfe",
+      "number": 35,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Baku",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Banzuzi",
+      "slug": "e-banzuzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Raum",
+      "slug": "david-raum",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Vandevoordt",
+      "slug": "maarten-vandevoordt",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bell",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Hollerbach",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Kinzig",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Maloney",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Mwene",
+      "slug": "p-mwene",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Nakuzola",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Nebel",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

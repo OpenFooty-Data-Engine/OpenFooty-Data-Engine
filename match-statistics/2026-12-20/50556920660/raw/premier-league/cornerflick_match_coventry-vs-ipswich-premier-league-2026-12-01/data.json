@@ -1,0 +1,875 @@
+{
+  "meta": {
+    "id": "cornerflick:match:coventry-vs-ipswich-premier-league-2026-12-01",
+    "url": "https://cornerflick.com/football/premier-league/matches/coventry-vs-ipswich-premier-league-2026-12-01",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-19T22:18:47+00:00",
+    "last_updated_at": "2026-12-04T23:00:01+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:coventry-vs-ipswich-premier-league-2026-12-01",
+    "slug": "coventry-vs-ipswich-premier-league-2026-12-01",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-12-01T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Coventry Building Society Arena",
+      "city": "Coventry"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Andrew Kitchen"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Coventry",
+      "slug": "coventry",
+      "code": "COV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/coventry"
+    },
+    "away": {
+      "name": "Ipswich",
+      "slug": "ipswich",
+      "code": "IPS",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/ipswich"
+    }
+  },
+  "goals": [
+    {
+      "id": "42-0-goal-brandon-thomas-asante",
+      "anchor": "e-42-0-goal-brandon-thomas-asante",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Brandon Thomas-Asante",
+      "credited_side": "home"
+    },
+    {
+      "id": "88-0-goal-brandon-thomas-asante",
+      "anchor": "e-88-0-goal-brandon-thomas-asante",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Brandon Thomas-Asante",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "42-0-goal-brandon-thomas-asante",
+      "anchor": "e-42-0-goal-brandon-thomas-asante",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Brandon Thomas-Asante",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-yellow_card-abdul-fatawu-issahaku",
+      "anchor": "e-57-0-yellow-card-abdul-fatawu-issahaku",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Abdul Fatawu Issahaku"
+    },
+    {
+      "id": "58-0-substitution-jaden-philogene-bidace",
+      "anchor": "e-58-0-substitution-jaden-philogene-bidace",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Jaden Philogene-Bidace",
+      "detail": "On: Jack Clarke"
+    },
+    {
+      "id": "71-0-substitution-emersonn",
+      "anchor": "e-71-0-substitution-emersonn",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Emersonn",
+      "detail": "On: Zian Flemming"
+    },
+    {
+      "id": "77-0-substitution-victor-torp",
+      "anchor": "e-77-0-substitution-victor-torp",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Victor Torp",
+      "detail": "On: Frank Onyeka"
+    },
+    {
+      "id": "77-0-substitution-yann-gboho",
+      "anchor": "e-77-0-substitution-yann-gboho",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Yann Gboho",
+      "detail": "On: Ephron Mason-Clark"
+    },
+    {
+      "id": "78-0-yellow_card-jack-clarke",
+      "anchor": "e-78-0-yellow-card-jack-clarke",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Jack Clarke"
+    },
+    {
+      "id": "85-0-substitution-abdoul-ouattara",
+      "anchor": "e-85-0-substitution-abdoul-ouattara",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Abdoul Ouattara",
+      "detail": "On: Chuba Akpom"
+    },
+    {
+      "id": "85-0-substitution-matt-grimes",
+      "anchor": "e-85-0-substitution-matt-grimes",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Matt Grimes",
+      "detail": "On: Gustavo Hamer"
+    },
+    {
+      "id": "85-0-substitution-exequiel-palacios",
+      "anchor": "e-85-0-substitution-exequiel-palacios",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Exequiel Palacios",
+      "detail": "On: Florentino Luís"
+    },
+    {
+      "id": "86-0-substitution-sasa-lukic",
+      "anchor": "e-86-0-substitution-sasa-lukic",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Ipswich",
+      "player": "Saša Lukić",
+      "detail": "On: Azor Matusiwa"
+    },
+    {
+      "id": "88-0-goal-brandon-thomas-asante",
+      "anchor": "e-88-0-goal-brandon-thomas-asante",
+      "minute": 88,
+      "clock": "88'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Brandon Thomas-Asante",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-substitution-jack-rudoni",
+      "anchor": "e-90-2-substitution-jack-rudoni",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Jack Rudoni",
+      "detail": "On: Sidiki Cherif"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Coventry",
+      "team_slug": "coventry",
+      "formation": "4-2-3-1",
+      "coach": "F. Lampard",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "C. Rushworth",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. van Ewijk",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Thomas",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "E. Pinnock",
+          "position": "DF",
+          "slug": "e-pinnock"
+        },
+        {
+          "number": 12,
+          "name": "S. Mfuni",
+          "position": "DF",
+          "slug": "s-mfuni"
+        },
+        {
+          "number": 29,
+          "name": "V. Torp",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "M. Grimes",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Sakamoto",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Rudoni",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Y. Gboho",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "B. Thomas-Asante",
+          "position": "FW",
+          "slug": "brandon-thomas-asante"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "D. Bentley",
+          "position": "GK"
+        },
+        {
+          "number": 49,
+          "name": "S. Cherif",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Dasilva",
+          "position": "DF",
+          "slug": "j-dasilva"
+        },
+        {
+          "number": 38,
+          "name": "G. Hamer",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "K. Kesler-Hayden",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Latibeaudiere",
+          "position": "DF",
+          "slug": "j-latibeaudiere"
+        },
+        {
+          "number": 10,
+          "name": "E. Mason-Clark",
+          "position": "MF",
+          "slug": "e-mason-clark"
+        },
+        {
+          "number": 16,
+          "name": "F. Onyeka",
+          "position": "MF",
+          "slug": "f-onyeka"
+        },
+        {
+          "number": 9,
+          "name": "E. Simms",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Ipswich",
+      "team_slug": "ipswich",
+      "formation": "4-2-3-1",
+      "coach": "G. O'Neil",
+      "starting_xi": [
+        {
+          "number": 28,
+          "name": "C. Walton",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "A. Ouattara",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "I. Diop",
+          "position": "DF",
+          "slug": "issa-diop"
+        },
+        {
+          "number": 26,
+          "name": "D. O&apos;Shea",
+          "position": "DF",
+          "slug": "d-oaposshea"
+        },
+        {
+          "number": 3,
+          "name": "L. Davis",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "E. Palacios",
+          "position": "MF",
+          "slug": "exequiel-palacios"
+        },
+        {
+          "number": 23,
+          "name": "S. Lukić",
+          "position": "MF",
+          "slug": "s-lukic"
+        },
+        {
+          "number": 7,
+          "name": "A. Fatawu",
+          "position": "MF",
+          "slug": "issahaku-fatawu"
+        },
+        {
+          "number": 10,
+          "name": "J. Enciso",
+          "position": "MF",
+          "slug": "j-enciso"
+        },
+        {
+          "number": 11,
+          "name": "J. Philogene",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Emersonn",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "K. Scherpen",
+          "position": "GK"
+        },
+        {
+          "number": 32,
+          "name": "M. Núñez",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "A. Matusiwa",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "D. Maeda",
+          "position": "FW",
+          "slug": "daizen-maeda"
+        },
+        {
+          "number": 24,
+          "name": "J. Greaves",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Florentino",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Z. Flemming",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "J. Clarke",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "C. Akpom",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.11,
+      "away": 1.13,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 362,
+      "away": 413,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "B. Thomas-Asante",
+      "slug": "brandon-thomas-asante",
+      "number": 23,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mfuni",
+      "slug": "s-mfuni",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rudoni",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 92,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Mason-Clark",
+      "slug": "e-mason-clark",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "M. van Ewijk",
+      "number": 27,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Thomas",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Pinnock",
+      "slug": "e-pinnock",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Torp",
+      "number": 29,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "M. Grimes",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Gboho",
+      "number": 34,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "T. Sakamoto",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Hamer",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "F. Onyeka",
+      "slug": "f-onyeka",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "D. O&apos;Shea",
+      "slug": "d-oaposshea",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Diop",
+      "slug": "issa-diop",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Rushworth",
+      "number": 19,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ouattara",
+      "number": 42,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "E. Palacios",
+      "slug": "exequiel-palacios",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "C. Walton",
+      "number": 28,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Enciso",
+      "slug": "j-enciso",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Philogene",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "A. Fatawu",
+      "slug": "issahaku-fatawu",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lukić",
+      "slug": "s-lukic",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "C. Akpom",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "J. Clarke",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Flemming",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Emersonn",
+      "number": 19,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "Florentino",
+      "number": 12,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "A. Matusiwa",
+      "number": 5,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "L. Davis",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bentley",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Cherif",
+      "number": 49,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Dasilva",
+      "slug": "j-dasilva",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Kesler-Hayden",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Latibeaudiere",
+      "slug": "j-latibeaudiere",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Simms",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Greaves",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Maeda",
+      "slug": "daizen-maeda",
+      "number": 38,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Núñez",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Scherpen",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}
