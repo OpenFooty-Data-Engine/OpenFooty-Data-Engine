@@ -14,7 +14,7 @@ CREATE OR REPLACE VIEW openfooty.v_prediction_fixtures AS
 SELECT f.fixture_id, c.competition_id, c.slug AS competition_key, c.name AS competition_name,
        s.season_id, s.season_key, s.display_name AS season_name,
        f.stage_id, f.round_label, f.home_team_id, ht.canonical_name AS home_team,
-       f.away_team_id, at.canonical_name AS away_team, f.venue_id, f.neutral_venue,
+       f.away_team_id, away_t.canonical_name AS away_team, f.venue_id, f.neutral_venue,
        f.lifecycle_status, sch.local_kickoff, sch.timezone_name, sch.kickoff_utc,
        sch.schedule_status, sch.observed_at AS schedule_observed_at,
        sch.evidence_id AS schedule_evidence_id
@@ -22,7 +22,7 @@ SELECT f.fixture_id, c.competition_id, c.slug AS competition_key, c.name AS comp
   JOIN openfooty.competition_seasons s ON s.season_id=f.season_id
   JOIN openfooty.competitions c ON c.competition_id=s.competition_id
   JOIN openfooty.teams ht ON ht.team_id=f.home_team_id
-  JOIN openfooty.teams at ON at.team_id=f.away_team_id
+  JOIN openfooty.teams away_t ON away_t.team_id=f.away_team_id
   LEFT JOIN openfooty.fixture_schedule_observations sch
     ON sch.fixture_id=f.fixture_id AND sch.is_current=TRUE;
 
