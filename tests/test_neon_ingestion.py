@@ -22,7 +22,8 @@ def sample_batch():
         "items": [{
             "item_key": "fixture-001",
             "perimeter": "fixture",
-            "natural_key": {"season_key": "test-league:2026",
+            "natural_key": {"fixture_key": "test-league:2026:team-a-team-b-md1",
+                            "season_key": "test-league:2026",
                             "home_team_key": "team-a", "away_team_key": "team-b",
                             "round_label": "Matchweek 1"},
             "payload": {"lifecycle_status": "scheduled"},
@@ -134,6 +135,7 @@ class FakeCursor:
     def __init__(self, state):
         self.state = state
         self.row = None
+        self.rows = []
 
     def __enter__(self):
         return self
@@ -159,12 +161,19 @@ class FakeCursor:
             self.row = ("batch-item-id",)
         elif "insert into openfooty.ingestion_item_observations" in normalized:
             self.row = ("observation-id",)
+        elif "from openfooty.promote_ingestion_batch" in normalized:
+            self.rows = [("fixture-001", "fixture", "provisional",
+                          "DEPENDENCY_OR_PERIMETER_PENDING",
+                          "DEPENDENCY_SEASON_OR_TEAM_NOT_FOUND")]
         elif "update openfooty.ingestion_batches" in normalized:
             prior = self.state["batch"]
-            self.state["batch"] = (prior[0], "accepted", prior[2])
+            self.state["batch"] = (prior[0], "partial", prior[2])
 
     def fetchone(self):
         return self.row
+
+    def fetchall(self):
+        return self.rows
 
 
 class FakeConnection:
@@ -197,7 +206,9 @@ def test_service_submit_and_same_payload_replay_are_idempotent():
 
     assert first["status"] == "accepted"
     assert first["replayed"] is False
+    assert first["status"] == "partial"
     assert first["items"][0]["status"] == "provisional"
+    assert first["items"][0]["outcome_code"] == "DEPENDENCY_OR_PERIMETER_PENDING"
     assert second["replayed"] is True
     assert second["batch_id"] == first["batch_id"]
 
