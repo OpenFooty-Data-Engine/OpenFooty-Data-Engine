@@ -10,7 +10,8 @@ It grants only the operations required by `NeonIngestionService`:
 | `openfooty.evidence_records` | SELECT, INSERT, UPDATE(content_sha256) |
 | `openfooty.ingestion_batches` | SELECT, INSERT, UPDATE(status) |
 | `openfooty.ingestion_batch_items` | SELECT, INSERT |
-| `openfooty.ingestion_item_observations` | SELECT, INSERT |\n| `openfooty.promote_ingestion_batch(UUID)` | EXECUTE (migration 006; controlled canonical promotion) |
+| `openfooty.ingestion_item_observations` | SELECT, INSERT |
+| `openfooty.promote_ingestion_batch(UUID)` | EXECUTE (migration 006; controlled canonical promotion) |
 
 It receives no direct permissions on canonical football domain tables or `canonical_entity_keys`. It cannot insert/update canonical rows directly, delete records, alter schemas, or access the legacy `public` operational tables. Canonical writes occur only inside the reviewed `SECURITY DEFINER` function, with a pinned search path, batch advisory lock, fixed perimeter-specific SQL, identity registry and canonical change log.
 
