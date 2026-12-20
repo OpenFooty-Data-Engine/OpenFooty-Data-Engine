@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "8"
+SCHEMA_VERSION = "9"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -16,10 +16,17 @@ SCHEMAS = {
     "seasons": ("season_id", "competition_id", "season_name", "start_date", "end_date", "is_current", *COMMON_PROVENANCE),
     "teams": ("team_id", "name", "country", "gender", "age_group", *COMMON_PROVENANCE),
     "team_aliases": ("team_id", "source_team_id", "alias", "competition_id", "season_id", *COMMON_PROVENANCE),
+    "team_home_venues": (
+        "team_home_venue_id", "team_id", "season_id", "venue_id", "venue_name",
+        "ground_type", "valid_from", "valid_to", "venue_verification_status",
+        *COMMON_PROVENANCE,
+    ),
     "fixtures": (
         "fixture_id", "competition_id", "season_id", "home_team_id", "away_team_id",
-        "kickoff_date", "kickoff_time_local", "kickoff_timezone", "status", "venue", "round",
-        *COMMON_PROVENANCE,
+        "kickoff_date", "kickoff_time_local", "kickoff_timezone", "status", "venue",
+        "venue_id", "venue_name", "venue_classification", "venue_owner_team_id",
+        "is_neutral_venue", "venue_source_id", "venue_verification_status",
+        "round", *COMMON_PROVENANCE,
     ),
     "results": ("fixture_id", "home_score", "away_score", "half_time_home_score", "half_time_away_score", "result_status", *COMMON_PROVENANCE),
     "standings": (

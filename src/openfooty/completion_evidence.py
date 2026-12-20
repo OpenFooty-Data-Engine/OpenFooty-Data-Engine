@@ -22,10 +22,41 @@ from .completion_queue import (
     FIXTURE_FIELDS,
     LOCAL_INFERENCE_PROHIBITED as HARD_ABSTENTIONS,
     RESULT_FIELDS,
+    TEAM_HOME_VENUE_FIELDS,
     canonical_sha256,
+)
+from .venue_classification import (
+    GROUND_TYPES,
+    VENUE_CLASSIFICATIONS,
+    is_iso_date,
+    normalize_bool,
+    normalize_classification,
+    validate_fixture_venue,
 )
 
 EVIDENCE_VERSION = "completion-evidence-v1"
+
+DATASET_FIELDS = {
+    "fixtures": FIXTURE_FIELDS,
+    "results": RESULT_FIELDS,
+    "team_home_venues": TEAM_HOME_VENUE_FIELDS,
+}
+
+# Values that are identities, enums or derived from other rows rather than
+# copied from the source text. Their quote still has to exist, but it does not
+# have to contain the literal value.
+_QUOTE_EXEMPT_FIELDS = {
+    "kickoff_timezone",
+    "venue_id",
+    "venue_classification",
+    "venue_owner_team_id",
+    "is_neutral_venue",
+    "team_id",
+    "season_id",
+    "ground_type",
+    "valid_from",
+    "valid_to",
+}
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _OFFSET = re.compile(
@@ -197,10 +228,10 @@ def validate_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
     if not isinstance(envelope, Mapping):
         raise EvidenceError("candidate must be an object")
     dataset = _require_string(envelope, "dataset", limit=40)
-    if dataset not in {"fixtures", "results"}:
+    if dataset not in DATASET_FIELDS:
         raise EvidenceError("unsupported dataset")
     field_name = _require_string(envelope, "field_name", limit=80)
-    relevant = FIXTURE_FIELDS if dataset == "fixtures" else RESULT_FIELDS
+    relevant = DATASET_FIELDS[dataset]
     if field_name not in relevant:
         raise EvidenceError("unsupported field for dataset")
     entity_key = _require_string(envelope, "entity_key", limit=240)
@@ -239,6 +270,14 @@ def validate_envelope(envelope: Mapping[str, Any]) -> dict[str, Any]:
         "response_sha256": response_sha,
         "current_state": _clean(envelope.get("current_state")),
         "current_value": _clean(envelope.get("current_value")),
+        "home_team_id": _clean(envelope.get("home_team_id")),
+        "away_team_id": _clean(envelope.get("away_team_id")),
+        "venue_classification": _clean(envelope.get("venue_classification")),
+        "is_neutral_venue": _clean(envelope.get("is_neutral_venue")),
+        "venue_owner_team_id": _clean(envelope.get("venue_owner_team_id")),
+        "ground_type": _clean(envelope.get("ground_type")),
+        "valid_from": _clean(envelope.get("valid_from")),
+        "valid_to": _clean(envelope.get("valid_to")),
         "adjudication": envelope.get("adjudication"),
         "abstain_reason": _clean(envelope.get("abstain_reason")),
     }
@@ -493,6 +532,55 @@ def validate_candidate(
         reasons.extend(_validate_result_status(value))
         if _DATE_ONLY.fullmatch(quote.strip()):
             reasons.append("STATUS_INFERRED_FROM_DATE")
+    elif field_name == "venue_classification":
+        venue_class = normalize_classification(value)
+        if venue_class not in VENUE_CLASSIFICATIONS:
+            reasons.append("UNKNOWN_VENUE_CLASSIFICATION")
+        neutral = normalize_bool(envelope.get("is_neutral_venue"))
+        if _clean(envelope.get("is_neutral_venue")) and not neutral:
+            reasons.append("INVALID_NEUTRAL_VENUE_FLAG")
+        if neutral == "true" and venue_class != "SECONDARY":
+            reasons.append("NEUTRAL_VENUE_REQUIRES_SECONDARY")
+        owner = _clean(envelope.get("venue_owner_team_id"))
+        if owner:
+            reasons.extend(validate_fixture_venue(
+                classification=value,
+                owner_team_id=owner,
+                home_team_id=envelope.get("home_team_id"),
+                away_team_id=envelope.get("away_team_id"),
+            ))
+    elif field_name == "is_neutral_venue":
+        if not normalize_bool(value):
+            reasons.append("INVALID_NEUTRAL_VENUE_FLAG")
+    elif field_name == "venue_owner_team_id":
+        if len(value) > 120:
+            reasons.append("VALUE_TOO_LONG")
+        classification = _clean(envelope.get("venue_classification"))
+        if classification:
+            reasons.extend(validate_fixture_venue(
+                classification=classification,
+                owner_team_id=value,
+                home_team_id=envelope.get("home_team_id"),
+                away_team_id=envelope.get("away_team_id"),
+            ))
+    elif field_name in {"venue_id", "team_id", "season_id"}:
+        if len(value) > 120:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name == "venue_name":
+        if len(value) > 200:
+            reasons.append("VALUE_TOO_LONG")
+    elif field_name == "ground_type":
+        if normalize_classification(value) not in GROUND_TYPES:
+            reasons.append("UNKNOWN_GROUND_TYPE")
+    elif field_name in {"valid_from", "valid_to"}:
+        if not is_iso_date(value):
+            reasons.append(f"{field_name.upper()}_NOT_A_DATE")
+        other_name = "valid_to" if field_name == "valid_from" else "valid_from"
+        other = _clean(envelope.get(other_name))
+        if other and is_iso_date(value) and is_iso_date(other):
+            start, end = (value, other) if field_name == "valid_from" else (other, value)
+            if end < start:
+                reasons.append("VALID_TO_BEFORE_VALID_FROM")
     elif field_name == "venue":
         if len(value) > 200:
             reasons.append("VALUE_TOO_LONG")
@@ -517,7 +605,7 @@ def validate_candidate(
         if _DATE_ONLY.fullmatch(value):
             reasons.append("KICKOFF_TIME_FROM_DATE_ONLY_SOURCE")
 
-    if field_name != "kickoff_timezone" and not _quote_supports_value(field_name, value, quote):
+    if field_name not in _QUOTE_EXEMPT_FIELDS and not _quote_supports_value(field_name, value, quote):
         reasons.append("QUOTE_DOES_NOT_CONTAIN_VALUE")
     if contradicts_observation:
         reasons.extend(_validate_adjudication(normalized))

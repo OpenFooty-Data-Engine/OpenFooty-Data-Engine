@@ -79,6 +79,13 @@
       "kickoff_timezone",
       "status",
       "venue",
+      "venue_id",
+      "venue_name",
+      "venue_classification",
+      "venue_owner_team_id",
+      "is_neutral_venue",
+      "venue_source_id",
+      "venue_verification_status",
       "round",
       "source_id",
       "source_url",
@@ -284,6 +291,23 @@
       "source_record_id",
       "record_hash"
     ],
+    "team_home_venues": [
+      "team_home_venue_id",
+      "team_id",
+      "season_id",
+      "venue_id",
+      "venue_name",
+      "ground_type",
+      "valid_from",
+      "valid_to",
+      "venue_verification_status",
+      "source_id",
+      "source_url",
+      "retrieved_at_utc",
+      "parser_version",
+      "source_record_id",
+      "record_hash"
+    ],
     "team_performance": [
       "competition_id",
       "season_id",
@@ -335,5 +359,5 @@
       "record_hash"
     ]
   },
-  "snapshot_version": "ande-canonical-schema-v1"
+  "snapshot_version": "ande-canonical-schema-v2"
 }

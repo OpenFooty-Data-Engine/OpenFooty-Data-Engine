@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `6ece6d7`; local suite `2249 passed, 2 skipped, 93 subtests`.
+**Baseline:** `main` @ `7e99219`; schema v9; local suite `2268 passed, 2 skipped, 93 subtests`.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
@@ -31,9 +31,10 @@ Deliverables in this directory. No repository mutation beyond documentation.
 - Define the batch contract: `batch_id`, scope, schema versions, `allow_new_records`, `allow_updates`, `submission_status`.
 - Define `submission_manifest.csv` columns.
 - Define the per-market requirement schema (`market`, `mandatory_fields`, `optional_fields`, `min_history`, `freshness_hours`, `cutoff_hours`).
+- Venue classification contract (schema v9): fixture fields `venue_id`, `venue_name`, `venue_classification`, `venue_owner_team_id`, `is_neutral_venue`, `venue_source_id`, `venue_verification_status`; a `team_home_venues` dataset for PRIMARY/SECONDARY grounds; HOME/AWAY/SECONDARY rules in `venue_classification.py`; `venue_conflicts` in the import report.
 - Version both as `1.0.0`.
 
-**Do not** redefine the 18 existing dataset schemas. Reuse `schemas.py`.
+**Do not** redefine the 19 existing dataset schemas. Reuse `schemas.py`.
 
 ### Phase 2 — Manual CSV exchange (gap G1, IMPLEMENTED)
 
@@ -44,7 +45,9 @@ New package `src/openfooty/csv_exchange/`:
 | `template_factory.py` | Emit empty CSVs for a queue subset, columns from `schemas.py` |
 | `manifest.py` | Write `manifest.json`, `README.txt`, `submission_manifest.csv` |
 | `package.py` | Deterministic ZIP export; safe ZIP import (size/row caps, no executables) |
-| `submission.py` | Parse returned CSVs; require `evidence_id` from the supplied bundle; route to `completion_evidence.validate_candidates` |
+| `submission.py` | Parse returned CSVs; require `evidence_id` from the supplied bundle; route to `completion_evidence.validate_candidates`; report `venue_conflicts` |
+
+Supported datasets: `fixtures`, `results`, `team_home_venues`.
 
 Constraints:
 
@@ -135,8 +138,8 @@ AT-08 and AT-11 are covered by the existing identity and market-readiness suites
 - [x] Per-market readiness reports mandatory/optional inputs separately.
 - [x] Coverage reports raw / verified / fresh / model-eligible.
 - [x] All 15 acceptance tests pass, including the provider-outage test.
-- [x] Full suite remains green (baseline 2,249).
-- [x] No canonical schema column removed or reordered.
+- [x] Full suite remains green (baseline 2,268).
+- [x] No canonical schema column removed; the venue block is additive.
 - [x] No `ande_*` canonical table created.
 - [x] Historical data preserved; rollback tested.
 

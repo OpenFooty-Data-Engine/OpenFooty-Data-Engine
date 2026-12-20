@@ -11,6 +11,12 @@ from typing import Any, Mapping
 from ..completion_candidates import append_candidates, build_candidate_record
 from ..completion_evidence import ValidationResult, validate_candidate
 from ..completion_queue import canonical_sha256
+from ..venue_classification import (
+    normalize_bool,
+    normalize_classification,
+    validate_team_home_venue_registry,
+    validate_venue_batch,
+)
 from .package import PackageError, read_package
 from .template_factory import clean, escape_cell, formula_unsafe
 
@@ -55,8 +61,18 @@ def _envelope(
         "evidence_id": clean(evidence.get("evidence_id")),
         "current_state": clean(requested.get("state")),
         "current_value": clean(requested.get("current_value")),
+        "home_team_id": clean(requested.get("home_team_id")),
+        "away_team_id": clean(requested.get("away_team_id")),
         "abstain_reason": abstain_reason,
     }
+
+
+def _normalize_enum(field_name: str, value: str) -> str:
+    if field_name in {"venue_classification", "ground_type"}:
+        return normalize_classification(value)
+    if field_name == "is_neutral_venue":
+        return normalize_bool(value) or value
+    return value
 
 
 def _reject(requested: Mapping[str, str], reason: str) -> dict[str, Any]:
@@ -97,6 +113,8 @@ def import_submission(
             "outcomes": existing.get("outcomes", {}),
             "candidate_rows": existing.get("candidate_rows", 0),
             "canonical_touched": False,
+            "venue_conflicts": existing.get("venue_conflicts", {}),
+            "team_home_venue_conflicts": existing.get("team_home_venue_conflicts", {}),
         }
 
     requested = {
@@ -112,6 +130,8 @@ def import_submission(
     outcomes: Counter[str] = Counter()
     unresolved = 0
     seen: set[tuple[str, str, str]] = set()
+    accepted_values: dict[tuple[str, str], str] = {}
+    accepted_team_home_venues: dict[str, dict[str, str]] = {}
 
     for name, rows in package["datasets"].items():
         dataset = name[: -len(".csv")]
@@ -136,7 +156,7 @@ def import_submission(
                 continue
             seen.add(key)
 
-            value = clean(row["proposed_value"])
+            value = _normalize_enum(field_name, clean(row["proposed_value"]))
             # Provider text reaches validator_reason, so neutralize formula
             # prefixes before it is stored in the candidate CSV.
             abstain_reason = escape_cell(clean(row["abstain_reason"]))
@@ -180,6 +200,32 @@ def import_submission(
             )
             records.append(build_candidate_record(requested_row, envelope, result))
             outcomes[result.outcome] += 1
+            if result.outcome == "ACCEPT":
+                accepted_values[(entity_key, field_name)] = value
+                if dataset == "team_home_venues":
+                    accepted_team_home_venues.setdefault(entity_key, {})[field_name] = value
+
+    venue_context: dict[str, dict[str, str]] = {}
+    for row in requested.values():
+        entity = row["entity_key"]
+        context = venue_context.setdefault(entity, {})
+        if row.get("home_team_id"):
+            context["home_team_id"] = row["home_team_id"]
+        if row.get("away_team_id"):
+            context["away_team_id"] = row["away_team_id"]
+    venue_conflicts = validate_venue_batch(
+        [
+            {"entity_key": entity, "field_name": field, "proposed_value": value}
+            for (entity, field), value in accepted_values.items()
+        ],
+        context=venue_context,
+    )
+    team_home_venue_conflicts = validate_team_home_venue_registry(
+        [
+            {"entity_key": entity, **fields}
+            for entity, fields in accepted_team_home_venues.items()
+        ]
+    )
 
     candidate_rows = append_candidates(store, records)
     report = {
@@ -192,6 +238,8 @@ def import_submission(
         "unresolved": unresolved,
         "candidate_rows": candidate_rows,
         "canonical_touched": False,
+        "venue_conflicts": venue_conflicts,
+        "team_home_venue_conflicts": team_home_venue_conflicts,
     }
     _write_immutable(ledger_path, report)
     return report

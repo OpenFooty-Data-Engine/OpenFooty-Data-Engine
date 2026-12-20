@@ -39,7 +39,7 @@ MAX_TOTAL_BYTES = 8_000_000
 MAX_MEMBERS = 20
 MAX_ROWS = 5_000
 
-DATASETS = ("fixtures", "results")
+DATASETS = ("fixtures", "results", "team_home_venues")
 RESERVED = {"manifest.json", "README.txt", "submission_manifest.csv", "evidence_bundle.csv"}
 ALLOWED_MEMBERS = RESERVED | {f"{dataset}.csv" for dataset in DATASETS}
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -79,6 +79,8 @@ def _requested_rows(items: list[Mapping[str, Any]]) -> list[dict[str, str]]:
             "field_name": field_name,
             "state": clean(item.get("state")),
             "current_value": clean(item.get("current_value")),
+            "home_team_id": clean(item.get("home_team_id")),
+            "away_team_id": clean(item.get("away_team_id")),
         })
     return [rows[key] for key in sorted(rows)]
 
@@ -113,7 +115,7 @@ def export_batch(
     template_rows = [row for dataset in sorted(grouped) for row in grouped[dataset]]
     evidence_rows = build_evidence_rows(items)
     if not template_rows:
-        raise PackageError("completion queue has no exportable fixtures or results items")
+        raise PackageError("completion queue has no exportable items")
 
     requested = _requested_rows(items)
 

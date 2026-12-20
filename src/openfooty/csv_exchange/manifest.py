@@ -87,6 +87,11 @@ Mandatory instructions:
 - Never invent, infer or fabricate a factual value.
 - Leave unsupported values blank. A blank cell means unknown, never zero.
 - Record an abstain_reason when a field is inferable but not supported.
+- For venue fields, classify HOME/AWAY/SECONDARY only from the venue's relationship
+  to both teams' registered home grounds. Never assume a stadium from the home team.
+  Neutral is independent: SECONDARY does not imply neutral.
+- Venue rows carry home_team_id and away_team_id in manifest.json; use those
+  canonical IDs for venue_owner_team_id.
 - Flag contradictory evidence through abstain_reason rather than guessing.
 - Return every original CSV, including files with no completed rows.
 - Complete submission_manifest.csv with counts and content hashes.

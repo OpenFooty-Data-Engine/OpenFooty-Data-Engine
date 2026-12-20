@@ -29,6 +29,7 @@ ANDE_<COMPETITION>_<SEASON>_<BATCH_ID>/
   evidence_bundle.csv           # engine-supplied evidence_id -> url + quote
   fixtures.csv                  # empty template for the requested perimeter(s)
   results.csv                   # empty template, if requested
+  team_home_venues.csv          # registered PRIMARY/SECONDARY grounds, if requested
   ...                           # one CSV per requested perimeter
 ```
 
@@ -56,6 +57,49 @@ The importer resolves `evidence_id` to the URL and quote from the engine evidenc
 `manifest.json` also lists `requested`: the exact `(dataset, entity_key, field_name)` rows in scope. The importer rejects any returned identity that is not in that list.
 
 ---
+
+## 3.1 Venue classification
+
+A venue is not owned by a fixture. The exchange distinguishes HOME, AWAY and
+SECONDARY, and keeps venue identity separate from kickoff timezone.
+
+| Fixture field | Rule |
+| --- | --- |
+| `venue_id` | Stable venue identity. Quote may not contain it; the evidence still has to exist. |
+| `venue_name` | Must appear in the quoted evidence. |
+| `venue_classification` | `HOME`, `AWAY` or `SECONDARY`. |
+| `venue_owner_team_id` | The team whose registered ground it is. Required for `HOME`/`AWAY`. |
+| `is_neutral_venue` | `true` or `false`; independent of `SECONDARY`. |
+| `venue_source_id` | Engine-set; not an AI field. |
+| `venue_verification_status` | Engine-set; not an AI field. |
+
+Fixture venue rows carry `home_team_id` and `away_team_id` in `manifest.json`'s
+`requested` entries. The AI must use those canonical IDs for
+`venue_owner_team_id`; it must not invent a team identity.
+
+`team_home_venues.csv` records each team's registered grounds:
+
+| Field | Rule |
+| --- | --- |
+| `team_home_venue_id` | Record identity. |
+| `team_id`, `season_id` | Must reference the canonical team and season. |
+| `venue_id`, `venue_name` | Venue identity; `venue_name` must appear in the quote. |
+| `ground_type` | `PRIMARY` or `SECONDARY`. |
+| `valid_from`, `valid_to` | ISO dates; `valid_to` must not precede `valid_from`. |
+
+Classification rules:
+
+- `HOME` requires the owner to equal the home team; `AWAY` requires the away team.
+- `SECONDARY` requires an owner or `is_neutral_venue = true`.
+- `is_neutral_venue = true` requires `SECONDARY`; `SECONDARY` does not imply neutral.
+- An unknown venue stays unresolved; it is never assumed to be the home ground or secondary.
+- Two teams claiming the same PRIMARY ground in one season is reported in
+  `team_home_venue_conflicts` for verification, not silently assigned to one team.
+- The importer reports contradictions in `venue_conflicts` instead of rewriting them.
+
+Venue classification never establishes `kickoff_timezone`. A venue with a
+verified owner can still have an unknown timezone, and the timezone remains
+unresolved until an offset-bearing source supports it.
 
 ## 4. Submission manifest
 

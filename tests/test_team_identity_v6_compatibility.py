@@ -79,13 +79,15 @@ def _parse(team_name: str = "North City FC") -> dict[str, list[dict[str, str]]]:
     )
 
 
-def test_schema_v7_preserves_the_frozen_v6_identity_headers():
-    # Schema v7 is additive: it adds the completion_candidates overlay but
-    # leaves every v6 dataset's columns and order untouched.
-    assert SCHEMA_VERSION == "8"
+def test_schema_v9_preserves_every_v6_identity_column():
+    # v9 inserts a venue block into fixtures and adds team_home_venues. Every
+    # v6 column must still exist in its original relative order.
+    assert SCHEMA_VERSION == "9"
     for dataset, expected in V6_IDENTITY_COLUMNS.items():
-        assert SCHEMAS[dataset] == expected
+        actual = SCHEMAS[dataset]
+        assert [column for column in actual if column in expected] == list(expected)
     assert "completion_candidates" in SCHEMAS
+    assert "team_home_venues" in SCHEMAS
 
 
 def test_openfootball_legacy_team_ids_remain_name_scoped_and_fixture_linked():

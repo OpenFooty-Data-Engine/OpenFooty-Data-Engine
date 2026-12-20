@@ -121,6 +121,25 @@ Keep each completed exchange under `data/ande_submissions/<batch_id>/`:
 
 The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
 
+## Venue classification
+
+A fixture venue is not assumed to be the home team's ground. The batch asks for
+`venue_id`, `venue_name`, `venue_classification`, `venue_owner_team_id` and
+`is_neutral_venue`; `team_home_venues` records each team's PRIMARY and SECONDARY
+grounds per season.
+
+- `HOME`: the owner equals the home team.
+- `AWAY`: the owner equals the away team.
+- `SECONDARY`: neither team's registered ground; requires an owner or `neutral=true`.
+- An unknown venue stays blank. `SECONDARY` is never the default.
+- `is_neutral_venue` is independent; `SECONDARY` does not imply neutral.
+- A venue classification never sets `kickoff_timezone`.
+
+Two teams claiming the same PRIMARY ground in one season are reported in
+`team_home_venue_conflicts` for verification.
+
+The importer reports contradictions in `venue_conflicts`; it does not rewrite them.
+
 ## What the engine will refuse
 
 | Situation | Result |
@@ -132,6 +151,12 @@ The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
 | Blank value | left unresolved, never stored as zero |
 | Tampered evidence bundle or submission manifest | package rejected before import |
 | Same package imported twice | `ALREADY_IMPORTED`, no duplicate rows |
+| `venue_classification` outside `HOME`/`AWAY`/`SECONDARY` | `REJECT` with `UNKNOWN_VENUE_CLASSIFICATION` |
+| `HOME`/`AWAY` owner contradicts the home/away team | value accepted, entity listed in `venue_conflicts` |
+| `SECONDARY` with no owner and no neutral flag | entity listed in `venue_conflicts` with `SECONDARY_REQUIRES_OWNER_OR_NEUTRAL` |
+| `is_neutral_venue` not `true`/`false` | `REJECT` with `INVALID_NEUTRAL_VENUE_FLAG` |
+| `ground_type` not `PRIMARY`/`SECONDARY` | `REJECT` with `UNKNOWN_GROUND_TYPE` |
+| Two teams claim the same PRIMARY venue in one season | entities listed in `team_home_venue_conflicts` |
 
 ## Evidence rules
 
