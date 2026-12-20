@@ -11,7 +11,7 @@
 - `004` — least-privilege `openfooty_ingest` NOLOGIN group role.
 - `005` — permits automatic source attribution from each evidence URL; no provider approval is required.
 
-All three migration versions are present in `openfooty.schema_migrations`.
+All four migration versions (002–005) are present in `openfooty.schema_migrations`.
 
 ## Permission verification
 
@@ -21,6 +21,7 @@ Live catalog checks on the development branch returned:
 |---|---:|
 | `openfooty_ingest` schema USAGE | true |
 | Read source attribution | true |
+| Insert automatic source attribution | true |
 | Insert evidence | true |
 | Insert provisional observations | true |
 | Insert canonical fixtures | false |
@@ -38,6 +39,7 @@ Added `src/openfooty/neon_ingestion.py` with:
 - HTTPS-only evidence references;
 - timezone-aware observed/retrieved timestamps;
 - automatic source attribution from the HTTPS evidence URL (no source allowlist or onboarding gate);
+- automatic digest of the submitted evidence packet when the caller omits one;
 - deterministic SHA-256 payload hashing;
 - advisory transaction locking for concurrent submissions with the same batch ID;
 - same-ID/same-payload replay handling;
@@ -49,7 +51,7 @@ Added `src/openfooty/neon_ingestion.py` with:
 
 Added `tests/test_neon_ingestion.py` for valid normalization, URL validation, timestamp validation, future-evidence rejection, perimeter allowlisting, duplicate item keys, deterministic digest, replay idempotency and conflicting batch reuse.
 
-GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipped, 93 subtests passed**; Ruff completed successfully with no lint findings. The source-change gate reported no provider-related changes, so live source collection was not run.
+Earlier baseline GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipped, 93 subtests passed**; Ruff completed successfully with no lint findings. The automatic-attribution and evidence-digest changes are awaiting the current CI run.
 
 ## Data and safety status
 
