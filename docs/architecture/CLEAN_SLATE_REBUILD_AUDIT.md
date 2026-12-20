@@ -1,6 +1,6 @@
 # Clean-Slate Rebuild — Repository and Database Audit
 
-**Status:** Phase 1 baseline; no production data or schema changes  
+**Status:** Phase 1 baseline recorded; development implementation is now present on the isolated branch. No production data or schema changes.  
 **Audit date:** 2026-12-20  
 **Target:** Neon project `openfooty-data-engine`, repository `OpenFooty-Data-Engine/OpenFooty-Data-Engine`
 
@@ -97,17 +97,21 @@ Until ratified, these are configuration/decision inputs, not inferred facts.
 - Prediction consumer: read-only access through stable views or a versioned API; no direct writes.
 - CSV: optional import/export/backup format only, never the canonical source of truth.
 
-## 8. Phase 1 acceptance criteria
+## 8. Phase 1 acceptance criteria and current implementation
 
 - [x] Confirm Neon project, branch, database and existing user tables.
 - [x] Inspect repository tree, core storage code, AI data interface and prediction adapter.
 - [x] Identify the current CSV/PostgreSQL split.
 - [x] Establish a clean-slate boundary that does not destroy existing assets.
-- [ ] Ratify canonical data scope and domain requirements.
-- [ ] Approve the new relational schema and migration plan.
-- [ ] Implement database schema in a non-production branch first.
-- [ ] Prove transactional writes, evidence linkage, idempotency, temporal integrity and read-only prediction access with automated tests.
+- [x] Record the canonical relational schema and migration plan in PR #1402; implementation remains on a draft branch pending owner review.
+- [x] Apply migrations 002–007 to the isolated `rebuild-schema-dev` child branch only.
+- [x] Prove synthetic transactional ingestion, evidence linkage, idempotency, dependency handling, timezone validation and read-only prediction access.
+- [x] Exercise all 16 packet perimeters with synthetic records and verify prediction-facing views.
+- [ ] Provision separate least-privilege runtime logins and configure their secrets in the selected runtime hosts.
+- [ ] Connect the prediction application to the read-only views.
+- [ ] Run a first real, owner-selected football-data batch after the runtime path is ready.
+- [ ] Review and explicitly approve any production migration or PR merge.
 
 ## 9. Safety record
 
-During this audit, no Neon tables were created, altered or deleted. No football records were inserted. No repository files on `main` were changed. The audit and architecture proposal are isolated on `rebuild/neon-canonical-foundation` for review.
+At the time of the original baseline audit, no Neon tables were created, altered or deleted and no football records were inserted. Subsequent development work applied migrations 002–007 and inserted clearly labelled synthetic test records only on the isolated `rebuild-schema-dev` child branch. No real football data or historical CSV corpus was imported. The production/main branch and production database remain unchanged. Repository implementation and documentation changes are isolated on `rebuild/neon-canonical-foundation` in draft PR #1402.
