@@ -461,6 +461,18 @@ def main() -> None:
     csv_import_parser.add_argument("package")
     csv_import_parser.add_argument("--output", default="data/processed")
 
+    roster_parser = subparsers.add_parser(
+        "espn-rosters",
+        help="Normalize one ESPN roster payload into canonical players",
+    )
+    roster_parser.add_argument("--payload", required=True)
+    roster_parser.add_argument("--team-id", required=True)
+    roster_parser.add_argument("--season", required=True)
+    roster_parser.add_argument("--source-url", required=True)
+    roster_parser.add_argument("--retrieved-at-utc", required=True)
+    roster_parser.add_argument("--output", default="data/processed")
+    roster_parser.add_argument("--strict", action="store_true")
+
     source_plan_parser = subparsers.add_parser(
         "ande-source-plan",
         help="Plan multi-source research for one missing ANDE field",
@@ -1854,6 +1866,30 @@ def main() -> None:
 
         result = import_submission(args.package, CsvStore(args.output), output_dir=args.output)
         print(json.dumps(result, indent=2, sort_keys=True))
+    elif args.command == "espn-rosters":
+        from .csv_store import CsvStore
+        from .espn_rosters import merge_players, parse_espn_roster
+
+        payload = json.loads(Path(args.payload).read_text(encoding="utf-8"))
+        rows = parse_espn_roster(
+            payload,
+            canonical_team_id=args.team_id,
+            season_id=args.season,
+            source_url=args.source_url,
+            retrieved_at_utc=args.retrieved_at_utc,
+            strict=args.strict,
+        )
+        store = CsvStore(args.output)
+        merged = merge_players(store.read("players"), rows)
+        written = store.write("players", merged)
+        print(json.dumps({
+            "status": "PLAYERS_WRITTEN",
+            "dataset": "players",
+            "parsed": len(rows),
+            "written": written,
+            "team_id": args.team_id,
+            "season_id": args.season,
+        }, indent=2, sort_keys=True))
     elif args.command == "ande-source-plan":
         from .research_source_registry import (
             ResearchRequest,

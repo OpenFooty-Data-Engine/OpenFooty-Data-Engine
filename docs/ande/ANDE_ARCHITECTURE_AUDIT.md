@@ -61,7 +61,7 @@ Scale (verified by file counts, excluding `.git`):
 
 - 229 Python source files, 79,485 lines under `src/`.
 - 309 test files.
-- 20 canonical CSV schemas (`SCHEMA_VERSION = "10"`), including the canonical `availability` contract added in Phase 5a.
+- 21 canonical CSV schemas (`SCHEMA_VERSION = "11"`), including the canonical `availability` contract added in Phase 5a and the canonical `players` contract added in Phase 5b.
 - 70 GitHub Actions workflows.
 - 37 configuration files.
 - 20 configured target competitions (`config/target_competitions.toml`).
@@ -163,13 +163,13 @@ What is missing is a single declared contract mapping each prediction market (ou
 
 `coverage.py` reports dataset presence and a 21-day freshness window, but not the blueprint's four-way split: raw / verified / fresh / model-eligible. `target_coverage.py` reports configured vs observed coverage per competition.
 
-### G4 — Player / lineup / injury canonical datasets (ABSENT)
+### G4 — Player / lineup / injury canonical datasets (PARTIAL)
 
 `coverage.py` expects 16 datasets. Ten of them have **no canonical CSV schema**:
 
 `goalgetters`, `goals`, `group_standings`, `injuries`, `lineups`, `match_details`, `matchdays`, `player_statistics`, `result_types`, `suspensions`.
 
-Availability and lineup logic exists as modules (`fpl_pre_match_availability.py`, `layer8_*`, `espn_team_sheets.py`) but not as canonical datasets. This is the largest data-perimeter gap, and it is a *coverage* problem, not an architecture problem.
+`players` and `availability` are now canonical schemas. Roster normalization is implemented in `espn_rosters.py`; availability evidence validation is implemented in `completion_evidence.py`. The ten datasets listed above are still absent. This remains a *coverage* problem, not an architecture problem.
 
 ### G5 — Relational evidence store (PARTIAL)
 

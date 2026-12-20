@@ -1,7 +1,7 @@
 # ANDE Implementation Plan (Corrected)
 
 **Status:** Complete. Phases 0-6 tooling delivered; every definition-of-done item is checked.
-**Baseline:** `main` @ `461b284`; schema v10; local suite `2316 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
+**Baseline:** `main` @ `f11c325`; schema v11; local suite `2323 passed, 1 skipped, 93 subtests`. The one local failure is the pre-existing `test_actual_pitchapi_competition_map_is_not_empty_or_stale`, which reads the partial LaLiga-only `data/processed/competitions.csv`; it skips when the canonical snapshot is absent.
 **Operator guide:** `docs/ande/ANDE_RUNBOOK.md`.
 **Governing rule:** additive only. No legacy component is removed until its replacement passes the corresponding acceptance tests and historical data is accounted for.
 
@@ -95,7 +95,7 @@ Only if a configured market in Phase 3 declares a player or availability field a
 - Each row carries provenance and evidence like every other dataset.
 
 **Phase 5a — availability contract (implemented):** `availability` is now a
-canonical schema (`SCHEMA_VERSION = "10"`) with player identity, status,
+canonical schema (`SCHEMA_VERSION = "11"`) with player identity, status,
 starting-XI and goalkeeper flags, model importance, reason, and full provenance.
 The ANDE CSV exchange exports availability assignments and the evidence gate
 accepts only statuses whose quoted evidence contains supporting language. It
@@ -103,8 +103,16 @@ does not write canonical rows; accepted values remain completion candidates.
 Tests: `tests/test_schemas.py`, `tests/test_csv_store.py`,
 `tests/test_completion_evidence.py`, `tests/test_csv_exchange.py`.
 
-Remaining G4 work: populate player identities and evidence-backed availability
-for the configured markets. Until then, early/updated predictions continue to
+**Phase 5b — player identities (implemented):** `players` is a canonical
+schema with a stable UUID derived from the ESPN athlete ID, canonical team and
+season scope, roster status, position, nationality and date of birth where
+published. `src/openfooty/espn_rosters.py` normalizes one ESPN roster payload
+without inventing missing fields. `openfooty espn-rosters` merges rows by
+canonical player ID and preserves source provenance. Tests:
+`tests/test_espn_rosters.py`, `tests/test_schemas.py`.
+
+Remaining G4 work: populate player identities for the configured clubs and add
+evidence-backed availability. Until then, early/updated predictions continue to
 report player availability as unknown.
 
 ### Phase 6 — Verification and rollout

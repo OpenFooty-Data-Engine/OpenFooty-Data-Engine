@@ -2,7 +2,7 @@ from openfooty.schemas import SCHEMA_VERSION, SCHEMAS
 
 
 def test_all_datasets_have_unique_columns():
-    assert SCHEMA_VERSION == "10"
+    assert SCHEMA_VERSION == "11"
     assert SCHEMAS
     for columns in SCHEMAS.values():
         assert len(columns) == len(set(columns))
@@ -33,6 +33,16 @@ def test_availability_is_a_canonical_dataset_with_evidence_columns():
         "source_id", "source_record_id", "source_url", "retrieved_at_utc",
         "record_hash", "parser_version",
     )
+
+
+def test_players_is_a_canonical_dataset_with_provenance():
+    columns = SCHEMAS["players"]
+    for name in (
+        "player_id", "team_id", "season_id", "player_name", "shirt_number",
+        "position", "nationality", "date_of_birth", "roster_status", "status_detail",
+        "source_id", "source_url", "retrieved_at_utc", "record_hash",
+    ):
+        assert name in columns
 
 
 def test_provider_observations_are_separate_from_canonical_results():
