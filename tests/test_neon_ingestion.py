@@ -75,6 +75,50 @@ def test_packet_requires_perimeter_specific_payload_fields():
     with pytest.raises(IngestionError, match="canonical_name"):
         validate_submission(batch, now=NOW)
 
+def test_team_statistics_require_metric_semantics_and_valid_integer_values():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "team_statistic"
+    item["natural_key"] = {
+        "fixture_key": "league:season:home-away-md1",
+        "team_key": "team-a",
+        "metric_key": "shots",
+    }
+    item["payload"] = {
+        "numeric_value": 2.5,
+        "metric_name": "Shots",
+        "value_type": "integer",
+        "unit": "count",
+        "semantics": "Total shots",
+    }
+    with pytest.raises(IngestionError, match="must be an integer"):
+        validate_submission(batch, now=NOW)
+
+
+def test_standing_snapshot_requires_resolvable_team_key_shape():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "standing_snapshot"
+    item["natural_key"] = {
+        "season_key": "league-2026",
+        "as_of_at": "2026-12-20T12:00:00Z",
+        "snapshot_kind": "official",
+    }
+    item["payload"] = {"rows": [{"played": 10}]}
+    with pytest.raises(IngestionError, match="team_key"):
+        validate_submission(batch, now=NOW)
+
+
+def test_fixture_schedule_cannot_claim_utc_without_local_clock_and_timezone():
+    batch = sample_batch()
+    item = batch["items"][0]
+    item["perimeter"] = "fixture_schedule"
+    item["natural_key"] = {"fixture_key": "league:fixture-1"}
+    item["payload"] = {"schedule_status": "scheduled", "kickoff_utc": "2026-12-21T15:00:00Z"}
+    with pytest.raises(IngestionError, match="requires local_kickoff and timezone_name"):
+        validate_submission(batch, now=NOW)
+
+
 def test_valid_submission_is_normalized_and_hashed():
     batch = validate_submission(sample_batch(), now=NOW)
     assert batch["contract_version"] == "neon-ai-ingestion-v1"
