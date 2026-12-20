@@ -32,6 +32,7 @@ DECLARE
     v_season_id UUID;
     v_home_id UUID;
     v_away_id UUID;
+    v_venue_id UUID;
     v_fixture_id UUID;
     v_local TIMESTAMP;
     v_kickoff TIMESTAMPTZ;
@@ -206,16 +207,25 @@ BEGIN
                      WHERE entity_type='team' AND entity_key=v_item.natural_key->>'home_team_key';
                     SELECT entity_id INTO v_away_id FROM openfooty.canonical_entity_keys
                      WHERE entity_type='team' AND entity_key=v_item.natural_key->>'away_team_key';
-                    IF v_season_id IS NULL OR v_home_id IS NULL OR v_away_id IS NULL THEN
-                        v_status := 'provisional'; v_detail := 'DEPENDENCY_SEASON_OR_TEAM_NOT_FOUND';
+                    v_venue_id := NULL;
+                    IF NULLIF(v_item.candidate_payload->>'venue_key','') IS NOT NULL THEN
+                        SELECT entity_id INTO v_venue_id FROM openfooty.canonical_entity_keys
+                         WHERE entity_type='venue' AND entity_key=v_item.candidate_payload->>'venue_key';
+                    END IF;
+                    IF v_season_id IS NULL OR v_home_id IS NULL OR v_away_id IS NULL
+                       OR (NULLIF(v_item.candidate_payload->>'venue_key','') IS NOT NULL AND v_venue_id IS NULL) THEN
+                        v_status := 'provisional'; v_detail := 'DEPENDENCY_SEASON_TEAM_OR_VENUE_NOT_FOUND';
                     ELSE
                         INSERT INTO openfooty.fixtures
-                            (season_id,home_team_id,away_team_id,neutral_venue,round_label,lifecycle_status)
-                        VALUES (v_season_id,v_home_id,v_away_id,
+                            (season_id,home_team_id,away_team_id,venue_id,neutral_venue,round_label,lifecycle_status)
+                        VALUES (v_season_id,v_home_id,v_away_id,v_venue_id,
                             COALESCE((v_item.candidate_payload->>'neutral_venue')::boolean,false),
                             v_item.natural_key->>'round_label',
                             COALESCE(v_item.candidate_payload->>'lifecycle_status','unknown'))
                         RETURNING fixture_id INTO v_id;
+                        INSERT INTO openfooty.team_season_memberships(team_id,season_id,membership_status)
+                        VALUES (v_home_id,v_season_id,'participant'),(v_away_id,v_season_id,'participant')
+                        ON CONFLICT (team_id,season_id) DO NOTHING;
                         INSERT INTO openfooty.canonical_entity_keys(entity_type,entity_key,entity_id,payload_sha256)
                         VALUES ('fixture',v_key,v_id,v_item.payload_sha256);
                         IF NULLIF(v_item.natural_key->>'source_native_id','') IS NOT NULL THEN
