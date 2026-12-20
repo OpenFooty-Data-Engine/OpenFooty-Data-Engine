@@ -135,6 +135,30 @@ def _validate_perimeter_contract(
             raise IngestionError(f"items[{index}].payload.rows must be a non-empty array")
         if any(not isinstance(row, Mapping) or not isinstance(row.get("team_key"), str) for row in rows):
             raise IngestionError(f"items[{index}].payload.rows must contain objects with team_key")
+    if perimeter == "standing_snapshot" and payload.get("snapshot_kind") is not None:
+        if natural_key["snapshot_kind"] not in {"official", "reconstructed"}:
+            raise IngestionError(f"items[{index}].natural_key.snapshot_kind is unsupported")
+    if perimeter == "result" and natural_key["result_basis"] not in {"regulation", "extra_time", "penalties", "awarded", "other"}:
+        raise IngestionError(f"items[{index}].natural_key.result_basis is unsupported")
+    if perimeter == "availability" and natural_key["event_type"] not in {"injury", "suspension", "illness", "personal", "selection", "return", "other"}:
+        raise IngestionError(f"items[{index}].natural_key.event_type is unsupported")
+    if perimeter == "fixture" and payload.get("lifecycle_status") is not None:
+        if payload["lifecycle_status"] not in {"scheduled", "postponed", "cancelled", "abandoned", "live", "completed", "unknown"}:
+            raise IngestionError(f"items[{index}].payload.lifecycle_status is unsupported")
+    if perimeter == "season" and payload.get("status") is not None:
+        if payload["status"] not in {"planned", "active", "completed", "cancelled", "unknown"}:
+            raise IngestionError(f"items[{index}].payload.status is unsupported")
+    if perimeter == "competition" and payload.get("competition_type") is not None:
+        if payload["competition_type"] not in {"league", "cup", "international", "other"}:
+            raise IngestionError(f"items[{index}].payload.competition_type is unsupported")
+    if perimeter == "team_statistic" and payload["value_type"] == "integer":
+        value = payload["numeric_value"]
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise IngestionError(f"items[{index}].payload.numeric_value must be an integer")
+    if perimeter in {"team_statistic", "player_statistic"} and payload["value_type"] == "percentage":
+        value = payload["numeric_value"]
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not 0 <= value <= 100:
+            raise IngestionError(f"items[{index}].payload.numeric_value percentage must be between 0 and 100")
     if perimeter == "fixture_schedule" and payload.get("kickoff_utc") is not None:
         if not payload.get("local_kickoff") or not payload.get("timezone_name"):
             raise IngestionError(f"items[{index}] exact kickoff requires local_kickoff and timezone_name")
