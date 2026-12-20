@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "10"
+SCHEMA_VERSION = "11"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -16,6 +16,11 @@ SCHEMAS = {
     "seasons": ("season_id", "competition_id", "season_name", "start_date", "end_date", "is_current", *COMMON_PROVENANCE),
     "teams": ("team_id", "name", "country", "gender", "age_group", *COMMON_PROVENANCE),
     "team_aliases": ("team_id", "source_team_id", "alias", "competition_id", "season_id", *COMMON_PROVENANCE),
+    "players": (
+        "player_id", "team_id", "season_id", "player_name", "shirt_number",
+        "position", "nationality", "date_of_birth", "roster_status", "status_detail",
+        *COMMON_PROVENANCE,
+    ),
     "team_home_venues": (
         "team_home_venue_id", "team_id", "season_id", "venue_id", "venue_name",
         "ground_type", "valid_from", "valid_to", "venue_verification_status",

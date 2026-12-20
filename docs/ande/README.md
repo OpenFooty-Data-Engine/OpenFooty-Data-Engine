@@ -39,7 +39,7 @@ Four genuine gaps remain:
 - **G1** manual CSV batch exchange (absent);
 - **G2** per-market readiness registry (partial);
 - **G3** field-level coverage split (partial);
-- **G4** player/lineup/injury canonical datasets (absent).
+- **G4** player/lineup/injury canonical datasets (partial: `players` and `availability`).
 
 ## Status
 
