@@ -82,11 +82,11 @@ PERIMETER_CONTRACTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
     "player_team_spell": (("player_key", "team_key"), ("valid_from",)),
     "fixture": (("fixture_key", "season_key", "home_team_key", "away_team_key"), ()),
     "fixture_schedule": (("fixture_key",), ("schedule_status",)),
-    "result": (("fixture_key", "result_basis"), ("home_score", "away_score", "status")),
-    "team_statistic": (("fixture_key", "team_key", "metric_key"), ("numeric_value",)),
-    "player_statistic": (("fixture_key", "player_key", "metric_key"), ("numeric_value",)),
+    "result": (("fixture_key", "result_basis"), ("home_score", "away_score")),
+    "team_statistic": (("fixture_key", "team_key", "metric_key"), ("numeric_value", "metric_name", "value_type", "unit", "semantics")),
+    "player_statistic": (("fixture_key", "player_key", "metric_key"), ("numeric_value", "metric_name", "value_type", "unit", "semantics")),
     "standing_snapshot": (("season_key", "as_of_at", "snapshot_kind"), ()),
-    "tactical_assessment": (("team_key", "dimension_key"), ("assessment_value", "method_version", "assessor")),
+    "tactical_assessment": (("team_key", "dimension_key"), ("dimension_description", "assessment_value", "method_version", "assessor")),
     "tactical_profile": (("team_key", "profile_version"), ("profile",)),
     "availability": (("player_key", "event_type"), ("availability_status",)),
 }
@@ -128,6 +128,22 @@ def _validate_perimeter_contract(
     if perimeter == "availability":
         if payload["availability_status"] not in {"confirmed_out", "doubtful", "available", "returned", "unknown"}:
             raise IngestionError(f"items[{index}].payload.availability_status is unsupported")
+
+    if perimeter == "standing_snapshot":
+        rows = payload.get("rows")
+        if not isinstance(rows, list) or not rows:
+            raise IngestionError(f"items[{index}].payload.rows must be a non-empty array")
+        if any(not isinstance(row, Mapping) or not isinstance(row.get("team_key"), str) for row in rows):
+            raise IngestionError(f"items[{index}].payload.rows must contain objects with team_key")
+    if perimeter == "fixture_schedule" and payload.get("kickoff_utc") is not None:
+        if not payload.get("local_kickoff") or not payload.get("timezone_name"):
+            raise IngestionError(f"items[{index}] exact kickoff requires local_kickoff and timezone_name")
+    if perimeter == "result":
+        if payload["home_score"] > 32767 or payload["away_score"] > 32767:
+            raise IngestionError(f"items[{index}] score exceeds the database smallint range")
+    if perimeter in {"team_statistic", "player_statistic"}:
+        if payload["value_type"] not in {"integer", "decimal", "percentage"}:
+            raise IngestionError(f"items[{index}].payload.value_type is unsupported")
 
 
 def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str, Any]:
