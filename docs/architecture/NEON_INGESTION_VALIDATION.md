@@ -9,6 +9,7 @@
 - `002` — canonical football data model (34 tables, 56 foreign keys).
 - `003` — evidence-bound provisional AI ingestion observations.
 - `004` — least-privilege `openfooty_ingest` NOLOGIN group role.
+- `005` — permits automatic source attribution from each evidence URL; no provider approval is required.
 
 All three migration versions are present in `openfooty.schema_migrations`.
 
@@ -19,7 +20,7 @@ Live catalog checks on the development branch returned:
 | Capability | Result |
 |---|---:|
 | `openfooty_ingest` schema USAGE | true |
-| Read registered sources | true |
+| Read source attribution | true |
 | Insert evidence | true |
 | Insert provisional observations | true |
 | Insert canonical fixtures | false |
@@ -36,7 +37,7 @@ Added `src/openfooty/neon_ingestion.py` with:
 - structured natural keys and candidate payloads;
 - HTTPS-only evidence references;
 - timezone-aware observed/retrieved timestamps;
-- source registry lookup (inactive or unregistered sources fail closed);
+- automatic source attribution from the HTTPS evidence URL (no source allowlist or onboarding gate);
 - deterministic SHA-256 payload hashing;
 - advisory transaction locking for concurrent submissions with the same batch ID;
 - same-ID/same-payload replay handling;
@@ -52,7 +53,7 @@ GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipp
 
 ## Data and safety status
 
-- No source registry rows have been seeded.
+- No source attribution rows have been created yet; they will be generated automatically when AI research packets are submitted.
 - No evidence, batches, observations, fixtures or other football data have been inserted.
 - No public API endpoint has been exposed.
 - No runtime login or password has been created.
