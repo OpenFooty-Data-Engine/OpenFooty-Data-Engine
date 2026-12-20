@@ -148,9 +148,21 @@ def validate_submission(raw: object, *, now: datetime | None = None) -> dict[str
             raise IngestionError("evidence.excerpt must be a string of at most 4000 characters")
         method_version = _text(evidence.get("method_version"), "evidence.method_version", 100)
         content_hash = evidence.get("content_sha256")
+        if content_hash is None:
+            # Hash the evidence packet we actually captured; do not claim this is
+            # a cryptographic hash of the entire remote webpage.
+            content_hash = _sha256({
+                "source_url": source_url,
+                "published_at": published_at,
+                "observed_at": observed_at,
+                "retrieved_at": retrieved_at,
+                "excerpt": excerpt,
+                "claim": dict(claim),
+                "method_version": method_version,
+            })
         if not isinstance(content_hash, str) or not SHA256_RE.fullmatch(content_hash):
             raise IngestionError(
-                "evidence.content_sha256 is required and must be 64 lowercase hex characters"
+                "evidence.content_sha256 must be 64 lowercase hex characters when supplied"
             )
         confidence = evidence.get("confidence")
         if confidence is not None and (
