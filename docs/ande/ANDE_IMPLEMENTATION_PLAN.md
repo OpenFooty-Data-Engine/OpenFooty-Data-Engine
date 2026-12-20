@@ -108,9 +108,13 @@ Only if a configured market in Phase 3 declares a player or availability field a
   untouched).
 - Matchday 2: `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD2`
   (10 fixtures, 46 accepted values, 24 explicitly unknown, canonical untouched).
+- Matchdays 3-7: `ANDE-ES-LALIGA-2026-27-MD3` (50 accepted, 20 unknown),
+  `MD4` (47, 23), `MD5` (50, 20), `MD6` (43, 27) and `MD7` (47, 23); all
+  canonical untouched. MD6 includes one scheduled fixture without a result;
+  MD4, MD6 and MD7 each include one fixture without a published kickoff clock.
 - The offline builder is `scripts/build_ande_batch.py`; it reproduces the six
   known MD1 fixture keys six-of-six under one parameterization before minting any
-  new key. MD3-MD7 remain deferred.
+  new key. Matchday 8 onward remains deferred.
 - Venue and kickoff-timezone discovery is a design-only follow-up in
   `docs/ande/ANDE_VENUE_TIMEZONE_PLAN.md`; no network call or allowlist change was
   made.

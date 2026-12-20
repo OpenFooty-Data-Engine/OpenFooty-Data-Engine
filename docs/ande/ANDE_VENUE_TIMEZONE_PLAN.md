@@ -12,13 +12,21 @@ kickoff clock. They are separate evidence tracks and must never be merged.
 The committed snapshot leaves every LaLiga fixture without a venue and without a
 timezone. The current submission records make that explicit:
 
-| Batch | Fixtures | Venue unknown | Timezone unknown |
-| --- | ---: | ---: | ---: |
-| `ANDE-ES-LALIGA-2026-27-MD1` | 6 | 6 | 6 |
-| `ANDE-ES-LALIGA-2026-27-MD1B` | 4 | 4 | 4 |
-| `ANDE-ES-LALIGA-2026-27-MD2` | 10 | 10 | 10 |
+| Batch | Fixtures | Venue unknown | Timezone unknown | Kickoff unknown |
+| --- | ---: | ---: | ---: | ---: |
+| `ANDE-ES-LALIGA-2026-27-MD1` | 6 | 6 | 6 | 0 |
+| `ANDE-ES-LALIGA-2026-27-MD1B` | 4 | 4 | 4 | 0 |
+| `ANDE-ES-LALIGA-2026-27-MD2` | 10 | 10 | 10 | 0 |
+| `ANDE-ES-LALIGA-2026-27-MD3` | 10 | 10 | 10 | 0 |
+| `ANDE-ES-LALIGA-2026-27-MD4` | 10 | 10 | 10 | 1 |
+| `ANDE-ES-LALIGA-2026-27-MD5` | 10 | 10 | 10 | 0 |
+| `ANDE-ES-LALIGA-2026-27-MD6` | 10 | 10 | 10 | 1 |
+| `ANDE-ES-LALIGA-2026-27-MD7` | 10 | 10 | 10 | 1 |
+| **Total** | **70** | **70** | **70** | **3** |
 
-Those blanks are unresolved observations, not zeros and not defaults.
+Those blanks are unresolved observations, not zeros and not defaults. The MD6
+fixture without a result also has no full-time or half-time score; its result
+rows stay blank.
 
 ## Track V — venue
 

@@ -127,7 +127,9 @@ The first example is `data/ande_submissions/ANDE-ES-LALIGA-2026-27-MD1`.
 The offline builder for the next batches is `scripts/build_ande_batch.py`; it
 refuses to mint a fixture key unless the six known MD1 keys reproduce six-of-six.
 MD1B and MD2 records are `ANDE-ES-LALIGA-2026-27-MD1B` and
-`ANDE-ES-LALIGA-2026-27-MD2`. No `promotion-apply` is run for these records.
+`ANDE-ES-LALIGA-2026-27-MD2`. Matchdays 3-7 follow the same layout under
+`ANDE-ES-LALIGA-2026-27-MD3` through `MD7`. No `promotion-apply` is run for
+these records.
 
 ## Research source selection
 
