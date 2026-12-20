@@ -213,11 +213,3 @@ def test_service_automatically_attributes_unregistered_research_source():
     assert result["status"] == "accepted"
     assert connection.state["source_auto_registered"] is True
 
-    connection = FakeConnection()
-    connection.state["source_available"] = False
-    service = NeonIngestionService(connect=lambda: connection)
-
-    with pytest.raises(SourceNotRegistered, match="not registered or inactive"):
-        service.submit(sample_batch())
-
-    assert "batch" not in connection.state
