@@ -607,7 +607,7 @@ BEGIN
                 v_detail := 'AUTO_PROMOTION_NOT_YET_IMPLEMENTED_FOR_PERIMETER';
             END CASE;
 
-        EXCEPTION WHEN unique_violation OR foreign_key_violation OR check_violation OR invalid_text_representation OR datetime_field_overflow THEN
+        EXCEPTION WHEN data_exception OR integrity_constraint_violation THEN
             v_status := 'conflicted';
             v_detail := 'CANONICAL_CONSTRAINT_REJECTED_CANDIDATE';
         END;
