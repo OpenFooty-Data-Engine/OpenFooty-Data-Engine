@@ -48,7 +48,7 @@ Added `src/openfooty/neon_ingestion.py` with:
 
 Added `tests/test_neon_ingestion.py` for valid normalization, URL validation, timestamp validation, future-evidence rejection, perimeter allowlisting, duplicate item keys, deterministic digest, replay idempotency and conflicting batch reuse.
 
-GitHub Actions run `50644052042` verified 2,353 tests and 93 subtests passed; Ruff found one unused test import, which was removed. A subsequent CI run is in progress for the corrected tests and expanded permission/migration work. Do not treat the build as green until that run completes successfully.
+GitHub Actions run `50644518096` completed successfully: **2,358 passed, 2 skipped, 93 subtests passed**; Ruff completed successfully with no lint findings. The source-change gate reported no provider-related changes, so live source collection was not run.
 
 ## Data and safety status
 
