@@ -832,9 +832,10 @@ def build_batch(
         known_keys=known_keys,
         canonical_keys=canonical_keys,
     )
+    expected_index = dict(expected_md1 or EXPECTED_MD1)
     batch_entries = []
     for row in rows:
-        expected_key = EXPECTED_MD1.get((row.kickoff_date, row.home, row.away))
+        expected_key = expected_index.get((row.kickoff_date, row.home, row.away))
         batch_entries.append({
             "kickoff_date": row.kickoff_date,
             "home": row.home,
