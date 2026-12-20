@@ -206,3 +206,21 @@
 - The provider integrations removed from the codebase are permanently retired.
 - Do not reintroduce them, request credentials for them, or cite them in status reports.
 - Treat any remaining references as stale documentation and remove them rather than repairing them.
+
+## ChatGPT direct data interface (2026-12-19)
+
+- Canonical football data remains the versioned CSV store under `data/processed/`.
+  `OPENFOOTY_DATABASE_URL` is operational metadata only; do not treat PostgreSQL
+  as a canonical store without a new ADR.
+- `openfooty chatgpt-data serve|read|missing|submit|reconcile|verify` is the
+  authenticated ChatGPT-facing interface. It uses
+  `OPENFOOTY_CHATGPT_DATA_TOKEN` and never accepts SQL or database credentials.
+- Only `VERIFIED` evidence reaches canonical data. `PROVISIONAL` evidence is
+  stored in `data_evidence` and audit only. Missing evidence rejects the record.
+- Updates require `expected_current`; conflicts never overwrite canonical values.
+- Batch IDs are idempotent. Reusing a batch ID with a different payload is a
+  conflict.
+- `as_of_utc` reads exclude rows retrieved after the cutoff. Do not bypass this
+  for backtests.
+- Contract and deployment details: `docs/CHATGPT_DATA_CONTRACT.md`,
+  `docs/CHATGPT_DATABASE_INTEGRATION.md`, `docs/CHATGPT_DEPLOYMENT_GUIDE.md`.

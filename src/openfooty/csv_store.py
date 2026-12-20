@@ -128,7 +128,9 @@ class CsvStore:
                 for column in columns
             }
             if "record_hash" in columns and not row["record_hash"]:
-                row["record_hash"] = CsvStore.record_hash(row, columns[:-1])
+                row["record_hash"] = CsvStore.record_hash(
+                    row, tuple(column for column in columns if column != "record_hash")
+                )
             key = row.get("record_hash") or CsvStore.record_hash(row, columns)
             unique[key] = row
         output = io.StringIO(newline="")

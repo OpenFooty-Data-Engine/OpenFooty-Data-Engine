@@ -61,13 +61,13 @@ Scale (verified by file counts, excluding `.git`):
 
 - 229 Python source files, 79,485 lines under `src/`.
 - 309 test files.
-- 21 canonical CSV schemas (`SCHEMA_VERSION = "11"`), including the canonical `availability` contract added in Phase 5a and the canonical `players` contract added in Phase 5b.
+- 24 canonical CSV schemas (`SCHEMA_VERSION = "12"`), including the canonical `availability` contract added in Phase 5a and the canonical `players` contract added in Phase 5b.
 - 70 GitHub Actions workflows.
 - 37 configuration files.
 - 20 configured target competitions (`config/target_competitions.toml`).
 - 28 registered evidence sources (`config/evidence_sources.json`).
 
-Canonical datasets (`src/openfooty/schemas.py`): `competitions`, `seasons`, `teams`, `team_aliases`, `fixtures`, `results`, `standings`, `team_performance`, `match_statistics`, `source_observations`, `fixture_field_provenance`, `collection_runs`, `provider_match_observations`, `provider_roster_audits`, `provider_fixture_identity_audits`, `model_feature_fixture_additions`, `model_feature_match_observations`, `completion_candidates`.
+Canonical datasets (`src/openfooty/schemas.py`): `competitions`, `seasons`, `teams`, `team_aliases`, `fixtures`, `results`, `standings`, `team_performance`, `match_statistics`, `source_observations`, `fixture_field_provenance`, `collection_runs`, `provider_match_observations`, `provider_roster_audits`, `provider_fixture_identity_audits`, `model_feature_fixture_additions`, `model_feature_match_observations`, `completion_candidates`, `data_evidence`, `chatgpt_data_batches`, `chatgpt_data_audit`.
 
 ### 3.2 Agents (`OpenFooty-Autonomous-Agents`)
 
