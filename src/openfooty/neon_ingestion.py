@@ -216,6 +216,12 @@ class NeonIngestionService:
         payload_hash = batch["payload_sha256"]
         with self._connect() as connection:
             with connection.cursor() as cursor:
+                # Serialize concurrent submissions sharing a batch UUID, including
+                # the first insert where SELECT FOR UPDATE alone cannot lock a missing row.
+                cursor.execute(
+                    "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                    (batch["batch_id"],),
+                )
                 cursor.execute(
                     """SELECT payload_sha256, status, item_count
                        FROM openfooty.ingestion_batches WHERE batch_id = %s FOR UPDATE""",
