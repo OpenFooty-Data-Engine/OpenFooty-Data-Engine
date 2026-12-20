@@ -75,16 +75,16 @@ Use stable slugs/keys for cross-references. Prefer a source-native ID when it is
 | `team_alias` | `team_key`, `alias` | optional `source_native_id`, `valid_from`, `valid_to` |
 | `venue` | `venue_key` | `name`, optional `city`, `country_code`, `timezone_name`, `capacity` |
 | `player` | `player_key` | `canonical_name`, optional `date_of_birth`, `nationality_code` |
-| `player_team_spell` | `player_key`, `team_key`, `valid_from` | optional `valid_to`, `shirt_number`, `position_label` |
+| `player_team_spell` | `player_key`, `team_key` | `valid_from`, optional `valid_to`, `shirt_number`, `position_label` |
 | `fixture` | `season_key`, `home_team_key`, `away_team_key`, plus `round_label` or source-native fixture ID | optional `stage_key`, `venue_key`, `neutral_venue`, `lifecycle_status` |
-| `fixture_schedule` | `fixture_key`, `observed_at` | `schedule_status`, optional `local_kickoff`, `timezone_name`, `kickoff_utc`, `valid_from`, `valid_to` |
+| `fixture_schedule` | `fixture_key` | `schedule_status`, optional `local_kickoff`, `timezone_name`, `kickoff_utc`, `valid_from`, `valid_to`; observation time comes from `evidence.observed_at` |
 | `result` | `fixture_key`, `result_basis` | `home_score`, `away_score`, `status`, optional `valid_at` |
-| `team_statistic` | `fixture_key`, `team_key`, `metric_key`, `evidence_url` | `numeric_value`, optional `valid_at` |
-| `player_statistic` | `fixture_key`, `player_key`, `metric_key`, `evidence_url` | `numeric_value`, optional `team_key` |
+| `team_statistic` | `fixture_key`, `team_key`, `metric_key` | `numeric_value`, optional `valid_at` |
+| `player_statistic` | `fixture_key`, `player_key`, `metric_key` | `numeric_value`, optional `team_key` |
 | `standing_snapshot` | `season_key`, `as_of_at`, `snapshot_kind` | optional `stage_key`, `ruleset_version` |
-| `tactical_assessment` | `team_key`, `dimension_key`, optional `fixture_key`, `valid_from` | `assessment_value`, optional `confidence`, `method_version`, `assessor`, `valid_to` |
+| `tactical_assessment` | `team_key`, `dimension_key`, optional `fixture_key` | `assessment_value`, optional `confidence`, `method_version`, `assessor`, `valid_to` |
 | `tactical_profile` | `team_key`, optional `season_key`, `profile_version` | `profile`, optional `confidence`, `valid_from`, `valid_to` |
-| `availability` | `player_key`, `event_type`, `valid_from` | `availability_status`, optional `team_key`, `reason`, `expected_return_from`, `expected_return_to`, `valid_to` |
+| `availability` | `player_key`, `event_type` | `availability_status`, optional `team_key`, `reason`, `expected_return_from`, `expected_return_to`, `valid_to` |
 
 These are logical packet keys. They are not permission to infer missing identities. If a cross-reference cannot be resolved uniquely, that item must remain unpromoted and report the missing/ambiguous dependency.
 
