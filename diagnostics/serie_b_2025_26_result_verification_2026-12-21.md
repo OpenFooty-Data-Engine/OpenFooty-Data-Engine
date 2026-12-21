@@ -28,7 +28,7 @@ For each of the 283 matching fixtures:
 - attached the new evidence using `openfooty.resolve_fixture_result_conflict`;
 - did not change any score.
 
-The 283-row evidence ledger is [here](https://github.com/OpenFooty-Data-Engine/OpenFooty-Autonomous-Agents/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_283_results_full_archive_verification.csv).
+The 283-row evidence ledger is [here](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_283_results_full_archive_verification.csv).
 
 ## Final result evidence distribution
 
