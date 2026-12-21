@@ -1,0 +1,957 @@
+{
+  "meta": {
+    "id": "cornerflick:match:brentford-vs-everton-premier-league-2026-11-23",
+    "url": "https://cornerflick.com/football/premier-league/matches/brentford-vs-everton-premier-league-2026-11-23",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:31+00:00",
+    "last_updated_at": "2026-11-26T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:brentford-vs-everton-premier-league-2026-11-23",
+    "slug": "brentford-vs-everton-premier-league-2026-11-23",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-23T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Gtech Community Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Craig Pawson"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Brentford",
+      "slug": "brentford",
+      "code": "BRE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/brentford"
+    },
+    "away": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/everton"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-keane-lewis-potter",
+      "anchor": "e-23-0-goal-keane-lewis-potter",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-goal-keane-lewis-potter",
+      "anchor": "e-25-0-goal-keane-lewis-potter",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-goal-vitaly-janelt",
+      "anchor": "e-67-0-goal-vitaly-janelt",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Vitaly Janelt",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-goal-fabio-carvalho",
+      "anchor": "e-90-0-goal-fabio-carvalho",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Fabio Carvalho",
+      "assist": "Mathias Jensen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-keane-lewis-potter",
+      "anchor": "e-23-0-goal-keane-lewis-potter",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    },
+    {
+      "id": "24-0-yellow_card-vitaliy-mykolenko",
+      "anchor": "e-24-0-yellow-card-vitaliy-mykolenko",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Vitaliy Mykolenko"
+    },
+    {
+      "id": "25-0-goal-keane-lewis-potter",
+      "anchor": "e-25-0-goal-keane-lewis-potter",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "credited_side": "home"
+    },
+    {
+      "id": "39-0-var-james-tarkowski",
+      "anchor": "e-39-0-var-james-tarkowski",
+      "minute": 39,
+      "clock": "39'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "James Tarkowski",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "40-0-red_card-james-tarkowski",
+      "anchor": "e-40-0-red-card-james-tarkowski",
+      "minute": 40,
+      "clock": "40'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "James Tarkowski"
+    },
+    {
+      "id": "45-0-substitution-tyrique-george",
+      "anchor": "e-45-0-substitution-tyrique-george",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Tyrique George",
+      "detail": "On: Jack Grealish"
+    },
+    {
+      "id": "66-0-substitution-dango-ouattara",
+      "anchor": "e-66-0-substitution-dango-ouattara",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Dango Ouattara",
+      "detail": "On: Kevin Schade"
+    },
+    {
+      "id": "67-0-goal-vitaly-janelt",
+      "anchor": "e-67-0-goal-vitaly-janelt",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Vitaly Janelt",
+      "assist": "Jaidon Anthony",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-substitution-kiernan-dewsbury-hall",
+      "anchor": "e-69-0-substitution-kiernan-dewsbury-hall",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Kiernan Dewsbury-Hall",
+      "detail": "On: Hayden Hackney"
+    },
+    {
+      "id": "69-0-substitution-merlin-rohl",
+      "anchor": "e-69-0-substitution-merlin-rohl",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Merlin Röhl",
+      "detail": "On: Michael Keane"
+    },
+    {
+      "id": "69-0-substitution-thierno-barry",
+      "anchor": "e-69-0-substitution-thierno-barry",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Thierno Barry",
+      "detail": "On: Brennan Johnson"
+    },
+    {
+      "id": "74-0-substitution-yehor-yarmoliuk",
+      "anchor": "e-74-0-substitution-yehor-yarmoliuk",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Yehor Yarmoliuk",
+      "detail": "On: Mathias Jensen"
+    },
+    {
+      "id": "74-0-substitution-keane-lewis-potter",
+      "anchor": "e-74-0-substitution-keane-lewis-potter",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Keane Lewis-Potter",
+      "detail": "On: El Hadji Malick Diouf"
+    },
+    {
+      "id": "81-0-substitution-jaidon-anthony",
+      "anchor": "e-81-0-substitution-jaidon-anthony",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Jaidon Anthony",
+      "detail": "On: Fabio Carvalho"
+    },
+    {
+      "id": "82-0-substitution-vitaly-janelt",
+      "anchor": "e-82-0-substitution-vitaly-janelt",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Vitaly Janelt",
+      "detail": "On: Mamadou Sangare"
+    },
+    {
+      "id": "85-0-substitution-james-garner",
+      "anchor": "e-85-0-substitution-james-garner",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "James Garner",
+      "detail": "On: Christian Nørgaard"
+    },
+    {
+      "id": "90-0-goal-fabio-carvalho",
+      "anchor": "e-90-0-goal-fabio-carvalho",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Brentford",
+      "player": "Fabio Carvalho",
+      "assist": "Mathias Jensen",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Brentford",
+      "team_slug": "brentford",
+      "formation": "4-2-3-1",
+      "coach": "Keith Andrews",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "C. Kelleher",
+          "position": "GK",
+          "slug": "c-kelleher"
+        },
+        {
+          "number": 33,
+          "name": "M. Kayode",
+          "position": "DF",
+          "slug": "m-kayode"
+        },
+        {
+          "number": 20,
+          "name": "K. Ajer",
+          "position": "DF",
+          "slug": "kristoffer-ajer"
+        },
+        {
+          "number": 4,
+          "name": "S. van den Berg",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "K. Lewis-Potter",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Y. Yarmolyuk",
+          "position": "MF",
+          "slug": "y-yarmolyuk"
+        },
+        {
+          "number": 27,
+          "name": "V. Janelt",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Ouattara",
+          "position": "MF",
+          "slug": "d-ouattara"
+        },
+        {
+          "number": 24,
+          "name": "M. Damsgaard",
+          "position": "MF",
+          "slug": "m-damsgaard"
+        },
+        {
+          "number": 19,
+          "name": "J. Anthony",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "C. Wilson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 39,
+          "name": "Gustavo Gomes",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Fábio Carvalho",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "M. Sangaré",
+          "position": "MF",
+          "slug": "m-sangare"
+        },
+        {
+          "number": 8,
+          "name": "M. Jensen",
+          "position": "MF",
+          "slug": "m-jensen"
+        },
+        {
+          "number": 7,
+          "name": "K. Schade",
+          "position": "MF",
+          "slug": "k-schade"
+        },
+        {
+          "number": 48,
+          "name": "B. Fredrick",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "E. Diouf",
+          "position": "DF",
+          "slug": "el-hadji-malick-diouf"
+        },
+        {
+          "number": 44,
+          "name": "Jannik Schuster",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "H. Valdimarsson",
+          "position": "GK",
+          "slug": "h-valdimarsson"
+        }
+      ]
+    },
+    "away": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK",
+          "slug": "jordan-pickford"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF",
+          "slug": "j-oaposbrien"
+        },
+        {
+          "number": 6,
+          "name": "J. Tarkowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF",
+          "slug": "jarrad-branthwaite"
+        },
+        {
+          "number": 16,
+          "name": "V. Mykolenko",
+          "position": "DF",
+          "slug": "v-mykolenko"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF",
+          "slug": "h-armstrong"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF",
+          "slug": "james-garner"
+        },
+        {
+          "number": 34,
+          "name": "M. Röhl",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK",
+          "slug": "m-travers"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "C. Nørgaard",
+          "position": "MF",
+          "slug": "c-norgaard"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 72,
+      "away": 28,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 21,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.81,
+      "away": 0.25,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 756,
+      "away": 295,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "K. Lewis-Potter",
+      "number": 23,
+      "position": "DF",
+      "rating": 9.6,
+      "minutes": 74,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "J. Anthony",
+      "number": 19,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 81,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "V. Janelt",
+      "number": 27,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Fábio Carvalho",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 9,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. van den Berg",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Jensen",
+      "slug": "m-jensen",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 16,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Diouf",
+      "slug": "el-hadji-malick-diouf",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ajer",
+      "slug": "kristoffer-ajer",
+      "number": 20,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Yarmolyuk",
+      "slug": "y-yarmolyuk",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sangaré",
+      "slug": "m-sangare",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "M. Damsgaard",
+      "slug": "m-damsgaard",
+      "number": 24,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Schade",
+      "slug": "k-schade",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "C. Kelleher",
+      "slug": "c-kelleher",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kayode",
+      "slug": "m-kayode",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Wilson",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Garner",
+      "slug": "james-garner",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "B. Johnson",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "T. Barry",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ouattara",
+      "slug": "d-ouattara",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "M. Keane",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "J. Grealish",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrique George",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "J. Branthwaite",
+      "slug": "jarrad-branthwaite",
+      "number": 4,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Hackney",
+      "number": 30,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "C. Nørgaard",
+      "slug": "c-norgaard",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "V. Mykolenko",
+      "slug": "v-mykolenko",
+      "number": 16,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Armstrong",
+      "slug": "h-armstrong",
+      "number": 45,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Pickford",
+      "slug": "jordan-pickford",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. O&apos;Brien",
+      "slug": "j-oaposbrien",
+      "number": 15,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Dewsbury-Hall",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "M. Röhl",
+      "number": 34,
+      "position": "MF",
+      "rating": 5.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tarkowski",
+      "number": 6,
+      "position": "DF",
+      "rating": 4.8,
+      "minutes": 40
+    },
+    {
+      "team_side": "home",
+      "name": "Gustavo Gomes",
+      "number": 39,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Fredrick",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jannik Schuster",
+      "number": 44,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Valdimarsson",
+      "slug": "h-valdimarsson",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Alcaraz",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Dibling",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Maitland-Niles",
+      "number": 2,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Travers",
+      "slug": "m-travers",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

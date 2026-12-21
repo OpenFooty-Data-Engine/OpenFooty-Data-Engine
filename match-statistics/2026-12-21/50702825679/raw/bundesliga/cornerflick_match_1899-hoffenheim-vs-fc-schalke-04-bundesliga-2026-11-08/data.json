@@ -1,0 +1,897 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-fc-schalke-04-bundesliga-2026-11-08",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1899-hoffenheim-vs-fc-schalke-04-bundesliga-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:45+00:00",
+    "last_updated_at": "2026-11-11T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1899-hoffenheim-vs-fc-schalke-04-bundesliga-2026-11-08",
+    "slug": "1899-hoffenheim-vs-fc-schalke-04-bundesliga-2026-11-08",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-08T18:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Prezero Arena",
+      "city": "Sinsheim"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Martin Petersen"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "1899 Hoffenheim",
+      "slug": "1899-hoffenheim",
+      "code": "189",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/1899-hoffenheim"
+    },
+    "away": {
+      "name": "FC Schalke 04",
+      "slug": "fc-schalke-04",
+      "code": "FCS",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fc-schalke-04"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-fisnik-asllani",
+      "anchor": "e-10-0-goal-fisnik-asllani",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-tim-lemperle",
+      "anchor": "e-26-0-goal-tim-lemperle",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Tim Lemperle",
+      "assist": "Fisnik Asllani",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-junior-chukwubuike-adamu",
+      "anchor": "e-81-0-goal-junior-chukwubuike-adamu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Junior Chukwubuike Adamu",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-goal-fisnik-asllani",
+      "anchor": "e-10-0-goal-fisnik-asllani",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "credited_side": "home"
+    },
+    {
+      "id": "26-0-goal-tim-lemperle",
+      "anchor": "e-26-0-goal-tim-lemperle",
+      "minute": 26,
+      "clock": "26'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Tim Lemperle",
+      "assist": "Fisnik Asllani",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-substitution-robin-gosens",
+      "anchor": "e-51-0-substitution-robin-gosens",
+      "minute": 51,
+      "clock": "51'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Robin Gosens",
+      "detail": "On: Vitalie Becker"
+    },
+    {
+      "id": "52-0-substitution-loris-karius",
+      "anchor": "e-52-0-substitution-loris-karius",
+      "minute": 52,
+      "clock": "52'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Loris Karius",
+      "detail": "On: Kevin Müller"
+    },
+    {
+      "id": "70-0-substitution-andrej-kramaric",
+      "anchor": "e-70-0-substitution-andrej-kramaric",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Andrej Kramarić",
+      "detail": "On: Adam Hložek"
+    },
+    {
+      "id": "70-0-substitution-satoshi-tanaka",
+      "anchor": "e-70-0-substitution-satoshi-tanaka",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Satoshi Tanaka",
+      "detail": "On: Junior Chukwubuike Adamu"
+    },
+    {
+      "id": "70-0-substitution-mertcan-ayhan",
+      "anchor": "e-70-0-substitution-mertcan-ayhan",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Mertcan Ayhan",
+      "detail": "On: Junior Dina Ebimbe"
+    },
+    {
+      "id": "76-0-yellow_card-hwang-hee-chan",
+      "anchor": "e-76-0-yellow-card-hwang-hee-chan",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Hwang Hee-Chan"
+    },
+    {
+      "id": "77-0-substitution-dejan-ljubicic",
+      "anchor": "e-77-0-substitution-dejan-ljubicic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Dejan Ljubičić",
+      "detail": "On: Edin Džeko"
+    },
+    {
+      "id": "78-0-substitution-mats-rots",
+      "anchor": "e-78-0-substitution-mats-rots",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Mats Rots",
+      "detail": "On: Bernardo Fernandes da Silva Junior"
+    },
+    {
+      "id": "78-0-substitution-fisnik-asllani",
+      "anchor": "e-78-0-substitution-fisnik-asllani",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Fisnik Asllani",
+      "detail": "On: Adam Daghim"
+    },
+    {
+      "id": "81-0-goal-junior-chukwubuike-adamu",
+      "anchor": "e-81-0-goal-junior-chukwubuike-adamu",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "FC Schalke 04",
+      "player": "Junior Chukwubuike Adamu",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-6-substitution-tim-lemperle",
+      "anchor": "e-90-6-substitution-tim-lemperle",
+      "minute": 90,
+      "extra": 6,
+      "clock": "90+6'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1899 Hoffenheim",
+      "player": "Tim Lemperle",
+      "detail": "On: Max Moerstedt"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1899 Hoffenheim",
+      "team_slug": "1899-hoffenheim",
+      "formation": "4-2-2-2",
+      "coach": "C. Ilzer",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "O. Baumann",
+          "position": "GK",
+          "slug": "oliver-baumann"
+        },
+        {
+          "number": 34,
+          "name": "V. Coufal",
+          "position": "DF",
+          "slug": "v-coufal"
+        },
+        {
+          "number": 5,
+          "name": "O. Kabak",
+          "position": "DF",
+          "slug": "ozan-kabak"
+        },
+        {
+          "number": 28,
+          "name": "K. Machida",
+          "position": "DF"
+        },
+        {
+          "number": 39,
+          "name": "M. Rots",
+          "position": "DF",
+          "slug": "m-rots"
+        },
+        {
+          "number": 7,
+          "name": "L. Avdullahu",
+          "position": "MF",
+          "slug": "l-avdullahu"
+        },
+        {
+          "number": 18,
+          "name": "W. Burger",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "A. Kramarić",
+          "position": "MF",
+          "slug": "andrej-kramaric"
+        },
+        {
+          "number": 22,
+          "name": "A. Prass",
+          "position": "MF",
+          "slug": "alexander-prass"
+        },
+        {
+          "number": 19,
+          "name": "T. Lemperle",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "F. Asllani",
+          "position": "FW",
+          "slug": "f-asllani"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "Natnael Abraha",
+          "position": "DF",
+          "slug": "natnael-abraha"
+        },
+        {
+          "number": 13,
+          "name": "Bernardo",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Daghim",
+          "position": "FW",
+          "slug": "a-daghim"
+        },
+        {
+          "number": 46,
+          "name": "J. Fields",
+          "position": "FW",
+          "slug": "j-fields"
+        },
+        {
+          "number": 10,
+          "name": "A. Hložek",
+          "position": "FW",
+          "slug": "a-hlozek"
+        },
+        {
+          "number": 47,
+          "name": "V. Lässig",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Cajetan Benjamin Lenz",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Max Moerstedt",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "L. Philipp",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "FC Schalke 04",
+      "team_slug": "fc-schalke-04",
+      "formation": "5-3-2",
+      "coach": "M. Muslić",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Karius",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "D. Ljubičić",
+          "position": "DF",
+          "slug": "d-ljubicic"
+        },
+        {
+          "number": 43,
+          "name": "M. Ayhan",
+          "position": "DF",
+          "slug": "m-ayhan"
+        },
+        {
+          "number": 25,
+          "name": "N. Katić",
+          "position": "DF",
+          "slug": "nikola-katic"
+        },
+        {
+          "number": 4,
+          "name": "H. Kuruçay",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "R. Gosens",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. El-Faouzi",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "S. Tanaka",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "A. Aouchiche",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "K. Karaman",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Hwang Hee-Chan",
+          "position": "FW",
+          "slug": "hwang-hee-chan"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "L. Vozar",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "F. Porath",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "K. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "B. Lasme",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "E. Gashi",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "E. Džeko",
+          "position": "FW",
+          "slug": "edin-dzeko"
+        },
+        {
+          "number": 29,
+          "name": "J. Dina Ebimbe",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "Vitalie  Becker",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Adamu",
+          "position": "FW",
+          "slug": "j-adamu"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 23,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.94,
+      "away": 2.61,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 6,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 456,
+      "away": 460,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "F. Asllani",
+      "slug": "f-asllani",
+      "number": 11,
+      "position": "FW",
+      "rating": 8.5,
+      "minutes": 78,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Lemperle",
+      "number": 19,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 96,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Machida",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Adamu",
+      "slug": "j-adamu",
+      "number": 20,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 20,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "O. Kabak",
+      "slug": "ozan-kabak",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Avdullahu",
+      "slug": "l-avdullahu",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Baumann",
+      "slug": "oliver-baumann",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hložek",
+      "slug": "a-hlozek",
+      "number": 10,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "W. Burger",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Coufal",
+      "slug": "v-coufal",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rots",
+      "slug": "m-rots",
+      "number": 39,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "A. Prass",
+      "slug": "alexander-prass",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Kuruçay",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Bernardo",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ljubičić",
+      "slug": "d-ljubicic",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "J. Dina Ebimbe",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "A. Daghim",
+      "slug": "a-daghim",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "E. Džeko",
+      "slug": "edin-dzeko",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "R. Gosens",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 51
+    },
+    {
+      "team_side": "away",
+      "name": "Hwang Hee-Chan",
+      "slug": "hwang-hee-chan",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Karaman",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ayhan",
+      "slug": "m-ayhan",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "N. Katić",
+      "slug": "nikola-katic",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kramarić",
+      "slug": "andrej-kramaric",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tanaka",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "A. Aouchiche",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karius",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 52
+    },
+    {
+      "team_side": "away",
+      "name": "K. Müller",
+      "number": 22,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 38
+    },
+    {
+      "team_side": "away",
+      "name": "S. El-Faouzi",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Vitalie  Becker",
+      "number": 33,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 39
+    },
+    {
+      "team_side": "home",
+      "name": "Natnael Abraha",
+      "slug": "natnael-abraha",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fields",
+      "slug": "j-fields",
+      "number": 46,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Lässig",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cajetan Benjamin Lenz",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Max Moerstedt",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Philipp",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Gashi",
+      "number": 40,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Lasme",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Porath",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vozar",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

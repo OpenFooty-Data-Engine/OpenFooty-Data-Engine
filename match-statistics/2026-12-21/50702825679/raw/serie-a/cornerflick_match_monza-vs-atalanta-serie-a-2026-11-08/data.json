@@ -1,0 +1,1002 @@
+{
+  "meta": {
+    "id": "cornerflick:match:monza-vs-atalanta-serie-a-2026-11-08",
+    "url": "https://cornerflick.com/football/serie-a/matches/monza-vs-atalanta-serie-a-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:18:46+00:00",
+    "last_updated_at": "2026-11-11T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:monza-vs-atalanta-serie-a-2026-11-08",
+    "slug": "monza-vs-atalanta-serie-a-2026-11-08",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-08T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stadio Brianteo",
+      "city": "Monza"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Claudio Giuseppe Allegretta"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Monza",
+      "slug": "monza",
+      "code": "MON",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/monza"
+    },
+    "away": {
+      "name": "Atalanta",
+      "slug": "atalanta",
+      "code": "ATA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/atalanta"
+    }
+  },
+  "goals": [
+    {
+      "id": "49-0-goal-nikola-krstovic",
+      "anchor": "e-49-0-goal-nikola-krstovic",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "14-0-yellow_card-eddy-kouadio",
+      "anchor": "e-14-0-yellow-card-eddy-kouadio",
+      "minute": 14,
+      "clock": "14'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Eddy Kouadio"
+    },
+    {
+      "id": "48-0-yellow_card-leonardo-colombo",
+      "anchor": "e-48-0-yellow-card-leonardo-colombo",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Leonardo Colombo"
+    },
+    {
+      "id": "49-0-goal-nikola-krstovic",
+      "anchor": "e-49-0-goal-nikola-krstovic",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-substitution-eddy-kouadio",
+      "anchor": "e-60-0-substitution-eddy-kouadio",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Eddy Kouadio",
+      "detail": "On: Andrea Carboni"
+    },
+    {
+      "id": "61-0-substitution-jay-robinson",
+      "anchor": "e-61-0-substitution-jay-robinson",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Jay Robinson",
+      "detail": "On: Exequiel Zeballos"
+    },
+    {
+      "id": "72-0-substitution-ebenezer-akinsanmiro",
+      "anchor": "e-72-0-substitution-ebenezer-akinsanmiro",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Ebenezer Akinsanmiro",
+      "detail": "On: Dany Mota"
+    },
+    {
+      "id": "72-0-substitution-idrissa-toure",
+      "anchor": "e-72-0-substitution-idrissa-toure",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Idrissa Toure",
+      "detail": "On: Adam Bakoune"
+    },
+    {
+      "id": "75-0-substitution-elif-elmas",
+      "anchor": "e-75-0-substitution-elif-elmas",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Elif  Elmas",
+      "detail": "On: Jonathan Rowe"
+    },
+    {
+      "id": "80-0-substitution-sead-kolasinac",
+      "anchor": "e-80-0-substitution-sead-kolasinac",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Sead Kolašinac",
+      "detail": "On: Relja Obric"
+    },
+    {
+      "id": "80-0-substitution-mathis-mout",
+      "anchor": "e-80-0-substitution-mathis-mout",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Mathis Mout",
+      "detail": "On: Andrea Colpani"
+    },
+    {
+      "id": "83-0-substitution-nikola-krstovic",
+      "anchor": "e-83-0-substitution-nikola-krstovic",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "detail": "On: Franck Kessié"
+    },
+    {
+      "id": "85-0-yellow_card-ederson-jose-dos-santos",
+      "anchor": "e-85-0-yellow-card-ederson-jose-dos-santos",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Éderson José dos Santos"
+    },
+    {
+      "id": "90-2-yellow_card-charles-de-ketelaere",
+      "anchor": "e-90-2-yellow-card-charles-de-ketelaere",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Atalanta",
+      "player": "Charles De Ketelaere"
+    },
+    {
+      "id": "90-2-yellow_card-andrea-carboni",
+      "anchor": "e-90-2-yellow-card-andrea-carboni",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Andrea Carboni"
+    },
+    {
+      "id": "90-3-yellow_card-ivan-juric",
+      "anchor": "e-90-3-yellow-card-ivan-juric",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Ivan Juric"
+    },
+    {
+      "id": "90-3-yellow_card-andrea-colpani",
+      "anchor": "e-90-3-yellow-card-andrea-colpani",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Andrea Colpani"
+    },
+    {
+      "id": "90-4-red_card-ivan-juric",
+      "anchor": "e-90-4-red-card-ivan-juric",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Monza",
+      "player": "Ivan Juric"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Monza",
+      "team_slug": "monza",
+      "formation": "3-5-2",
+      "coach": "I. Juric",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Törnqvist",
+          "position": "GK",
+          "slug": "n-tornqvist"
+        },
+        {
+          "number": 60,
+          "name": "E. Kouadio",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "S. Goglichidze",
+          "position": "DF",
+          "slug": "s-goglichidze"
+        },
+        {
+          "number": 3,
+          "name": "L. Lucchesi",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "I. Touré",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "M. Mout",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Colombo",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "E. Akinsanmiro",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ricardo Mangas",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Gustavo Varela",
+          "position": "FW"
+        },
+        {
+          "number": 46,
+          "name": "Jay Robinson",
+          "position": "FW",
+          "slug": "jay-robinson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "J. Ziółkowski",
+          "position": "DF",
+          "slug": "j-ziolkowski"
+        },
+        {
+          "number": 22,
+          "name": "E. Zeballos",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "A. Bakoune",
+          "position": "DF",
+          "slug": "a-bakoune"
+        },
+        {
+          "number": 20,
+          "name": "D. Thiam",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "V. Antov",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "A. Carboni",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "P. Ciurria",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "A. Colpani",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "P. Cutrone",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "O. Forson",
+          "position": "FW"
+        },
+        {
+          "number": 47,
+          "name": "Dany Mota",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "C. Ngonge",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "M. Ondoa",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "M. Pessina",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "A. Strajnar",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Atalanta",
+      "team_slug": "atalanta",
+      "formation": "4-2-3-1",
+      "coach": "M. Sarri",
+      "starting_xi": [
+        {
+          "number": 29,
+          "name": "M. Carnesecchi",
+          "position": "GK",
+          "slug": "m-carnesecchi"
+        },
+        {
+          "number": 77,
+          "name": "D. Zappacosta",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "G. Scalvini",
+          "position": "DF",
+          "slug": "g-scalvini"
+        },
+        {
+          "number": 23,
+          "name": "S. Kolašinac",
+          "position": "DF",
+          "slug": "sead-kolasinac"
+        },
+        {
+          "number": 47,
+          "name": "L. Bernasconi",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Éderson",
+          "position": "MF",
+          "slug": "ederson-silva"
+        },
+        {
+          "number": 8,
+          "name": "Mario Pasalic",
+          "position": "MF",
+          "slug": "m-pasalic"
+        },
+        {
+          "number": 99,
+          "name": "E. Elmas",
+          "position": "MF",
+          "slug": "e-elmas"
+        },
+        {
+          "number": 17,
+          "name": "C. De Ketelaere",
+          "position": "MF",
+          "slug": "charles-de-ketelaere"
+        },
+        {
+          "number": 59,
+          "name": "N. Zalewski",
+          "position": "MF",
+          "slug": "n-zalewski"
+        },
+        {
+          "number": 90,
+          "name": "N. Krstović",
+          "position": "FW",
+          "slug": "n-krstovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 57,
+          "name": "M. Sportiello",
+          "position": "GK"
+        },
+        {
+          "number": 51,
+          "name": "M. Sonzogni",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "G. Scamacca",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "L. Samardžić",
+          "position": "MF",
+          "slug": "l-samardzic"
+        },
+        {
+          "number": 11,
+          "name": "J. Rowe",
+          "position": "FW"
+        },
+        {
+          "number": 53,
+          "name": "M. Plaia",
+          "position": "DF"
+        },
+        {
+          "number": 40,
+          "name": "R. ObriÄ",
+          "position": "DF",
+          "slug": "r-obria"
+        },
+        {
+          "number": 19,
+          "name": "F. Kessié",
+          "position": "MF",
+          "slug": "f-kessie"
+        },
+        {
+          "number": 41,
+          "name": "J. Idele",
+          "position": "MF",
+          "slug": "j-idele"
+        },
+        {
+          "number": 7,
+          "name": "K. Sulemana",
+          "position": "FW",
+          "slug": "kamaldeen-sulemana"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 22,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.42,
+      "away": 1.33,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 464,
+      "away": 512,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Carnesecchi",
+      "slug": "m-carnesecchi",
+      "number": 29,
+      "position": "GK",
+      "rating": 9.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Krstović",
+      "slug": "n-krstovic",
+      "number": 90,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Törnqvist",
+      "slug": "n-tornqvist",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Scalvini",
+      "slug": "g-scalvini",
+      "number": 42,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lucchesi",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Zappacosta",
+      "number": 77,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mario Pasalic",
+      "slug": "m-pasalic",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Zalewski",
+      "slug": "n-zalewski",
+      "number": 59,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Mout",
+      "number": 80,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "S. Kolašinac",
+      "slug": "sead-kolasinac",
+      "number": 23,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Jay Robinson",
+      "slug": "jay-robinson",
+      "number": 46,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bernasconi",
+      "number": 47,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Elmas",
+      "slug": "e-elmas",
+      "number": 99,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "S. Goglichidze",
+      "slug": "s-goglichidze",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ricardo Mangas",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Kessié",
+      "slug": "f-kessie",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "E. Zeballos",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "L. Colombo",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Éderson",
+      "slug": "ederson-silva",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. ObriÄ",
+      "slug": "r-obria",
+      "number": 40,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "Gustavo Varela",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. De Ketelaere",
+      "slug": "charles-de-ketelaere",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bakoune",
+      "slug": "a-bakoune",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "E. Akinsanmiro",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "I. Touré",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "A. Colpani",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "Dany Mota",
+      "number": 47,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "J. Rowe",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "A. Carboni",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kouadio",
+      "number": 60,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "D. Thiam",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ziółkowski",
+      "slug": "j-ziolkowski",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Antov",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Ciurria",
+      "number": 26,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Cutrone",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Forson",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Ngonge",
+      "number": 16,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ondoa",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pessina",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Strajnar",
+      "number": 43,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Sulemana",
+      "slug": "kamaldeen-sulemana",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Idele",
+      "slug": "j-idele",
+      "number": 41,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Plaia",
+      "number": 53,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Samardžić",
+      "slug": "l-samardzic",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Scamacca",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sonzogni",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sportiello",
+      "number": 57,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

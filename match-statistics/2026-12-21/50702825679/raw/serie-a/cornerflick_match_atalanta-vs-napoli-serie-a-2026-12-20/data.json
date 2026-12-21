@@ -1,0 +1,1040 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atalanta-vs-napoli-serie-a-2026-12-20",
+    "url": "https://cornerflick.com/football/serie-a/matches/atalanta-vs-napoli-serie-a-2026-12-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:36:29+00:00",
+    "last_updated_at": "2026-12-21T00:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atalanta-vs-napoli-serie-a-2026-12-20",
+    "slug": "atalanta-vs-napoli-serie-a-2026-12-20",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-12-20T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "New Balance Arena",
+      "city": "Bergamo"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Maurizio Mariani"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Atalanta",
+      "slug": "atalanta",
+      "code": "ATA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/atalanta"
+    },
+    "away": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-rasmus-hojlund",
+      "anchor": "e-15-0-goal-rasmus-hojlund",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "assist": "Matteo Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-penalty-franck-kessie",
+      "anchor": "e-40-0-penalty-franck-kessie",
+      "minute": 40,
+      "clock": "40'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Franck Kessié",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-scott-mctominay",
+      "anchor": "e-45-1-goal-scott-mctominay",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay",
+      "assist": "Giovanni Di Lorenzo",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-goal-nikola-krstovic",
+      "anchor": "e-65-0-goal-nikola-krstovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "assist": "Nicola Zalewski",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-goal-rasmus-hojlund",
+      "anchor": "e-15-0-goal-rasmus-hojlund",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "assist": "Matteo Politano",
+      "credited_side": "away"
+    },
+    {
+      "id": "40-0-penalty-franck-kessie",
+      "anchor": "e-40-0-penalty-franck-kessie",
+      "minute": 40,
+      "clock": "40'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Franck Kessié",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-scott-mctominay",
+      "anchor": "e-45-1-goal-scott-mctominay",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay",
+      "assist": "Giovanni Di Lorenzo",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-1-var-scott-mctominay",
+      "anchor": "e-45-1-var-scott-mctominay",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "45-0-substitution-giovanni-di-lorenzo",
+      "anchor": "e-45-0-substitution-giovanni-di-lorenzo",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Giovanni Di Lorenzo",
+      "detail": "On: Leonardo Spinazzola"
+    },
+    {
+      "id": "55-0-yellow_card-franck-kessie",
+      "anchor": "e-55-0-yellow-card-franck-kessie",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Franck Kessié"
+    },
+    {
+      "id": "59-0-substitution-franck-kessie",
+      "anchor": "e-59-0-substitution-franck-kessie",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Franck Kessié",
+      "detail": "On: Éderson José dos Santos"
+    },
+    {
+      "id": "59-0-substitution-elif-elmas",
+      "anchor": "e-59-0-substitution-elif-elmas",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Elif  Elmas",
+      "detail": "On: Jonathan Rowe"
+    },
+    {
+      "id": "65-0-goal-nikola-krstovic",
+      "anchor": "e-65-0-goal-nikola-krstovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "assist": "Nicola Zalewski",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-matteo-politano",
+      "anchor": "e-67-0-substitution-matteo-politano",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Matteo Politano",
+      "detail": "On: Alisson Santos"
+    },
+    {
+      "id": "67-0-substitution-billy-gilmour",
+      "anchor": "e-67-0-substitution-billy-gilmour",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Billy Gilmour",
+      "detail": "On: Stanislav Lobotka"
+    },
+    {
+      "id": "67-0-var-nikola-krstovic",
+      "anchor": "e-67-0-var-nikola-krstovic",
+      "minute": 67,
+      "clock": "67'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "71-0-substitution-noa-lang",
+      "anchor": "e-71-0-substitution-noa-lang",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Noa Lang",
+      "detail": "On: Frank Anguissa"
+    },
+    {
+      "id": "72-0-substitution-nicola-zalewski",
+      "anchor": "e-72-0-substitution-nicola-zalewski",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Nicola Zalewski",
+      "detail": "On: Gianluca Gaetano"
+    },
+    {
+      "id": "79-0-substitution-nikola-krstovic",
+      "anchor": "e-79-0-substitution-nikola-krstovic",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Nikola Krstović",
+      "detail": "On: Gianluca Scamacca"
+    },
+    {
+      "id": "79-0-substitution-charles-de-ketelaere",
+      "anchor": "e-79-0-substitution-charles-de-ketelaere",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atalanta",
+      "player": "Charles De Ketelaere",
+      "detail": "On: Sead Kolašinac"
+    },
+    {
+      "id": "87-0-substitution-rasmus-hojlund",
+      "anchor": "e-87-0-substitution-rasmus-hojlund",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "detail": "On: David Neres"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atalanta",
+      "team_slug": "atalanta",
+      "formation": "4-2-3-1",
+      "coach": "M. Sarri",
+      "starting_xi": [
+        {
+          "number": 57,
+          "name": "M. Sportiello",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "R. Bellanova",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "T. Kristensen",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "G. Scalvini",
+          "position": "DF",
+          "slug": "g-scalvini"
+        },
+        {
+          "number": 77,
+          "name": "D. Zappacosta",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "F. Kessié",
+          "position": "MF",
+          "slug": "f-kessie"
+        },
+        {
+          "number": 8,
+          "name": "Mario Pasalic",
+          "position": "MF",
+          "slug": "m-pasalic"
+        },
+        {
+          "number": 99,
+          "name": "E. Elmas",
+          "position": "MF",
+          "slug": "e-elmas"
+        },
+        {
+          "number": 17,
+          "name": "C. De Ketelaere",
+          "position": "MF",
+          "slug": "charles-de-ketelaere"
+        },
+        {
+          "number": 59,
+          "name": "N. Zalewski",
+          "position": "MF",
+          "slug": "n-zalewski"
+        },
+        {
+          "number": 90,
+          "name": "N. Krstović",
+          "position": "FW",
+          "slug": "n-krstovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 50,
+          "name": "P. Pardel",
+          "position": "GK"
+        },
+        {
+          "number": 40,
+          "name": "R. ObriÄ",
+          "position": "DF",
+          "slug": "r-obria"
+        },
+        {
+          "number": 3,
+          "name": "O. Kossounou",
+          "position": "DF",
+          "slug": "o-kossounou"
+        },
+        {
+          "number": 23,
+          "name": "S. Kolašinac",
+          "position": "DF",
+          "slug": "sead-kolasinac"
+        },
+        {
+          "number": 13,
+          "name": "Éderson",
+          "position": "MF",
+          "slug": "ederson-silva"
+        },
+        {
+          "number": 47,
+          "name": "L. Bernasconi",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "L. Samardžić",
+          "position": "MF",
+          "slug": "l-samardzic"
+        },
+        {
+          "number": 70,
+          "name": "G. Gaetano",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Sulemana",
+          "position": "FW",
+          "slug": "kamaldeen-sulemana"
+        },
+        {
+          "number": 11,
+          "name": "J. Rowe",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "G. Scamacca",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Thomas Pompei",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "3-4-2-1",
+      "coach": "M. Allegri",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "V. Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF",
+          "slug": "rafa-marin"
+        },
+        {
+          "number": 5,
+          "name": "B. Badiashile",
+          "position": "DF",
+          "slug": "b-badiashile"
+        },
+        {
+          "number": 17,
+          "name": "M. Olivera",
+          "position": "DF",
+          "slug": "mathias-olivera"
+        },
+        {
+          "number": 22,
+          "name": "G. Di Lorenzo",
+          "position": "MF",
+          "slug": "g-di-lorenzo"
+        },
+        {
+          "number": 6,
+          "name": "B. Gilmour",
+          "position": "MF",
+          "slug": "billy-gilmour"
+        },
+        {
+          "number": 8,
+          "name": "S. McTominay",
+          "position": "MF",
+          "slug": "scott-mctominay"
+        },
+        {
+          "number": 2,
+          "name": "C. Favasuli",
+          "position": "MF",
+          "slug": "c-favasuli"
+        },
+        {
+          "number": 21,
+          "name": "M. Politano",
+          "position": "MF",
+          "slug": "m-politano"
+        },
+        {
+          "number": 70,
+          "name": "N. Lang",
+          "position": "MF",
+          "slug": "noa-lang"
+        },
+        {
+          "number": 19,
+          "name": "R. Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        }
+      ],
+      "bench": [
+        {
+          "number": 27,
+          "name": "Alisson Santos",
+          "position": "FW",
+          "slug": "alisson-santos"
+        },
+        {
+          "number": 7,
+          "name": "David Neres",
+          "position": "FW",
+          "slug": "david-neres"
+        },
+        {
+          "number": 37,
+          "name": "L. Spinazzola",
+          "position": "DF",
+          "slug": "l-spinazzola"
+        },
+        {
+          "number": 68,
+          "name": "S. Lobotka",
+          "position": "MF",
+          "slug": "s-lobotka"
+        },
+        {
+          "number": 99,
+          "name": "A. Zambo Anguissa",
+          "position": "MF",
+          "slug": "a-zambo-anguissa"
+        },
+        {
+          "number": 35,
+          "name": "Luca Marianucci",
+          "position": "DF",
+          "slug": "luca-marianucci"
+        },
+        {
+          "number": 14,
+          "name": "N. Contini",
+          "position": "GK",
+          "slug": "n-contini"
+        },
+        {
+          "number": 12,
+          "name": "Claudio Pugliese",
+          "position": "GK"
+        },
+        {
+          "number": 36,
+          "name": "Milton Agustín Pereyra",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.59,
+      "away": 1.62,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 574,
+      "away": 475,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "S. McTominay",
+      "slug": "scott-mctominay",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Krstović",
+      "slug": "n-krstovic",
+      "number": 90,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Højlund",
+      "slug": "r-hojlund",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Zalewski",
+      "slug": "n-zalewski",
+      "number": 59,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 72,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Pasalic",
+      "slug": "m-pasalic",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Alisson Santos",
+      "slug": "alisson-santos",
+      "number": 27,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 23,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Di Lorenzo",
+      "slug": "g-di-lorenzo",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 46,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Kristensen",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Scalvini",
+      "slug": "g-scalvini",
+      "number": 42,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Badiashile",
+      "slug": "b-badiashile",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rowe",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 31,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sportiello",
+      "number": 57,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Olivera",
+      "slug": "mathias-olivera",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Éderson",
+      "slug": "ederson-silva",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 31,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Kessié",
+      "slug": "f-kessie",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 59,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "David Neres",
+      "slug": "david-neres",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 3,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Politano",
+      "slug": "m-politano",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 67,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Bellanova",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Scamacca",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "S. Lobotka",
+      "slug": "s-lobotka",
+      "number": 68,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 23,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Favasuli",
+      "slug": "c-favasuli",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zappacosta",
+      "number": 77,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. De Ketelaere",
+      "slug": "charles-de-ketelaere",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "N. Lang",
+      "slug": "noa-lang",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "B. Gilmour",
+      "slug": "billy-gilmour",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kolašinac",
+      "slug": "sead-kolasinac",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Spinazzola",
+      "slug": "l-spinazzola",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Rafa Marín",
+      "slug": "rafa-marin",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Gaetano",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 18,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "E. Elmas",
+      "slug": "e-elmas",
+      "number": 99,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "V. Milinković-Savić",
+      "slug": "v-milinkovic-savic",
+      "number": 32,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Zambo Anguissa",
+      "slug": "a-zambo-anguissa",
+      "number": 99,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "K. Sulemana",
+      "slug": "kamaldeen-sulemana",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Samardžić",
+      "slug": "l-samardzic",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bernasconi",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "O. Kossounou",
+      "slug": "o-kossounou",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. ObriÄ",
+      "slug": "r-obria",
+      "number": 40,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "P. Pardel",
+      "number": 50,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Thomas Pompei",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Luca Marianucci",
+      "slug": "luca-marianucci",
+      "number": 35,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Contini",
+      "slug": "n-contini",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Claudio Pugliese",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Milton Agustín Pereyra",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

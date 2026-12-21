@@ -1,0 +1,947 @@
+{
+  "meta": {
+    "id": "cornerflick:match:birmingham-vs-swansea-championship-2026-11-07",
+    "url": "https://cornerflick.com/football/championship/matches/birmingham-vs-swansea-championship-2026-11-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:48:35+00:00",
+    "last_updated_at": "2026-11-10T23:01:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:birmingham-vs-swansea-championship-2026-11-07",
+    "slug": "birmingham-vs-swansea-championship-2026-11-07",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-11-07T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "St. Andrew's Stadium",
+      "city": "Birmingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Anthony Backhouse"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Birmingham",
+      "slug": "birmingham",
+      "code": "BIR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/birmingham"
+    },
+    "away": {
+      "name": "Swansea",
+      "slug": "swansea",
+      "code": "SWA",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/swansea"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-jay-stansfield",
+      "anchor": "e-29-0-goal-jay-stansfield",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "assist": "Max Bird",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-own_goal-christophklarer",
+      "anchor": "e-65-0-own-goal-christophklarer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Christoph·Klarer",
+      "credited_side": "away"
+    },
+    {
+      "id": "87-0-goal-jay-stansfield",
+      "anchor": "e-87-0-goal-jay-stansfield",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-missed_penalty-ross-stewart",
+      "anchor": "e-12-0-missed-penalty-ross-stewart",
+      "minute": 12,
+      "clock": "12'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Ross Stewart"
+    },
+    {
+      "id": "24-0-yellow_card-chris-davies",
+      "anchor": "e-24-0-yellow-card-chris-davies",
+      "minute": 24,
+      "clock": "24'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Chris Davies"
+    },
+    {
+      "id": "26-0-red_card-marko-stamenic",
+      "anchor": "e-26-0-red-card-marko-stamenic",
+      "minute": 26,
+      "clock": "26'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Marko Stamenić"
+    },
+    {
+      "id": "29-0-goal-jay-stansfield",
+      "anchor": "e-29-0-goal-jay-stansfield",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "assist": "Max Bird",
+      "credited_side": "home"
+    },
+    {
+      "id": "42-0-yellow_card-ross-stewart",
+      "anchor": "e-42-0-yellow-card-ross-stewart",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Ross Stewart"
+    },
+    {
+      "id": "45-0-substitution-eom-ji-sung",
+      "anchor": "e-45-0-substitution-eom-ji-sung",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Eom Ji-Sung",
+      "detail": "On: Josh Key"
+    },
+    {
+      "id": "49-0-yellow_card-jay-fulton",
+      "anchor": "e-49-0-yellow-card-jay-fulton",
+      "minute": 49,
+      "clock": "49'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Jay Fulton"
+    },
+    {
+      "id": "54-0-yellow_card-jay-stansfield",
+      "anchor": "e-54-0-yellow-card-jay-stansfield",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield"
+    },
+    {
+      "id": "55-0-yellow_card-ethan-laird",
+      "anchor": "e-55-0-yellow-card-ethan-laird",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Ethan Laird"
+    },
+    {
+      "id": "58-0-substitution-patrick-roberts",
+      "anchor": "e-58-0-substitution-patrick-roberts",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Patrick Roberts",
+      "detail": "On: Carlos Vicente"
+    },
+    {
+      "id": "58-0-substitution-liam-millar",
+      "anchor": "e-58-0-substitution-liam-millar",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Liam Millar",
+      "detail": "On: Demarai Gray"
+    },
+    {
+      "id": "59-0-substitution-ross-stewart",
+      "anchor": "e-59-0-substitution-ross-stewart",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Ross Stewart",
+      "detail": "On: Zan Vipotnik"
+    },
+    {
+      "id": "59-0-substitution-moussa-kounfolo-yeo",
+      "anchor": "e-59-0-substitution-moussa-kounfolo-yeo",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "detail": "On: Elijah Just"
+    },
+    {
+      "id": "65-0-own_goal-christophklarer",
+      "anchor": "e-65-0-own-goal-christophklarer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "own_goal",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Christoph·Klarer",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-substitution-jhon-elmer-solis-romero",
+      "anchor": "e-70-0-substitution-jhon-elmer-solis-romero",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jhon Elmer Solís Romero",
+      "detail": "On: Paik Seung-Ho"
+    },
+    {
+      "id": "70-0-substitution-max-bird",
+      "anchor": "e-70-0-substitution-max-bird",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Max Bird",
+      "detail": "On: Marvin Ducksch"
+    },
+    {
+      "id": "80-0-substitution-ethan-laird",
+      "anchor": "e-80-0-substitution-ethan-laird",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Ethan Laird",
+      "detail": "On: Luis Vasquez"
+    },
+    {
+      "id": "81-0-substitution-jay-fulton",
+      "anchor": "e-81-0-substitution-jay-fulton",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Jay Fulton",
+      "detail": "On: melker widell"
+    },
+    {
+      "id": "86-0-substitution-goncalo-franco",
+      "anchor": "e-86-0-substitution-goncalo-franco",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Swansea",
+      "player": "Goncalo Franco",
+      "detail": "On: Joseph Amankwaah Opoku"
+    },
+    {
+      "id": "87-0-goal-jay-stansfield",
+      "anchor": "e-87-0-goal-jay-stansfield",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Birmingham",
+      "player": "Jay Stansfield",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Birmingham",
+      "team_slug": "birmingham",
+      "formation": "4-2-3-1",
+      "coach": "C. Davies",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "R. Allsop",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "E. Laird",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "P. Neumann",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Klarer",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Cochrane",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "T. Iwata",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Solis",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "P. Roberts",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "J. Stansfield",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "L. Millar",
+          "position": "MF",
+          "slug": "liam-millar"
+        },
+        {
+          "number": 18,
+          "name": "M. Bird",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "M. Ducksch",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Fry",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Gardner-Hickman",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "D. Gray",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Bradley Mayo",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "B. Osayi-Samuel",
+          "position": "DF",
+          "slug": "b-osayi-samuel"
+        },
+        {
+          "number": 8,
+          "name": "Paik Seung-Ho",
+          "position": "MF",
+          "slug": "paik-seung-ho"
+        },
+        {
+          "number": 32,
+          "name": "L. Vázquez",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Carlos Vicente",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Swansea",
+      "team_slug": "swansea",
+      "formation": "4-3-3",
+      "coach": "Vítor Matos",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Vigouroux",
+          "position": "GK",
+          "slug": "l-vigouroux"
+        },
+        {
+          "number": 26,
+          "name": "F. Lissah",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Cabango",
+          "position": "DF",
+          "slug": "b-cabango"
+        },
+        {
+          "number": 3,
+          "name": "J. Seelt",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Tymon",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Gonçalo Franco",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "J. Fulton",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "M. Stamenić",
+          "position": "MF",
+          "slug": "marko-stamenic"
+        },
+        {
+          "number": 49,
+          "name": "M. Yeo",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "R. Stewart",
+          "position": "FW",
+          "slug": "ross-stewart"
+        },
+        {
+          "number": 10,
+          "name": "Eom Ji-Sung",
+          "position": "FW",
+          "slug": "eom-ji-sung"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "A. Fisher",
+          "position": "GK"
+        },
+        {
+          "number": 50,
+          "name": "C. Heywood",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "A. Idah",
+          "position": "FW",
+          "slug": "a-idah"
+        },
+        {
+          "number": 16,
+          "name": "Tom Iorpenda",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Just",
+          "position": "FW",
+          "slug": "elijah-just"
+        },
+        {
+          "number": 2,
+          "name": "J. Key",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Joseph Okopu",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Z. Vipotnik",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "M. Widell",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.06,
+      "away": 1.08,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 474,
+      "away": 331,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Stansfield",
+      "number": 28,
+      "position": "FW",
+      "rating": 8.6,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bird",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 70,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Millar",
+      "slug": "liam-millar",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cochrane",
+      "number": 20,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Vigouroux",
+      "slug": "l-vigouroux",
+      "number": 22,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Neumann",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Gray",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Carlos Vicente",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "M. Yeo",
+      "number": 49,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "E. Laird",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "J. Seelt",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Eom Ji-Sung",
+      "slug": "eom-ji-sung",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "L. Vázquez",
+      "number": 32,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ducksch",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "B. Cabango",
+      "slug": "b-cabango",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Joseph Okopu",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "P. Roberts",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "C. Klarer",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Gonçalo Franco",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "E. Just",
+      "slug": "elijah-just",
+      "number": 8,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "Paik Seung-Ho",
+      "slug": "paik-seung-ho",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "J. Solis",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Vipotnik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "R. Allsop",
+      "number": 21,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Key",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "T. Iwata",
+      "number": 24,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Widell",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "J. Fulton",
+      "number": 4,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "R. Stewart",
+      "slug": "ross-stewart",
+      "number": 31,
+      "position": "FW",
+      "rating": 5.7,
+      "minutes": 59
+    },
+    {
+      "team_side": "away",
+      "name": "F. Lissah",
+      "number": 26,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tymon",
+      "number": 14,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Stamenić",
+      "slug": "marko-stamenic",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.1,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "B. Osayi-Samuel",
+      "slug": "b-osayi-samuel",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Bradley Mayo",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gardner-Hickman",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Fry",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Fisher",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Heywood",
+      "number": 50,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Idah",
+      "slug": "a-idah",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Tom Iorpenda",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

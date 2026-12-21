@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "id": "cornerflick:match:charlton-vs-lincoln-championship-2026-11-24",
+    "url": "https://cornerflick.com/football/championship/matches/charlton-vs-lincoln-championship-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:23+00:00",
+    "last_updated_at": "2026-11-27T23:01:15+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:charlton-vs-lincoln-championship-2026-11-24",
+    "slug": "charlton-vs-lincoln-championship-2026-11-24",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 17",
+    "matchday": 17,
+    "kickoff_at": "2026-11-24T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "The Valley",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Oliver Langford"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Charlton",
+      "slug": "charlton",
+      "code": "CHA",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/charlton"
+    },
+    "away": {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "code": "LIN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lincoln"
+    }
+  },
+  "goals": [
+    {
+      "id": "8-0-goal-joe-rankin-costello",
+      "anchor": "e-8-0-goal-joe-rankin-costello",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Joe Rankin-Costello",
+      "credited_side": "home"
+    },
+    {
+      "id": "13-0-goal-ivan-mesik",
+      "anchor": "e-13-0-goal-ivan-mesik",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Ivan Mesik",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-tyreece-campbell",
+      "anchor": "e-48-0-goal-tyreece-campbell",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-miles-leaburn",
+      "anchor": "e-90-4-goal-miles-leaburn",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Miles Leaburn",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-goal-joe-rankin-costello",
+      "anchor": "e-8-0-goal-joe-rankin-costello",
+      "minute": 8,
+      "clock": "8'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Joe Rankin-Costello",
+      "credited_side": "home"
+    },
+    {
+      "id": "13-0-goal-ivan-mesik",
+      "anchor": "e-13-0-goal-ivan-mesik",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Ivan Mesik",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-yellow_card-ryley-towler",
+      "anchor": "e-22-0-yellow-card-ryley-towler",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ryley Towler"
+    },
+    {
+      "id": "45-0-substitution-ryley-towler",
+      "anchor": "e-45-0-substitution-ryley-towler",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ryley Towler",
+      "detail": "On: Reeco Hackett-Fairchild"
+    },
+    {
+      "id": "45-0-substitution-ivan-varfolomeev",
+      "anchor": "e-45-0-substitution-ivan-varfolomeev",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ivan Varfolomeev",
+      "detail": "On: Tom Bayliss"
+    },
+    {
+      "id": "45-0-substitution-mikkel-ladefoged",
+      "anchor": "e-45-0-substitution-mikkel-ladefoged",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Mikkel Ladefoged",
+      "detail": "On: F. Draper"
+    },
+    {
+      "id": "48-0-goal-tyreece-campbell",
+      "anchor": "e-48-0-goal-tyreece-campbell",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "credited_side": "home"
+    },
+    {
+      "id": "67-0-substitution-ben-house",
+      "anchor": "e-67-0-substitution-ben-house",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Ben House",
+      "detail": "On: Dom Jefferies"
+    },
+    {
+      "id": "75-0-substitution-matt-godden",
+      "anchor": "e-75-0-substitution-matt-godden",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Matt Godden",
+      "detail": "On: Miles Leaburn"
+    },
+    {
+      "id": "82-0-substitution-joe-rankin-costello",
+      "anchor": "e-82-0-substitution-joe-rankin-costello",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Joe Rankin-Costello",
+      "detail": "On: Harvey Knibbs"
+    },
+    {
+      "id": "82-0-substitution-thomas-hamer",
+      "anchor": "e-82-0-substitution-thomas-hamer",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Thomas Hamer",
+      "detail": "On: Callum Elder"
+    },
+    {
+      "id": "84-0-yellow_card-miles-leaburn",
+      "anchor": "e-84-0-yellow-card-miles-leaburn",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Miles Leaburn"
+    },
+    {
+      "id": "85-0-yellow_card-andrei-coubis",
+      "anchor": "e-85-0-yellow-card-andrei-coubis",
+      "minute": 85,
+      "clock": "85'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lincoln",
+      "player": "Andrei Coubiș"
+    },
+    {
+      "id": "89-0-substitution-karlan-grant",
+      "anchor": "e-89-0-substitution-karlan-grant",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Karlan Grant",
+      "detail": "On: Josh Edwards"
+    },
+    {
+      "id": "89-0-substitution-tyreece-campbell",
+      "anchor": "e-89-0-substitution-tyreece-campbell",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Tyreece Campbell",
+      "detail": "On: Millenic Alli"
+    },
+    {
+      "id": "90-4-goal-miles-leaburn",
+      "anchor": "e-90-4-goal-miles-leaburn",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Charlton",
+      "player": "Miles Leaburn",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Charlton",
+      "team_slug": "charlton",
+      "formation": "4-1-4-1",
+      "coach": "N. Jones",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "A. Okonkwo",
+          "position": "GK",
+          "slug": "a-okonkwo"
+        },
+        {
+          "number": 20,
+          "name": "D. McNamara",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Tyler Bindon",
+          "position": "DF",
+          "slug": "tyler-bindon"
+        },
+        {
+          "number": 12,
+          "name": "Billy Dawson Koumetio",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "I. Mesík",
+          "position": "DF",
+          "slug": "i-mesik"
+        },
+        {
+          "number": 6,
+          "name": "C. Coventry",
+          "position": "MF",
+          "slug": "c-coventry"
+        },
+        {
+          "number": 9,
+          "name": "K. Ahearne-Grant",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "S. Carey",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "J. Rankin-Costello",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Campbell",
+          "position": "MF",
+          "slug": "t-campbell"
+        },
+        {
+          "number": 24,
+          "name": "M. Godden",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "M. Alli",
+          "position": "FW",
+          "slug": "m-alli"
+        },
+        {
+          "number": 17,
+          "name": "A. Bell",
+          "position": "DF",
+          "slug": "a-bell"
+        },
+        {
+          "number": 21,
+          "name": "T. Brooks",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "J. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Jones",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "C. Kelman",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "H. Knibbs",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Leaburn",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "O. Skipp",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lincoln",
+      "team_slug": "lincoln",
+      "formation": "4-2-3-1",
+      "coach": "T. Shaw",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "G. Wickens",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "A. Coubiș",
+          "position": "DF",
+          "slug": "a-coubis"
+        },
+        {
+          "number": 25,
+          "name": "D. Elerewe",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "R. Towler",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "T. Hamer",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "D. Oyegoke",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "I. Varfolomeev",
+          "position": "MF",
+          "slug": "i-varfolomeev"
+        },
+        {
+          "number": 11,
+          "name": "M. Ladefoged",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. House",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Reach",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "R. Street",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "S. Bradley",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "F. Draper",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "C. Elder",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "J. Gauci",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "R. Hackett",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "D. Jefferies",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Y. Konak",
+          "position": "MF",
+          "slug": "y-konak"
+        },
+        {
+          "number": 27,
+          "name": "C. Ogbene",
+          "position": "FW",
+          "slug": "c-ogbene"
+        },
+        {
+          "number": 8,
+          "name": "T. Bayliss",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 66,
+      "away": 34,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 33,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 12,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.57,
+      "away": 0.27,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 486,
+      "away": 259,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "T. Campbell",
+      "slug": "t-campbell",
+      "number": 7,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 89,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rankin-Costello",
+      "number": 26,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 82,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "I. Mesík",
+      "slug": "i-mesik",
+      "number": 18,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Billy Dawson Koumetio",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Tyler Bindon",
+      "slug": "tyler-bindon",
+      "number": 44,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Leaburn",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 15,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Ahearne-Grant",
+      "number": 9,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "C. Coventry",
+      "slug": "c-coventry",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Knibbs",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "J. Edwards",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Carey",
+      "number": 14,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. McNamara",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Godden",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "G. Wickens",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Alli",
+      "slug": "m-alli",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Okonkwo",
+      "slug": "a-okonkwo",
+      "number": 13,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Draper",
+      "number": 34,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ladefoged",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bayliss",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "R. Street",
+      "number": 17,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Varfolomeev",
+      "slug": "i-varfolomeev",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hackett",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "D. Jefferies",
+      "number": 16,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "A. Reach",
+      "number": 3,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Elder",
+      "number": 20,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "T. Hamer",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "D. Oyegoke",
+      "number": 33,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. House",
+      "number": 18,
+      "position": "MF",
+      "rating": 5.5,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "D. Elerewe",
+      "number": 25,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Towler",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Coubiș",
+      "slug": "a-coubis",
+      "number": 4,
+      "position": "DF",
+      "rating": 4.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Skipp",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Kelman",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Jones",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Brooks",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bell",
+      "slug": "a-bell",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bradley",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gauci",
+      "number": 46,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Konak",
+      "slug": "y-konak",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ogbene",
+      "slug": "c-ogbene",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

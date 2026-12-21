@@ -1,0 +1,948 @@
+{
+  "meta": {
+    "id": "cornerflick:match:burnley-vs-blackburn-championship-2026-11-22",
+    "url": "https://cornerflick.com/football/championship/matches/burnley-vs-blackburn-championship-2026-11-22",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:53+00:00",
+    "last_updated_at": "2026-11-25T23:01:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:burnley-vs-blackburn-championship-2026-11-22",
+    "slug": "burnley-vs-blackburn-championship-2026-11-22",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-11-22T12:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Turf Moor",
+      "city": "Burnley"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Lewis Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Burnley",
+      "slug": "burnley",
+      "code": "BUR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/burnley"
+    },
+    "away": {
+      "name": "Blackburn",
+      "slug": "blackburn",
+      "code": "BLA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/blackburn"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-largie-ramazani",
+      "anchor": "e-27-0-goal-largie-ramazani",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Kyle Walker",
+      "credited_side": "home"
+    },
+    {
+      "id": "31-0-goal-andri-gudjohnsen",
+      "anchor": "e-31-0-goal-andri-gudjohnsen",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "Sean McLoughlin",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-goal-jaydon-banel",
+      "anchor": "e-51-0-goal-jaydon-banel",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jaydon Banel",
+      "assist": "Igor Júlio",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-penalty-todd-cantwell",
+      "anchor": "e-74-0-penalty-todd-cantwell",
+      "minute": 74,
+      "clock": "74'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "8-0-substitution-tom-atcheson",
+      "anchor": "e-8-0-substitution-tom-atcheson",
+      "minute": 8,
+      "clock": "8'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Tom Atcheson",
+      "detail": "On: Jayden Fevrier"
+    },
+    {
+      "id": "27-0-goal-largie-ramazani",
+      "anchor": "e-27-0-goal-largie-ramazani",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Largie Ramazani",
+      "assist": "Kyle Walker",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-yellow_card-kyle-walker",
+      "anchor": "e-30-0-yellow-card-kyle-walker",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Kyle Walker"
+    },
+    {
+      "id": "31-0-goal-andri-gudjohnsen",
+      "anchor": "e-31-0-goal-andri-gudjohnsen",
+      "minute": 31,
+      "clock": "31'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Andri Guðjohnsen",
+      "assist": "Sean McLoughlin",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-3-yellow_card-oliver-sonne",
+      "anchor": "e-45-3-yellow-card-oliver-sonne",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Oliver Sonne"
+    },
+    {
+      "id": "51-0-goal-jaydon-banel",
+      "anchor": "e-51-0-goal-jaydon-banel",
+      "minute": 51,
+      "clock": "51'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jaydon Banel",
+      "assist": "Igor Júlio",
+      "credited_side": "home"
+    },
+    {
+      "id": "57-0-yellow_card-josh-laurent",
+      "anchor": "e-57-0-yellow-card-josh-laurent",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Josh Laurent"
+    },
+    {
+      "id": "60-0-yellow_card-sean-mcloughlin",
+      "anchor": "e-60-0-yellow-card-sean-mcloughlin",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Sean McLoughlin"
+    },
+    {
+      "id": "66-0-substitution-jaydon-banel",
+      "anchor": "e-66-0-substitution-jaydon-banel",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Jaydon Banel",
+      "detail": "On: Marcus Edwards"
+    },
+    {
+      "id": "68-0-yellow_card-gady-beyuku",
+      "anchor": "e-68-0-yellow-card-gady-beyuku",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Gady Beyuku"
+    },
+    {
+      "id": "70-0-substitution-jayden-fevrier",
+      "anchor": "e-70-0-substitution-jayden-fevrier",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Jayden Fevrier",
+      "detail": "On: Ryoya Morishita"
+    },
+    {
+      "id": "74-0-penalty-todd-cantwell",
+      "anchor": "e-74-0-penalty-todd-cantwell",
+      "minute": 74,
+      "clock": "74'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-substitution-zeki-amdouni",
+      "anchor": "e-77-0-substitution-zeki-amdouni",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Zeki Amdouni",
+      "detail": "On: Jamie Vardy"
+    },
+    {
+      "id": "77-0-substitution-igor-julio",
+      "anchor": "e-77-0-substitution-igor-julio",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Igor Júlio",
+      "detail": "On: Hjalmar Ekdal"
+    },
+    {
+      "id": "78-0-substitution-reo-hatate",
+      "anchor": "e-78-0-substitution-reo-hatate",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Reo Hatate",
+      "detail": "On: Aaron Ramsey"
+    },
+    {
+      "id": "79-0-yellow_card-josh-cullen",
+      "anchor": "e-79-0-yellow-card-josh-cullen",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Burnley",
+      "player": "Josh Cullen"
+    },
+    {
+      "id": "83-0-yellow_card-hayden-carter",
+      "anchor": "e-83-0-yellow-card-hayden-carter",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Hayden Carter"
+    },
+    {
+      "id": "85-0-substitution-oladapo-afolayan",
+      "anchor": "e-85-0-substitution-oladapo-afolayan",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Oladapo Afolayan",
+      "detail": "On: Yuki Ohashi"
+    },
+    {
+      "id": "90-4-substitution-todd-cantwell",
+      "anchor": "e-90-4-substitution-todd-cantwell",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Blackburn",
+      "player": "Todd Cantwell",
+      "detail": "On: Augustus Kargbo"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Burnley",
+      "team_slug": "burnley",
+      "formation": "4-2-3-1",
+      "coach": "F. Celestini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Weiß",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "K. Walker",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Max Alleyne",
+          "position": "DF",
+          "slug": "max-alleyne"
+        },
+        {
+          "number": 44,
+          "name": "Igor",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "O. Sonne",
+          "position": "DF",
+          "slug": "o-sonne"
+        },
+        {
+          "number": 5,
+          "name": "R. Hatate",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "J. Cullen",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "J. Banel",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "J. Laurent",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "L. Ramazani",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Z. Amdouni",
+          "position": "FW",
+          "slug": "zeki-amdouni"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "J. Vardy",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "A. Ramsey",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "U. Raghouber",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "A. Hountondji",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "H. Ekdal",
+          "position": "DF",
+          "slug": "hjalmar-ekdal"
+        },
+        {
+          "number": 10,
+          "name": "M. Edwards",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "G. Coudert",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "A. Ahmedhodžić",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Delfim Betuela Luwawu",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Blackburn",
+      "team_slug": "blackburn",
+      "formation": "3-4-2-1",
+      "coach": "D. Johnson",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Pears",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "Tom Atcheson",
+          "position": "DF",
+          "slug": "tom-atcheson"
+        },
+        {
+          "number": 17,
+          "name": "H. Carter",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "S. McLoughlin",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "Gady Beyuku",
+          "position": "MF"
+        },
+        {
+          "number": 31,
+          "name": "Kristi Montgomery",
+          "position": "MF",
+          "slug": "kristi-montgomery"
+        },
+        {
+          "number": 24,
+          "name": "M. Baradji",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "H. Pickering",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "T. Cantwell",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "O. Afolayan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Guðjohnsen",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 4,
+          "name": "Yuri Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Y. Ohashi",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "R. Morishita",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "M. Litherland",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "A. Kargbo",
+          "position": "FW"
+        },
+        {
+          "number": 37,
+          "name": "Felix Goddard",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "J. Garrett",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Fevrier",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "D. De Neve",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.93,
+      "away": 1.75,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 457,
+      "away": 351,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "A. Guðjohnsen",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Banel",
+      "number": 34,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 66,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ramazani",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Igor",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 77,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Cantwell",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 94,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Walker",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vardy",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "Kristi Montgomery",
+      "slug": "kristi-montgomery",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ohashi",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Amdouni",
+      "slug": "zeki-amdouni",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "M. Edwards",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "J. Fevrier",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "M. Baradji",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Afolayan",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Max Alleyne",
+      "slug": "max-alleyne",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Pickering",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. McLoughlin",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Weiß",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Cullen",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Carter",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Gady Beyuku",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sonne",
+      "slug": "o-sonne",
+      "number": 22,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Laurent",
+      "number": 29,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Ekdal",
+      "slug": "hjalmar-ekdal",
+      "number": 18,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pears",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Morishita",
+      "number": 25,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hatate",
+      "number": 5,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "Tom Atcheson",
+      "slug": "tom-atcheson",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ramsey",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "U. Raghouber",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Hountondji",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Coudert",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ahmedhodžić",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Delfim Betuela Luwawu",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Yuri Ribeiro",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Litherland",
+      "number": 40,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kargbo",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Felix Goddard",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Garrett",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. De Neve",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

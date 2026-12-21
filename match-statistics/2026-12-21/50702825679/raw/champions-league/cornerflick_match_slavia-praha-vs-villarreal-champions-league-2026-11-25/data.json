@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "id": "cornerflick:match:slavia-praha-vs-villarreal-champions-league-2026-11-25",
+    "url": "https://cornerflick.com/football/champions-league/matches/slavia-praha-vs-villarreal-champions-league-2026-11-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:14+00:00",
+    "last_updated_at": "2026-11-28T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:slavia-praha-vs-villarreal-champions-league-2026-11-25",
+    "slug": "slavia-praha-vs-villarreal-champions-league-2026-11-25",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-25T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Sinobo Stadium",
+      "city": "Prague"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Rade Obrenovic"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Slavia Praha",
+      "slug": "slavia-praha",
+      "code": "SLA",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/slavia-praha"
+    },
+    "away": {
+      "name": "Villarreal",
+      "slug": "villarreal",
+      "code": "VIL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/villarreal"
+    }
+  },
+  "goals": [
+    {
+      "id": "62-0-goal-tajon-buchanan",
+      "anchor": "e-62-0-goal-tajon-buchanan",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "assist": "Ayoze Pérez",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-yellow_card-michal-sadilek",
+      "anchor": "e-4-0-yellow-card-michal-sadilek",
+      "minute": 4,
+      "clock": "4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Michal Sadílek"
+    },
+    {
+      "id": "12-0-yellow_card-sergi-cardona-bermudez",
+      "anchor": "e-12-0-yellow-card-sergi-cardona-bermudez",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez"
+    },
+    {
+      "id": "29-0-yellow_card-ange-nguessan",
+      "anchor": "e-29-0-yellow-card-ange-nguessan",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Ange N'Guessan"
+    },
+    {
+      "id": "45-1-var-renato-veiga",
+      "anchor": "e-45-1-var-renato-veiga",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Renato Veiga",
+      "detail": "Red card cancelled"
+    },
+    {
+      "id": "45-2-yellow_card-renato-veiga",
+      "anchor": "e-45-2-yellow-card-renato-veiga",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Renato Veiga"
+    },
+    {
+      "id": "59-0-substitution-alberto-moleiro",
+      "anchor": "e-59-0-substitution-alberto-moleiro",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Alberto Moleiro",
+      "detail": "On: Santi Comesaña"
+    },
+    {
+      "id": "62-0-goal-tajon-buchanan",
+      "anchor": "e-62-0-goal-tajon-buchanan",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan",
+      "assist": "Ayoze Pérez",
+      "credited_side": "away"
+    },
+    {
+      "id": "66-0-substitution-tomas-vlcek",
+      "anchor": "e-66-0-substitution-tomas-vlcek",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Tomáš Vlček",
+      "detail": "On: Oskar Kubiak"
+    },
+    {
+      "id": "66-0-substitution-ange-nguessan",
+      "anchor": "e-66-0-substitution-ange-nguessan",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Ange N'Guessan",
+      "detail": "On: Pavel Kacor"
+    },
+    {
+      "id": "75-0-substitution-ayoze-perez",
+      "anchor": "e-75-0-substitution-ayoze-perez",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Ayoze Pérez",
+      "detail": "On: Georges Mikautadze"
+    },
+    {
+      "id": "75-0-substitution-carlos-macia",
+      "anchor": "e-75-0-substitution-carlos-macia",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Carlos Macià",
+      "detail": "On: Alex Freeman"
+    },
+    {
+      "id": "82-0-var-wiktor-nowak",
+      "anchor": "e-82-0-var-wiktor-nowak",
+      "minute": 82,
+      "clock": "82'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Wiktor Nowak",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "83-0-substitution-emmanuel-ayaosi",
+      "anchor": "e-83-0-substitution-emmanuel-ayaosi",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slavia Praha",
+      "player": "Emmanuel Ayaosi",
+      "detail": "On: Ivan Schranz"
+    },
+    {
+      "id": "90-1-substitution-sergi-cardona-bermudez",
+      "anchor": "e-90-1-substitution-sergi-cardona-bermudez",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Sergi Cardona Bermúdez",
+      "detail": "On: Carlos Romero"
+    },
+    {
+      "id": "90-3-yellow_card-tajon-buchanan",
+      "anchor": "e-90-3-yellow-card-tajon-buchanan",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Tajon Buchanan"
+    },
+    {
+      "id": "90-4-yellow_card-carlos-romero",
+      "anchor": "e-90-4-yellow-card-carlos-romero",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Villarreal",
+      "player": "Carlos Romero"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Slavia Praha",
+      "team_slug": "slavia-praha",
+      "formation": "4-4-2",
+      "coach": "J. Trpišovský",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "J. Markovič",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "T. Vlček",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "T. Holeš",
+          "position": "DF",
+          "slug": "t-holes"
+        },
+        {
+          "number": 4,
+          "name": "D. Zima",
+          "position": "DF",
+          "slug": "d-zima"
+        },
+        {
+          "number": 6,
+          "name": "A. N&apos;Guessan",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. E. Suleiman",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "W. Nowak",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "M. Sadílek",
+          "position": "MF",
+          "slug": "m-sadilek"
+        },
+        {
+          "number": 39,
+          "name": "D. Jurásek",
+          "position": "MF",
+          "slug": "d-jurasek"
+        },
+        {
+          "number": 13,
+          "name": "M. Chytil",
+          "position": "FW",
+          "slug": "m-chytil"
+        },
+        {
+          "number": 20,
+          "name": "E. Ayaosi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 47,
+          "name": "D. Barcot",
+          "position": "DF",
+          "slug": "d-barcot"
+        },
+        {
+          "number": 29,
+          "name": "N. Domchak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "S. Isife",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Pavel Kacor",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "J. Kolísek",
+          "position": "DF",
+          "slug": "j-kolisek"
+        },
+        {
+          "number": 42,
+          "name": "M. Konečný",
+          "position": "DF",
+          "slug": "m-konecny"
+        },
+        {
+          "number": 53,
+          "name": "Matěj Kotrba",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "Eliáš Piták",
+          "position": "DF",
+          "slug": "elias-pitak"
+        },
+        {
+          "number": 40,
+          "name": "Adam Rezek",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "I. Schranz",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "O. Kubiak",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Villarreal",
+      "team_slug": "villarreal",
+      "formation": "4-4-2",
+      "coach": "Iñigo Pérez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Luíz Júnior",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "S. Mouriño",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Logan Costa",
+          "position": "DF",
+          "slug": "logan-costa"
+        },
+        {
+          "number": 12,
+          "name": "Renato Veiga",
+          "position": "DF",
+          "slug": "renato-veiga"
+        },
+        {
+          "number": 23,
+          "name": "Sergi Cardona",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "T. Buchanan",
+          "position": "MF",
+          "slug": "tajon-buchanan"
+        },
+        {
+          "number": 16,
+          "name": "C. Macia",
+          "position": "MF",
+          "slug": "c-macia"
+        },
+        {
+          "number": 18,
+          "name": "P. Gueye",
+          "position": "MF",
+          "slug": "pape-gueye"
+        },
+        {
+          "number": 10,
+          "name": "Alberto Moleiro",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Ayoze Pérez",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "T. Oluwaseyi",
+          "position": "FW",
+          "slug": "tani-oluwaseyi"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "Santi Comesaña",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "C. Tidiane Thiam",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Carlos Romero",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "N. Pépé",
+          "position": "FW",
+          "slug": "n-pepe"
+        },
+        {
+          "number": 6,
+          "name": "Pau Navarro",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "G. Mikautadze",
+          "position": "FW",
+          "slug": "g-mikautadze"
+        },
+        {
+          "number": 25,
+          "name": "P. Gulácsi",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Rubén Gómez",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "A. Freeman",
+          "position": "DF",
+          "slug": "alex-freeman"
+        },
+        {
+          "number": 27,
+          "name": "N. El Jmili",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "César Bonafé",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Joselillo Gaitán",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.24,
+      "away": 0.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 13,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 401,
+      "away": 408,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "T. Buchanan",
+      "slug": "tajon-buchanan",
+      "number": 17,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Logan Costa",
+      "slug": "logan-costa",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Markovič",
+      "number": 35,
+      "position": "GK",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Renato Veiga",
+      "slug": "renato-veiga",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Ayoze Pérez",
+      "number": 22,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 75,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Freeman",
+      "slug": "alex-freeman",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Pavel Kacor",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "C. Macia",
+      "slug": "c-macia",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mouriño",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Santi Comesaña",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "Sergi Cardona",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 91
+    },
+    {
+      "team_side": "home",
+      "name": "D. Jurásek",
+      "slug": "d-jurasek",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. N&apos;Guessan",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "T. Holeš",
+      "slug": "t-holes",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zima",
+      "slug": "d-zima",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Gueye",
+      "slug": "pape-gueye",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Luíz Júnior",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Nowak",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Kubiak",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "G. Mikautadze",
+      "slug": "g-mikautadze",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "T. Oluwaseyi",
+      "slug": "tani-oluwaseyi",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Schranz",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "Alberto Moleiro",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "M. Chytil",
+      "slug": "m-chytil",
+      "number": 13,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ayaosi",
+      "number": 20,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sadílek",
+      "slug": "m-sadilek",
+      "number": 23,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Vlček",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "M. E. Suleiman",
+      "number": 15,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Barcot",
+      "slug": "d-barcot",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Domchak",
+      "number": 29,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Isife",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kolísek",
+      "slug": "j-kolisek",
+      "number": 45,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Konečný",
+      "slug": "m-konecny",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Matěj Kotrba",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Eliáš Piták",
+      "slug": "elias-pitak",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Adam Rezek",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. El Jmili",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Rubén Gómez",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "P. Gulácsi",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Pau Navarro",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Pépé",
+      "slug": "n-pepe",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Carlos Romero",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Tidiane Thiam",
+      "number": 30,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "César Bonafé",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Joselillo Gaitán",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

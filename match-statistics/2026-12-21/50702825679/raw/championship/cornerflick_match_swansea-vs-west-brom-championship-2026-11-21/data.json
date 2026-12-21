@@ -1,0 +1,970 @@
+{
+  "meta": {
+    "id": "cornerflick:match:swansea-vs-west-brom-championship-2026-11-21",
+    "url": "https://cornerflick.com/football/championship/matches/swansea-vs-west-brom-championship-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:19+00:00",
+    "last_updated_at": "2026-11-24T23:01:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:swansea-vs-west-brom-championship-2026-11-21",
+    "slug": "swansea-vs-west-brom-championship-2026-11-21",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-11-21T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Swansea.com Stadium",
+      "city": "Swansea"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Thomas Kirk"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Swansea",
+      "slug": "swansea",
+      "code": "SWA",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/swansea"
+    },
+    "away": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-isaac-price",
+      "anchor": "e-7-0-goal-isaac-price",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price",
+      "assist": "Kareem Tunde",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-goal-moussa-kounfolo-yeo",
+      "anchor": "e-16-0-goal-moussa-kounfolo-yeo",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "assist": "Josh Tymon",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-rabby-nzingoula",
+      "anchor": "e-38-0-goal-rabby-nzingoula",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-4-goal-elijah-just",
+      "anchor": "e-45-4-goal-elijah-just",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Elijah Just",
+      "assist": "Eom Ji-Sung",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-isaac-price",
+      "anchor": "e-7-0-goal-isaac-price",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price",
+      "assist": "Kareem Tunde",
+      "credited_side": "away"
+    },
+    {
+      "id": "16-0-goal-moussa-kounfolo-yeo",
+      "anchor": "e-16-0-goal-moussa-kounfolo-yeo",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "assist": "Josh Tymon",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-goal-rabby-nzingoula",
+      "anchor": "e-38-0-goal-rabby-nzingoula",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-yellow_card-josh-tymon",
+      "anchor": "e-45-0-yellow-card-josh-tymon",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Josh Tymon"
+    },
+    {
+      "id": "45-2-missed_penalty-isaac-price",
+      "anchor": "e-45-2-missed-penalty-isaac-price",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price"
+    },
+    {
+      "id": "45-4-goal-elijah-just",
+      "anchor": "e-45-4-goal-elijah-just",
+      "minute": 45,
+      "extra": 4,
+      "clock": "45+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Elijah Just",
+      "assist": "Eom Ji-Sung",
+      "credited_side": "home"
+    },
+    {
+      "id": "47-0-yellow_card-brayann-pereira",
+      "anchor": "e-47-0-yellow-card-brayann-pereira",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Brayann Pereira"
+    },
+    {
+      "id": "54-0-substitution-moussa-kounfolo-yeo",
+      "anchor": "e-54-0-substitution-moussa-kounfolo-yeo",
+      "minute": 54,
+      "clock": "54'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Moussa Kounfolo Yeo",
+      "detail": "On: Joseph Amankwaah Opoku"
+    },
+    {
+      "id": "56-0-yellow_card-ben-cabango",
+      "anchor": "e-56-0-yellow-card-ben-cabango",
+      "minute": 56,
+      "clock": "56'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Ben Cabango"
+    },
+    {
+      "id": "61-0-yellow_card-chris-mepham",
+      "anchor": "e-61-0-yellow-card-chris-mepham",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Chris Mepham"
+    },
+    {
+      "id": "63-0-yellow_card-joseph-amankwaah-opoku",
+      "anchor": "e-63-0-yellow-card-joseph-amankwaah-opoku",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Joseph Amankwaah Opoku"
+    },
+    {
+      "id": "63-0-substitution-eom-ji-sung",
+      "anchor": "e-63-0-substitution-eom-ji-sung",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Eom Ji-Sung",
+      "detail": "On: Stephen Eustáquio"
+    },
+    {
+      "id": "63-0-substitution-adam-idah",
+      "anchor": "e-63-0-substitution-adam-idah",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Adam Idah",
+      "detail": "On: Zan Vipotnik"
+    },
+    {
+      "id": "67-0-yellow_card-rabby-nzingoula",
+      "anchor": "e-67-0-yellow-card-rabby-nzingoula",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Rabby Nzingoula"
+    },
+    {
+      "id": "69-0-yellow_card-stephen-eustaquio",
+      "anchor": "e-69-0-yellow-card-stephen-eustaquio",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Stephen Eustáquio"
+    },
+    {
+      "id": "73-0-yellow_card-filip-lissah",
+      "anchor": "e-73-0-yellow-card-filip-lissah",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Filip Lissah"
+    },
+    {
+      "id": "74-0-substitution-j-morgan",
+      "anchor": "e-74-0-substitution-j-morgan",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "detail": "On: Aune Heggebo"
+    },
+    {
+      "id": "75-0-substitution-kareem-tunde",
+      "anchor": "e-75-0-substitution-kareem-tunde",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Kareem Tunde",
+      "detail": "On: Harry Whitwell"
+    },
+    {
+      "id": "78-0-substitution-isaac-price",
+      "anchor": "e-78-0-substitution-isaac-price",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "West Brom",
+      "player": "Isaac Price",
+      "detail": "On: Tammer Bany Odeh"
+    },
+    {
+      "id": "83-0-substitution-filip-lissah",
+      "anchor": "e-83-0-substitution-filip-lissah",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Swansea",
+      "player": "Filip Lissah",
+      "detail": "On: Josh Key"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Swansea",
+      "team_slug": "swansea",
+      "formation": "4-3-3",
+      "coach": "Ashley Williams",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Vigouroux",
+          "position": "GK",
+          "slug": "l-vigouroux"
+        },
+        {
+          "number": 26,
+          "name": "F. Lissah",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "B. Cabango",
+          "position": "DF",
+          "slug": "b-cabango"
+        },
+        {
+          "number": 23,
+          "name": "S. Welsh",
+          "position": "DF",
+          "slug": "stephen-welsh"
+        },
+        {
+          "number": 14,
+          "name": "J. Tymon",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "E. Just",
+          "position": "MF",
+          "slug": "elijah-just"
+        },
+        {
+          "number": 4,
+          "name": "J. Fulton",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "M. Widell",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "M. Yeo",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "A. Idah",
+          "position": "FW",
+          "slug": "a-idah"
+        },
+        {
+          "number": 10,
+          "name": "Eom Ji-Sung",
+          "position": "FW",
+          "slug": "eom-ji-sung"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "Thomas Woodward",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Z. Vipotnik",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "J. Seelt",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Joseph Okopu",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "J. Monga",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "J. Key",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Tom Iorpenda",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Fisher",
+          "position": "GK"
+        },
+        {
+          "number": 46,
+          "name": "S. Eustáquio",
+          "position": "MF",
+          "slug": "stephen-eustaquio"
+        }
+      ]
+    },
+    "away": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-4-2",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 18,
+          "name": "B. Pereira",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "DF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 20,
+          "name": "R. Nzingoula",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Price",
+          "position": "MF",
+          "slug": "i-price"
+        },
+        {
+          "number": 26,
+          "name": "K. Tunde",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "T. Bany",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "A. Maughan",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 45,
+      "away": 55,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 20,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.23,
+      "away": 3.94,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 439,
+      "away": 525,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "R. Nzingoula",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Yeo",
+      "number": 49,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 54,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "I. Price",
+      "slug": "i-price",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Just",
+      "slug": "elijah-just",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Tunde",
+      "number": 26,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 75,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Vigouroux",
+      "slug": "l-vigouroux",
+      "number": 22,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Eom Ji-Sung",
+      "slug": "eom-ji-sung",
+      "number": 10,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 63,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. O’Leary",
+      "slug": "m-oleary",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Myhre",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Welsh",
+      "slug": "stephen-welsh",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Molumby",
+      "slug": "j-molumby",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bany",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tymon",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "G. Campbell",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Idah",
+      "slug": "a-idah",
+      "number": 33,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "C. Styles",
+      "slug": "c-styles",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Morgan",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "M. Widell",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Vipotnik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "A. Heggebø",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cabango",
+      "slug": "b-cabango",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Joseph Okopu",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 36
+    },
+    {
+      "team_side": "away",
+      "name": "Harry Whitwell",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "B. Pereira",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Fulton",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mepham",
+      "slug": "c-mepham",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Lissah",
+      "number": 26,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "J. Key",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "S. Eustáquio",
+      "slug": "stephen-eustaquio",
+      "number": 46,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "Thomas Woodward",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Seelt",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Monga",
+      "number": 12,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tom Iorpenda",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Fisher",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Townsend",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Stewart",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Phillips",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ingram",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Maughan",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crowther",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

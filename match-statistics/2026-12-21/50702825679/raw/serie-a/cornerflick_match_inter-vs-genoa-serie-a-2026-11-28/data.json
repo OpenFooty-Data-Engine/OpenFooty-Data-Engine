@@ -1,0 +1,1069 @@
+{
+  "meta": {
+    "id": "cornerflick:match:inter-vs-genoa-serie-a-2026-11-28",
+    "url": "https://cornerflick.com/football/serie-a/matches/inter-vs-genoa-serie-a-2026-11-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:16:13+00:00",
+    "last_updated_at": "2026-12-01T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:inter-vs-genoa-serie-a-2026-11-28",
+    "slug": "inter-vs-genoa-serie-a-2026-11-28",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 13",
+    "matchday": 13,
+    "kickoff_at": "2026-11-28T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "San Siro/Giuseppe Meazza",
+      "city": "Milan"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Giovanni Ayroldi"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Inter",
+      "slug": "inter",
+      "code": "INT",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/inter"
+    },
+    "away": {
+      "name": "Genoa",
+      "slug": "genoa",
+      "code": "GEN",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/genoa"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-lautaro-martinez",
+      "anchor": "e-29-0-goal-lautaro-martinez",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-marcus-thuram",
+      "anchor": "e-40-0-goal-marcus-thuram",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "assist": "Lautaro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-penalty-petar-sucic",
+      "anchor": "e-45-3-penalty-petar-sucic",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Petar Sučić",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-marcus-thuram",
+      "anchor": "e-54-0-goal-marcus-thuram",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-yellow_card-nicolo-barella",
+      "anchor": "e-17-0-yellow-card-nicolo-barella",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Nicolò Barella"
+    },
+    {
+      "id": "28-0-yellow_card-carlos-augusto",
+      "anchor": "e-28-0-yellow-card-carlos-augusto",
+      "minute": 28,
+      "clock": "28'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Carlos Augusto"
+    },
+    {
+      "id": "29-0-goal-lautaro-martinez",
+      "anchor": "e-29-0-goal-lautaro-martinez",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-marcus-thuram",
+      "anchor": "e-40-0-goal-marcus-thuram",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "assist": "Lautaro Martínez",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-var-federico-dimarco",
+      "anchor": "e-44-0-var-federico-dimarco",
+      "minute": 44,
+      "clock": "44'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Federico Dimarco",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "45-3-penalty-petar-sucic",
+      "anchor": "e-45-3-penalty-petar-sucic",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Petar Sučić",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-goal-marcus-thuram",
+      "anchor": "e-54-0-goal-marcus-thuram",
+      "minute": 54,
+      "clock": "54'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "credited_side": "home"
+    },
+    {
+      "id": "56-0-substitution-junior-messias",
+      "anchor": "e-56-0-substitution-junior-messias",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Junior Messias",
+      "detail": "On: Vítor Manuel Carvalho Oliveira"
+    },
+    {
+      "id": "56-0-substitution-hamed-junior-traore",
+      "anchor": "e-56-0-substitution-hamed-junior-traore",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Hamed Junior Traorè",
+      "detail": "On: Morten Frendrup"
+    },
+    {
+      "id": "58-0-substitution-nicolo-barella",
+      "anchor": "e-58-0-substitution-nicolo-barella",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Nicolò Barella",
+      "detail": "On: Piotr Zieliński"
+    },
+    {
+      "id": "59-0-substitution-carlos-augusto",
+      "anchor": "e-59-0-substitution-carlos-augusto",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Carlos Augusto",
+      "detail": "On: John Stones"
+    },
+    {
+      "id": "59-0-substitution-lautaro-martinez",
+      "anchor": "e-59-0-substitution-lautaro-martinez",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Lautaro Martínez",
+      "detail": "On: Pio Esposito"
+    },
+    {
+      "id": "66-0-substitution-mario-mitaj",
+      "anchor": "e-66-0-substitution-mario-mitaj",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Mario Mitaj",
+      "detail": "On: Franz-Ethan Meichtry"
+    },
+    {
+      "id": "66-0-substitution-milutin-osmajic",
+      "anchor": "e-66-0-substitution-milutin-osmajic",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Milutin Osmajić",
+      "detail": "On: Lorenzo Venturino"
+    },
+    {
+      "id": "73-0-yellow_card-alessandro-marcandalli",
+      "anchor": "e-73-0-yellow-card-alessandro-marcandalli",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Alessandro Marcandalli"
+    },
+    {
+      "id": "82-0-substitution-mikael-ellertsson",
+      "anchor": "e-82-0-substitution-mikael-ellertsson",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Genoa",
+      "player": "Mikael Ellertsson",
+      "detail": "On: Elias Havel"
+    },
+    {
+      "id": "83-0-substitution-marcus-thuram",
+      "anchor": "e-83-0-substitution-marcus-thuram",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Marcus Thuram",
+      "detail": "On: Mattheo Lavelli"
+    },
+    {
+      "id": "83-0-substitution-federico-dimarco",
+      "anchor": "e-83-0-substitution-federico-dimarco",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Inter",
+      "player": "Federico Dimarco",
+      "detail": "On: Luis Henrique"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Inter",
+      "team_slug": "inter",
+      "formation": "3-5-2",
+      "coach": "C. Chivu",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "I. Provedel",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Y. Bisseck",
+          "position": "DF",
+          "slug": "y-bisseck"
+        },
+        {
+          "number": 25,
+          "name": "M. Akanji",
+          "position": "DF",
+          "slug": "manuel-akanji"
+        },
+        {
+          "number": 30,
+          "name": "Carlos Augusto",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Diouf",
+          "position": "MF",
+          "slug": "andy-diouf"
+        },
+        {
+          "number": 23,
+          "name": "N. Barella",
+          "position": "MF",
+          "slug": "n-barella"
+        },
+        {
+          "number": 21,
+          "name": "C. Jones",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "P. Sučić",
+          "position": "MF",
+          "slug": "petar-sucic"
+        },
+        {
+          "number": 32,
+          "name": "F. Dimarco",
+          "position": "MF",
+          "slug": "f-dimarco"
+        },
+        {
+          "number": 9,
+          "name": "M. Thuram",
+          "position": "FW",
+          "slug": "marcus-thuram"
+        },
+        {
+          "number": 10,
+          "name": "Lautaro Martínez",
+          "position": "FW",
+          "slug": "lautaro-martinez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "R. Di Gennaro",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "P. Zieliński",
+          "position": "MF",
+          "slug": "p-zielinski"
+        },
+        {
+          "number": 94,
+          "name": "F. Esposito",
+          "position": "FW",
+          "slug": "f-esposito"
+        },
+        {
+          "number": 53,
+          "name": "M. Lavelli",
+          "position": "FW",
+          "slug": "m-lavelli"
+        },
+        {
+          "number": 11,
+          "name": "Luis Henrique",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "H. Mkhitaryan",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "B. Pavard",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "D. Spence",
+          "position": "DF",
+          "slug": "djed-spence"
+        },
+        {
+          "number": 5,
+          "name": "A. Stanković",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Stones",
+          "position": "DF",
+          "slug": "john-stones"
+        },
+        {
+          "number": 40,
+          "name": "A. Taho",
+          "position": "GK",
+          "slug": "a-taho"
+        },
+        {
+          "number": 46,
+          "name": "L. Bovio",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Genoa",
+      "team_slug": "genoa",
+      "formation": "3-4-2-1",
+      "coach": "D. De Rossi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bijlow",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "A. Marcandalli",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "S. Otoa",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Vásquez",
+          "position": "DF",
+          "slug": "johan-vasquez"
+        },
+        {
+          "number": 3,
+          "name": "K. Ehizibue",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "S. Wiafe",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "H. Traorè",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "M. Mitaj",
+          "position": "MF",
+          "slug": "m-mitaj"
+        },
+        {
+          "number": 10,
+          "name": "Junior Messias",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "M. Ellertsson",
+          "position": "MF",
+          "slug": "m-ellertsson"
+        },
+        {
+          "number": 18,
+          "name": "M. Osmajić",
+          "position": "FW",
+          "slug": "m-osmajic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "Vítinha",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Amorim",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "C. Drameh",
+          "position": "DF"
+        },
+        {
+          "number": 92,
+          "name": "S. El Shaarawy",
+          "position": "FW"
+        },
+        {
+          "number": 76,
+          "name": "L. Venturino",
+          "position": "FW",
+          "slug": "l-venturino"
+        },
+        {
+          "number": 99,
+          "name": "F. Stolz",
+          "position": "GK"
+        },
+        {
+          "number": 97,
+          "name": "D. Sow",
+          "position": "MF",
+          "slug": "djibril-sow"
+        },
+        {
+          "number": 39,
+          "name": "D. Sommariva",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "S. Sabelli",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "D. Puczka",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "E. Meichtry",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "E. Havel",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "M. Frendrup",
+          "position": "MF"
+        },
+        {
+          "number": 74,
+          "name": "M. Doucoure",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 71,
+      "away": 29,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.39,
+      "away": 0.93,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 810,
+      "away": 319,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Thuram",
+      "slug": "marcus-thuram",
+      "number": 9,
+      "position": "FW",
+      "rating": 9.1,
+      "minutes": 83,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Lautaro Martínez",
+      "slug": "lautaro-martinez",
+      "number": 10,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 59,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "P. Sučić",
+      "slug": "petar-sucic",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "I. Provedel",
+      "number": 49,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Bisseck",
+      "slug": "y-bisseck",
+      "number": 31,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Akanji",
+      "slug": "manuel-akanji",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Stones",
+      "slug": "john-stones",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "home",
+      "name": "C. Jones",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Diouf",
+      "slug": "andy-diouf",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Barella",
+      "slug": "n-barella",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "F. Dimarco",
+      "slug": "f-dimarco",
+      "number": 32,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "P. Zieliński",
+      "slug": "p-zielinski",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "Carlos Augusto",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "F. Esposito",
+      "slug": "f-esposito",
+      "number": 94,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "E. Havel",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "M. Lavelli",
+      "slug": "m-lavelli",
+      "number": 53,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Luis Henrique",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "M. Mitaj",
+      "slug": "m-mitaj",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "S. Wiafe",
+      "number": 71,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vásquez",
+      "slug": "johan-vasquez",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Junior Messias",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "Vítinha",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "S. Otoa",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Osmajić",
+      "slug": "m-osmajic",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "L. Venturino",
+      "slug": "l-venturino",
+      "number": 76,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "H. Traorè",
+      "number": 25,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ellertsson",
+      "slug": "m-ellertsson",
+      "number": 77,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "K. Ehizibue",
+      "number": 3,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Frendrup",
+      "number": 32,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "E. Meichtry",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "A. Marcandalli",
+      "number": 27,
+      "position": "DF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bijlow",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Di Gennaro",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "H. Mkhitaryan",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Pavard",
+      "number": 28,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Spence",
+      "slug": "djed-spence",
+      "number": 99,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Stanković",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Taho",
+      "slug": "a-taho",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Bovio",
+      "number": 46,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Alexsandro Amorim",
+      "number": 4,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Drameh",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. El Shaarawy",
+      "number": 92,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Stolz",
+      "number": 99,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Sow",
+      "slug": "djibril-sow",
+      "number": 97,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Sommariva",
+      "number": 39,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Sabelli",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Puczka",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Doucoure",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,974 @@
+{
+  "meta": {
+    "id": "cornerflick:match:1-fc-koln-vs-bayer-leverkusen-bundesliga-2026-11-08",
+    "url": "https://cornerflick.com/football/bundesliga/matches/1-fc-koln-vs-bayer-leverkusen-bundesliga-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:18:32+00:00",
+    "last_updated_at": "2026-11-11T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:1-fc-koln-vs-bayer-leverkusen-bundesliga-2026-11-08",
+    "slug": "1-fc-koln-vs-bayer-leverkusen-bundesliga-2026-11-08",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-08T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "RheinEnergieStadion",
+      "city": "Cologne"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Felix Zwayer"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "1. FC Köln",
+      "slug": "1-fc-koln",
+      "code": "1FC",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/1-fc-koln"
+    },
+    "away": {
+      "name": "Bayer Leverkusen",
+      "slug": "bayer-leverkusen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bayer-leverkusen"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-aleix-garcia",
+      "anchor": "e-7-0-goal-aleix-garcia",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Aleix García",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-patrik-schick",
+      "anchor": "e-85-0-goal-patrik-schick",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Ibrahim Maza",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-2-goal-said-el-mala",
+      "anchor": "e-90-2-goal-said-el-mala",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Said El Mala",
+      "assist": "Malek El Mala",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-aleix-garcia",
+      "anchor": "e-7-0-goal-aleix-garcia",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Aleix García",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-yellow_card-facundo-medina",
+      "anchor": "e-34-0-yellow-card-facundo-medina",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Facundo Medina"
+    },
+    {
+      "id": "40-0-yellow_card-tom-krauss",
+      "anchor": "e-40-0-yellow-card-tom-krauss",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß"
+    },
+    {
+      "id": "46-0-yellow_card-mikey-moore",
+      "anchor": "e-46-0-yellow-card-mikey-moore",
+      "minute": 46,
+      "clock": "46'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Mikey Moore"
+    },
+    {
+      "id": "52-0-yellow_card-afonso-moreira",
+      "anchor": "e-52-0-yellow-card-afonso-moreira",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Afonso Moreira"
+    },
+    {
+      "id": "52-0-yellow_card-linton-maina",
+      "anchor": "e-52-0-yellow-card-linton-maina",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Linton Maina"
+    },
+    {
+      "id": "53-0-yellow_card-edmond-tapsoba",
+      "anchor": "e-53-0-yellow-card-edmond-tapsoba",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Edmond Tapsoba"
+    },
+    {
+      "id": "57-0-yellow_card-joel-schmied",
+      "anchor": "e-57-0-yellow-card-joel-schmied",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Joel Schmied"
+    },
+    {
+      "id": "70-0-yellow_card-borna-sosa",
+      "anchor": "e-70-0-yellow-card-borna-sosa",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Borna Sosa"
+    },
+    {
+      "id": "74-0-substitution-tom-krauss",
+      "anchor": "e-74-0-substitution-tom-krauss",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Tom Krauß",
+      "detail": "On: Ísak Bergmann Jóhannesson"
+    },
+    {
+      "id": "75-0-substitution-linton-maina",
+      "anchor": "e-75-0-substitution-linton-maina",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Linton Maina",
+      "detail": "On: Reigan Heskey"
+    },
+    {
+      "id": "75-0-substitution-marius-bulter",
+      "anchor": "e-75-0-substitution-marius-bulter",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Marius Bülter",
+      "detail": "On: Malek El Mala"
+    },
+    {
+      "id": "76-0-substitution-malik-tillman",
+      "anchor": "e-76-0-substitution-malik-tillman",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Malik Tillman",
+      "detail": "On: Jonas Hofmann"
+    },
+    {
+      "id": "84-0-substitution-sebastian-soraas-sebulonsen",
+      "anchor": "e-84-0-substitution-sebastian-soraas-sebulonsen",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Sebastian Soraas Sebulonsen",
+      "detail": "On: Alessio Castro-Montes"
+    },
+    {
+      "id": "84-0-substitution-mikey-moore",
+      "anchor": "e-84-0-substitution-mikey-moore",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Mikey Moore",
+      "detail": "On: Luca Waldschmidt"
+    },
+    {
+      "id": "85-0-goal-patrik-schick",
+      "anchor": "e-85-0-goal-patrik-schick",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Patrik Schick",
+      "assist": "Ibrahim Maza",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-substitution-ibrahim-maza",
+      "anchor": "e-88-0-substitution-ibrahim-maza",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Ibrahim Maza",
+      "detail": "On: Robert Andrich"
+    },
+    {
+      "id": "88-0-substitution-facundo-medina",
+      "anchor": "e-88-0-substitution-facundo-medina",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Facundo Medina",
+      "detail": "On: Loïc Badé"
+    },
+    {
+      "id": "90-2-goal-said-el-mala",
+      "anchor": "e-90-2-goal-said-el-mala",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Said El Mala",
+      "assist": "Malek El Mala",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-5-yellow_card-aleix-garcia",
+      "anchor": "e-90-5-yellow-card-aleix-garcia",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayer Leverkusen",
+      "player": "Aleix García"
+    },
+    {
+      "id": "90-5-yellow_card-jahmai-simpson-pusey",
+      "anchor": "e-90-5-yellow-card-jahmai-simpson-pusey",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "1. FC Köln",
+      "player": "Jahmai Simpson-Pusey"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "1. FC Köln",
+      "team_slug": "1-fc-koln",
+      "formation": "3-5-2",
+      "coach": "René Wagner",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Schwäbe",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Schmied",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Jahmai Simpson-Pusey",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "T. Krauß",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "S. Sebulonsen",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Maina",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Paul Michael Junior Okon-Engstler",
+          "position": "MF",
+          "slug": "paul-okon-engstler"
+        },
+        {
+          "number": 47,
+          "name": "M. Moore",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "B. Sosa",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "M. Bülter",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "S. El Mala",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "A. Castro-Montes",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Reigan Heskey",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Í. Bergmann Jóhannesson",
+          "position": "MF",
+          "slug": "i-bergmann-johannesson"
+        },
+        {
+          "number": 24,
+          "name": "L. Lochoshvili",
+          "position": "DF",
+          "slug": "l-lochoshvili"
+        },
+        {
+          "number": 14,
+          "name": "G. Mensah",
+          "position": "DF",
+          "slug": "gideon-mensah"
+        },
+        {
+          "number": 29,
+          "name": "J. Thielmann",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "L. Waldschmidt",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "R. Zieler",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "M. El Mala",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayer Leverkusen",
+      "team_slug": "bayer-leverkusen",
+      "formation": "4-2-3-1",
+      "coach": "Carles Martínez",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Flekken",
+          "position": "GK",
+          "slug": "mark-flekken"
+        },
+        {
+          "number": 4,
+          "name": "J. Quansah",
+          "position": "DF",
+          "slug": "jarell-quansah"
+        },
+        {
+          "number": 12,
+          "name": "E. Tapsoba",
+          "position": "DF",
+          "slug": "e-tapsoba"
+        },
+        {
+          "number": 2,
+          "name": "F. Medina",
+          "position": "DF",
+          "slug": "facundo-medina"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Gutiérrez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "E. Fernández",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Aleix García",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Afonso Moreira",
+          "position": "MF",
+          "slug": "afonso-moreira"
+        },
+        {
+          "number": 10,
+          "name": "M. Tillman",
+          "position": "MF",
+          "slug": "malik-tillman"
+        },
+        {
+          "number": 30,
+          "name": "I. Maza",
+          "position": "MF",
+          "slug": "ibrahim-maza"
+        },
+        {
+          "number": 14,
+          "name": "P. Schick",
+          "position": "FW",
+          "slug": "p-schick"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "J. Hofmann",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "T. Oermann",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Lucas Vázquez",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "M. Culbreath",
+          "position": "MF",
+          "slug": "m-culbreath"
+        },
+        {
+          "number": 22,
+          "name": "V. Boniface",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "J. Blaswich",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "E. Ben Seghir",
+          "position": "FW",
+          "slug": "e-ben-seghir"
+        },
+        {
+          "number": 5,
+          "name": "L. Badé",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "R. Andrich",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 38,
+      "away": 62,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.04,
+      "away": 1.75,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 393,
+      "away": 639,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Aleix García",
+      "number": 24,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Schick",
+      "slug": "p-schick",
+      "number": 14,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Flekken",
+      "slug": "mark-flekken",
+      "number": 1,
+      "position": "GK",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. El Mala",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Schwäbe",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Maza",
+      "slug": "ibrahim-maza",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Miguel Gutiérrez",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Fernández",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Quansah",
+      "slug": "jarell-quansah",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Tapsoba",
+      "slug": "e-tapsoba",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. El Mala",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 15,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Medina",
+      "slug": "facundo-medina",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "Jahmai Simpson-Pusey",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Badé",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "B. Sosa",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Sebulonsen",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "R. Andrich",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "J. Hofmann",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "Paul Michael Junior Okon-Engstler",
+      "slug": "paul-okon-engstler",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Krauß",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Reigan Heskey",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "M. Bülter",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "M. Tillman",
+      "slug": "malik-tillman",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "Afonso Moreira",
+      "slug": "afonso-moreira",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Waldschmidt",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schmied",
+      "number": 2,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Castro-Montes",
+      "number": 17,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "Í. Bergmann Jóhannesson",
+      "slug": "i-bergmann-johannesson",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "L. Maina",
+      "number": 37,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "M. Moore",
+      "number": 47,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lochoshvili",
+      "slug": "l-lochoshvili",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Mensah",
+      "slug": "gideon-mensah",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Thielmann",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Zieler",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Ben Seghir",
+      "slug": "e-ben-seghir",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Blaswich",
+      "number": 28,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Boniface",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Culbreath",
+      "slug": "m-culbreath",
+      "number": 42,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Oermann",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Lucas Vázquez",
+      "number": 17,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

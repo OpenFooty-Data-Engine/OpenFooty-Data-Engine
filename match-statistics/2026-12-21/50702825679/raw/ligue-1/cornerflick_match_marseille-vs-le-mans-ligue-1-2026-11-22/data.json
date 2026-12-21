@@ -1,0 +1,986 @@
+{
+  "meta": {
+    "id": "cornerflick:match:marseille-vs-le-mans-ligue-1-2026-11-22",
+    "url": "https://cornerflick.com/football/ligue-1/matches/marseille-vs-le-mans-ligue-1-2026-11-22",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:18:34+00:00",
+    "last_updated_at": "2026-11-25T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:marseille-vs-le-mans-ligue-1-2026-11-22",
+    "slug": "marseille-vs-le-mans-ligue-1-2026-11-22",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-22T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 3
+    },
+    "venue": {
+      "name": "Orange Vélodrome",
+      "city": "Marseille"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Eric Wattellier"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Marseille",
+      "slug": "marseille",
+      "code": "MAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/marseille"
+    },
+    "away": {
+      "name": "Le Mans",
+      "slug": "le-mans",
+      "code": "LEM",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/le-mans"
+    }
+  },
+  "goals": [
+    {
+      "id": "33-0-goal-amine-gouiri",
+      "anchor": "e-33-0-goal-amine-gouiri",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "assist": "CJ Egan-Riley",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-igor-paixao",
+      "anchor": "e-40-0-goal-igor-paixao",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Igor Paixão",
+      "assist": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-louis-mafouta",
+      "anchor": "e-70-0-goal-louis-mafouta",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Louis Mafouta",
+      "credited_side": "away"
+    },
+    {
+      "id": "84-0-goal-erwan-colas",
+      "anchor": "e-84-0-goal-erwan-colas",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Erwan Colas",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-5-goal-jean-vercruysse",
+      "anchor": "e-90-5-goal-jean-vercruysse",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Jean Vercruysse",
+      "assist": "Rayan Bamba",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "33-0-goal-amine-gouiri",
+      "anchor": "e-33-0-goal-amine-gouiri",
+      "minute": 33,
+      "clock": "33'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "assist": "CJ Egan-Riley",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-igor-paixao",
+      "anchor": "e-40-0-goal-igor-paixao",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Igor Paixão",
+      "assist": "Amine Gouiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "53-0-yellow_card-antoine-rabillard",
+      "anchor": "e-53-0-yellow-card-antoine-rabillard",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Antoine Rabillard"
+    },
+    {
+      "id": "63-0-substitution-dame-gueye",
+      "anchor": "e-63-0-substitution-dame-gueye",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Dame Gueye",
+      "detail": "On: Erwan Colas"
+    },
+    {
+      "id": "63-0-substitution-antoine-rabillard",
+      "anchor": "e-63-0-substitution-antoine-rabillard",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Antoine Rabillard",
+      "detail": "On: Jean Vercruysse"
+    },
+    {
+      "id": "67-0-yellow_card-tochukwu-nnadi",
+      "anchor": "e-67-0-yellow-card-tochukwu-nnadi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Tochukwu Nnadi"
+    },
+    {
+      "id": "69-0-yellow_card-geoffrey-kondogbia",
+      "anchor": "e-69-0-yellow-card-geoffrey-kondogbia",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Geoffrey Kondogbia"
+    },
+    {
+      "id": "70-0-goal-louis-mafouta",
+      "anchor": "e-70-0-goal-louis-mafouta",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Louis Mafouta",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-yellow_card-harold-voyer",
+      "anchor": "e-71-0-yellow-card-harold-voyer",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Harold Voyer"
+    },
+    {
+      "id": "74-0-substitution-tochukwu-nnadi",
+      "anchor": "e-74-0-substitution-tochukwu-nnadi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Tochukwu Nnadi",
+      "detail": "On: Angel Gomes"
+    },
+    {
+      "id": "74-0-substitution-geoffrey-kondogbia",
+      "anchor": "e-74-0-substitution-geoffrey-kondogbia",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Geoffrey Kondogbia",
+      "detail": "On: Nouhoum Kamissoko"
+    },
+    {
+      "id": "79-0-missed_penalty-louis-mafouta",
+      "anchor": "e-79-0-missed-penalty-louis-mafouta",
+      "minute": 79,
+      "clock": "79'",
+      "type": "missed_penalty",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Louis Mafouta"
+    },
+    {
+      "id": "80-0-yellow_card-rayan-bamba",
+      "anchor": "e-80-0-yellow-card-rayan-bamba",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Rayan Bamba"
+    },
+    {
+      "id": "80-0-yellow_card-himad-abdelli",
+      "anchor": "e-80-0-yellow-card-himad-abdelli",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Himad Abdelli"
+    },
+    {
+      "id": "82-0-substitution-harold-voyer",
+      "anchor": "e-82-0-substitution-harold-voyer",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Harold Voyer",
+      "detail": "On: Raul Torrente Navarro"
+    },
+    {
+      "id": "82-0-substitution-lucas-buades",
+      "anchor": "e-82-0-substitution-lucas-buades",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Lucas Buades",
+      "detail": "On: Noa Boissé"
+    },
+    {
+      "id": "83-0-substitution-louis-mafouta",
+      "anchor": "e-83-0-substitution-louis-mafouta",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Louis Mafouta",
+      "detail": "On: William Harhouz"
+    },
+    {
+      "id": "84-0-goal-erwan-colas",
+      "anchor": "e-84-0-goal-erwan-colas",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Erwan Colas",
+      "credited_side": "away"
+    },
+    {
+      "id": "88-0-substitution-amine-harit",
+      "anchor": "e-88-0-substitution-amine-harit",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Amine Harit",
+      "detail": "On: Keyliane Abdallah"
+    },
+    {
+      "id": "88-0-substitution-ulisses-garcia",
+      "anchor": "e-88-0-substitution-ulisses-garcia",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Marseille",
+      "player": "Ulisses Garcia",
+      "detail": "On: Alexi Koum"
+    },
+    {
+      "id": "88-0-yellow_card-daouda-traore",
+      "anchor": "e-88-0-yellow-card-daouda-traore",
+      "minute": 88,
+      "clock": "88'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Daouda Traore"
+    },
+    {
+      "id": "90-5-goal-jean-vercruysse",
+      "anchor": "e-90-5-goal-jean-vercruysse",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Mans",
+      "player": "Jean Vercruysse",
+      "assist": "Rayan Bamba",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Marseille",
+      "team_slug": "marseille",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Genesio",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. de Lange",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Weah",
+          "position": "DF",
+          "slug": "timothy-weah"
+        },
+        {
+          "number": 4,
+          "name": "C. Egan-Riley",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. Aguerd",
+          "position": "DF",
+          "slug": "nayef-aguerd"
+        },
+        {
+          "number": 25,
+          "name": "U. Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "G. Kondogbia",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Nnadi",
+          "position": "MF",
+          "slug": "t-nnadi"
+        },
+        {
+          "number": 77,
+          "name": "A. Harit",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Abdelli",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Igor Paixão",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Gouiri",
+          "position": "FW",
+          "slug": "amine-gouiri"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "A. Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 74,
+          "name": "K. Bezahaf",
+          "position": "DF"
+        },
+        {
+          "number": 48,
+          "name": "K. Abdallah",
+          "position": "FW"
+        },
+        {
+          "number": 42,
+          "name": "Nouhoum Kamissoko",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "B. Meité",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "E. Mbondo",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Maupay",
+          "position": "FW"
+        },
+        {
+          "number": 43,
+          "name": "T. Mmadi",
+          "position": "FW"
+        },
+        {
+          "number": 92,
+          "name": "T. Vermot",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Le Mans",
+      "team_slug": "le-mans",
+      "formation": "3-1-4-2",
+      "coach": "P. Videira",
+      "starting_xi": [
+        {
+          "number": 98,
+          "name": "N. Kocik",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "R. Bamba",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Yohou",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "H. Voyer",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "L. Bretelle",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "L. Buadés",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Traoré",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Rabillard",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "L. Calodat",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Mafouta",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "D. Guèye",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "Raúl Torrente",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "A. Lauray",
+          "position": "MF"
+        },
+        {
+          "number": 76,
+          "name": "Y. Larouci",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "Adnane Kharroubi",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "E. Hatfout",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "W. Harhouz",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "E. Colas",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "N. Boissé",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "J. Vercruysse",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 18,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.53,
+      "away": 3.79,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 569,
+      "away": 450,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Gouiri",
+      "slug": "amine-gouiri",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.6,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "E. Colas",
+      "number": 28,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 27,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Mafouta",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vercruysse",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 27,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Egan-Riley",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Igor Paixão",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Calodat",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. de Lange",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Bamba",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Aguerd",
+      "slug": "nayef-aguerd",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Weah",
+      "slug": "timothy-weah",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bretelle",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "U. Garcia",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "H. Abdelli",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Guèye",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "G. Kondogbia",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "T. Nnadi",
+      "slug": "t-nnadi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "L. Buadés",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "D. Traoré",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Abdallah",
+      "number": 48,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "W. Harhouz",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kocik",
+      "number": 98,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Nouhoum Kamissoko",
+      "rating": 6.2,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "E. Mbondo",
+      "number": 46,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "N. Boissé",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "Raúl Torrente",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "A. Rabillard",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "A. Harit",
+      "number": 77,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 88
+    },
+    {
+      "team_side": "away",
+      "name": "H. Voyer",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "A. Gomes",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "S. Yohou",
+      "number": 17,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Vermot",
+      "number": 92,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Mmadi",
+      "number": 43,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Maupay",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Meité",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Bezahaf",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Hatfout",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Adnane Kharroubi",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Larouci",
+      "number": 76,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Lauray",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

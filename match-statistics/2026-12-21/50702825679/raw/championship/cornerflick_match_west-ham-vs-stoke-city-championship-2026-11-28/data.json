@@ -1,0 +1,862 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-ham-vs-stoke-city-championship-2026-11-28",
+    "url": "https://cornerflick.com/football/championship/matches/west-ham-vs-stoke-city-championship-2026-11-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:45:43+00:00",
+    "last_updated_at": "2026-12-01T23:01:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-ham-vs-stoke-city-championship-2026-11-28",
+    "slug": "west-ham-vs-stoke-city-championship-2026-11-28",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 18",
+    "matchday": 18,
+    "kickoff_at": "2026-11-28T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "London Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tom Nield"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    },
+    "away": {
+      "name": "Stoke City",
+      "slug": "stoke-city",
+      "code": "STO",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/stoke-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "71-0-goal-konstantinos-mavropanos",
+      "anchor": "e-71-0-goal-konstantinos-mavropanos",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Arne Engels",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-substitution-jarrod-bowen",
+      "anchor": "e-10-0-substitution-jarrod-bowen",
+      "minute": 10,
+      "clock": "10'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Jarrod Bowen",
+      "detail": "On: Mohamadou Kante"
+    },
+    {
+      "id": "15-0-yellow_card-edson-alvarez",
+      "anchor": "e-15-0-yellow-card-edson-alvarez",
+      "minute": 15,
+      "clock": "15'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Edson Álvarez"
+    },
+    {
+      "id": "64-0-substitution-george-hirst",
+      "anchor": "e-64-0-substitution-george-hirst",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "detail": "On: Sam Gallagher"
+    },
+    {
+      "id": "69-0-yellow_card-bosun-lawal",
+      "anchor": "e-69-0-yellow-card-bosun-lawal",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Bosun Lawal"
+    },
+    {
+      "id": "71-0-goal-konstantinos-mavropanos",
+      "anchor": "e-71-0-goal-konstantinos-mavropanos",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "assist": "Arne Engels",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-bosun-lawal",
+      "anchor": "e-75-0-substitution-bosun-lawal",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Bosun Lawal",
+      "detail": "On: Junior Tchamadeu"
+    },
+    {
+      "id": "75-0-substitution-taty-castellanos",
+      "anchor": "e-75-0-substitution-taty-castellanos",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Taty Castellanos",
+      "detail": "On: Joel Piroe"
+    },
+    {
+      "id": "76-0-substitution-justin-devenny",
+      "anchor": "e-76-0-substitution-justin-devenny",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Justin Devenny",
+      "detail": "On: Million·Manhoef"
+    },
+    {
+      "id": "76-0-substitution-bae-jun-ho",
+      "anchor": "e-76-0-substitution-bae-jun-ho",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Bae Jun-ho",
+      "detail": "On: Svante Ingelsson"
+    },
+    {
+      "id": "86-0-substitution-divine-mukasa",
+      "anchor": "e-86-0-substitution-divine-mukasa",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Soungoutou Magassa"
+    },
+    {
+      "id": "86-0-substitution-edvin-austbo",
+      "anchor": "e-86-0-substitution-edvin-austbo",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Edvin Austbö",
+      "detail": "On: Pablo Felipe Pereira de Jesus"
+    },
+    {
+      "id": "89-0-substitution-ben-johnson",
+      "anchor": "e-89-0-substitution-ben-johnson",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Johnson",
+      "detail": "On: Róbert Boženík"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-1-4-1",
+      "coach": "S. Parker",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 4,
+          "name": "E. Álvarez",
+          "position": "DF",
+          "slug": "edson-alvarez"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. Souček",
+          "position": "MF",
+          "slug": "t-soucek"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "MF",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 49,
+          "name": "F. Herrick",
+          "position": "GK",
+          "slug": "f-herrick"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "M. Kilman",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "S. Magassa",
+          "position": "MF"
+        },
+        {
+          "number": 63,
+          "name": "Ezra Mayers",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Pablo",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "FW",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stoke City",
+      "team_slug": "stoke-city",
+      "formation": "3-4-3",
+      "coach": "M. Robins",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Johansson",
+          "position": "GK",
+          "slug": "viktor-johansson"
+        },
+        {
+          "number": 16,
+          "name": "B. Wilmot",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "B. Lawal",
+          "position": "DF",
+          "slug": "b-lawal"
+        },
+        {
+          "number": 5,
+          "name": "L. Graham",
+          "position": "DF",
+          "slug": "luke-graham"
+        },
+        {
+          "number": 2,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. McGlynn",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Galbraith",
+          "position": "MF",
+          "slug": "e-galbraith"
+        },
+        {
+          "number": 13,
+          "name": "J. Devenny",
+          "position": "MF",
+          "slug": "j-devenny"
+        },
+        {
+          "number": 21,
+          "name": "L. Bombino",
+          "position": "FW",
+          "slug": "l-bombino"
+        },
+        {
+          "number": 15,
+          "name": "G. Hirst",
+          "position": "FW",
+          "slug": "george-hirst"
+        },
+        {
+          "number": 10,
+          "name": "Bae Jun-Ho",
+          "position": "FW",
+          "slug": "bae-jun-ho"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "S. Gallagher",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Griffiths",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "S. Ingelsson",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "M. Manhoef",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "T. Rigo",
+          "position": "MF",
+          "slug": "t-rigo"
+        },
+        {
+          "number": 40,
+          "name": "M. Talovierov",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "J. Tchamadeu",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "R. Boženík",
+          "position": "FW",
+          "slug": "r-bozenik"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 56,
+      "away": 44,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.23,
+      "away": 0.65,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 508,
+      "away": 413,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "K. Mavropanos",
+      "slug": "k-mavropanos",
+      "number": 15,
+      "position": "DF",
+      "rating": 8.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hermansen",
+      "slug": "m-hermansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Engels",
+      "number": 7,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Morato",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. Johansson",
+      "slug": "viktor-johansson",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Scarles",
+      "slug": "o-scarles",
+      "number": 30,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Austbö",
+      "slug": "e-austbo",
+      "number": 35,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kanté",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "B. Lawal",
+      "slug": "b-lawal",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "S. Magassa",
+      "number": 27,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "E. Álvarez",
+      "slug": "edson-alvarez",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bowen",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "L. Graham",
+      "slug": "luke-graham",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Souček",
+      "slug": "t-soucek",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Galbraith",
+      "slug": "e-galbraith",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tchamadeu",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mukasa",
+      "slug": "d-mukasa",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "B. Wilmot",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. McGlynn",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Piroe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "G. Hirst",
+      "slug": "george-hirst",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "V. Castellanos",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gallagher",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 26
+    },
+    {
+      "team_side": "away",
+      "name": "Bae Jun-Ho",
+      "slug": "bae-jun-ho",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "R. Boženík",
+      "slug": "r-bozenik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ingelsson",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "M. Manhoef",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "B. Johnson",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "J. Devenny",
+      "slug": "j-devenny",
+      "number": 13,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bombino",
+      "slug": "l-bombino",
+      "number": 21,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Solomon",
+      "slug": "m-solomon",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Ezra Mayers",
+      "number": 63,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kilman",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Herrick",
+      "slug": "f-herrick",
+      "number": 49,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Golambeckis",
+      "slug": "a-golambeckis",
+      "number": 58,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cresswell",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Griffiths",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Rigo",
+      "slug": "t-rigo",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Talovierov",
+      "number": 40,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,918 @@
+{
+  "meta": {
+    "id": "cornerflick:match:groningen-vs-willem-ii-eredivisie-2026-11-27",
+    "url": "https://cornerflick.com/football/eredivisie/matches/groningen-vs-willem-ii-eredivisie-2026-11-27",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:00+00:00",
+    "last_updated_at": "2026-11-30T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:groningen-vs-willem-ii-eredivisie-2026-11-27",
+    "slug": "groningen-vs-willem-ii-eredivisie-2026-11-27",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-11-27T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Hitachi Capital Mobility Stadion",
+      "city": "Groningen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Richard Martens"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Groningen",
+      "slug": "groningen",
+      "code": "GRO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/groningen"
+    },
+    "away": {
+      "name": "Willem II",
+      "slug": "willem-ii",
+      "code": "WIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/willem-ii"
+    }
+  },
+  "goals": [
+    {
+      "id": "38-0-goal-calvin-twigt",
+      "anchor": "e-38-0-goal-calvin-twigt",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Calvin Twigt",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-3-goal-thom-van-bergen",
+      "anchor": "e-90-3-goal-thom-van-bergen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "31-0-var-wouter-prins",
+      "anchor": "e-31-0-var-wouter-prins",
+      "minute": 31,
+      "clock": "31'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Wouter Prins",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "38-0-goal-calvin-twigt",
+      "anchor": "e-38-0-goal-calvin-twigt",
+      "minute": 38,
+      "clock": "38'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Calvin Twigt",
+      "credited_side": "away"
+    },
+    {
+      "id": "51-0-substitution-finn-stam",
+      "anchor": "e-51-0-substitution-finn-stam",
+      "minute": 51,
+      "clock": "51'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Finn Stam",
+      "detail": "On: Per van Loon"
+    },
+    {
+      "id": "55-0-yellow_card-per-van-loon",
+      "anchor": "e-55-0-yellow-card-per-van-loon",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Per van Loon"
+    },
+    {
+      "id": "66-0-substitution-david-van-der-werff",
+      "anchor": "e-66-0-substitution-david-van-der-werff",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "David van der Werff",
+      "detail": "On: Tygo Land"
+    },
+    {
+      "id": "66-0-substitution-wouter-prins",
+      "anchor": "e-66-0-substitution-wouter-prins",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Wouter Prins",
+      "detail": "On: Jacob Ondrejka"
+    },
+    {
+      "id": "71-0-substitution-vito-van-crooy",
+      "anchor": "e-71-0-substitution-vito-van-crooy",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Vito van Crooy",
+      "detail": "On: Amine Et-Taïbi"
+    },
+    {
+      "id": "71-0-substitution-eser-gurbuz",
+      "anchor": "e-71-0-substitution-eser-gurbuz",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Eser Gürbüz",
+      "detail": "On: Jaden Slory"
+    },
+    {
+      "id": "75-0-yellow_card-kasper-boogaard",
+      "anchor": "e-75-0-yellow-card-kasper-boogaard",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "kasper boogaard"
+    },
+    {
+      "id": "80-0-substitution-mark-csinger",
+      "anchor": "e-80-0-substitution-mark-csinger",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Mark Csinger",
+      "detail": "On: Oskar Zawada"
+    },
+    {
+      "id": "90-3-goal-thom-van-bergen",
+      "anchor": "e-90-3-goal-thom-van-bergen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Groningen",
+      "player": "Thom Van Bergen",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-yellow_card-devin-haen",
+      "anchor": "e-90-3-yellow-card-devin-haen",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Willem II",
+      "player": "Devin Haen"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Groningen",
+      "team_slug": "groningen",
+      "formation": "4-2-3-1",
+      "coach": "D. Lukkien",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "E. Vaessen",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "H. Hateboer",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "T. Blokzijl",
+          "position": "DF",
+          "slug": "t-blokzijl"
+        },
+        {
+          "number": 4,
+          "name": "M. Csinger",
+          "position": "DF",
+          "slug": "m-csinger"
+        },
+        {
+          "number": 2,
+          "name": "Wouter Prins",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "T. de Jonge",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "P. Clement",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Schreuders",
+          "position": "MF",
+          "slug": "j-schreuders"
+        },
+        {
+          "number": 26,
+          "name": "T. van Bergen",
+          "position": "MF",
+          "slug": "t-van-bergen"
+        },
+        {
+          "number": 17,
+          "name": "D. van der Werff",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "B. Willumsson",
+          "position": "FW",
+          "slug": "b-willumsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "A. Nordin",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Ondrejka",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "M. Rente",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "L. Štubljar",
+          "position": "GK",
+          "slug": "l-stubljar"
+        },
+        {
+          "number": 15,
+          "name": "E. van der Laan",
+          "position": "DF",
+          "slug": "e-van-der-laan"
+        },
+        {
+          "number": 34,
+          "name": "R. Metu",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "P. Boevink",
+          "position": "GK"
+        },
+        {
+          "number": 29,
+          "name": "Tyrique Mercera",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "T. Land",
+          "position": "MF",
+          "slug": "t-land"
+        },
+        {
+          "number": 20,
+          "name": "Nils Eggens",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "O. Zawada",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "Besnik Mashuku",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Willem II",
+      "team_slug": "willem-ii",
+      "formation": "4-2-3-1",
+      "coach": "J. Streppel",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Delanghe",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "H. ter Avest",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "F. Stam",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "M. Dekker",
+          "position": "DF"
+        },
+        {
+          "number": 83,
+          "name": "M. Lemmens",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Twigt",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Boogaard",
+          "position": "MF"
+        },
+        {
+          "number": 50,
+          "name": "E. Gürbüz",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Vilhena",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "V. van Crooij",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "D. Haen",
+          "position": "FW",
+          "slug": "d-haen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "J. Schuurman",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "O. Martin",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "A. Et-Taïbi",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "K. de Leeuw",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "A. Culum",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "A. Ciranni",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "Anass Zarrouk",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. Slory",
+          "position": "FW",
+          "slug": "j-slory"
+        },
+        {
+          "number": 21,
+          "name": "W. van der Steen",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Per van Loon",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. Verheydt",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 31,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.57,
+      "away": 0.55,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 550,
+      "away": 321,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "T. van Bergen",
+      "slug": "t-van-bergen",
+      "number": 26,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Delanghe",
+      "number": 26,
+      "position": "GK",
+      "rating": 8.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Twigt",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schreuders",
+      "slug": "j-schreuders",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Lemmens",
+      "number": 83,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Willumsson",
+      "slug": "b-willumsson",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Hateboer",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Slory",
+      "slug": "j-slory",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ondrejka",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dekker",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Et-Taïbi",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "O. Zawada",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "T. de Jonge",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Land",
+      "slug": "t-land",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "M. Csinger",
+      "slug": "m-csinger",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "D. van der Werff",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "T. Blokzijl",
+      "slug": "t-blokzijl",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Stam",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 51
+    },
+    {
+      "team_side": "away",
+      "name": "E. Gürbüz",
+      "number": 50,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Wouter Prins",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "D. Haen",
+      "slug": "d-haen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Vaessen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Vilhena",
+      "number": 52,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "V. van Crooij",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "P. Clement",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Per van Loon",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 39
+    },
+    {
+      "team_side": "away",
+      "name": "H. ter Avest",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Boogaard",
+      "number": 8,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Besnik Mashuku",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Nils Eggens",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Tyrique Mercera",
+      "number": 29,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Metu",
+      "number": 34,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Nordin",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rente",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Štubljar",
+      "slug": "l-stubljar",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. van der Laan",
+      "slug": "e-van-der-laan",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Boevink",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Schuurman",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Martin",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. de Leeuw",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Culum",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ciranni",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Anass Zarrouk",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. van der Steen",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Verheydt",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

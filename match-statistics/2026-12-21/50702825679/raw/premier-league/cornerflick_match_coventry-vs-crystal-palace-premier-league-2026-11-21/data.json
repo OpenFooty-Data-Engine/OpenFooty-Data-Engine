@@ -1,0 +1,977 @@
+{
+  "meta": {
+    "id": "cornerflick:match:coventry-vs-crystal-palace-premier-league-2026-11-21",
+    "url": "https://cornerflick.com/football/premier-league/matches/coventry-vs-crystal-palace-premier-league-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:42+00:00",
+    "last_updated_at": "2026-11-24T23:00:03+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:coventry-vs-crystal-palace-premier-league-2026-11-21",
+    "slug": "coventry-vs-crystal-palace-premier-league-2026-11-21",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-21T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 2
+    },
+    "venue": {
+      "name": "Coventry Building Society Arena",
+      "city": "Coventry"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Darren England"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Coventry",
+      "slug": "coventry",
+      "code": "COV",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/coventry"
+    },
+    "away": {
+      "name": "Crystal Palace",
+      "slug": "crystal-palace",
+      "code": "CRY",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/crystal-palace"
+    }
+  },
+  "goals": [
+    {
+      "id": "5-0-goal-taiwo-awoniyi",
+      "anchor": "e-5-0-goal-taiwo-awoniyi",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Taiwo Awoniyi",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    },
+    {
+      "id": "13-0-goal-yeremy-pino",
+      "anchor": "e-13-0-goal-yeremy-pino",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "assist": "Jörgen Strand Larsen",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-goal-tatsuhiro-sakamoto",
+      "anchor": "e-30-0-goal-tatsuhiro-sakamoto",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Tatsuhiro Sakamoto",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-1-goal-jorgen-strand-larsen",
+      "anchor": "e-45-1-goal-jorgen-strand-larsen",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jörgen Strand Larsen",
+      "assist": "Yeremy Pino",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-own_goal-dwight-mcneil",
+      "anchor": "e-85-0-own-goal-dwight-mcneil",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Dwight McNeil",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "5-0-goal-taiwo-awoniyi",
+      "anchor": "e-5-0-goal-taiwo-awoniyi",
+      "minute": 5,
+      "clock": "5'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Taiwo Awoniyi",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    },
+    {
+      "id": "13-0-goal-yeremy-pino",
+      "anchor": "e-13-0-goal-yeremy-pino",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "assist": "Jörgen Strand Larsen",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-goal-tatsuhiro-sakamoto",
+      "anchor": "e-30-0-goal-tatsuhiro-sakamoto",
+      "minute": 30,
+      "clock": "30'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Tatsuhiro Sakamoto",
+      "assist": "Jack Rudoni",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-adam-wharton",
+      "anchor": "e-36-0-yellow-card-adam-wharton",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Adam Wharton"
+    },
+    {
+      "id": "41-0-yellow_card-frank-james-lampard",
+      "anchor": "e-41-0-yellow-card-frank-james-lampard",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Frank James Lampard"
+    },
+    {
+      "id": "45-1-goal-jorgen-strand-larsen",
+      "anchor": "e-45-1-goal-jorgen-strand-larsen",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jörgen Strand Larsen",
+      "assist": "Yeremy Pino",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-taiwo-awoniyi",
+      "anchor": "e-45-0-substitution-taiwo-awoniyi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Taiwo Awoniyi",
+      "detail": "On: Sidiki Cherif"
+    },
+    {
+      "id": "61-0-yellow_card-matt-grimes",
+      "anchor": "e-61-0-yellow-card-matt-grimes",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Matt Grimes"
+    },
+    {
+      "id": "70-0-substitution-yann-gboho",
+      "anchor": "e-70-0-substitution-yann-gboho",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Yann Gboho",
+      "detail": "On: Brandon Thomas-Asante"
+    },
+    {
+      "id": "71-0-substitution-victor-torp",
+      "anchor": "e-71-0-substitution-victor-torp",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Victor Torp",
+      "detail": "On: Gustavo Hamer"
+    },
+    {
+      "id": "71-0-substitution-matt-grimes",
+      "anchor": "e-71-0-substitution-matt-grimes",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Matt Grimes",
+      "detail": "On: Frank Onyeka"
+    },
+    {
+      "id": "73-0-substitution-quinten-timber",
+      "anchor": "e-73-0-substitution-quinten-timber",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Quinten Timber",
+      "detail": "On: Jefferson Lerma"
+    },
+    {
+      "id": "73-0-substitution-anan-khalaili",
+      "anchor": "e-73-0-substitution-anan-khalaili",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Anan Khalaili",
+      "detail": "On: Jaydee Canvot"
+    },
+    {
+      "id": "75-0-yellow_card-yeremy-pino",
+      "anchor": "e-75-0-yellow-card-yeremy-pino",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino"
+    },
+    {
+      "id": "79-0-substitution-jorgen-strand-larsen",
+      "anchor": "e-79-0-substitution-jorgen-strand-larsen",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Jörgen Strand Larsen",
+      "detail": "On: Eddie Nketiah"
+    },
+    {
+      "id": "79-0-substitution-yeremy-pino",
+      "anchor": "e-79-0-substitution-yeremy-pino",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Yeremy Pino",
+      "detail": "On: Evann Guessand"
+    },
+    {
+      "id": "85-0-own_goal-dwight-mcneil",
+      "anchor": "e-85-0-own-goal-dwight-mcneil",
+      "minute": 85,
+      "clock": "85'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Coventry",
+      "player": "Dwight McNeil",
+      "credited_side": "home"
+    },
+    {
+      "id": "89-0-substitution-dwight-mcneil",
+      "anchor": "e-89-0-substitution-dwight-mcneil",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Crystal Palace",
+      "player": "Dwight McNeil",
+      "detail": "On: Dario Osorio"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Coventry",
+      "team_slug": "coventry",
+      "formation": "4-2-3-1",
+      "coach": "F. Lampard",
+      "starting_xi": [
+        {
+          "number": 19,
+          "name": "C. Rushworth",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. van Ewijk",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "B. Thomas",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "E. Pinnock",
+          "position": "DF",
+          "slug": "e-pinnock"
+        },
+        {
+          "number": 12,
+          "name": "S. Mfuni",
+          "position": "DF",
+          "slug": "s-mfuni"
+        },
+        {
+          "number": 29,
+          "name": "V. Torp",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "M. Grimes",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "T. Sakamoto",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Rudoni",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "Y. Gboho",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "T. Awoniyi",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "D. Bentley",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "J. Dasilva",
+          "position": "DF",
+          "slug": "j-dasilva"
+        },
+        {
+          "number": 20,
+          "name": "K. Kesler-Hayden",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "L. Tchaouna",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "F. Onyeka",
+          "position": "MF",
+          "slug": "f-onyeka"
+        },
+        {
+          "number": 38,
+          "name": "G. Hamer",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "E. Simms",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "B. Thomas-Asante",
+          "position": "FW",
+          "slug": "brandon-thomas-asante"
+        },
+        {
+          "number": 49,
+          "name": "S. Cherif",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Crystal Palace",
+      "team_slug": "crystal-palace",
+      "formation": "4-3-2-1",
+      "coach": "T. Frank",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "D. Henderson",
+          "position": "GK",
+          "slug": "dean-henderson"
+        },
+        {
+          "number": 25,
+          "name": "A. Khalaili",
+          "position": "DF",
+          "slug": "a-khalaili"
+        },
+        {
+          "number": 5,
+          "name": "A. Disasi",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "C. Richards",
+          "position": "DF",
+          "slug": "chris-richards"
+        },
+        {
+          "number": 3,
+          "name": "T. Mitchell",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Q. Timber",
+          "position": "MF",
+          "slug": "quinten-timber"
+        },
+        {
+          "number": 20,
+          "name": "A. Wharton",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "D. Kamada",
+          "position": "MF",
+          "slug": "daichi-kamada"
+        },
+        {
+          "number": 11,
+          "name": "D. McNeil",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Yeremy Pino",
+          "position": "MF",
+          "slug": "yeremy-pino"
+        },
+        {
+          "number": 22,
+          "name": "J. Strand Larsen",
+          "position": "FW",
+          "slug": "jorgen-strand-larsen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "E. Guessand",
+          "position": "FW",
+          "slug": "e-guessand"
+        },
+        {
+          "number": 9,
+          "name": "E. Nketiah",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "C. Doucouré",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "D. Osorio",
+          "position": "MF",
+          "slug": "d-osorio"
+        },
+        {
+          "number": 19,
+          "name": "W. Hughes",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Lerma",
+          "position": "MF",
+          "slug": "jefferson-lerma"
+        },
+        {
+          "number": 33,
+          "name": "B. Chilwell",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Canvot",
+          "position": "DF",
+          "slug": "j-canvot"
+        },
+        {
+          "number": 44,
+          "name": "W. Benítez",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.04,
+      "away": 1.95,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 325,
+      "away": 448,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "J. Strand Larsen",
+      "slug": "jorgen-strand-larsen",
+      "number": 22,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 79,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Rudoni",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "T. Awoniyi",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 46,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Sakamoto",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Yeremy Pino",
+      "slug": "yeremy-pino",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 79,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Khalaili",
+      "slug": "a-khalaili",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "C. Richards",
+      "slug": "chris-richards",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Thomas",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Cherif",
+      "number": 49,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "B. Thomas-Asante",
+      "slug": "brandon-thomas-asante",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "V. Torp",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Gboho",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "A. Disasi",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Mfuni",
+      "slug": "s-mfuni",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Rushworth",
+      "number": 19,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Mitchell",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Guessand",
+      "slug": "e-guessand",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 11
+    },
+    {
+      "team_side": "home",
+      "name": "E. Pinnock",
+      "slug": "e-pinnock",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Grimes",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "F. Onyeka",
+      "slug": "f-onyeka",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "E. Nketiah",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Q. Timber",
+      "slug": "quinten-timber",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "D. Henderson",
+      "slug": "dean-henderson",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. van Ewijk",
+      "number": 27,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "G. Hamer",
+      "number": 38,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "D. Kamada",
+      "slug": "daichi-kamada",
+      "number": 18,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Canvot",
+      "slug": "j-canvot",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "D. McNeil",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "J. Lerma",
+      "slug": "jefferson-lerma",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "A. Wharton",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Osorio",
+      "slug": "d-osorio",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bentley",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Dasilva",
+      "slug": "j-dasilva",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Kesler-Hayden",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Tchaouna",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Simms",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Benítez",
+      "number": 44,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Chilwell",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "W. Hughes",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Doucouré",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

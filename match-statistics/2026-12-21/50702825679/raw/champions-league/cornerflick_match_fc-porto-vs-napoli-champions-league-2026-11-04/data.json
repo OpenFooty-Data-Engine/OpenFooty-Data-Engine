@@ -1,0 +1,996 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fc-porto-vs-napoli-champions-league-2026-11-04",
+    "url": "https://cornerflick.com/football/champions-league/matches/fc-porto-vs-napoli-champions-league-2026-11-04",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:48:59+00:00",
+    "last_updated_at": "2026-11-07T23:00:17+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fc-porto-vs-napoli-champions-league-2026-11-04",
+    "slug": "fc-porto-vs-napoli-champions-league-2026-11-04",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 4",
+    "matchday": 4,
+    "kickoff_at": "2026-11-04T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estádio do Dragão",
+      "city": "Porto"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Oliver"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FC Porto",
+      "slug": "fc-porto",
+      "code": "FCP",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/fc-porto"
+    },
+    "away": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-jan-bednarek",
+      "anchor": "e-11-0-goal-jan-bednarek",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Jan Bednarek",
+      "assist": "Gabri Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-scott-mctominay",
+      "anchor": "e-43-0-goal-scott-mctominay",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay",
+      "credited_side": "away"
+    },
+    {
+      "id": "71-0-goal-gabri-veiga",
+      "anchor": "e-71-0-goal-gabri-veiga",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "assist": "Santiago Giménez",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-goal-jakub-kiwior",
+      "anchor": "e-80-0-goal-jakub-kiwior",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Jakub Kiwior",
+      "assist": "Hwang In-Beom",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-0-penalty-samuel-aghehowa",
+      "anchor": "e-90-0-penalty-samuel-aghehowa",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Samuel Aghehowa",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "1-0-yellow_card-antonio-vergara",
+      "anchor": "e-1-0-yellow-card-antonio-vergara",
+      "minute": 1,
+      "clock": "1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Antonio Vergara"
+    },
+    {
+      "id": "11-0-goal-jan-bednarek",
+      "anchor": "e-11-0-goal-jan-bednarek",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Jan Bednarek",
+      "assist": "Gabri Veiga",
+      "credited_side": "home"
+    },
+    {
+      "id": "21-0-yellow_card-frank-anguissa",
+      "anchor": "e-21-0-yellow-card-frank-anguissa",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Frank Anguissa"
+    },
+    {
+      "id": "35-0-yellow_card-amir-rrahmani",
+      "anchor": "e-35-0-yellow-card-amir-rrahmani",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Amir Rrahmani"
+    },
+    {
+      "id": "36-0-yellow_card-scott-mctominay",
+      "anchor": "e-36-0-yellow-card-scott-mctominay",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay"
+    },
+    {
+      "id": "43-0-goal-scott-mctominay",
+      "anchor": "e-43-0-goal-scott-mctominay",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Scott McTominay",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-2-yellow_card-gabri-veiga",
+      "anchor": "e-45-2-yellow-card-gabri-veiga",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Gabri Veiga"
+    },
+    {
+      "id": "56-0-substitution-andre-silva",
+      "anchor": "e-56-0-substitution-andre-silva",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "André Silva",
+      "detail": "On: Samuel Aghehowa"
+    },
+    {
+      "id": "67-0-substitution-borja-sainz",
+      "anchor": "e-67-0-substitution-borja-sainz",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Borja Sainz",
+      "detail": "On: Santiago Giménez"
+    },
+    {
+      "id": "67-0-substitution-martim-fernandes",
+      "anchor": "e-67-0-substitution-martim-fernandes",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Martim Fernandes",
+      "detail": "On: Zaidu Sanusi"
+    },
+    {
+      "id": "71-0-goal-gabri-veiga",
+      "anchor": "e-71-0-goal-gabri-veiga",
+      "minute": 71,
+      "clock": "71'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "assist": "Santiago Giménez",
+      "credited_side": "home"
+    },
+    {
+      "id": "78-0-substitution-gabri-veiga",
+      "anchor": "e-78-0-substitution-gabri-veiga",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Gabri Veiga",
+      "detail": "On: Hwang In-Beom"
+    },
+    {
+      "id": "78-0-substitution-eduardo-gabriel-aquino-cossa",
+      "anchor": "e-78-0-substitution-eduardo-gabriel-aquino-cossa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Eduardo Gabriel Aquino Cossa",
+      "detail": "On: Seko Fofana"
+    },
+    {
+      "id": "78-0-substitution-frank-anguissa",
+      "anchor": "e-78-0-substitution-frank-anguissa",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Frank Anguissa",
+      "detail": "On: Noa Lang"
+    },
+    {
+      "id": "78-0-substitution-antonio-vergara",
+      "anchor": "e-78-0-substitution-antonio-vergara",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Antonio Vergara",
+      "detail": "On: Giovane Santana Do Nascimento"
+    },
+    {
+      "id": "80-0-goal-jakub-kiwior",
+      "anchor": "e-80-0-goal-jakub-kiwior",
+      "minute": 80,
+      "clock": "80'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Jakub Kiwior",
+      "assist": "Hwang In-Beom",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-substitution-matteo-politano",
+      "anchor": "e-81-0-substitution-matteo-politano",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Matteo Politano",
+      "detail": "On: Lorenzo Lucca"
+    },
+    {
+      "id": "88-0-red_card-rafael-marin-zamora",
+      "anchor": "e-88-0-red-card-rafael-marin-zamora",
+      "minute": 88,
+      "clock": "88'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "Rafael Marin Zamora"
+    },
+    {
+      "id": "90-0-penalty-samuel-aghehowa",
+      "anchor": "e-90-0-penalty-samuel-aghehowa",
+      "minute": 90,
+      "clock": "90'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "FC Porto",
+      "player": "Samuel Aghehowa",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FC Porto",
+      "team_slug": "fc-porto",
+      "formation": "4-3-3",
+      "coach": "F. Farioli",
+      "starting_xi": [
+        {
+          "number": 99,
+          "name": "Diogo Costa",
+          "position": "GK",
+          "slug": "diogo-costa"
+        },
+        {
+          "number": 52,
+          "name": "Martim Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Bednarek",
+          "position": "DF",
+          "slug": "j-bednarek"
+        },
+        {
+          "number": 4,
+          "name": "J. Kiwior",
+          "position": "DF",
+          "slug": "j-kiwior"
+        },
+        {
+          "number": 20,
+          "name": "Alberto Baio",
+          "position": "DF"
+        },
+        {
+          "number": 10,
+          "name": "Gabri Veiga",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "P. Rosario",
+          "position": "MF",
+          "slug": "p-rosario"
+        },
+        {
+          "number": 8,
+          "name": "Victor Mow Froholdt",
+          "position": "MF",
+          "slug": "victor-mow-froholdt"
+        },
+        {
+          "number": 17,
+          "name": "Borja Sainz",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "André Silva",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Pepê Aquino",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "A. Varela",
+          "position": "MF"
+        },
+        {
+          "number": 12,
+          "name": "Z. Sanusi",
+          "position": "DF",
+          "slug": "z-sanusi"
+        },
+        {
+          "number": 33,
+          "name": "Souza",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "Samu",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Cláudio Ramos",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Andorinha",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "S. Fofana",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "S. Giménez",
+          "position": "FW",
+          "slug": "santiago-gimenez"
+        },
+        {
+          "number": 16,
+          "name": "Hwang In-Beom",
+          "position": "MF",
+          "slug": "hwang-in-beom"
+        },
+        {
+          "number": 74,
+          "name": "Francisco Moura",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "N. Pérez",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "O. Pietuszewski",
+          "position": "FW",
+          "slug": "o-pietuszewski"
+        }
+      ]
+    },
+    "away": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "4-3-3",
+      "coach": "M. Allegri",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "A. Meret",
+          "position": "GK",
+          "slug": "a-meret"
+        },
+        {
+          "number": 31,
+          "name": "S. Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Vergara",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "A. Zambo Anguissa",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "B. Gilmour",
+          "position": "MF",
+          "slug": "billy-gilmour"
+        },
+        {
+          "number": 8,
+          "name": "S. McTominay",
+          "position": "MF",
+          "slug": "scott-mctominay"
+        },
+        {
+          "number": 21,
+          "name": "M. Politano",
+          "position": "FW",
+          "slug": "m-politano"
+        },
+        {
+          "number": 19,
+          "name": "R. Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        },
+        {
+          "number": 11,
+          "name": "K. De Bruyne",
+          "position": "FW",
+          "slug": "kevin-de-bruyne"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "V. Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 20,
+          "name": "L. Lucca",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "N. Contini",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Giovane",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "N. Lang",
+          "position": "FW",
+          "slug": "noa-lang"
+        },
+        {
+          "number": 40,
+          "name": "C. Lieto",
+          "position": "DF"
+        },
+        {
+          "number": 38,
+          "name": "A. Chiummariello",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.75,
+      "away": 1.27,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 518,
+      "away": 484,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Gabri Veiga",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.9,
+      "minutes": 78,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bednarek",
+      "slug": "j-bednarek",
+      "number": 5,
+      "position": "DF",
+      "rating": 8.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kiwior",
+      "slug": "j-kiwior",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Samu",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 34,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. McTominay",
+      "slug": "scott-mctominay",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "S. Giménez",
+      "slug": "santiago-gimenez",
+      "number": 29,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 23,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Costa",
+      "slug": "diogo-costa",
+      "number": 99,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Martim Fernandes",
+      "number": 52,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "Hwang In-Beom",
+      "slug": "hwang-in-beom",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 12,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Victor Mow Froholdt",
+      "slug": "victor-mow-froholdt",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Alberto Baio",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Borja Sainz",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 67
+    },
+    {
+      "team_side": "away",
+      "name": "N. Lang",
+      "slug": "noa-lang",
+      "number": 70,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "M. Politano",
+      "slug": "m-politano",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "André Silva",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 56
+    },
+    {
+      "team_side": "away",
+      "name": "Giovane",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "K. De Bruyne",
+      "slug": "kevin-de-bruyne",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Fofana",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Sanusi",
+      "slug": "z-sanusi",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lucca",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "R. Højlund",
+      "slug": "r-hojlund",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Rosario",
+      "slug": "p-rosario",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pepê Aquino",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "B. Gilmour",
+      "slug": "billy-gilmour",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Beukema",
+      "number": 31,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Zambo Anguissa",
+      "number": 99,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "A. Meret",
+      "slug": "a-meret",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Amir Rrahmani",
+      "number": 13,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vergara",
+      "number": 26,
+      "position": "MF",
+      "rating": 5.2,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "Rafa Marín",
+      "number": 16,
+      "position": "DF",
+      "rating": 5.1,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "O. Pietuszewski",
+      "slug": "o-pietuszewski",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pérez",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Francisco Moura",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Andorinha",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Cláudio Ramos",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Souza",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Varela",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Milinković-Savić",
+      "slug": "v-milinkovic-savic",
+      "number": 32,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Contini",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lieto",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Chiummariello",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

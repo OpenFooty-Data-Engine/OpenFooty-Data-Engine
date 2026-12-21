@@ -1,0 +1,821 @@
+{
+  "meta": {
+    "id": "cornerflick:match:arsenal-vs-borussia-dortmund-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/arsenal-vs-borussia-dortmund-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:21+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:arsenal-vs-borussia-dortmund-champions-league-2026-11-24",
+    "slug": "arsenal-vs-borussia-dortmund-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Emirates Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Maurizio Mariani"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Arsenal",
+      "slug": "arsenal",
+      "code": "ARS",
+      "country_code": "UK",
+      "is_club": true,
+      "colors": {
+        "primary": "#e10000",
+        "secondary": "#ffffff",
+        "goalkeeper": {
+          "primary": "#e859f6",
+          "secondary": "#040404"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/arsenal"
+    },
+    "away": {
+      "name": "Borussia Dortmund",
+      "slug": "borussia-dortmund",
+      "code": "BOR",
+      "country_code": "DE",
+      "is_club": true,
+      "colors": {
+        "primary": "#ffda27",
+        "secondary": "#000000",
+        "goalkeeper": {
+          "primary": "#fa7d1e",
+          "secondary": "#050505"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/borussia-dortmund"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-v-gyokeres",
+      "anchor": "e-10-0-goal-v-gyokeres",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "V. Gyokeres",
+      "assist": "N. Madueke",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-m-beier",
+      "anchor": "e-55-0-goal-m-beier",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "M. Beier",
+      "assist": "J. Gadou",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-goal-v-gyokeres",
+      "anchor": "e-10-0-goal-v-gyokeres",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "V. Gyokeres",
+      "assist": "N. Madueke",
+      "credited_side": "home"
+    },
+    {
+      "id": "55-0-goal-m-beier",
+      "anchor": "e-55-0-goal-m-beier",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "M. Beier",
+      "assist": "J. Gadou",
+      "credited_side": "away"
+    },
+    {
+      "id": "64-0-substitution-m-beier",
+      "anchor": "e-64-0-substitution-m-beier",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "M. Beier",
+      "detail": "On: K. Karetsas"
+    },
+    {
+      "id": "64-0-substitution-f-silva",
+      "anchor": "e-64-0-substitution-f-silva",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "F. Silva",
+      "detail": "On: S. Guirassy"
+    },
+    {
+      "id": "65-0-substitution-c-tzolis",
+      "anchor": "e-65-0-substitution-c-tzolis",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "C. Tzolis",
+      "detail": "On: E. Eze"
+    },
+    {
+      "id": "65-0-substitution-b-white",
+      "anchor": "e-65-0-substitution-b-white",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "B. White",
+      "detail": "On: J. Timber"
+    },
+    {
+      "id": "65-0-substitution-m-lewis-skelly",
+      "anchor": "e-65-0-substitution-m-lewis-skelly",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "M. Lewis-Skelly",
+      "detail": "On: B. Guimaraes"
+    },
+    {
+      "id": "73-0-substitution-j-bellingham",
+      "anchor": "e-73-0-substitution-j-bellingham",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "J. Bellingham",
+      "detail": "On: M. Sabitzer"
+    },
+    {
+      "id": "87-0-substitution-v-gyokeres",
+      "anchor": "e-87-0-substitution-v-gyokeres",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Arsenal",
+      "player": "V. Gyokeres",
+      "detail": "On: M. Merino"
+    },
+    {
+      "id": "89-0-substitution-j-gadou",
+      "anchor": "e-89-0-substitution-j-gadou",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Dortmund",
+      "player": "J. Gadou",
+      "detail": "On: F. Mane"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Arsenal",
+      "team_slug": "arsenal",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "Kepa Arrizabalaga",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Ben White",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Ezri Konsa",
+          "position": "DF",
+          "slug": "ezri-konsa"
+        },
+        {
+          "number": 6,
+          "name": "Gabriel Magalhães",
+          "position": "DF",
+          "slug": "gabriel-magalhaes"
+        },
+        {
+          "number": 5,
+          "name": "Piero Hincapié",
+          "position": "DF",
+          "slug": "piero-hincapie"
+        },
+        {
+          "number": 49,
+          "name": "Myles Lewis-Skelly",
+          "position": "MF",
+          "slug": "myles-lewis-skelly"
+        },
+        {
+          "number": 41,
+          "name": "Declan Rice",
+          "position": "MF",
+          "slug": "declan-rice"
+        },
+        {
+          "number": 20,
+          "name": "Noni Madueke",
+          "position": "MF",
+          "slug": "noni-madueke"
+        },
+        {
+          "number": 8,
+          "name": "Martin Ødegaard",
+          "position": "MF",
+          "slug": "martin-odegaard"
+        },
+        {
+          "number": 17,
+          "name": "Christos Tzolis",
+          "position": "MF",
+          "slug": "c-tzolis"
+        },
+        {
+          "number": 14,
+          "name": "Viktor Gyökeres",
+          "position": "FW",
+          "slug": "viktor-gyokeres"
+        }
+      ],
+      "bench": [
+        {
+          "number": 55,
+          "name": "Jack Porter",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Illan Meslier",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "William Saliba",
+          "position": "DF",
+          "slug": "william-saliba"
+        },
+        {
+          "number": 3,
+          "name": "Cristhian Mosquera",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "Jurriën Timber",
+          "position": "DF",
+          "slug": "jurrien-timber"
+        },
+        {
+          "number": 33,
+          "name": "Riccardo Calafiori",
+          "position": "DF",
+          "slug": "r-calafiori"
+        },
+        {
+          "number": 10,
+          "name": "Eberechi Eze",
+          "position": "MF",
+          "slug": "eberechi-eze"
+        },
+        {
+          "number": 23,
+          "name": "Mikel Merino",
+          "position": "MF",
+          "slug": "mikel-merino"
+        },
+        {
+          "number": 39,
+          "name": "Bruno Guimarães",
+          "position": "MF",
+          "slug": "bruno-guimaraes"
+        },
+        {
+          "number": 56,
+          "name": "Max Dowman",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "Kai Havertz",
+          "position": "FW",
+          "slug": "kai-havertz"
+        }
+      ]
+    },
+    "away": {
+      "team": "Borussia Dortmund",
+      "team_slug": "borussia-dortmund",
+      "formation": "3-4-2-1",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Gregor Kobel",
+          "position": "GK",
+          "slug": "gregor-kobel"
+        },
+        {
+          "number": 22,
+          "name": "Joane Gadou",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Waldemar Anton",
+          "position": "DF",
+          "slug": "waldemar-anton"
+        },
+        {
+          "number": 4,
+          "name": "Nico Schlotterbeck",
+          "position": "DF",
+          "slug": "nico-schlotterbeck"
+        },
+        {
+          "number": 26,
+          "name": "Julian Ryerson",
+          "position": "MF",
+          "slug": "julian-ryerson"
+        },
+        {
+          "number": 8,
+          "name": "Felix Nmecha",
+          "position": "MF",
+          "slug": "felix-nmecha"
+        },
+        {
+          "number": 25,
+          "name": "Joey Veerman",
+          "position": "MF",
+          "slug": "joey-veerman"
+        },
+        {
+          "number": 24,
+          "name": "Daniel Svensson",
+          "position": "MF",
+          "slug": "daniel-svensson"
+        },
+        {
+          "number": 7,
+          "name": "Jobe Bellingham",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "Maximilian Beier",
+          "position": "FW",
+          "slug": "maximilian-beier"
+        },
+        {
+          "number": 21,
+          "name": "Fábio Silva",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "Patrick Drewes",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Alexander Meyer",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "Ramy Bensebaini",
+          "position": "DF",
+          "slug": "ramy-bensebaini"
+        },
+        {
+          "number": 39,
+          "name": "Filippo Mané",
+          "position": "DF",
+          "slug": "f-mane"
+        },
+        {
+          "number": 49,
+          "name": "Luca Reggiani",
+          "position": "DF",
+          "slug": "l-reggiani"
+        },
+        {
+          "number": 17,
+          "name": "Carney Chukwuemeka",
+          "position": "MF",
+          "slug": "carney-chukwuemeka"
+        },
+        {
+          "number": 18,
+          "name": "Ethan Nwaneri",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Marcel Sabitzer",
+          "position": "MF",
+          "slug": "marcel-sabitzer"
+        },
+        {
+          "number": 19,
+          "name": "Konstantinos Karetsas",
+          "position": "MF",
+          "slug": "k-karetsas"
+        },
+        {
+          "number": 44,
+          "name": "Enzo dos Santos",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Serhou Guirassy",
+          "position": "FW",
+          "slug": "s-guirassy"
+        },
+        {
+          "number": 41,
+          "name": "Mathis Albert",
+          "position": "FW",
+          "slug": "m-albert"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 61,
+      "away": 39,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 27,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.93,
+      "away": 0.88,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 496,
+      "away": 321,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 87,
+      "away": 82,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 5,
+      "away": 12,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Martin Ødegaard",
+      "slug": "martin-odegaard",
+      "number": 8,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 84,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Joey Veerman",
+      "slug": "joey-veerman",
+      "number": 25,
+      "position": "MF",
+      "rating": 8.3,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Joane Gadou",
+      "number": 22,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Viktor Gyökeres",
+      "slug": "viktor-gyokeres",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 84,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Kepa Arrizabalaga",
+      "number": 13,
+      "position": "GK",
+      "rating": 7.5,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Maximilian Beier",
+      "slug": "maximilian-beier",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 64,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Noni Madueke",
+      "slug": "noni-madueke",
+      "number": 20,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 84,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Waldemar Anton",
+      "slug": "waldemar-anton",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "Declan Rice",
+      "slug": "declan-rice",
+      "number": 41,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Nico Schlotterbeck",
+      "slug": "nico-schlotterbeck",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 84,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Svensson",
+      "slug": "daniel-svensson",
+      "number": 24,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "Ezri Konsa",
+      "slug": "ezri-konsa",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Gregor Kobel",
+      "slug": "gregor-kobel",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Jobe Bellingham",
+      "number": 7,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "Piero Hincapié",
+      "slug": "piero-hincapie",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "Myles Lewis-Skelly",
+      "slug": "myles-lewis-skelly",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "Bruno Guimarães",
+      "slug": "bruno-guimaraes",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Julian Ryerson",
+      "slug": "julian-ryerson",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "Ben White",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "Eberechi Eze",
+      "slug": "eberechi-eze",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Konstantinos Karetsas",
+      "slug": "k-karetsas",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Gabriel Magalhães",
+      "slug": "gabriel-magalhaes",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "Serhou Guirassy",
+      "slug": "s-guirassy",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Jurriën Timber",
+      "slug": "jurrien-timber",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 19,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Marcel Sabitzer",
+      "slug": "marcel-sabitzer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Fábio Silva",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "Christos Tzolis",
+      "slug": "c-tzolis",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "Felix Nmecha",
+      "slug": "felix-nmecha",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 84
+    }
+  ]
+}

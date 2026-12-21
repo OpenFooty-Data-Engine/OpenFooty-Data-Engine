@@ -1,0 +1,942 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-paderborn-07-vs-eintracht-frankfurt-bundesliga-2026-11-07",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-paderborn-07-vs-eintracht-frankfurt-bundesliga-2026-11-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:43+00:00",
+    "last_updated_at": "2026-11-10T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-paderborn-07-vs-eintracht-frankfurt-bundesliga-2026-11-07",
+    "slug": "sc-paderborn-07-vs-eintracht-frankfurt-bundesliga-2026-11-07",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-07T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Home Deluxe Arena",
+      "city": "Paderborn"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Bastian Dankert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Paderborn 07",
+      "slug": "sc-paderborn-07",
+      "code": "SCP",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-paderborn-07"
+    },
+    "away": {
+      "name": "Eintracht Frankfurt",
+      "slug": "eintracht-frankfurt",
+      "code": "EIN",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/eintracht-frankfurt"
+    }
+  },
+  "goals": [
+    {
+      "id": "23-0-goal-jonathan-burkardt",
+      "anchor": "e-23-0-goal-jonathan-burkardt",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Farès Chaïbi",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-goal-raphael-obermair",
+      "anchor": "e-45-0-goal-raphael-obermair",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Raphael Obermair",
+      "assist": "Ruben Müller",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-penalty-marvin-pieringer",
+      "anchor": "e-73-0-penalty-marvin-pieringer",
+      "minute": 73,
+      "clock": "73'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Marvin Pieringer",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-goal-jonathan-burkardt",
+      "anchor": "e-90-3-goal-jonathan-burkardt",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "23-0-goal-jonathan-burkardt",
+      "anchor": "e-23-0-goal-jonathan-burkardt",
+      "minute": 23,
+      "clock": "23'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "assist": "Farès Chaïbi",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-goal-raphael-obermair",
+      "anchor": "e-45-0-goal-raphael-obermair",
+      "minute": 45,
+      "clock": "45'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Raphael Obermair",
+      "assist": "Ruben Müller",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-ansgar-knauff",
+      "anchor": "e-45-0-substitution-ansgar-knauff",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Ansgar Knauff",
+      "detail": "On: Nnamdi Collins"
+    },
+    {
+      "id": "45-0-substitution-noel-aseko",
+      "anchor": "e-45-0-substitution-noel-aseko",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Noel Aseko",
+      "detail": "On: Oscar Winther Højlund"
+    },
+    {
+      "id": "45-0-substitution-gabriel-vidovic",
+      "anchor": "e-45-0-substitution-gabriel-vidovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Gabriel Vidović",
+      "detail": "On: Deniz Zeitler"
+    },
+    {
+      "id": "60-0-yellow_card-elias-niklas-baum",
+      "anchor": "e-60-0-yellow-card-elias-niklas-baum",
+      "minute": 60,
+      "clock": "60'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Elias Niklas Baum"
+    },
+    {
+      "id": "64-0-substitution-can-yilmaz-uzun",
+      "anchor": "e-64-0-substitution-can-yilmaz-uzun",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Can Yilmaz Uzun",
+      "detail": "On: Younes Ebnoutalib"
+    },
+    {
+      "id": "64-0-substitution-ritsu-doan",
+      "anchor": "e-64-0-substitution-ritsu-doan",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Ritsu Doan",
+      "detail": "On: Niko Iličević"
+    },
+    {
+      "id": "65-0-substitution-ruben-muller",
+      "anchor": "e-65-0-substitution-ruben-muller",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Ruben Müller",
+      "detail": "On: Marvin Pieringer"
+    },
+    {
+      "id": "65-0-substitution-raphael-obermair",
+      "anchor": "e-65-0-substitution-raphael-obermair",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Raphael Obermair",
+      "detail": "On: Clemens Lippmann"
+    },
+    {
+      "id": "73-0-penalty-marvin-pieringer",
+      "anchor": "e-73-0-penalty-marvin-pieringer",
+      "minute": 73,
+      "clock": "73'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Marvin Pieringer",
+      "credited_side": "home"
+    },
+    {
+      "id": "74-0-substitution-stefano-marino",
+      "anchor": "e-74-0-substitution-stefano-marino",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Stefano Marino",
+      "detail": "On: Rayan Philippe"
+    },
+    {
+      "id": "75-0-red_card-elias-niklas-baum",
+      "anchor": "e-75-0-red-card-elias-niklas-baum",
+      "minute": 75,
+      "clock": "75'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Elias Niklas Baum"
+    },
+    {
+      "id": "80-0-yellow_card-deniz-zeitler",
+      "anchor": "e-80-0-yellow-card-deniz-zeitler",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Deniz Zeitler"
+    },
+    {
+      "id": "85-0-substitution-raphael-onyedika-nwadike",
+      "anchor": "e-85-0-substitution-raphael-onyedika-nwadike",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Raphael Onyedika Nwadike",
+      "detail": "On: Love Arrhov"
+    },
+    {
+      "id": "86-0-yellow_card-nnamdi-collins",
+      "anchor": "e-86-0-yellow-card-nnamdi-collins",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Nnamdi Collins"
+    },
+    {
+      "id": "88-0-substitution-deniz-zeitler",
+      "anchor": "e-88-0-substitution-deniz-zeitler",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Paderborn 07",
+      "player": "Deniz Zeitler",
+      "detail": "On: Steffen Tigges"
+    },
+    {
+      "id": "90-3-goal-jonathan-burkardt",
+      "anchor": "e-90-3-goal-jonathan-burkardt",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Eintracht Frankfurt",
+      "player": "Jonathan Burkardt",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Paderborn 07",
+      "team_slug": "sc-paderborn-07",
+      "formation": "3-5-2",
+      "coach": "R. Kettemann",
+      "starting_xi": [
+        {
+          "number": 15,
+          "name": "N. Noll",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "J. ter Horst",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "T. Scheller",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Hansen",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "L. Curda",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "T. Baack",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "S. Castañeda",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "G. Vidović",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "R. Obermair",
+          "position": "MF",
+          "slug": "r-obermair"
+        },
+        {
+          "number": 2,
+          "name": "Ruben Müller",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "S. Marino",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "F. Götze",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "C. Lippmann",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "R. Philippe",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "M. Pieringer",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "M. Schubert",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Jonah Benedict Sticker",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "S. Tigges",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "L. Ulrich",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "D. Zeitler",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Eintracht Frankfurt",
+      "team_slug": "eintracht-frankfurt",
+      "formation": "4-2-3-1",
+      "coach": "A. Hütter",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Atubolu",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "A. Knauff",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "R. Koch",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Brassier",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Elias Baum",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "R. Onyedika",
+          "position": "MF",
+          "slug": "r-onyedika"
+        },
+        {
+          "number": 15,
+          "name": "N. Aséko Nkili",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Dōan",
+          "position": "MF",
+          "slug": "ritsu-doan"
+        },
+        {
+          "number": 42,
+          "name": "C. Uzun",
+          "position": "MF",
+          "slug": "can-uzun"
+        },
+        {
+          "number": 8,
+          "name": "F. Chaïbi",
+          "position": "MF",
+          "slug": "fares-chaibi"
+        },
+        {
+          "number": 9,
+          "name": "J. Burkardt",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "Kauã Santos",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "J. Maluze",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Pimpong",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "N. Ilicevic",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "O. HÃ¸jlund",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Y. Ebnoutalib",
+          "position": "FW",
+          "slug": "y-ebnoutalib"
+        },
+        {
+          "number": 34,
+          "name": "N. Collins",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "T. Chandler",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "L. Arrhov",
+          "position": "MF",
+          "slug": "l-arrhov"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.42,
+      "away": 1.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 492,
+      "away": 474,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "M. Pieringer",
+      "number": 18,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 25,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Burkardt",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "R. Obermair",
+      "slug": "r-obermair",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 65,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Chaïbi",
+      "slug": "fares-chaibi",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. ter Horst",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Philippe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brassier",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Scheller",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Tigges",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ebnoutalib",
+      "slug": "y-ebnoutalib",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hansen",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Marino",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "O. HÃ¸jlund",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "G. Vidović",
+      "number": 40,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "S. Castañeda",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ruben Müller",
+      "number": 2,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Dōan",
+      "slug": "ritsu-doan",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 64
+    },
+    {
+      "team_side": "away",
+      "name": "R. Koch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Atubolu",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Baack",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Curda",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Onyedika",
+      "slug": "r-onyedika",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "N. Collins",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "C. Uzun",
+      "slug": "can-uzun",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "D. Zeitler",
+      "number": 38,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 42
+    },
+    {
+      "team_side": "away",
+      "name": "N. Aséko Nkili",
+      "number": 15,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "L. Arrhov",
+      "slug": "l-arrhov",
+      "number": 31,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "C. Lippmann",
+      "number": 29,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ilicevic",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 26
+    },
+    {
+      "team_side": "home",
+      "name": "N. Noll",
+      "number": 15,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Knauff",
+      "number": 7,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Elias Baum",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "F. Götze",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Schubert",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jonah Benedict Sticker",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Ulrich",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Chandler",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Kauã Santos",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Maluze",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pimpong",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

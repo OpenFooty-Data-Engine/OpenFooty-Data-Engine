@@ -1,0 +1,887 @@
+{
+  "meta": {
+    "id": "cornerflick:match:derby-vs-bolton-championship-2026-11-06",
+    "url": "https://cornerflick.com/football/championship/matches/derby-vs-bolton-championship-2026-11-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:48:51+00:00",
+    "last_updated_at": "2026-11-09T23:01:13+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:derby-vs-bolton-championship-2026-11-06",
+    "slug": "derby-vs-bolton-championship-2026-11-06",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-11-06T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Pride Park Stadium",
+      "city": "Derby"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "James Bell"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Derby",
+      "slug": "derby",
+      "code": "DER",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/derby"
+    },
+    "away": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    }
+  },
+  "goals": [
+    {
+      "id": "42-0-goal-ruben-rodrigues",
+      "anchor": "e-42-0-goal-ruben-rodrigues",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-ryan-nyambe",
+      "anchor": "e-46-0-goal-ryan-nyambe",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Ryan Nyambe",
+      "assist": "Mohammed Fuseini",
+      "credited_side": "home"
+    },
+    {
+      "id": "49-0-goal-jack-robinson",
+      "anchor": "e-49-0-goal-jack-robinson",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Jack Robinson",
+      "assist": "Carlton Morris",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-4-goal-rhian-brewster",
+      "anchor": "e-90-4-goal-rhian-brewster",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Rhian Brewster",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "42-0-goal-ruben-rodrigues",
+      "anchor": "e-42-0-goal-ruben-rodrigues",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "assist": "Gaizka Larrazabal",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-goal-ryan-nyambe",
+      "anchor": "e-46-0-goal-ryan-nyambe",
+      "minute": 46,
+      "clock": "46'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Ryan Nyambe",
+      "assist": "Mohammed Fuseini",
+      "credited_side": "home"
+    },
+    {
+      "id": "49-0-goal-jack-robinson",
+      "anchor": "e-49-0-goal-jack-robinson",
+      "minute": 49,
+      "clock": "49'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Jack Robinson",
+      "assist": "Carlton Morris",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-yellow_card-luca-stephenson",
+      "anchor": "e-62-0-yellow-card-luca-stephenson",
+      "minute": 62,
+      "clock": "62'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Luca Stephenson"
+    },
+    {
+      "id": "70-0-substitution-thierry-gale",
+      "anchor": "e-70-0-substitution-thierry-gale",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Thierry Gale",
+      "detail": "On: Kyliane Dong"
+    },
+    {
+      "id": "71-0-substitution-luca-stephenson",
+      "anchor": "e-71-0-substitution-luca-stephenson",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Luca Stephenson",
+      "detail": "On: Atsuki Ito"
+    },
+    {
+      "id": "71-0-substitution-xavier-simons",
+      "anchor": "e-71-0-substitution-xavier-simons",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Xavier Simons",
+      "detail": "On: Samuel Iling"
+    },
+    {
+      "id": "73-0-substitution-lewis-travis",
+      "anchor": "e-73-0-substitution-lewis-travis",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Lewis Travis",
+      "detail": "On: Alex Mowatt"
+    },
+    {
+      "id": "82-0-substitution-akin-famewo",
+      "anchor": "e-82-0-substitution-akin-famewo",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Akin Famewo",
+      "detail": "On: Thelonius Bair"
+    },
+    {
+      "id": "90-5-yellow_card-gaizka-larrazabal",
+      "anchor": "e-90-5-yellow-card-gaizka-larrazabal",
+      "minute": 90,
+      "extra": 5,
+      "clock": "90+5'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal"
+    },
+    {
+      "id": "90-4-goal-rhian-brewster",
+      "anchor": "e-90-4-goal-rhian-brewster",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Rhian Brewster",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-substitution-mohammed-fuseini",
+      "anchor": "e-90-3-substitution-mohammed-fuseini",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Mohammed Fuseini",
+      "detail": "On: Oscar Fraulo"
+    },
+    {
+      "id": "90-3-substitution-carlton-morris",
+      "anchor": "e-90-3-substitution-carlton-morris",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Derby",
+      "player": "Carlton Morris",
+      "detail": "On: Lars-Jørgen Salvesen"
+    },
+    {
+      "id": "90-2-substitution-ruben-rodrigues",
+      "anchor": "e-90-2-substitution-ruben-rodrigues",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "detail": "On: Max Lott"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Derby",
+      "team_slug": "derby",
+      "formation": "4-2-3-1",
+      "coach": "J. Eustace",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Widell Zetterström",
+          "position": "GK",
+          "slug": "jacob-widell-zetterstrom"
+        },
+        {
+          "number": 24,
+          "name": "R. Nyambe",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "S. Duffy",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "D. Sanderson",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "J. Robinson",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "L. Travis",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "D. Ozoh",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "M. Fuseini",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. Clark",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Brewster",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Morris",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "Rio Canoville",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "C. Blackett-Taylor",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "F. Bilbija",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "O. Fraulo",
+          "position": "MF"
+        },
+        {
+          "number": 43,
+          "name": "I. Gordon",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Johnston",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "A. Mowatt",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Salvesen",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "J. Vickers",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Luca Stephenson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "D. Harrington",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "K. Dong",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 29,
+      "away": 71,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 9,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.52,
+      "away": 1.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 231,
+      "away": 554,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 92,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Morris",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 93,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Brewster",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Robinson",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nyambe",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Sheehan",
+      "slug": "j-sheehan",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Fuseini",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 93,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Widell Zetterström",
+      "slug": "jacob-widell-zetterstrom",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Famewo",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "S. Duffy",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ozoh",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Forino-Joseph",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Mowatt",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "S. Dalby",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "D. Sanderson",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Clark",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "K. Dong",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Travis",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Luca Stephenson",
+      "number": 27,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Vickers",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Salvesen",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Johnston",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "I. Gordon",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Fraulo",
+      "number": 29,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Bilbija",
+      "number": 13,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Blackett-Taylor",
+      "number": 33,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Rio Canoville",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Max Lott",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Harrington",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Davies",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Watson",
+      "number": 12,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

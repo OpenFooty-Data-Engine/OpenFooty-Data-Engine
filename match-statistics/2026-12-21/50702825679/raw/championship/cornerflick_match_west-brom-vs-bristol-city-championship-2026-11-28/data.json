@@ -1,0 +1,854 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-brom-vs-bristol-city-championship-2026-11-28",
+    "url": "https://cornerflick.com/football/championship/matches/west-brom-vs-bristol-city-championship-2026-11-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:45:40+00:00",
+    "last_updated_at": "2026-12-01T23:01:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-brom-vs-bristol-city-championship-2026-11-28",
+    "slug": "west-brom-vs-bristol-city-championship-2026-11-28",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 18",
+    "matchday": 18,
+    "kickoff_at": "2026-11-28T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "The Hawthorns",
+      "city": "West Bromwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Adam Herczeg"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Brom",
+      "slug": "west-brom",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-brom"
+    },
+    "away": {
+      "name": "Bristol City",
+      "slug": "bristol-city",
+      "code": "BRI",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/bristol-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "79-0-goal-j-morgan",
+      "anchor": "e-79-0-goal-j-morgan",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-yellow_card-scott-twine",
+      "anchor": "e-18-0-yellow-card-scott-twine",
+      "minute": 18,
+      "clock": "18'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Scott Twine"
+    },
+    {
+      "id": "28-0-substitution-robert-atkinson",
+      "anchor": "e-28-0-substitution-robert-atkinson",
+      "minute": 28,
+      "clock": "28'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Robert Atkinson",
+      "detail": "On: Lisav Naif Eissat"
+    },
+    {
+      "id": "42-0-yellow_card-lisav-naif-eissat",
+      "anchor": "e-42-0-yellow-card-lisav-naif-eissat",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Lisav Naif Eissat"
+    },
+    {
+      "id": "45-6-red_card-lisav-naif-eissat",
+      "anchor": "e-45-6-red-card-lisav-naif-eissat",
+      "minute": 45,
+      "extra": 6,
+      "clock": "45+6'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Lisav Naif Eissat"
+    },
+    {
+      "id": "45-0-substitution-lorent-tolaj",
+      "anchor": "e-45-0-substitution-lorent-tolaj",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "lorent tolaj",
+      "detail": "On: N.Eile"
+    },
+    {
+      "id": "62-0-substitution-jed-wallace",
+      "anchor": "e-62-0-substitution-jed-wallace",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Jed Wallace",
+      "detail": "On: Yu Hirakawa"
+    },
+    {
+      "id": "62-0-substitution-conor-townsend",
+      "anchor": "e-62-0-substitution-conor-townsend",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Conor Townsend",
+      "detail": "On: Kareem Tunde"
+    },
+    {
+      "id": "63-0-substitution-felix-horn-myhre",
+      "anchor": "e-63-0-substitution-felix-horn-myhre",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Felix Horn Myhre",
+      "detail": "On: Tammer Bany Odeh"
+    },
+    {
+      "id": "72-0-substitution-aune-heggebo",
+      "anchor": "e-72-0-substitution-aune-heggebo",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Aune Heggebo",
+      "detail": "On: Barney Stewart"
+    },
+    {
+      "id": "74-0-substitution-dominic-ballard",
+      "anchor": "e-74-0-substitution-dominic-ballard",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Dominic Ballard",
+      "detail": "On: Elijah Adebayo"
+    },
+    {
+      "id": "74-0-substitution-scott-twine",
+      "anchor": "e-74-0-substitution-scott-twine",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bristol City",
+      "player": "Scott Twine",
+      "detail": "On: Sam Bellis"
+    },
+    {
+      "id": "79-0-goal-j-morgan",
+      "anchor": "e-79-0-goal-j-morgan",
+      "minute": 79,
+      "clock": "79'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-yellow_card-nathaniel-phillips",
+      "anchor": "e-80-0-yellow-card-nathaniel-phillips",
+      "minute": 80,
+      "clock": "80'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "Nathaniel Phillips"
+    },
+    {
+      "id": "85-0-substitution-j-morgan",
+      "anchor": "e-85-0-substitution-j-morgan",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Brom",
+      "player": "J. Morgan",
+      "detail": "On: Michael Johnston"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Brom",
+      "team_slug": "west-brom",
+      "formation": "4-4-2",
+      "coach": "J. Morrison",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. O’Leary",
+          "position": "GK",
+          "slug": "m-oleary"
+        },
+        {
+          "number": 18,
+          "name": "B. Pereira",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Phillips",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "C. Mepham",
+          "position": "DF",
+          "slug": "c-mepham"
+        },
+        {
+          "number": 22,
+          "name": "C. Townsend",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Harry Whitwell",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "J. Molumby",
+          "position": "MF",
+          "slug": "j-molumby"
+        },
+        {
+          "number": 7,
+          "name": "F. Myhre",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "C. Styles",
+          "position": "MF",
+          "slug": "c-styles"
+        },
+        {
+          "number": 19,
+          "name": "A. Heggebø",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "J. Morgan",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "T. Bany",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "M. Ingram",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "B. Stewart",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "G. Campbell",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "K. Tunde",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "M. Johnston",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "R. Parmar",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "A. Maughan",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "M. Crowther",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bristol City",
+      "team_slug": "bristol-city",
+      "formation": "4-2-3-1",
+      "coach": "M. Skubala",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "B. Collins",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "G. Tanner",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "R. Dickie",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Atkinson",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "Rio Cardines",
+          "position": "DF",
+          "slug": "rio-cardines"
+        },
+        {
+          "number": 12,
+          "name": "J. Knight",
+          "position": "MF",
+          "slug": "j-knight"
+        },
+        {
+          "number": 8,
+          "name": "J. Williams",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Wallace",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "D. Ballard",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Twine",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Tolaj",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 45,
+          "name": "E. Adebayo",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "S. Bell",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "N. Eile",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "L. Eissat",
+          "position": "DF",
+          "slug": "l-eissat"
+        },
+        {
+          "number": 7,
+          "name": "Y. Hirakawa",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "T. Horvat",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "A. Randell",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "S. Tickle",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "G. Yah",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 72,
+      "away": 28,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.43,
+      "away": 0.29,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 10,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 623,
+      "away": 234,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Morgan",
+      "number": 11,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 85,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Townsend",
+      "number": 22,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "N. Phillips",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Mepham",
+      "slug": "c-mepham",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Pereira",
+      "number": 18,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Styles",
+      "slug": "c-styles",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Molumby",
+      "slug": "j-molumby",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Eile",
+      "number": 38,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "G. Tanner",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rio Cardines",
+      "slug": "rio-cardines",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Tunde",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "R. Dickie",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. O’Leary",
+      "slug": "m-oleary",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Harry Whitwell",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Wallace",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "R. Atkinson",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "A. Heggebø",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "M. Johnston",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "B. Stewart",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "E. Adebayo",
+      "number": 45,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Hirakawa",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 28
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bany",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "F. Myhre",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "away",
+      "name": "S. Twine",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "J. Knight",
+      "slug": "j-knight",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Tolaj",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bell",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "J. Williams",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ballard",
+      "number": 23,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "B. Collins",
+      "number": 40,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Eissat",
+      "slug": "l-eissat",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 23
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ingram",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Campbell",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Parmar",
+      "number": 32,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Maughan",
+      "number": 31,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crowther",
+      "number": 35,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Horvat",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Randell",
+      "number": 4,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tickle",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Yah",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

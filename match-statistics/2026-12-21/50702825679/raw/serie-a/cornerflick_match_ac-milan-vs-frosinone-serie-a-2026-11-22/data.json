@@ -1,0 +1,1110 @@
+{
+  "meta": {
+    "id": "cornerflick:match:ac-milan-vs-frosinone-serie-a-2026-11-22",
+    "url": "https://cornerflick.com/football/serie-a/matches/ac-milan-vs-frosinone-serie-a-2026-11-22",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:19:28+00:00",
+    "last_updated_at": "2026-11-25T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:ac-milan-vs-frosinone-serie-a-2026-11-22",
+    "slug": "ac-milan-vs-frosinone-serie-a-2026-11-22",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-22T17:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    },
+    "venue": {
+      "name": "San Siro/Giuseppe Meazza",
+      "city": "Milan"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luca J. Pairetto"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AC Milan",
+      "slug": "ac-milan",
+      "code": "ACM",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/ac-milan"
+    },
+    "away": {
+      "name": "Frosinone",
+      "slug": "frosinone",
+      "code": "FRO",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/frosinone"
+    }
+  },
+  "goals": [
+    {
+      "id": "4-0-own_goal-gabriele-calvani",
+      "anchor": "e-4-0-own-goal-gabriele-calvani",
+      "minute": 4,
+      "clock": "4'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Gabriele Calvani",
+      "credited_side": "home"
+    },
+    {
+      "id": "19-0-goal-goncalo-ramos",
+      "anchor": "e-19-0-goal-goncalo-ramos",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Gonçalo Ramos",
+      "assist": "Adrien Rabiot",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-goal-patrizio-masini",
+      "anchor": "e-25-0-goal-patrizio-masini",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Patrizio Masini",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-ardon-jashari",
+      "anchor": "e-48-0-goal-ardon-jashari",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Ardon Jashari",
+      "assist": "Adrien Rabiot",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-alphadjo-cisse",
+      "anchor": "e-60-0-goal-alphadjo-cisse",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Alphadjo Cissè",
+      "assist": "Diego Moreira",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-goal-christian-pulisic",
+      "anchor": "e-68-0-goal-christian-pulisic",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Christian Pulisic",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "4-0-own_goal-gabriele-calvani",
+      "anchor": "e-4-0-own-goal-gabriele-calvani",
+      "minute": 4,
+      "clock": "4'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Gabriele Calvani",
+      "credited_side": "home"
+    },
+    {
+      "id": "19-0-goal-goncalo-ramos",
+      "anchor": "e-19-0-goal-goncalo-ramos",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Gonçalo Ramos",
+      "assist": "Adrien Rabiot",
+      "credited_side": "home"
+    },
+    {
+      "id": "25-0-goal-patrizio-masini",
+      "anchor": "e-25-0-goal-patrizio-masini",
+      "minute": 25,
+      "clock": "25'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Patrizio Masini",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-yellow_card-giorgio-cittadini",
+      "anchor": "e-34-0-yellow-card-giorgio-cittadini",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Giorgio Cittadini"
+    },
+    {
+      "id": "40-0-yellow_card-giacomo-calo",
+      "anchor": "e-40-0-yellow-card-giacomo-calo",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Giacomo Calò"
+    },
+    {
+      "id": "45-0-substitution-davide-bartesaghi",
+      "anchor": "e-45-0-substitution-davide-bartesaghi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Davide Bartesaghi",
+      "detail": "On: Ardon Jashari"
+    },
+    {
+      "id": "45-0-substitution-giorgio-cittadini",
+      "anchor": "e-45-0-substitution-giorgio-cittadini",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Giorgio Cittadini",
+      "detail": "On: Wisdom Amey"
+    },
+    {
+      "id": "48-0-goal-ardon-jashari",
+      "anchor": "e-48-0-goal-ardon-jashari",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Ardon Jashari",
+      "assist": "Adrien Rabiot",
+      "credited_side": "home"
+    },
+    {
+      "id": "51-0-substitution-goncalo-ramos",
+      "anchor": "e-51-0-substitution-goncalo-ramos",
+      "minute": 51,
+      "clock": "51'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Gonçalo Ramos",
+      "detail": "On: Alphadjo Cissè"
+    },
+    {
+      "id": "57-0-yellow_card-ilario-monterisi",
+      "anchor": "e-57-0-yellow-card-ilario-monterisi",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Ilario Monterisi"
+    },
+    {
+      "id": "60-0-goal-alphadjo-cisse",
+      "anchor": "e-60-0-goal-alphadjo-cisse",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Alphadjo Cissè",
+      "assist": "Diego Moreira",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-var-alphadjo-cisse",
+      "anchor": "e-60-0-var-alphadjo-cisse",
+      "minute": 60,
+      "clock": "60'",
+      "type": "var",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Alphadjo Cissè",
+      "detail": "Goal confirmed"
+    },
+    {
+      "id": "62-0-substitution-giorgi-kvernadze",
+      "anchor": "e-62-0-substitution-giorgi-kvernadze",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Giorgi Kvernadze",
+      "detail": "On: Daniel Birligea"
+    },
+    {
+      "id": "62-0-substitution-enzo-tchato",
+      "anchor": "e-62-0-substitution-enzo-tchato",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Enzo Tchato",
+      "detail": "On: Aleksa Terzić"
+    },
+    {
+      "id": "66-0-yellow_card-anthony-oyono",
+      "anchor": "e-66-0-yellow-card-anthony-oyono",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Anthony Oyono"
+    },
+    {
+      "id": "68-0-goal-christian-pulisic",
+      "anchor": "e-68-0-goal-christian-pulisic",
+      "minute": 68,
+      "clock": "68'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Christian Pulisic",
+      "credited_side": "home"
+    },
+    {
+      "id": "71-0-substitution-sankhoun-diawara",
+      "anchor": "e-71-0-substitution-sankhoun-diawara",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Sankhoun Diawara",
+      "detail": "On: Strahinja Pavlovic"
+    },
+    {
+      "id": "71-0-substitution-yunus-musah",
+      "anchor": "e-71-0-substitution-yunus-musah",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Yunus Musah",
+      "detail": "On: Pervis Estupinan"
+    },
+    {
+      "id": "74-0-substitution-romano-schmid",
+      "anchor": "e-74-0-substitution-romano-schmid",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Romano Schmid",
+      "detail": "On: Alessio Zerbin"
+    },
+    {
+      "id": "76-0-substitution-giacomo-calo",
+      "anchor": "e-76-0-substitution-giacomo-calo",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Frosinone",
+      "player": "Giacomo Calò",
+      "detail": "On: Anouar El Azzouzi"
+    },
+    {
+      "id": "81-0-substitution-christian-pulisic",
+      "anchor": "e-81-0-substitution-christian-pulisic",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Christian Pulisic",
+      "detail": "On: Omari Hutchinson"
+    },
+    {
+      "id": "87-0-yellow_card-alphadjo-cisse",
+      "anchor": "e-87-0-yellow-card-alphadjo-cisse",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "AC Milan",
+      "player": "Alphadjo Cissè"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AC Milan",
+      "team_slug": "ac-milan",
+      "formation": "4-4-1-1",
+      "coach": "Ruben Amorim",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "M. Maignan",
+          "position": "GK",
+          "slug": "mike-maignan"
+        },
+        {
+          "number": 5,
+          "name": "K. De Winter",
+          "position": "DF",
+          "slug": "koni-de-winter"
+        },
+        {
+          "number": 34,
+          "name": "Mario Gila",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "S. Bocoum",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "D. Bartesaghi",
+          "position": "DF",
+          "slug": "d-bartesaghi"
+        },
+        {
+          "number": 22,
+          "name": "Diego Moreira",
+          "position": "MF",
+          "slug": "diego-moreira"
+        },
+        {
+          "number": 14,
+          "name": "L. Modrić",
+          "position": "MF",
+          "slug": "luka-modric"
+        },
+        {
+          "number": 12,
+          "name": "A. Rabiot",
+          "position": "MF",
+          "slug": "adrien-rabiot"
+        },
+        {
+          "number": 80,
+          "name": "Y. Musah",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "C. Pulišić",
+          "position": "MF",
+          "slug": "christian-pulisic"
+        },
+        {
+          "number": 9,
+          "name": "Gonçalo Ramos",
+          "position": "FW",
+          "slug": "goncalo-ramos"
+        }
+      ],
+      "bench": [
+        {
+          "number": 96,
+          "name": "L. Torriani",
+          "position": "GK",
+          "slug": "l-torriani"
+        },
+        {
+          "number": 42,
+          "name": "F. Terracciano",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "M. Pittarella",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "S. Pavlović",
+          "position": "DF",
+          "slug": "s-pavlovic"
+        },
+        {
+          "number": 73,
+          "name": "F. Camarda",
+          "position": "FW",
+          "slug": "f-camarda"
+        },
+        {
+          "number": 48,
+          "name": "El Hadji Malick Cissé",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "C. Comotto",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "P. Estupiñán",
+          "position": "DF",
+          "slug": "pervis-estupinan"
+        },
+        {
+          "number": 20,
+          "name": "O. Hutchinson",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "A. Jashari",
+          "position": "MF",
+          "slug": "ardon-jashari"
+        },
+        {
+          "number": 70,
+          "name": "A. Cissè",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Frosinone",
+      "team_slug": "frosinone",
+      "formation": "4-2-3-1",
+      "coach": "M. Alvini",
+      "starting_xi": [
+        {
+          "number": 22,
+          "name": "L. Palmisani",
+          "position": "GK",
+          "slug": "l-palmisani"
+        },
+        {
+          "number": 20,
+          "name": "A. Oyono",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "G. Calvani",
+          "position": "DF",
+          "slug": "g-calvani"
+        },
+        {
+          "number": 2,
+          "name": "G. Cittadini",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "I. Monterisi",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "G. Calò",
+          "position": "MF"
+        },
+        {
+          "number": 73,
+          "name": "P. Masini",
+          "position": "MF"
+        },
+        {
+          "number": 90,
+          "name": "E. Tchato",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "R. Schmid",
+          "position": "MF",
+          "slug": "romano-schmid"
+        },
+        {
+          "number": 17,
+          "name": "G. Kvernadze",
+          "position": "MF",
+          "slug": "g-kvernadze"
+        },
+        {
+          "number": 7,
+          "name": "F. Ghedjemis",
+          "position": "FW",
+          "slug": "fares-ghedjemis"
+        }
+      ],
+      "bench": [
+        {
+          "number": 34,
+          "name": "A. El Azzouzi",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "A. Zerbin",
+          "position": "FW"
+        },
+        {
+          "number": 25,
+          "name": "K. Akpoguma",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "A. Terzić",
+          "position": "DF",
+          "slug": "a-terzic"
+        },
+        {
+          "number": 12,
+          "name": "M. Pisseri",
+          "position": "GK"
+        },
+        {
+          "number": 70,
+          "name": "L. Hasa",
+          "position": "MF",
+          "slug": "l-hasa"
+        },
+        {
+          "number": 40,
+          "name": "S. Fini",
+          "position": "FW",
+          "slug": "s-fini"
+        },
+        {
+          "number": 74,
+          "name": "Omar Fayed",
+          "position": "DF"
+        },
+        {
+          "number": 91,
+          "name": "S. Desplanches",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "Matteo Cichella",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Bîrligea",
+          "position": "FW",
+          "slug": "d-birligea"
+        },
+        {
+          "number": 89,
+          "name": "T. Bobček",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "W. Amey",
+          "position": "DF",
+          "slug": "w-amey"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 53,
+      "away": 47,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 12,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.58,
+      "away": 1.05,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 452,
+      "away": 376,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Rabiot",
+      "slug": "adrien-rabiot",
+      "number": 12,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "C. Pulišić",
+      "slug": "christian-pulisic",
+      "number": 11,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 81,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Jashari",
+      "slug": "ardon-jashari",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 44,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Gonçalo Ramos",
+      "slug": "goncalo-ramos",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.6,
+      "minutes": 51,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Masini",
+      "number": 73,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Ghedjemis",
+      "slug": "fares-ghedjemis",
+      "number": 7,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Modrić",
+      "slug": "luka-modric",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Bocoum",
+      "number": 13,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 71
+    },
+    {
+      "team_side": "home",
+      "name": "K. De Winter",
+      "slug": "koni-de-winter",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Gila",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Diego Moreira",
+      "slug": "diego-moreira",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bartesaghi",
+      "slug": "d-bartesaghi",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "O. Hutchinson",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "M. Maignan",
+      "slug": "mike-maignan",
+      "number": 16,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Musah",
+      "number": 80,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 71
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kvernadze",
+      "slug": "g-kvernadze",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "P. Estupiñán",
+      "slug": "pervis-estupinan",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "S. Pavlović",
+      "slug": "s-pavlovic",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cissè",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 39,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. El Azzouzi",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "A. Zerbin",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bîrligea",
+      "slug": "d-birligea",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "L. Palmisani",
+      "slug": "l-palmisani",
+      "number": 22,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Amey",
+      "slug": "w-amey",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "E. Tchato",
+      "number": 90,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "A. Terzić",
+      "slug": "a-terzic",
+      "number": 71,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "I. Monterisi",
+      "number": 30,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Schmid",
+      "slug": "romano-schmid",
+      "number": 10,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "A. Oyono",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Cittadini",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "G. Calò",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.3,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "G. Calvani",
+      "slug": "g-calvani",
+      "number": 3,
+      "position": "DF",
+      "rating": 4.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Comotto",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Camarda",
+      "slug": "f-camarda",
+      "number": 73,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Torriani",
+      "slug": "l-torriani",
+      "number": 96,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Terracciano",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pittarella",
+      "number": 37,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bobček",
+      "number": 89,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Matteo Cichella",
+      "number": 16,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Desplanches",
+      "number": 91,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Akpoguma",
+      "number": 25,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pisseri",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Hasa",
+      "slug": "l-hasa",
+      "number": 70,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Fini",
+      "slug": "s-fini",
+      "number": 40,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Omar Fayed",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

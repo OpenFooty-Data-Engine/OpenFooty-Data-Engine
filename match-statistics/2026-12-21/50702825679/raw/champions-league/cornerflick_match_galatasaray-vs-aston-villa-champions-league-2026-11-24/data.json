@@ -1,0 +1,862 @@
+{
+  "meta": {
+    "id": "cornerflick:match:galatasaray-vs-aston-villa-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/galatasaray-vs-aston-villa-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:29+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:galatasaray-vs-aston-villa-champions-league-2026-11-24",
+    "slug": "galatasaray-vs-aston-villa-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Rams Park",
+      "city": "Istanbul"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Daniel Siebert"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Galatasaray",
+      "slug": "galatasaray",
+      "code": "GAL",
+      "country_code": "TR",
+      "is_club": true,
+      "colors": {
+        "primary": "#fc8c1a",
+        "secondary": "#fdfcfc",
+        "goalkeeper": {
+          "primary": "#b565aa",
+          "secondary": "#f8fcfb"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/galatasaray"
+    },
+    "away": {
+      "name": "Aston Villa",
+      "slug": "aston-villa",
+      "code": "AST",
+      "country_code": "UK",
+      "is_club": true,
+      "colors": {
+        "primary": "#88002d",
+        "secondary": "#ffffff",
+        "goalkeeper": {
+          "primary": "#d0eb17",
+          "secondary": "#121212"
+        },
+        "source": "kit"
+      },
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/aston-villa"
+    }
+  },
+  "goals": [
+    {
+      "id": "77-0-goal-d-gul",
+      "anchor": "e-77-0-goal-d-gul",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "D. Gul",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "41-0-yellow_card-n-jackson",
+      "anchor": "e-41-0-yellow-card-n-jackson",
+      "minute": 41,
+      "clock": "41'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "N. Jackson"
+    },
+    {
+      "id": "52-0-yellow_card-j-mcginn",
+      "anchor": "e-52-0-yellow-card-j-mcginn",
+      "minute": 52,
+      "clock": "52'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "J. McGinn"
+    },
+    {
+      "id": "53-0-yellow_card-a-batrakov",
+      "anchor": "e-53-0-yellow-card-a-batrakov",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "A. Batrakov"
+    },
+    {
+      "id": "58-0-yellow_card-joao-gomes",
+      "anchor": "e-58-0-yellow-card-joao-gomes",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Joao Gomes"
+    },
+    {
+      "id": "58-0-yellow_card-y-akgun",
+      "anchor": "e-58-0-yellow-card-y-akgun",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "Y. Akgun"
+    },
+    {
+      "id": "62-0-substitution-e-elmali",
+      "anchor": "e-62-0-substitution-e-elmali",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "E. Elmali",
+      "detail": "On: D. Gul"
+    },
+    {
+      "id": "66-0-substitution-alysson",
+      "anchor": "e-66-0-substitution-alysson",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Alysson",
+      "detail": "On: I. Mbaye"
+    },
+    {
+      "id": "66-0-substitution-joao-gomes",
+      "anchor": "e-66-0-substitution-joao-gomes",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "Joao Gomes",
+      "detail": "On: L. Goretzka"
+    },
+    {
+      "id": "74-0-substitution-j-manzambi",
+      "anchor": "e-74-0-substitution-j-manzambi",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "J. Manzambi",
+      "detail": "On: G. Hemmings"
+    },
+    {
+      "id": "74-0-substitution-j-mcginn",
+      "anchor": "e-74-0-substitution-j-mcginn",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "J. McGinn",
+      "detail": "On: R. Barkley"
+    },
+    {
+      "id": "74-0-substitution-m-lemina",
+      "anchor": "e-74-0-substitution-m-lemina",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "M. Lemina",
+      "detail": "On: L. Ugochukwu"
+    },
+    {
+      "id": "74-0-substitution-a-batrakov",
+      "anchor": "e-74-0-substitution-a-batrakov",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "A. Batrakov",
+      "detail": "On: Gabriel Sara"
+    },
+    {
+      "id": "77-0-goal-d-gul",
+      "anchor": "e-77-0-goal-d-gul",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "D. Gul",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-substitution-b-kamara",
+      "anchor": "e-82-0-substitution-b-kamara",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "B. Kamara",
+      "detail": "On: E. Buendia"
+    },
+    {
+      "id": "90-0-yellow_card-r-barkley",
+      "anchor": "e-90-0-yellow-card-r-barkley",
+      "minute": 90,
+      "clock": "90'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "R. Barkley"
+    },
+    {
+      "id": "90-1-yellow_card-u-emery",
+      "anchor": "e-90-1-yellow-card-u-emery",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Aston Villa",
+      "player": "U. Emery"
+    },
+    {
+      "id": "90-2-substitution-l-torreira",
+      "anchor": "e-90-2-substitution-l-torreira",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Galatasaray",
+      "player": "L. Torreira",
+      "detail": "On: I. Gundogan"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Galatasaray",
+      "team_slug": "galatasaray",
+      "formation": "4-3-3",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Uğurcan Çakır",
+          "position": "GK",
+          "slug": "ugurcan-cakir"
+        },
+        {
+          "number": 90,
+          "name": "Wilfried Singo",
+          "position": "DF",
+          "slug": "w-singo"
+        },
+        {
+          "number": 6,
+          "name": "Davinson Sánchez",
+          "position": "DF",
+          "slug": "davinson-sanchez"
+        },
+        {
+          "number": 42,
+          "name": "Abdülkerim Bardakcı",
+          "position": "DF",
+          "slug": "abdulkerim-bardakci"
+        },
+        {
+          "number": 4,
+          "name": "Ismail Jakobs",
+          "position": "DF",
+          "slug": "ismail-jakobs"
+        },
+        {
+          "number": 34,
+          "name": "Lucas Torreira",
+          "position": "MF"
+        },
+        {
+          "number": 99,
+          "name": "Mario Lemina",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Eren Elmalı",
+          "position": "MF",
+          "slug": "eren-elmali"
+        },
+        {
+          "number": 11,
+          "name": "Yunus Akgün",
+          "position": "FW",
+          "slug": "yunus-akgun"
+        },
+        {
+          "number": 83,
+          "name": "Aleksey Batrakov",
+          "position": "FW",
+          "slug": "a-batrakov"
+        },
+        {
+          "number": 53,
+          "name": "Barış Alper Yılmaz",
+          "position": "FW",
+          "slug": "baris-alper-yilmaz"
+        }
+      ],
+      "bench": [
+        {
+          "number": 19,
+          "name": "Günay Güvenç",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "Jankat Yılmaz",
+          "position": "GK",
+          "slug": "j-yilmaz"
+        },
+        {
+          "number": 3,
+          "name": "El Chadaille Bitshiabu",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Gabriel Sara",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Leroy Sané",
+          "position": "FW",
+          "slug": "leroy-sane"
+        },
+        {
+          "number": 18,
+          "name": "Lesley Ugochukwu",
+          "position": "MF",
+          "slug": "l-ugochukwu"
+        },
+        {
+          "number": 20,
+          "name": "İlkay Gündoğan",
+          "position": "MF"
+        },
+        {
+          "number": 74,
+          "name": "Renato Nhaga",
+          "position": "MF",
+          "slug": "renato-nhaga"
+        },
+        {
+          "number": 21,
+          "name": "Deniz Gül",
+          "position": "FW",
+          "slug": "deniz-gul"
+        },
+        {
+          "number": 73,
+          "name": "Berat Luş",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Aston Villa",
+      "team_slug": "aston-villa",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Zion Suzuki",
+          "position": "GK",
+          "slug": "zion-suzuki"
+        },
+        {
+          "number": 4,
+          "name": "Taylor Harwood-Bellis",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Victor Lindelöf",
+          "position": "DF",
+          "slug": "victor-lindelof"
+        },
+        {
+          "number": 5,
+          "name": "Tyrone Mings",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Ian Maatsen",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Boubacar Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "João Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "Alysson",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Johan Manzambi",
+          "position": "MF",
+          "slug": "johan-manzambi"
+        },
+        {
+          "number": 7,
+          "name": "John McGinn",
+          "position": "MF",
+          "slug": "john-mcginn"
+        },
+        {
+          "number": 11,
+          "name": "Nicolas Jackson",
+          "position": "FW",
+          "slug": "nicolas-jackson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "Marco Bizot",
+          "position": "GK"
+        },
+        {
+          "number": 42,
+          "name": "James Wright",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Pau Torres",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Aaron Wan-Bissaka",
+          "position": "DF",
+          "slug": "aaron-wan-bissaka"
+        },
+        {
+          "number": 6,
+          "name": "Ross Barkley",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Emiliano Buendía",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Lamare Bogarde",
+          "position": "MF",
+          "slug": "l-bogarde"
+        },
+        {
+          "number": 27,
+          "name": "Leon Goretzka",
+          "position": "MF",
+          "slug": "leon-goretzka"
+        },
+        {
+          "number": 18,
+          "name": "Tammy Abraham",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Ibrahim Mbaye",
+          "position": "FW",
+          "slug": "i-mbaye"
+        },
+        {
+          "number": 53,
+          "name": "George Hemmings",
+          "position": "MF",
+          "slug": "george-hemmings"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.45,
+      "away": 0.6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 316,
+      "away": 384,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 82,
+      "away": 88,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Yunus Akgün",
+      "slug": "yunus-akgun",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Deniz Gül",
+      "slug": "deniz-gul",
+      "number": 21,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 24,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "John McGinn",
+      "slug": "john-mcginn",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 74,
+      "captain": true
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Torreira",
+      "number": 34,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrone Mings",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Davinson Sánchez",
+      "slug": "davinson-sanchez",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Ismail Jakobs",
+      "slug": "ismail-jakobs",
+      "number": 4,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Abdülkerim Bardakcı",
+      "slug": "abdulkerim-bardakci",
+      "number": 42,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 86,
+      "captain": true
+    },
+    {
+      "team_side": "home",
+      "name": "Lesley Ugochukwu",
+      "slug": "l-ugochukwu",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Leon Goretzka",
+      "slug": "leon-goretzka",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Uğurcan Çakır",
+      "slug": "ugurcan-cakir",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Wilfried Singo",
+      "slug": "w-singo",
+      "number": 90,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Mario Lemina",
+      "number": 99,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Aleksey Batrakov",
+      "slug": "a-batrakov",
+      "number": 83,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Eren Elmalı",
+      "slug": "eren-elmali",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "Victor Lindelöf",
+      "slug": "victor-lindelof",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Boubacar Kamara",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "João Gomes",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "Taylor Harwood-Bellis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Ross Barkley",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "George Hemmings",
+      "slug": "george-hemmings",
+      "number": 53,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Barış Alper Yılmaz",
+      "slug": "baris-alper-yilmaz",
+      "number": 53,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "home",
+      "name": "Gabriel Sara",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Zion Suzuki",
+      "slug": "zion-suzuki",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Johan Manzambi",
+      "slug": "johan-manzambi",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Nicolas Jackson",
+      "slug": "nicolas-jackson",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "Ibrahim Mbaye",
+      "slug": "i-mbaye",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Alysson",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "Ian Maatsen",
+      "number": 22,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 86
+    }
+  ]
+}

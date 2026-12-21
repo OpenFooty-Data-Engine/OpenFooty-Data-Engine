@@ -1,0 +1,929 @@
+{
+  "meta": {
+    "id": "cornerflick:match:willem-ii-vs-pec-zwolle-eredivisie-2026-11-06",
+    "url": "https://cornerflick.com/football/eredivisie/matches/willem-ii-vs-pec-zwolle-eredivisie-2026-11-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:48:55+00:00",
+    "last_updated_at": "2026-11-09T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:willem-ii-vs-pec-zwolle-eredivisie-2026-11-06",
+    "slug": "willem-ii-vs-pec-zwolle-eredivisie-2026-11-06",
+    "competition": {
+      "slug": "eredivisie",
+      "name": "Eredivisie - Netherlands",
+      "country": "Netherlands"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-06T19:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Koning Willem II Stadion",
+      "city": "Tilburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Allard Lindhout"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Willem II",
+      "slug": "willem-ii",
+      "code": "WIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/willem-ii"
+    },
+    "away": {
+      "name": "PEC Zwolle",
+      "slug": "pec-zwolle",
+      "code": "PEC",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/pec-zwolle"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-sydney-van-hooijdonk",
+      "anchor": "e-2-0-goal-sydney-van-hooijdonk",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Sydney van Hooijdonk",
+      "credited_side": "away"
+    },
+    {
+      "id": "3-0-goal-hidde-ter-avest",
+      "anchor": "e-3-0-goal-hidde-ter-avest",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Hidde ter Avest",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-sydney-van-hooijdonk",
+      "anchor": "e-2-0-goal-sydney-van-hooijdonk",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Sydney van Hooijdonk",
+      "credited_side": "away"
+    },
+    {
+      "id": "3-0-goal-hidde-ter-avest",
+      "anchor": "e-3-0-goal-hidde-ter-avest",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Hidde ter Avest",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-anass-zarrouk",
+      "anchor": "e-45-0-substitution-anass-zarrouk",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Anass Zarrouk",
+      "detail": "On: kasper boogaard"
+    },
+    {
+      "id": "55-0-substitution-uriel-van-aalst",
+      "anchor": "e-55-0-substitution-uriel-van-aalst",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Uriël van Aalst",
+      "detail": "On: Jari Schuurman"
+    },
+    {
+      "id": "58-0-substitution-gilles-van-der-wal",
+      "anchor": "e-58-0-substitution-gilles-van-der-wal",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Gilles Van Der Wal",
+      "detail": "On: Elias Sörensen"
+    },
+    {
+      "id": "67-0-substitution-tonny-vilhena",
+      "anchor": "e-67-0-substitution-tonny-vilhena",
+      "minute": 67,
+      "clock": "67'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Tonny Vilhena",
+      "detail": "On: Eser Gürbüz"
+    },
+    {
+      "id": "69-0-yellow_card-vito-van-crooy",
+      "anchor": "e-69-0-yellow-card-vito-van-crooy",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Vito van Crooy"
+    },
+    {
+      "id": "74-0-substitution-olivier-aertssen",
+      "anchor": "e-74-0-substitution-olivier-aertssen",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Olivier Aertssen",
+      "detail": "On: Jan Burger"
+    },
+    {
+      "id": "74-0-substitution-dylan-mbayo",
+      "anchor": "e-74-0-substitution-dylan-mbayo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Dylan Mbayo",
+      "detail": "On: Thijs Oosting"
+    },
+    {
+      "id": "83-0-substitution-vito-van-crooy",
+      "anchor": "e-83-0-substitution-vito-van-crooy",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Vito van Crooy",
+      "detail": "On: Thomas Verheydt"
+    },
+    {
+      "id": "83-0-substitution-calvin-twigt",
+      "anchor": "e-83-0-substitution-calvin-twigt",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Willem II",
+      "player": "Calvin Twigt",
+      "detail": "On: Mats Lemmens"
+    },
+    {
+      "id": "85-0-substitution-younes-namli",
+      "anchor": "e-85-0-substitution-younes-namli",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Younes Namli",
+      "detail": "On: Gabriel Reiziger"
+    },
+    {
+      "id": "85-0-substitution-ryan-thomas",
+      "anchor": "e-85-0-substitution-ryan-thomas",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PEC Zwolle",
+      "player": "Ryan Thomas",
+      "detail": "On: Nick Fichtinger"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Willem II",
+      "team_slug": "willem-ii",
+      "formation": "4-2-3-1",
+      "coach": "J. Streppel",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Delanghe",
+          "position": "GK"
+        },
+        {
+          "number": 5,
+          "name": "H. ter Avest",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "F. Stam",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "M. Dekker",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Tjoe-A-On",
+          "position": "DF",
+          "slug": "n-tjoe-a-on"
+        },
+        {
+          "number": 18,
+          "name": "Anass Zarrouk",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "C. Twigt",
+          "position": "MF"
+        },
+        {
+          "number": 52,
+          "name": "T. Vilhena",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Uriel van Aalst",
+          "position": "MF"
+        },
+        {
+          "number": 32,
+          "name": "V. van Crooij",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "D. Haen",
+          "position": "FW",
+          "slug": "d-haen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "A. Ciranni",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "K. Boogaard",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Culum",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "A. Et-Taïbi",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "E. Gürbüz",
+          "position": "FW"
+        },
+        {
+          "number": 83,
+          "name": "M. Lemmens",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "O. Martin",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "J. Schuurman",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "T. Verheydt",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "K. de Leeuw",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Per van Loon",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "W. van der Steen",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "PEC Zwolle",
+      "team_slug": "pec-zwolle",
+      "formation": "4-2-3-1",
+      "coach": "D. van der Ree",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Schendelaar",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "O. Aertssen",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "T. Velthuis",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "N. Viergever",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "D. van der Haar",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Thomas",
+          "position": "MF",
+          "slug": "ryan-thomas"
+        },
+        {
+          "number": 8,
+          "name": "T. Sommer",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Gilles van der Wal",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Y. Namli",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "D. Mbayo",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "S. van Hooijdonk",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "Jan Bürger",
+          "position": "DF"
+        },
+        {
+          "number": 42,
+          "name": "Dylan Ruward",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Torben Bos",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "T. Oosting",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "E. Sørensen",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "I. Cissoko",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "N. Fichtinger",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "G. Reiziger",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Jadiel Pereira da Gama",
+          "position": "MF",
+          "slug": "jadiel-pereira-da-gama"
+        },
+        {
+          "number": 10,
+          "name": "K. Kostons",
+          "position": "FW"
+        },
+        {
+          "number": 41,
+          "name": "D. Verduin",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "T. de Graaff",
+          "position": "GK",
+          "slug": "t-de-graaff"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 42,
+      "away": 58,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.78,
+      "away": 0.81,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 416,
+      "away": 554,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 9,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "S. van Hooijdonk",
+      "number": 17,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "H. ter Avest",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Tjoe-A-On",
+      "slug": "n-tjoe-a-on",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Schendelaar",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Schuurman",
+      "number": 10,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 35
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mbayo",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Namli",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "E. Gürbüz",
+      "number": 50,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 23
+    },
+    {
+      "team_side": "away",
+      "name": "T. Velthuis",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aertssen",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "C. Twigt",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "E. Sørensen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "N. Viergever",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Stam",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dekker",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Verheydt",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "T. Sommer",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Thomas",
+      "slug": "ryan-thomas",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "T. Vilhena",
+      "number": 52,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 67
+    },
+    {
+      "team_side": "home",
+      "name": "Uriel van Aalst",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 55
+    },
+    {
+      "team_side": "away",
+      "name": "D. van der Haar",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Boogaard",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "M. Lemmens",
+      "number": 83,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Anass Zarrouk",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. Oosting",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "M. Delanghe",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fichtinger",
+      "number": 34,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "G. Reiziger",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "V. van Crooij",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Jan Bürger",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Gilles van der Wal",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "D. Haen",
+      "slug": "d-haen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. van der Steen",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Per van Loon",
+      "number": 22,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. de Leeuw",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Martin",
+      "number": 17,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Et-Taïbi",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Culum",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ciranni",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. de Graaff",
+      "slug": "t-de-graaff",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Dylan Ruward",
+      "number": 42,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Torben Bos",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Cissoko",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Jadiel Pereira da Gama",
+      "slug": "jadiel-pereira-da-gama",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Kostons",
+      "number": 10,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Verduin",
+      "number": 41,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

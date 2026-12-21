@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bolton-vs-portsmouth-championship-2026-11-21",
+    "url": "https://cornerflick.com/football/championship/matches/bolton-vs-portsmouth-championship-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:22+00:00",
+    "last_updated_at": "2026-11-24T23:01:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bolton-vs-portsmouth-championship-2026-11-21",
+    "slug": "bolton-vs-portsmouth-championship-2026-11-21",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-11-21T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Toughsheet Community Stadium",
+      "city": "Horwich"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Tom Reeves"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bolton",
+      "slug": "bolton",
+      "code": "BOL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bolton"
+    },
+    "away": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    }
+  },
+  "goals": [
+    {
+      "id": "7-0-goal-josh-murphy",
+      "anchor": "e-7-0-goal-josh-murphy",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Josh Murphy",
+      "assist": "Terry Devlin",
+      "credited_side": "away"
+    },
+    {
+      "id": "12-0-goal-sam-dalby",
+      "anchor": "e-12-0-goal-sam-dalby",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Max Conway",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-goal-josh-murphy",
+      "anchor": "e-7-0-goal-josh-murphy",
+      "minute": 7,
+      "clock": "7'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Josh Murphy",
+      "assist": "Terry Devlin",
+      "credited_side": "away"
+    },
+    {
+      "id": "12-0-goal-sam-dalby",
+      "anchor": "e-12-0-goal-sam-dalby",
+      "minute": 12,
+      "clock": "12'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Sam Dalby",
+      "assist": "Max Conway",
+      "credited_side": "home"
+    },
+    {
+      "id": "29-0-yellow_card-abu-kamara",
+      "anchor": "e-29-0-yellow-card-abu-kamara",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Abu Kamara"
+    },
+    {
+      "id": "43-0-yellow_card-josh-sheehan",
+      "anchor": "e-43-0-yellow-card-josh-sheehan",
+      "minute": 43,
+      "clock": "43'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Josh Sheehan"
+    },
+    {
+      "id": "65-0-substitution-josh-murphy",
+      "anchor": "e-65-0-substitution-josh-murphy",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Josh Murphy",
+      "detail": "On: Ryan Kavuma-McQueen"
+    },
+    {
+      "id": "65-0-substitution-terry-devlin",
+      "anchor": "e-65-0-substitution-terry-devlin",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Terry Devlin",
+      "detail": "On: Iyad Mohamed"
+    },
+    {
+      "id": "68-0-yellow_card-luca-stephenson",
+      "anchor": "e-68-0-yellow-card-luca-stephenson",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Luca Stephenson"
+    },
+    {
+      "id": "69-0-yellow_card-jayden-meghoma",
+      "anchor": "e-69-0-yellow-card-jayden-meghoma",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Jayden Meghoma"
+    },
+    {
+      "id": "72-0-substitution-ruben-rodrigues",
+      "anchor": "e-72-0-substitution-ruben-rodrigues",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Ruben Rodrigues",
+      "detail": "On: Atsuki Ito"
+    },
+    {
+      "id": "77-0-substitution-abu-kamara",
+      "anchor": "e-77-0-substitution-abu-kamara",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Abu Kamara",
+      "detail": "On: Thomas Waddingham"
+    },
+    {
+      "id": "77-0-substitution-adrian-segecic",
+      "anchor": "e-77-0-substitution-adrian-segecic",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Adrian Segecic",
+      "detail": "On: Eoin Kenny"
+    },
+    {
+      "id": "81-0-substitution-luca-stephenson",
+      "anchor": "e-81-0-substitution-luca-stephenson",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Luca Stephenson",
+      "detail": "On: Max Lott"
+    },
+    {
+      "id": "81-0-substitution-samuel-iling",
+      "anchor": "e-81-0-substitution-samuel-iling",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Samuel Iling",
+      "detail": "On: Thierry Gale"
+    },
+    {
+      "id": "87-0-substitution-odin-bailey",
+      "anchor": "e-87-0-substitution-odin-bailey",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Portsmouth",
+      "player": "Odin Bailey",
+      "detail": "On: Marlon Pack"
+    },
+    {
+      "id": "87-0-substitution-gaizka-larrazabal",
+      "anchor": "e-87-0-substitution-gaizka-larrazabal",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bolton",
+      "player": "Gaizka Larrazabal",
+      "detail": "On: Christian Forino Joseph"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bolton",
+      "team_slug": "bolton",
+      "formation": "4-2-3-1",
+      "coach": "S. Schumacher",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "G. Bazunu",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Luca Stephenson",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "L. Brunt",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "A. Famewo",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Conway",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "J. Sheehan",
+          "position": "MF",
+          "slug": "j-sheehan"
+        },
+        {
+          "number": 4,
+          "name": "X. Simons",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Gaizka Larrazabal",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Ruben Rodrigues",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "S. Iling-Junior",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Dalby",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "A. Ito",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Gale",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "C. Forino-Joseph",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "K. Dong",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "B. Davies",
+          "position": "DF"
+        },
+        {
+          "number": 1,
+          "name": "J. Bonham",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "T. Bair",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "D. Watson",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Max Lott",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "DF",
+          "slug": "t-devlin"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "M. Dia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "J. Meghoma",
+          "position": "DF",
+          "slug": "j-meghoma"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "T. Shade",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "T. Waddingham",
+          "position": "FW"
+        },
+        {
+          "number": 31,
+          "name": "D. Bielica",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "FW",
+          "slug": "r-kavuma-mcqueen"
+        },
+        {
+          "number": 32,
+          "name": "E. Kenny",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "I. Mohamed",
+          "position": "MF",
+          "slug": "i-mohamed"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "C. Shaughnessy",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "F. Umeh",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 57,
+      "away": 43,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.81,
+      "away": 0.69,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 434,
+      "away": 325,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "S. Dalby",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Conway",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "N. Schmid",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Luca Stephenson",
+      "number": 27,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "J. Murphy",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 65,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Brunt",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Famewo",
+      "number": 14,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Devlin",
+      "slug": "t-devlin",
+      "number": 24,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 65,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "C. Forino-Joseph",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "J. Sheehan",
+      "slug": "j-sheehan",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kavuma McQueen",
+      "slug": "r-kavuma-mcqueen",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "Gaizka Larrazabal",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "T. Gale",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dia",
+      "number": 55,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ruben Rodrigues",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "G. Bazunu",
+      "number": 31,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Waddingham",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "Max Lott",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Swanson",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kamara",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "S. Iling-Junior",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "T. Shade",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Segecic",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ito",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "O. Bailey",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "I. Mohamed",
+      "slug": "i-mohamed",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 25
+    },
+    {
+      "team_side": "home",
+      "name": "X. Simons",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Poole",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Kenny",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "J. Meghoma",
+      "slug": "j-meghoma",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Pack",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "K. Dong",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Davies",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bonham",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Bair",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Watson",
+      "number": 12,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bielica",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Shaughnessy",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Shein",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Umeh",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

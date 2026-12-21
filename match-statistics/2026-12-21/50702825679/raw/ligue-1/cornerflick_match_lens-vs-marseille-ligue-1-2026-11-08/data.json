@@ -1,0 +1,887 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lens-vs-marseille-ligue-1-2026-11-08",
+    "url": "https://cornerflick.com/football/ligue-1/matches/lens-vs-marseille-ligue-1-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:23+00:00",
+    "last_updated_at": "2026-11-11T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lens-vs-marseille-ligue-1-2026-11-08",
+    "slug": "lens-vs-marseille-ligue-1-2026-11-08",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-11-08T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade Bollaert-Delelis",
+      "city": "Lens"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Willy Delajod"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lens",
+      "slug": "lens",
+      "code": "LEN",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lens"
+    },
+    "away": {
+      "name": "Marseille",
+      "slug": "marseille",
+      "code": "MAR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/marseille"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-amine-gouiri",
+      "anchor": "e-2-0-goal-amine-gouiri",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-florian-thauvin",
+      "anchor": "e-20-0-goal-florian-thauvin",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Florian Thauvin",
+      "assist": "Florian Sotoca",
+      "credited_side": "home"
+    },
+    {
+      "id": "82-0-goal-keyliane-abdallah",
+      "anchor": "e-82-0-goal-keyliane-abdallah",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Keyliane Abdallah",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-amine-gouiri",
+      "anchor": "e-2-0-goal-amine-gouiri",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Amine Gouiri",
+      "credited_side": "away"
+    },
+    {
+      "id": "20-0-goal-florian-thauvin",
+      "anchor": "e-20-0-goal-florian-thauvin",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Florian Thauvin",
+      "assist": "Florian Sotoca",
+      "credited_side": "home"
+    },
+    {
+      "id": "68-0-substitution-amadou-haidara",
+      "anchor": "e-68-0-substitution-amadou-haidara",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Amadou Haidara",
+      "detail": "On: Michaël Cuisance"
+    },
+    {
+      "id": "68-0-substitution-thorgan-hazard",
+      "anchor": "e-68-0-substitution-thorgan-hazard",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Thorgan Hazard",
+      "detail": "On: Mezian Soares Mesloub"
+    },
+    {
+      "id": "78-0-substitution-himad-abdelli",
+      "anchor": "e-78-0-substitution-himad-abdelli",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Himad Abdelli",
+      "detail": "On: Angel Gomes"
+    },
+    {
+      "id": "78-0-substitution-amine-harit",
+      "anchor": "e-78-0-substitution-amine-harit",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Amine Harit",
+      "detail": "On: Keyliane Abdallah"
+    },
+    {
+      "id": "79-0-yellow_card-yassine-titraoui",
+      "anchor": "e-79-0-yellow-card-yassine-titraoui",
+      "minute": 79,
+      "clock": "79'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Yassine Titraoui"
+    },
+    {
+      "id": "81-0-yellow_card-amine-gouiri",
+      "anchor": "e-81-0-yellow-card-amine-gouiri",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Amine Gouiri"
+    },
+    {
+      "id": "82-0-goal-keyliane-abdallah",
+      "anchor": "e-82-0-goal-keyliane-abdallah",
+      "minute": 82,
+      "clock": "82'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Keyliane Abdallah",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-substitution-florian-sotoca",
+      "anchor": "e-85-0-substitution-florian-sotoca",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Florian Sotoca",
+      "detail": "On: Junior Kadile"
+    },
+    {
+      "id": "85-0-substitution-jonathan-gradit",
+      "anchor": "e-85-0-substitution-jonathan-gradit",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Jonathan Gradit",
+      "detail": "On: Ruben Aguilar"
+    },
+    {
+      "id": "88-0-substitution-saud-abdulhamid",
+      "anchor": "e-88-0-substitution-saud-abdulhamid",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lens",
+      "player": "Saud Abdulhamid",
+      "detail": "On: Michał Skóraś"
+    },
+    {
+      "id": "90-2-yellow_card-jeffrey-de-lange",
+      "anchor": "e-90-2-yellow-card-jeffrey-de-lange",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Jeffrey De Lange"
+    },
+    {
+      "id": "90-1-substitution-tochukwu-nnadi",
+      "anchor": "e-90-1-substitution-tochukwu-nnadi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Marseille",
+      "player": "Tochukwu Nnadi",
+      "detail": "On: Geoffrey Kondogbia"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lens",
+      "team_slug": "lens",
+      "formation": "3-4-2-1",
+      "coach": "Yannick Cahuzac",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "R. Risser",
+          "position": "GK",
+          "slug": "robin-risser"
+        },
+        {
+          "number": 24,
+          "name": "J. Gradit",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Baidoo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Todibo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Saud Abdulhamid",
+          "position": "MF",
+          "slug": "saud-abdulhamid"
+        },
+        {
+          "number": 8,
+          "name": "Y. Titraoui",
+          "position": "MF",
+          "slug": "yassine-titraoui"
+        },
+        {
+          "number": 21,
+          "name": "A. Haidara",
+          "position": "MF",
+          "slug": "a-haidara"
+        },
+        {
+          "number": 14,
+          "name": "M. Udol",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Thauvin",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "F. Sotoca",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Hazard",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 32,
+          "name": "K. Antonio",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "R. Aguilar",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Bulatović",
+          "position": "MF",
+          "slug": "a-bulatovic"
+        },
+        {
+          "number": 27,
+          "name": "M. Cuisance",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "Moussa Diarra",
+          "position": "FW"
+        },
+        {
+          "number": 16,
+          "name": "M. Gorgelin",
+          "position": "GK"
+        },
+        {
+          "number": 28,
+          "name": "J. Kadile",
+          "position": "FW"
+        },
+        {
+          "number": 38,
+          "name": "M. Soares",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "M. Skóraś",
+          "position": "FW",
+          "slug": "m-skoras"
+        }
+      ]
+    },
+    "away": {
+      "team": "Marseille",
+      "team_slug": "marseille",
+      "formation": "4-2-3-1",
+      "coach": "Bruno Genesio",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. de Lange",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "T. Weah",
+          "position": "DF",
+          "slug": "timothy-weah"
+        },
+        {
+          "number": 4,
+          "name": "C. Egan-Riley",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "N. Aguerd",
+          "position": "DF",
+          "slug": "nayef-aguerd"
+        },
+        {
+          "number": 25,
+          "name": "U. Garcia",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "T. Nnadi",
+          "position": "MF",
+          "slug": "t-nnadi"
+        },
+        {
+          "number": 23,
+          "name": "P. Højbjerg",
+          "position": "MF",
+          "slug": "p-hojbjerg"
+        },
+        {
+          "number": 77,
+          "name": "A. Harit",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "H. Abdelli",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Igor Paixão",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "A. Gouiri",
+          "position": "FW",
+          "slug": "amine-gouiri"
+        }
+      ],
+      "bench": [
+        {
+          "number": 48,
+          "name": "K. Abdallah",
+          "position": "FW"
+        },
+        {
+          "number": 74,
+          "name": "K. Bezahaf",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "A. Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "Nouhoum Kamissoko",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "G. Kondogbia",
+          "position": "MF"
+        },
+        {
+          "number": 92,
+          "name": "T. Vermot",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "B. Meité",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "E. Mbondo",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "N. Maupay",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2,
+      "away": 2.22,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 444,
+      "away": 644,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "A. Gouiri",
+      "slug": "amine-gouiri",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. de Lange",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Sotoca",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 85,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Abdallah",
+      "number": 48,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 12,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Igor Paixão",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Thauvin",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Weah",
+      "slug": "timothy-weah",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Aguerd",
+      "slug": "nayef-aguerd",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Højbjerg",
+      "slug": "p-hojbjerg",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Nnadi",
+      "slug": "t-nnadi",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 91
+    },
+    {
+      "team_side": "away",
+      "name": "H. Abdelli",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "A. Haidara",
+      "slug": "a-haidara",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "C. Egan-Riley",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Skóraś",
+      "slug": "m-skoras",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "J. Todibo",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Hazard",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "A. Gomes",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kadile",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 5
+    },
+    {
+      "team_side": "away",
+      "name": "A. Harit",
+      "number": 77,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cuisance",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Titraoui",
+      "slug": "yassine-titraoui",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "U. Garcia",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Aguilar",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "J. Gradit",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "M. Soares",
+      "number": 38,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "M. Udol",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Baidoo",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Saud Abdulhamid",
+      "slug": "saud-abdulhamid",
+      "number": 23,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "R. Risser",
+      "slug": "robin-risser",
+      "number": 40,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gorgelin",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Moussa Diarra",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bulatović",
+      "slug": "a-bulatovic",
+      "number": 5,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Antonio",
+      "number": 32,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kondogbia",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Nouhoum Kamissoko",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Bezahaf",
+      "number": 74,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Vermot",
+      "number": 92,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Meité",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Mbondo",
+      "number": 46,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Maupay",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

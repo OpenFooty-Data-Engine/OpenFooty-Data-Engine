@@ -1,0 +1,994 @@
+{
+  "meta": {
+    "id": "cornerflick:match:angers-vs-lens-ligue-1-2026-11-28",
+    "url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-lens-ligue-1-2026-11-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:22+00:00",
+    "last_updated_at": "2026-12-01T23:00:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:angers-vs-lens-ligue-1-2026-11-28",
+    "slug": "angers-vs-lens-ligue-1-2026-11-28",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-28T16:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 5
+    },
+    "venue": {
+      "name": "Stade Raymond Kopa",
+      "city": "Angers"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Romain Lissorgue"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/angers"
+    },
+    "away": {
+      "name": "Lens",
+      "slug": "lens",
+      "code": "LEN",
+      "is_club": true,
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/lens"
+    }
+  },
+  "goals": [
+    {
+      "id": "20-0-goal-amine-el-ouazzani",
+      "anchor": "e-20-0-goal-amine-el-ouazzani",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "credited_side": "home"
+    },
+    {
+      "id": "43-0-goal-abdallah-sima",
+      "anchor": "e-43-0-goal-abdallah-sima",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-amine-el-ouazzani",
+      "anchor": "e-48-0-goal-amine-el-ouazzani",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "assist": "Branco Van den Boomen",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-abdallah-sima",
+      "anchor": "e-64-0-goal-abdallah-sima",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Saud Abdulhamid",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-goal-abdallah-sima",
+      "anchor": "e-70-0-goal-abdallah-sima",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Matthieu Udol",
+      "credited_side": "away"
+    },
+    {
+      "id": "76-0-goal-abdallah-sima",
+      "anchor": "e-76-0-goal-abdallah-sima",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Florian Thauvin",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-goal-abdallah-sima",
+      "anchor": "e-81-0-goal-abdallah-sima",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Florian Sotoca",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "20-0-goal-amine-el-ouazzani",
+      "anchor": "e-20-0-goal-amine-el-ouazzani",
+      "minute": 20,
+      "clock": "20'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-yellow_card-amadou-haidara",
+      "anchor": "e-40-0-yellow-card-amadou-haidara",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Amadou Haidara"
+    },
+    {
+      "id": "43-0-goal-abdallah-sima",
+      "anchor": "e-43-0-goal-abdallah-sima",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-goal-amine-el-ouazzani",
+      "anchor": "e-48-0-goal-amine-el-ouazzani",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "assist": "Branco Van den Boomen",
+      "credited_side": "home"
+    },
+    {
+      "id": "54-0-yellow_card-haris-belkebla",
+      "anchor": "e-54-0-yellow-card-haris-belkebla",
+      "minute": 54,
+      "clock": "54'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Haris Belkebla"
+    },
+    {
+      "id": "62-0-substitution-michael-cuisance",
+      "anchor": "e-62-0-substitution-michael-cuisance",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Michaël Cuisance",
+      "detail": "On: Florian Sotoca"
+    },
+    {
+      "id": "62-0-substitution-mezian-soares-mesloub",
+      "anchor": "e-62-0-substitution-mezian-soares-mesloub",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Mezian Soares Mesloub",
+      "detail": "On: Yassine Titraoui"
+    },
+    {
+      "id": "64-0-goal-abdallah-sima",
+      "anchor": "e-64-0-goal-abdallah-sima",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Saud Abdulhamid",
+      "credited_side": "away"
+    },
+    {
+      "id": "70-0-goal-abdallah-sima",
+      "anchor": "e-70-0-goal-abdallah-sima",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Matthieu Udol",
+      "credited_side": "away"
+    },
+    {
+      "id": "73-0-substitution-emmanuel-biumla",
+      "anchor": "e-73-0-substitution-emmanuel-biumla",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Emmanuel Biumla",
+      "detail": "On: Amine Sbaï"
+    },
+    {
+      "id": "74-0-substitution-jean-clair-todibo",
+      "anchor": "e-74-0-substitution-jean-clair-todibo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Jean-Clair Todibo",
+      "detail": "On: Ismaëlo Ganiou"
+    },
+    {
+      "id": "76-0-goal-abdallah-sima",
+      "anchor": "e-76-0-goal-abdallah-sima",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Florian Thauvin",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-goal-abdallah-sima",
+      "anchor": "e-81-0-goal-abdallah-sima",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "assist": "Florian Sotoca",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-substitution-branco-van-den-boomen",
+      "anchor": "e-82-0-substitution-branco-van-den-boomen",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Branco Van den Boomen",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "82-0-substitution-amine-el-ouazzani",
+      "anchor": "e-82-0-substitution-amine-el-ouazzani",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Amine El Ouazzani",
+      "detail": "On: Louis Mouton"
+    },
+    {
+      "id": "83-0-substitution-joseph-kalulu",
+      "anchor": "e-83-0-substitution-joseph-kalulu",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Joseph Kalulu",
+      "detail": "On: Carlens Arcus"
+    },
+    {
+      "id": "84-0-substitution-amadou-haidara",
+      "anchor": "e-84-0-substitution-amadou-haidara",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Amadou Haidara",
+      "detail": "On: Andrija Bulatović"
+    },
+    {
+      "id": "84-0-substitution-abdallah-sima",
+      "anchor": "e-84-0-substitution-abdallah-sima",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lens",
+      "player": "Abdallah Sima",
+      "detail": "On: Franjo Ivanovic"
+    },
+    {
+      "id": "90-0-substitution-prosper-peter",
+      "anchor": "e-90-0-substitution-prosper-peter",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "detail": "On: Jim Allevinah"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "5-3-2",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF",
+          "slug": "j-lefort"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "H. Belkebla",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. El Ouazzani",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF",
+          "slug": "carlens-arcus"
+        },
+        {
+          "number": 34,
+          "name": "M. Gernigon",
+          "position": "DF",
+          "slug": "m-gernigon"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Mouton",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "Oumar Pona",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "FW",
+          "slug": "a-sbai"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Mamadou Diallo",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lens",
+      "team_slug": "lens",
+      "formation": "3-4-2-1",
+      "coach": "D. Digard",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "R. Risser",
+          "position": "GK",
+          "slug": "robin-risser"
+        },
+        {
+          "number": 13,
+          "name": "J. Chávez",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "S. Baidoo",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "J. Todibo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Saud Abdulhamid",
+          "position": "MF",
+          "slug": "saud-abdulhamid"
+        },
+        {
+          "number": 27,
+          "name": "M. Cuisance",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "A. Haidara",
+          "position": "MF",
+          "slug": "a-haidara"
+        },
+        {
+          "number": 14,
+          "name": "M. Udol",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "M. Soares",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "A. Sima",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Thauvin",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 29,
+          "name": "F. Ivanović",
+          "position": "FW",
+          "slug": "franjo-ivanovic"
+        },
+        {
+          "number": 28,
+          "name": "J. Kadile",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "M. Skóraś",
+          "position": "FW",
+          "slug": "m-skoras"
+        },
+        {
+          "number": 7,
+          "name": "F. Sotoca",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Y. Titraoui",
+          "position": "MF",
+          "slug": "yassine-titraoui"
+        },
+        {
+          "number": 24,
+          "name": "J. Gradit",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "M. Gorgelin",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "I. Ganiou",
+          "position": "DF",
+          "slug": "i-ganiou"
+        },
+        {
+          "number": 5,
+          "name": "A. Bulatović",
+          "position": "MF",
+          "slug": "a-bulatovic"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 41,
+      "away": 59,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 21,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.02,
+      "away": 2.25,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 412,
+      "away": 601,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "A. Sima",
+      "number": 19,
+      "position": "FW",
+      "rating": 9.5,
+      "minutes": 84,
+      "goals": 5
+    },
+    {
+      "team_side": "home",
+      "name": "A. El Ouazzani",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.3,
+      "minutes": 82,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "M. Udol",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Thauvin",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Saud Abdulhamid",
+      "slug": "saud-abdulhamid",
+      "number": 23,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "F. Sotoca",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 28,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Baidoo",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Todibo",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sbaï",
+      "slug": "a-sbai",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "B. van den Boomen",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 82,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Soares",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "J. Lefort",
+      "slug": "j-lefort",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Peter",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Ivanović",
+      "slug": "franjo-ivanovic",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 6
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Titraoui",
+      "slug": "yassine-titraoui",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "A. Haidara",
+      "slug": "a-haidara",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "J. Chávez",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Risser",
+      "slug": "robin-risser",
+      "number": 40,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Djibirin Harouna",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cuisance",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 62
+    },
+    {
+      "team_side": "home",
+      "name": "H. Belkebla",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Ganiou",
+      "slug": "i-ganiou",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "E. Biumla",
+      "number": 24,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "O. Camara",
+      "number": 4,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bulatović",
+      "slug": "a-bulatovic",
+      "number": 5,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 6
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Belkhdim",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Rao-Lisoa",
+      "number": 27,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Anthony Lopes",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kalulu",
+      "number": 17,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mouton",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "C. Arcus",
+      "slug": "carlens-arcus",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "Oumar Pona",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Marius Louër",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gernigon",
+      "slug": "m-gernigon",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Allevinah",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Mamadou Diallo",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gorgelin",
+      "number": 16,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Gradit",
+      "number": 24,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kadile",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Skóraś",
+      "slug": "m-skoras",
+      "number": 22,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

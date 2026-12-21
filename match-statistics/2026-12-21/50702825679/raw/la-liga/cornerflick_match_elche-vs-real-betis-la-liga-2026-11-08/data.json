@@ -1,0 +1,984 @@
+{
+  "meta": {
+    "id": "cornerflick:match:elche-vs-real-betis-la-liga-2026-11-08",
+    "url": "https://cornerflick.com/football/la-liga/matches/elche-vs-real-betis-la-liga-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:16:53+00:00",
+    "last_updated_at": "2026-11-11T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:elche-vs-real-betis-la-liga-2026-11-08",
+    "slug": "elche-vs-real-betis-la-liga-2026-11-08",
+    "competition": {
+      "slug": "la-liga",
+      "name": "La Liga - Spain",
+      "country": "Spain"
+    },
+    "stage": "league",
+    "round": "Regular Season - 12",
+    "matchday": 12,
+    "kickoff_at": "2026-11-08T13:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Estadio Manuel Martínez Valero",
+      "city": "Elche"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "C. Soto Grado"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Elche",
+      "slug": "elche",
+      "code": "ELC",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/elche"
+    },
+    "away": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    }
+  },
+  "goals": [
+    {
+      "id": "81-0-goal-rodrigo-riquelme",
+      "anchor": "e-81-0-goal-rodrigo-riquelme",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme",
+      "credited_side": "away"
+    },
+    {
+      "id": "89-0-goal-marc-bartra",
+      "anchor": "e-89-0-goal-marc-bartra",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Marc Bartra",
+      "assist": "Dani Ceballos",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "45-0-substitution-ali-houary",
+      "anchor": "e-45-0-substitution-ali-houary",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Ali Houary",
+      "detail": "On: Grady Diangana"
+    },
+    {
+      "id": "58-0-yellow_card-martin-anselmi",
+      "anchor": "e-58-0-yellow-card-martin-anselmi",
+      "minute": 58,
+      "clock": "58'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Martin Anselmi"
+    },
+    {
+      "id": "59-0-yellow_card-federico-redondo-solari",
+      "anchor": "e-59-0-yellow-card-federico-redondo-solari",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Federico Redondo Solari"
+    },
+    {
+      "id": "68-0-yellow_card-grady-diangana",
+      "anchor": "e-68-0-yellow-card-grady-diangana",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Grady Diangana"
+    },
+    {
+      "id": "69-0-substitution-pablo-fornals",
+      "anchor": "e-69-0-substitution-pablo-fornals",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Pablo Fornals",
+      "detail": "On: Dani Ceballos"
+    },
+    {
+      "id": "69-0-substitution-antony-matheus-dos-santos",
+      "anchor": "e-69-0-substitution-antony-matheus-dos-santos",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Antony Matheus dos Santos",
+      "detail": "On: Aitor Ruibal"
+    },
+    {
+      "id": "69-0-substitution-german-valera",
+      "anchor": "e-69-0-substitution-german-valera",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Germán Valera",
+      "detail": "On: Tete Morente"
+    },
+    {
+      "id": "69-0-substitution-fernando-nino-rodriguez",
+      "anchor": "e-69-0-substitution-fernando-nino-rodriguez",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Fernando Niño Rodríguez",
+      "detail": "On: Abiel Alessio Osorio"
+    },
+    {
+      "id": "70-0-substitution-lucas-cepeda",
+      "anchor": "e-70-0-substitution-lucas-cepeda",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Lucas Cepeda",
+      "detail": "On: Facundo Buonanotte"
+    },
+    {
+      "id": "77-0-substitution-roy-revivo",
+      "anchor": "e-77-0-substitution-roy-revivo",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Roy Revivo",
+      "detail": "On: Pedro Bigas"
+    },
+    {
+      "id": "78-0-substitution-abde-ezzalzouli",
+      "anchor": "e-78-0-substitution-abde-ezzalzouli",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Abde Ezzalzouli",
+      "detail": "On: Rodrigo Riquelme"
+    },
+    {
+      "id": "78-0-substitution-troy-parrott",
+      "anchor": "e-78-0-substitution-troy-parrott",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Troy Parrott",
+      "detail": "On: José Antonio Morante Antúnez"
+    },
+    {
+      "id": "81-0-goal-rodrigo-riquelme",
+      "anchor": "e-81-0-goal-rodrigo-riquelme",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Rodrigo Riquelme",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-yellow_card-martim-neto",
+      "anchor": "e-82-0-yellow-card-martim-neto",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Martim Neto"
+    },
+    {
+      "id": "83-0-substitution-isco",
+      "anchor": "e-83-0-substitution-isco",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: Nelson Deossa"
+    },
+    {
+      "id": "84-0-yellow_card-javier-morcillo-rodrigalvarez",
+      "anchor": "e-84-0-yellow-card-javier-morcillo-rodrigalvarez",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Elche",
+      "player": "Javier Morcillo Rodrigálvarez"
+    },
+    {
+      "id": "89-0-goal-marc-bartra",
+      "anchor": "e-89-0-goal-marc-bartra",
+      "minute": 89,
+      "clock": "89'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Marc Bartra",
+      "assist": "Dani Ceballos",
+      "credited_side": "away"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Elche",
+      "team_slug": "elche",
+      "formation": "4-3-3",
+      "coach": "M. Anselmi",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Dituro",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "Rubén Sánchez",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "F. Redondo",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Víctor Chust",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "R. Revivo",
+          "position": "DF",
+          "slug": "r-revivo"
+        },
+        {
+          "number": 29,
+          "name": "Ali Houary",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "J. Morcillo",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Martim Neto",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "L. Cepeda",
+          "position": "FW",
+          "slug": "l-cepeda"
+        },
+        {
+          "number": 14,
+          "name": "Fer Niño",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Germán Valera",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "Tete Morente",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "Bigas",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bambo Diaby",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "G. Diangana",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "Alejandro Iturbe",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "Josan",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "K. Lomónaco",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "A. Osorio",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Alvaro Padilla",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "E. Ponce",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "Matia Barzic Gutiérrez",
+          "position": "DF",
+          "slug": "matia-barzic-gutierrez"
+        },
+        {
+          "number": 10,
+          "name": "F. Buonanotte",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "coach": "M. Pellegrini",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Vallés",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 19,
+          "name": "T. Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        }
+      ],
+      "bench": [
+        {
+          "number": 25,
+          "name": "Dani Ceballos",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Diego Conde",
+          "position": "GK"
+        },
+        {
+          "number": 18,
+          "name": "N. Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF",
+          "slug": "junior-firpo"
+        },
+        {
+          "number": 16,
+          "name": "V. Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Iker Losada",
+          "position": "FW",
+          "slug": "iker-losada"
+        },
+        {
+          "number": 27,
+          "name": "J. A. Morante",
+          "position": "FW",
+          "slug": "j-a-morante"
+        },
+        {
+          "number": 12,
+          "name": "Ángel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "Aitor Ruibal",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 13,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.25,
+      "away": 1.95,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 487,
+      "away": 528,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Marc Bartra",
+      "number": 5,
+      "position": "DF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Rodrigo Riquelme",
+      "number": 17,
+      "position": "MF",
+      "rating": 8,
+      "minutes": 12,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dituro",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Dani Ceballos",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 21,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Héctor Bellerín",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Natan",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Fran García",
+      "number": 11,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Vallés",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Marc Roca",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Revivo",
+      "slug": "r-revivo",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 77
+    },
+    {
+      "team_side": "home",
+      "name": "G. Diangana",
+      "number": 19,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Martim Neto",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Víctor Chust",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Isco",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Fer Niño",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Pablo Fornals",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "N. Deossa",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "F. Buonanotte",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 20
+    },
+    {
+      "team_side": "away",
+      "name": "Antony",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Bigas",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ezzalzouli",
+      "slug": "abde-ezzalzouli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "Aitor Ruibal",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "A. Osorio",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "J. A. Morante",
+      "slug": "j-a-morante",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "Germán Valera",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "Rubén Sánchez",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "F. Redondo",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Cepeda",
+      "slug": "l-cepeda",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "T. Parrott",
+      "slug": "t-parrott",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "J. Morcillo",
+      "number": 47,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Tete Morente",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "Ali Houary",
+      "number": 29,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Bambo Diaby",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alejandro Iturbe",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Josan",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lomónaco",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Alvaro Padilla",
+      "number": 30,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ponce",
+      "number": 9,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Matia Barzic Gutiérrez",
+      "slug": "matia-barzic-gutierrez",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Diego Conde",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Fidalgo",
+      "slug": "alvaro-fidalgo",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Junior Firpo",
+      "slug": "junior-firpo",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Gómez",
+      "number": 16,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Diego Llorente",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Iker Losada",
+      "slug": "iker-losada",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Ángel Ortiz",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

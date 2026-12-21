@@ -1,0 +1,798 @@
+{
+  "meta": {
+    "id": "cornerflick:match:manchester-city-vs-napoli-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/manchester-city-vs-napoli-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:16:47+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:manchester-city-vs-napoli-champions-league-2026-11-24",
+    "slug": "manchester-city-vs-napoli-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 2
+    },
+    "venue": {
+      "name": "Etihad Stadium",
+      "city": "Manchester"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Istvan Kovacs"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Manchester City",
+      "slug": "manchester-city",
+      "code": "MAN",
+      "country_code": "UK",
+      "is_club": true,
+      "colors": {
+        "primary": "#abd1f5",
+        "secondary": "#f7f7f7",
+        "goalkeeper": {
+          "primary": "#d87a1a",
+          "secondary": "#ffffff"
+        },
+        "source": "kit"
+      },
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/manchester-city"
+    },
+    "away": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "colors": {
+        "primary": "#4596d9",
+        "secondary": "#ffffff",
+        "goalkeeper": {
+          "primary": "#178861",
+          "secondary": "#fcfcfc"
+        },
+        "source": "kit"
+      },
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    }
+  },
+  "goals": [
+    {
+      "id": "55-0-goal-r-hojlund",
+      "anchor": "e-55-0-goal-r-hojlund",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "R. Hojlund",
+      "assist": "B. Gilmour",
+      "credited_side": "away"
+    },
+    {
+      "id": "67-0-goal-a-bouaddi",
+      "anchor": "e-67-0-goal-a-bouaddi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "A. Bouaddi",
+      "assist": "J. Doku",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-goal-n-lang",
+      "anchor": "e-76-0-goal-n-lang",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "N. Lang",
+      "assist": "L. Spinazzola",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-goal-r-cherki",
+      "anchor": "e-86-0-goal-r-cherki",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "R. Cherki",
+      "assist": "I. Ndiaye",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "55-0-substitution-allan-elias",
+      "anchor": "e-55-0-substitution-allan-elias",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "Allan Elias",
+      "detail": "On: J. Doku"
+    },
+    {
+      "id": "55-0-goal-r-hojlund",
+      "anchor": "e-55-0-goal-r-hojlund",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "R. Hojlund",
+      "assist": "B. Gilmour",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-e-fernandez",
+      "anchor": "e-63-0-substitution-e-fernandez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "E. Fernandez",
+      "detail": "On: I. Ndiaye"
+    },
+    {
+      "id": "67-0-goal-a-bouaddi",
+      "anchor": "e-67-0-goal-a-bouaddi",
+      "minute": 67,
+      "clock": "67'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "A. Bouaddi",
+      "assist": "J. Doku",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-substitution-r-hojlund",
+      "anchor": "e-75-0-substitution-r-hojlund",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "R. Hojlund",
+      "detail": "On: Giovane"
+    },
+    {
+      "id": "75-0-substitution-k-de-bruyne",
+      "anchor": "e-75-0-substitution-k-de-bruyne",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "K. De Bruyne",
+      "detail": "On: F. Anguissa"
+    },
+    {
+      "id": "76-0-goal-n-lang",
+      "anchor": "e-76-0-goal-n-lang",
+      "minute": 76,
+      "clock": "76'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Napoli",
+      "player": "N. Lang",
+      "assist": "L. Spinazzola",
+      "credited_side": "away"
+    },
+    {
+      "id": "82-0-yellow_card-m-guehi",
+      "anchor": "e-82-0-yellow-card-m-guehi",
+      "minute": 82,
+      "clock": "82'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "M. Guehi"
+    },
+    {
+      "id": "86-0-goal-r-cherki",
+      "anchor": "e-86-0-goal-r-cherki",
+      "minute": 86,
+      "clock": "86'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Manchester City",
+      "player": "R. Cherki",
+      "assist": "I. Ndiaye",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Manchester City",
+      "team_slug": "manchester-city",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Gianluigi Donnarumma",
+          "position": "GK",
+          "slug": "g-donnarumma"
+        },
+        {
+          "number": 27,
+          "name": "Matheus Nunes",
+          "position": "DF",
+          "slug": "matheus-nunes"
+        },
+        {
+          "number": 24,
+          "name": "Joško Gvardiol",
+          "position": "DF",
+          "slug": "josko-gvardiol"
+        },
+        {
+          "number": 6,
+          "name": "Marc Guéhi",
+          "position": "DF",
+          "slug": "marc-guehi"
+        },
+        {
+          "number": 33,
+          "name": "Nico O'Reilly",
+          "position": "DF",
+          "slug": "nico-oreilly"
+        },
+        {
+          "number": 5,
+          "name": "Elliot Anderson",
+          "position": "MF",
+          "slug": "elliot-anderson"
+        },
+        {
+          "number": 32,
+          "name": "Ayyoub Bouaddi",
+          "position": "MF",
+          "slug": "ayyoub-bouaddi"
+        },
+        {
+          "number": 37,
+          "name": "Allan",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Rayan Cherki",
+          "position": "MF",
+          "slug": "rayan-cherki"
+        },
+        {
+          "number": 17,
+          "name": "Enzo Fernández",
+          "position": "MF",
+          "slug": "enzo-fernandez"
+        },
+        {
+          "number": 9,
+          "name": "Erling Haaland",
+          "position": "FW",
+          "slug": "erling-haaland"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "Gerónimo Rulli",
+          "position": "GK",
+          "slug": "geronimo-rulli"
+        },
+        {
+          "number": 3,
+          "name": "Rúben Dias",
+          "position": "DF",
+          "slug": "ruben-dias"
+        },
+        {
+          "number": 21,
+          "name": "Rayan Aït-Nouri",
+          "position": "DF",
+          "slug": "rayan-ait-nouri"
+        },
+        {
+          "number": 45,
+          "name": "Abdukodir Khusanov",
+          "position": "DF",
+          "slug": "abdukodir-khusanov"
+        },
+        {
+          "number": 82,
+          "name": "Rico Lewis",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Vitor Reis",
+          "position": "DF"
+        },
+        {
+          "number": 75,
+          "name": "Floyd Samba",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Iliman Ndiaye",
+          "position": "FW",
+          "slug": "iliman-ndiaye"
+        },
+        {
+          "number": 11,
+          "name": "Jérémy Doku",
+          "position": "FW",
+          "slug": "jeremy-doku"
+        },
+        {
+          "number": 47,
+          "name": "Phil Foden",
+          "position": "MF"
+        },
+        {
+          "number": 56,
+          "name": "Ryan McAidoo",
+          "position": "FW",
+          "slug": "r-mcaidoo"
+        },
+        {
+          "number": 8,
+          "name": "Mateo Kovačić",
+          "position": "MF",
+          "slug": "mateo-kovacic"
+        }
+      ]
+    },
+    "away": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "3-5-1-1",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "Vanja Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 31,
+          "name": "Sam Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "Mathías Olivera",
+          "position": "DF",
+          "slug": "mathias-olivera"
+        },
+        {
+          "number": 21,
+          "name": "Matteo Politano",
+          "position": "MF",
+          "slug": "m-politano"
+        },
+        {
+          "number": 11,
+          "name": "Kevin De Bruyne",
+          "position": "MF",
+          "slug": "kevin-de-bruyne"
+        },
+        {
+          "number": 6,
+          "name": "Billy Gilmour",
+          "position": "MF",
+          "slug": "billy-gilmour"
+        },
+        {
+          "number": 8,
+          "name": "Scott McTominay",
+          "position": "MF",
+          "slug": "scott-mctominay"
+        },
+        {
+          "number": 37,
+          "name": "Leonardo Spinazzola",
+          "position": "MF",
+          "slug": "l-spinazzola"
+        },
+        {
+          "number": 70,
+          "name": "Noa Lang",
+          "position": "FW",
+          "slug": "noa-lang"
+        },
+        {
+          "number": 19,
+          "name": "Rasmus Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "David Spinelli",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Nikita Contini",
+          "position": "GK"
+        },
+        {
+          "number": 99,
+          "name": "Frank Anguissa",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Andrea Chiummariello",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "David Neres",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "Giovane",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "Lorenzo Lucca",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 63,
+      "away": 37,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.11,
+      "away": 0.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 8,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 610,
+      "away": 359,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 92,
+      "away": 82,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Ayyoub Bouaddi",
+      "slug": "ayyoub-bouaddi",
+      "number": 32,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Rasmus Højlund",
+      "slug": "r-hojlund",
+      "number": 19,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 75,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Jérémy Doku",
+      "slug": "jeremy-doku",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 28,
+      "assists": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Billy Gilmour",
+      "slug": "billy-gilmour",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 83,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Mathías Olivera",
+      "slug": "mathias-olivera",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Noa Lang",
+      "slug": "noa-lang",
+      "number": 70,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 83,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Vanja Milinković-Savić",
+      "slug": "v-milinkovic-savic",
+      "number": 32,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Amir Rrahmani",
+      "number": 13,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Kevin De Bruyne",
+      "slug": "kevin-de-bruyne",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 75
+    },
+    {
+      "team_side": "home",
+      "name": "Matheus Nunes",
+      "slug": "matheus-nunes",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Joško Gvardiol",
+      "slug": "josko-gvardiol",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Enzo Fernández",
+      "slug": "enzo-fernandez",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "Iliman Ndiaye",
+      "slug": "iliman-ndiaye",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Sam Beukema",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Matteo Politano",
+      "slug": "m-politano",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 83,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Scott McTominay",
+      "slug": "scott-mctominay",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Erling Haaland",
+      "slug": "erling-haaland",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 83,
+      "captain": true
+    },
+    {
+      "team_side": "home",
+      "name": "Nico O'Reilly",
+      "slug": "nico-oreilly",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Elliot Anderson",
+      "slug": "elliot-anderson",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan Cherki",
+      "slug": "rayan-cherki",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Allan",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 55
+    },
+    {
+      "team_side": "away",
+      "name": "Leonardo Spinazzola",
+      "slug": "l-spinazzola",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 83,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Frank Anguissa",
+      "number": 99,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Guéhi",
+      "slug": "marc-guehi",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "Giovane",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Gianluigi Donnarumma",
+      "slug": "g-donnarumma",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 83
+    }
+  ]
+}

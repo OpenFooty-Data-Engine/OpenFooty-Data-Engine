@@ -1,0 +1,919 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sheffield-utd-vs-southampton-championship-2026-11-24",
+    "url": "https://cornerflick.com/football/championship/matches/sheffield-utd-vs-southampton-championship-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:26+00:00",
+    "last_updated_at": "2026-11-27T23:01:15+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sheffield-utd-vs-southampton-championship-2026-11-24",
+    "slug": "sheffield-utd-vs-southampton-championship-2026-11-24",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 17",
+    "matchday": 17,
+    "kickoff_at": "2026-11-24T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Bramall Lane",
+      "city": "Sheffield"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Farai Hallam"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Sheffield Utd",
+      "slug": "sheffield-utd",
+      "code": "SHE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/sheffield-utd"
+    },
+    "away": {
+      "name": "Southampton",
+      "slug": "southampton",
+      "code": "SOU",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/southampton"
+    }
+  },
+  "goals": [
+    {
+      "id": "10-0-goal-lewis-dobbin",
+      "anchor": "e-10-0-goal-lewis-dobbin",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-0-goal-sydie-peck",
+      "anchor": "e-90-0-goal-sydie-peck",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Jordan Ayew",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-yellow_card-romelle-donovan",
+      "anchor": "e-6-0-yellow-card-romelle-donovan",
+      "minute": 6,
+      "clock": "6'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Romelle Donovan"
+    },
+    {
+      "id": "10-0-goal-lewis-dobbin",
+      "anchor": "e-10-0-goal-lewis-dobbin",
+      "minute": 10,
+      "clock": "10'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "credited_side": "away"
+    },
+    {
+      "id": "34-0-yellow_card-mads-roerslev-rasmussen",
+      "anchor": "e-34-0-yellow-card-mads-roerslev-rasmussen",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Mads Roerslev Rasmussen"
+    },
+    {
+      "id": "45-0-substitution-thomas-cannon",
+      "anchor": "e-45-0-substitution-thomas-cannon",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Thomas Cannon",
+      "detail": "On: Patrick Bamford"
+    },
+    {
+      "id": "47-0-yellow_card-oliver-arblaster",
+      "anchor": "e-47-0-yellow-card-oliver-arblaster",
+      "minute": 47,
+      "clock": "47'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster"
+    },
+    {
+      "id": "48-0-yellow_card-liam-kitching",
+      "anchor": "e-48-0-yellow-card-liam-kitching",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Liam Kitching"
+    },
+    {
+      "id": "59-0-substitution-cameron-bragg",
+      "anchor": "e-59-0-substitution-cameron-bragg",
+      "minute": 59,
+      "clock": "59'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cameron Bragg",
+      "detail": "On: Finn Azaz"
+    },
+    {
+      "id": "60-0-substitution-mads-roerslev-rasmussen",
+      "anchor": "e-60-0-substitution-mads-roerslev-rasmussen",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Mads Roerslev Rasmussen",
+      "detail": "On: James Bree"
+    },
+    {
+      "id": "60-0-substitution-divin-mubama",
+      "anchor": "e-60-0-substitution-divin-mubama",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Divin Mubama",
+      "detail": "On: Cyle Larin"
+    },
+    {
+      "id": "61-0-yellow_card-cyle-larin",
+      "anchor": "e-61-0-yellow-card-cyle-larin",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Cyle Larin"
+    },
+    {
+      "id": "69-0-substitution-oliver-arblaster",
+      "anchor": "e-69-0-substitution-oliver-arblaster",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Oliver Arblaster",
+      "detail": "On: Kalvin Phillips"
+    },
+    {
+      "id": "70-0-substitution-lewis-dobbin",
+      "anchor": "e-70-0-substitution-lewis-dobbin",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Lewis Dobbin",
+      "detail": "On: Samuel Edozie"
+    },
+    {
+      "id": "74-0-yellow_card-james-ward-prowse",
+      "anchor": "e-74-0-yellow-card-james-ward-prowse",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "James Ward-Prowse"
+    },
+    {
+      "id": "87-0-substitution-tahith-chong",
+      "anchor": "e-87-0-substitution-tahith-chong",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Tahith Chong",
+      "detail": "On: Tyrese Campbell"
+    },
+    {
+      "id": "87-0-substitution-kuryu-matsuki",
+      "anchor": "e-87-0-substitution-kuryu-matsuki",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Southampton",
+      "player": "Kuryu Matsuki",
+      "detail": "On: Jack Stephens"
+    },
+    {
+      "id": "87-0-substitution-hamza-choudhury",
+      "anchor": "e-87-0-substitution-hamza-choudhury",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Hamza Choudhury",
+      "detail": "On: Sam McCallum"
+    },
+    {
+      "id": "90-0-goal-sydie-peck",
+      "anchor": "e-90-0-goal-sydie-peck",
+      "minute": 90,
+      "clock": "90'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Sydie Peck",
+      "assist": "Jordan Ayew",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-substitution-jordan-ayew",
+      "anchor": "e-90-3-substitution-jordan-ayew",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Sheffield Utd",
+      "player": "Jordan Ayew",
+      "detail": "On: L. Sidibe"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Sheffield Utd",
+      "team_slug": "sheffield-utd",
+      "formation": "4-4-2",
+      "coach": "Chris Wilder",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Cooper",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "H. Choudhury",
+          "position": "DF",
+          "slug": "h-choudhury"
+        },
+        {
+          "number": 25,
+          "name": "M. McGuinness",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Kitching",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "H. Burrows",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Chong",
+          "position": "MF",
+          "slug": "tahith-chong"
+        },
+        {
+          "number": 42,
+          "name": "Sydie Peck",
+          "position": "MF",
+          "slug": "sydie-peck"
+        },
+        {
+          "number": 4,
+          "name": "O. Arblaster",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Donovan",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "T. Cannon",
+          "position": "FW",
+          "slug": "t-cannon"
+        },
+        {
+          "number": 10,
+          "name": "J. Ayew",
+          "position": "FW",
+          "slug": "jordan-ayew"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "J. Shackleton",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "T. Campbell",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "J. Baptiste",
+          "position": "MF"
+        },
+        {
+          "number": 45,
+          "name": "P. Bamford",
+          "position": "FW"
+        },
+        {
+          "number": 17,
+          "name": "A. Davies",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "S. McCallum",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "R. Norrington-Davies",
+          "position": "DF",
+          "slug": "r-norrington-davies"
+        },
+        {
+          "number": 27,
+          "name": "K. Phillips",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "J. Riedewald",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Southampton",
+      "team_slug": "southampton",
+      "formation": "4-2-3-1",
+      "coach": "Tonda Eckert",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Peretz",
+          "position": "GK",
+          "slug": "daniel-peretz"
+        },
+        {
+          "number": 2,
+          "name": "M. Roerslev",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Z. Abbott",
+          "position": "DF",
+          "slug": "z-abbott"
+        },
+        {
+          "number": 15,
+          "name": "N. Wood-Gordon",
+          "position": "DF"
+        },
+        {
+          "number": 34,
+          "name": "Welington",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "F. Downes",
+          "position": "MF"
+        },
+        {
+          "number": 30,
+          "name": "J. Ward-Prowse",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "K. Matsuki",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "Cameron Bragg",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "L. Dobbin",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "D. Mubama",
+          "position": "FW",
+          "slug": "d-mubama"
+        }
+      ],
+      "bench": [
+        {
+          "number": 10,
+          "name": "F. Azaz",
+          "position": "MF",
+          "slug": "f-azaz"
+        },
+        {
+          "number": 14,
+          "name": "J. Bree",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "S. Edozie",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "T. Fellows",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "C. Larin",
+          "position": "FW",
+          "slug": "cyle-larin"
+        },
+        {
+          "number": 25,
+          "name": "G. Long",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "R. Manning",
+          "position": "DF",
+          "slug": "r-manning"
+        },
+        {
+          "number": 5,
+          "name": "J. Stephens",
+          "position": "DF"
+        },
+        {
+          "number": 53,
+          "name": "Barnaby Williams",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.78,
+      "away": 0.46,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 9,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 439,
+      "away": 421,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Sydie Peck",
+      "slug": "sydie-peck",
+      "number": 42,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dobbin",
+      "number": 11,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 70,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Ayew",
+      "slug": "jordan-ayew",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.7,
+      "minutes": 93,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Phillips",
+      "number": 27,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "Cameron Bragg",
+      "number": 26,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 59
+    },
+    {
+      "team_side": "home",
+      "name": "M. McGuinness",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Wood-Gordon",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Peretz",
+      "slug": "daniel-peretz",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Burrows",
+      "number": 14,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Donovan",
+      "number": 11,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Abbott",
+      "slug": "z-abbott",
+      "number": 6,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Welington",
+      "number": 34,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Arblaster",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stephens",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "P. Bamford",
+      "number": 45,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "T. Campbell",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "M. Cooper",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Choudhury",
+      "slug": "h-choudhury",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "J. Ward-Prowse",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bree",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 30
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mubama",
+      "slug": "d-mubama",
+      "number": 28,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 60
+    },
+    {
+      "team_side": "away",
+      "name": "C. Larin",
+      "slug": "cyle-larin",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 30
+    },
+    {
+      "team_side": "home",
+      "name": "T. Cannon",
+      "slug": "t-cannon",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "F. Azaz",
+      "slug": "f-azaz",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 31
+    },
+    {
+      "team_side": "away",
+      "name": "S. Edozie",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 20
+    },
+    {
+      "team_side": "home",
+      "name": "S. McCallum",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "T. Chong",
+      "slug": "tahith-chong",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "F. Downes",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Matsuki",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kitching",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Roerslev",
+      "number": 2,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "J. Riedewald",
+      "number": 44,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Norrington-Davies",
+      "slug": "r-norrington-davies",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Davies",
+      "number": 17,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Baptiste",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Sidibe",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Fellows",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Long",
+      "number": 25,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Manning",
+      "slug": "r-manning",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Barnaby Williams",
+      "number": 53,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

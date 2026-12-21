@@ -1,0 +1,931 @@
+{
+  "meta": {
+    "id": "cornerflick:match:shakhtar-donetsk-vs-fenerbahce-champions-league-2026-11-25",
+    "url": "https://cornerflick.com/football/champions-league/matches/shakhtar-donetsk-vs-fenerbahce-champions-league-2026-11-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:15:04+00:00",
+    "last_updated_at": "2026-11-28T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:shakhtar-donetsk-vs-fenerbahce-champions-league-2026-11-25",
+    "slug": "shakhtar-donetsk-vs-fenerbahce-champions-league-2026-11-25",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-25T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stamford Bridge",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Michael Oliver"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Shakhtar Donetsk",
+      "slug": "shakhtar-donetsk",
+      "code": "SHA",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/shakhtar-donetsk"
+    },
+    "away": {
+      "name": "Fenerbahçe",
+      "slug": "fenerbahce",
+      "code": "FEN",
+      "country_code": "TR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/fenerbahce"
+    }
+  },
+  "goals": [
+    {
+      "id": "56-0-goal-vedat-muriqi",
+      "anchor": "e-56-0-goal-vedat-muriqi",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-var-vedat-muriqi",
+      "anchor": "e-19-0-var-vedat-muriqi",
+      "minute": 19,
+      "clock": "19'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "53-0-yellow_card-ismail-yuksek",
+      "anchor": "e-53-0-yellow-card-ismail-yuksek",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Ismail Yüksek"
+    },
+    {
+      "id": "55-0-substitution-marlon-gomes",
+      "anchor": "e-55-0-substitution-marlon-gomes",
+      "minute": 55,
+      "clock": "55'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Marlon Gomes",
+      "detail": "On: Isaque"
+    },
+    {
+      "id": "56-0-goal-vedat-muriqi",
+      "anchor": "e-56-0-goal-vedat-muriqi",
+      "minute": 56,
+      "clock": "56'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "credited_side": "away"
+    },
+    {
+      "id": "69-0-substitution-kerem-akturkoglu",
+      "anchor": "e-69-0-substitution-kerem-akturkoglu",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Kerem Aktürkoğlu",
+      "detail": "On: İrfan Can Kahveci"
+    },
+    {
+      "id": "69-0-yellow_card-valeriy-bondar",
+      "anchor": "e-69-0-yellow-card-valeriy-bondar",
+      "minute": 69,
+      "clock": "69'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Valeriy Bondar"
+    },
+    {
+      "id": "73-0-yellow_card-pedro-henrique",
+      "anchor": "e-73-0-yellow-card-pedro-henrique",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Pedro Henrique"
+    },
+    {
+      "id": "78-0-substitution-mason-greenwood",
+      "anchor": "e-78-0-substitution-mason-greenwood",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Mason Greenwood",
+      "detail": "On: Mattéo Guendouzi"
+    },
+    {
+      "id": "82-0-substitution-vinicius-tobias",
+      "anchor": "e-82-0-substitution-vinicius-tobias",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Vinícius Tobias",
+      "detail": "On: Irakli Azarov"
+    },
+    {
+      "id": "82-0-substitution-lassina-traore",
+      "anchor": "e-82-0-substitution-lassina-traore",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Lassina Traore",
+      "detail": "On: Luca Meirelles"
+    },
+    {
+      "id": "86-0-substitution-vedat-muriqi",
+      "anchor": "e-86-0-substitution-vedat-muriqi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Fenerbahçe",
+      "player": "Vedat Muriqi",
+      "detail": "On: Romelu Lukaku"
+    },
+    {
+      "id": "89-0-substitution-egor-nazaryna",
+      "anchor": "e-89-0-substitution-egor-nazaryna",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Shakhtar Donetsk",
+      "player": "Egor Nazaryna",
+      "detail": "On: Prosper Obah"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Shakhtar Donetsk",
+      "team_slug": "shakhtar-donetsk",
+      "formation": "4-1-4-1",
+      "coach": "A. Turan",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "D. Riznyk",
+          "position": "GK",
+          "slug": "d-riznyk"
+        },
+        {
+          "number": 17,
+          "name": "Vinícius Tobias",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "V. Bondar",
+          "position": "DF",
+          "slug": "v-bondar"
+        },
+        {
+          "number": 22,
+          "name": "M. Matvienko",
+          "position": "DF",
+          "slug": "m-matvienko"
+        },
+        {
+          "number": 13,
+          "name": "Pedrinho",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "E. Nazaryna",
+          "position": "MF",
+          "slug": "e-nazaryna"
+        },
+        {
+          "number": 30,
+          "name": "Alisson Santana",
+          "position": "MF",
+          "slug": "alisson-santana"
+        },
+        {
+          "number": 27,
+          "name": "O. Ocheretko",
+          "position": "MF",
+          "slug": "o-ocheretko"
+        },
+        {
+          "number": 6,
+          "name": "Marlon Gomes",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Newertton",
+          "position": "MF"
+        },
+        {
+          "number": 2,
+          "name": "L. Traoré",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 68,
+          "name": "P. Obah",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "Marlon",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "Luca Meirelles",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "D. Kryskiv",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "O. Karavaev",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Isaque",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "A. Ghram",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Gabriel Carvalho",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "K. Fesyun",
+          "position": "GK"
+        },
+        {
+          "number": 99,
+          "name": "Bruninho",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "I. Azarovi",
+          "position": "DF",
+          "slug": "i-azarovi"
+        },
+        {
+          "number": 24,
+          "name": "V. Tsukanov",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Fenerbahçe",
+      "team_slug": "fenerbahce",
+      "formation": "4-2-3-1",
+      "coach": "E. Belözoğlu",
+      "starting_xi": [
+        {
+          "number": 31,
+          "name": "Ederson",
+          "position": "GK",
+          "slug": "ederson"
+        },
+        {
+          "number": 27,
+          "name": "Nélson Semedo",
+          "position": "DF",
+          "slug": "nelson-semedo"
+        },
+        {
+          "number": 37,
+          "name": "M. Škriniar",
+          "position": "DF",
+          "slug": "m-skriniar"
+        },
+        {
+          "number": 21,
+          "name": "K. Peprah Oppong",
+          "position": "DF",
+          "slug": "kojo-peprah-oppong"
+        },
+        {
+          "number": 3,
+          "name": "A. Brown",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "İ. Yüksek",
+          "position": "MF",
+          "slug": "ismail-yuksek"
+        },
+        {
+          "number": 91,
+          "name": "N. Kanté",
+          "position": "MF",
+          "slug": "ngolo-kante"
+        },
+        {
+          "number": 70,
+          "name": "O. Aydın",
+          "position": "MF",
+          "slug": "oguz-aydin"
+        },
+        {
+          "number": 11,
+          "name": "M. Greenwood",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "K. Aktürkoğlu",
+          "position": "MF",
+          "slug": "kerem-akturkoglu"
+        },
+        {
+          "number": 19,
+          "name": "V. Muriqi",
+          "position": "FW",
+          "slug": "v-muriqi"
+        }
+      ],
+      "bench": [
+        {
+          "number": 14,
+          "name": "Y. Demir",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "N. Dorgeles",
+          "position": "FW",
+          "slug": "n-dorgeles"
+        },
+        {
+          "number": 28,
+          "name": "B. Elmaz",
+          "position": "MF",
+          "slug": "b-elmaz"
+        },
+        {
+          "number": 6,
+          "name": "M. Guendouzi",
+          "position": "MF"
+        },
+        {
+          "number": 34,
+          "name": "M. Günok",
+          "position": "GK",
+          "slug": "mert-gunok"
+        },
+        {
+          "number": 17,
+          "name": "İ. Kahveci",
+          "position": "MF",
+          "slug": "irfan-can-kahveci"
+        },
+        {
+          "number": 9,
+          "name": "R. Lukaku",
+          "position": "FW",
+          "slug": "romelu-lukaku"
+        },
+        {
+          "number": 22,
+          "name": "L. Mercan",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "O. MimoviÄ",
+          "position": "DF",
+          "slug": "o-mimovia"
+        },
+        {
+          "number": 18,
+          "name": "M. Müldür",
+          "position": "DF",
+          "slug": "mert-muldur"
+        },
+        {
+          "number": 13,
+          "name": "T. Çetin",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.58,
+      "away": 1.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 471,
+      "away": 391,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "V. Muriqi",
+      "slug": "v-muriqi",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 86,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Peprah Oppong",
+      "slug": "kojo-peprah-oppong",
+      "number": 21,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Brown",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Riznyk",
+      "slug": "d-riznyk",
+      "number": 31,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "İ. Kahveci",
+      "slug": "irfan-can-kahveci",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "M. Matvienko",
+      "slug": "m-matvienko",
+      "number": 22,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Škriniar",
+      "slug": "m-skriniar",
+      "number": 37,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Aktürkoğlu",
+      "slug": "kerem-akturkoglu",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "M. Greenwood",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "E. Nazaryna",
+      "slug": "e-nazaryna",
+      "number": 29,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "Vinícius Tobias",
+      "number": 17,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Ederson",
+      "slug": "ederson",
+      "number": 31,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Guendouzi",
+      "number": 6,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "O. Ocheretko",
+      "slug": "o-ocheretko",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "İ. Yüksek",
+      "slug": "ismail-yuksek",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Kanté",
+      "slug": "ngolo-kante",
+      "number": 91,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Nélson Semedo",
+      "slug": "nelson-semedo",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Isaque",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 35
+    },
+    {
+      "team_side": "home",
+      "name": "V. Bondar",
+      "slug": "v-bondar",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Newertton",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aydın",
+      "slug": "oguz-aydin",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Lukaku",
+      "slug": "romelu-lukaku",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "Pedrinho",
+      "number": 13,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Azarovi",
+      "slug": "i-azarovi",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "Marlon Gomes",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 55
+    },
+    {
+      "team_side": "home",
+      "name": "L. Traoré",
+      "number": 2,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Alisson Santana",
+      "slug": "alisson-santana",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Luca Meirelles",
+      "number": 49,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 8
+    },
+    {
+      "team_side": "home",
+      "name": "P. Obah",
+      "number": 68,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Marlon",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kryskiv",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Karavaev",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ghram",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Gabriel Carvalho",
+      "number": 25,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "K. Fesyun",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Bruninho",
+      "number": 99,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "V. Tsukanov",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Demir",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Dorgeles",
+      "slug": "n-dorgeles",
+      "number": 45,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Elmaz",
+      "slug": "b-elmaz",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Günok",
+      "slug": "mert-gunok",
+      "number": 34,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Mercan",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. MimoviÄ",
+      "slug": "o-mimovia",
+      "number": 77,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Müldür",
+      "slug": "mert-muldur",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Çetin",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

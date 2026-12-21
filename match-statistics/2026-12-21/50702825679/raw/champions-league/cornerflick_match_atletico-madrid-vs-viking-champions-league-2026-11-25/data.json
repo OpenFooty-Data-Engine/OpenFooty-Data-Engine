@@ -1,0 +1,981 @@
+{
+  "meta": {
+    "id": "cornerflick:match:atletico-madrid-vs-viking-champions-league-2026-11-25",
+    "url": "https://cornerflick.com/football/champions-league/matches/atletico-madrid-vs-viking-champions-league-2026-11-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:05+00:00",
+    "last_updated_at": "2026-11-28T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:atletico-madrid-vs-viking-champions-league-2026-11-25",
+    "slug": "atletico-madrid-vs-viking-champions-league-2026-11-25",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-25T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Riyadh Air Metropolitano",
+      "city": "Madrid"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Erik Lambrechts"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Atletico Madrid",
+      "slug": "atletico-madrid",
+      "code": "ATL",
+      "country_code": "ES",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/atletico-madrid"
+    },
+    "away": {
+      "name": "Viking",
+      "slug": "viking",
+      "code": "VIK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/viking"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-alexander-sorloth",
+      "anchor": "e-19-0-goal-alexander-sorloth",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alexander Sørloth",
+      "assist": "Alejandro Grimaldo",
+      "credited_side": "home"
+    },
+    {
+      "id": "24-0-goal-julian-alvarez",
+      "anchor": "e-24-0-goal-julian-alvarez",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Julián Álvarez",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-alexander-sorloth",
+      "anchor": "e-19-0-goal-alexander-sorloth",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alexander Sørloth",
+      "assist": "Alejandro Grimaldo",
+      "credited_side": "home"
+    },
+    {
+      "id": "24-0-goal-julian-alvarez",
+      "anchor": "e-24-0-goal-julian-alvarez",
+      "minute": 24,
+      "clock": "24'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Julián Álvarez",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-alejandro-baena-rodriguez",
+      "anchor": "e-45-0-substitution-alejandro-baena-rodriguez",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alejandro Baena Rodríguez",
+      "detail": "On: Pablo Barrios Rivas"
+    },
+    {
+      "id": "46-0-yellow_card-gianni-stensness",
+      "anchor": "e-46-0-yellow-card-gianni-stensness",
+      "minute": 46,
+      "clock": "46'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Gianni Stensness"
+    },
+    {
+      "id": "57-0-substitution-julian-alvarez",
+      "anchor": "e-57-0-substitution-julian-alvarez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Julián Álvarez",
+      "detail": "On: Giuliano Simeone Baldini"
+    },
+    {
+      "id": "57-0-substitution-lee-kang-in",
+      "anchor": "e-57-0-substitution-lee-kang-in",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Lee Kang-In",
+      "detail": "On: Jonathan David"
+    },
+    {
+      "id": "57-0-substitution-simen-kvia-egeskog",
+      "anchor": "e-57-0-substitution-simen-kvia-egeskog",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Simen Kvia Egeskog",
+      "detail": "On: Peter Christiansen"
+    },
+    {
+      "id": "57-0-substitution-henrik-heggheim",
+      "anchor": "e-57-0-substitution-henrik-heggheim",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Henrik Heggheim",
+      "detail": "On: Vetle Auklend"
+    },
+    {
+      "id": "61-0-var-johnny-cardoso",
+      "anchor": "e-61-0-var-johnny-cardoso",
+      "minute": 61,
+      "clock": "61'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Johnny Cardoso",
+      "detail": "Penalty cancelled"
+    },
+    {
+      "id": "68-0-substitution-koke",
+      "anchor": "e-68-0-substitution-koke",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Koke",
+      "detail": "On: Morten Hjulmand"
+    },
+    {
+      "id": "71-0-substitution-alexander-sorloth",
+      "anchor": "e-71-0-substitution-alexander-sorloth",
+      "minute": 71,
+      "clock": "71'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Atletico Madrid",
+      "player": "Alexander Sørloth",
+      "detail": "On: Rodrigo Mendoza"
+    },
+    {
+      "id": "76-0-substitution-herman-haugen",
+      "anchor": "e-76-0-substitution-herman-haugen",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Herman Haugen",
+      "detail": "On: Niklas Fuglestad"
+    },
+    {
+      "id": "76-0-substitution-tobias-moi",
+      "anchor": "e-76-0-substitution-tobias-moi",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Tobias Moi",
+      "detail": "On: Amin Cosic"
+    },
+    {
+      "id": "82-0-substitution-kristoffer-askildsen",
+      "anchor": "e-82-0-substitution-kristoffer-askildsen",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Kristoffer Askildsen",
+      "detail": "On: Joe Bell"
+    },
+    {
+      "id": "90-1-red_card-henrik-falchener",
+      "anchor": "e-90-1-red-card-henrik-falchener",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Viking",
+      "player": "Henrik Falchener"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Atletico Madrid",
+      "team_slug": "atletico-madrid",
+      "formation": "4-4-2",
+      "coach": "D. Simeone",
+      "starting_xi": [
+        {
+          "number": 13,
+          "name": "J. Oblak",
+          "position": "GK"
+        },
+        {
+          "number": 14,
+          "name": "Marcos Llorente",
+          "position": "DF",
+          "slug": "marcos-llorente"
+        },
+        {
+          "number": 24,
+          "name": "Robin Le Normand",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Hancko",
+          "position": "DF",
+          "slug": "d-hancko"
+        },
+        {
+          "number": 22,
+          "name": "Álex Grimaldo",
+          "position": "DF",
+          "slug": "alex-grimaldo"
+        },
+        {
+          "number": 7,
+          "name": "Lee Kang-In",
+          "position": "MF",
+          "slug": "lee-kang-in"
+        },
+        {
+          "number": 6,
+          "name": "Koke",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cardoso",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Álex Baena",
+          "position": "MF",
+          "slug": "alex-baena"
+        },
+        {
+          "number": 19,
+          "name": "J. Álvarez",
+          "position": "FW",
+          "slug": "julian-alvarez"
+        },
+        {
+          "number": 9,
+          "name": "A. Sørloth",
+          "position": "FW",
+          "slug": "alexander-sorloth"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "M. Hjulmand",
+          "position": "MF",
+          "slug": "m-hjulmand"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Barrios",
+          "position": "MF"
+        },
+        {
+          "number": 46,
+          "name": "J. Castillo",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "J. David",
+          "position": "FW",
+          "slug": "jonathan-david"
+        },
+        {
+          "number": 26,
+          "name": "R. Hueso",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Dani MartÃ­nez",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Rodrigo Mendoza",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "J. Musso",
+          "position": "GK",
+          "slug": "juan-musso"
+        },
+        {
+          "number": 16,
+          "name": "Arnau Ortiz",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "Marc Pubill",
+          "position": "DF",
+          "slug": "marc-pubill"
+        },
+        {
+          "number": 20,
+          "name": "G. Simeone",
+          "position": "FW",
+          "slug": "giuliano-simeone"
+        },
+        {
+          "number": 3,
+          "name": "O. Vargas",
+          "position": "MF",
+          "slug": "obed-vargas"
+        }
+      ]
+    },
+    "away": {
+      "team": "Viking",
+      "team_slug": "viking",
+      "formation": "4-3-3",
+      "coach": "B. Aarsheim",
+      "starting_xi": [
+        {
+          "number": 30,
+          "name": "Ľ. Belko",
+          "position": "GK",
+          "slug": "l-belko"
+        },
+        {
+          "number": 2,
+          "name": "H. Haugen",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "G. Stensness",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "H. Falchener",
+          "position": "DF",
+          "slug": "henrik-falchener"
+        },
+        {
+          "number": 5,
+          "name": "H. Heggheim",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "K. Askildsen",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "T. Moi",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Kvia-Egeskog",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "H. Bjørdal",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "E. Botheim",
+          "position": "FW",
+          "slug": "erik-botheim"
+        },
+        {
+          "number": 10,
+          "name": "Z. Tripić",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 8,
+          "name": "J. Bell",
+          "position": "MF",
+          "slug": "joe-bell"
+        },
+        {
+          "number": 14,
+          "name": "V. Berisha",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "P. Christiansen",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "A. Cosic",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "J. Daland",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "N. Fuglestad",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "J. Hansen",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "A. Østbø",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "R. Postema",
+          "position": "FW"
+        },
+        {
+          "number": 3,
+          "name": "V. Vevatne",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Vetle Auklend",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "A. Bærtelsen",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.8,
+      "away": 0.68,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 555,
+      "away": 588,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Álvarez",
+      "slug": "julian-alvarez",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 57,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Álex Grimaldo",
+      "slug": "alex-grimaldo",
+      "number": 22,
+      "position": "DF",
+      "rating": 8.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sørloth",
+      "slug": "alexander-sorloth",
+      "number": 9,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 71,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Marcos Llorente",
+      "slug": "marcos-llorente",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Robin Le Normand",
+      "number": 24,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Hancko",
+      "slug": "d-hancko",
+      "number": 17,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Álex Baena",
+      "slug": "alex-baena",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Ľ. Belko",
+      "slug": "l-belko",
+      "number": 30,
+      "position": "GK",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Pablo Barrios",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "Koke",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 68
+    },
+    {
+      "team_side": "home",
+      "name": "J. Oblak",
+      "number": 13,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Lee Kang-In",
+      "slug": "lee-kang-in",
+      "number": 7,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Mendoza",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "home",
+      "name": "J. Cardoso",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Askildsen",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hjulmand",
+      "slug": "m-hjulmand",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 22
+    },
+    {
+      "team_side": "away",
+      "name": "H. Falchener",
+      "slug": "henrik-falchener",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 91
+    },
+    {
+      "team_side": "home",
+      "name": "J. David",
+      "slug": "jonathan-david",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "T. Moi",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "H. Heggheim",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "G. Simeone",
+      "slug": "giuliano-simeone",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "A. Cosic",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "N. Fuglestad",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Vetle Auklend",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "G. Stensness",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Botheim",
+      "slug": "erik-botheim",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Christiansen",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Tripić",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "H. Haugen",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bell",
+      "slug": "joe-bell",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "S. Kvia-Egeskog",
+      "number": 26,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "H. Bjørdal",
+      "number": 16,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Vargas",
+      "slug": "obed-vargas",
+      "number": 3,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Pubill",
+      "slug": "marc-pubill",
+      "number": 18,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Arnau Ortiz",
+      "number": 16,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Musso",
+      "slug": "juan-musso",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Dani MartÃ­nez",
+      "number": 30,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Hueso",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Castillo",
+      "number": 46,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bærtelsen",
+      "number": 21,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Berisha",
+      "number": 14,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Daland",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Hansen",
+      "number": 33,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Østbø",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Postema",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Vevatne",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

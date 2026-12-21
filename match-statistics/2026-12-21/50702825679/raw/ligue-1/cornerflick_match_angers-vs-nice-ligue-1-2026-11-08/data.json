@@ -1,0 +1,905 @@
+{
+  "meta": {
+    "id": "cornerflick:match:angers-vs-nice-ligue-1-2026-11-08",
+    "url": "https://cornerflick.com/football/ligue-1/matches/angers-vs-nice-ligue-1-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:56+00:00",
+    "last_updated_at": "2026-11-11T23:00:07+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:angers-vs-nice-ligue-1-2026-11-08",
+    "slug": "angers-vs-nice-ligue-1-2026-11-08",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-11-08T16:15:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Stade Raymond Kopa",
+      "city": "Angers"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Geoffrey Kubler"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Angers",
+      "slug": "angers",
+      "code": "ANG",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/angers"
+    },
+    "away": {
+      "name": "Nice",
+      "slug": "nice",
+      "code": "NIC",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nice"
+    }
+  },
+  "goals": [
+    {
+      "id": "2-0-goal-sofiane-diop",
+      "anchor": "e-2-0-goal-sofiane-diop",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sofiane Diop",
+      "assist": "Mohamed Amoura",
+      "credited_side": "away"
+    },
+    {
+      "id": "78-0-goal-jonathan-clauss",
+      "anchor": "e-78-0-goal-jonathan-clauss",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Jonathan Clauss",
+      "assist": "Gauthier Hein",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "2-0-goal-sofiane-diop",
+      "anchor": "e-2-0-goal-sofiane-diop",
+      "minute": 2,
+      "clock": "2'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sofiane Diop",
+      "assist": "Mohamed Amoura",
+      "credited_side": "away"
+    },
+    {
+      "id": "30-0-yellow_card-carlens-arcus",
+      "anchor": "e-30-0-yellow-card-carlens-arcus",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus"
+    },
+    {
+      "id": "32-0-yellow_card-ousmane-camara",
+      "anchor": "e-32-0-yellow-card-ousmane-camara",
+      "minute": 32,
+      "clock": "32'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Ousmane Camara"
+    },
+    {
+      "id": "45-0-substitution-mohamed-abdelmoneim",
+      "anchor": "e-45-0-substitution-mohamed-abdelmoneim",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Mohamed Abdelmoneim",
+      "detail": "On: Xavier Mandza"
+    },
+    {
+      "id": "68-0-substitution-jim-allevinah",
+      "anchor": "e-68-0-substitution-jim-allevinah",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Jim Allevinah",
+      "detail": "On: Harouna Djibirin"
+    },
+    {
+      "id": "70-0-yellow_card-branco-van-den-boomen",
+      "anchor": "e-70-0-yellow-card-branco-van-den-boomen",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Branco Van den Boomen"
+    },
+    {
+      "id": "70-0-yellow_card-sofiane-diop",
+      "anchor": "e-70-0-yellow-card-sofiane-diop",
+      "minute": 70,
+      "clock": "70'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sofiane Diop"
+    },
+    {
+      "id": "72-0-substitution-sofiane-diop",
+      "anchor": "e-72-0-substitution-sofiane-diop",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sofiane Diop",
+      "detail": "On: Gauthier Hein"
+    },
+    {
+      "id": "72-0-substitution-djibril-coulibaly",
+      "anchor": "e-72-0-substitution-djibril-coulibaly",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Djibril Coulibaly",
+      "detail": "On: Axel Witsel"
+    },
+    {
+      "id": "78-0-goal-jonathan-clauss",
+      "anchor": "e-78-0-goal-jonathan-clauss",
+      "minute": 78,
+      "clock": "78'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Jonathan Clauss",
+      "assist": "Gauthier Hein",
+      "credited_side": "away"
+    },
+    {
+      "id": "79-0-substitution-sepe-elye-wahi",
+      "anchor": "e-79-0-substitution-sepe-elye-wahi",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Sepe Elye Wahi",
+      "detail": "On: Nathan Ngoumou"
+    },
+    {
+      "id": "83-0-substitution-branco-van-den-boomen",
+      "anchor": "e-83-0-substitution-branco-van-den-boomen",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Branco Van den Boomen",
+      "detail": "On: Anthony Bermont"
+    },
+    {
+      "id": "83-0-substitution-carlens-arcus",
+      "anchor": "e-83-0-substitution-carlens-arcus",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Carlens Arcus",
+      "detail": "On: Lillian Rao-Lisoa"
+    },
+    {
+      "id": "83-0-substitution-prosper-peter",
+      "anchor": "e-83-0-substitution-prosper-peter",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Prosper Peter",
+      "detail": "On: Usman Simbakoli"
+    },
+    {
+      "id": "85-0-substitution-hicham-boudaoui",
+      "anchor": "e-85-0-substitution-hicham-boudaoui",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nice",
+      "player": "Hicham Boudaoui",
+      "detail": "On: Morgan Sanson"
+    },
+    {
+      "id": "86-0-substitution-yassine-belkdim",
+      "anchor": "e-86-0-substitution-yassine-belkdim",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Angers",
+      "player": "Yassine Belkdim",
+      "detail": "On: Louis Mouton"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Angers",
+      "team_slug": "angers",
+      "formation": "3-4-2-1",
+      "coach": "S. Gilli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Anthony Lopes",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "C. Arcus",
+          "position": "DF",
+          "slug": "carlens-arcus"
+        },
+        {
+          "number": 4,
+          "name": "O. Camara",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Lefort",
+          "position": "DF",
+          "slug": "j-lefort"
+        },
+        {
+          "number": 8,
+          "name": "B. van den Boomen",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Belkhdim",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "H. Belkebla",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "J. Kalulu",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "J. Allevinah",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Sbaï",
+          "position": "MF",
+          "slug": "a-sbai"
+        },
+        {
+          "number": 9,
+          "name": "P. Peter",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 6,
+          "name": "L. Mouton",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "L. Rao-Lisoa",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Bermont",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "E. Biumla",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Djibirin Harouna",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "M. Gernigon",
+          "position": "DF",
+          "slug": "m-gernigon"
+        },
+        {
+          "number": 20,
+          "name": "Marius Louër",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "U. Simbakoli",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Oumar Pona",
+          "position": "GK"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nice",
+      "team_slug": "nice",
+      "formation": "3-4-2-1",
+      "coach": "O. Pantaloni",
+      "starting_xi": [
+        {
+          "number": 23,
+          "name": "Y. Diouf",
+          "position": "GK",
+          "slug": "yehvann-diouf"
+        },
+        {
+          "number": 36,
+          "name": "A. Seidu",
+          "position": "DF",
+          "slug": "alidu-seidu"
+        },
+        {
+          "number": 55,
+          "name": "Y. Ndayishimiye",
+          "position": "DF",
+          "slug": "y-ndayishimiye"
+        },
+        {
+          "number": 5,
+          "name": "Mohamed Abdelmonem",
+          "position": "DF",
+          "slug": "mohamed-abdelmonem"
+        },
+        {
+          "number": 92,
+          "name": "J. Clauss",
+          "position": "MF"
+        },
+        {
+          "number": 39,
+          "name": "D. Coulibaly",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "H. Boudaoui",
+          "position": "MF",
+          "slug": "hicham-boudaoui"
+        },
+        {
+          "number": 27,
+          "name": "N. Nkounkou",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "S. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Amoura",
+          "position": "MF",
+          "slug": "mohamed-amoura"
+        },
+        {
+          "number": 11,
+          "name": "E. Wahi",
+          "position": "FW",
+          "slug": "e-wahi"
+        }
+      ],
+      "bench": [
+        {
+          "number": 7,
+          "name": "G. Hein",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "I. Jansson",
+          "position": "FW"
+        },
+        {
+          "number": 84,
+          "name": "H. Koutoune",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "A. Witsel",
+          "position": "MF",
+          "slug": "axel-witsel"
+        },
+        {
+          "number": 35,
+          "name": "X. Mandza Tsiendi",
+          "position": "MF"
+        },
+        {
+          "number": 41,
+          "name": "D. Morana",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "N. Ngoumou",
+          "position": "FW"
+        },
+        {
+          "number": 77,
+          "name": "T. Boulhendi",
+          "position": "GK",
+          "slug": "t-boulhendi"
+        },
+        {
+          "number": 8,
+          "name": "M. Sanson",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.7,
+      "away": 1.82,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 464,
+      "away": 458,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "J. Clauss",
+      "number": 92,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "S. Diop",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 72,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Anthony Lopes",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Amoura",
+      "slug": "mohamed-amoura",
+      "number": 9,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Ndayishimiye",
+      "slug": "y-ndayishimiye",
+      "number": 55,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Seidu",
+      "slug": "alidu-seidu",
+      "number": 36,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Mohamed Abdelmonem",
+      "slug": "mohamed-abdelmonem",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "X. Mandza Tsiendi",
+      "number": 35,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "H. Boudaoui",
+      "slug": "hicham-boudaoui",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Diouf",
+      "slug": "yehvann-diouf",
+      "number": 23,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Nkounkou",
+      "number": 27,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Hein",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 18,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Witsel",
+      "slug": "axel-witsel",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "J. Allevinah",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 68
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sanson",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "H. Belkebla",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Lefort",
+      "slug": "j-lefort",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ngoumou",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "D. Coulibaly",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "O. Camara",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Djibirin Harouna",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 22
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Belkhdim",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "E. Wahi",
+      "slug": "e-wahi",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "U. Simbakoli",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "C. Arcus",
+      "slug": "carlens-arcus",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "L. Rao-Lisoa",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mouton",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sbaï",
+      "slug": "a-sbai",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Bermont",
+      "number": 26,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "P. Peter",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "B. van den Boomen",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "J. Kalulu",
+      "number": 17,
+      "position": "DF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Marius Louër",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gernigon",
+      "slug": "m-gernigon",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Biumla",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Oumar Pona",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Boulhendi",
+      "slug": "t-boulhendi",
+      "number": 77,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Jansson",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Koutoune",
+      "number": 84,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Morana",
+      "number": 41,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

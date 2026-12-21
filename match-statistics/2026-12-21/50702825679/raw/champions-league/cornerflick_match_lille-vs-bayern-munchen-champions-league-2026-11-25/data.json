@@ -1,0 +1,971 @@
+{
+  "meta": {
+    "id": "cornerflick:match:lille-vs-bayern-munchen-champions-league-2026-11-25",
+    "url": "https://cornerflick.com/football/champions-league/matches/lille-vs-bayern-munchen-champions-league-2026-11-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:09+00:00",
+    "last_updated_at": "2026-11-28T23:00:16+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:lille-vs-bayern-munchen-champions-league-2026-11-25",
+    "slug": "lille-vs-bayern-munchen-champions-league-2026-11-25",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-25T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade Pierre-Mauroy",
+      "city": "Lille"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marco Guida"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Lille",
+      "slug": "lille",
+      "code": "LIL",
+      "country_code": "FR",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/lille"
+    },
+    "away": {
+      "name": "Bayern München",
+      "slug": "bayern-munchen",
+      "code": "BAY",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bayern-munchen"
+    }
+  },
+  "goals": [
+    {
+      "id": "15-0-goal-dayot-upamecano",
+      "anchor": "e-15-0-goal-dayot-upamecano",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Dayot Upamecano",
+      "assist": "Tom Bischof",
+      "credited_side": "away"
+    },
+    {
+      "id": "62-0-goal-ayase-ueda",
+      "anchor": "e-62-0-goal-ayase-ueda",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "assist": "Nathan Ngoy",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-own_goal-aleksandar-pavlovic",
+      "anchor": "e-65-0-own-goal-aleksandar-pavlovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Aleksandar Pavlović",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-goal-dayot-upamecano",
+      "anchor": "e-15-0-goal-dayot-upamecano",
+      "minute": 15,
+      "clock": "15'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Dayot Upamecano",
+      "assist": "Tom Bischof",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-var-joshua-kimmich",
+      "anchor": "e-48-0-var-joshua-kimmich",
+      "minute": 48,
+      "clock": "48'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Joshua Kimmich",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "53-0-yellow_card-konrad-laimer",
+      "anchor": "e-53-0-yellow-card-konrad-laimer",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Konrad Laimer"
+    },
+    {
+      "id": "59-0-yellow_card-davide-ancelotti",
+      "anchor": "e-59-0-yellow-card-davide-ancelotti",
+      "minute": 59,
+      "clock": "59'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Davide Ancelotti"
+    },
+    {
+      "id": "62-0-goal-ayase-ueda",
+      "anchor": "e-62-0-goal-ayase-ueda",
+      "minute": 62,
+      "clock": "62'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "assist": "Nathan Ngoy",
+      "credited_side": "home"
+    },
+    {
+      "id": "65-0-own_goal-aleksandar-pavlovic",
+      "anchor": "e-65-0-own-goal-aleksandar-pavlovic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Aleksandar Pavlović",
+      "credited_side": "home"
+    },
+    {
+      "id": "76-0-substitution-tom-bischof",
+      "anchor": "e-76-0-substitution-tom-bischof",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Tom Bischof",
+      "detail": "On: Jamal Musiala"
+    },
+    {
+      "id": "76-0-substitution-josip-stanisic",
+      "anchor": "e-76-0-substitution-josip-stanisic",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Josip Stanišić",
+      "detail": "On: Luis Díaz"
+    },
+    {
+      "id": "76-0-substitution-hiroki-ito",
+      "anchor": "e-76-0-substitution-hiroki-ito",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Hiroki Ito",
+      "detail": "On: Tim Binder"
+    },
+    {
+      "id": "77-0-substitution-ethan-mbappe",
+      "anchor": "e-77-0-substitution-ethan-mbappe",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Ethan Mbappe",
+      "detail": "On: Soriba Diaoune"
+    },
+    {
+      "id": "77-0-substitution-ayase-ueda",
+      "anchor": "e-77-0-substitution-ayase-ueda",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Ayase Ueda",
+      "detail": "On: Basar Onal"
+    },
+    {
+      "id": "81-0-substitution-lennart-karl",
+      "anchor": "e-81-0-substitution-lennart-karl",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Lennart Karl",
+      "detail": "On: Noah Codjo-Evora"
+    },
+    {
+      "id": "87-0-substitution-hakon-arnar-haraldsson",
+      "anchor": "e-87-0-substitution-hakon-arnar-haraldsson",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Hákon Arnar Haraldsson",
+      "detail": "On: Olivier Giroud"
+    },
+    {
+      "id": "87-0-substitution-benjamin-andre",
+      "anchor": "e-87-0-substitution-benjamin-andre",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Benjamin André",
+      "detail": "On: Isaac Cossier"
+    },
+    {
+      "id": "90-2-substitution-kim-min-jae",
+      "anchor": "e-90-2-substitution-kim-min-jae",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Bayern München",
+      "player": "Kim Min-Jae",
+      "detail": "On: Jonathan Tah"
+    },
+    {
+      "id": "90-2-substitution-calvin-verdonk",
+      "anchor": "e-90-2-substitution-calvin-verdonk",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Lille",
+      "player": "Calvin Verdonk",
+      "detail": "On: Romain Perraud"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Lille",
+      "team_slug": "lille",
+      "formation": "4-3-3",
+      "coach": "Davide Ancelotti",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "B. Özer",
+          "position": "GK"
+        },
+        {
+          "number": 38,
+          "name": "M. Goffi",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "N. Ngoy",
+          "position": "DF",
+          "slug": "nathan-ngoy"
+        },
+        {
+          "number": 4,
+          "name": "Alexsandro Ribeiro",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "C. Verdonk",
+          "position": "DF",
+          "slug": "c-verdonk"
+        },
+        {
+          "number": 17,
+          "name": "N. Mukau",
+          "position": "MF",
+          "slug": "ngalayel-mukau"
+        },
+        {
+          "number": 6,
+          "name": "N. Bentaleb",
+          "position": "MF",
+          "slug": "nabil-bentaleb"
+        },
+        {
+          "number": 21,
+          "name": "B. André",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Mbappé",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "A. Ueda",
+          "position": "FW",
+          "slug": "ayase-ueda"
+        },
+        {
+          "number": 10,
+          "name": "H. Haraldsson",
+          "position": "FW",
+          "slug": "h-haraldsson"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "G. Perrin",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "R. Perraud",
+          "position": "DF"
+        },
+        {
+          "number": 50,
+          "name": "Thomas Sajous",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "L. Srdanovic",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "O. Sahraoui",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "D. Bakwa",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "I. Cossier",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "S. Diaoune",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "O. Gill",
+          "position": "GK",
+          "slug": "o-gill"
+        },
+        {
+          "number": 9,
+          "name": "O. Giroud",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "M. Kjærgaard",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "B. Önal",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Bayern München",
+      "team_slug": "bayern-munchen",
+      "formation": "4-2-3-1",
+      "coach": "V. Kompany",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "J. Urbig",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "J. Stanišić",
+          "position": "DF",
+          "slug": "josip-stanisic"
+        },
+        {
+          "number": 2,
+          "name": "D. Upamecano",
+          "position": "DF",
+          "slug": "dayot-upamecano"
+        },
+        {
+          "number": 3,
+          "name": "Kim Min-Jae",
+          "position": "DF",
+          "slug": "kim-min-jae"
+        },
+        {
+          "number": 21,
+          "name": "H. Ito",
+          "position": "DF",
+          "slug": "hiroki-ito"
+        },
+        {
+          "number": 6,
+          "name": "J. Kimmich",
+          "position": "MF",
+          "slug": "joshua-kimmich"
+        },
+        {
+          "number": 45,
+          "name": "A. Pavlović",
+          "position": "MF",
+          "slug": "aleksandar-pavlovic"
+        },
+        {
+          "number": 27,
+          "name": "K. Laimer",
+          "position": "MF",
+          "slug": "konrad-laimer"
+        },
+        {
+          "number": 8,
+          "name": "T. Bischof",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "N. Brown",
+          "position": "MF",
+          "slug": "nathaniel-brown"
+        },
+        {
+          "number": 42,
+          "name": "L. Karl",
+          "position": "FW",
+          "slug": "l-karl"
+        }
+      ],
+      "bench": [
+        {
+          "number": 26,
+          "name": "S. Ulreich",
+          "position": "GK"
+        },
+        {
+          "number": 39,
+          "name": "Bara Ndiaye",
+          "position": "MF",
+          "slug": "bara-ndiaye"
+        },
+        {
+          "number": 38,
+          "name": "D. Podar-Stiube",
+          "position": "GK"
+        },
+        {
+          "number": 10,
+          "name": "J. Musiala",
+          "position": "MF",
+          "slug": "jamal-musiala"
+        },
+        {
+          "number": 14,
+          "name": "L. Díaz",
+          "position": "FW",
+          "slug": "luis-diaz"
+        },
+        {
+          "number": 36,
+          "name": "Noah Codjo-Evora",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "S. Boey",
+          "position": "DF"
+        },
+        {
+          "number": 46,
+          "name": "T. Binder",
+          "position": "FW"
+        },
+        {
+          "number": 4,
+          "name": "J. Tah",
+          "position": "DF",
+          "slug": "jonathan-tah"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 35,
+      "away": 65,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.11,
+      "away": 1.2,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 406,
+      "away": 750,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 2,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "B. Özer",
+      "number": 1,
+      "position": "GK",
+      "rating": 8.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ueda",
+      "slug": "ayase-ueda",
+      "number": 18,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "T. Bischof",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 76,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "D. Upamecano",
+      "slug": "dayot-upamecano",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Ngoy",
+      "slug": "nathan-ngoy",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Ito",
+      "slug": "hiroki-ito",
+      "number": 21,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "B. André",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "J. Kimmich",
+      "slug": "joshua-kimmich",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Verdonk",
+      "slug": "c-verdonk",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 92
+    },
+    {
+      "team_side": "away",
+      "name": "Kim Min-Jae",
+      "slug": "kim-min-jae",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 92
+    },
+    {
+      "team_side": "home",
+      "name": "Alexsandro Ribeiro",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Önal",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "N. Brown",
+      "slug": "nathaniel-brown",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Diaoune",
+      "number": 35,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "M. Goffi",
+      "number": 38,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Stanišić",
+      "slug": "josip-stanisic",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "O. Giroud",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "H. Haraldsson",
+      "slug": "h-haraldsson",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "T. Binder",
+      "number": 46,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pavlović",
+      "slug": "aleksandar-pavlovic",
+      "number": 45,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Cossier",
+      "number": 26,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "N. Bentaleb",
+      "slug": "nabil-bentaleb",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Díaz",
+      "slug": "luis-diaz",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Noah Codjo-Evora",
+      "rating": 6.3,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "L. Karl",
+      "slug": "l-karl",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "N. Mukau",
+      "slug": "ngalayel-mukau",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Musiala",
+      "slug": "jamal-musiala",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "E. Mbappé",
+      "number": 8,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "J. Urbig",
+      "number": 40,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Laimer",
+      "slug": "konrad-laimer",
+      "number": 27,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Srdanovic",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Thomas Sajous",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Sahraoui",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. Perrin",
+      "number": 28,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Perraud",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kjærgaard",
+      "number": 14,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "O. Gill",
+      "slug": "o-gill",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bakwa",
+      "number": 7,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ulreich",
+      "number": 26,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tah",
+      "slug": "jonathan-tah",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Bara Ndiaye",
+      "slug": "bara-ndiaye",
+      "number": 39,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Podar-Stiube",
+      "number": 38,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Boey",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "meta": {
+    "id": "cornerflick:match:stoke-city-vs-millwall-championship-2026-11-25",
+    "url": "https://cornerflick.com/football/championship/matches/stoke-city-vs-millwall-championship-2026-11-25",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:02+00:00",
+    "last_updated_at": "2026-11-28T23:01:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:stoke-city-vs-millwall-championship-2026-11-25",
+    "slug": "stoke-city-vs-millwall-championship-2026-11-25",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 17",
+    "matchday": 17,
+    "kickoff_at": "2026-11-25T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "bet365 Stadium",
+      "city": "Stoke-On-Trent"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "James Bell"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Stoke City",
+      "slug": "stoke-city",
+      "code": "STO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/stoke-city"
+    },
+    "away": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    }
+  },
+  "goals": [
+    {
+      "id": "13-0-goal-george-hirst",
+      "anchor": "e-13-0-goal-george-hirst",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "assist": "Jack Mcglynn",
+      "credited_side": "home"
+    },
+    {
+      "id": "40-0-goal-george-hirst",
+      "anchor": "e-40-0-goal-george-hirst",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "assist": "Million·Manhoef",
+      "credited_side": "home"
+    },
+    {
+      "id": "81-0-goal-mark-sykes",
+      "anchor": "e-81-0-goal-mark-sykes",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "assist": "Jake Cooper",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "13-0-goal-george-hirst",
+      "anchor": "e-13-0-goal-george-hirst",
+      "minute": 13,
+      "clock": "13'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "assist": "Jack Mcglynn",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-yellow_card-luke-graham",
+      "anchor": "e-34-0-yellow-card-luke-graham",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "Luke Graham"
+    },
+    {
+      "id": "40-0-goal-george-hirst",
+      "anchor": "e-40-0-goal-george-hirst",
+      "minute": 40,
+      "clock": "40'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "assist": "Million·Manhoef",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-derek-mazou-sacko",
+      "anchor": "e-45-0-yellow-card-derek-mazou-sacko",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko"
+    },
+    {
+      "id": "45-0-substitution-tairyk-arconte",
+      "anchor": "e-45-0-substitution-tairyk-arconte",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: Kyrell Lisbie"
+    },
+    {
+      "id": "45-0-substitution-mihailoivanovic",
+      "anchor": "e-45-0-substitution-mihailoivanovic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mihailo·Ivanovic",
+      "detail": "On: Lyndon Dykes"
+    },
+    {
+      "id": "45-0-substitution-jenson-metcalfe",
+      "anchor": "e-45-0-substitution-jenson-metcalfe",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Jenson Metcalfe",
+      "detail": "On: D. Kelly"
+    },
+    {
+      "id": "66-0-substitution-millionmanhoef",
+      "anchor": "e-66-0-substitution-millionmanhoef",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "Million·Manhoef",
+      "detail": "On: Svante Ingelsson"
+    },
+    {
+      "id": "66-0-substitution-derek-mazou-sacko",
+      "anchor": "e-66-0-substitution-derek-mazou-sacko",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Derek Mazou Sacko",
+      "detail": "On: Luke Cundle"
+    },
+    {
+      "id": "71-0-yellow_card-d-kelly",
+      "anchor": "e-71-0-yellow-card-d-kelly",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "D. Kelly"
+    },
+    {
+      "id": "74-0-substitution-ethan-galbraith",
+      "anchor": "e-74-0-substitution-ethan-galbraith",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "Ethan Galbraith",
+      "detail": "On: Sam Gallagher"
+    },
+    {
+      "id": "75-0-substitution-george-hirst",
+      "anchor": "e-75-0-substitution-george-hirst",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "George Hirst",
+      "detail": "On: Róbert Boženík"
+    },
+    {
+      "id": "76-0-substitution-alfie-doughty",
+      "anchor": "e-76-0-substitution-alfie-doughty",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Alfie Doughty",
+      "detail": "On: Elkan Baggott"
+    },
+    {
+      "id": "81-0-goal-mark-sykes",
+      "anchor": "e-81-0-goal-mark-sykes",
+      "minute": 81,
+      "clock": "81'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Mark Sykes",
+      "assist": "Jake Cooper",
+      "credited_side": "away"
+    },
+    {
+      "id": "86-0-substitution-bae-jun-ho",
+      "anchor": "e-86-0-substitution-bae-jun-ho",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Stoke City",
+      "player": "Bae Jun-ho",
+      "detail": "On: Aaron Cresswell"
+    },
+    {
+      "id": "87-0-yellow_card-lyndon-dykes",
+      "anchor": "e-87-0-yellow-card-lyndon-dykes",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Lyndon Dykes"
+    },
+    {
+      "id": "90-3-yellow_card-kyrell-lisbie",
+      "anchor": "e-90-3-yellow-card-kyrell-lisbie",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Stoke City",
+      "team_slug": "stoke-city",
+      "formation": "3-4-3",
+      "coach": "M. Robins",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Johansson",
+          "position": "GK",
+          "slug": "viktor-johansson"
+        },
+        {
+          "number": 16,
+          "name": "B. Wilmot",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "B. Lawal",
+          "position": "DF",
+          "slug": "b-lawal"
+        },
+        {
+          "number": 5,
+          "name": "L. Graham",
+          "position": "DF",
+          "slug": "luke-graham"
+        },
+        {
+          "number": 2,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. McGlynn",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Galbraith",
+          "position": "MF",
+          "slug": "e-galbraith"
+        },
+        {
+          "number": 13,
+          "name": "J. Devenny",
+          "position": "MF",
+          "slug": "j-devenny"
+        },
+        {
+          "number": 42,
+          "name": "M. Manhoef",
+          "position": "FW"
+        },
+        {
+          "number": 15,
+          "name": "G. Hirst",
+          "position": "FW",
+          "slug": "george-hirst"
+        },
+        {
+          "number": 10,
+          "name": "Bae Jun-Ho",
+          "position": "FW",
+          "slug": "bae-jun-ho"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "J. Tchamadeu",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "R. Boženík",
+          "position": "FW",
+          "slug": "r-bozenik"
+        },
+        {
+          "number": 43,
+          "name": "F. Anderson",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Cresswell",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "S. Gallagher",
+          "position": "FW"
+        },
+        {
+          "number": 24,
+          "name": "J. Griffiths",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "S. Ingelsson",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "T. Rigo",
+          "position": "MF",
+          "slug": "t-rigo"
+        },
+        {
+          "number": 40,
+          "name": "M. Talovierov",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Jensen",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "A. Doughty",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "D. Mazou-Sacko",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "M. Ivanović",
+          "position": "FW",
+          "slug": "m-ivanovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 23,
+          "name": "D. Batth",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 25,
+          "name": "L. Cundle",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "R. Esse",
+          "position": "MF",
+          "slug": "r-esse"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.65,
+      "away": 1.3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 448,
+      "away": 421,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 7,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "G. Hirst",
+      "slug": "george-hirst",
+      "number": 15,
+      "position": "FW",
+      "rating": 8.9,
+      "minutes": 75,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "J. McGlynn",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sykes",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "V. Johansson",
+      "slug": "viktor-johansson",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Galbraith",
+      "slug": "e-galbraith",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "J. Cooper",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Manhoef",
+      "number": 42,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 66,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "B. Wilmot",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Lawal",
+      "slug": "b-lawal",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Taylor",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Gallagher",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "R. Boženík",
+      "slug": "r-bozenik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "L. Cundle",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "A. Cresswell",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 4
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jensen",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Osei-Tutu",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Ingelsson",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "B. Johnson",
+      "number": 2,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Lisbie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "L. Graham",
+      "slug": "luke-graham",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Neghli",
+      "slug": "c-neghli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Bae Jun-Ho",
+      "slug": "bae-jun-ho",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "D. Kelly",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "D. Mazou-Sacko",
+      "number": 49,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "J. Devenny",
+      "slug": "j-devenny",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Baggott",
+      "slug": "e-baggott",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 14
+    },
+    {
+      "team_side": "away",
+      "name": "Jenson Metcalfe",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "L. Dykes",
+      "slug": "lyndon-dykes",
+      "number": 13,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "A. Doughty",
+      "number": 45,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 76
+    },
+    {
+      "team_side": "away",
+      "name": "T. Arconte",
+      "number": 7,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "M. Ivanović",
+      "slug": "m-ivanovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 5.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Tchamadeu",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Talovierov",
+      "number": 40,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Rigo",
+      "slug": "t-rigo",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Griffiths",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Anderson",
+      "number": 43,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Lovelace",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Batth",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Crocombe",
+      "slug": "max-crocombe",
+      "number": 15,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "R. Esse",
+      "slug": "r-esse",
+      "number": 11,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

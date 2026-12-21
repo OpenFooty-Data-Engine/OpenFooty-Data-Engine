@@ -1,0 +1,792 @@
+{
+  "meta": {
+    "id": "cornerflick:match:como-vs-aek-athens-fc-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/como-vs-aek-athens-fc-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:27+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:como-vs-aek-athens-fc-champions-league-2026-11-24",
+    "slug": "como-vs-aek-athens-fc-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stadio Giuseppe Sinigaglia",
+      "city": "Como"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Javier Alberola Rojas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Como",
+      "slug": "como",
+      "code": "COM",
+      "country_code": "IT",
+      "is_club": true,
+      "colors": {
+        "primary": "#ffffff",
+        "secondary": "#000000",
+        "goalkeeper": {
+          "primary": "#eb5112",
+          "secondary": "#f2f5f7"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/como"
+    },
+    "away": {
+      "name": "AEK Athens FC",
+      "slug": "aek-athens-fc",
+      "code": "AEK",
+      "is_club": true,
+      "colors": {
+        "primary": "#f9d801",
+        "secondary": "#000000",
+        "goalkeeper": {
+          "primary": "#427ed8",
+          "secondary": "#ffffff"
+        },
+        "source": "kit"
+      },
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/aek-athens-fc"
+    }
+  },
+  "goals": [
+    {
+      "id": "57-0-goal-l-milla",
+      "anchor": "e-57-0-goal-l-milla",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "L. Milla",
+      "assist": "M. Baturina",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "12-0-yellow_card-n-paz",
+      "anchor": "e-12-0-yellow-card-n-paz",
+      "minute": 12,
+      "clock": "12'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Como",
+      "player": "N. Paz"
+    },
+    {
+      "id": "29-0-missed_penalty-l-da-cunha",
+      "anchor": "e-29-0-missed-penalty-l-da-cunha",
+      "minute": 29,
+      "clock": "29'",
+      "type": "missed_penalty",
+      "team_side": "home",
+      "team": "Como",
+      "player": "L. Da Cunha"
+    },
+    {
+      "id": "48-0-yellow_card-y-couto",
+      "anchor": "e-48-0-yellow-card-y-couto",
+      "minute": 48,
+      "clock": "48'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Como",
+      "player": "Y. Couto"
+    },
+    {
+      "id": "57-0-goal-l-milla",
+      "anchor": "e-57-0-goal-l-milla",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Como",
+      "player": "L. Milla",
+      "assist": "M. Baturina",
+      "credited_side": "home"
+    },
+    {
+      "id": "62-0-substitution-d-kutesa",
+      "anchor": "e-62-0-substitution-d-kutesa",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "D. Kutesa",
+      "detail": "On: B. Varga"
+    },
+    {
+      "id": "65-0-yellow_card-l-majer",
+      "anchor": "e-65-0-yellow-card-l-majer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "L. Majer"
+    },
+    {
+      "id": "65-0-substitution-y-couto",
+      "anchor": "e-65-0-substitution-y-couto",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "Y. Couto",
+      "detail": "On: I. Smolcic"
+    },
+    {
+      "id": "74-0-substitution-m-gacinovic",
+      "anchor": "e-74-0-substitution-m-gacinovic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "M. Gacinovic",
+      "detail": "On: P. Mantalos"
+    },
+    {
+      "id": "74-0-substitution-l-jovic",
+      "anchor": "e-74-0-substitution-l-jovic",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "L. Jovic",
+      "detail": "On: Zini"
+    },
+    {
+      "id": "76-0-yellow_card-r-marin",
+      "anchor": "e-76-0-yellow-card-r-marin",
+      "minute": 76,
+      "clock": "76'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "R. Marin"
+    },
+    {
+      "id": "78-0-yellow_card-s-pilo",
+      "anchor": "e-78-0-yellow-card-s-pilo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "S. Pilo"
+    },
+    {
+      "id": "79-0-substitution-m-vitalis",
+      "anchor": "e-79-0-substitution-m-vitalis",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "M. Vitalis",
+      "detail": "On: Joao Mario"
+    },
+    {
+      "id": "80-0-substitution-m-baturina",
+      "anchor": "e-80-0-substitution-m-baturina",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "M. Baturina",
+      "detail": "On: Kaiki"
+    },
+    {
+      "id": "80-0-substitution-l-majer",
+      "anchor": "e-80-0-substitution-l-majer",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "AEK Athens FC",
+      "player": "L. Majer",
+      "detail": "On: K. Kairinen"
+    },
+    {
+      "id": "81-0-substitution-t-chalobah",
+      "anchor": "e-81-0-substitution-t-chalobah",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "T. Chalobah",
+      "detail": "On: M. O. Kempf"
+    },
+    {
+      "id": "88-0-substitution-l-da-cunha",
+      "anchor": "e-88-0-substitution-l-da-cunha",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Como",
+      "player": "L. Da Cunha",
+      "detail": "On: S. Ricci"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Como",
+      "team_slug": "como",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 97,
+          "name": "Robert Sánchez",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "Yan Couto",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Jacobo Ramón",
+          "position": "DF"
+        },
+        {
+          "number": 99,
+          "name": "Trevoh Chalobah",
+          "position": "DF",
+          "slug": "t-chalobah"
+        },
+        {
+          "number": 3,
+          "name": "Álex Valle",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Máximo Perrone",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Luis Milla",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lucas Da Cunha",
+          "position": "MF",
+          "slug": "lucas-da-cunha"
+        },
+        {
+          "number": 10,
+          "name": "Nico Paz",
+          "position": "MF",
+          "slug": "nico-paz"
+        },
+        {
+          "number": 20,
+          "name": "Martin Baturina",
+          "position": "MF",
+          "slug": "martin-baturina"
+        },
+        {
+          "number": 9,
+          "name": "Anastasios Douvikas",
+          "position": "FW",
+          "slug": "t-douvikas"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Jean Butez",
+          "position": "GK",
+          "slug": "jean-butez"
+        },
+        {
+          "number": 12,
+          "name": "Lorenzo Ginelli",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Marc Oliver Kempf",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Alberto Dossena",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Kaiki",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "Ivan Smolčić",
+          "position": "DF",
+          "slug": "ivan-smolcic"
+        },
+        {
+          "number": 21,
+          "name": "Samuele Ricci",
+          "position": "MF"
+        },
+        {
+          "number": 54,
+          "name": "Matteo Papaccioli",
+          "position": "MF"
+        },
+        {
+          "number": 57,
+          "name": "Cristian Mazzara",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "Mattia Liberali",
+          "position": "MF",
+          "slug": "m-liberali"
+        }
+      ]
+    },
+    "away": {
+      "team": "AEK Athens FC",
+      "team_slug": "aek-athens-fc",
+      "formation": "4-4-2",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Thomas Strakosha",
+          "position": "GK",
+          "slug": "t-strakosha"
+        },
+        {
+          "number": 12,
+          "name": "Lazaros Rota",
+          "position": "DF",
+          "slug": "l-rota"
+        },
+        {
+          "number": 2,
+          "name": "Harold Moukoudi",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Filipe Relvas",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Stavros Pilios",
+          "position": "DF",
+          "slug": "s-pilios"
+        },
+        {
+          "number": 14,
+          "name": "Lovro Majer",
+          "position": "MF",
+          "slug": "lovro-majer"
+        },
+        {
+          "number": 27,
+          "name": "Milán Vitális",
+          "position": "MF",
+          "slug": "m-vitalis"
+        },
+        {
+          "number": 18,
+          "name": "Răzvan Marin",
+          "position": "MF",
+          "slug": "r-marin"
+        },
+        {
+          "number": 8,
+          "name": "Mijat Gaćinović",
+          "position": "MF",
+          "slug": "m-gacinovic"
+        },
+        {
+          "number": 7,
+          "name": "Dereck Kutesa",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "Luka Jović",
+          "position": "FW",
+          "slug": "l-jovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 41,
+          "name": "Marios Balamotis",
+          "position": "GK"
+        },
+        {
+          "number": 91,
+          "name": "Alberto Brignoli",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Domagoj Vida",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Charalampos Lykogiannis",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Kaan Kairinen",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Petros Mantalos",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "João Mário",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Barnabás Varga",
+          "position": "FW",
+          "slug": "b-varga"
+        },
+        {
+          "number": 90,
+          "name": "Zini",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.64,
+      "away": 0.45,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 518,
+      "away": 295,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 93,
+      "away": 83,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Luis Milla",
+      "number": 6,
+      "position": "MF",
+      "rating": 8.6,
+      "minutes": 79,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Álex Valle",
+      "number": 3,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Filipe Relvas",
+      "number": 44,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Jacobo Ramón",
+      "number": 4,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Lazaros Rota",
+      "slug": "l-rota",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.5,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Máximo Perrone",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Nico Paz",
+      "slug": "nico-paz",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Trevoh Chalobah",
+      "slug": "t-chalobah",
+      "number": 99,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Robert Sánchez",
+      "number": 97,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Mijat Gaćinović",
+      "slug": "m-gacinovic",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Lucas Da Cunha",
+      "slug": "lucas-da-cunha",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 79,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Milán Vitális",
+      "slug": "m-vitalis",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Martin Baturina",
+      "slug": "martin-baturina",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 79,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Stavros Pilios",
+      "slug": "s-pilios",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Yan Couto",
+      "number": 27,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "Luka Jović",
+      "slug": "l-jovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Anastasios Douvikas",
+      "slug": "t-douvikas",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "Ivan Smolčić",
+      "slug": "ivan-smolcic",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 14,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Harold Moukoudi",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 79,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Dereck Kutesa",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "Răzvan Marin",
+      "slug": "r-marin",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Barnabás Varga",
+      "slug": "b-varga",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 17,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Thomas Strakosha",
+      "slug": "t-strakosha",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.9,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "Lovro Majer",
+      "slug": "lovro-majer",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 79
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "meta": {
+    "id": "cornerflick:match:millwall-vs-qpr-championship-2026-11-21",
+    "url": "https://cornerflick.com/football/championship/matches/millwall-vs-qpr-championship-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:36+00:00",
+    "last_updated_at": "2026-11-24T23:01:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:millwall-vs-qpr-championship-2026-11-21",
+    "slug": "millwall-vs-qpr-championship-2026-11-21",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-11-21T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 1
+    },
+    "venue": {
+      "name": "The Den",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Josh Smith"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Millwall",
+      "slug": "millwall",
+      "code": "MIL",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/millwall"
+    },
+    "away": {
+      "name": "QPR",
+      "slug": "qpr",
+      "code": "QPR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/qpr"
+    }
+  },
+  "goals": [
+    {
+      "id": "45-1-goal-nicolas-madsen",
+      "anchor": "e-45-1-goal-nicolas-madsen",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Nicolas Madsen",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "15-0-red_card-zak-sturge",
+      "anchor": "e-15-0-red-card-zak-sturge",
+      "minute": 15,
+      "clock": "15'",
+      "type": "red_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Zak Sturge"
+    },
+    {
+      "id": "21-0-yellow_card-kealey-adamson",
+      "anchor": "e-21-0-yellow-card-kealey-adamson",
+      "minute": 21,
+      "clock": "21'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Kealey Adamson"
+    },
+    {
+      "id": "25-0-yellow_card-alex-neil",
+      "anchor": "e-25-0-yellow-card-alex-neil",
+      "minute": 25,
+      "clock": "25'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Alex Neil"
+    },
+    {
+      "id": "45-1-goal-nicolas-madsen",
+      "anchor": "e-45-1-goal-nicolas-madsen",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Nicolas Madsen",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-casper-de-norre",
+      "anchor": "e-45-0-substitution-casper-de-norre",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Casper De Norre",
+      "detail": "On: Jordi Osei-Tutu"
+    },
+    {
+      "id": "45-0-substitution-boy-kemper",
+      "anchor": "e-45-0-substitution-boy-kemper",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Boy Kemper",
+      "detail": "On: Koki Saito"
+    },
+    {
+      "id": "53-0-yellow_card-caleb-taylor",
+      "anchor": "e-53-0-yellow-card-caleb-taylor",
+      "minute": 53,
+      "clock": "53'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Caleb Taylor"
+    },
+    {
+      "id": "57-0-substitution-lyndon-dykes",
+      "anchor": "e-57-0-substitution-lyndon-dykes",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Lyndon Dykes",
+      "detail": "On: D. Kelly"
+    },
+    {
+      "id": "61-0-yellow_card-camiel-neghli",
+      "anchor": "e-61-0-yellow-card-camiel-neghli",
+      "minute": 61,
+      "clock": "61'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Camiel Neghli"
+    },
+    {
+      "id": "62-0-substitution-kyrell-lisbie",
+      "anchor": "e-62-0-substitution-kyrell-lisbie",
+      "minute": 62,
+      "clock": "62'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Kyrell Lisbie",
+      "detail": "On: Zakariya Lovelace"
+    },
+    {
+      "id": "71-0-yellow_card-jordi-osei-tutu",
+      "anchor": "e-71-0-yellow-card-jordi-osei-tutu",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jordi Osei-Tutu"
+    },
+    {
+      "id": "73-0-substitution-ilias-chair",
+      "anchor": "e-73-0-substitution-ilias-chair",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Ilias Chair",
+      "detail": "On: Karamoko Dembélé"
+    },
+    {
+      "id": "74-0-substitution-paul-smyth",
+      "anchor": "e-74-0-substitution-paul-smyth",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Paul Smyth",
+      "detail": "On: Kwame Poku"
+    },
+    {
+      "id": "74-0-substitution-nicolas-madsen",
+      "anchor": "e-74-0-substitution-nicolas-madsen",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Nicolas Madsen",
+      "detail": "On: Jonathan Varane"
+    },
+    {
+      "id": "77-0-substitution-tairyk-arconte",
+      "anchor": "e-77-0-substitution-tairyk-arconte",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Taïryk Arconte",
+      "detail": "On: Mihailo·Ivanovic"
+    },
+    {
+      "id": "81-0-substitution-richard-kone",
+      "anchor": "e-81-0-substitution-richard-kone",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "QPR",
+      "player": "Richard Kone",
+      "detail": "On: Rumarn Burrell"
+    },
+    {
+      "id": "86-0-yellow_card-jake-cooper",
+      "anchor": "e-86-0-yellow-card-jake-cooper",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Millwall",
+      "player": "Jake Cooper"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Millwall",
+      "team_slug": "millwall",
+      "formation": "4-2-3-1",
+      "coach": "A. Neil",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "L. Jensen",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "M. Sykes",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "C. Taylor",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Cooper",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Zak Norton Sturge",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "C. De Norre",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Jenson Metcalfe",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "C. Neghli",
+          "position": "MF",
+          "slug": "c-neghli"
+        },
+        {
+          "number": 7,
+          "name": "T. Arconte",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "K. Lisbie",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "L. Dykes",
+          "position": "FW",
+          "slug": "lyndon-dykes"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "J. Osei-Tutu",
+          "position": "DF"
+        },
+        {
+          "number": 45,
+          "name": "A. Doughty",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "M. Crocombe",
+          "position": "GK",
+          "slug": "max-crocombe"
+        },
+        {
+          "number": 12,
+          "name": "E. Baggott",
+          "position": "DF",
+          "slug": "e-baggott"
+        },
+        {
+          "number": 47,
+          "name": "Jack Howland",
+          "position": "FW"
+        },
+        {
+          "number": 35,
+          "name": "Y. Issoufou",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "M. Ivanović",
+          "position": "FW",
+          "slug": "m-ivanovic"
+        },
+        {
+          "number": 16,
+          "name": "D. Kelly",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Z. Lovelace",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "QPR",
+      "team_slug": "qpr",
+      "formation": "4-4-2",
+      "coach": "Julien Stéphan",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "P. Charles",
+          "position": "GK",
+          "slug": "p-charles"
+        },
+        {
+          "number": 2,
+          "name": "K. Adamson",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "R. Edwards",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Clarke-Salter",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "D. Cirkin",
+          "position": "DF"
+        },
+        {
+          "number": 12,
+          "name": "B. Kemper",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "N. Madsen",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "G. Kamara",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "P. Smyth",
+          "position": "MF",
+          "slug": "p-smyth"
+        },
+        {
+          "number": 22,
+          "name": "R. Kone",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "I. Chair",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 16,
+          "name": "R. Burrell",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "K. Dembélé",
+          "position": "MF"
+        },
+        {
+          "number": 40,
+          "name": "J. Varane",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "L. Morrison",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "K. Saito",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "Leon Scarlett",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "H. Vale",
+          "position": "MF",
+          "slug": "h-vale"
+        },
+        {
+          "number": 17,
+          "name": "K. Poku",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "C. Ward",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 31,
+      "away": 69,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 3,
+      "away": 30,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 1,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.25,
+      "away": 1.57,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 3,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 281,
+      "away": 641,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "N. Madsen",
+      "number": 24,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 74,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "P. Smyth",
+      "slug": "p-smyth",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "B. Kemper",
+      "number": 12,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "K. Dembélé",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "J. Clarke-Salter",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Saito",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.1,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "P. Charles",
+      "slug": "p-charles",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Jensen",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Adamson",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Chair",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "J. Varane",
+      "number": 40,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "G. Kamara",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Arconte",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 77
+    },
+    {
+      "team_side": "away",
+      "name": "R. Edwards",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Taylor",
+      "number": 6,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jenson Metcalfe",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Poku",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 16
+    },
+    {
+      "team_side": "home",
+      "name": "K. Lisbie",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 62
+    },
+    {
+      "team_side": "away",
+      "name": "R. Burrell",
+      "number": 16,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "D. Cirkin",
+      "number": 19,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Lovelace",
+      "number": 29,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 28
+    },
+    {
+      "team_side": "away",
+      "name": "R. Kone",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "D. Kelly",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ivanović",
+      "slug": "m-ivanovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "C. De Norre",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "J. Osei-Tutu",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sykes",
+      "number": 17,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Neghli",
+      "slug": "c-neghli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Cooper",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Dykes",
+      "slug": "lyndon-dykes",
+      "number": 13,
+      "position": "FW",
+      "rating": 5.7,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "Zak Norton Sturge",
+      "number": 3,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 15
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Issoufou",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Jack Howland",
+      "number": 47,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Baggott",
+      "slug": "e-baggott",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Crocombe",
+      "slug": "max-crocombe",
+      "number": 15,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Doughty",
+      "number": 45,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Ward",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Morrison",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Leon Scarlett",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "H. Vale",
+      "slug": "h-vale",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

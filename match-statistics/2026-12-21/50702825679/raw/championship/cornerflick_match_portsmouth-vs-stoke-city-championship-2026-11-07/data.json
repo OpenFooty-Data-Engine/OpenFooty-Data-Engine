@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "id": "cornerflick:match:portsmouth-vs-stoke-city-championship-2026-11-07",
+    "url": "https://cornerflick.com/football/championship/matches/portsmouth-vs-stoke-city-championship-2026-11-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:48:46+00:00",
+    "last_updated_at": "2026-11-10T23:01:09+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:portsmouth-vs-stoke-city-championship-2026-11-07",
+    "slug": "portsmouth-vs-stoke-city-championship-2026-11-07",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-11-07T12:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 2
+    },
+    "venue": {
+      "name": "Fratton Park",
+      "city": "Portsmouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Ben Speedie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Portsmouth",
+      "slug": "portsmouth",
+      "code": "POR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/portsmouth"
+    },
+    "away": {
+      "name": "Stoke City",
+      "slug": "stoke-city",
+      "code": "STO",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/stoke-city"
+    }
+  },
+  "goals": [
+    {
+      "id": "6-0-goal-tyrese-shade",
+      "anchor": "e-6-0-goal-tyrese-shade",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Tyrese Shade",
+      "credited_side": "home"
+    },
+    {
+      "id": "59-0-goal-jack-mcglynn",
+      "anchor": "e-59-0-goal-jack-mcglynn",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Jack Mcglynn",
+      "assist": "Luca Bombino",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-goal-ben-wilmot",
+      "anchor": "e-77-0-goal-ben-wilmot",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Wilmot",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "6-0-goal-tyrese-shade",
+      "anchor": "e-6-0-goal-tyrese-shade",
+      "minute": 6,
+      "clock": "6'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Tyrese Shade",
+      "credited_side": "home"
+    },
+    {
+      "id": "22-0-yellow_card-ebou-adams",
+      "anchor": "e-22-0-yellow-card-ebou-adams",
+      "minute": 22,
+      "clock": "22'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Ebou Adams"
+    },
+    {
+      "id": "29-0-yellow_card-junior-tchamadeu",
+      "anchor": "e-29-0-yellow-card-junior-tchamadeu",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Junior Tchamadeu"
+    },
+    {
+      "id": "45-1-yellow_card-regan-poole",
+      "anchor": "e-45-1-yellow-card-regan-poole",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Regan Poole"
+    },
+    {
+      "id": "55-0-yellow_card-robert-bozenik",
+      "anchor": "e-55-0-yellow-card-robert-bozenik",
+      "minute": 55,
+      "clock": "55'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Róbert Boženík"
+    },
+    {
+      "id": "57-0-substitution-robert-bozenik",
+      "anchor": "e-57-0-substitution-robert-bozenik",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Róbert Boženík",
+      "detail": "On: George Hirst"
+    },
+    {
+      "id": "57-0-substitution-junior-tchamadeu",
+      "anchor": "e-57-0-substitution-junior-tchamadeu",
+      "minute": 57,
+      "clock": "57'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Junior Tchamadeu",
+      "detail": "On: Luca Bombino"
+    },
+    {
+      "id": "59-0-goal-jack-mcglynn",
+      "anchor": "e-59-0-goal-jack-mcglynn",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Jack Mcglynn",
+      "assist": "Luca Bombino",
+      "credited_side": "away"
+    },
+    {
+      "id": "65-0-substitution-adrian-segecic",
+      "anchor": "e-65-0-substitution-adrian-segecic",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Adrian Segecic",
+      "detail": "On: Thomas Waddingham"
+    },
+    {
+      "id": "72-0-yellow_card-ethan-galbraith",
+      "anchor": "e-72-0-yellow-card-ethan-galbraith",
+      "minute": 72,
+      "clock": "72'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ethan Galbraith"
+    },
+    {
+      "id": "75-0-substitution-marlon-pack",
+      "anchor": "e-75-0-substitution-marlon-pack",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Marlon Pack",
+      "detail": "On: Rocco Robert Shein"
+    },
+    {
+      "id": "75-0-substitution-jayden-meghoma",
+      "anchor": "e-75-0-substitution-jayden-meghoma",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Jayden Meghoma",
+      "detail": "On: Zak Swanson"
+    },
+    {
+      "id": "77-0-goal-ben-wilmot",
+      "anchor": "e-77-0-goal-ben-wilmot",
+      "minute": 77,
+      "clock": "77'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Ben Wilmot",
+      "credited_side": "away"
+    },
+    {
+      "id": "81-0-substitution-abu-kamara",
+      "anchor": "e-81-0-substitution-abu-kamara",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Abu Kamara",
+      "detail": "On: Ryan Kavuma-McQueen"
+    },
+    {
+      "id": "81-0-substitution-odin-bailey",
+      "anchor": "e-81-0-substitution-odin-bailey",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Odin Bailey",
+      "detail": "On: Josh Murphy"
+    },
+    {
+      "id": "86-0-substitution-millionmanhoef",
+      "anchor": "e-86-0-substitution-millionmanhoef",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Stoke City",
+      "player": "Million·Manhoef",
+      "detail": "On: Justin Devenny"
+    },
+    {
+      "id": "90-4-yellow_card-terry-devlin",
+      "anchor": "e-90-4-yellow-card-terry-devlin",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Portsmouth",
+      "player": "Terry Devlin"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Portsmouth",
+      "team_slug": "portsmouth",
+      "formation": "4-2-3-1",
+      "coach": "John Mousinho",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "N. Schmid",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "T. Devlin",
+          "position": "DF",
+          "slug": "t-devlin"
+        },
+        {
+          "number": 5,
+          "name": "R. Poole",
+          "position": "DF"
+        },
+        {
+          "number": 55,
+          "name": "M. Dia",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "J. Meghoma",
+          "position": "DF",
+          "slug": "j-meghoma"
+        },
+        {
+          "number": 38,
+          "name": "E. Adams",
+          "position": "MF",
+          "slug": "e-adams"
+        },
+        {
+          "number": 7,
+          "name": "M. Pack",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "A. Segecic",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "O. Bailey",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "T. Shade",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "A. Kamara",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 31,
+          "name": "D. Bielica",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "R. Kavuma McQueen",
+          "position": "FW",
+          "slug": "r-kavuma-mcqueen"
+        },
+        {
+          "number": 32,
+          "name": "E. Kenny",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Murphy",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "C. Shaughnessy",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "R. Shein",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Z. Swanson",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "F. Umeh",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "T. Waddingham",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Stoke City",
+      "team_slug": "stoke-city",
+      "formation": "3-4-3",
+      "coach": "M. Robins",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "V. Johansson",
+          "position": "GK",
+          "slug": "viktor-johansson"
+        },
+        {
+          "number": 16,
+          "name": "B. Wilmot",
+          "position": "DF"
+        },
+        {
+          "number": 18,
+          "name": "B. Lawal",
+          "position": "DF",
+          "slug": "b-lawal"
+        },
+        {
+          "number": 5,
+          "name": "L. Graham",
+          "position": "DF",
+          "slug": "luke-graham"
+        },
+        {
+          "number": 2,
+          "name": "B. Johnson",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "E. Galbraith",
+          "position": "MF",
+          "slug": "e-galbraith"
+        },
+        {
+          "number": 27,
+          "name": "El Hadji Djibril Soumaré",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "J. Tchamadeu",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "J. McGlynn",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "R. Boženík",
+          "position": "FW",
+          "slug": "r-bozenik"
+        },
+        {
+          "number": 42,
+          "name": "M. Manhoef",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 40,
+          "name": "M. Talovierov",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "T. Rigo",
+          "position": "MF",
+          "slug": "t-rigo"
+        },
+        {
+          "number": 6,
+          "name": "S. Ingelsson",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "G. Hirst",
+          "position": "FW",
+          "slug": "george-hirst"
+        },
+        {
+          "number": 24,
+          "name": "J. Griffiths",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "S. Gallagher",
+          "position": "FW"
+        },
+        {
+          "number": 13,
+          "name": "J. Devenny",
+          "position": "MF",
+          "slug": "j-devenny"
+        },
+        {
+          "number": 21,
+          "name": "L. Bombino",
+          "position": "DF",
+          "slug": "l-bombino"
+        },
+        {
+          "number": 10,
+          "name": "Bae Jun-Ho",
+          "position": "MF",
+          "slug": "bae-jun-ho"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 55,
+      "away": 45,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.7,
+      "away": 0.88,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 373,
+      "away": 320,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 14,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "J. McGlynn",
+      "number": 7,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "T. Shade",
+      "number": 17,
+      "position": "FW",
+      "rating": 7.3,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. Wilmot",
+      "number": 16,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "V. Johansson",
+      "slug": "viktor-johansson",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Pack",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "B. Lawal",
+      "slug": "b-lawal",
+      "number": 18,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Waddingham",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 25
+    },
+    {
+      "team_side": "away",
+      "name": "G. Hirst",
+      "slug": "george-hirst",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 33
+    },
+    {
+      "team_side": "home",
+      "name": "M. Dia",
+      "number": 55,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Kavuma McQueen",
+      "slug": "r-kavuma-mcqueen",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 9
+    },
+    {
+      "team_side": "home",
+      "name": "E. Adams",
+      "slug": "e-adams",
+      "number": 38,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Manhoef",
+      "number": 42,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "El Hadji Djibril Soumaré",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Bailey",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "J. Meghoma",
+      "slug": "j-meghoma",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "R. Boženík",
+      "slug": "r-bozenik",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 57
+    },
+    {
+      "team_side": "away",
+      "name": "E. Galbraith",
+      "slug": "e-galbraith",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Bombino",
+      "slug": "l-bombino",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 33,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "R. Poole",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Shein",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "L. Graham",
+      "slug": "luke-graham",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kamara",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 81
+    },
+    {
+      "team_side": "home",
+      "name": "A. Segecic",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 65
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tchamadeu",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "J. Murphy",
+      "number": 23,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "B. Johnson",
+      "number": 2,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Z. Swanson",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 15
+    },
+    {
+      "team_side": "away",
+      "name": "J. Devenny",
+      "slug": "j-devenny",
+      "number": 13,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 4
+    },
+    {
+      "team_side": "home",
+      "name": "N. Schmid",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Devlin",
+      "slug": "t-devlin",
+      "number": 24,
+      "position": "DF",
+      "rating": 5.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Bielica",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kenny",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "C. Shaughnessy",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Umeh",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Bae Jun-Ho",
+      "slug": "bae-jun-ho",
+      "number": 10,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Gallagher",
+      "number": 20,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Griffiths",
+      "number": 24,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ingelsson",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Rigo",
+      "slug": "t-rigo",
+      "number": 19,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Talovierov",
+      "number": 40,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

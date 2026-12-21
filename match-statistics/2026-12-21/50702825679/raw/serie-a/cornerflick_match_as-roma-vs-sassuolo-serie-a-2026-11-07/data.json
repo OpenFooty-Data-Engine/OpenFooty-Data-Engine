@@ -1,0 +1,982 @@
+{
+  "meta": {
+    "id": "cornerflick:match:as-roma-vs-sassuolo-serie-a-2026-11-07",
+    "url": "https://cornerflick.com/football/serie-a/matches/as-roma-vs-sassuolo-serie-a-2026-11-07",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:15:28+00:00",
+    "last_updated_at": "2026-11-10T23:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:as-roma-vs-sassuolo-serie-a-2026-11-07",
+    "slug": "as-roma-vs-sassuolo-serie-a-2026-11-07",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-07T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 0
+    },
+    "venue": {
+      "name": "Stadio Olimpico",
+      "city": "Rome"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Marco Di Bello"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "AS Roma",
+      "slug": "as-roma",
+      "code": "ASR",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/as-roma"
+    },
+    "away": {
+      "name": "Sassuolo",
+      "slug": "sassuolo",
+      "code": "SAS",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/sassuolo"
+    }
+  },
+  "goals": [
+    {
+      "id": "27-0-goal-mario-hermoso",
+      "anchor": "e-27-0-goal-mario-hermoso",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-own_goal-sebastian-walukiewicz",
+      "anchor": "e-30-0-own-goal-sebastian-walukiewicz",
+      "minute": 30,
+      "clock": "30'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Sebastian Walukiewicz",
+      "credited_side": "home"
+    },
+    {
+      "id": "58-0-goal-rodrigo-mora",
+      "anchor": "e-58-0-goal-rodrigo-mora",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "assist": "Donyell Malen",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "27-0-goal-mario-hermoso",
+      "anchor": "e-27-0-goal-mario-hermoso",
+      "minute": 27,
+      "clock": "27'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "credited_side": "home"
+    },
+    {
+      "id": "30-0-own_goal-sebastian-walukiewicz",
+      "anchor": "e-30-0-own-goal-sebastian-walukiewicz",
+      "minute": 30,
+      "clock": "30'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Sebastian Walukiewicz",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-nemanja-matic",
+      "anchor": "e-45-0-substitution-nemanja-matic",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "Nemanja Matić",
+      "detail": "On: Kieron Bowie"
+    },
+    {
+      "id": "45-0-substitution-simone-cinquegrano",
+      "anchor": "e-45-0-substitution-simone-cinquegrano",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "Simone Cinquegrano",
+      "detail": "On: Ignace Van der Brempt"
+    },
+    {
+      "id": "58-0-goal-rodrigo-mora",
+      "anchor": "e-58-0-goal-rodrigo-mora",
+      "minute": 58,
+      "clock": "58'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "assist": "Donyell Malen",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-substitution-rodrigo-mora",
+      "anchor": "e-66-0-substitution-rodrigo-mora",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Rodrigo Mora",
+      "detail": "On: Niccolò Pisilli"
+    },
+    {
+      "id": "66-0-substitution-manu-kone",
+      "anchor": "e-66-0-substitution-manu-kone",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Manu Koné",
+      "detail": "On: Marten de Roon"
+    },
+    {
+      "id": "69-0-substitution-kristian-thorstvedt",
+      "anchor": "e-69-0-substitution-kristian-thorstvedt",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "Kristian Thorstvedt",
+      "detail": "On: Luca Lipani"
+    },
+    {
+      "id": "69-0-substitution-sebastiano-esposito",
+      "anchor": "e-69-0-substitution-sebastiano-esposito",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "Sebastiano Esposito",
+      "detail": "On: Vasilije Adzic"
+    },
+    {
+      "id": "77-0-substitution-donyell-malen",
+      "anchor": "e-77-0-substitution-donyell-malen",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Donyell Malen",
+      "detail": "On: Santiago Thomas Castro"
+    },
+    {
+      "id": "77-0-substitution-mario-hermoso",
+      "anchor": "e-77-0-substitution-mario-hermoso",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Mario Hermoso",
+      "detail": "On: Konstantinos Koulierakis"
+    },
+    {
+      "id": "85-0-substitution-leonardo-balerdi",
+      "anchor": "e-85-0-substitution-leonardo-balerdi",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "AS Roma",
+      "player": "Leonardo Balerdi",
+      "detail": "On: Daniele Ghilardi"
+    },
+    {
+      "id": "90-0-substitution-duje-caleta-car",
+      "anchor": "e-90-0-substitution-duje-caleta-car",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Sassuolo",
+      "player": "Duje Ćaleta-Car",
+      "detail": "On: Fali Cande"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "AS Roma",
+      "team_slug": "as-roma",
+      "formation": "3-4-2-1",
+      "coach": "G. Gasperini",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "D. Vásquez",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "L. Balerdi",
+          "position": "DF",
+          "slug": "l-balerdi"
+        },
+        {
+          "number": 5,
+          "name": "E. Ndicka",
+          "position": "DF",
+          "slug": "e-ndicka"
+        },
+        {
+          "number": 22,
+          "name": "Hermoso",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "N. Molina",
+          "position": "MF",
+          "slug": "nahuel-molina"
+        },
+        {
+          "number": 4,
+          "name": "B. Cristante",
+          "position": "MF",
+          "slug": "b-cristante"
+        },
+        {
+          "number": 17,
+          "name": "M. Koné",
+          "position": "MF",
+          "slug": "manu-kone"
+        },
+        {
+          "number": 43,
+          "name": "Wesley",
+          "position": "MF",
+          "slug": "wesley"
+        },
+        {
+          "number": 18,
+          "name": "M. Soulé",
+          "position": "MF"
+        },
+        {
+          "number": 86,
+          "name": "Rodrigo Mora",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Malen",
+          "position": "FW",
+          "slug": "donyell-malen"
+        }
+      ],
+      "bench": [
+        {
+          "number": 87,
+          "name": "D. Ghilardi",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "E. Lulli",
+          "position": "DF"
+        },
+        {
+          "number": 64,
+          "name": "Valerio Maccaroni",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "K. Koulierakis",
+          "position": "DF",
+          "slug": "k-koulierakis"
+        },
+        {
+          "number": 12,
+          "name": "Levente Kilvinger",
+          "position": "GK"
+        },
+        {
+          "number": 68,
+          "name": "A. Arena",
+          "position": "FW"
+        },
+        {
+          "number": 61,
+          "name": "N. Pisilli",
+          "position": "MF",
+          "slug": "n-pisilli"
+        },
+        {
+          "number": 9,
+          "name": "S. Castro",
+          "position": "FW"
+        },
+        {
+          "number": 70,
+          "name": "G. De Marzi",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "M. de Roon",
+          "position": "MF",
+          "slug": "marten-de-roon"
+        }
+      ]
+    },
+    "away": {
+      "team": "Sassuolo",
+      "team_slug": "sassuolo",
+      "formation": "3-5-2",
+      "coach": "A. Aquilani",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "A. Murić",
+          "position": "GK",
+          "slug": "a-muric"
+        },
+        {
+          "number": 6,
+          "name": "S. Walukiewicz",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "J. Idzes",
+          "position": "DF",
+          "slug": "j-idzes"
+        },
+        {
+          "number": 15,
+          "name": "D. Ćaleta-Car",
+          "position": "DF",
+          "slug": "duje-caleta-car"
+        },
+        {
+          "number": 46,
+          "name": "S. Cinquegrano",
+          "position": "MF"
+        },
+        {
+          "number": 55,
+          "name": "I. Sulemana",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "N. Matić",
+          "position": "MF"
+        },
+        {
+          "number": 42,
+          "name": "K. Thorstvedt",
+          "position": "MF",
+          "slug": "kristian-thorstvedt"
+        },
+        {
+          "number": 3,
+          "name": "J. Doig",
+          "position": "MF",
+          "slug": "josh-doig"
+        },
+        {
+          "number": 94,
+          "name": "S. Esposito",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "A. Laurienté",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 20,
+          "name": "I. Van der Brempt",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "A. Ghion",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "L. Lipani",
+          "position": "MF",
+          "slug": "l-lipani"
+        },
+        {
+          "number": 33,
+          "name": "Rafael Obrador",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "C. Odenthal",
+          "position": "DF"
+        },
+        {
+          "number": 70,
+          "name": "E. Pieragnolo",
+          "position": "DF"
+        },
+        {
+          "number": 77,
+          "name": "N. Pierini",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "G. Satalino",
+          "position": "GK"
+        },
+        {
+          "number": 19,
+          "name": "L. Skjellerup",
+          "position": "FW"
+        },
+        {
+          "number": 80,
+          "name": "S. Turati",
+          "position": "GK"
+        },
+        {
+          "number": 9,
+          "name": "K. Bowie",
+          "position": "FW",
+          "slug": "kieron-bowie"
+        },
+        {
+          "number": 50,
+          "name": "D. Bakola",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Vasilije Adžić",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Fali Candé",
+          "position": "DF",
+          "slug": "fali-cande"
+        },
+        {
+          "number": 25,
+          "name": "B. Domínguez",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 64,
+      "away": 36,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 28,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 3.47,
+      "away": 0.3,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 11,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 713,
+      "away": 386,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 8,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Hermoso",
+      "number": 22,
+      "position": "DF",
+      "rating": 8.9,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Rodrigo Mora",
+      "number": 86,
+      "position": "MF",
+      "rating": 8.1,
+      "minutes": 66,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Balerdi",
+      "slug": "l-balerdi",
+      "number": 26,
+      "position": "DF",
+      "rating": 7.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "E. Ndicka",
+      "slug": "e-ndicka",
+      "number": 5,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Koné",
+      "slug": "manu-kone",
+      "number": 17,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "M. Soulé",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Cristante",
+      "slug": "b-cristante",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. de Roon",
+      "slug": "marten-de-roon",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "N. Pisilli",
+      "slug": "n-pisilli",
+      "number": 61,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 24
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ghilardi",
+      "number": 87,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 5
+    },
+    {
+      "team_side": "home",
+      "name": "K. Koulierakis",
+      "slug": "k-koulierakis",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 13
+    },
+    {
+      "team_side": "home",
+      "name": "N. Molina",
+      "slug": "nahuel-molina",
+      "number": 20,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Vásquez",
+      "number": 32,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Malen",
+      "slug": "donyell-malen",
+      "number": 14,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 77,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Wesley",
+      "slug": "wesley",
+      "number": 43,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Idzes",
+      "slug": "j-idzes",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Doig",
+      "slug": "josh-doig",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Castro",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 13
+    },
+    {
+      "team_side": "away",
+      "name": "K. Bowie",
+      "slug": "kieron-bowie",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "I. Sulemana",
+      "number": 55,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ćaleta-Car",
+      "slug": "duje-caleta-car",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Murić",
+      "slug": "a-muric",
+      "number": 49,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Thorstvedt",
+      "slug": "kristian-thorstvedt",
+      "number": 42,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "N. Matić",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "A. Laurienté",
+      "number": 45,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "S. Esposito",
+      "number": 94,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lipani",
+      "slug": "l-lipani",
+      "number": 35,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "I. Van der Brempt",
+      "number": 20,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "Vasilije Adžić",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "S. Cinquegrano",
+      "number": 46,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "S. Walukiewicz",
+      "number": 6,
+      "position": "DF",
+      "rating": 5.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Valerio Maccaroni",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "E. Lulli",
+      "number": 77,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Levente Kilvinger",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "G. De Marzi",
+      "number": 70,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Arena",
+      "number": 68,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Fali Candé",
+      "slug": "fali-cande",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Domínguez",
+      "number": 25,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ghion",
+      "number": 8,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Rafael Obrador",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "C. Odenthal",
+      "number": 26,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Pieragnolo",
+      "number": 70,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Pierini",
+      "number": 77,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Satalino",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Skjellerup",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Turati",
+      "number": 80,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Bakola",
+      "number": 50,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

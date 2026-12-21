@@ -1,0 +1,884 @@
+{
+  "meta": {
+    "id": "cornerflick:match:west-ham-vs-preston-championship-2026-11-21",
+    "url": "https://cornerflick.com/football/championship/matches/west-ham-vs-preston-championship-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:24+00:00",
+    "last_updated_at": "2026-11-24T23:01:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:west-ham-vs-preston-championship-2026-11-21",
+    "slug": "west-ham-vs-preston-championship-2026-11-21",
+    "competition": {
+      "slug": "championship",
+      "name": "EFL Championship - English Second Tier",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-11-21T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "London Stadium",
+      "city": "London"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Will Finnie"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "West Ham",
+      "slug": "west-ham",
+      "code": "WES",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/west-ham"
+    },
+    "away": {
+      "name": "Preston",
+      "slug": "preston",
+      "code": "PRE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/preston"
+    }
+  },
+  "goals": [
+    {
+      "id": "18-0-goal-liam-lindsay",
+      "anchor": "e-18-0-goal-liam-lindsay",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Liam Lindsay",
+      "credited_side": "away"
+    },
+    {
+      "id": "60-0-goal-konstantinos-mavropanos",
+      "anchor": "e-60-0-goal-konstantinos-mavropanos",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-goal-liam-lindsay",
+      "anchor": "e-18-0-goal-liam-lindsay",
+      "minute": 18,
+      "clock": "18'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Liam Lindsay",
+      "credited_side": "away"
+    },
+    {
+      "id": "29-0-yellow_card-callum-lang",
+      "anchor": "e-29-0-yellow-card-callum-lang",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Callum Lang"
+    },
+    {
+      "id": "35-0-yellow_card-stanley-mills",
+      "anchor": "e-35-0-yellow-card-stanley-mills",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Stanley Mills"
+    },
+    {
+      "id": "45-1-yellow_card-thierry-small",
+      "anchor": "e-45-1-yellow-card-thierry-small",
+      "minute": 45,
+      "extra": 1,
+      "clock": "45+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Thierry Small"
+    },
+    {
+      "id": "56-0-substitution-andrew-moran",
+      "anchor": "e-56-0-substitution-andrew-moran",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrew Moran",
+      "detail": "On: Greg Docherty"
+    },
+    {
+      "id": "58-0-substitution-edvin-austbo",
+      "anchor": "e-58-0-substitution-edvin-austbo",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Edvin Austbö",
+      "detail": "On: Manor Solomon"
+    },
+    {
+      "id": "58-0-substitution-divine-mukasa",
+      "anchor": "e-58-0-substitution-divine-mukasa",
+      "minute": 58,
+      "clock": "58'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Divine Mukasa",
+      "detail": "On: Taty Castellanos"
+    },
+    {
+      "id": "60-0-goal-konstantinos-mavropanos",
+      "anchor": "e-60-0-goal-konstantinos-mavropanos",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Konstantinos Mavropanos",
+      "credited_side": "home"
+    },
+    {
+      "id": "73-0-substitution-stanley-mills",
+      "anchor": "e-73-0-substitution-stanley-mills",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Stanley Mills",
+      "detail": "On: Ed Nolan"
+    },
+    {
+      "id": "73-0-substitution-andrija-vukcevic",
+      "anchor": "e-73-0-substitution-andrija-vukcevic",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Andrija Vukčević",
+      "detail": "On: Brad Potts"
+    },
+    {
+      "id": "74-0-substitution-alfie-devine",
+      "anchor": "e-74-0-substitution-alfie-devine",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Preston",
+      "player": "Alfie Devine",
+      "detail": "On: Delano Burgzorg"
+    },
+    {
+      "id": "75-0-yellow_card-ezra-mayers",
+      "anchor": "e-75-0-yellow-card-ezra-mayers",
+      "minute": 75,
+      "clock": "75'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Ezra Mayers"
+    },
+    {
+      "id": "80-0-substitution-ezra-mayers",
+      "anchor": "e-80-0-substitution-ezra-mayers",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Ezra Mayers",
+      "detail": "On: Tomáš Souček"
+    },
+    {
+      "id": "80-0-substitution-joel-veltman",
+      "anchor": "e-80-0-substitution-joel-veltman",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Joël Veltman",
+      "detail": "On: Ollie Scarles"
+    },
+    {
+      "id": "83-0-yellow_card-joel-piroe",
+      "anchor": "e-83-0-yellow-card-joel-piroe",
+      "minute": 83,
+      "clock": "83'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "West Ham",
+      "player": "Joel Piroe"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "West Ham",
+      "team_slug": "west-ham",
+      "formation": "4-1-4-1",
+      "coach": "S. Parker",
+      "starting_xi": [
+        {
+          "number": 49,
+          "name": "F. Herrick",
+          "position": "GK",
+          "slug": "f-herrick"
+        },
+        {
+          "number": 34,
+          "name": "J. Veltman",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "K. Mavropanos",
+          "position": "DF",
+          "slug": "k-mavropanos"
+        },
+        {
+          "number": 5,
+          "name": "Morato",
+          "position": "DF"
+        },
+        {
+          "number": 63,
+          "name": "Ezra Mayers",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "E. Álvarez",
+          "position": "MF",
+          "slug": "edson-alvarez"
+        },
+        {
+          "number": 20,
+          "name": "J. Bowen",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Engels",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Mukasa",
+          "position": "MF",
+          "slug": "d-mukasa"
+        },
+        {
+          "number": 35,
+          "name": "E. Austbö",
+          "position": "MF",
+          "slug": "e-austbo"
+        },
+        {
+          "number": 9,
+          "name": "J. Piroe",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 11,
+          "name": "V. Castellanos",
+          "position": "FW"
+        },
+        {
+          "number": 58,
+          "name": "A. Golambeckis",
+          "position": "DF",
+          "slug": "a-golambeckis"
+        },
+        {
+          "number": 1,
+          "name": "M. Hermansen",
+          "position": "GK",
+          "slug": "m-hermansen"
+        },
+        {
+          "number": 17,
+          "name": "M. Kanté",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Magassa",
+          "position": "MF"
+        },
+        {
+          "number": 61,
+          "name": "L. Orford",
+          "position": "MF",
+          "slug": "l-orford"
+        },
+        {
+          "number": 30,
+          "name": "O. Scarles",
+          "position": "DF",
+          "slug": "o-scarles"
+        },
+        {
+          "number": 10,
+          "name": "M. Solomon",
+          "position": "FW",
+          "slug": "m-solomon"
+        },
+        {
+          "number": 28,
+          "name": "T. Souček",
+          "position": "MF",
+          "slug": "t-soucek"
+        }
+      ]
+    },
+    "away": {
+      "team": "Preston",
+      "team_slug": "preston",
+      "formation": "3-4-3",
+      "coach": "G. Alexander",
+      "starting_xi": [
+        {
+          "number": 21,
+          "name": "L. Nicholls",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "O. Offiah",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "L. Lindsay",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Hughes",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "S. Mills",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "A. Moran",
+          "position": "MF",
+          "slug": "a-moran"
+        },
+        {
+          "number": 15,
+          "name": "J. Thompson",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "A. Vukčević",
+          "position": "MF",
+          "slug": "a-vukcevic"
+        },
+        {
+          "number": 7,
+          "name": "A. Devine",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "C. Lang",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "T. Small",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 37,
+          "name": "D. Burgzorg",
+          "position": "FW"
+        },
+        {
+          "number": 5,
+          "name": "G. Docherty",
+          "position": "MF"
+        },
+        {
+          "number": 1,
+          "name": "D. Iversen",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "L. Leroy",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "B. Potts",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "J. Storey",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "Ed Nolan",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "Isaac Irwin",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "Nathan Snowball",
+          "position": "DF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 79,
+      "away": 21,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 29,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.61,
+      "away": 1.6,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 14,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 651,
+      "away": 168,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "L. Lindsay",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Mavropanos",
+      "slug": "k-mavropanos",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "E. Álvarez",
+      "slug": "edson-alvarez",
+      "number": 4,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 91
+    },
+    {
+      "team_side": "home",
+      "name": "D. Mukasa",
+      "slug": "d-mukasa",
+      "number": 14,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 58
+    },
+    {
+      "team_side": "home",
+      "name": "M. Solomon",
+      "slug": "m-solomon",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 32
+    },
+    {
+      "team_side": "home",
+      "name": "A. Engels",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Veltman",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "C. Lang",
+      "number": 10,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "O. Offiah",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Moran",
+      "slug": "a-moran",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 56
+    },
+    {
+      "team_side": "home",
+      "name": "F. Herrick",
+      "slug": "f-herrick",
+      "number": 49,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Castellanos",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 32
+    },
+    {
+      "team_side": "away",
+      "name": "A. Hughes",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bowen",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Burgzorg",
+      "number": 37,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Ed Nolan",
+      "number": 32,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 17
+    },
+    {
+      "team_side": "home",
+      "name": "J. Piroe",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Morato",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "B. Potts",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 17
+    },
+    {
+      "team_side": "away",
+      "name": "S. Mills",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 73
+    },
+    {
+      "team_side": "home",
+      "name": "T. Souček",
+      "slug": "t-soucek",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "O. Scarles",
+      "slug": "o-scarles",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "A. Vukčević",
+      "slug": "a-vukcevic",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 73
+    },
+    {
+      "team_side": "away",
+      "name": "G. Docherty",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "J. Thompson",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Austbö",
+      "slug": "e-austbo",
+      "number": 35,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 58
+    },
+    {
+      "team_side": "away",
+      "name": "A. Devine",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "L. Nicholls",
+      "number": 21,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Ezra Mayers",
+      "number": 63,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 80
+    },
+    {
+      "team_side": "away",
+      "name": "T. Small",
+      "number": 11,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Orford",
+      "slug": "l-orford",
+      "number": 61,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Magassa",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Kanté",
+      "number": 17,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "M. Hermansen",
+      "slug": "m-hermansen",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Golambeckis",
+      "slug": "a-golambeckis",
+      "number": 58,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Iversen",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Leroy",
+      "number": 27,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Storey",
+      "number": 14,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Isaac Irwin",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Nathan Snowball",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

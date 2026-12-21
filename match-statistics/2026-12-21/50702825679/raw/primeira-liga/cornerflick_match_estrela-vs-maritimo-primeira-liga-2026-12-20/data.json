@@ -1,0 +1,950 @@
+{
+  "meta": {
+    "id": "cornerflick:match:estrela-vs-maritimo-primeira-liga-2026-12-20",
+    "url": "https://cornerflick.com/football/primeira-liga/matches/estrela-vs-maritimo-primeira-liga-2026-12-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-20T23:30:26+00:00",
+    "last_updated_at": "2026-12-20T23:00:10+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:estrela-vs-maritimo-primeira-liga-2026-12-20",
+    "slug": "estrela-vs-maritimo-primeira-liga-2026-12-20",
+    "competition": {
+      "slug": "primeira-liga",
+      "name": "Primeira Liga",
+      "country": "Portugal"
+    },
+    "stage": "league",
+    "round": "Regular Season - 15",
+    "matchday": 15,
+    "kickoff_at": "2026-12-20T18:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Estadio Jose Gomes",
+      "city": "Amadora"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Vitor Jorge Fernandes Ferreira"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Estrela",
+      "slug": "estrela",
+      "code": "EST",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/estrela"
+    },
+    "away": {
+      "name": "Maritimo",
+      "slug": "maritimo",
+      "code": "MAR",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/maritimo"
+    }
+  },
+  "goals": [
+    {
+      "id": "29-0-goal-simo-bouzaidi",
+      "anchor": "e-29-0-goal-simo-bouzaidi",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Simo Bouzaidi",
+      "assist": "Vladan Danilović",
+      "credited_side": "away"
+    },
+    {
+      "id": "47-0-goal-leandro-antonetti",
+      "anchor": "e-47-0-goal-leandro-antonetti",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Leandro Antonetti",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "17-0-yellow_card-martin-tejon",
+      "anchor": "e-17-0-yellow-card-martin-tejon",
+      "minute": 17,
+      "clock": "17'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón"
+    },
+    {
+      "id": "29-0-goal-simo-bouzaidi",
+      "anchor": "e-29-0-goal-simo-bouzaidi",
+      "minute": 29,
+      "clock": "29'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Simo Bouzaidi",
+      "assist": "Vladan Danilović",
+      "credited_side": "away"
+    },
+    {
+      "id": "45-0-substitution-lucas-mincarelli-davin",
+      "anchor": "e-45-0-substitution-lucas-mincarelli-davin",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Lucas Mincarelli Davin",
+      "detail": "On: Rafa Soares"
+    },
+    {
+      "id": "45-0-substitution-alisson-souza",
+      "anchor": "e-45-0-substitution-alisson-souza",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Alisson Souza",
+      "detail": "On: Beni Souza"
+    },
+    {
+      "id": "47-0-goal-leandro-antonetti",
+      "anchor": "e-47-0-goal-leandro-antonetti",
+      "minute": 47,
+      "clock": "47'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Leandro Antonetti",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-substitution-lovro-zvonarek",
+      "anchor": "e-60-0-substitution-lovro-zvonarek",
+      "minute": 60,
+      "clock": "60'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Lovro Zvonarek",
+      "detail": "On: Eddy Doué"
+    },
+    {
+      "id": "64-0-substitution-paulo-henrique",
+      "anchor": "e-64-0-substitution-paulo-henrique",
+      "minute": 64,
+      "clock": "64'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Paulo Henrique",
+      "detail": "On: Nilton Varela"
+    },
+    {
+      "id": "73-0-yellow_card-eddy-doue",
+      "anchor": "e-73-0-yellow-card-eddy-doue",
+      "minute": 73,
+      "clock": "73'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Eddy Doué"
+    },
+    {
+      "id": "76-0-substitution-tomas-tavares",
+      "anchor": "e-76-0-substitution-tomas-tavares",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Tomas Tavares",
+      "detail": "On: Igor Julião"
+    },
+    {
+      "id": "76-0-substitution-samuel-bamba",
+      "anchor": "e-76-0-substitution-samuel-bamba",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Samuel Bamba",
+      "detail": "On: Mons Rogeani Bassouamina"
+    },
+    {
+      "id": "78-0-substitution-joan-jordan",
+      "anchor": "e-78-0-substitution-joan-jordan",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Joan Jordan",
+      "detail": "On: Santiago Serra"
+    },
+    {
+      "id": "85-0-substitution-bernardo-schappo",
+      "anchor": "e-85-0-substitution-bernardo-schappo",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estrela",
+      "player": "Bernardo Schappo",
+      "detail": "On: Tom Moustier"
+    },
+    {
+      "id": "86-0-yellow_card-simo-bouzaidi",
+      "anchor": "e-86-0-yellow-card-simo-bouzaidi",
+      "minute": 86,
+      "clock": "86'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Simo Bouzaidi"
+    },
+    {
+      "id": "90-1-substitution-simo-bouzaidi",
+      "anchor": "e-90-1-substitution-simo-bouzaidi",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Simo Bouzaidi",
+      "detail": "On: Israel Isaac Ayuma"
+    },
+    {
+      "id": "90-1-substitution-martin-tejon",
+      "anchor": "e-90-1-substitution-martin-tejon",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Maritimo",
+      "player": "Martín Tejón",
+      "detail": "On: Bryan Limbombe"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Estrela",
+      "team_slug": "estrela",
+      "formation": "4-2-3-1",
+      "coach": "Pepa",
+      "starting_xi": [
+        {
+          "number": 24,
+          "name": "Léo Linck",
+          "position": "GK"
+        },
+        {
+          "number": 30,
+          "name": "Patrick Luan",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "S. Leković",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Bernardo Schappo",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Mincarelli Davin",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Joan Jordán",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "K. Höög Jansson",
+          "position": "MF"
+        },
+        {
+          "number": 80,
+          "name": "Alisson",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "L. Zvonarek",
+          "position": "MF",
+          "slug": "l-zvonarek"
+        },
+        {
+          "number": 10,
+          "name": "I. Stoica",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "L. Antonetti",
+          "position": "FW",
+          "slug": "l-antonetti"
+        }
+      ],
+      "bench": [
+        {
+          "number": 79,
+          "name": "A. Chernev",
+          "position": "DF",
+          "slug": "a-chernev"
+        },
+        {
+          "number": 39,
+          "name": "Eddy Doue",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "David Grilo",
+          "position": "GK"
+        },
+        {
+          "number": 49,
+          "name": "R. Muteba",
+          "position": "FW"
+        },
+        {
+          "number": 28,
+          "name": "T. Moustier",
+          "position": "MF"
+        },
+        {
+          "number": 71,
+          "name": "E. Pedro Vanga",
+          "position": "MF"
+        },
+        {
+          "number": 51,
+          "name": "Diogo Pinto",
+          "position": "GK"
+        },
+        {
+          "number": 72,
+          "name": "H. Poniewas",
+          "position": "FW"
+        },
+        {
+          "number": 55,
+          "name": "Rafa Soares",
+          "position": "DF"
+        },
+        {
+          "number": 78,
+          "name": "Santiago Serra",
+          "position": "MF"
+        },
+        {
+          "number": 93,
+          "name": "B. Souza",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Maritimo",
+      "team_slug": "maritimo",
+      "formation": "4-2-3-1",
+      "coach": "M. van der Gaag",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Gonçalo Tabuaço",
+          "position": "GK"
+        },
+        {
+          "number": 15,
+          "name": "Tomás Tavares",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Romain Correia",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Rafael Fernandes",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Paulo Henrique",
+          "position": "DF"
+        },
+        {
+          "number": 8,
+          "name": "M. Dominguez",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "V. Danilović",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "M. Diouri",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Martín Tejón",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "S. Bamba",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "Adrián Butzke",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 30,
+          "name": "Fran Vieites",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "G. Szalai",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Alfonso Pastor",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "N. Ogbeta",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Nilton Varela",
+          "position": "DF"
+        },
+        {
+          "number": 35,
+          "name": "B. Limbombe",
+          "position": "FW"
+        },
+        {
+          "number": 2,
+          "name": "Igor Julião",
+          "position": "DF"
+        },
+        {
+          "number": 90,
+          "name": "Maurice Osei Boakye",
+          "position": "FW"
+        },
+        {
+          "number": 68,
+          "name": "N. Batista",
+          "position": "MF",
+          "slug": "n-batista"
+        },
+        {
+          "number": 12,
+          "name": "M. Bassouamina",
+          "position": "FW"
+        },
+        {
+          "number": 66,
+          "name": "I. Ayuma",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 44,
+      "away": 56,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 11,
+      "away": 13,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.73,
+      "away": 1.76,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 322,
+      "away": 434,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Antonetti",
+      "slug": "l-antonetti",
+      "number": 37,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Diouri",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 91,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "V. Danilović",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Gonçalo Tabuaço",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Dominguez",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Leković",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Tomás Tavares",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Rafa Soares",
+      "number": 55,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Bernardo Schappo",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Joan Jordán",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bamba",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "Léo Linck",
+      "number": 24,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Romain Correia",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Rafael Fernandes",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Höög Jansson",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Stoica",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Bassouamina",
+      "number": 12,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 14,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Alisson",
+      "number": 80,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "Patrick Luan",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Martín Tejón",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 91
+    },
+    {
+      "team_side": "away",
+      "name": "Nilton Varela",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 26,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Mincarelli Davin",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 46
+    },
+    {
+      "team_side": "home",
+      "name": "B. Souza",
+      "number": 93,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Igor Julião",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 14,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "T. Moustier",
+      "number": 28,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 5,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Santiago Serra",
+      "number": 78,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Adrián Butzke",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Paulo Henrique",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 64
+    },
+    {
+      "team_side": "home",
+      "name": "Eddy Doue",
+      "number": 39,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 30,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Zvonarek",
+      "slug": "l-zvonarek",
+      "number": 14,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 60
+    },
+    {
+      "team_side": "home",
+      "name": "A. Chernev",
+      "slug": "a-chernev",
+      "number": 79,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "David Grilo",
+      "number": 22,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Muteba",
+      "number": 49,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "E. Pedro Vanga",
+      "number": 71,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Diogo Pinto",
+      "number": 51,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "H. Poniewas",
+      "number": 72,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "I. Ayuma",
+      "number": 66,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Batista",
+      "slug": "n-batista",
+      "number": 68,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Maurice Osei Boakye",
+      "number": 90,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Limbombe",
+      "number": 35,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "N. Ogbeta",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Alfonso Pastor",
+      "number": 13,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Szalai",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Fran Vieites",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

@@ -1,0 +1,835 @@
+{
+  "meta": {
+    "id": "cornerflick:match:slovan-bratislava-vs-real-betis-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/slovan-bratislava-vs-real-betis-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:33+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:slovan-bratislava-vs-real-betis-champions-league-2026-11-24",
+    "slug": "slovan-bratislava-vs-real-betis-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 0,
+      "away": 2
+    },
+    "venue": {
+      "name": "Tehelne Pole Stadion",
+      "city": "Bratislava"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jerome Brisard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Slovan Bratislava",
+      "slug": "slovan-bratislava",
+      "code": "SLO",
+      "is_club": true,
+      "colors": {
+        "primary": "#709cbe",
+        "secondary": "#16182d",
+        "goalkeeper": {
+          "primary": "#f36328",
+          "secondary": "#f3f2f2"
+        },
+        "source": "kit"
+      },
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/slovan-bratislava"
+    },
+    "away": {
+      "name": "Real Betis",
+      "slug": "real-betis",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "colors": {
+        "primary": "#ffffff",
+        "secondary": "#0d0d0d",
+        "goalkeeper": {
+          "primary": "#fff001",
+          "secondary": "#f9f7f6"
+        },
+        "source": "kit"
+      },
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/real-betis"
+    }
+  },
+  "goals": [
+    {
+      "id": "43-0-goal-c-hernandez",
+      "anchor": "e-43-0-goal-c-hernandez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "C. Hernandez",
+      "assist": "A. Ortiz",
+      "credited_side": "away"
+    },
+    {
+      "id": "57-0-goal-c-hernandez",
+      "anchor": "e-57-0-goal-c-hernandez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "C. Hernandez",
+      "assist": "Isco",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "7-0-yellow_card-f-bernal",
+      "anchor": "e-7-0-yellow-card-f-bernal",
+      "minute": 7,
+      "clock": "7'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "F. Bernal"
+    },
+    {
+      "id": "29-0-yellow_card-r-ibrahim",
+      "anchor": "e-29-0-yellow-card-r-ibrahim",
+      "minute": 29,
+      "clock": "29'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "R. Ibrahim"
+    },
+    {
+      "id": "43-0-goal-c-hernandez",
+      "anchor": "e-43-0-goal-c-hernandez",
+      "minute": 43,
+      "clock": "43'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "C. Hernandez",
+      "assist": "A. Ortiz",
+      "credited_side": "away"
+    },
+    {
+      "id": "46-0-substitution-f-bernal",
+      "anchor": "e-46-0-substitution-f-bernal",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "F. Bernal",
+      "detail": "On: M. Roca"
+    },
+    {
+      "id": "57-0-goal-c-hernandez",
+      "anchor": "e-57-0-goal-c-hernandez",
+      "minute": 57,
+      "clock": "57'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "C. Hernandez",
+      "assist": "Isco",
+      "credited_side": "away"
+    },
+    {
+      "id": "63-0-substitution-isco",
+      "anchor": "e-63-0-substitution-isco",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Isco",
+      "detail": "On: A. Fidalgo"
+    },
+    {
+      "id": "63-0-substitution-c-hernandez",
+      "anchor": "e-63-0-substitution-c-hernandez",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "C. Hernandez",
+      "detail": "On: T. Parrott"
+    },
+    {
+      "id": "70-0-substitution-n-marcelli",
+      "anchor": "e-70-0-substitution-n-marcelli",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "N. Marcelli",
+      "detail": "On: A. Yirajang"
+    },
+    {
+      "id": "70-0-substitution-r-ibrahim",
+      "anchor": "e-70-0-substitution-r-ibrahim",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "R. Ibrahim",
+      "detail": "On: C. Martinez"
+    },
+    {
+      "id": "75-0-substitution-a-sporar",
+      "anchor": "e-75-0-substitution-a-sporar",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "A. Sporar",
+      "detail": "On: A. Griger"
+    },
+    {
+      "id": "75-0-substitution-antony",
+      "anchor": "e-75-0-substitution-antony",
+      "minute": 75,
+      "clock": "75'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "Antony",
+      "detail": "On: A. Ruibal"
+    },
+    {
+      "id": "85-0-substitution-t-barseghyan",
+      "anchor": "e-85-0-substitution-t-barseghyan",
+      "minute": 85,
+      "clock": "85'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Slovan Bratislava",
+      "player": "T. Barseghyan",
+      "detail": "On: A. Maros"
+    },
+    {
+      "id": "87-0-substitution-a-ezzalzouli",
+      "anchor": "e-87-0-substitution-a-ezzalzouli",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Real Betis",
+      "player": "A. Ezzalzouli",
+      "detail": "On: R. Riquelme"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Slovan Bratislava",
+      "team_slug": "slovan-bratislava",
+      "formation": "4-3-3",
+      "starting_xi": [
+        {
+          "number": 71,
+          "name": "Dominik Takáč",
+          "position": "GK",
+          "slug": "d-takac"
+        },
+        {
+          "number": 28,
+          "name": "César Blackman",
+          "position": "DF",
+          "slug": "cesar-blackman"
+        },
+        {
+          "number": 12,
+          "name": "Kenan Bajrić",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Svetozar Marković",
+          "position": "DF"
+        },
+        {
+          "number": 57,
+          "name": "Sandro Cruz",
+          "position": "DF"
+        },
+        {
+          "number": 88,
+          "name": "Daiki Matsuoka",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "Peter Pokorný",
+          "position": "MF",
+          "slug": "p-pokorny"
+        },
+        {
+          "number": 5,
+          "name": "Rahim Ibrahim",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Tigran Barseghyan",
+          "position": "FW"
+        },
+        {
+          "number": 99,
+          "name": "Andraž Šporar",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Nino Marcelli",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Aleksandar Popović",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Daniel Gramblička",
+          "position": "GK"
+        },
+        {
+          "number": 2,
+          "name": "Samuel Kozlovský",
+          "position": "DF"
+        },
+        {
+          "number": 49,
+          "name": "Sahmkou Camara",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "Robert Tomanek",
+          "position": "DF",
+          "slug": "r-tomanek"
+        },
+        {
+          "number": 7,
+          "name": "Leo Hofstädter",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Alasana Yirajang",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "Alexej Maros",
+          "position": "MF"
+        },
+        {
+          "number": 70,
+          "name": "Cristian Martínez",
+          "position": "MF",
+          "slug": "cristian-martinez"
+        },
+        {
+          "number": 23,
+          "name": "Maximilian Marko",
+          "position": "MF"
+        },
+        {
+          "number": 13,
+          "name": "Roman Čerepkai",
+          "position": "FW",
+          "slug": "r-cerepkai"
+        },
+        {
+          "number": 30,
+          "name": "Adam Griger",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Real Betis",
+      "team_slug": "real-betis",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Álvaro Valles",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "Angel Ortiz",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Diego Llorente",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Valentín Gómez",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Fran García",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Facundo Bernal",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Nelson Deossa",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Antony",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Isco",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Abdessamad Ezzalzouli",
+          "position": "MF",
+          "slug": "abde-ezzalzouli"
+        },
+        {
+          "number": 9,
+          "name": "Cucho Hernández",
+          "position": "FW",
+          "slug": "cucho-hernandez"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Diego Conde",
+          "position": "GK"
+        },
+        {
+          "number": 31,
+          "name": "Manu González",
+          "position": "GK",
+          "slug": "manu-gonzalez"
+        },
+        {
+          "number": 2,
+          "name": "Héctor Bellerín",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "Natan",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Marc Bartra",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Junior Firpo",
+          "position": "DF",
+          "slug": "junior-firpo"
+        },
+        {
+          "number": 24,
+          "name": "Aitor Ruibal",
+          "position": "FW"
+        },
+        {
+          "number": 8,
+          "name": "Pablo Fornals",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "Álvaro Fidalgo",
+          "position": "MF",
+          "slug": "alvaro-fidalgo"
+        },
+        {
+          "number": 17,
+          "name": "Rodrigo Riquelme",
+          "position": "MF"
+        },
+        {
+          "number": 21,
+          "name": "Marc Roca",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Troy Parrott",
+          "position": "FW",
+          "slug": "t-parrott"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 32,
+      "away": 68,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 10,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 0.43,
+      "away": 1.52,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 309,
+      "away": 670,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 78,
+      "away": 90,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Cucho Hernández",
+      "slug": "cucho-hernandez",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.5,
+      "minutes": 63,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Abdessamad Ezzalzouli",
+      "slug": "abde-ezzalzouli",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Diego Llorente",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.6,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Svetozar Marković",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Angel Ortiz",
+      "number": 12,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 85,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "Isco",
+      "number": 22,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 63,
+      "assists": 1,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Valles",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Nelson Deossa",
+      "number": 18,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Marc Roca",
+      "number": 21,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 40,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Valentín Gómez",
+      "number": 16,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Peter Pokorný",
+      "slug": "p-pokorny",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Fran García",
+      "number": 11,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Antony",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 75
+    },
+    {
+      "team_side": "away",
+      "name": "Aitor Ruibal",
+      "number": 24,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Sandro Cruz",
+      "number": 57,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Nino Marcelli",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 70
+    },
+    {
+      "team_side": "home",
+      "name": "Andraž Šporar",
+      "number": 99,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 75,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Álvaro Fidalgo",
+      "slug": "alvaro-fidalgo",
+      "number": 15,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 22,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Dominik Takáč",
+      "slug": "d-takac",
+      "number": 71,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Adam Griger",
+      "number": 30,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Facundo Bernal",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 45
+    },
+    {
+      "team_side": "home",
+      "name": "Tigran Barseghyan",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Daiki Matsuoka",
+      "number": 88,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Alasana Yirajang",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 15,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Cristian Martínez",
+      "slug": "cristian-martinez",
+      "number": 70,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 15,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Kenan Bajrić",
+      "number": 12,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Rahim Ibrahim",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Troy Parrott",
+      "slug": "t-parrott",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 22,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "César Blackman",
+      "slug": "cesar-blackman",
+      "number": 28,
+      "position": "DF",
+      "rating": 5.3,
+      "minutes": 85
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "id": "cornerflick:match:werder-bremen-vs-hamburger-sv-bundesliga-2026-11-22",
+    "url": "https://cornerflick.com/football/bundesliga/matches/werder-bremen-vs-hamburger-sv-bundesliga-2026-11-22",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:33+00:00",
+    "last_updated_at": "2026-11-25T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:werder-bremen-vs-hamburger-sv-bundesliga-2026-11-22",
+    "slug": "werder-bremen-vs-hamburger-sv-bundesliga-2026-11-22",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 10",
+    "matchday": 10,
+    "kickoff_at": "2026-11-22T16:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 4,
+      "away": 0
+    },
+    "venue": {
+      "name": "Weser-Stadion",
+      "city": "Bremen"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Florian Badstubner"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Werder Bremen",
+      "slug": "werder-bremen",
+      "code": "WER",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 4,
+      "url": "https://cornerflick.com/football/teams/werder-bremen"
+    },
+    "away": {
+      "name": "Hamburger SV",
+      "slug": "hamburger-sv",
+      "code": "HAM",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/hamburger-sv"
+    }
+  },
+  "goals": [
+    {
+      "id": "55-0-goal-marco-friedl",
+      "anchor": "e-55-0-goal-marco-friedl",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Friedl",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-justin-njinmah",
+      "anchor": "e-66-0-goal-justin-njinmah",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Justin Njinmah",
+      "assist": "Niclas Füllkrug",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-justin-njinmah",
+      "anchor": "e-70-0-goal-justin-njinmah",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Justin Njinmah",
+      "assist": "Ludovit Reis",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-niclas-fullkrug",
+      "anchor": "e-90-2-goal-niclas-fullkrug",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "10-0-yellow_card-amos-pieper",
+      "anchor": "e-10-0-yellow-card-amos-pieper",
+      "minute": 10,
+      "clock": "10'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Amos Pieper"
+    },
+    {
+      "id": "19-0-substitution-miro-muheim",
+      "anchor": "e-19-0-substitution-miro-muheim",
+      "minute": 19,
+      "clock": "19'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Miro Muheim",
+      "detail": "On: Kofi Jeremy Amoako"
+    },
+    {
+      "id": "23-0-yellow_card-warmed-omari",
+      "anchor": "e-23-0-yellow-card-warmed-omari",
+      "minute": 23,
+      "clock": "23'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Warmed Omari"
+    },
+    {
+      "id": "39-0-yellow_card-ivan-san-jose-cantalejo",
+      "anchor": "e-39-0-yellow-card-ivan-san-jose-cantalejo",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo"
+    },
+    {
+      "id": "50-0-yellow_card-olivier-deman",
+      "anchor": "e-50-0-yellow-card-olivier-deman",
+      "minute": 50,
+      "clock": "50'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman"
+    },
+    {
+      "id": "55-0-goal-marco-friedl",
+      "anchor": "e-55-0-goal-marco-friedl",
+      "minute": 55,
+      "clock": "55'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Marco Friedl",
+      "credited_side": "home"
+    },
+    {
+      "id": "66-0-goal-justin-njinmah",
+      "anchor": "e-66-0-goal-justin-njinmah",
+      "minute": 66,
+      "clock": "66'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Justin Njinmah",
+      "assist": "Niclas Füllkrug",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-justin-njinmah",
+      "anchor": "e-70-0-goal-justin-njinmah",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Justin Njinmah",
+      "assist": "Ludovit Reis",
+      "credited_side": "home"
+    },
+    {
+      "id": "72-0-substitution-alexander-rossing-lelesiit",
+      "anchor": "e-72-0-substitution-alexander-rossing-lelesiit",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Alexander Rossing Lelesiit",
+      "detail": "On: Otto Emerson Stange"
+    },
+    {
+      "id": "72-0-substitution-kofi-jeremy-amoako",
+      "anchor": "e-72-0-substitution-kofi-jeremy-amoako",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Kofi Jeremy Amoako",
+      "detail": "On: Fábio Vieira"
+    },
+    {
+      "id": "72-0-substitution-patson-daka",
+      "anchor": "e-72-0-substitution-patson-daka",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Patson Daka",
+      "detail": "On: Terem Moffi"
+    },
+    {
+      "id": "74-0-yellow_card-nicolas-capaldo",
+      "anchor": "e-74-0-yellow-card-nicolas-capaldo",
+      "minute": 74,
+      "clock": "74'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Nicolás Capaldo"
+    },
+    {
+      "id": "78-0-substitution-eren-dinkci",
+      "anchor": "e-78-0-substitution-eren-dinkci",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Eren Dinkci",
+      "detail": "On: Paul Erevbenagie"
+    },
+    {
+      "id": "78-0-substitution-ivan-san-jose-cantalejo",
+      "anchor": "e-78-0-substitution-ivan-san-jose-cantalejo",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Iván San José Cantalejo",
+      "detail": "On: Dariusz Stalmach"
+    },
+    {
+      "id": "84-0-yellow_card-albert-gronbaek",
+      "anchor": "e-84-0-yellow-card-albert-gronbaek",
+      "minute": 84,
+      "clock": "84'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Hamburger SV",
+      "player": "Albert Grönbaek"
+    },
+    {
+      "id": "88-0-substitution-justin-njinmah",
+      "anchor": "e-88-0-substitution-justin-njinmah",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Justin Njinmah",
+      "detail": "On: Oskar Wójcik"
+    },
+    {
+      "id": "88-0-substitution-olivier-deman",
+      "anchor": "e-88-0-substitution-olivier-deman",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Olivier Deman",
+      "detail": "On: Mick Schmetgens"
+    },
+    {
+      "id": "88-0-substitution-ludovit-reis",
+      "anchor": "e-88-0-substitution-ludovit-reis",
+      "minute": 88,
+      "clock": "88'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Ludovit Reis",
+      "detail": "On: Cédric Itten"
+    },
+    {
+      "id": "90-2-goal-niclas-fullkrug",
+      "anchor": "e-90-2-goal-niclas-fullkrug",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Werder Bremen",
+      "player": "Niclas Füllkrug",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Werder Bremen",
+      "team_slug": "werder-bremen",
+      "formation": "4-2-3-1",
+      "coach": "D. Thioune",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "K. Hein",
+          "position": "GK"
+        },
+        {
+          "number": 13,
+          "name": "Arthur",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "A. Pieper",
+          "position": "DF"
+        },
+        {
+          "number": 32,
+          "name": "M. Friedl",
+          "position": "DF",
+          "slug": "marco-friedl"
+        },
+        {
+          "number": 2,
+          "name": "O. Deman",
+          "position": "DF"
+        },
+        {
+          "number": 44,
+          "name": "Y. Regeer",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "L. Reis",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "E. Dinkçi",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "Chuky San José",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "J. Njinmah",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "N. Füllkrug",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 38,
+          "name": "P. Erevbenagie",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "C. Itten",
+          "position": "FW",
+          "slug": "cedric-itten"
+        },
+        {
+          "number": 19,
+          "name": "K. Quetant",
+          "position": "FW"
+        },
+        {
+          "number": 30,
+          "name": "A. Schlager",
+          "position": "GK",
+          "slug": "alexander-schlager"
+        },
+        {
+          "number": 33,
+          "name": "Mick Schmetgens",
+          "position": "DF",
+          "slug": "mick-schmetgens"
+        },
+        {
+          "number": 34,
+          "name": "D. Soylu",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Dariusz Stalmach",
+          "position": "MF"
+        },
+        {
+          "number": 4,
+          "name": "N. Stark",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "O. Wójcik",
+          "position": "DF",
+          "slug": "o-wojcik"
+        }
+      ]
+    },
+    "away": {
+      "team": "Hamburger SV",
+      "team_slug": "hamburger-sv",
+      "formation": "3-5-2",
+      "coach": "M. Polzin",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Heuer Fernandes",
+          "position": "GK"
+        },
+        {
+          "number": 24,
+          "name": "N. Capaldo",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "S. Bornauw",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "W. Omari",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Ouahdi",
+          "position": "MF",
+          "slug": "zakaria-el-ouahdi"
+        },
+        {
+          "number": 5,
+          "name": "M. Adeline",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "M. Muheim",
+          "position": "MF",
+          "slug": "miro-muheim"
+        },
+        {
+          "number": 11,
+          "name": "A. Grønbæk",
+          "position": "MF",
+          "slug": "a-gronbaek"
+        },
+        {
+          "number": 3,
+          "name": "D. Møller Wolfe",
+          "position": "MF",
+          "slug": "david-moller-wolfe"
+        },
+        {
+          "number": 27,
+          "name": "P. Daka",
+          "position": "FW",
+          "slug": "p-daka"
+        },
+        {
+          "number": 38,
+          "name": "Alexander Røssing-Lelesiit",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "S. Tangvik",
+          "position": "GK",
+          "slug": "sander-tangvik"
+        },
+        {
+          "number": 20,
+          "name": "Fábio Vieira",
+          "position": "MF"
+        },
+        {
+          "number": 44,
+          "name": "Mario Vušković",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Otto Emerson Stange",
+          "position": "FW",
+          "slug": "otto-emerson-stange"
+        },
+        {
+          "number": 9,
+          "name": "T. Moffi",
+          "position": "FW",
+          "slug": "t-moffi"
+        },
+        {
+          "number": 37,
+          "name": "L. Lemke",
+          "position": "DF",
+          "slug": "l-lemke"
+        },
+        {
+          "number": 18,
+          "name": "B. Jatta",
+          "position": "MF"
+        },
+        {
+          "number": 48,
+          "name": "J. Bissi Mouelle",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Kofi Jeremy Amoako",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 54,
+      "away": 46,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 17,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.49,
+      "away": 1.4,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 1,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 444,
+      "away": 388,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 12,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Njinmah",
+      "number": 11,
+      "position": "MF",
+      "rating": 9.3,
+      "minutes": 88,
+      "goals": 2
+    },
+    {
+      "team_side": "home",
+      "name": "M. Friedl",
+      "slug": "marco-friedl",
+      "number": 32,
+      "position": "DF",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Füllkrug",
+      "number": 10,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 90,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "L. Reis",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 88,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Hein",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Arthur",
+      "number": 13,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "O. Deman",
+      "number": 2,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 88
+    },
+    {
+      "team_side": "home",
+      "name": "Mick Schmetgens",
+      "slug": "mick-schmetgens",
+      "number": 33,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "O. Wójcik",
+      "slug": "o-wojcik",
+      "number": 3,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 2
+    },
+    {
+      "team_side": "home",
+      "name": "Dariusz Stalmach",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "A. Pieper",
+      "number": 5,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Regeer",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Otto Emerson Stange",
+      "slug": "otto-emerson-stange",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "Chuky San José",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "P. Erevbenagie",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 12
+    },
+    {
+      "team_side": "away",
+      "name": "T. Moffi",
+      "slug": "t-moffi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 18
+    },
+    {
+      "team_side": "home",
+      "name": "E. Dinkçi",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "M. Adeline",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Capaldo",
+      "number": 24,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "P. Daka",
+      "slug": "p-daka",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "Alexander Røssing-Lelesiit",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "home",
+      "name": "C. Itten",
+      "slug": "cedric-itten",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 2
+    },
+    {
+      "team_side": "away",
+      "name": "D. Møller Wolfe",
+      "slug": "david-moller-wolfe",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Z. El Ouahdi",
+      "slug": "zakaria-el-ouahdi",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Omari",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Kofi Jeremy Amoako",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 53
+    },
+    {
+      "team_side": "away",
+      "name": "S. Bornauw",
+      "number": 33,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Heuer Fernandes",
+      "number": 1,
+      "position": "GK",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "M. Muheim",
+      "slug": "miro-muheim",
+      "number": 28,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 19
+    },
+    {
+      "team_side": "away",
+      "name": "Fábio Vieira",
+      "number": 20,
+      "position": "MF",
+      "rating": 5.7,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "A. Grønbæk",
+      "slug": "a-gronbaek",
+      "number": 11,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Quetant",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schlager",
+      "slug": "alexander-schlager",
+      "number": 30,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Soylu",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Stark",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Bissi Mouelle",
+      "number": 48,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "B. Jatta",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Lemke",
+      "slug": "l-lemke",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "S. Tangvik",
+      "slug": "sander-tangvik",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Mario Vušković",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

@@ -1,0 +1,956 @@
+{
+  "meta": {
+    "id": "cornerflick:match:sc-freiburg-vs-vfb-stuttgart-bundesliga-2026-12-20",
+    "url": "https://cornerflick.com/football/bundesliga/matches/sc-freiburg-vs-vfb-stuttgart-bundesliga-2026-12-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:36:29+00:00",
+    "last_updated_at": "2026-12-21T00:00:11+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:sc-freiburg-vs-vfb-stuttgart-bundesliga-2026-12-20",
+    "slug": "sc-freiburg-vs-vfb-stuttgart-bundesliga-2026-12-20",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 14",
+    "matchday": 14,
+    "kickoff_at": "2026-12-20T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "Europa-Park-Stadion",
+      "city": "Freiburg"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sven Jablonski"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "SC Freiburg",
+      "slug": "sc-freiburg",
+      "code": "SCF",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/sc-freiburg"
+    },
+    "away": {
+      "name": "VfB Stuttgart",
+      "slug": "vfb-stuttgart",
+      "code": "VFB",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/vfb-stuttgart"
+    }
+  },
+  "goals": [
+    {
+      "id": "16-0-goal-yuito-suzuki",
+      "anchor": "e-16-0-goal-yuito-suzuki",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "assist": "Lukas Kübler",
+      "credited_side": "home"
+    },
+    {
+      "id": "48-0-goal-maximilian-mittelstadt",
+      "anchor": "e-48-0-goal-maximilian-mittelstadt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Maximilian Mittelstädt",
+      "assist": "Chris Führich",
+      "credited_side": "away"
+    },
+    {
+      "id": "90-4-goal-keisuke-goto",
+      "anchor": "e-90-4-goal-keisuke-goto",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Keisuke Goto",
+      "assist": "Yannick Engelhardt",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "16-0-goal-yuito-suzuki",
+      "anchor": "e-16-0-goal-yuito-suzuki",
+      "minute": 16,
+      "clock": "16'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "assist": "Lukas Kübler",
+      "credited_side": "home"
+    },
+    {
+      "id": "36-0-yellow_card-angelo-stiller",
+      "anchor": "e-36-0-yellow-card-angelo-stiller",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Angelo Stiller"
+    },
+    {
+      "id": "48-0-goal-maximilian-mittelstadt",
+      "anchor": "e-48-0-goal-maximilian-mittelstadt",
+      "minute": 48,
+      "clock": "48'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Maximilian Mittelstädt",
+      "assist": "Chris Führich",
+      "credited_side": "away"
+    },
+    {
+      "id": "61-0-var-lukas-kubler",
+      "anchor": "e-61-0-var-lukas-kubler",
+      "minute": 61,
+      "clock": "61'",
+      "type": "var",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lukas Kübler",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "65-0-substitution-lucas-holer",
+      "anchor": "e-65-0-substitution-lucas-holer",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lucas Höler",
+      "detail": "On: Igor Matanović"
+    },
+    {
+      "id": "65-0-substitution-jan-niklas-beste",
+      "anchor": "e-65-0-substitution-jan-niklas-beste",
+      "minute": 65,
+      "clock": "65'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Jan-Niklas Beste",
+      "detail": "On: Maximilian Rosenfelder"
+    },
+    {
+      "id": "70-0-substitution-tiago-tomas",
+      "anchor": "e-70-0-substitution-tiago-tomas",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Tiago Tomás",
+      "detail": "On: Dženan Pejčinović"
+    },
+    {
+      "id": "70-0-substitution-luca-jaquez",
+      "anchor": "e-70-0-substitution-luca-jaquez",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Luca Jaquez",
+      "detail": "On: Dan-Axel Zagadou"
+    },
+    {
+      "id": "70-0-substitution-ermedin-demirovic",
+      "anchor": "e-70-0-substitution-ermedin-demirovic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Ermedin Demirović",
+      "detail": "On: Deniz Undav"
+    },
+    {
+      "id": "80-0-substitution-lukas-kubler",
+      "anchor": "e-80-0-substitution-lukas-kubler",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Lukas Kübler",
+      "detail": "On: Christian Günter"
+    },
+    {
+      "id": "86-0-substitution-vincenzo-grifo",
+      "anchor": "e-86-0-substitution-vincenzo-grifo",
+      "minute": 86,
+      "clock": "86'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Vincenzo Grifo",
+      "detail": "On: Cyriaque Irié"
+    },
+    {
+      "id": "87-0-substitution-yuito-suzuki",
+      "anchor": "e-87-0-substitution-yuito-suzuki",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Yuito Suzuki",
+      "detail": "On: Keisuke Goto"
+    },
+    {
+      "id": "89-0-red_card-angelo-stiller",
+      "anchor": "e-89-0-red-card-angelo-stiller",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Angelo Stiller"
+    },
+    {
+      "id": "90-2-substitution-chris-fuhrich",
+      "anchor": "e-90-2-substitution-chris-fuhrich",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Chris Führich",
+      "detail": "On: Jamie Leweling"
+    },
+    {
+      "id": "90-4-goal-keisuke-goto",
+      "anchor": "e-90-4-goal-keisuke-goto",
+      "minute": 90,
+      "extra": 4,
+      "clock": "90+4'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "SC Freiburg",
+      "player": "Keisuke Goto",
+      "assist": "Yannick Engelhardt",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-substitution-bilal-el-khannouss",
+      "anchor": "e-90-2-substitution-bilal-el-khannouss",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "VfB Stuttgart",
+      "player": "Bilal El Khannouss",
+      "detail": "On: Grischa Prömel"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "SC Freiburg",
+      "team_slug": "sc-freiburg",
+      "formation": "4-2-3-1",
+      "coach": "J. Schuster",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "M. Backhaus",
+          "position": "GK"
+        },
+        {
+          "number": 17,
+          "name": "L. Kübler",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "M. Ginter",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "P. Lienhart",
+          "position": "DF",
+          "slug": "philipp-lienhart"
+        },
+        {
+          "number": 29,
+          "name": "P. Treu",
+          "position": "DF",
+          "slug": "p-treu"
+        },
+        {
+          "number": 8,
+          "name": "M. Eggestein",
+          "position": "MF"
+        },
+        {
+          "number": 16,
+          "name": "Y. Engelhardt",
+          "position": "MF",
+          "slug": "y-engelhardt"
+        },
+        {
+          "number": 19,
+          "name": "J. Beste",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Y. Suzuki",
+          "position": "MF",
+          "slug": "yuito-suzuki"
+        },
+        {
+          "number": 32,
+          "name": "V. Grifo",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "L. Höler",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 42,
+          "name": "K. Goto",
+          "position": "FW",
+          "slug": "keisuke-goto"
+        },
+        {
+          "number": 30,
+          "name": "C. Günter",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Cyriaque Kalou Irié",
+          "position": "FW",
+          "slug": "cyriaque-kalou-irie"
+        },
+        {
+          "number": 33,
+          "name": "J. Makengo",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "I. Matanović",
+          "position": "FW",
+          "slug": "igor-matanovic"
+        },
+        {
+          "number": 21,
+          "name": "F. Müller",
+          "position": "GK"
+        },
+        {
+          "number": 37,
+          "name": "M. Rosenfelder",
+          "position": "DF",
+          "slug": "m-rosenfelder"
+        },
+        {
+          "number": 20,
+          "name": "R. Yamamoto",
+          "position": "MF"
+        },
+        {
+          "number": 27,
+          "name": "Berkay Yilmaz",
+          "position": "DF",
+          "slug": "berkay-yilmaz"
+        }
+      ]
+    },
+    "away": {
+      "team": "VfB Stuttgart",
+      "team_slug": "vfb-stuttgart",
+      "formation": "4-2-3-1",
+      "coach": "S. Hoeneb",
+      "starting_xi": [
+        {
+          "number": 41,
+          "name": "D. Seimen",
+          "position": "GK"
+        },
+        {
+          "number": 22,
+          "name": "L. Assignon",
+          "position": "DF"
+        },
+        {
+          "number": 29,
+          "name": "Finn Jeltsch",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Jaquez",
+          "position": "DF",
+          "slug": "luca-jaquez"
+        },
+        {
+          "number": 7,
+          "name": "M. Mittelstädt",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "A. Karazor",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Stiller",
+          "position": "MF",
+          "slug": "angelo-stiller"
+        },
+        {
+          "number": 8,
+          "name": "Tiago Tomás",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "B. El Khannouss",
+          "position": "MF",
+          "slug": "bilal-el-khannouss"
+        },
+        {
+          "number": 10,
+          "name": "C. Führich",
+          "position": "MF",
+          "slug": "c-fuhrich"
+        },
+        {
+          "number": 9,
+          "name": "E. Demirović",
+          "position": "FW",
+          "slug": "ermedin-demirovic"
+        }
+      ],
+      "bench": [
+        {
+          "number": 44,
+          "name": "L. Sauer",
+          "position": "FW",
+          "slug": "l-sauer"
+        },
+        {
+          "number": 20,
+          "name": "L. Stergiou",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "D. Undav",
+          "position": "FW",
+          "slug": "deniz-undav"
+        },
+        {
+          "number": 4,
+          "name": "J. Vagnoman",
+          "position": "DF",
+          "slug": "j-vagnoman"
+        },
+        {
+          "number": 23,
+          "name": "D. Zagadou",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "G. Prömel",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "D. Pejčinović",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "J. Leweling",
+          "position": "FW",
+          "slug": "jamie-leweling"
+        },
+        {
+          "number": 1,
+          "name": "F. Bredlow",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 49,
+      "away": 51,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 14,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.19,
+      "away": 1.46,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 9,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 460,
+      "away": 479,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "M. Mittelstädt",
+      "number": 7,
+      "position": "DF",
+      "rating": 8.4,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Suzuki",
+      "slug": "yuito-suzuki",
+      "number": 14,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "K. Goto",
+      "slug": "keisuke-goto",
+      "number": 42,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 3,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ginter",
+      "number": 28,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Führich",
+      "slug": "c-fuhrich",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 92,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Engelhardt",
+      "slug": "y-engelhardt",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "B. El Khannouss",
+      "slug": "bilal-el-khannouss",
+      "number": 11,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 92
+    },
+    {
+      "team_side": "home",
+      "name": "L. Kübler",
+      "number": 17,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 80,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Backhaus",
+      "number": 1,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Treu",
+      "slug": "p-treu",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Lienhart",
+      "slug": "philipp-lienhart",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Jaquez",
+      "slug": "luca-jaquez",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Finn Jeltsch",
+      "number": 29,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Matanović",
+      "slug": "igor-matanovic",
+      "number": 31,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 25,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "J. Beste",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "L. Höler",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 65
+    },
+    {
+      "team_side": "home",
+      "name": "C. Günter",
+      "number": 30,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 10,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "D. Seimen",
+      "number": 41,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Pejčinović",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Cyriaque Kalou Irié",
+      "slug": "cyriaque-kalou-irie",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 4,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Tiago Tomás",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "D. Undav",
+      "slug": "deniz-undav",
+      "number": 26,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Rosenfelder",
+      "slug": "m-rosenfelder",
+      "number": 37,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 25,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "E. Demirović",
+      "slug": "ermedin-demirovic",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "A. Karazor",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Grifo",
+      "number": 32,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 86
+    },
+    {
+      "team_side": "away",
+      "name": "D. Zagadou",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 20,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Eggestein",
+      "number": 8,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Stiller",
+      "slug": "angelo-stiller",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "L. Assignon",
+      "number": 22,
+      "position": "DF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "J. Makengo",
+      "number": 33,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "F. Müller",
+      "number": 21,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Yamamoto",
+      "number": 20,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Berkay Yilmaz",
+      "slug": "berkay-yilmaz",
+      "number": 27,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "F. Bredlow",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Leweling",
+      "slug": "jamie-leweling",
+      "number": 18,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "G. Prömel",
+      "number": 21,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Sauer",
+      "slug": "l-sauer",
+      "number": 44,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "L. Stergiou",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "J. Vagnoman",
+      "slug": "j-vagnoman",
+      "number": 4,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}

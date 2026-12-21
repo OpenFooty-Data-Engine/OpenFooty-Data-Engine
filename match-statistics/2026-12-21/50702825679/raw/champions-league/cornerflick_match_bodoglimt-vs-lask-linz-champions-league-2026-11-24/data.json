@@ -1,0 +1,777 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bodoglimt-vs-lask-linz-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/bodoglimt-vs-lask-linz-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:46:30+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bodoglimt-vs-lask-linz-champions-league-2026-11-24",
+    "slug": "bodoglimt-vs-lask-linz-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T17:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 0
+    },
+    "venue": {
+      "name": "Aspmyra Stadion",
+      "city": "Hakata"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Halil Umut Meler"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bodo/Glimt",
+      "slug": "bodoglimt",
+      "code": "BOD",
+      "is_club": true,
+      "colors": {
+        "primary": "#fde001",
+        "secondary": "#000000",
+        "goalkeeper": {
+          "primary": "#00aabb",
+          "secondary": "#f0efef"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/bodoglimt"
+    },
+    "away": {
+      "name": "Lask Linz",
+      "slug": "lask-linz",
+      "code": "LAS",
+      "is_club": true,
+      "colors": {
+        "primary": "#f5f4f6",
+        "secondary": "#000000",
+        "goalkeeper": {
+          "primary": "#3d488b",
+          "secondary": "#fbf9f9"
+        },
+        "source": "kit"
+      },
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/lask-linz"
+    }
+  },
+  "goals": [
+    {
+      "id": "90-2-goal-a-helmersen",
+      "anchor": "e-90-2-goal-a-helmersen",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "A. Helmersen",
+      "assist": "F. Bjorkan",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "61-0-substitution-c-lang",
+      "anchor": "e-61-0-substitution-c-lang",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "C. Lang",
+      "detail": "On: M. Usor"
+    },
+    {
+      "id": "61-0-substitution-a-schopf",
+      "anchor": "e-61-0-substitution-a-schopf",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "A. Schopf",
+      "detail": "On: S. Horvath"
+    },
+    {
+      "id": "71-0-yellow_card-k-danek",
+      "anchor": "e-71-0-yellow-card-k-danek",
+      "minute": 71,
+      "clock": "71'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "K. Danek"
+    },
+    {
+      "id": "73-0-substitution-k-danek",
+      "anchor": "e-73-0-substitution-k-danek",
+      "minute": 73,
+      "clock": "73'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "K. Danek",
+      "detail": "On: D. Elfadli"
+    },
+    {
+      "id": "74-0-substitution-o-brynhildsen",
+      "anchor": "e-74-0-substitution-o-brynhildsen",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "O. Brynhildsen",
+      "detail": "On: A. Helmersen"
+    },
+    {
+      "id": "74-0-substitution-s-fet",
+      "anchor": "e-74-0-substitution-s-fet",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "S. Fet",
+      "detail": "On: U. Saltnes"
+    },
+    {
+      "id": "74-0-substitution-s-auklend",
+      "anchor": "e-74-0-substitution-s-auklend",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "S. Auklend",
+      "detail": "On: J. Kitolano"
+    },
+    {
+      "id": "82-0-substitution-s-adeniran",
+      "anchor": "e-82-0-substitution-s-adeniran",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "S. Adeniran",
+      "detail": "On: S. Kalajdzic"
+    },
+    {
+      "id": "82-0-substitution-k-p-molgaard-jorgensen",
+      "anchor": "e-82-0-substitution-k-p-molgaard-jorgensen",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lask Linz",
+      "player": "K. P. Molgaard Jorgensen",
+      "detail": "On: M. Bogarde"
+    },
+    {
+      "id": "89-0-yellow_card-j-gundersen",
+      "anchor": "e-89-0-yellow-card-j-gundersen",
+      "minute": 89,
+      "clock": "89'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "J. Gundersen"
+    },
+    {
+      "id": "90-2-substitution-j-hauge",
+      "anchor": "e-90-2-substitution-j-hauge",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "J. Hauge",
+      "detail": "On: I. Maatta"
+    },
+    {
+      "id": "90-2-goal-a-helmersen",
+      "anchor": "e-90-2-goal-a-helmersen",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bodo/Glimt",
+      "player": "A. Helmersen",
+      "assist": "F. Bjorkan",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bodo/Glimt",
+      "team_slug": "bodoglimt",
+      "formation": "4-3-3",
+      "starting_xi": [
+        {
+          "number": 12,
+          "name": "Nikita Haikin",
+          "position": "GK"
+        },
+        {
+          "number": 20,
+          "name": "Fredrik Sjøvold",
+          "position": "DF",
+          "slug": "f-sjovold"
+        },
+        {
+          "number": 4,
+          "name": "Odin Luras Bjørtuft",
+          "position": "DF",
+          "slug": "odin-luras-bjortuft"
+        },
+        {
+          "number": 6,
+          "name": "Jostein Gundersen",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "Fredrik André Bjørkan",
+          "position": "DF",
+          "slug": "fredrik-bjorkan"
+        },
+        {
+          "number": 8,
+          "name": "Sondre Auklend",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Patrick Berg",
+          "position": "MF",
+          "slug": "patrick-berg"
+        },
+        {
+          "number": 19,
+          "name": "Sondre Fet",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "Ole Didrik Blomberg",
+          "position": "FW",
+          "slug": "ole-didrik-blomberg"
+        },
+        {
+          "number": 17,
+          "name": "Ola Brynhildsen",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "Jens Petter Hauge",
+          "position": "FW",
+          "slug": "jens-petter-hauge"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Julian Lund",
+          "position": "GK"
+        },
+        {
+          "number": 45,
+          "name": "Isak Sjong",
+          "position": "GK"
+        },
+        {
+          "number": 25,
+          "name": "Isak Dybvik Määttä",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "Villads Nielsen",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "Haitam Aleesami",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Joshua Kitolano",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "Ulrik Saltnes",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "Magnus Riisnæs",
+          "position": "MF",
+          "slug": "m-riisnaes"
+        },
+        {
+          "number": 22,
+          "name": "Joel Mugisha Mvuka",
+          "position": "MF",
+          "slug": "j-mvuka"
+        },
+        {
+          "number": 9,
+          "name": "Andreas Helmersen",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lask Linz",
+      "team_slug": "lask-linz",
+      "formation": "3-4-3",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Lukas Jungwirth",
+          "position": "GK",
+          "slug": "lukas-jungwirth"
+        },
+        {
+          "number": 4,
+          "name": "Xavier Mbuyamba",
+          "position": "DF"
+        },
+        {
+          "number": 43,
+          "name": "Alemão",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "Miguel Freckleton",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "Kasper Jørgensen",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "Robert Ljubičić",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "Alessandro Schöpf",
+          "position": "MF",
+          "slug": "alessandro-schopf"
+        },
+        {
+          "number": 25,
+          "name": "Yvan Dibango",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Krystof Daněk",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "Samuel Adeniran",
+          "position": "FW"
+        },
+        {
+          "number": 27,
+          "name": "Christoph Lang",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 50,
+          "name": "Fabian Schillinger",
+          "position": "GK"
+        },
+        {
+          "number": 33,
+          "name": "Tobias Schützenauer",
+          "position": "GK"
+        },
+        {
+          "number": 21,
+          "name": "Manoël Verhaeghe",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Daniel Elfadli",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "Melayro Bogarde",
+          "position": "DF"
+        },
+        {
+          "number": 30,
+          "name": "Sascha Horvath",
+          "position": "MF",
+          "slug": "s-horvath"
+        },
+        {
+          "number": 11,
+          "name": "Saša Kalajdžić",
+          "position": "FW",
+          "slug": "sasa-kalajdzic"
+        },
+        {
+          "number": 8,
+          "name": "Moses Usor",
+          "position": "FW"
+        },
+        {
+          "number": 45,
+          "name": "Nael Kane",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 65,
+      "away": 35,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 8,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.12,
+      "away": 0.26,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 729,
+      "away": 386,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 91,
+      "away": 84,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 4,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "Xavier Mbuyamba",
+      "number": 4,
+      "position": "DF",
+      "rating": 8.5,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Patrick Berg",
+      "slug": "patrick-berg",
+      "number": 7,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 85,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Alemão",
+      "number": 43,
+      "position": "DF",
+      "rating": 7.7,
+      "minutes": 85,
+      "captain": true
+    },
+    {
+      "team_side": "home",
+      "name": "Jens Petter Hauge",
+      "slug": "jens-petter-hauge",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.5,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Sondre Auklend",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Miguel Freckleton",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Jostein Gundersen",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Lukas Jungwirth",
+      "slug": "lukas-jungwirth",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Fredrik Sjøvold",
+      "slug": "f-sjovold",
+      "number": 20,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Fredrik André Bjørkan",
+      "slug": "fredrik-bjorkan",
+      "number": 15,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Yvan Dibango",
+      "number": 25,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Nikita Haikin",
+      "number": 12,
+      "position": "GK",
+      "rating": 6.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Odin Luras Bjørtuft",
+      "slug": "odin-luras-bjortuft",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Ole Didrik Blomberg",
+      "slug": "ole-didrik-blomberg",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 85
+    },
+    {
+      "team_side": "home",
+      "name": "Sondre Fet",
+      "number": 19,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 74
+    },
+    {
+      "team_side": "away",
+      "name": "Robert Ljubičić",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 85
+    },
+    {
+      "team_side": "away",
+      "name": "Samuel Adeniran",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Christoph Lang",
+      "number": 27,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Daniel Elfadli",
+      "number": 23,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Sascha Horvath",
+      "slug": "s-horvath",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 24,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Joshua Kitolano",
+      "number": 16,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Ulrik Saltnes",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Kasper Jørgensen",
+      "number": 20,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Alessandro Schöpf",
+      "slug": "alessandro-schopf",
+      "number": 18,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "Moses Usor",
+      "number": 8,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 24,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Ola Brynhildsen",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Andreas Helmersen",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 11,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Krystof Daněk",
+      "number": 9,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 73
+    }
+  ]
+}

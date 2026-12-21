@@ -1,0 +1,964 @@
+{
+  "meta": {
+    "id": "cornerflick:match:estac-troyes-vs-le-havre-ligue-1-2026-11-20",
+    "url": "https://cornerflick.com/football/ligue-1/matches/estac-troyes-vs-le-havre-ligue-1-2026-11-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:47:39+00:00",
+    "last_updated_at": "2026-11-23T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:estac-troyes-vs-le-havre-ligue-1-2026-11-20",
+    "slug": "estac-troyes-vs-le-havre-ligue-1-2026-11-20",
+    "competition": {
+      "slug": "ligue-1",
+      "name": "Ligue 1 - France",
+      "country": "France"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-20T19:45:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Stade de l'Aube",
+      "city": "Troyes"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Jeremie Pignard"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Estac Troyes",
+      "slug": "estac-troyes",
+      "code": "EST",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/estac-troyes"
+    },
+    "away": {
+      "name": "Le Havre",
+      "slug": "le-havre",
+      "code": "LEH",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/le-havre"
+    }
+  },
+  "goals": [
+    {
+      "id": "3-0-goal-josh-maja",
+      "anchor": "e-3-0-goal-josh-maja",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Josh Maja",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-antoine-mille",
+      "anchor": "e-19-0-goal-antoine-mille",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "assist": "Kandet Diawara",
+      "credited_side": "home"
+    },
+    {
+      "id": "69-0-goal-antoine-mille",
+      "anchor": "e-69-0-goal-antoine-mille",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "assist": "Anis Ouzenadji",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-8-penalty-renaud-ripart",
+      "anchor": "e-90-8-penalty-renaud-ripart",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Renaud Ripart",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "3-0-goal-josh-maja",
+      "anchor": "e-3-0-goal-josh-maja",
+      "minute": 3,
+      "clock": "3'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Josh Maja",
+      "credited_side": "away"
+    },
+    {
+      "id": "19-0-goal-antoine-mille",
+      "anchor": "e-19-0-goal-antoine-mille",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "assist": "Kandet Diawara",
+      "credited_side": "home"
+    },
+    {
+      "id": "34-0-yellow_card-josh-maja",
+      "anchor": "e-34-0-yellow-card-josh-maja",
+      "minute": 34,
+      "clock": "34'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Josh Maja"
+    },
+    {
+      "id": "40-0-yellow_card-dermane-karim",
+      "anchor": "e-40-0-yellow-card-dermane-karim",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Dermane Karim"
+    },
+    {
+      "id": "40-0-yellow_card-junior-mwanga",
+      "anchor": "e-40-0-yellow-card-junior-mwanga",
+      "minute": 40,
+      "clock": "40'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Junior Mwanga"
+    },
+    {
+      "id": "45-0-substitution-yvann-titi",
+      "anchor": "e-45-0-substitution-yvann-titi",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Yvann Titi",
+      "detail": "On: Lucas Maronnier"
+    },
+    {
+      "id": "64-0-yellow_card-ismael-boura",
+      "anchor": "e-64-0-yellow-card-ismael-boura",
+      "minute": 64,
+      "clock": "64'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Ismaël Boura"
+    },
+    {
+      "id": "66-0-substitution-rayan-fofana",
+      "anchor": "e-66-0-substitution-rayan-fofana",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Rayan Fofana",
+      "detail": "On: Hakim Dongopandji"
+    },
+    {
+      "id": "66-0-substitution-kaito-mizuta",
+      "anchor": "e-66-0-substitution-kaito-mizuta",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Kaito Mizuta",
+      "detail": "On: Djibril Ouziad"
+    },
+    {
+      "id": "69-0-goal-antoine-mille",
+      "anchor": "e-69-0-goal-antoine-mille",
+      "minute": 69,
+      "clock": "69'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Antoine Mille",
+      "assist": "Anis Ouzenadji",
+      "credited_side": "home"
+    },
+    {
+      "id": "77-0-yellow_card-ahmed-touba",
+      "anchor": "e-77-0-yellow-card-ahmed-touba",
+      "minute": 77,
+      "clock": "77'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Ahmed Touba"
+    },
+    {
+      "id": "78-0-substitution-merwan-ifnaoui",
+      "anchor": "e-78-0-substitution-merwan-ifnaoui",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Merwan Ifnaoui",
+      "detail": "On: Hugo Picard"
+    },
+    {
+      "id": "78-0-substitution-jeremy-le-douaron",
+      "anchor": "e-78-0-substitution-jeremy-le-douaron",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Jérémy Le Douaron",
+      "detail": "On: Renaud Ripart"
+    },
+    {
+      "id": "79-0-substitution-simon-ebonog",
+      "anchor": "e-79-0-substitution-simon-ebonog",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Simon Ebonog",
+      "detail": "On: Ismail Bouneb"
+    },
+    {
+      "id": "87-0-substitution-josh-maja",
+      "anchor": "e-87-0-substitution-josh-maja",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Josh Maja",
+      "detail": "On: Mbwana Ally Samatta"
+    },
+    {
+      "id": "87-0-substitution-vincent-sasso",
+      "anchor": "e-87-0-substitution-vincent-sasso",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Vincent Sasso",
+      "detail": "On: Bocar Wade"
+    },
+    {
+      "id": "87-0-substitution-mouhamed-diop",
+      "anchor": "e-87-0-substitution-mouhamed-diop",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Mouhamed Diop",
+      "detail": "On: Iron Gomis"
+    },
+    {
+      "id": "88-0-var-enzo-koffi",
+      "anchor": "e-88-0-var-enzo-koffi",
+      "minute": 88,
+      "clock": "88'",
+      "type": "var",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Enzo Koffi",
+      "detail": "Card upgrade confirmed"
+    },
+    {
+      "id": "89-0-red_card-enzo-koffi",
+      "anchor": "e-89-0-red-card-enzo-koffi",
+      "minute": 89,
+      "clock": "89'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Le Havre",
+      "player": "Enzo Koffi"
+    },
+    {
+      "id": "90-8-penalty-renaud-ripart",
+      "anchor": "e-90-8-penalty-renaud-ripart",
+      "minute": 90,
+      "extra": 8,
+      "clock": "90+8'",
+      "type": "penalty",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Renaud Ripart",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-substitution-kandet-diawara",
+      "anchor": "e-90-3-substitution-kandet-diawara",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Kandet Diawara",
+      "detail": "On: Timothee Nkada"
+    },
+    {
+      "id": "90-7-var-hugo-picard",
+      "anchor": "e-90-7-var-hugo-picard",
+      "minute": 90,
+      "extra": 7,
+      "clock": "90+7'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Estac Troyes",
+      "player": "Hugo Picard",
+      "detail": "Penalty confirmed"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Estac Troyes",
+      "team_slug": "estac-troyes",
+      "formation": "4-3-3",
+      "coach": "S. Dumont",
+      "starting_xi": [
+        {
+          "number": 40,
+          "name": "H. Konaté",
+          "position": "GK"
+        },
+        {
+          "number": 44,
+          "name": "Y. Titi",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "A. Monfray",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Ouzenadji",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "I. Boura",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "A. Mille",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "D. Karim",
+          "position": "MF",
+          "slug": "d-karim"
+        },
+        {
+          "number": 8,
+          "name": "M. Diop",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "M. Ifnaoui",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "J. Le Douaron",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "K. Diawara",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "L. Maronnier",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "I. Gomis",
+          "position": "MF"
+        },
+        {
+          "number": 33,
+          "name": "P. Beach",
+          "position": "GK",
+          "slug": "patrick-beach"
+        },
+        {
+          "number": 23,
+          "name": "T. Nkada",
+          "position": "FW"
+        },
+        {
+          "number": 26,
+          "name": "A. Phliponeau",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "H. Picard",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "R. Ripart",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "Lassana Simakha",
+          "position": "DF"
+        },
+        {
+          "number": 36,
+          "name": "I. Soukouna",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Le Havre",
+      "team_slug": "le-havre",
+      "formation": "3-4-2-1",
+      "coach": "V. Ismaël",
+      "starting_xi": [
+        {
+          "number": 16,
+          "name": "A. Bodart",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "V. Sasso",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "A. Seko",
+          "position": "DF",
+          "slug": "ayumu-seko"
+        },
+        {
+          "number": 5,
+          "name": "A. Touba",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "E. Koffi Vinette",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "S. Ebonog",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "A. Richardson",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "J. Mwanga",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "R. Fofana",
+          "position": "MF",
+          "slug": "r-fofana"
+        },
+        {
+          "number": 17,
+          "name": "K. Mizuta",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "J. Maja",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 33,
+          "name": "Hakim Dongopandji",
+          "position": "FW"
+        },
+        {
+          "number": 93,
+          "name": "G. Gallon",
+          "position": "GK"
+        },
+        {
+          "number": 12,
+          "name": "E. Jelert",
+          "position": "DF"
+        },
+        {
+          "number": 97,
+          "name": "Lamine N'Diaye",
+          "position": "DF"
+        },
+        {
+          "number": 20,
+          "name": "D. Ouziad",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "M. Samatta",
+          "position": "FW"
+        },
+        {
+          "number": 44,
+          "name": "I. Bouneb",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "G. Zohouri",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 46,
+      "away": 54,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 7,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.98,
+      "away": 0.63,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 7,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 401,
+      "away": 479,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 19,
+      "away": 22,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Mille",
+      "number": 17,
+      "position": "MF",
+      "rating": 8.9,
+      "minutes": 90,
+      "goals": 2
+    },
+    {
+      "team_side": "away",
+      "name": "J. Maja",
+      "number": 9,
+      "position": "FW",
+      "rating": 7.8,
+      "minutes": 87,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Ouzenadji",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Monfray",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "D. Karim",
+      "slug": "d-karim",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "A. Seko",
+      "slug": "ayumu-seko",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Ripart",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "K. Diawara",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 93,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "A. Bodart",
+      "number": 16,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "H. Picard",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "H. Konaté",
+      "number": 40,
+      "position": "GK",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Titi",
+      "number": 44,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "S. Ebonog",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "L. Maronnier",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "R. Fofana",
+      "slug": "r-fofana",
+      "number": 38,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "I. Gomis",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 3
+    },
+    {
+      "team_side": "home",
+      "name": "J. Le Douaron",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "A. Richardson",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Diop",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "M. Ifnaoui",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 78
+    },
+    {
+      "team_side": "away",
+      "name": "M. Samatta",
+      "number": 25,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "V. Sasso",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 87
+    },
+    {
+      "team_side": "away",
+      "name": "Hakim Dongopandji",
+      "rating": 6.2,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "K. Mizuta",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "home",
+      "name": "I. Boura",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Bouneb",
+      "number": 44,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "Bocar Wade",
+      "rating": 6.1,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ouziad",
+      "number": 20,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "A. Touba",
+      "number": 5,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "E. Koffi Vinette",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 89
+    },
+    {
+      "team_side": "away",
+      "name": "J. Mwanga",
+      "number": 6,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "I. Soukouna",
+      "number": 36,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Lassana Simakha",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Phliponeau",
+      "number": 26,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "T. Nkada",
+      "number": 23,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "P. Beach",
+      "slug": "patrick-beach",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Zohouri",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "G. Gallon",
+      "number": 93,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Jelert",
+      "number": 12,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Lamine N'Diaye",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

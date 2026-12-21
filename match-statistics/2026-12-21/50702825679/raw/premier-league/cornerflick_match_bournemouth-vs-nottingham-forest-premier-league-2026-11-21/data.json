@@ -1,0 +1,924 @@
+{
+  "meta": {
+    "id": "cornerflick:match:bournemouth-vs-nottingham-forest-premier-league-2026-11-21",
+    "url": "https://cornerflick.com/football/premier-league/matches/bournemouth-vs-nottingham-forest-premier-league-2026-11-21",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:18:11+00:00",
+    "last_updated_at": "2026-11-24T23:00:02+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:bournemouth-vs-nottingham-forest-premier-league-2026-11-21",
+    "slug": "bournemouth-vs-nottingham-forest-premier-league-2026-11-21",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-21T15:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 0
+    },
+    "venue": {
+      "name": "Vitality Stadium",
+      "city": "Bournemouth"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Adam Herczeg"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Bournemouth",
+      "slug": "bournemouth",
+      "code": "BOU",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/bournemouth"
+    },
+    "away": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 0,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    }
+  },
+  "goals": [
+    {
+      "id": "19-0-goal-francisco-evanilson",
+      "anchor": "e-19-0-goal-francisco-evanilson",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "assist": "James Hill",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-3-goal-justin-kluivert",
+      "anchor": "e-45-3-goal-justin-kluivert",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "assist": "Marcus Tavernier",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "19-0-goal-francisco-evanilson",
+      "anchor": "e-19-0-goal-francisco-evanilson",
+      "minute": 19,
+      "clock": "19'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Francisco Evanilson",
+      "assist": "James Hill",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-yellow_card-liam-delap",
+      "anchor": "e-45-0-yellow-card-liam-delap",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap"
+    },
+    {
+      "id": "45-3-goal-justin-kluivert",
+      "anchor": "e-45-3-goal-justin-kluivert",
+      "minute": 45,
+      "extra": 3,
+      "clock": "45+3'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "assist": "Marcus Tavernier",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-dan-ndoye",
+      "anchor": "e-45-0-substitution-dan-ndoye",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Igor Jesus"
+    },
+    {
+      "id": "45-0-substitution-ryan-yates",
+      "anchor": "e-45-0-substitution-ryan-yates",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Ryan Yates",
+      "detail": "On: Xaver Schlager"
+    },
+    {
+      "id": "57-0-yellow_card-daniel-munoz",
+      "anchor": "e-57-0-yellow-card-daniel-munoz",
+      "minute": 57,
+      "clock": "57'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Daniel Muñoz"
+    },
+    {
+      "id": "69-0-substitution-justin-kluivert",
+      "anchor": "e-69-0-substitution-justin-kluivert",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Justin Kluivert",
+      "detail": "On: Eli Kroupi"
+    },
+    {
+      "id": "69-0-substitution-tyler-adams",
+      "anchor": "e-69-0-substitution-tyler-adams",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Tyler Adams",
+      "detail": "On: Lewis Cook"
+    },
+    {
+      "id": "69-0-substitution-ryan-christie",
+      "anchor": "e-69-0-substitution-ryan-christie",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Ryan Christie",
+      "detail": "On: Alex Scott"
+    },
+    {
+      "id": "72-0-substitution-james-mcatee",
+      "anchor": "e-72-0-substitution-james-mcatee",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "James Mcatee",
+      "detail": "On: Chris Wood"
+    },
+    {
+      "id": "72-0-substitution-neco-williams",
+      "anchor": "e-72-0-substitution-neco-williams",
+      "minute": 72,
+      "clock": "72'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Neco Williams",
+      "detail": "On: Luca Netz"
+    },
+    {
+      "id": "82-0-substitution-daniel-munoz",
+      "anchor": "e-82-0-substitution-daniel-munoz",
+      "minute": 82,
+      "clock": "82'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Daniel Muñoz",
+      "detail": "On: Ola Aina"
+    },
+    {
+      "id": "87-0-substitution-adam-smith",
+      "anchor": "e-87-0-substitution-adam-smith",
+      "minute": 87,
+      "clock": "87'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Adam Smith",
+      "detail": "On: Bafode Diakite"
+    },
+    {
+      "id": "87-0-yellow_card-alex-scott",
+      "anchor": "e-87-0-yellow-card-alex-scott",
+      "minute": 87,
+      "clock": "87'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Alex Scott"
+    },
+    {
+      "id": "90-0-substitution-rayan-vitor-simplicio-rocha",
+      "anchor": "e-90-0-substitution-rayan-vitor-simplicio-rocha",
+      "minute": 90,
+      "clock": "90'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Bournemouth",
+      "player": "Rayan Vitor Simplício Rocha",
+      "detail": "On: Ben Gannon-Doak"
+    },
+    {
+      "id": "90-1-yellow_card-murillo-santiago",
+      "anchor": "e-90-1-yellow-card-murillo-santiago",
+      "minute": 90,
+      "extra": 1,
+      "clock": "90+1'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Nottingham Forest",
+      "player": "Murillo Santiago"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Bournemouth",
+      "team_slug": "bournemouth",
+      "formation": "4-2-3-1",
+      "coach": "M. Rose",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Đ. Petrović",
+          "position": "GK",
+          "slug": "d-petrovic"
+        },
+        {
+          "number": 15,
+          "name": "A. Smith",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "J. Hill",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "António Silva",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "A. Truffert",
+          "position": "DF",
+          "slug": "adrien-truffert"
+        },
+        {
+          "number": 12,
+          "name": "T. Adams",
+          "position": "MF",
+          "slug": "tyler-adams"
+        },
+        {
+          "number": 10,
+          "name": "R. Christie",
+          "position": "MF",
+          "slug": "ryan-christie"
+        },
+        {
+          "number": 37,
+          "name": "Rayan",
+          "position": "MF",
+          "slug": "vinicius-jr"
+        },
+        {
+          "number": 19,
+          "name": "J. Kluivert",
+          "position": "MF",
+          "slug": "justin-kluivert"
+        },
+        {
+          "number": 16,
+          "name": "M. Tavernier",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Evanilson",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "E. Kroupi",
+          "position": "FW"
+        },
+        {
+          "number": 20,
+          "name": "M. Di Gregorio",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "J. Soler",
+          "position": "DF",
+          "slug": "j-soler"
+        },
+        {
+          "number": 18,
+          "name": "B. Diakité",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "L. Cook",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "D. Brooks",
+          "position": "MF",
+          "slug": "d-brooks"
+        },
+        {
+          "number": 8,
+          "name": "A. Scott",
+          "position": "MF",
+          "slug": "alex-scott"
+        },
+        {
+          "number": 11,
+          "name": "B. Doak",
+          "position": "FW",
+          "slug": "ben-gannon-doak"
+        },
+        {
+          "number": 21,
+          "name": "A. Adli",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 31,
+          "name": "N. Milenković",
+          "position": "DF",
+          "slug": "n-milenkovic"
+        },
+        {
+          "number": 5,
+          "name": "Murillo",
+          "position": "DF"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 24,
+          "name": "J. McAtee",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "MF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF",
+          "slug": "morgan-gibbs-white"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 9,
+          "name": "C. Wood",
+          "position": "FW",
+          "slug": "chris-wood"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "DF"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 51,
+      "away": 49,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 19,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.92,
+      "away": 2.15,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 1,
+      "away": 5,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 449,
+      "away": 430,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 13,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "J. Kluivert",
+      "slug": "justin-kluivert",
+      "number": 19,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 69,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "J. Hill",
+      "number": 5,
+      "position": "DF",
+      "rating": 8.1,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Evanilson",
+      "number": 9,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "António Silva",
+      "number": 14,
+      "position": "DF",
+      "rating": 7.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Tavernier",
+      "number": 16,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Smith",
+      "number": 15,
+      "position": "DF",
+      "rating": 7.4,
+      "minutes": 87
+    },
+    {
+      "team_side": "home",
+      "name": "A. Truffert",
+      "slug": "adrien-truffert",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Scott",
+      "slug": "alex-scott",
+      "number": 8,
+      "position": "MF",
+      "rating": 7.1,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "B. Diakité",
+      "number": 18,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 3
+    },
+    {
+      "team_side": "away",
+      "name": "M. Sels",
+      "number": 26,
+      "position": "GK",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Đ. Petrović",
+      "slug": "d-petrovic",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "T. Adams",
+      "slug": "tyler-adams",
+      "number": 12,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "L. Cook",
+      "number": 4,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "N. Milenković",
+      "slug": "n-milenkovic",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rayan",
+      "slug": "vinicius-jr",
+      "number": 37,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Kroupi",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 21
+    },
+    {
+      "team_side": "away",
+      "name": "Igor Jesus",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 44
+    },
+    {
+      "team_side": "home",
+      "name": "R. Christie",
+      "slug": "ryan-christie",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 69
+    },
+    {
+      "team_side": "away",
+      "name": "Jair",
+      "slug": "jair",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "N. Williams",
+      "slug": "n-williams",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "X. Schlager",
+      "slug": "xaver-schlager",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "J. McAtee",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 72
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gibbs-White",
+      "slug": "morgan-gibbs-white",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Netz",
+      "number": 25,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "O. Aina",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 8
+    },
+    {
+      "team_side": "away",
+      "name": "R. Yates",
+      "number": 22,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "C. Wood",
+      "slug": "chris-wood",
+      "number": 9,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 18
+    },
+    {
+      "team_side": "away",
+      "name": "D. Ndoye",
+      "slug": "dan-ndoye",
+      "number": 14,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "Murillo",
+      "number": 5,
+      "position": "DF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "D. Muñoz",
+      "slug": "daniel-munoz",
+      "number": 27,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "L. Delap",
+      "number": 19,
+      "position": "FW",
+      "rating": 5.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Di Gregorio",
+      "number": 20,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "J. Soler",
+      "slug": "j-soler",
+      "number": 6,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "D. Brooks",
+      "slug": "d-brooks",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "B. Doak",
+      "slug": "ben-gannon-doak",
+      "number": 11,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Adli",
+      "number": 21,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kalimuendo",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "I. Sangaré",
+      "slug": "i-sangare",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "O. Diomande",
+      "slug": "o-diomande",
+      "number": 2,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "John",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

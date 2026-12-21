@@ -1,0 +1,920 @@
+{
+  "meta": {
+    "id": "cornerflick:match:fsv-mainz-05-vs-union-berlin-bundesliga-2026-11-28",
+    "url": "https://cornerflick.com/football/bundesliga/matches/fsv-mainz-05-vs-union-berlin-bundesliga-2026-11-28",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:46+00:00",
+    "last_updated_at": "2026-12-01T23:00:08+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:fsv-mainz-05-vs-union-berlin-bundesliga-2026-11-28",
+    "slug": "fsv-mainz-05-vs-union-berlin-bundesliga-2026-11-28",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-28T14:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "MEWA Arena",
+      "city": "Mainz"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Timo Gerach"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "FSV Mainz 05",
+      "slug": "fsv-mainz-05",
+      "code": "FSV",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/fsv-mainz-05"
+    },
+    "away": {
+      "name": "Union Berlin",
+      "slug": "union-berlin",
+      "code": "UNI",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/union-berlin"
+    }
+  },
+  "goals": [
+    {
+      "id": "37-0-goal-janik-haberer",
+      "anchor": "e-37-0-goal-janik-haberer",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "assist": "Kastriot Imeri",
+      "credited_side": "away"
+    },
+    {
+      "id": "85-0-goal-phillip-tietz",
+      "anchor": "e-85-0-goal-phillip-tietz",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Phillip Tietz",
+      "assist": "Nadiem Amiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-anthony-caci",
+      "anchor": "e-90-2-goal-anthony-caci",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci",
+      "assist": "Nadiem Amiri",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "37-0-goal-janik-haberer",
+      "anchor": "e-37-0-goal-janik-haberer",
+      "minute": 37,
+      "clock": "37'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "assist": "Kastriot Imeri",
+      "credited_side": "away"
+    },
+    {
+      "id": "39-0-yellow_card-anthony-caci",
+      "anchor": "e-39-0-yellow-card-anthony-caci",
+      "minute": 39,
+      "clock": "39'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci"
+    },
+    {
+      "id": "45-0-yellow_card-ransford-konigsdorffer",
+      "anchor": "e-45-0-yellow-card-ransford-konigsdorffer",
+      "minute": 45,
+      "clock": "45'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Ransford Königsdörffer"
+    },
+    {
+      "id": "45-2-substitution-kacper-potulski",
+      "anchor": "e-45-2-substitution-kacper-potulski",
+      "minute": 45,
+      "extra": 2,
+      "clock": "45+2'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Kacper Potulski",
+      "detail": "On: Danny da Costa"
+    },
+    {
+      "id": "65-0-yellow_card-frederik-ronnow",
+      "anchor": "e-65-0-yellow-card-frederik-ronnow",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Frederik Rønnow"
+    },
+    {
+      "id": "66-0-substitution-eric-martel",
+      "anchor": "e-66-0-substitution-eric-martel",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Eric Martel",
+      "detail": "On: Phillip Tietz"
+    },
+    {
+      "id": "66-0-substitution-sheraldo-becker",
+      "anchor": "e-66-0-substitution-sheraldo-becker",
+      "minute": 66,
+      "clock": "66'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Sheraldo Becker",
+      "detail": "On: Benedict Hollerbach"
+    },
+    {
+      "id": "76-0-substitution-oliver-burke",
+      "anchor": "e-76-0-substitution-oliver-burke",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Oliver Burke",
+      "detail": "On: Christopher Trimmel"
+    },
+    {
+      "id": "76-0-substitution-kastriot-imeri",
+      "anchor": "e-76-0-substitution-kastriot-imeri",
+      "minute": 76,
+      "clock": "76'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Kastriot Imeri",
+      "detail": "On: Aljoscha Kemlein"
+    },
+    {
+      "id": "79-0-substitution-ransford-konigsdorffer",
+      "anchor": "e-79-0-substitution-ransford-konigsdorffer",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Ransford Königsdörffer",
+      "detail": "On: Lee Jae-Sung"
+    },
+    {
+      "id": "79-0-substitution-silvan-widmer",
+      "anchor": "e-79-0-substitution-silvan-widmer",
+      "minute": 79,
+      "clock": "79'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Silvan Widmer",
+      "detail": "On: Paul Nebel"
+    },
+    {
+      "id": "83-0-substitution-woo-yeong-jeong",
+      "anchor": "e-83-0-substitution-woo-yeong-jeong",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Woo-Yeong Jeong",
+      "detail": "On: Tim Skarke"
+    },
+    {
+      "id": "83-0-substitution-andrej-ilic",
+      "anchor": "e-83-0-substitution-andrej-ilic",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Andrej Ilić",
+      "detail": "On: Mekhi Gray"
+    },
+    {
+      "id": "85-0-goal-phillip-tietz",
+      "anchor": "e-85-0-goal-phillip-tietz",
+      "minute": 85,
+      "clock": "85'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Phillip Tietz",
+      "assist": "Nadiem Amiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-2-goal-anthony-caci",
+      "anchor": "e-90-2-goal-anthony-caci",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "FSV Mainz 05",
+      "player": "Anthony Caci",
+      "assist": "Nadiem Amiri",
+      "credited_side": "home"
+    },
+    {
+      "id": "90-3-substitution-janik-haberer",
+      "anchor": "e-90-3-substitution-janik-haberer",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Union Berlin",
+      "player": "Janik Haberer",
+      "detail": "On: Marin Ljubičić"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "FSV Mainz 05",
+      "team_slug": "fsv-mainz-05",
+      "formation": "3-5-2",
+      "coach": "U. Fischer",
+      "starting_xi": [
+        {
+          "number": 27,
+          "name": "R. Zentner",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "S. Posch",
+          "position": "DF",
+          "slug": "stefan-posch"
+        },
+        {
+          "number": 3,
+          "name": "F. Gruber",
+          "position": "DF",
+          "slug": "f-gruber"
+        },
+        {
+          "number": 48,
+          "name": "K. Potulski",
+          "position": "DF",
+          "slug": "k-potulski"
+        },
+        {
+          "number": 19,
+          "name": "A. Caci",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "E. Martel",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "K. Sano",
+          "position": "MF",
+          "slug": "kaishu-sano"
+        },
+        {
+          "number": 10,
+          "name": "N. Amiri",
+          "position": "MF",
+          "slug": "nadiem-amiri"
+        },
+        {
+          "number": 30,
+          "name": "S. Widmer",
+          "position": "MF",
+          "slug": "silvan-widmer"
+        },
+        {
+          "number": 23,
+          "name": "S. Becker",
+          "position": "FW"
+        },
+        {
+          "number": 11,
+          "name": "R. Königsdörffer",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 9,
+          "name": "P. Tietz",
+          "position": "FW"
+        },
+        {
+          "number": 1,
+          "name": "A. Schwolow",
+          "position": "GK"
+        },
+        {
+          "number": 8,
+          "name": "P. Nebel",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "R. Nakuzola",
+          "position": "DF"
+        },
+        {
+          "number": 15,
+          "name": "L. Maloney",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Lee Jae-Sung",
+          "position": "MF",
+          "slug": "lee-jae-sung"
+        },
+        {
+          "number": 24,
+          "name": "S. Kawasaki",
+          "position": "MF"
+        },
+        {
+          "number": 17,
+          "name": "B. Hollerbach",
+          "position": "FW"
+        },
+        {
+          "number": 21,
+          "name": "D. da Costa",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Union Berlin",
+      "team_slug": "union-berlin",
+      "formation": "4-4-2",
+      "coach": "M. Lustrinelli",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "F. Rønnow",
+          "position": "GK",
+          "slug": "f-ronnow"
+        },
+        {
+          "number": 19,
+          "name": "J. Haberer",
+          "position": "DF"
+        },
+        {
+          "number": 14,
+          "name": "L. Querfeld",
+          "position": "DF"
+        },
+        {
+          "number": 5,
+          "name": "M. Friedrich",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "D. Köhn",
+          "position": "DF"
+        },
+        {
+          "number": 11,
+          "name": "Jeong Woo-Yeong",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "M. Aebischer",
+          "position": "MF",
+          "slug": "michel-aebischer"
+        },
+        {
+          "number": 13,
+          "name": "A. Schäfer",
+          "position": "MF",
+          "slug": "a-schafer"
+        },
+        {
+          "number": 30,
+          "name": "K. Imeri",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "O. Burke",
+          "position": "FW"
+        },
+        {
+          "number": 23,
+          "name": "A. Ilić",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 28,
+          "name": "C. Trimmel",
+          "position": "DF"
+        },
+        {
+          "number": 21,
+          "name": "T. Skarke",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "T. Rothe",
+          "position": "DF"
+        },
+        {
+          "number": 31,
+          "name": "M. Raab",
+          "position": "GK"
+        },
+        {
+          "number": 27,
+          "name": "M. LjubiÄiÄ",
+          "position": "FW"
+        },
+        {
+          "number": 29,
+          "name": "E. Latte Lath",
+          "position": "FW"
+        },
+        {
+          "number": 6,
+          "name": "A. Kemlein",
+          "position": "MF"
+        },
+        {
+          "number": 49,
+          "name": "Linus Guther",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "M. Gray",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 52,
+      "away": 48,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 17,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 1.42,
+      "away": 0.65,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 2,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 3,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 461,
+      "away": 441,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 10,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "N. Amiri",
+      "slug": "nadiem-amiri",
+      "number": 10,
+      "position": "MF",
+      "rating": 8.4,
+      "minutes": 90,
+      "assists": 2
+    },
+    {
+      "team_side": "home",
+      "name": "P. Tietz",
+      "number": 9,
+      "position": "FW",
+      "rating": 8.2,
+      "minutes": 24,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "A. Caci",
+      "number": 19,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "K. Imeri",
+      "number": 30,
+      "position": "MF",
+      "rating": 7.6,
+      "minutes": 76,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "F. Gruber",
+      "slug": "f-gruber",
+      "number": 3,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Haberer",
+      "number": 19,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 93,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "M. Friedrich",
+      "number": 5,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Hollerbach",
+      "number": 17,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 24
+    },
+    {
+      "team_side": "away",
+      "name": "O. Burke",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 76
+    },
+    {
+      "team_side": "home",
+      "name": "K. Potulski",
+      "slug": "k-potulski",
+      "number": 48,
+      "position": "DF",
+      "rating": 6.8,
+      "minutes": 47
+    },
+    {
+      "team_side": "home",
+      "name": "S. Posch",
+      "slug": "stefan-posch",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Jeong Woo-Yeong",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "A. Schäfer",
+      "slug": "a-schafer",
+      "number": 13,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "K. Sano",
+      "slug": "kaishu-sano",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "E. Martel",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "F. Rønnow",
+      "slug": "f-ronnow",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "L. Querfeld",
+      "number": 14,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "R. Königsdörffer",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 79
+    },
+    {
+      "team_side": "home",
+      "name": "D. da Costa",
+      "number": 21,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 43
+    },
+    {
+      "team_side": "away",
+      "name": "D. Köhn",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "C. Trimmel",
+      "number": 28,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "S. Widmer",
+      "slug": "silvan-widmer",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 79
+    },
+    {
+      "team_side": "away",
+      "name": "M. Aebischer",
+      "slug": "michel-aebischer",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Becker",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 66
+    },
+    {
+      "team_side": "away",
+      "name": "T. Skarke",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "A. Kemlein",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 14
+    },
+    {
+      "team_side": "home",
+      "name": "R. Zentner",
+      "number": 27,
+      "position": "GK",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Nebel",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "A. Ilić",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 83
+    },
+    {
+      "team_side": "home",
+      "name": "Lee Jae-Sung",
+      "slug": "lee-jae-sung",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 11
+    },
+    {
+      "team_side": "away",
+      "name": "M. Gray",
+      "number": 32,
+      "position": "FW",
+      "rating": 5.9,
+      "minutes": 7
+    },
+    {
+      "team_side": "home",
+      "name": "A. Schwolow",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "R. Nakuzola",
+      "number": 47,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Maloney",
+      "number": 15,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Kawasaki",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "T. Rothe",
+      "number": 15,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Raab",
+      "number": 31,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. LjubiÄiÄ",
+      "number": 27,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Latte Lath",
+      "number": 29,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Linus Guther",
+      "number": 49,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

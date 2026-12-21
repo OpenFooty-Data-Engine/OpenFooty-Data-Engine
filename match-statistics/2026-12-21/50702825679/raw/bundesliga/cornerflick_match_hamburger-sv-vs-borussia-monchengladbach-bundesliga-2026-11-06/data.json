@@ -1,0 +1,953 @@
+{
+  "meta": {
+    "id": "cornerflick:match:hamburger-sv-vs-borussia-monchengladbach-bundesliga-2026-11-06",
+    "url": "https://cornerflick.com/football/bundesliga/matches/hamburger-sv-vs-borussia-monchengladbach-bundesliga-2026-11-06",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:41+00:00",
+    "last_updated_at": "2026-11-09T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:hamburger-sv-vs-borussia-monchengladbach-bundesliga-2026-11-06",
+    "slug": "hamburger-sv-vs-borussia-monchengladbach-bundesliga-2026-11-06",
+    "competition": {
+      "slug": "bundesliga",
+      "name": "Bundesliga - Germany",
+      "country": "Germany"
+    },
+    "stage": "league",
+    "round": "Regular Season - 9",
+    "matchday": 9,
+    "kickoff_at": "2026-11-06T19:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 3,
+      "away": 1
+    },
+    "venue": {
+      "name": "Volksparkstadion",
+      "city": "Hamburger"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Sven Jablonski"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Hamburger SV",
+      "slug": "hamburger-sv",
+      "code": "HAM",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 3,
+      "url": "https://cornerflick.com/football/teams/hamburger-sv"
+    },
+    "away": {
+      "name": "Borussia Mönchengladbach",
+      "slug": "borussia-monchengladbach",
+      "code": "BOR",
+      "country_code": "DE",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/borussia-monchengladbach"
+    }
+  },
+  "goals": [
+    {
+      "id": "11-0-goal-miro-muheim",
+      "anchor": "e-11-0-goal-miro-muheim",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Miro Muheim",
+      "assist": "Albert Sambi Lokonga",
+      "credited_side": "home"
+    },
+    {
+      "id": "44-0-goal-robin-hack",
+      "anchor": "e-44-0-goal-robin-hack",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Robin Hack",
+      "assist": "Joe Scally",
+      "credited_side": "away"
+    },
+    {
+      "id": "59-0-goal-shafiq-nandja",
+      "anchor": "e-59-0-goal-shafiq-nandja",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Shafiq Nandja",
+      "assist": "Albert Grönbaek",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-goal-albert-gronbaek",
+      "anchor": "e-70-0-goal-albert-gronbaek",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Albert Grönbaek",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "11-0-goal-miro-muheim",
+      "anchor": "e-11-0-goal-miro-muheim",
+      "minute": 11,
+      "clock": "11'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Miro Muheim",
+      "assist": "Albert Sambi Lokonga",
+      "credited_side": "home"
+    },
+    {
+      "id": "38-0-yellow_card-ko-itakura",
+      "anchor": "e-38-0-yellow-card-ko-itakura",
+      "minute": 38,
+      "clock": "38'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Ko Itakura"
+    },
+    {
+      "id": "44-0-goal-robin-hack",
+      "anchor": "e-44-0-goal-robin-hack",
+      "minute": 44,
+      "clock": "44'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Robin Hack",
+      "assist": "Joe Scally",
+      "credited_side": "away"
+    },
+    {
+      "id": "49-0-red_card-ko-itakura",
+      "anchor": "e-49-0-red-card-ko-itakura",
+      "minute": 49,
+      "clock": "49'",
+      "type": "red_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Ko Itakura"
+    },
+    {
+      "id": "56-0-substitution-robin-hack",
+      "anchor": "e-56-0-substitution-robin-hack",
+      "minute": 56,
+      "clock": "56'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Robin Hack",
+      "detail": "On: Kevin Diks"
+    },
+    {
+      "id": "59-0-goal-shafiq-nandja",
+      "anchor": "e-59-0-goal-shafiq-nandja",
+      "minute": 59,
+      "clock": "59'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Shafiq Nandja",
+      "assist": "Albert Grönbaek",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-substitution-martin-adeline",
+      "anchor": "e-63-0-substitution-martin-adeline",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Martin Adeline",
+      "detail": "On: Terem Moffi"
+    },
+    {
+      "id": "63-0-substitution-shafiq-nandja",
+      "anchor": "e-63-0-substitution-shafiq-nandja",
+      "minute": 63,
+      "clock": "63'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Shafiq Nandja",
+      "detail": "On: Alexander Rossing Lelesiit"
+    },
+    {
+      "id": "70-0-goal-albert-gronbaek",
+      "anchor": "e-70-0-goal-albert-gronbaek",
+      "minute": 70,
+      "clock": "70'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Albert Grönbaek",
+      "credited_side": "home"
+    },
+    {
+      "id": "80-0-substitution-albert-gronbaek",
+      "anchor": "e-80-0-substitution-albert-gronbaek",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Albert Grönbaek",
+      "detail": "On: Yussuf Poulsen"
+    },
+    {
+      "id": "80-0-substitution-albert-sambi-lokonga",
+      "anchor": "e-80-0-substitution-albert-sambi-lokonga",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Albert Sambi Lokonga",
+      "detail": "On: Kofi Jeremy Amoako"
+    },
+    {
+      "id": "81-0-substitution-zento-uno",
+      "anchor": "e-81-0-substitution-zento-uno",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Zento Uno",
+      "detail": "On: Jens Castrop"
+    },
+    {
+      "id": "81-0-substitution-shuto-machino",
+      "anchor": "e-81-0-substitution-shuto-machino",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Shuto Machino",
+      "detail": "On: Isac Lidberg"
+    },
+    {
+      "id": "81-0-substitution-lukas-ullrich",
+      "anchor": "e-81-0-substitution-lukas-ullrich",
+      "minute": 81,
+      "clock": "81'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Lukas Ullrich",
+      "detail": "On: Franck Honorat"
+    },
+    {
+      "id": "89-0-substitution-sebastiaan-bornauw",
+      "anchor": "e-89-0-substitution-sebastiaan-bornauw",
+      "minute": 89,
+      "clock": "89'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Sebastiaan Bornauw",
+      "detail": "On: Jason Bissi-Mouelle"
+    },
+    {
+      "id": "90-2-yellow_card-jens-castrop",
+      "anchor": "e-90-2-yellow-card-jens-castrop",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Borussia Mönchengladbach",
+      "player": "Jens Castrop"
+    },
+    {
+      "id": "90-3-yellow_card-warmed-omari",
+      "anchor": "e-90-3-yellow-card-warmed-omari",
+      "minute": 90,
+      "extra": 3,
+      "clock": "90+3'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Hamburger SV",
+      "player": "Warmed Omari"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Hamburger SV",
+      "team_slug": "hamburger-sv",
+      "formation": "3-5-2",
+      "coach": "M. Polzin",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Daniel Heuer Fernandes",
+          "position": "GK"
+        },
+        {
+          "number": 43,
+          "name": "S. Nandja",
+          "position": "DF"
+        },
+        {
+          "number": 33,
+          "name": "S. Bornauw",
+          "position": "DF"
+        },
+        {
+          "number": 17,
+          "name": "W. Omari",
+          "position": "DF"
+        },
+        {
+          "number": 7,
+          "name": "Z. El Ouahdi",
+          "position": "MF",
+          "slug": "zakaria-el-ouahdi"
+        },
+        {
+          "number": 5,
+          "name": "M. Adeline",
+          "position": "MF"
+        },
+        {
+          "number": 6,
+          "name": "A. Sambi Lokonga",
+          "position": "MF"
+        },
+        {
+          "number": 28,
+          "name": "M. Muheim",
+          "position": "MF",
+          "slug": "miro-muheim"
+        },
+        {
+          "number": 3,
+          "name": "D. Møller Wolfe",
+          "position": "MF",
+          "slug": "david-moller-wolfe"
+        },
+        {
+          "number": 27,
+          "name": "P. Daka",
+          "position": "FW",
+          "slug": "p-daka"
+        },
+        {
+          "number": 11,
+          "name": "A. Grønbæk",
+          "position": "FW",
+          "slug": "a-gronbaek"
+        }
+      ],
+      "bench": [
+        {
+          "number": 48,
+          "name": "J. Bissi Mouelle",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "L. Lemke",
+          "position": "DF",
+          "slug": "l-lemke"
+        },
+        {
+          "number": 9,
+          "name": "T. Moffi",
+          "position": "FW",
+          "slug": "t-moffi"
+        },
+        {
+          "number": 15,
+          "name": "Y. Poulsen",
+          "position": "FW"
+        },
+        {
+          "number": 22,
+          "name": "Kofi Jeremy Amoako",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "Alexander Røssing-Lelesiit",
+          "position": "FW"
+        },
+        {
+          "number": 19,
+          "name": "Otto Emerson Stange",
+          "position": "FW",
+          "slug": "otto-emerson-stange"
+        },
+        {
+          "number": 12,
+          "name": "S. Tangvik",
+          "position": "GK",
+          "slug": "sander-tangvik"
+        },
+        {
+          "number": 23,
+          "name": "J. Torunarigha",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Borussia Mönchengladbach",
+      "team_slug": "borussia-monchengladbach",
+      "formation": "3-4-2-1",
+      "coach": "A. Blessin",
+      "starting_xi": [
+        {
+          "number": 33,
+          "name": "D. Batz",
+          "position": "GK"
+        },
+        {
+          "number": 16,
+          "name": "P. Sander",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "K. Itakura",
+          "position": "DF",
+          "slug": "ko-itakura"
+        },
+        {
+          "number": 2,
+          "name": "F. Chiarodia",
+          "position": "DF",
+          "slug": "f-chiarodia"
+        },
+        {
+          "number": 29,
+          "name": "J. Scally",
+          "position": "MF",
+          "slug": "joe-scally"
+        },
+        {
+          "number": 47,
+          "name": "Z. Uno",
+          "position": "MF"
+        },
+        {
+          "number": 10,
+          "name": "F. Neuhaus",
+          "position": "MF"
+        },
+        {
+          "number": 26,
+          "name": "L. Ullrich",
+          "position": "MF"
+        },
+        {
+          "number": 25,
+          "name": "R. Hack",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "W. Mohya",
+          "position": "MF"
+        },
+        {
+          "number": 18,
+          "name": "S. Machino",
+          "position": "FW",
+          "slug": "s-machino"
+        }
+      ],
+      "bench": [
+        {
+          "number": 17,
+          "name": "J. Castrop",
+          "position": "MF",
+          "slug": "j-castrop"
+        },
+        {
+          "number": 4,
+          "name": "K. Diks",
+          "position": "DF",
+          "slug": "k-diks"
+        },
+        {
+          "number": 20,
+          "name": "D. Herold",
+          "position": "DF"
+        },
+        {
+          "number": 9,
+          "name": "F. Honorat",
+          "position": "MF"
+        },
+        {
+          "number": 22,
+          "name": "Y. Konoplya",
+          "position": "DF",
+          "slug": "y-konoplya"
+        },
+        {
+          "number": 3,
+          "name": "I. Lidberg",
+          "position": "FW"
+        },
+        {
+          "number": 34,
+          "name": "M. Nguefack",
+          "position": "MF"
+        },
+        {
+          "number": 23,
+          "name": "J. Olschowsky",
+          "position": "GK"
+        },
+        {
+          "number": 7,
+          "name": "K. Stöger",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 62,
+      "away": 38,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 19,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 9,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.36,
+      "away": 2.47,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 4,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 553,
+      "away": 335,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 16,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "A. Grønbæk",
+      "slug": "a-gronbaek",
+      "number": 11,
+      "position": "FW",
+      "rating": 9,
+      "minutes": 80,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "M. Muheim",
+      "slug": "miro-muheim",
+      "number": 28,
+      "position": "MF",
+      "rating": 7.9,
+      "minutes": 90,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "R. Hack",
+      "number": 25,
+      "position": "MF",
+      "rating": 7.5,
+      "minutes": 56,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Daniel Heuer Fernandes",
+      "number": 1,
+      "position": "GK",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "A. Sambi Lokonga",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 80,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Alexander Røssing-Lelesiit",
+      "number": 38,
+      "position": "FW",
+      "rating": 7,
+      "minutes": 27
+    },
+    {
+      "team_side": "home",
+      "name": "S. Nandja",
+      "number": 43,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 63,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Z. El Ouahdi",
+      "slug": "zakaria-el-ouahdi",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "S. Bornauw",
+      "number": 33,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 89
+    },
+    {
+      "team_side": "home",
+      "name": "D. Møller Wolfe",
+      "slug": "david-moller-wolfe",
+      "number": 3,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "I. Lidberg",
+      "number": 3,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "J. Scally",
+      "slug": "joe-scally",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Y. Poulsen",
+      "number": 15,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 10
+    },
+    {
+      "team_side": "home",
+      "name": "T. Moffi",
+      "slug": "t-moffi",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 27
+    },
+    {
+      "team_side": "away",
+      "name": "D. Batz",
+      "number": 33,
+      "position": "GK",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "W. Omari",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Neuhaus",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Adeline",
+      "number": 5,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 63
+    },
+    {
+      "team_side": "home",
+      "name": "J. Bissi Mouelle",
+      "number": 48,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Kofi Jeremy Amoako",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 10
+    },
+    {
+      "team_side": "away",
+      "name": "S. Machino",
+      "slug": "s-machino",
+      "number": 18,
+      "position": "FW",
+      "rating": 6.4,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "P. Sander",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "W. Mohya",
+      "number": 36,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "F. Chiarodia",
+      "slug": "f-chiarodia",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "P. Daka",
+      "slug": "p-daka",
+      "number": 27,
+      "position": "FW",
+      "rating": 6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Diks",
+      "slug": "k-diks",
+      "number": 4,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 34
+    },
+    {
+      "team_side": "away",
+      "name": "L. Ullrich",
+      "number": 26,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "F. Honorat",
+      "number": 9,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "Z. Uno",
+      "number": 47,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 81
+    },
+    {
+      "team_side": "away",
+      "name": "J. Castrop",
+      "slug": "j-castrop",
+      "number": 17,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 9
+    },
+    {
+      "team_side": "away",
+      "name": "K. Itakura",
+      "slug": "ko-itakura",
+      "number": 6,
+      "position": "DF",
+      "rating": 4.9,
+      "minutes": 49
+    },
+    {
+      "team_side": "home",
+      "name": "J. Torunarigha",
+      "number": 23,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "S. Tangvik",
+      "slug": "sander-tangvik",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Otto Emerson Stange",
+      "slug": "otto-emerson-stange",
+      "number": 19,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lemke",
+      "slug": "l-lemke",
+      "number": 37,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Herold",
+      "number": 20,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "Y. Konoplya",
+      "slug": "y-konoplya",
+      "number": 22,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "M. Nguefack",
+      "number": 34,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "J. Olschowsky",
+      "number": 23,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "K. Stöger",
+      "number": 7,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

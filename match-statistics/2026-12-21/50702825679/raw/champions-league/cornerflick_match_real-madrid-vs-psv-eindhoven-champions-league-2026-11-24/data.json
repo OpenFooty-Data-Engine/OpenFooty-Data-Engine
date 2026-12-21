@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "id": "cornerflick:match:real-madrid-vs-psv-eindhoven-champions-league-2026-11-24",
+    "url": "https://cornerflick.com/football/champions-league/matches/real-madrid-vs-psv-eindhoven-champions-league-2026-11-24",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:17:16+00:00",
+    "last_updated_at": "2026-11-27T23:00:14+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:real-madrid-vs-psv-eindhoven-champions-league-2026-11-24",
+    "slug": "real-madrid-vs-psv-eindhoven-champions-league-2026-11-24",
+    "competition": {
+      "slug": "champions-league",
+      "name": "UEFA Champions League",
+      "country": "International"
+    },
+    "stage": "league",
+    "round": "League Stage - 5",
+    "matchday": 5,
+    "kickoff_at": "2026-11-24T20:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 5,
+      "away": 1
+    },
+    "venue": {
+      "name": "Santiago Bernabéu Stadium",
+      "city": "Madrid"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Espen Eskas"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Real Madrid",
+      "slug": "real-madrid",
+      "code": "REA",
+      "country_code": "ES",
+      "is_club": true,
+      "colors": {
+        "primary": "#ffffff",
+        "secondary": "#18484b",
+        "goalkeeper": {
+          "primary": "#eb637f",
+          "secondary": "#ffffff"
+        },
+        "source": "kit"
+      },
+      "score": 5,
+      "url": "https://cornerflick.com/football/teams/real-madrid"
+    },
+    "away": {
+      "name": "PSV Eindhoven",
+      "slug": "psv-eindhoven",
+      "code": "PSV",
+      "country_code": "NL",
+      "is_club": true,
+      "colors": {
+        "primary": "#284881",
+        "secondary": "#ffffff",
+        "goalkeeper": {
+          "primary": "#8fdda9",
+          "secondary": "#000000"
+        },
+        "source": "kit"
+      },
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/psv-eindhoven"
+    }
+  },
+  "goals": [
+    {
+      "id": "32-0-penalty-i-perisic",
+      "anchor": "e-32-0-penalty-i-perisic",
+      "minute": 32,
+      "clock": "32'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "I. Perisic",
+      "credited_side": "away"
+    },
+    {
+      "id": "50-0-goal-f-valverde",
+      "anchor": "e-50-0-goal-f-valverde",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "F. Valverde",
+      "assist": "A. Guler",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-j-bellingham",
+      "anchor": "e-60-0-goal-j-bellingham",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "J. Bellingham",
+      "assist": "K. Mbappe",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-k-mbappe",
+      "anchor": "e-64-0-goal-k-mbappe",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "A. Guler",
+      "credited_side": "home"
+    },
+    {
+      "id": "84-0-goal-k-mbappe",
+      "anchor": "e-84-0-goal-k-mbappe",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "B. Diaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-vinicius-junior",
+      "anchor": "e-87-0-goal-vinicius-junior",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Vinicius Junior",
+      "assist": "J. Bellingham",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "30-0-yellow_card-a-tchouameni",
+      "anchor": "e-30-0-yellow-card-a-tchouameni",
+      "minute": 30,
+      "clock": "30'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Tchouameni"
+    },
+    {
+      "id": "32-0-penalty-i-perisic",
+      "anchor": "e-32-0-penalty-i-perisic",
+      "minute": 32,
+      "clock": "32'",
+      "type": "penalty",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "I. Perisic",
+      "credited_side": "away"
+    },
+    {
+      "id": "42-0-yellow_card-f-kostic",
+      "anchor": "e-42-0-yellow-card-f-kostic",
+      "minute": 42,
+      "clock": "42'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "F. Kostic"
+    },
+    {
+      "id": "44-0-yellow_card-a-rudiger",
+      "anchor": "e-44-0-yellow-card-a-rudiger",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Rudiger"
+    },
+    {
+      "id": "46-0-substitution-eder-militao",
+      "anchor": "e-46-0-substitution-eder-militao",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Eder Militao",
+      "detail": "On: D. Huijsen"
+    },
+    {
+      "id": "46-0-substitution-i-perisic",
+      "anchor": "e-46-0-substitution-i-perisic",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "I. Perisic",
+      "detail": "On: E. Bajraktarevic"
+    },
+    {
+      "id": "46-0-substitution-a-tchouameni",
+      "anchor": "e-46-0-substitution-a-tchouameni",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Tchouameni",
+      "detail": "On: J. Bellingham"
+    },
+    {
+      "id": "46-0-substitution-a-rudiger",
+      "anchor": "e-46-0-substitution-a-rudiger",
+      "minute": 46,
+      "clock": "46'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Rudiger",
+      "detail": "On: I. Konate"
+    },
+    {
+      "id": "50-0-goal-f-valverde",
+      "anchor": "e-50-0-goal-f-valverde",
+      "minute": 50,
+      "clock": "50'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "F. Valverde",
+      "assist": "A. Guler",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-j-bellingham",
+      "anchor": "e-60-0-goal-j-bellingham",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "J. Bellingham",
+      "assist": "K. Mbappe",
+      "credited_side": "home"
+    },
+    {
+      "id": "64-0-goal-k-mbappe",
+      "anchor": "e-64-0-goal-k-mbappe",
+      "minute": 64,
+      "clock": "64'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "A. Guler",
+      "credited_side": "home"
+    },
+    {
+      "id": "70-0-substitution-p-wanner",
+      "anchor": "e-70-0-substitution-p-wanner",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "P. Wanner",
+      "detail": "On: N. Fernandez"
+    },
+    {
+      "id": "70-0-substitution-a-guler",
+      "anchor": "e-70-0-substitution-a-guler",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "A. Guler",
+      "detail": "On: E. Camavinga"
+    },
+    {
+      "id": "70-0-substitution-f-kostic",
+      "anchor": "e-70-0-substitution-f-kostic",
+      "minute": 70,
+      "clock": "70'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "F. Kostic",
+      "detail": "On: Y. Gasiorowski"
+    },
+    {
+      "id": "78-0-substitution-k-sano",
+      "anchor": "e-78-0-substitution-k-sano",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "K. Sano",
+      "detail": "On: R. Flamingo"
+    },
+    {
+      "id": "80-0-substitution-y-diomande",
+      "anchor": "e-80-0-substitution-y-diomande",
+      "minute": 80,
+      "clock": "80'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Y. Diomande",
+      "detail": "On: B. Diaz"
+    },
+    {
+      "id": "81-0-yellow_card-e-camavinga",
+      "anchor": "e-81-0-yellow-card-e-camavinga",
+      "minute": 81,
+      "clock": "81'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "E. Camavinga"
+    },
+    {
+      "id": "83-0-substitution-r-van-bommel",
+      "anchor": "e-83-0-substitution-r-van-bommel",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "PSV Eindhoven",
+      "player": "R. van Bommel",
+      "detail": "On: A. Santos"
+    },
+    {
+      "id": "84-0-goal-k-mbappe",
+      "anchor": "e-84-0-goal-k-mbappe",
+      "minute": 84,
+      "clock": "84'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "K. Mbappe",
+      "assist": "B. Diaz",
+      "credited_side": "home"
+    },
+    {
+      "id": "87-0-goal-vinicius-junior",
+      "anchor": "e-87-0-goal-vinicius-junior",
+      "minute": 87,
+      "clock": "87'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Real Madrid",
+      "player": "Vinicius Junior",
+      "assist": "J. Bellingham",
+      "credited_side": "home"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Real Madrid",
+      "team_slug": "real-madrid",
+      "formation": "4-3-3",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "Thibaut Courtois",
+          "position": "GK",
+          "slug": "thibaut-courtois"
+        },
+        {
+          "number": 8,
+          "name": "Federico Valverde",
+          "position": "DF",
+          "slug": "federico-valverde"
+        },
+        {
+          "number": 3,
+          "name": "Éder Militão",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "Antonio Rüdiger",
+          "position": "DF",
+          "slug": "antonio-rudiger"
+        },
+        {
+          "number": 17,
+          "name": "Marc Cucurella",
+          "position": "DF",
+          "slug": "marc-cucurella"
+        },
+        {
+          "number": 20,
+          "name": "Bernardo Silva",
+          "position": "MF",
+          "slug": "bernardo-silva"
+        },
+        {
+          "number": 14,
+          "name": "Aurélien Tchouaméni",
+          "position": "MF",
+          "slug": "aurelien-tchouameni"
+        },
+        {
+          "number": 15,
+          "name": "Arda Güler",
+          "position": "MF",
+          "slug": "a-guler"
+        },
+        {
+          "number": 25,
+          "name": "Yan Diomande",
+          "position": "FW",
+          "slug": "y-diomande"
+        },
+        {
+          "number": 10,
+          "name": "Kylian Mbappé",
+          "position": "FW",
+          "slug": "kylian-mbappe"
+        },
+        {
+          "number": 7,
+          "name": "Vinícius Júnior",
+          "position": "FW",
+          "slug": "vinicius-junior"
+        }
+      ],
+      "bench": [
+        {
+          "number": 13,
+          "name": "Andriy Lunin",
+          "position": "GK"
+        },
+        {
+          "number": 26,
+          "name": "Sergio Mestre",
+          "position": "GK"
+        },
+        {
+          "number": 4,
+          "name": "Dean Huijsen",
+          "position": "DF",
+          "slug": "dean-huijsen"
+        },
+        {
+          "number": 12,
+          "name": "Trent Alexander-Arnold",
+          "position": "DF",
+          "slug": "trent-alexander-arnold"
+        },
+        {
+          "number": 16,
+          "name": "Ibrahima Konaté",
+          "position": "DF",
+          "slug": "ibrahima-konate"
+        },
+        {
+          "number": 18,
+          "name": "Álvaro Carreras",
+          "position": "DF"
+        },
+        {
+          "number": 24,
+          "name": "Denzel Dumfries",
+          "position": "DF",
+          "slug": "denzel-dumfries"
+        },
+        {
+          "number": 5,
+          "name": "Jude Bellingham",
+          "position": "MF",
+          "slug": "jude-bellingham"
+        },
+        {
+          "number": 6,
+          "name": "Eduardo Camavinga",
+          "position": "MF",
+          "slug": "eduardo-camavinga"
+        },
+        {
+          "number": 21,
+          "name": "Brahim Díaz",
+          "position": "MF",
+          "slug": "brahim-diaz"
+        },
+        {
+          "number": 27,
+          "name": "Thiago Pitarch",
+          "position": "MF",
+          "slug": "thiago-pitarch"
+        },
+        {
+          "number": 19,
+          "name": "Carlos Espí",
+          "position": "FW"
+        }
+      ]
+    },
+    "away": {
+      "team": "PSV Eindhoven",
+      "team_slug": "psv-eindhoven",
+      "formation": "4-2-3-1",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "Matěj Kovář",
+          "position": "GK",
+          "slug": "m-kovar"
+        },
+        {
+          "number": 8,
+          "name": "Sergiño Dest",
+          "position": "DF",
+          "slug": "sergino-dest"
+        },
+        {
+          "number": 2,
+          "name": "Lutsharel Geertruida",
+          "position": "DF",
+          "slug": "l-geertruida"
+        },
+        {
+          "number": 4,
+          "name": "Armando Obispo",
+          "position": "DF",
+          "slug": "armando-obispo"
+        },
+        {
+          "number": 18,
+          "name": "Filip Kostić",
+          "position": "DF",
+          "slug": "f-kostic"
+        },
+        {
+          "number": 10,
+          "name": "Paul Wanner",
+          "position": "MF",
+          "slug": "paul-wanner"
+        },
+        {
+          "number": 24,
+          "name": "Kodai Sano",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "Ivan Perišić",
+          "position": "MF",
+          "slug": "ivan-perisic"
+        },
+        {
+          "number": 21,
+          "name": "Sven Mijnans",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "Ruben van Bommel",
+          "position": "MF",
+          "slug": "ruben-van-bommel"
+        },
+        {
+          "number": 20,
+          "name": "Guus Til",
+          "position": "FW",
+          "slug": "guus-til"
+        }
+      ],
+      "bench": [
+        {
+          "number": 1,
+          "name": "Nick Olij",
+          "position": "GK"
+        },
+        {
+          "number": 51,
+          "name": "Tijn Smolenaars",
+          "position": "GK"
+        },
+        {
+          "number": 3,
+          "name": "Yarek Gasiorowski",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "Ryan Flamingo",
+          "position": "DF"
+        },
+        {
+          "number": 25,
+          "name": "Kiliann Sildillia",
+          "position": "DF"
+        },
+        {
+          "number": 19,
+          "name": "Esmir Bajraktarević",
+          "position": "FW",
+          "slug": "esmir-bajraktarevic"
+        },
+        {
+          "number": 27,
+          "name": "Dennis Man",
+          "position": "FW",
+          "slug": "d-man"
+        },
+        {
+          "number": 31,
+          "name": "Noah Fernandez",
+          "position": "MF"
+        },
+        {
+          "number": 35,
+          "name": "Ayoni Santos",
+          "position": "MF"
+        },
+        {
+          "number": 9,
+          "name": "Ricardo Pepi",
+          "position": "FW",
+          "slug": "ricardo-pepi"
+        },
+        {
+          "number": 29,
+          "name": "Sam Lammers",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 60,
+      "away": 40,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 20,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 7,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.97,
+      "away": 1.75,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 4,
+      "away": 0,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 0,
+      "away": 4,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 541,
+      "away": 352,
+      "unit": "count"
+    },
+    {
+      "label": "Pass Accuracy",
+      "home": 89,
+      "away": 81,
+      "unit": "percent"
+    },
+    {
+      "label": "Fouls",
+      "home": 6,
+      "away": 10,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "Federico Valverde",
+      "slug": "federico-valverde",
+      "number": 8,
+      "position": "DF",
+      "rating": 9.2,
+      "minutes": 82,
+      "goals": 1,
+      "captain": true
+    },
+    {
+      "team_side": "home",
+      "name": "Jude Bellingham",
+      "slug": "jude-bellingham",
+      "number": 5,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 37,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Yan Diomande",
+      "slug": "y-diomande",
+      "number": 25,
+      "position": "FW",
+      "rating": 8,
+      "minutes": 80
+    },
+    {
+      "team_side": "home",
+      "name": "Kylian Mbappé",
+      "slug": "kylian-mbappe",
+      "number": 10,
+      "position": "FW",
+      "rating": 7.9,
+      "minutes": 82,
+      "goals": 1,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Arda Güler",
+      "slug": "a-guler",
+      "number": 15,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 70,
+      "assists": 2
+    },
+    {
+      "team_side": "away",
+      "name": "Ivan Perišić",
+      "slug": "ivan-perisic",
+      "number": 5,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 45,
+      "goals": 1,
+      "captain": true
+    },
+    {
+      "team_side": "away",
+      "name": "Sven Mijnans",
+      "number": 21,
+      "position": "FW",
+      "rating": 7.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Éder Militão",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 45
+    },
+    {
+      "team_side": "home",
+      "name": "Marc Cucurella",
+      "slug": "marc-cucurella",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Bernardo Silva",
+      "slug": "bernardo-silva",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Dean Huijsen",
+      "slug": "dean-huijsen",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 37,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Ibrahima Konaté",
+      "slug": "ibrahima-konate",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 37,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Paul Wanner",
+      "slug": "paul-wanner",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.9,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Yarek Gasiorowski",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Guus Til",
+      "slug": "guus-til",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Esmir Bajraktarević",
+      "slug": "esmir-bajraktarevic",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 37,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Noah Fernandez",
+      "number": 31,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "Antonio Rüdiger",
+      "slug": "antonio-rudiger",
+      "number": 22,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 45
+    },
+    {
+      "team_side": "home",
+      "name": "Aurélien Tchouaméni",
+      "slug": "aurelien-tchouameni",
+      "number": 14,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 45
+    },
+    {
+      "team_side": "home",
+      "name": "Eduardo Camavinga",
+      "slug": "eduardo-camavinga",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "Matěj Kovář",
+      "slug": "m-kovar",
+      "number": 32,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Lutsharel Geertruida",
+      "slug": "l-geertruida",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Thibaut Courtois",
+      "slug": "thibaut-courtois",
+      "number": 1,
+      "position": "GK",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "home",
+      "name": "Vinícius Júnior",
+      "slug": "vinicius-junior",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Sergiño Dest",
+      "slug": "sergino-dest",
+      "number": 8,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Armando Obispo",
+      "slug": "armando-obispo",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Filip Kostić",
+      "slug": "f-kostic",
+      "number": 18,
+      "position": "DF",
+      "rating": 6,
+      "minutes": 70
+    },
+    {
+      "team_side": "away",
+      "name": "Ruben van Bommel",
+      "slug": "ruben-van-bommel",
+      "number": 7,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 82
+    },
+    {
+      "team_side": "away",
+      "name": "Kodai Sano",
+      "number": 24,
+      "position": "MF",
+      "rating": 5.6,
+      "minutes": 78
+    }
+  ]
+}

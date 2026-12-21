@@ -1,0 +1,999 @@
+{
+  "meta": {
+    "id": "cornerflick:match:napoli-vs-lazio-serie-a-2026-11-08",
+    "url": "https://cornerflick.com/football/serie-a/matches/napoli-vs-lazio-serie-a-2026-11-08",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:22:59+00:00",
+    "last_updated_at": "2026-11-11T23:00:06+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:napoli-vs-lazio-serie-a-2026-11-08",
+    "slug": "napoli-vs-lazio-serie-a-2026-11-08",
+    "competition": {
+      "slug": "serie-a",
+      "name": "Serie A - Italy",
+      "country": "Italy"
+    },
+    "stage": "league",
+    "round": "Regular Season - 11",
+    "matchday": 11,
+    "kickoff_at": "2026-11-08T11:30:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 1,
+      "away": 1
+    },
+    "venue": {
+      "name": "Maradona Stadium",
+      "city": "Naples"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Luca J. Pairetto"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Napoli",
+      "slug": "napoli",
+      "code": "NAP",
+      "country_code": "IT",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/napoli"
+    },
+    "away": {
+      "name": "Lazio",
+      "slug": "lazio",
+      "code": "LAZ",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/lazio"
+    }
+  },
+  "goals": [
+    {
+      "id": "28-0-goal-davide-frattesi",
+      "anchor": "e-28-0-goal-davide-frattesi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "assist": "Tijjani Noslin",
+      "credited_side": "away"
+    },
+    {
+      "id": "48-0-own_goal-alfonso-pedraza",
+      "anchor": "e-48-0-own-goal-alfonso-pedraza",
+      "minute": 48,
+      "clock": "48'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Alfonso Pedraza",
+      "credited_side": "home"
+    }
+  ],
+  "events": [
+    {
+      "id": "28-0-goal-davide-frattesi",
+      "anchor": "e-28-0-goal-davide-frattesi",
+      "minute": 28,
+      "clock": "28'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "assist": "Tijjani Noslin",
+      "credited_side": "away"
+    },
+    {
+      "id": "33-0-substitution-josip-sutalo",
+      "anchor": "e-33-0-substitution-josip-sutalo",
+      "minute": 33,
+      "clock": "33'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Josip Šutalo",
+      "detail": "On: Diogo Leite"
+    },
+    {
+      "id": "44-0-yellow_card-noa-lang",
+      "anchor": "e-44-0-yellow-card-noa-lang",
+      "minute": 44,
+      "clock": "44'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Noa Lang"
+    },
+    {
+      "id": "45-0-substitution-nuno-tavares",
+      "anchor": "e-45-0-substitution-nuno-tavares",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Nuno Tavares",
+      "detail": "On: Alfonso Pedraza"
+    },
+    {
+      "id": "48-0-own_goal-alfonso-pedraza",
+      "anchor": "e-48-0-own-goal-alfonso-pedraza",
+      "minute": 48,
+      "clock": "48'",
+      "type": "own_goal",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Alfonso Pedraza",
+      "credited_side": "home"
+    },
+    {
+      "id": "61-0-substitution-andrea-pinamonti",
+      "anchor": "e-61-0-substitution-andrea-pinamonti",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Andrea Pinamonti",
+      "detail": "On: Fisayo Dele-Bashiru"
+    },
+    {
+      "id": "61-0-substitution-romano-floriani-mussolini",
+      "anchor": "e-61-0-substitution-romano-floriani-mussolini",
+      "minute": 61,
+      "clock": "61'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Romano Floriani Mussolini",
+      "detail": "On: Manuel Lazzari"
+    },
+    {
+      "id": "65-0-yellow_card-billy-gilmour",
+      "anchor": "e-65-0-yellow-card-billy-gilmour",
+      "minute": 65,
+      "clock": "65'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Billy Gilmour"
+    },
+    {
+      "id": "66-0-yellow_card-antonio-vergara",
+      "anchor": "e-66-0-yellow-card-antonio-vergara",
+      "minute": 66,
+      "clock": "66'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Antonio Vergara"
+    },
+    {
+      "id": "69-0-substitution-billy-gilmour",
+      "anchor": "e-69-0-substitution-billy-gilmour",
+      "minute": 69,
+      "clock": "69'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Billy Gilmour",
+      "detail": "On: Frank Anguissa"
+    },
+    {
+      "id": "74-0-substitution-antonio-vergara",
+      "anchor": "e-74-0-substitution-antonio-vergara",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Antonio Vergara",
+      "detail": "On: Matteo Politano"
+    },
+    {
+      "id": "74-0-substitution-rasmus-hojlund",
+      "anchor": "e-74-0-substitution-rasmus-hojlund",
+      "minute": 74,
+      "clock": "74'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Rasmus Hojlund",
+      "detail": "On: Lorenzo Lucca"
+    },
+    {
+      "id": "78-0-yellow_card-alfonso-pedraza",
+      "anchor": "e-78-0-yellow-card-alfonso-pedraza",
+      "minute": 78,
+      "clock": "78'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Alfonso Pedraza"
+    },
+    {
+      "id": "78-0-substitution-davide-frattesi",
+      "anchor": "e-78-0-substitution-davide-frattesi",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Lazio",
+      "player": "Davide Frattesi",
+      "detail": "On: Matteo Cancellieri"
+    },
+    {
+      "id": "83-0-substitution-kevin-de-bruyne",
+      "anchor": "e-83-0-substitution-kevin-de-bruyne",
+      "minute": 83,
+      "clock": "83'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Napoli",
+      "player": "Kevin De Bruyne",
+      "detail": "On: Giovane Santana Do Nascimento"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Napoli",
+      "team_slug": "napoli",
+      "formation": "3-5-2",
+      "coach": "M. Allegri",
+      "starting_xi": [
+        {
+          "number": 32,
+          "name": "V. Milinković-Savić",
+          "position": "GK",
+          "slug": "v-milinkovic-savic"
+        },
+        {
+          "number": 31,
+          "name": "S. Beukema",
+          "position": "DF"
+        },
+        {
+          "number": 13,
+          "name": "Amir Rrahmani",
+          "position": "DF"
+        },
+        {
+          "number": 16,
+          "name": "Rafa Marín",
+          "position": "DF"
+        },
+        {
+          "number": 26,
+          "name": "A. Vergara",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "K. De Bruyne",
+          "position": "MF",
+          "slug": "kevin-de-bruyne"
+        },
+        {
+          "number": 6,
+          "name": "B. Gilmour",
+          "position": "MF",
+          "slug": "billy-gilmour"
+        },
+        {
+          "number": 8,
+          "name": "S. McTominay",
+          "position": "MF",
+          "slug": "scott-mctominay"
+        },
+        {
+          "number": 17,
+          "name": "M. Olivera",
+          "position": "MF",
+          "slug": "mathias-olivera"
+        },
+        {
+          "number": 19,
+          "name": "R. Højlund",
+          "position": "FW",
+          "slug": "r-hojlund"
+        },
+        {
+          "number": 70,
+          "name": "N. Lang",
+          "position": "FW",
+          "slug": "noa-lang"
+        }
+      ],
+      "bench": [
+        {
+          "number": 21,
+          "name": "M. Politano",
+          "position": "FW",
+          "slug": "m-politano"
+        },
+        {
+          "number": 1,
+          "name": "A. Meret",
+          "position": "GK",
+          "slug": "a-meret"
+        },
+        {
+          "number": 39,
+          "name": "Nikita Melnyk",
+          "position": "MF"
+        },
+        {
+          "number": 20,
+          "name": "L. Lucca",
+          "position": "FW"
+        },
+        {
+          "number": 40,
+          "name": "Claudio Lieto",
+          "position": "DF"
+        },
+        {
+          "number": 23,
+          "name": "Giovane",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "N. Contini",
+          "position": "GK"
+        },
+        {
+          "number": 99,
+          "name": "A. Zambo Anguissa",
+          "position": "MF"
+        },
+        {
+          "number": 36,
+          "name": "Milton Agustín Pereyra",
+          "position": "FW"
+        },
+        {
+          "number": 18,
+          "name": "F. Barido",
+          "position": "MF"
+        },
+        {
+          "number": 38,
+          "name": "A. Chiummariello",
+          "position": "MF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Lazio",
+      "team_slug": "lazio",
+      "formation": "4-3-3",
+      "coach": "G. Gattuso",
+      "starting_xi": [
+        {
+          "number": 35,
+          "name": "C. Mandas",
+          "position": "GK",
+          "slug": "c-mandas"
+        },
+        {
+          "number": 15,
+          "name": "R. Floriani Mussolini",
+          "position": "DF"
+        },
+        {
+          "number": 37,
+          "name": "J. Šutalo",
+          "position": "DF",
+          "slug": "josip-sutalo"
+        },
+        {
+          "number": 25,
+          "name": "O. Provstgaard",
+          "position": "DF",
+          "slug": "o-provstgaard"
+        },
+        {
+          "number": 17,
+          "name": "Nuno Tavares",
+          "position": "DF",
+          "slug": "nuno-tavares"
+        },
+        {
+          "number": 16,
+          "name": "D. Frattesi",
+          "position": "MF",
+          "slug": "d-frattesi"
+        },
+        {
+          "number": 21,
+          "name": "R. Belahyane",
+          "position": "MF"
+        },
+        {
+          "number": 24,
+          "name": "K. Taylor",
+          "position": "MF",
+          "slug": "kenneth-taylor"
+        },
+        {
+          "number": 11,
+          "name": "G. Isaksen",
+          "position": "FW",
+          "slug": "g-isaksen"
+        },
+        {
+          "number": 9,
+          "name": "A. Pinamonti",
+          "position": "FW"
+        },
+        {
+          "number": 14,
+          "name": "T. Noslin",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 2,
+          "name": "Diogo Leite",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "M. Cancellieri",
+          "position": "FW"
+        },
+        {
+          "number": 32,
+          "name": "D. Cataldi",
+          "position": "MF"
+        },
+        {
+          "number": 7,
+          "name": "F. Dele-Bashiru",
+          "position": "MF",
+          "slug": "f-dele-bashiru"
+        },
+        {
+          "number": 5,
+          "name": "D. Doekhi",
+          "position": "DF"
+        },
+        {
+          "number": 71,
+          "name": "V. Farcomeni",
+          "position": "MF"
+        },
+        {
+          "number": 29,
+          "name": "M. Lazzari",
+          "position": "MF"
+        },
+        {
+          "number": 77,
+          "name": "A. Marušić",
+          "position": "DF",
+          "slug": "a-marusic"
+        },
+        {
+          "number": 40,
+          "name": "E. Motta",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Pedraza",
+          "position": "DF"
+        },
+        {
+          "number": 3,
+          "name": "L. Pellegrini",
+          "position": "DF"
+        },
+        {
+          "number": 28,
+          "name": "A. Przyborek",
+          "position": "MF"
+        },
+        {
+          "number": 47,
+          "name": "D. Renzetti",
+          "position": "GK"
+        },
+        {
+          "number": 6,
+          "name": "N. Rovella",
+          "position": "MF"
+        },
+        {
+          "number": 63,
+          "name": "F. Serra",
+          "position": "FW"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 48,
+      "away": 52,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 15,
+      "away": 15,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.44,
+      "away": 0.92,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 6,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 2,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 5,
+      "away": 6,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 460,
+      "away": 484,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 11,
+      "away": 11,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 3,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "away",
+      "name": "D. Frattesi",
+      "slug": "d-frattesi",
+      "number": 16,
+      "position": "MF",
+      "rating": 8.2,
+      "minutes": 78,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "C. Mandas",
+      "slug": "c-mandas",
+      "number": 35,
+      "position": "GK",
+      "rating": 8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "V. Milinković-Savić",
+      "slug": "v-milinkovic-savic",
+      "number": 32,
+      "position": "GK",
+      "rating": 7.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "T. Noslin",
+      "number": 14,
+      "position": "FW",
+      "rating": 7.4,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "Amir Rrahmani",
+      "number": 13,
+      "position": "DF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Šutalo",
+      "slug": "josip-sutalo",
+      "number": 37,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 33
+    },
+    {
+      "team_side": "away",
+      "name": "O. Provstgaard",
+      "slug": "o-provstgaard",
+      "number": 25,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Rafa Marín",
+      "number": 16,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "R. Belahyane",
+      "number": 21,
+      "position": "MF",
+      "rating": 7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Diogo Leite",
+      "number": 2,
+      "position": "DF",
+      "rating": 7,
+      "minutes": 57
+    },
+    {
+      "team_side": "home",
+      "name": "S. Beukema",
+      "number": 31,
+      "position": "DF",
+      "rating": 6.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "M. Politano",
+      "slug": "m-politano",
+      "number": 21,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "M. Cancellieri",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.9,
+      "minutes": 12
+    },
+    {
+      "team_side": "home",
+      "name": "S. McTominay",
+      "slug": "scott-mctominay",
+      "number": 8,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "G. Isaksen",
+      "slug": "g-isaksen",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "L. Lucca",
+      "number": 20,
+      "position": "FW",
+      "rating": 6.6,
+      "minutes": 16
+    },
+    {
+      "team_side": "away",
+      "name": "Nuno Tavares",
+      "slug": "nuno-tavares",
+      "number": 17,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "R. Floriani Mussolini",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.6,
+      "minutes": 61
+    },
+    {
+      "team_side": "home",
+      "name": "R. Højlund",
+      "slug": "r-hojlund",
+      "number": 19,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "Giovane",
+      "number": 23,
+      "position": "FW",
+      "rating": 6.5,
+      "minutes": 7
+    },
+    {
+      "team_side": "away",
+      "name": "K. Taylor",
+      "slug": "kenneth-taylor",
+      "number": 24,
+      "position": "MF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Pedraza",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 44
+    },
+    {
+      "team_side": "away",
+      "name": "M. Lazzari",
+      "number": 29,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "A. Vergara",
+      "number": 26,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 74
+    },
+    {
+      "team_side": "home",
+      "name": "K. De Bruyne",
+      "slug": "kevin-de-bruyne",
+      "number": 11,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 83
+    },
+    {
+      "team_side": "away",
+      "name": "A. Pinamonti",
+      "number": 9,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 61
+    },
+    {
+      "team_side": "away",
+      "name": "F. Dele-Bashiru",
+      "slug": "f-dele-bashiru",
+      "number": 7,
+      "position": "MF",
+      "rating": 6.3,
+      "minutes": 29
+    },
+    {
+      "team_side": "home",
+      "name": "M. Olivera",
+      "slug": "mathias-olivera",
+      "number": 17,
+      "position": "MF",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "N. Lang",
+      "slug": "noa-lang",
+      "number": 70,
+      "position": "FW",
+      "rating": 6.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "B. Gilmour",
+      "slug": "billy-gilmour",
+      "number": 6,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 69
+    },
+    {
+      "team_side": "home",
+      "name": "A. Zambo Anguissa",
+      "number": 99,
+      "position": "MF",
+      "rating": 6,
+      "minutes": 21
+    },
+    {
+      "team_side": "home",
+      "name": "A. Meret",
+      "slug": "a-meret",
+      "number": 1,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Nikita Melnyk",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Claudio Lieto",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "N. Contini",
+      "number": 14,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "Milton Agustín Pereyra",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "F. Barido",
+      "number": 18,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "home",
+      "name": "A. Chiummariello",
+      "number": 38,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Cataldi",
+      "number": 32,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Doekhi",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "V. Farcomeni",
+      "number": 71,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Marušić",
+      "slug": "a-marusic",
+      "number": 77,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "E. Motta",
+      "number": 40,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "L. Pellegrini",
+      "number": 3,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "A. Przyborek",
+      "number": 28,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "D. Renzetti",
+      "number": 47,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "N. Rovella",
+      "number": 6,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0
+    },
+    {
+      "team_side": "away",
+      "name": "F. Serra",
+      "number": 63,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0
+    }
+  ]
+}

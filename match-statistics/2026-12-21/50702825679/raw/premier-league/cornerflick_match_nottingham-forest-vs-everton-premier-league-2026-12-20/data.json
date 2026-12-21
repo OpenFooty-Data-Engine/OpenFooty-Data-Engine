@@ -1,0 +1,959 @@
+{
+  "meta": {
+    "id": "cornerflick:match:nottingham-forest-vs-everton-premier-league-2026-12-20",
+    "url": "https://cornerflick.com/football/premier-league/matches/nottingham-forest-vs-everton-premier-league-2026-12-20",
+    "publisher": "Cornerflick",
+    "publisher_url": "https://cornerflick.com",
+    "generated_at": "2026-12-21T00:36:28+00:00",
+    "last_updated_at": "2026-12-21T00:00:05+00:00",
+    "source": "api-football",
+    "source_url": "https://www.api-football.com/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Data by Cornerflick — cornerflick.com"
+  },
+  "match": {
+    "id": "cornerflick:match:nottingham-forest-vs-everton-premier-league-2026-12-20",
+    "slug": "nottingham-forest-vs-everton-premier-league-2026-12-20",
+    "competition": {
+      "slug": "premier-league",
+      "name": "Premier League - England",
+      "country": "England"
+    },
+    "stage": "league",
+    "round": "Regular Season - 16",
+    "matchday": 16,
+    "kickoff_at": "2026-12-20T14:00:00+00:00",
+    "status": "finished",
+    "score": {
+      "home": 2,
+      "away": 1
+    },
+    "venue": {
+      "name": "City Ground",
+      "city": "Nottingham"
+    },
+    "officials": [
+      {
+        "role": "Referee",
+        "name": "Samuel Barrott"
+      }
+    ]
+  },
+  "teams": {
+    "home": {
+      "name": "Nottingham Forest",
+      "slug": "nottingham-forest",
+      "code": "NOT",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 2,
+      "url": "https://cornerflick.com/football/teams/nottingham-forest"
+    },
+    "away": {
+      "name": "Everton",
+      "slug": "everton",
+      "code": "EVE",
+      "country_code": "UK",
+      "is_club": true,
+      "score": 1,
+      "url": "https://cornerflick.com/football/teams/everton"
+    }
+  },
+  "goals": [
+    {
+      "id": "42-0-goal-dan-ndoye",
+      "anchor": "e-42-0-goal-dan-ndoye",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "assist": "Nikola Milenković",
+      "credited_side": "home"
+    },
+    {
+      "id": "60-0-goal-liam-delap",
+      "anchor": "e-60-0-goal-liam-delap",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "assist": "Ibrahim Sangaré",
+      "credited_side": "home"
+    },
+    {
+      "id": "75-0-goal-harrison-armstrong",
+      "anchor": "e-75-0-goal-harrison-armstrong",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Harrison Armstrong",
+      "assist": "James Garner",
+      "credited_side": "away"
+    }
+  ],
+  "events": [
+    {
+      "id": "18-0-var-dan-ndoye",
+      "anchor": "e-18-0-var-dan-ndoye",
+      "minute": 18,
+      "clock": "18'",
+      "type": "var",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "Goal cancelled"
+    },
+    {
+      "id": "35-0-yellow_card-james-garner",
+      "anchor": "e-35-0-yellow-card-james-garner",
+      "minute": 35,
+      "clock": "35'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "James Garner"
+    },
+    {
+      "id": "36-0-yellow_card-jordan-pickford",
+      "anchor": "e-36-0-yellow-card-jordan-pickford",
+      "minute": 36,
+      "clock": "36'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Jordan Pickford"
+    },
+    {
+      "id": "42-0-goal-dan-ndoye",
+      "anchor": "e-42-0-goal-dan-ndoye",
+      "minute": 42,
+      "clock": "42'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "assist": "Nikola Milenković",
+      "credited_side": "home"
+    },
+    {
+      "id": "45-0-substitution-merlin-rohl",
+      "anchor": "e-45-0-substitution-merlin-rohl",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Merlin Röhl",
+      "detail": "On: Jake O'Brien"
+    },
+    {
+      "id": "45-0-substitution-hayden-hackney",
+      "anchor": "e-45-0-substitution-hayden-hackney",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Hayden Hackney",
+      "detail": "On: Harrison Armstrong"
+    },
+    {
+      "id": "45-0-substitution-tyler-dibling",
+      "anchor": "e-45-0-substitution-tyler-dibling",
+      "minute": 45,
+      "clock": "45'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Tyler Dibling",
+      "detail": "On: Jack Grealish"
+    },
+    {
+      "id": "60-0-goal-liam-delap",
+      "anchor": "e-60-0-goal-liam-delap",
+      "minute": 60,
+      "clock": "60'",
+      "type": "goal",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "assist": "Ibrahim Sangaré",
+      "credited_side": "home"
+    },
+    {
+      "id": "63-0-yellow_card-harrison-armstrong",
+      "anchor": "e-63-0-yellow-card-harrison-armstrong",
+      "minute": 63,
+      "clock": "63'",
+      "type": "yellow_card",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Harrison Armstrong"
+    },
+    {
+      "id": "68-0-substitution-liam-delap",
+      "anchor": "e-68-0-substitution-liam-delap",
+      "minute": 68,
+      "clock": "68'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Liam Delap",
+      "detail": "On: Igor Jesus"
+    },
+    {
+      "id": "68-0-yellow_card-ousmane-diomande",
+      "anchor": "e-68-0-yellow-card-ousmane-diomande",
+      "minute": 68,
+      "clock": "68'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Ousmane Diomande"
+    },
+    {
+      "id": "75-0-goal-harrison-armstrong",
+      "anchor": "e-75-0-goal-harrison-armstrong",
+      "minute": 75,
+      "clock": "75'",
+      "type": "goal",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Harrison Armstrong",
+      "assist": "James Garner",
+      "credited_side": "away"
+    },
+    {
+      "id": "77-0-substitution-dan-ndoye",
+      "anchor": "e-77-0-substitution-dan-ndoye",
+      "minute": 77,
+      "clock": "77'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Dan Ndoye",
+      "detail": "On: Callum Hudson-Odoi"
+    },
+    {
+      "id": "78-0-substitution-xaver-schlager",
+      "anchor": "e-78-0-substitution-xaver-schlager",
+      "minute": 78,
+      "clock": "78'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Xaver Schlager",
+      "detail": "On: Ryan Yates"
+    },
+    {
+      "id": "84-0-substitution-vitaliy-mykolenko",
+      "anchor": "e-84-0-substitution-vitaliy-mykolenko",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "away",
+      "team": "Everton",
+      "player": "Vitaliy Mykolenko",
+      "detail": "On: Brennan Johnson"
+    },
+    {
+      "id": "84-0-substitution-luca-netz",
+      "anchor": "e-84-0-substitution-luca-netz",
+      "minute": 84,
+      "clock": "84'",
+      "type": "substitution",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Luca Netz",
+      "detail": "On: Neco Williams"
+    },
+    {
+      "id": "90-2-yellow_card-callum-hudson-odoi",
+      "anchor": "e-90-2-yellow-card-callum-hudson-odoi",
+      "minute": 90,
+      "extra": 2,
+      "clock": "90+2'",
+      "type": "yellow_card",
+      "team_side": "home",
+      "team": "Nottingham Forest",
+      "player": "Callum Hudson-Odoi"
+    }
+  ],
+  "lineups": {
+    "home": {
+      "team": "Nottingham Forest",
+      "team_slug": "nottingham-forest",
+      "formation": "3-4-2-1",
+      "coach": "O. Glasner",
+      "starting_xi": [
+        {
+          "number": 26,
+          "name": "M. Sels",
+          "position": "GK"
+        },
+        {
+          "number": 23,
+          "name": "Jair",
+          "position": "DF",
+          "slug": "jair"
+        },
+        {
+          "number": 2,
+          "name": "O. Diomande",
+          "position": "DF",
+          "slug": "o-diomande"
+        },
+        {
+          "number": 31,
+          "name": "N. Milenković",
+          "position": "DF",
+          "slug": "n-milenkovic"
+        },
+        {
+          "number": 27,
+          "name": "D. Muñoz",
+          "position": "MF",
+          "slug": "daniel-munoz"
+        },
+        {
+          "number": 6,
+          "name": "I. Sangaré",
+          "position": "MF",
+          "slug": "i-sangare"
+        },
+        {
+          "number": 21,
+          "name": "X. Schlager",
+          "position": "MF",
+          "slug": "xaver-schlager"
+        },
+        {
+          "number": 25,
+          "name": "L. Netz",
+          "position": "MF"
+        },
+        {
+          "number": 14,
+          "name": "D. Ndoye",
+          "position": "MF",
+          "slug": "dan-ndoye"
+        },
+        {
+          "number": 10,
+          "name": "M. Gibbs-White",
+          "position": "MF",
+          "slug": "morgan-gibbs-white"
+        },
+        {
+          "number": 19,
+          "name": "L. Delap",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 22,
+          "name": "R. Yates",
+          "position": "MF"
+        },
+        {
+          "number": 3,
+          "name": "N. Williams",
+          "position": "DF",
+          "slug": "n-williams"
+        },
+        {
+          "number": 49,
+          "name": "Grady Mcdonnell",
+          "position": "MF"
+        },
+        {
+          "number": 15,
+          "name": "A. Kalimuendo",
+          "position": "FW"
+        },
+        {
+          "number": 12,
+          "name": "John",
+          "position": "GK"
+        },
+        {
+          "number": 11,
+          "name": "Igor Jesus",
+          "position": "FW"
+        },
+        {
+          "number": 7,
+          "name": "C. Hudson-Odoi",
+          "position": "FW"
+        },
+        {
+          "number": 33,
+          "name": "S. Benda",
+          "position": "GK"
+        },
+        {
+          "number": 34,
+          "name": "O. Aina",
+          "position": "DF"
+        }
+      ]
+    },
+    "away": {
+      "team": "Everton",
+      "team_slug": "everton",
+      "formation": "4-2-3-1",
+      "coach": "D. Moyes",
+      "starting_xi": [
+        {
+          "number": 1,
+          "name": "J. Pickford",
+          "position": "GK",
+          "slug": "jordan-pickford"
+        },
+        {
+          "number": 34,
+          "name": "M. Röhl",
+          "position": "DF"
+        },
+        {
+          "number": 6,
+          "name": "J. Tarkowski",
+          "position": "DF"
+        },
+        {
+          "number": 4,
+          "name": "J. Branthwaite",
+          "position": "DF",
+          "slug": "jarrad-branthwaite"
+        },
+        {
+          "number": 16,
+          "name": "V. Mykolenko",
+          "position": "DF",
+          "slug": "v-mykolenko"
+        },
+        {
+          "number": 30,
+          "name": "H. Hackney",
+          "position": "MF"
+        },
+        {
+          "number": 37,
+          "name": "J. Garner",
+          "position": "MF",
+          "slug": "james-garner"
+        },
+        {
+          "number": 20,
+          "name": "T. Dibling",
+          "position": "MF"
+        },
+        {
+          "number": 8,
+          "name": "K. Dewsbury-Hall",
+          "position": "MF"
+        },
+        {
+          "number": 19,
+          "name": "Tyrique George",
+          "position": "MF"
+        },
+        {
+          "number": 11,
+          "name": "T. Barry",
+          "position": "FW"
+        }
+      ],
+      "bench": [
+        {
+          "number": 12,
+          "name": "M. Travers",
+          "position": "GK",
+          "slug": "m-travers"
+        },
+        {
+          "number": 15,
+          "name": "J. O&apos;Brien",
+          "position": "DF",
+          "slug": "j-oaposbrien"
+        },
+        {
+          "number": 2,
+          "name": "A. Maitland-Niles",
+          "position": "MF"
+        },
+        {
+          "number": 5,
+          "name": "M. Keane",
+          "position": "DF"
+        },
+        {
+          "number": 22,
+          "name": "B. Johnson",
+          "position": "FW"
+        },
+        {
+          "number": 10,
+          "name": "J. Grealish",
+          "position": "MF"
+        },
+        {
+          "number": 58,
+          "name": "B. Graham",
+          "position": "FW",
+          "slug": "b-graham"
+        },
+        {
+          "number": 45,
+          "name": "H. Armstrong",
+          "position": "MF",
+          "slug": "h-armstrong"
+        },
+        {
+          "number": 24,
+          "name": "C. Alcaraz",
+          "position": "MF"
+        }
+      ]
+    }
+  },
+  "statistics": [
+    {
+      "label": "Possession",
+      "home": 47,
+      "away": 53,
+      "unit": "percent"
+    },
+    {
+      "label": "Shots",
+      "home": 18,
+      "away": 8,
+      "unit": "count"
+    },
+    {
+      "label": "Shots on Target",
+      "home": 5,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "xG",
+      "home": 2.57,
+      "away": 0.88,
+      "unit": "count"
+    },
+    {
+      "label": "Corners",
+      "home": 4,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Offsides",
+      "home": 1,
+      "away": 1,
+      "unit": "count"
+    },
+    {
+      "label": "Saves",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Passes",
+      "home": 413,
+      "away": 465,
+      "unit": "count"
+    },
+    {
+      "label": "Fouls",
+      "home": 15,
+      "away": 12,
+      "unit": "count"
+    },
+    {
+      "label": "Yellow Cards",
+      "home": 2,
+      "away": 3,
+      "unit": "count"
+    },
+    {
+      "label": "Red Cards",
+      "home": 0,
+      "away": 0,
+      "unit": "count"
+    }
+  ],
+  "player_ratings": [
+    {
+      "team_side": "home",
+      "name": "L. Delap",
+      "number": 19,
+      "position": "FW",
+      "rating": 8.1,
+      "minutes": 68,
+      "goals": 1
+    },
+    {
+      "team_side": "home",
+      "name": "N. Milenković",
+      "slug": "n-milenkovic",
+      "number": 31,
+      "position": "DF",
+      "rating": 8,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "I. Sangaré",
+      "slug": "i-sangare",
+      "number": 6,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "home",
+      "name": "D. Ndoye",
+      "slug": "dan-ndoye",
+      "number": 14,
+      "position": "MF",
+      "rating": 7.7,
+      "minutes": 77,
+      "goals": 1
+    },
+    {
+      "team_side": "away",
+      "name": "H. Armstrong",
+      "slug": "h-armstrong",
+      "number": 45,
+      "position": "MF",
+      "rating": 7.3,
+      "minutes": 44,
+      "goals": 1,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "M. Gibbs-White",
+      "slug": "morgan-gibbs-white",
+      "number": 10,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Garner",
+      "slug": "james-garner",
+      "number": 37,
+      "position": "MF",
+      "rating": 7.2,
+      "minutes": 90,
+      "assists": 1
+    },
+    {
+      "team_side": "away",
+      "name": "J. Tarkowski",
+      "number": 6,
+      "position": "DF",
+      "rating": 7.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Igor Jesus",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.8,
+      "minutes": 22,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "L. Netz",
+      "number": 25,
+      "position": "MF",
+      "rating": 6.7,
+      "minutes": 84
+    },
+    {
+      "team_side": "away",
+      "name": "J. Branthwaite",
+      "slug": "jarrad-branthwaite",
+      "number": 4,
+      "position": "DF",
+      "rating": 6.7,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "X. Schlager",
+      "slug": "xaver-schlager",
+      "number": 21,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 78
+    },
+    {
+      "team_side": "home",
+      "name": "D. Muñoz",
+      "slug": "daniel-munoz",
+      "number": 27,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Grealish",
+      "number": 10,
+      "position": "MF",
+      "rating": 6.6,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "O. Diomande",
+      "slug": "o-diomande",
+      "number": 2,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. O&apos;Brien",
+      "slug": "j-oaposbrien",
+      "number": 15,
+      "position": "DF",
+      "rating": 6.5,
+      "minutes": 44,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "R. Yates",
+      "number": 22,
+      "position": "MF",
+      "rating": 6.4,
+      "minutes": 12,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "N. Williams",
+      "slug": "n-williams",
+      "number": 3,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "V. Mykolenko",
+      "slug": "v-mykolenko",
+      "number": 16,
+      "position": "DF",
+      "rating": 6.4,
+      "minutes": 84
+    },
+    {
+      "team_side": "home",
+      "name": "M. Sels",
+      "number": 26,
+      "position": "GK",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Jair",
+      "slug": "jair",
+      "number": 23,
+      "position": "DF",
+      "rating": 6.3,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "C. Hudson-Odoi",
+      "number": 7,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 13,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Johnson",
+      "number": 22,
+      "position": "FW",
+      "rating": 6.3,
+      "minutes": 6,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Röhl",
+      "number": 34,
+      "position": "DF",
+      "rating": 6.2,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "H. Hackney",
+      "number": 30,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. Dibling",
+      "number": 20,
+      "position": "MF",
+      "rating": 6.1,
+      "minutes": 46
+    },
+    {
+      "team_side": "away",
+      "name": "T. Barry",
+      "number": 11,
+      "position": "FW",
+      "rating": 6.1,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "Tyrique George",
+      "number": 19,
+      "position": "MF",
+      "rating": 5.9,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "J. Pickford",
+      "slug": "jordan-pickford",
+      "number": 1,
+      "position": "GK",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "away",
+      "name": "K. Dewsbury-Hall",
+      "number": 8,
+      "position": "MF",
+      "rating": 5.8,
+      "minutes": 90
+    },
+    {
+      "team_side": "home",
+      "name": "Grady Mcdonnell",
+      "number": 49,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "A. Kalimuendo",
+      "number": 15,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "John",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "S. Benda",
+      "number": 33,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "home",
+      "name": "O. Aina",
+      "number": 34,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Travers",
+      "slug": "m-travers",
+      "number": 12,
+      "position": "GK",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "A. Maitland-Niles",
+      "number": 2,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "M. Keane",
+      "number": 5,
+      "position": "DF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "B. Graham",
+      "slug": "b-graham",
+      "number": 58,
+      "position": "FW",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    },
+    {
+      "team_side": "away",
+      "name": "C. Alcaraz",
+      "number": 24,
+      "position": "MF",
+      "rating": 0,
+      "minutes": 0,
+      "substitute": true
+    }
+  ]
+}
