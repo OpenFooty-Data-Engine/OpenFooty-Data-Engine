@@ -1,6 +1,8 @@
 # Serie B 2025/26 — quarantined 0-0 result re-verification
 
-**Executed:** 2026-12-21  
+**Executed:** 2026-12-21
+
+> **Superseding update:** The 71 fixtures described as still blocked at the time of this repair were subsequently recovered through evidence-bound ingestion. The full season now has 380/380 accepted results, exact kickoffs, and completed lifecycle. See the [final Serie B completion report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_completion_2026-12-21.md).  
 **Database:** Neon `openfooty` / `rebuild-schema-dev`  
 **Method:** evidence-backed result resolution using `openfooty.resolve_fixture_result_conflict`.
 
@@ -68,6 +70,6 @@ Live database checks confirmed:
 - No provisional Serie B results remain for this season.
 - The historical-results DQ issue remains open with `missing_results=71`, `accepted_results=309`, and `expected_fixtures=380`.
 
-## Still blocked
+## Subsequent recovery
 
-The remaining 71 fixtures (one postponed Matchday 31 fixture and all fixtures in Matchdays 32–38) have no result row, no exact kickoff, no fixture external ID, and no canonical fixture key. Their result-recovery manifest is prepared separately, but they have not been promoted. They need an additive, auditable bridge from these legacy fixture IDs into the evidence-bound ingestion flow, plus exact schedule evidence for kickoff/lifecycle. No direct canonical writes were made for those 71 fixtures.
+The remaining 71 fixtures were later registered with auditable legacy fixture keys through migration 020 and promoted through the standard evidence-bound ingestion batch. Their results, exact schedules, and completed lifecycle are now verified. No direct canonical result or schedule writes were made.
