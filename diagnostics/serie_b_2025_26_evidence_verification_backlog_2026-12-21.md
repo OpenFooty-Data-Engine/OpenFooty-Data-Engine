@@ -8,33 +8,18 @@
 
 | Data | Verified | Provisional | Total |
 |---|---:|---:|---:|
-| Accepted results | 97 | 283 | 380 |
+| Accepted results | 380 | 0 | 380 |
 | Current schedules | 201 | 179 | 380 |
 
 Source distribution:
-- Results: 96 verified from TuttoMercatoWeb, 1 verified from official Lega B, 283 provisional from `openfootball-football-json`.
+- Results: 379 verified from TuttoMercatoWeb, 1 verified from official Lega B, 0 provisional.
 - Schedules: 142 verified from official Lega B, 59 verified from TuttoMercatoWeb, 179 provisional from `openfootball-football-json`.
 
-The 283 provisional result rows and 179 provisional schedule rows are populated and accepted/current, but their evidence classification is still provisional. They must not be relabelled verified without independent source checks.
+The 283 previously provisional results were all cross-checked against the full TMW matchday archive: 283/283 exact score matches, zero mismatches, zero unmatched fixtures. They now carry fixture-specific verified evidence. The remaining backlog is schedule evidence only.
 
-## Provisional result distribution
+## Result verification completed
 
-All 283 provisional accepted results are from Matchdays 1–31. The counts by matchday are:
-
-| MD | Count | MD | Count | MD | Count |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 10 | 12 | 9 | 23 | 9 |
-| 2 | 6 | 13 | 8 | 24 | 8 |
-| 3 | 9 | 14 | 10 | 25 | 10 |
-| 4 | 10 | 15 | 10 | 26 | 10 |
-| 5 | 10 | 16 | 9 | 27 | 9 |
-| 6 | 7 | 17 | 10 | 28 | 10 |
-| 7 | 9 | 18 | 9 | 29 | 9 |
-| 8 | 10 | 19 | 10 | 30 | 8 |
-| 9 | 10 | 20 | 10 | 31 | 8 |
-| 10 | 9 | 21 | 8 | | |
-
-The full independent results archive is [TuttoMercatoWeb — Serie B 2025/26](https://www.tuttomercatoweb.com/calendario_classifica/serie_b/2025-2026). It should be used as the cross-check source for each accepted result; discrepancies must be resolved with the controlled evidence-backed result function, not direct result updates.
+All 380 accepted results now have verified evidence. The 283 previously provisional OpenFootball scores were matched one by one to the TMW archive; see the [283-row evidence ledger](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_283_results_full_archive_verification.csv) and [verification report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_result_verification_2026-12-21.md).
 
 ## Provisional schedule distribution
 
@@ -47,13 +32,10 @@ Official programme PDFs for Matchdays 19–38 have already been collected and us
 
 ## Required workflow
 
-1. Compare each of the 283 provisional result scores against the independent matchday archive.
-2. Preserve matching accepted result IDs and attach fixture-specific verified evidence through `resolve_fixture_result_conflict`.
-3. For mismatches, verify the correct score from an official or second independent source before resolving.
-4. Cross-check the 179 early-season kickoff timestamps against official Lega B programmes.
-5. Promote schedule evidence through the existing ingestion pipeline; preserve previous schedule observations as non-current history.
-6. Close the DQ issue only when the provisional result and schedule counts reach zero and the final live checks pass.
+1. Cross-check the 179 early-season kickoff timestamps against official Lega B programmes.
+2. Promote schedule evidence through the existing ingestion pipeline; preserve previous schedule observations as non-current history.
+3. Close the DQ issue only when the provisional schedule count reaches zero and the final live checks pass.
 
 ## Current decision
 
-The season is complete for population and lifecycle, but not fully source-verified. The evidence-quality DQ issue remains open. No provisional evidence has been silently upgraded.
+The season is complete for result population, exact kickoff coverage, and lifecycle. All result evidence is verified. The evidence-quality DQ issue remains open only because 179 current early-season schedule observations still rely on provisional OpenFootball evidence. No provisional schedule evidence has been silently upgraded.
