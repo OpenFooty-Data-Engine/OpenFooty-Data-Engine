@@ -98,3 +98,12 @@ Migration 020 added `openfooty.register_existing_fixture_key`, an auditable brid
 **Evidence-quality backlog:** resolved. All 380 accepted results and all 380 current schedule observations now have verified evidence, with 0 provisional rows. See the [completed evidence verification report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_evidence_verification_backlog_2026-12-21.md). The [team identity risk audit](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_merge_risk_audit_2026-12-21.md) details the remaining merge evidence gap.
 
 **Safety boundary:** no team merge or unapproved fixture deletion was performed. Result and schedule repairs used the controlled evidence-backed resolution functions and ingestion pipeline; no ad hoc direct SQL canonical result or lifecycle updates were made.
+
+
+## Final continuation status
+
+- Serie B 2025/26 is complete and source-verified: 380/380 accepted results, 380/380 exact kickoff timestamps, 380/380 completed lifecycle records, 380/380 verified schedule evidence, and 380/380 verified result evidence. The early-season 179 kickoff times were corrected by +60 minutes against official Lega B programme PDFs; the old schedule observations remain non-current history.
+- The Serie B evidence-verification DQ issue is resolved.
+- The only remaining open DQ issue is `team_identity_merge_evidence_missing`.
+- The full 412-row mapping review is [here](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_merge_review_2026-12-21.csv); the 81 low-dependency exact-name subset is [here](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_low_dependency_exact_name_candidates_2026-12-21.csv); the risk audit is [here](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_merge_risk_audit_2026-12-21.md).
+- No team merge or unapproved fixture deletion was performed. Team consolidation remains gated on independent mapping evidence and explicit approval.
