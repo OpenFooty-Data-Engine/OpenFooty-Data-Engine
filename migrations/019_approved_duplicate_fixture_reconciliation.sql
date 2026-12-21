@@ -82,12 +82,11 @@ BEGIN
         RAISE EXCEPTION 'Fixture identity or lifecycle preconditions no longer match for %',p_duplicate_fixture_id;
     END IF;
 
-    SELECT count(*), max(kickoff_utc) FILTER (WHERE is_current)
+    SELECT count(*) FILTER (WHERE is_current), max(kickoff_utc) FILTER (WHERE is_current)
       INTO v_count, v_survivor_kickoff
       FROM openfooty.fixture_schedule_observations
      WHERE fixture_id=p_survivor_fixture_id;
-    IF v_count <> 1 OR (SELECT count(*) FROM openfooty.fixture_schedule_observations
-                         WHERE fixture_id=p_survivor_fixture_id AND is_current) <> 1 THEN
+    IF v_count <> 1 THEN
         RAISE EXCEPTION 'Survivor must have exactly one current schedule observation';
     END IF;
 
@@ -101,10 +100,11 @@ BEGIN
         RAISE EXCEPTION 'Duplicate must have one matching current schedule observation';
     END IF;
 
-    SELECT count(*) INTO v_count FROM openfooty.fixture_results WHERE fixture_id=p_survivor_fixture_id;
-    IF v_count <> 1 THEN RAISE EXCEPTION 'Survivor must have exactly one result row'; END IF;
-    SELECT * INTO v_survivor_result FROM openfooty.fixture_results WHERE fixture_id=p_survivor_fixture_id;
-    IF v_survivor_result.status <> 'accepted' THEN RAISE EXCEPTION 'Survivor result must be accepted'; END IF;
+    SELECT count(*) INTO v_count FROM openfooty.fixture_results
+     WHERE fixture_id=p_survivor_fixture_id AND status='accepted';
+    IF v_count <> 1 THEN RAISE EXCEPTION 'Survivor must have exactly one accepted result'; END IF;
+    SELECT * INTO v_survivor_result FROM openfooty.fixture_results
+     WHERE fixture_id=p_survivor_fixture_id AND status='accepted';
 
     SELECT count(*) INTO v_count FROM openfooty.fixture_results WHERE fixture_id=p_duplicate_fixture_id;
     IF v_count <> 1 THEN RAISE EXCEPTION 'Duplicate must have exactly one result row'; END IF;
