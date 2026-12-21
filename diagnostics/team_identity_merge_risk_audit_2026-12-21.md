@@ -45,6 +45,10 @@ No mappings were found with tactics-only or stats-only dependencies.
 
 The enriched CSV contains exact old/canonical UUIDs, names, country codes, normalized-name comparison, fixture/result/stat/tactical counts, membership seasons and overlaps, 2026/27 fixture references, provider-alias fields, evidence status, and review priority:
 
+The 81 lowest-dependency exact-name mappings (no fixture/stat/tactical dependencies and no overlapping membership seasons) are separately listed here for focused evidence review. This is a review subset, not merge authorization:
+
+[Open the 81 low-dependency exact-name candidate CSV](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_low_dependency_exact_name_candidates_2026-12-21.csv)
+
 [Open the 412-row team identity review CSV](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_merge_review_2026-12-21.csv)
 
 ## Recommendation and safety decision
