@@ -1,3 +1,5 @@
+> **Historical ANDE CSV plan.** These documents describe the earlier CSV-first exchange. Its `csv_exchange` package and `openfooty csv-export` / `csv-import` commands have been removed. The current architecture is Neon-canonical; see `docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md` and `docs/architecture/AI_DATA_PACKET_V1.md`.
+
 # ANDE-001A — Architecture discovery deliverables
 
 Read-only, repository-grounded audit of the proposed "OpenFooty AI-Native Data Engine (ANDE)" against the as-built system.

@@ -158,7 +158,9 @@ def test_fixture_status_unknown_is_queued_and_past_fixtures_are_excluded():
 def test_fixture_items_are_blocked_when_either_team_identity_is_unapproved():
     datasets = _datasets(team_status="HOLD")
     datasets["fixtures"][0]["status"] = "unknown"
-    queue = build_prediction_completion_queue(datasets)
+    queue = build_prediction_completion_queue(
+        datasets, generated_at_utc="2026-12-14T00:00:00Z"
+    )
     item = next(
         item for item in queue["items"]
         if item["dataset"] == "fixtures" and item["field_name"] == "status"

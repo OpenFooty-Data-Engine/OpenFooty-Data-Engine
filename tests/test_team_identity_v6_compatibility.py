@@ -82,7 +82,7 @@ def _parse(team_name: str = "North City FC") -> dict[str, list[dict[str, str]]]:
 def test_current_schema_preserves_every_v6_identity_column():
     # v9 inserts a venue block into fixtures and adds team_home_venues. Every
     # v6 column must still exist in its original relative order.
-    assert SCHEMA_VERSION == "12"
+    assert SCHEMA_VERSION == "13"
     for dataset, expected in V6_IDENTITY_COLUMNS.items():
         actual = SCHEMAS[dataset]
         assert [column for column in actual if column in expected] == list(expected)
