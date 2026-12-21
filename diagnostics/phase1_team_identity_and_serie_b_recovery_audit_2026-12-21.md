@@ -58,14 +58,14 @@ The live database currently contains 380 Serie B fixtures:
 
 | State | Fixtures |
 |---|---:|
-| Accepted results | 283 |
-| Provisional results | 26 |
+| Accepted results after re-verification | 309 |
+| Provisional results | 0 |
 | No result row | 71 |
-| Total without an accepted result | 97 |
+| Total without an accepted result | 71 |
 
-The 97 without accepted results must not be described as 97 empty fixtures: 26 already have provisional results, while 71 have no result row.
+Before the latest repair, 26 provisional 0-0 rows and 71 absent result rows accounted for the 97 fixtures without accepted results. The 26 provisional rows have now been independently re-verified and restored as accepted; 71 fixtures remain without any result row.
 
-The 71 completely unscored fixture shells are concentrated in:
+The 71 completely unscored fixture shells that remain are concentrated in:
 - one postponed Matchday 31 fixture: Catanzaro–Modena;
 - all ten fixtures in each of Matchdays 32–38.
 
@@ -80,7 +80,7 @@ It lists the results for Matchdays 31–38, including the postponed Catanzaro–
 
 - [Serie B 2025/26 missing-result recovery manifest](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_missing_result_recovery_manifest.csv)
 
-The manifest is marked `RESEARCHED_NOT_PROMOTED`. It is not canonical data and must not be treated as promoted results.
+The manifest is marked `RESEARCHED_NOT_PROMOTED`. It is not canonical data and must not be treated as promoted results. Separately, the 26 previously quarantined 0-0 draws have now been re-verified against the independent TMW matchday archive and promoted through the controlled evidence-backed result-resolution function; see [the execution report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_quarantined_zero_zero_reverification_2026-12-21.md).
 
 ### Why the results have not yet been promoted
 
@@ -96,7 +96,7 @@ A safe next step is to add an auditable legacy-fixture key registration mechanis
 | Three source-conflict groups (Casa Pia, Moreirense, Charlton) | Repaired with verified evidence |
 | Five Championship playoff result-conflict groups | Verified/correct |
 | Team identity map review | Extract prepared; all merges held |
-| Serie B missing-result research | 71-row recovery manifest prepared; not promoted |
+| Serie B missing-result research | 26 quarantined 0-0 results restored; 71-row recovery manifest prepared, not promoted |
 | Serie B exact kickoff/lifecycle repair | Open |
 | Remaining fixture anomaly/deletion manifest | Open |
 | Migration-history/function reproducibility audit | Open |
