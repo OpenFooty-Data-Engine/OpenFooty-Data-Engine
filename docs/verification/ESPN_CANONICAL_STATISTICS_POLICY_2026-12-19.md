@@ -19,10 +19,24 @@ An approved pair is limited to:
 - records with a source URL, retrieval time, parser version and revision history;
 - a scope file whose canonical content hash matches an immutable owner decision.
 
-The scope allowlist ships empty. An empty list, a missing file, a malformed file
-or an unreadable file fails closed. Unknown competition IDs and unknown metric
-names fail closed. A scope-file edit is not an approval; it invalidates the
-recorded hash until the owner records a new decision.
+The canonical scope currently contains 55 owner-approved
+(competition, metric) pairs. The immutable approval register contains two
+owner decisions; the latest decision is dated 2026-12-19 and its SHA-256 must
+match the canonical scope file. A missing file, malformed file, unreadable file,
+unknown competition or unknown metric fails closed. Editing the scope invalidates
+the recorded hash until a new owner decision is recorded.
+
+This is a canonical-ingestion scope only. It does not authorize model training
+or prediction. The ESPN entry in `config/source_controls.json` explicitly
+excludes both operations and keeps `model_readiness.training` and
+`model_readiness.prediction` false. No ESPN record may enter
+`source_model_eligibility` unless a separate, explicit model-use decision
+changes those controls.
+
+The approved list includes competitions beyond the seven currently qualified
+ESPN collection slugs. Such pairs remain blocked until the adapter's
+competition qualification and source-coverage gates pass; scope approval does
+not qualify an endpoint or expand the collector's request budget.
 
 ## Period
 
@@ -70,31 +84,36 @@ entry stays `ENTITLEMENT_BLOCKED`.
 | Normalisation | Implemented | `espn_match_statistics.py` emits long-format rows, keeps zero values and quarantines unmapped or invalid metrics |
 | Identity binding | Implemented | Exact approved ESPN team link -> canonical UUID -> OpenFootball fixture; no fuzzy or name-only fallback |
 | Full-match gate | Implemented | Only `FULL_MATCH` observations enter normalisation |
-| Canonical scope | Empty by design | `config/espn_statistics_canonical_scope.v1.json` has no approved pairs |
-| Owner approval | Not recorded | `config/espn_statistics_canonical_scope.approval.v1.json` has no approvals |
-| Canonical writes | Zero | No row can be written while the approved scope is empty |
+| Canonical scope | Owner-approved, 55 pairs | `config/espn_statistics_canonical_scope.v1.json` hash matches the latest immutable approval record; qualified-competition gates still apply |
+| Owner approval | Recorded | Two immutable owner approvals are present; latest approval is 2026-12-19 |
+| Canonical writes | Conditional | Only fully qualified, identity-bound, full-match records within the approved scope may be written |
 | Completeness measurement | Implemented | Statistics cells report priority, unit, conflicts, full-match confirmation and scope status |
-| Prediction use | Blocked | No canonical statistics rows exist and no readiness gate consumes them |
+| Prediction use | Blocked | ESPN source controls explicitly exclude training and prediction; no prediction eligibility is granted by scope approval |
 
 ## Qualified and unsupported competitions
 
-Qualified for quarantine collection: `eng-pl`, `de-bundesliga`, `fr-ligue-1`,
+Qualified for quarantine collection at the recorded 2026-12-19
+qualification boundary: `eng-pl`, `de-bundesliga`, `fr-ligue-1`,
 `pt-primeira-liga`, `esp-segunda-division`, `it-serie-b` and
 `uefa-champions-league`.
 
-Not qualified by the current ESPN slug map: `eng-championship`,
-`esp-la-liga`, `de-2-bundesliga`, `it-serie-a`, `fr-ligue-2`,
-`uefa-europa-league`, `uefa-conference-league`, `nl-eredivisie`,
-`sco-premiership`, `tr-super-lig`, `saudi-pro-league`, `fifa-world-cup` and
-`afcon`. A missing ESPN mapping is not evidence that a competition has no
-statistics. It means this adapter cannot collect them.
+The owner-approved 55-pair canonical scope also lists
+`eng-championship`, `es-laliga`, `it-serie-a` and `nl-eredivisie`.
+These are not thereby qualified: do not collect or promote them until the
+current adapter slug map, official fixture sample and source-coverage evidence
+are updated and pass the qualification gate. Other unsupported competitions
+include `de-2-bundesliga`, `fr-ligue-2`, `uefa-europa-league`,
+`uefa-conference-league`, `sco-premiership`, `tr-super-lig`,
+`saudi-pro-league`, `fifa-world-cup` and `afcon`. A missing ESPN mapping is
+not evidence that a competition has no statistics; it means this adapter
+cannot currently collect them.
 
 ## Proposed, not approved, scope
 
-`config/espn_statistics_canonical_scope.proposed.v1.json` lists priority-1
-pairs for the seven qualified competitions. It has `status:
-PROPOSED_NOT_APPROVED`, is not loaded by the ingestion command and grants no
-write permission. `load_scope` rejects any status other than `APPROVED`.
+`config/espn_statistics_canonical_scope.proposed.v1.json` remains a
+separate proposal with `status: PROPOSED_NOT_APPROVED`; it is not loaded by
+ingestion and grants no write permission. The canonical scope file, not the
+proposal, is the approved allowlist.
 
 ## Promotion gate
 
@@ -124,6 +143,6 @@ write.
 - The registry contains no expected-goals metric, so xG is not collected.
 - Period-specific statistics are quarantined because the canonical schema has
   no period column.
-- No canonical statistics rows exist while the approved scope is empty.
+- Canonical statistics may be ingested only inside the approved scope and all record-level gates. Prediction use remains separately blocked.
 - A zero-row ingestion report is not evidence that a competition has no
   statistics.
