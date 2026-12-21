@@ -59,12 +59,12 @@ Many pre-existing fixture shells had no canonical fixture key, preventing normal
 
 ## Source basis
 
-- Matchday 10 recovery: official Lega B notice confirms Juve Stabia–Bari was rescheduled to 4 December 2025 at 19:30.
-- Matchdays 19–21: published match programme with fixture dates and kickoff times.
-- Matchdays 22–29: official Lega B programme PDF.
-- Matchdays 30–32: published programme with exact times, corroborated by Lega B's programme announcement.
-- Matchdays 33–38: official Lega B programme PDF.
-- Results: TuttoMercatoWeb's full Serie B 2025/26 matchday archive, with the postponed Catanzaro–Modena result cross-checked against the official match record.
+- Matchday 10: [official Lega B rescheduling notice](https://www.legab.it/news/juve-stabia-bari-si-recupera-il-4-dicembre) confirms Juve Stabia–Bari was moved to 4 December 2025 at 19:30.
+- Matchdays 19–21: the published schedule used in the ingestion evidence was cross-checked against [official Lega B C.U. 64](https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._64_del_25.11.2025_-_Programma_gare_19a_-_21a_giornata_Serie_BKT_2025-2026.pdf).
+- Matchdays 22–29: [official Lega B C.U. 81](https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._81_del_24.12.2025_-_Programma_gare_22a_-_29a_giornata_Serie_BKT_2025-2026.pdf).
+- Matchdays 30–32: [official Lega B C.U. 103](https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._103_del_04.02.2026_-_Programma_gare_30a_-_32a_giornata_Serie_BKT_2025-2026.pdf); Catanzaro–Modena's later recovery date is confirmed by [Lega B's 31st-round notice](https://www.legab.it/news/31a-giornata-catanzaro-modena-il-14-aprile).
+- Matchdays 33–38: [official Lega B C.U. 122](https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._122_del_05.03.2026_-_Programma_gare_33a_-_38a_giornata_Serie_BKT_2025-2026.pdf).
+- Results: [TuttoMercatoWeb's full Serie B 2025/26 matchday archive](https://www.tuttomercatoweb.com/calendario_classifica/serie_b/2025-2026), with Catanzaro–Modena cross-checked against the official match record.
 
 ## Data-quality issue
 
