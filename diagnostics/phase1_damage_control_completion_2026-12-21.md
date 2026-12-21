@@ -20,29 +20,36 @@
 5. Audited the complete OpenFootball Serie B 2025/26 JSON. Its 26 bare `[0,0]` score arrays are unscored placeholders; none of the 380 matches is encoded as an actual full-time 0-0 score object. Applied migration 016 and quarantined all 26 affected result rows as provisional, retaining their evidence and audit log.
 6. Applied migration 017 and corrected the two remaining result-bearing unknown lifecycle records to `completed` using match-specific verified evidence.
 7. Audited the existing 412-row logical team identity map and documented the Athletic Club three-ID case. No new team merges or physical team deletions were performed.
-8. Audited the 42 exact-kickoff Scottish Premiership duplicate groups and documented all 86 fixture records / 44 excess rows. No fixture deletion was performed.
+8. Reconciled all 42 exact-kickoff Scottish Premiership duplicate groups (86 fixture records / 44 excess rows) after explicit user approval. Preserved all 44 duplicate result rows as superseded, preserved all 44 duplicate schedule observations as non-current history, preserved their evidence, and recorded full pre-change snapshots for all 44 duplicate fixture IDs in `fixture_reconciliation_audit`. Removed only the 44 duplicate fixture shells; all 42 approved survivors remain.
 
 ## Verification after repair
 
-- Fixtures: 11,664
-- Accepted results: 8,665
+- Fixtures: 11,620
+- Accepted results: 8,621
 - Provisional results: 29 (includes 26 unscored Serie B placeholders)
+- Superseded results: 6,431 (includes the 44 duplicate result rows preserved under their survivors)
 - Accepted team-stat rows: 8,370
 - Accepted player-stat rows: 12,042
-- Evidence records: 2,805
+- Evidence records: 2,806
+- Schedule observations: 13,162 (11,467 current; duplicate history preserved)
+- Fixture external IDs: 5,732
+- Duplicate fixture reconciliation audit rows: 44 across 42 survivor fixtures
 - Open ingestion conflicts: 0
 - Fixtures with conflicting accepted scores: 0
 - Fixtures with multiple accepted result rows: 0
 - Unknown-lifecycle fixtures with accepted results: 0
-- Lifecycle counts: 8,665 completed; 2,902 scheduled; 97 unknown
-- Prediction readiness: 350 core-input-present; 7,019 insufficient recent statistics; 2,459 insufficient recent history; 1,836 missing exact kickoff
+- Lifecycle counts: 8,621 completed; 2,902 scheduled; 97 unknown
+- Prediction readiness: 350 core-input-present; 6,977 insufficient recent statistics; 2,457 insufficient recent history; 1,836 missing exact kickoff
+- Exact same-team / same-kickoff duplicate groups remaining: 0
+- Orphan fixture references across results, schedules, external IDs, team stats, player stats and fixture-linked tactical assessments: 0
+- Reconciled survivors with exactly one accepted result: 42/42
+- Reconciled survivors with exactly one current schedule: 42/42
 - Serie B 2025/26: 283 accepted results, 26 quarantined placeholders, 97 results still missing
 
-## Remaining approval-gated work
+## Remaining work
 
-1. Scottish Premiership 2025/26: reconcile 42 same-kickoff duplicate groups (44 excess fixture rows). Each row currently has one accepted result and one schedule observation. The exact IDs and suggested survivor candidates are in `phase1_duplicate_fixture_review_2026-12-21.md`. Obtain approval before deleting or reassigning any fixture.
-2. Team identity auditability: the existing 412-row map has no per-mapping evidence/approval field; 230 old IDs remain referenced by fixtures and all 412 remain in memberships. The complete map is in `phase1_existing_team_identity_map_2026-12-21.md`. Do not physically consolidate or delete team rows until evidence and approval references are attached.
-3. Serie B 2025/26: 97 genuine result records remain to be researched/populated. This is now a population gap, not a false 0-0 accepted-result issue.
+1. Team identity auditability: the existing 412-row logical map has no per-mapping evidence/approval field; 230 old IDs remain referenced by fixtures and all 412 remain in memberships. The complete map is in `phase1_existing_team_identity_map_2026-12-21.md`. Do not physically consolidate or delete team rows until evidence and approval references are attached.
+2. Serie B 2025/26: 97 genuine result records remain to be researched/populated. This is now a population gap, not a false 0-0 accepted-result issue.
 
 ## Previously reported cleanup targets
 
@@ -52,4 +59,4 @@
 
 ## Safety
 
-All changes were applied to `rebuild-schema-dev`. No main branch, production branch, physical fixture deletion or physical team deletion was performed. All result/lifecycle/quarantine changes are recorded in `canonical_change_log` with evidence references.
+All database changes were applied to `rebuild-schema-dev`, not the main or production branch. The 44 fixture-shell deletions were limited to the exact duplicate IDs in the user-approved manifest. Every deleted fixture has a full pre-change snapshot; all result, schedule and evidence rows remain preserved; all 42 survivor fixtures retain one accepted result and one current schedule. The operation is recorded in `canonical_change_log` and `fixture_reconciliation_audit`. No team records were physically merged or deleted.
