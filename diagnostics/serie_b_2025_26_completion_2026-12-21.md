@@ -68,7 +68,7 @@ Many pre-existing fixture shells had no canonical fixture key, preventing normal
 
 ## Data-quality issue
 
-The `historical_results_incomplete` issue for Serie B 2025/26 is now resolved with internal evidence record `cbe96885-7a83-48ea-9ac3-180a73d4f792`. The issue's resolution evidence records all 380 accepted results and the 71-fixture recovery batch.
+The `historical_results_incomplete` issue for Serie B 2025/26 is now resolved with internal evidence record `d099ed00-2322-4dd4-913e-f6594fabfb19`. The issue's resolution evidence records all 380 accepted results and the 71-fixture recovery batch.
 
 ## What remains open in Phase 1
 
