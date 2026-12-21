@@ -15,6 +15,35 @@ from pathlib import Path
 
 from .schemas import SCHEMAS
 
+# Headers a previous schema version wrote for a dataset that still exists.
+# Each entry lists the columns that version did not persist; the reader widens
+# the file in place with empty values, which is the same "unknown" state the
+# completion machinery exists to fill. A header that is not one of these exact
+# legacy shapes is still a hard error, so drift cannot pass silently.
+_LEGACY_HEADERS: dict[str, tuple[tuple[str, ...], ...]] = {
+    # Schema v5 did not persist model_feature_kickoff_utc.
+    "model_feature_match_observations": (("model_feature_kickoff_utc",),),
+    # The venue columns were added after the canonical snapshots of
+    # 2026-12-19; every producer before that wrote the shorter header.
+    "fixtures": (
+        (
+            "venue_id", "venue_name", "venue_classification",
+            "venue_owner_team_id", "is_neutral_venue", "venue_source_id",
+            "venue_verification_status",
+        ),
+    ),
+}
+
+
+def legacy_missing_columns(dataset: str, fieldnames: list[str] | None) -> tuple[str, ...] | None:
+    """Return the columns a recognised legacy header omits, or None if unknown."""
+    if fieldnames is None:
+        return None
+    for missing in _LEGACY_HEADERS.get(dataset, ()):
+        if list(fieldnames) == [column for column in SCHEMAS[dataset] if column not in missing]:
+            return missing
+    return None
+
 
 class CsvStore:
     def __init__(self, root: str | Path):
@@ -88,30 +117,21 @@ class CsvStore:
             reader = csv.DictReader(handle)
             expected = list(SCHEMAS[dataset])
             if reader.fieldnames != expected:
-                legacy_model_feature_header = [
-                    column
-                    for column in expected
-                    if column != "model_feature_kickoff_utc"
-                ]
-                if (
-                    dataset == "model_feature_match_observations"
-                    and reader.fieldnames == legacy_model_feature_header
-                ):
-                    # Schema v5 did not persist model_feature_kickoff_utc.
-                    # Migrate only this derived dataset; the adapter rebuilds
-                    # feature values from retained provider observations.
-                    migration_rows = list(reader)
-                else:
+                missing = legacy_missing_columns(dataset, reader.fieldnames)
+                if missing is None:
                     raise ValueError(
                         f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}"
                     )
+                migration_columns = missing
+                migration_rows = list(reader)
             else:
                 return list(reader)
 
         # Close the old file before atomically replacing it. This also works
         # on platforms that do not permit replacing an open file.
         for row in migration_rows:
-            row["model_feature_kickoff_utc"] = ""
+            for column in migration_columns:
+                row[column] = ""
             row["record_hash"] = ""
         self.write(dataset, migration_rows)
         return self.read(dataset)
