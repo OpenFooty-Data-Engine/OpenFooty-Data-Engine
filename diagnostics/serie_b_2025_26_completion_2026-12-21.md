@@ -72,10 +72,10 @@ The completeness checks above are database-status checks, not a claim that every
 
 | Record type | Verified evidence | Provisional evidence |
 |---|---:|---:|
-| Accepted results | 97 (96 TuttoMercatoWeb, 1 official Lega B) | 283 (OpenFootball football JSON) |
+| Accepted results | 380 (379 TuttoMercatoWeb, 1 official Lega B) | 0 |
 | Current schedule observations | 201 (142 official Lega B, 59 TuttoMercatoWeb) | 179 (OpenFootball football JSON) |
 
-The 283 results and 179 schedules remain accepted/current in the canonical database, but their attached evidence records are classified `provisional`. They have not been independently cross-checked fixture by fixture in this recovery. The season is therefore **complete for result/schedule population and lifecycle**, but **not fully source-verified**. These 462 evidence records form a separate verification backlog; they must not be silently relabelled `verified`.
+The 283 previously provisional result scores were cross-checked fixture by fixture against the full TMW matchday archive: 283/283 exact matches, zero mismatches, and zero unmatched fixtures. They now carry fixture-specific verified evidence. The remaining 179 schedule observations are still classified `provisional` from OpenFootball. The season is **complete for population, accepted results, exact kickoff coverage, and lifecycle**; all results are verified, but 179 early-season schedules still need independent source verification. See the [result verification report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_result_verification_2026-12-21.md) and [remaining evidence backlog](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_evidence_verification_backlog_2026-12-21.md).
 
 ## Data-quality issue
 
