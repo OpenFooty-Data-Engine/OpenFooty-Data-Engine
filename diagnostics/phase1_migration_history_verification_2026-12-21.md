@@ -5,9 +5,9 @@
 
 ## Registry check
 
-The live `openfooty.schema_migrations` registry contains every canonical migration from `002` through `019`, with no gaps:
+The live `openfooty.schema_migrations` registry contains every canonical migration from `002` through `020`, with no gaps:
 
-`002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019`.
+`002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020`.
 
 This includes:
 - 013 — immutable fixture identity fields and identity-only matching;
@@ -17,8 +17,9 @@ This includes:
 - 017 — evidence-backed fixture lifecycle updates;
 - 018 — league fixture identity matching independent of provider round labels;
 - 019 — approved duplicate fixture reconciliation.
+- 020 — auditable registration of existing fixture rows that lack canonical fixture keys; computes a SHA-256 fixture snapshot fingerprint and records the action in the canonical change log.
 
-The live registry descriptions and applied timestamps were inspected directly. Migration 019 is present in the registry.
+The live registry descriptions and applied timestamps were inspected directly. Migrations 019 and 020 are present in the registry. The `pgcrypto` extension is enabled for true SHA-256 snapshot fingerprints, and `openfooty.register_existing_fixture_key` is installed with execution granted to `openfooty_ingest`.
 
 ## Migration 001
 
@@ -31,4 +32,4 @@ Therefore, the absence of `001` from the `openfooty.schema_migrations` registry 
 
 ## Conclusion
 
-The live canonical migration registry is synchronized through migration 019. The 001 operational metadata tables are present. No migration history rows were fabricated or inserted, and no schema changes were made in this verification.
+The live canonical migration registry is synchronized through migration 020. The 001 operational metadata tables are present. No migration history rows were fabricated or inserted, and no schema changes were made in this verification.
