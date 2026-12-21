@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "report_type": "layer4_independent_fallback_recheck",
+  "review_date": "2026-11-25",
+  "governing_rule": "public_accessibility_blanket_permission_for_private_internal_use",
+  "no_new_accounts_or_credentials": true,
+  "no_paid_services_or_upgrades": true,
+  "live_api_requests": {
+    "american_soccer_analysis": 1,
+    "football_data_org": 0,
+    "strikerapi": 0
+  },
+  "candidates": [
+    {
+      "source_id": "american_soccer_analysis",
+      "docs_url": "https://app.americansocceranalysis.com/api/v1/__docs__/",
+      "openapi_url": "https://app.americansocceranalysis.com/api/v1/openapi.json",
+      "api_key_required": false,
+      "declared_data_license": "CC-BY-SA-4.0",
+      "endpoint": "/mls/games",
+      "filters": {
+        "status": "PreMatch",
+        "start_date": "2026-11-25",
+        "end_date": "2026-12-02"
+      },
+      "probe_url": "https://app.americansocceranalysis.com/api/v1/mls/games?status=PreMatch&start_date=2026-11-25&end_date=2026-12-02",
+      "http_status": 200,
+      "returned_records": 8,
+      "all_status_prematch": true,
+      "provider_native_game_ids_present": true,
+      "utc_kickoff_fields_present": true,
+      "future_kickoff_dates": [
+        "2026-11-28",
+        "2026-11-29"
+      ],
+      "target_competition_overlap_count": 0,
+      "target_competitions": [],
+      "limitations": [
+        "MLS is outside current 20 target competitions",
+        "Only eight future fixtures in bounded sample",
+        "No per-record source-native updated timestamp in returned fields",
+        "No independent schedule reconciliation performed"
+      ],
+      "decision": "REGIONAL_DISCOVERY_CANDIDATE_NOT_CURRENT_TARGET_FALLBACK"
+    },
+    {
+      "source_id": "football-data.org",
+      "pricing_url": "https://www.football-data.org/pricing",
+      "coverage_url": "https://www.football-data.org/coverage",
+      "api_reference_url": "https://www.football-data.org/documentation/api",
+      "plan": "Free",
+      "monthly_price_eur": 0,
+      "competition_limit": 12,
+      "calls_per_minute": 10,
+      "fixtures_available": true,
+      "schedules_delayed": true,
+      "scores_delayed": true,
+      "api_token_required": true,
+      "target_competition_overlap_count": 10,
+      "target_competitions": [
+        "Premier League",
+        "Championship",
+        "La Liga",
+        "Bundesliga",
+        "Serie A",
+        "Ligue 1",
+        "UEFA Champions League",
+        "Eredivisie",
+        "Primeira Liga",
+        "FIFA World Cup"
+      ],
+      "live_api_requests": 0,
+      "account_or_token_created": false,
+      "decision": "FREE_TIER_CANDIDATE_CREDENTIAL_AND_LIVE_QUALITY_TEST_PENDING"
+    },
+    {
+      "source_id": "strikerapi",
+      "docs_url": "https://strikerapi.com/docs/atlas",
+      "schedule_url": "https://strikerapi.com/docs/get-schedule",
+      "pricing_url": "https://strikerapi.com/pricing",
+      "plan": "Free",
+      "monthly_credits": 500,
+      "credit_card_required": false,
+      "account_and_api_key_required": true,
+      "target_competition_overlap_count": 12,
+      "future_schedule_endpoint_documented": true,
+      "upstream_record_lineage_disclosed": false,
+      "mutable_records_without_revision_history": true,
+      "account_or_key_created": false,
+      "decision": "FREE_TIER_CANDIDATE_INDEPENDENCE_UNPROVEN"
+    },
+    {
+      "source_id": "espn",
+      "adapter_competition_count": 7,
+      "natural_seven_competition_artifact_verified": false,
+      "source_state": "QUARANTINE_ONLY",
+      "decision": "EXISTING_REPLACEMENT_CANDIDATE_NATURAL_RUN_PENDING"
+    }
+  ],
+  "acceptance": {
+    "minimum_upcoming_fixtures": 30,
+    "minimum_target_competitions": 5,
+    "minimum_completed_results": 30,
+    "ordered_pairing_agreement_target": 0.99,
+    "exact_kickoff_agreement_target_where_published": 0.98,
+    "completed_score_agreement_target": 0.99,
+    "source_independence_required": true
+  },
+  "changes_made": {
+    "source_switches_changed": false,
+    "model_weights_changed": false,
+    "predictions_run": false,
+    "canonical_promotion": false
+  }
+}

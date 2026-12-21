@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "report_type": "bundesliga_matchday24_official_window_reconciliation",
+  "review_date": "2026-11-23",
+  "competition_id": "de-bundesliga",
+  "competition": "Bundesliga",
+  "season": "2026/27",
+  "round": "Matchday 24",
+  "official_dfb_matchday_window": {
+    "start_date": "2027-03-02",
+    "end_date": "2027-03-04",
+    "exact_day_assigned": false,
+    "source_url": "https://datencenter.dfb.de/competitions/bundesliga/seasons/2026-2027"
+  },
+  "official_bundesliga_matchday_status": "not_yet_scheduled",
+  "official_bundesliga_matchday_url": "https://www.bundesliga.com/en/bundesliga/matchday/cn/24",
+  "next_exact_scheduling_deadline": "No later than week beginning 2026-12-21",
+  "scheduling_notice_url": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955",
+  "openfootball": {
+    "source_id": "openfootball_football_json",
+    "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/de.1.json",
+    "retrieved_at_utc": "2026-11-22T18:02:00Z",
+    "date": "2027-03-03",
+    "time": null,
+    "timezone": null
+  },
+  "openligadb": {
+    "source_id": "openligadb",
+    "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+    "retrieved_at_utc": "2026-11-22T18:03:07Z",
+    "kickoff_utc": "2027-03-02T19:30:00Z",
+    "match_finished_flag": false,
+    "result_verification_status": "unverified"
+  },
+  "pairing_comparison": {
+    "count": 9,
+    "exact_name_matches": 8,
+    "alias_normalized_matches": 1,
+    "unmatched": 0,
+    "alias_used": "TSG 1899 Hoffenheim (OpenFootball) ↔ TSG Hoffenheim (OpenLigaDB)"
+  },
+  "fixtures": [
+    {
+      "home": "Eintracht Frankfurt",
+      "away": "Borussia Dortmund",
+      "openfootball_fixture_id": "openfootball:fixture:0b637804cf32f2435c0b",
+      "openligadb_match_id": "83365"
+    },
+    {
+      "home": "FC Schalke 04",
+      "away": "1. FC Köln",
+      "openfootball_fixture_id": "openfootball:fixture:c0f57e281c97851ebb66",
+      "openligadb_match_id": "83370"
+    },
+    {
+      "home": "Bayer 04 Leverkusen",
+      "away": "TSG 1899 Hoffenheim",
+      "openfootball_fixture_id": "openfootball:fixture:541e397c3065949ae77b",
+      "openligadb_match_id": "83364"
+    },
+    {
+      "home": "FC Bayern München",
+      "away": "SC Freiburg",
+      "openfootball_fixture_id": "openfootball:fixture:e12dc84401e3db95f4d9",
+      "openligadb_match_id": "83363"
+    },
+    {
+      "home": "SV Werder Bremen",
+      "away": "1. FSV Mainz 05",
+      "openfootball_fixture_id": "openfootball:fixture:249c6bcf9fbe80105fce",
+      "openligadb_match_id": "83369"
+    },
+    {
+      "home": "1. FC Union Berlin",
+      "away": "FC Augsburg",
+      "openfootball_fixture_id": "openfootball:fixture:6ece631b513063d286db",
+      "openligadb_match_id": "83366"
+    },
+    {
+      "home": "SV 07 Elversberg",
+      "away": "RB Leipzig",
+      "openfootball_fixture_id": "openfootball:fixture:fe315d8b7a2d4bd03046",
+      "openligadb_match_id": "83371"
+    },
+    {
+      "home": "Borussia Mönchengladbach",
+      "away": "VfB Stuttgart",
+      "openfootball_fixture_id": "openfootball:fixture:20b30fbae1e69d05d8b2",
+      "openligadb_match_id": "83367"
+    },
+    {
+      "home": "Hamburger SV",
+      "away": "SC Paderborn 07",
+      "openfootball_fixture_id": "openfootball:fixture:4b45d270b1cf2fea3ad4",
+      "openligadb_match_id": "83368"
+    }
+  ],
+  "conclusion": "No confirmed conflict: both source dates fall within the official matchday window. Exact day and kickoff time remain unverified; do not canonicalize either provider timestamp.",
+  "canonical_update_authorized": false,
+  "limitations": [
+    "DFL exact scheduling is pending; official window is not an exact kickoff assignment.",
+    "OpenFootball provides no time or timezone for these fixtures.",
+    "OpenLigaDB false match-finished flag does not prove scheduled status.",
+    "This report is fixture reconciliation evidence, not source-rights approval or canonical ingestion."
+  ]
+}

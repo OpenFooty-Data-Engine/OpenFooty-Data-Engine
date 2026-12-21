@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_live_source_smoke_reconciliation",
+  "review_date": "2026-11-23",
+  "workflow_run_id": 45200027313,
+  "artifact_id": 14830402927,
+  "generated_at_utc": "2026-11-23T14:59:14.266331Z",
+  "storage_boundary": "quarantine_only",
+  "source_id": "openfootball_football_json",
+  "parser_version": "2",
+  "season": "2026/27",
+  "competition_count": 8,
+  "team_count": 156,
+  "fixture_count": 2916,
+  "unique_fixture_ids": 2916,
+  "duplicate_fixture_ids": 0,
+  "duplicate_identity_date_keys": 0,
+  "fixture_status_counts": {
+    "completed": 441,
+    "unknown": 2475
+  },
+  "future_date_candidates_after_retrieval_date": 1959,
+  "future_date_candidates_with_local_time": 497,
+  "future_date_candidates_without_local_time": 1462,
+  "future_date_candidates_with_timezone": 0,
+  "past_dated_unknown_without_result": 516,
+  "provider_native_source_record_ids_present": 0,
+  "per_row_record_hashes_present": 0,
+  "venue_values_present": 0,
+  "latest_completed_result_date": "2026-09-20",
+  "result_age_days_at_retrieval": 64,
+  "canonical_ingestion": false,
+  "prediction_use_authorized": false,
+  "payload_sha256_by_competition": {
+    "eng-championship": "869f91d6f0c3d48e50c3a7c05d5a220e309077c47ff48a15f3848b78bc346d45",
+    "es-laliga": "4b1a9906e3f2b279a1f25497a38f2f58e21ec19ea726b882fa646da7c07bc0e0",
+    "nl-eredivisie": "970507a228aa4ccd2968d52a9862b0d2844148bc548bc7ffe5e83d1c0d8f0517",
+    "pt-primeira-liga": "57cac2d6caab5a303d0b846ce523462b4571da10766a128ac0a5102bd0182e7e",
+    "it-serie-a": "721a6c220fecb8208287e41401fa2fce652cd23765ce58a39bf98cdaa3d528ad",
+    "fr-ligue-1": "f875275f835e378fc8c4e7d48c7a2f327e7d426237bd057fe652fd47f30b5a4f",
+    "de-bundesliga": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681",
+    "eng-pl": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+  },
+  "interpretation": "The source supplied 2,916 fixture rows across eight competitions. Rows with full-time scores are completed; rows without a full-time score are unknown. A future kickoff date is only a future-date candidate, not proof of scheduled status. All 1,959 future-date candidates have unknown status; 1,462 lack local kickoff time and all lack timezone.",
+  "limitations": [
+    "No provider-native source_record_id was supplied.",
+    "No per-row record_hash, venue or timezone was present in the normalized fixture rows.",
+    "The latest completed result is 64 days old; result coverage is stale.",
+    "No future-date candidate can be labelled scheduled from this source alone.",
+    "All observations remain in quarantine; no canonical ingestion or prediction use is authorized."
+  ]
+}

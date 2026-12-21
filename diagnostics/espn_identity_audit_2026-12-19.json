@@ -1,0 +1,750 @@
+{
+  "already_approved_count": 0,
+  "ambiguous": [],
+  "ambiguous_count": 0,
+  "archive_dir": "data/quarantine/espn_summary_archive",
+  "archive_observation_count": 7,
+  "content_sha256": "3fe085d0dfdcedcf1d42b584937a2f5471ad4af4c78d2d6a7238d6c51c8708a4",
+  "duplicate_count": 0,
+  "duplicates": [],
+  "fixtures_path": "data/processed/fixtures.csv",
+  "forward_report_path": "diagnostics/forward_corpus_2026-12-19_346e6fad1491493f.json",
+  "forward_window_team_count": 6,
+  "mappings": [
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "esp-segunda-division",
+      "decision_required": true,
+      "espn_competition_slug": "esp.2",
+      "evidence_refs": [
+        "espn-archive:401883102:record_sha256:8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+        "espn-archive:401883102:team_stats_sha256:338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+        "source-retrieved-at-utc:2026-11-27T21:27:49.961074Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+      "retrieved_at_utc": "2026-11-27T21:27:49.961074Z",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_event_ids": [
+        "401883102"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "17534",
+      "source_team_name": "Legan\u00e9s",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "esp-segunda-division",
+      "decision_required": true,
+      "espn_competition_slug": "esp.2",
+      "evidence_refs": [
+        "espn-archive:401883102:record_sha256:8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+        "espn-archive:401883102:team_stats_sha256:338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+        "source-retrieved-at-utc:2026-11-27T21:27:49.961074Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+      "retrieved_at_utc": "2026-11-27T21:27:49.961074Z",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_event_ids": [
+        "401883102"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "11487",
+      "source_team_name": "CD Sabadell",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "736d4ece-d18f-5c86-b639-36bfcb1e2bfc"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899531:record_sha256:4d8ed1232c55d13aefaf8e9134f39824c116ba157c6a8fa4618c5db97183a742",
+        "espn-archive:401899531:team_stats_sha256:798040e3ace6185bdc09edb8792298e5725b4009bb96993804bf4526d4abb24f",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899531",
+        "source-retrieved-at-utc:2026-11-25T21:29:07.754205Z",
+        "canonical-team:736d4ece-d18f-5c86-b639-36bfcb1e2bfc:Pisa"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "736d4ece-d18f-5c86-b639-36bfcb1e2bfc",
+      "proposed_canonical_team_name": "Pisa",
+      "record_sha256": "4d8ed1232c55d13aefaf8e9134f39824c116ba157c6a8fa4618c5db97183a742",
+      "retrieved_at_utc": "2026-11-25T21:29:07.754205Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899531"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "3956",
+      "source_team_name": "Pisa",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899531",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "798040e3ace6185bdc09edb8792298e5725b4009bb96993804bf4526d4abb24f"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "bc4fa6e2-4294-511b-b73f-eaf2d24163a7"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899531:record_sha256:4d8ed1232c55d13aefaf8e9134f39824c116ba157c6a8fa4618c5db97183a742",
+        "espn-archive:401899531:team_stats_sha256:798040e3ace6185bdc09edb8792298e5725b4009bb96993804bf4526d4abb24f",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899531",
+        "source-retrieved-at-utc:2026-11-25T21:29:07.754205Z",
+        "canonical-team:bc4fa6e2-4294-511b-b73f-eaf2d24163a7:Modena"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+      "proposed_canonical_team_name": "Modena",
+      "record_sha256": "4d8ed1232c55d13aefaf8e9134f39824c116ba157c6a8fa4618c5db97183a742",
+      "retrieved_at_utc": "2026-11-25T21:29:07.754205Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899531"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "2573",
+      "source_team_name": "Modena",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899531",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "798040e3ace6185bdc09edb8792298e5725b4009bb96993804bf4526d4abb24f"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "587e672b-5f25-559e-8d21-f924f82f1f3e"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899533:record_sha256:fd289bf95c29060c21bb326552e300682fe143a79dc8d0ea9676c685da8eead1",
+        "espn-archive:401899533:team_stats_sha256:0e3eb263cc188c0547b56abeecb25eabb585016376181f44b31b7d25cb8ae9c4",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899533",
+        "source-retrieved-at-utc:2026-11-25T21:29:08.327257Z",
+        "canonical-team:587e672b-5f25-559e-8d21-f924f82f1f3e:Padova"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+      "proposed_canonical_team_name": "Padova",
+      "record_sha256": "fd289bf95c29060c21bb326552e300682fe143a79dc8d0ea9676c685da8eead1",
+      "retrieved_at_utc": "2026-11-25T21:29:08.327257Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899533"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "3952",
+      "source_team_name": "Padova",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899533",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "0e3eb263cc188c0547b56abeecb25eabb585016376181f44b31b7d25cb8ae9c4"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "3708ab86-33e2-56a5-b268-9e1a5e056c40"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899533:record_sha256:fd289bf95c29060c21bb326552e300682fe143a79dc8d0ea9676c685da8eead1",
+        "espn-archive:401899533:team_stats_sha256:0e3eb263cc188c0547b56abeecb25eabb585016376181f44b31b7d25cb8ae9c4",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899533",
+        "source-retrieved-at-utc:2026-11-25T21:29:08.327257Z",
+        "canonical-team:3708ab86-33e2-56a5-b268-9e1a5e056c40:Sampdoria"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+      "proposed_canonical_team_name": "Sampdoria",
+      "record_sha256": "fd289bf95c29060c21bb326552e300682fe143a79dc8d0ea9676c685da8eead1",
+      "retrieved_at_utc": "2026-11-25T21:29:08.327257Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899533"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "2734",
+      "source_team_name": "Sampdoria",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899533",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "0e3eb263cc188c0547b56abeecb25eabb585016376181f44b31b7d25cb8ae9c4"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "ac253947-cfad-506d-9b65-7bca4f5bfe6a"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899534:record_sha256:3e65ecb118d6ea9b9288b45ff641b41215e5cc2af72e66b6a0d3bde5b958f6f5",
+        "espn-archive:401899534:team_stats_sha256:8f03d836472ba68c41d2bcbcf99203f3afa306233f4cbc143620a3044439dcb3",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899534",
+        "source-retrieved-at-utc:2026-11-25T21:29:08.843898Z",
+        "canonical-team:ac253947-cfad-506d-9b65-7bca4f5bfe6a:Mantova"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+      "proposed_canonical_team_name": "Mantova",
+      "record_sha256": "3e65ecb118d6ea9b9288b45ff641b41215e5cc2af72e66b6a0d3bde5b958f6f5",
+      "retrieved_at_utc": "2026-11-25T21:29:08.843898Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899534"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "3991",
+      "source_team_name": "Mantova",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899534",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "8f03d836472ba68c41d2bcbcf99203f3afa306233f4cbc143620a3044439dcb3"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e"
+      ],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899534:record_sha256:3e65ecb118d6ea9b9288b45ff641b41215e5cc2af72e66b6a0d3bde5b958f6f5",
+        "espn-archive:401899534:team_stats_sha256:8f03d836472ba68c41d2bcbcf99203f3afa306233f4cbc143620a3044439dcb3",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899534",
+        "source-retrieved-at-utc:2026-11-25T21:29:08.843898Z",
+        "canonical-team:9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e:Arezzo"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "NO_CANONICAL_FIXTURE",
+      "forward_window_fixture_count": 1,
+      "forward_window_team": true,
+      "proposed_canonical_team_id": "9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e",
+      "proposed_canonical_team_name": "Arezzo",
+      "record_sha256": "3e65ecb118d6ea9b9288b45ff641b41215e5cc2af72e66b6a0d3bde5b958f6f5",
+      "retrieved_at_utc": "2026-11-25T21:29:08.843898Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899534"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "3345",
+      "source_team_name": "Arezzo",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899534",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "8f03d836472ba68c41d2bcbcf99203f3afa306233f4cbc143620a3044439dcb3"
+    },
+    {
+      "candidate_count": 1,
+      "candidate_team_ids": [
+        "5bc34c0d-5b59-5676-97ec-6b8bd8861f4e"
+      ],
+      "canonical_membership_confirmed": true,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899537:record_sha256:cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+        "espn-archive:401899537:team_stats_sha256:2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+        "source-retrieved-at-utc:2026-11-25T21:29:07.179087Z",
+        "canonical-team:5bc34c0d-5b59-5676-97ec-6b8bd8861f4e:Cremonese",
+        "canonical-membership:5bc34c0d-5b59-5676-97ec-6b8bd8861f4e:it-serie-b:it-serie-b:2026-27:confirmed"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": "5bc34c0d-5b59-5676-97ec-6b8bd8861f4e",
+      "proposed_canonical_team_name": "Cremonese",
+      "record_sha256": "cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+      "retrieved_at_utc": "2026-11-25T21:29:07.179087Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899537"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "4050",
+      "source_team_name": "Cremonese",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+      "status": "PROPOSED_EXACT_NAME",
+      "team_stats_sha256": "2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899537:record_sha256:cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+        "espn-archive:401899537:team_stats_sha256:2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+        "source-retrieved-at-utc:2026-11-25T21:29:07.179087Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+      "retrieved_at_utc": "2026-11-25T21:29:07.179087Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899537"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "4055",
+      "source_team_name": "US Avellino",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915293:record_sha256:1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+        "espn-archive:401915293:team_stats_sha256:3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.064805Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+      "retrieved_at_utc": "2026-11-25T21:29:06.064805Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915293"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "494",
+      "source_team_name": "Slavia Prague",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915293:record_sha256:1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+        "espn-archive:401915293:team_stats_sha256:3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.064805Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+      "retrieved_at_utc": "2026-11-25T21:29:06.064805Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915293"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "102",
+      "source_team_name": "Villarreal",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915378:record_sha256:819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+        "espn-archive:401915378:team_stats_sha256:d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.671637Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+      "retrieved_at_utc": "2026-11-25T21:29:06.671637Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915378"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "21922",
+      "source_team_name": "Sabah FK",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915378:record_sha256:819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+        "espn-archive:401915378:team_stats_sha256:d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.671637Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+      "retrieved_at_utc": "2026-11-25T21:29:06.671637Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915378"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "83",
+      "source_team_name": "Barcelona",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53"
+    }
+  ],
+  "notes": [
+    "Exact-name proposals are review candidates only. They are not approved links.",
+    "No ESPN identity link is created, changed or approved by this audit.",
+    "A scope approval without approved ESPN links promotes zero rows."
+  ],
+  "promotable_observation_count": 0,
+  "proposed_mapping_count": 7,
+  "registry_path": "data/identity/forward_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+  "report_type": "espn_identity_audit",
+  "report_version": "espn-identity-audit-v1",
+  "schema_version": 1,
+  "source_id": "espn",
+  "source_team_row_count": 14,
+  "status_counts": {
+    "PROPOSED_EXACT_NAME": 7,
+    "UNMAPPED": 7
+  },
+  "unmapped": [
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "esp-segunda-division",
+      "decision_required": true,
+      "espn_competition_slug": "esp.2",
+      "evidence_refs": [
+        "espn-archive:401883102:record_sha256:8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+        "espn-archive:401883102:team_stats_sha256:338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+        "source-retrieved-at-utc:2026-11-27T21:27:49.961074Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+      "retrieved_at_utc": "2026-11-27T21:27:49.961074Z",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_event_ids": [
+        "401883102"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "17534",
+      "source_team_name": "Legan\u00e9s",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "esp-segunda-division",
+      "decision_required": true,
+      "espn_competition_slug": "esp.2",
+      "evidence_refs": [
+        "espn-archive:401883102:record_sha256:8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+        "espn-archive:401883102:team_stats_sha256:338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+        "source-retrieved-at-utc:2026-11-27T21:27:49.961074Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+      "retrieved_at_utc": "2026-11-27T21:27:49.961074Z",
+      "season_id": "esp-segunda-division:2026-27",
+      "source_event_ids": [
+        "401883102"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "11487",
+      "source_team_name": "CD Sabadell",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/summary?event=401883102",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "it-serie-b",
+      "decision_required": true,
+      "espn_competition_slug": "ita.2",
+      "evidence_refs": [
+        "espn-archive:401899537:record_sha256:cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+        "espn-archive:401899537:team_stats_sha256:2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+        "source-retrieved-at-utc:2026-11-25T21:29:07.179087Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "cf87ac7bea3ec8f0e9787bd2ecb2c14ee748004e8a7dd04874215fa40060b8b1",
+      "retrieved_at_utc": "2026-11-25T21:29:07.179087Z",
+      "season_id": "it-serie-b:2026-27",
+      "source_event_ids": [
+        "401899537"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "4055",
+      "source_team_name": "US Avellino",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/summary?event=401899537",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "2107ac8121b622e724ef7ed0dcc27a66c23f187d86c7c85cefd27770fb70659e"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915293:record_sha256:1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+        "espn-archive:401915293:team_stats_sha256:3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.064805Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+      "retrieved_at_utc": "2026-11-25T21:29:06.064805Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915293"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "494",
+      "source_team_name": "Slavia Prague",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915293:record_sha256:1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+        "espn-archive:401915293:team_stats_sha256:3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.064805Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "1f6d06f46bddb9469c0055c4c0eb8bd4136bd25aa4934d93102441d21de654d7",
+      "retrieved_at_utc": "2026-11-25T21:29:06.064805Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915293"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "102",
+      "source_team_name": "Villarreal",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915293",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "3ced0901cfb9f199a755c9226bdb8d0e90ff5d7c72da4ad7bfdb70cb06c360f0"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915378:record_sha256:819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+        "espn-archive:401915378:team_stats_sha256:d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.671637Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+      "retrieved_at_utc": "2026-11-25T21:29:06.671637Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915378"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "21922",
+      "source_team_name": "Sabah FK",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53"
+    },
+    {
+      "candidate_count": 0,
+      "candidate_team_ids": [],
+      "canonical_membership_confirmed": false,
+      "competition_id": "uefa-champions-league",
+      "decision_required": true,
+      "espn_competition_slug": "uefa.champions",
+      "evidence_refs": [
+        "espn-archive:401915378:record_sha256:819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+        "espn-archive:401915378:team_stats_sha256:d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53",
+        "source-url:https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+        "source-retrieved-at-utc:2026-11-25T21:29:06.671637Z"
+      ],
+      "fixture_id": null,
+      "fixture_match_reason": "IDENTITY_UNRESOLVED",
+      "forward_window_fixture_count": 0,
+      "forward_window_team": false,
+      "proposed_canonical_team_id": null,
+      "proposed_canonical_team_name": null,
+      "record_sha256": "819f89c6619da061eee68afd57595ef45dbd449949ea9bf0da107b74f3af3331",
+      "retrieved_at_utc": "2026-11-25T21:29:06.671637Z",
+      "season_id": "uefa-champions-league:2026-27",
+      "source_event_ids": [
+        "401915378"
+      ],
+      "source_id": "espn",
+      "source_name_conflict": false,
+      "source_team_id": "83",
+      "source_team_name": "Barcelona",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/summary?event=401915378",
+      "status": "UNMAPPED",
+      "team_stats_sha256": "d4554ebe79c8f24d8ff0a371f1fb243c0b952f02423f370e5a870550ba1e8b53"
+    }
+  ],
+  "unmapped_count": 7
+}

@@ -1,0 +1,2444 @@
+{
+  "approved_scope": {
+    "approval_hashes": [
+      "51f27e3ca81007583d1c0da70403cca46e059c2ee7ffa482d8c5e25c8101a7a9",
+      "ffccbd6e5248e67e5cbe0d6767e7da23820c84934fdda5b996e8d6a140d7cd53"
+    ],
+    "approval_record_count": 2,
+    "approved_pair_count": 55,
+    "competitions": [
+      "de-bundesliga",
+      "eng-championship",
+      "eng-pl",
+      "es-laliga",
+      "esp-segunda-division",
+      "fr-ligue-1",
+      "it-serie-a",
+      "it-serie-b",
+      "nl-eredivisie",
+      "pt-primeira-liga",
+      "uefa-champions-league"
+    ],
+    "metrics": [
+      "corners",
+      "fouls",
+      "possession_percent",
+      "shots",
+      "shots_on_target"
+    ]
+  },
+  "baseline_forward_report": "diagnostics/forward_rebuild_2026-12-19/forward_corpus_2026-12-19_5df9a34f2c9d9b37.json",
+  "by_competition": {
+    "de-bundesliga": {
+      "cleared": 5,
+      "partially_cleared": 0,
+      "still_blocked": 3,
+      "total": 8
+    },
+    "eng-championship": {
+      "cleared": 5,
+      "partially_cleared": 0,
+      "still_blocked": 6,
+      "total": 11
+    },
+    "eng-pl": {
+      "cleared": 7,
+      "partially_cleared": 0,
+      "still_blocked": 3,
+      "total": 10
+    },
+    "es-laliga": {
+      "cleared": 7,
+      "partially_cleared": 0,
+      "still_blocked": 3,
+      "total": 10
+    },
+    "it-serie-a": {
+      "cleared": 7,
+      "partially_cleared": 0,
+      "still_blocked": 1,
+      "total": 8
+    },
+    "it-serie-b": {
+      "cleared": 5,
+      "partially_cleared": 0,
+      "still_blocked": 4,
+      "total": 9
+    },
+    "nl-eredivisie": {
+      "cleared": 6,
+      "partially_cleared": 0,
+      "still_blocked": 2,
+      "total": 8
+    },
+    "pt-primeira-liga": {
+      "cleared": 7,
+      "partially_cleared": 0,
+      "still_blocked": 2,
+      "total": 9
+    }
+  },
+  "canonical_statistics": {
+    "fixtures": 829,
+    "rows": 8947
+  },
+  "change_from_baseline": {
+    "cleared": 49,
+    "still_blocked": 24
+  },
+  "cleared_previous_blockers": {
+    "PACKAGE_READINESS_BLOCKED:away:recent_matches": 5,
+    "PACKAGE_READINESS_BLOCKED:away:tactics": 49,
+    "PACKAGE_READINESS_BLOCKED:away:venue_matches": 5,
+    "PACKAGE_READINESS_BLOCKED:home:recent_matches": 5,
+    "PACKAGE_READINESS_BLOCKED:home:tactics": 49,
+    "PACKAGE_READINESS_BLOCKED:home:venue_matches": 5
+  },
+  "fixtures": [
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:362f42572cac35a203cf",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:5216cd17d428734c5c58",
+      "history_prior_completed_matches": 52,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_5216cd17d428734c5c58_333eba50fce2b1ce5ccc27749758c70955024c9650bc806f3ad8e3fa3d066062.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:5567db78e7d117f6931c",
+      "history_prior_completed_matches": 8,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:58ec163a2ba9fa6504f7",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_58ec163a2ba9fa6504f7_9d08b7ecbaa6a945f27ee8a0cb47e1538f67f884ecf1e5916e742647ad06dc13.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:c462320ab539bab74579",
+      "history_prior_completed_matches": 52,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_c462320ab539bab74579_24fe9e9b86f2318af8e9799a75c47d92ee93f807659c6af3f03eed6a214fdaa5.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:f24718792b788669bc6e",
+      "history_prior_completed_matches": 8,
+      "kickoff_utc": "2026-12-19T12:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:0d95bdae3c30a7a22506",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-19T13:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:081c75a9309bde83c71a",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/official_fixture_081c75a9309bde83c71a_c459d66d0b4233dd1834190a062573d43011dcdef8509546628d5fcc29a0c0a9.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:away:venue_matches",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:45043c3845f79bdc6b6d",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/official_fixture_45043c3845f79bdc6b6d_5df1da41869f20146cc487316c8310d492242dc36427060ce2a4bf12bf9f30fe.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:away:venue_matches",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:5bd060db14f543983eea",
+      "history_prior_completed_matches": 0,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:61cd271174cc309f8bfe",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/official_fixture_61cd271174cc309f8bfe_4cc798ca01eba4d16db8dba192a39d98b5946c4a59672c44a2ea77bc3d629961.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:away:venue_matches",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:c290383779c1468a3d53",
+      "history_prior_completed_matches": 0,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:d74073fd17e85f081264",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_d74073fd17e85f081264_de533b5c36426981eb7f4d288702b7b53d66553abfc1d7d82f4dbffde9261aa1.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:18853377e8b8609f5abf",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_18853377e8b8609f5abf_d8abb747e2ad79b2f5cd23a6ad91ac28ca41c1b5921b976d32b1d0170323dcda.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:877e728616257bded214",
+      "history_prior_completed_matches": 37,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_877e728616257bded214_7379831647f061d7456630fcf4399913607275d57bbf50909af204c92da9522a.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:a0786f553282967f5aa0",
+      "history_prior_completed_matches": 3,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:be35b0b554febf08fbca",
+      "history_prior_completed_matches": 3,
+      "kickoff_utc": "2026-12-19T14:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:0aeb1589970c589dd082",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:3b92ffbd83acb2f23e2c",
+      "history_prior_completed_matches": 53,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_3b92ffbd83acb2f23e2c_7cb695fc18589794015689990a61294c78bf1f89d6a1b1b4eb2189a973172434.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:4ba80aae4617a4811db5",
+      "history_prior_completed_matches": 4,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:52647cb6ba20c23bef72",
+      "history_prior_completed_matches": 42,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_52647cb6ba20c23bef72_28eedd23828d7c1d89f77bdec10539fdc4c4b85507ab0e0a204cb908f5cfb4d1.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:6aa1d9fa036d679e12fc",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:9a4738cf3c3de17ab317",
+      "history_prior_completed_matches": 52,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_9a4738cf3c3de17ab317_a12a9ce9c0340b415a3b9fc2a77964e65d348f00613dcc87a90ed0f0560147aa.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:a2a93f9b1d5caa468cf2",
+      "history_prior_completed_matches": 5,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:a51877595ede4645b827",
+      "history_prior_completed_matches": 52,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_a51877595ede4645b827_13616cbec225155f9427c1c1d930e78a955c924ef249cfc4fc981718110acddd.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-championship",
+      "fixture_id": "openfootball:fixture:c64ca611066db4b9956a",
+      "history_prior_completed_matches": 8,
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-championship:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:e1e4b635caa8a40a5518",
+      "history_prior_completed_matches": 44,
+      "kickoff_utc": "2026-12-19T15:15:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_e1e4b635caa8a40a5518_bd3920bbf16f97257f94bb9153a40f66a0639637f446fb6af9b920ff0a0f2c22.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:1e4b547d870890788252",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-19T15:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_1e4b547d870890788252_fe891b2eae7bbd5fe6fce899930fc3e18de6672805756fb2b51f365b9f33a1d4.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:77c7bf4751c2d273f5fd",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T16:15:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/official_fixture_77c7bf4751c2d273f5fd_e75f70862b96c38d052191d9a7146957ffcb46a49bd9825e7f95afc08d6a64f1.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:away:venue_matches",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:62cf5ad33ab028b8632e",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-19T17:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_62cf5ad33ab028b8632e_f81ae3857494096cc253c62ec9b8d476c26330a63aa1eceddb75ebb40219a5ee.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:364c84e4d38efecbfd33",
+      "history_prior_completed_matches": 44,
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_364c84e4d38efecbfd33_77411f353e73981b3ef399ecaa5f2177dabc4dd9c94339940c3f565c17062356.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:8980afb167b7ded748da",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_8980afb167b7ded748da_b2112506244d43b558d6a5b411b725a5394fdba9b0956cc3728339abb3dd86dc.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:fa9796f46a7b3b4a5f5b",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_fa9796f46a7b3b4a5f5b_799db2775946880e104e06ab0c8baf209fda745eb76c968236513f957f3ef000.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:f66287b44bf13e21a23e",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-19T17:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_f66287b44bf13e21a23e_0ddbfcb31af597e40999143571407cd9f6c854785a78924baf41e485bee5d899.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ddcac6c2f6ef8baba057",
+      "history_prior_completed_matches": 39,
+      "kickoff_utc": "2026-12-19T18:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_ddcac6c2f6ef8baba057_5d0aafca10b3ba7c54db0dd7b04df7f5722718517bd470df0760137a14416afa.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:d725c1c6c80c97cd4798",
+      "history_prior_completed_matches": 0,
+      "kickoff_utc": "2026-12-19T18:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:cf54d558033926493963",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-19T19:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_cf54d558033926493963_3c9a223081f1d31ec425534ad977f4737c72719b537a9cd24caa213261f228d8.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:9d568a713ef9e8739ab2",
+      "history_prior_completed_matches": 39,
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_9d568a713ef9e8739ab2_69187490c603f6853859848f79bbfc4b3d9224687dbba7e35dbc40acf18351fd.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:fbf542a76bc84c4cd1d4",
+      "history_prior_completed_matches": 44,
+      "kickoff_utc": "2026-12-19T20:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_fbf542a76bc84c4cd1d4_b4360cec913ca5ffa02fbb6afd995b73d2206e81ebd1647a8b9b6362d4e31f18.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ffc890b4ff2d3316b5ca",
+      "history_prior_completed_matches": 40,
+      "kickoff_utc": "2026-12-19T20:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_ffc890b4ff2d3316b5ca_db9803b8516520cfea681b9d22f8b26b0b002407fa34eb14739a0bcfe834101f.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:7d102b0eeb2c13126bb0",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-20T11:15:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:a398fbdbaa90e5f17f68",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T11:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_a398fbdbaa90e5f17f68_c8ebb961e825b6642195504749b9d1f9f04e3b47d179a80296ac61acc6d50486.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:ba68a5df5dc33be72642",
+      "history_prior_completed_matches": 6,
+      "kickoff_utc": "2026-12-20T13:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:3b9ee71d58caa653318b",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_3b9ee71d58caa653318b_09cd5713f249822adc0b7288ebff533cde9151e3f8aad066fee7e3222f7657d8.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:be377bea78b43548507e",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-20T13:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:647a143675a9e285e195",
+      "history_prior_completed_matches": 0,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:085086ceb89d0c340810",
+      "history_prior_completed_matches": 5,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:349eb6064f036e5d261b",
+      "history_prior_completed_matches": 42,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_349eb6064f036e5d261b_226a38e806f3b60cb418bb2e1087f4b322a7f85500175e340f59400891508e43.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:79a2e0071568a2694adf",
+      "history_prior_completed_matches": 5,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:ac3b2ce28045b3a86447",
+      "history_prior_completed_matches": 42,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_ac3b2ce28045b3a86447_6f006697aaf63a313594714a42f7bfb65ad807e4e12feab5c2a37d3c65c523a3.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:cf68cd5131a41fa07aa8",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_cf68cd5131a41fa07aa8_c48745cce3da250b0382591902dfbc056a823cbe10172df3685a4ef8478a3412.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:81fb550ad7a324c41897",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-20T14:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_81fb550ad7a324c41897_753aff2321ebf6dfed1ffe7964f813615371a99cc6a2624cb788eab622520a41.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:14e7873c7285a0a86299",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T15:15:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_14e7873c7285a0a86299_3510f7658806b873a7e9eaa7b14ee7dcbca44e6f22d3d35fda4baeaf8ba2fe0d.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:64d46d699c37288d2a3b",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-20T15:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_64d46d699c37288d2a3b_ff7003e42c60b53afbf09487261dbf8ea1d89a089e1677602c9da385fdf00e27.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:aeaa6d57f602888a9b59",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-20T15:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_aeaa6d57f602888a9b59_acc5fe424f46821093ef3c6e56bd72a1dd6405092095cdb32cdafd64f4c55cf7.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-b",
+      "fixture_id": "official:fixture:6334935cc33a51c5ec99",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-20T16:15:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/official_fixture_6334935cc33a51c5ec99_3971b5322197bbade4f5d03607e901f5f59ecc1b98075ceecbf7aec9ba88f338.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:away:venue_matches",
+        "PACKAGE_READINESS_BLOCKED:home:recent_matches",
+        "PACKAGE_READINESS_BLOCKED:home:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:venue_matches"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-b:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:1d2940aad11e80a48daf",
+      "history_prior_completed_matches": 38,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_1d2940aad11e80a48daf_603e3d65a1de56607b0390bbc5c63231aa20a9a21689fa08fb760219383c51d7.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:20c194fb8c6197bc8471",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_20c194fb8c6197bc8471_46e89ae65b40185ac1e6f25ea30a7b428be433ae55cd3cc201bef253bf99ce1d.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:d201b181dbe9336ab929",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T17:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_d201b181dbe9336ab929_dd6932d8add7152fbed0c86cf5a633eda05643a9f43e626a4d1ef89aab43ec49.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:49a6d4055181d00b6ed9",
+      "history_prior_completed_matches": 44,
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_49a6d4055181d00b6ed9_4c242c918f1076d337bc2c89556ba79d66c4cd413e849d7bae04c88763beb85d.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:ed6db7c0c25ecf5a7adf",
+      "history_prior_completed_matches": 42,
+      "kickoff_utc": "2026-12-20T17:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_ed6db7c0c25ecf5a7adf_f0b4d88928d7ac65505f2670737523e353685905e2251dd9a93de18bcb46332b.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:ca8ee4cca8f61c04751b",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-20T18:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "de-bundesliga",
+      "fixture_id": "openfootball:fixture:2edc82e5b79033c71ef9",
+      "history_prior_completed_matches": 2,
+      "kickoff_utc": "2026-12-20T18:30:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "de-bundesliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "nl-eredivisie",
+      "fixture_id": "openfootball:fixture:85bfa9a842838f778b31",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-20T19:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_85bfa9a842838f778b31_7af01f1be0cb1903f458269af82b4cd22125d0121d95a5cdca59f6471ddb9438.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "nl-eredivisie:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "it-serie-a",
+      "fixture_id": "openfootball:fixture:120af9c0de897844edf2",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-20T19:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_120af9c0de897844edf2_c42273092447879a8330cce35bf0a316f0f665b63e1b4f20eacda8391827f07e.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "it-serie-a:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:533688a1494f5307fe1a",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-20T20:00:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:58221cb162cf3b12a991",
+      "history_prior_completed_matches": 40,
+      "kickoff_utc": "2026-12-20T20:30:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_58221cb162cf3b12a991_4582b82f585fb011ca9995c9c13b9b989d99c2edfa6d10f5dc0086e3a0252799.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:e1c2f4975bc8770a4e2e",
+      "history_prior_completed_matches": 41,
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_e1c2f4975bc8770a4e2e_6c603b4b5b504300738fd7fd437636b993adc96052daf6b67763805bc124a027.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "es-laliga",
+      "fixture_id": "openfootball:fixture:193feb9f8e03de3a0806",
+      "history_prior_completed_matches": 43,
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_193feb9f8e03de3a0806_427c671e9c6644f4884c1125b71f03a63f65a35154d49925cc25a3bcd5399d26.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "es-laliga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "eng-pl",
+      "fixture_id": "openfootball:fixture:bcaf54fa515c953bdaf0",
+      "history_prior_completed_matches": 42,
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_bcaf54fa515c953bdaf0_17ebfadbe739309df093e067fc2779c22822f0cf2bc6db9dd32b5e9cf67707bd.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "eng-pl:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:9eb48d67b88a3818d8dd",
+      "history_prior_completed_matches": 40,
+      "kickoff_utc": "2026-12-21T20:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_9eb48d67b88a3818d8dd_cc8c2eff9bbc2d56721d122895e2da8839d9b48bd5d7439c2703ecf647d5eba2.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "change_from_baseline": "still_blocked",
+      "classification": "still_blocked",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:80014d48fbab34f59281",
+      "history_prior_completed_matches": 7,
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "minimum_history": 10,
+      "package_path": null,
+      "previous_block_reasons": [
+        "INSUFFICIENT_HISTORY"
+      ],
+      "readiness_status": null,
+      "season_id": "pt-primeira-liga:2026-27"
+    },
+    {
+      "block_reasons": [],
+      "change_from_baseline": "cleared",
+      "classification": "cleared",
+      "competition_id": "pt-primeira-liga",
+      "fixture_id": "openfootball:fixture:cdb2b18bc12d65d70b16",
+      "history_prior_completed_matches": 40,
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "minimum_history": 10,
+      "package_path": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus/2026-12-19/openfootball_fixture_cdb2b18bc12d65d70b16_5d4f42fbb86c1c10961f9e81d8fe51d3733f8839cde1eb9ca600ad468fe6cd40.json",
+      "previous_block_reasons": [
+        "PACKAGE_READINESS_BLOCKED:away:tactics",
+        "PACKAGE_READINESS_BLOCKED:home:tactics"
+      ],
+      "readiness_status": "LIMITED",
+      "season_id": "pt-primeira-liga:2026-27"
+    }
+  ],
+  "fixtures_in_horizon": 73,
+  "generated_at_utc": "2026-12-19T12:00:00Z",
+  "identity_registry": {
+    "alias_evidence_count": 140,
+    "approved_source_link_count": 632,
+    "identity_event_count": 656,
+    "registry_version": "openfooty-team-identity-registry-v1"
+  },
+  "ingestion_report": {
+    "already_present_rows": 8180,
+    "ambiguous_count": 0,
+    "conflict_count": 0,
+    "export_observation_count": 836,
+    "identity_unresolved_count": 272,
+    "matched_observation_count": 829,
+    "path": "data/processed/espn_statistics_ingestion_20261219T130257.732995Z.json",
+    "rows_prepared": 110,
+    "rows_written": 110,
+    "scope_sha256": "ffccbd6e5248e67e5cbe0d6767e7da23820c84934fdda5b996e8d6a140d7cd53",
+    "scope_unresolved_count": 29833,
+    "status": "INGESTED",
+    "unmatched_count": 0
+  },
+  "limitations": [
+    "All cleared packages are LIMITED, not full READY: availability and starting-XI evidence remain unknown.",
+    "The 24 still-blocked fixtures are INSUFFICIENT_HISTORY and are unaffected by statistics promotion.",
+    "The ten-match history threshold and 60/40 weighting are unchanged.",
+    "No model prediction or model-skill claim is made."
+  ],
+  "plan_deviation": {
+    "approved_pair_count": 55,
+    "identity_note": "Two owner-approved team aliases were added after the initial scope approval to resolve remaining tactical-history blockers; the approved scope pairs did not change.",
+    "note": "The owner approved an expanded 55-pair scope after the initial 35-pair approval. No unapproved pair was promoted.",
+    "proposed_pair_count": 35
+  },
+  "promoted_statistics_by_competition_and_metric": {
+    "de-bundesliga": {
+      "corners": {
+        "fixtures": 76,
+        "rows": 152
+      },
+      "fouls": {
+        "fixtures": 76,
+        "rows": 152
+      },
+      "possession_percent": {
+        "fixtures": 76,
+        "rows": 152
+      },
+      "shots": {
+        "fixtures": 76,
+        "rows": 152
+      },
+      "shots_on_target": {
+        "fixtures": 76,
+        "rows": 152
+      }
+    },
+    "eng-championship": {
+      "corners": {
+        "fixtures": 148,
+        "rows": 296
+      },
+      "fouls": {
+        "fixtures": 148,
+        "rows": 296
+      },
+      "possession_percent": {
+        "fixtures": 148,
+        "rows": 296
+      },
+      "shots": {
+        "fixtures": 148,
+        "rows": 296
+      },
+      "shots_on_target": {
+        "fixtures": 148,
+        "rows": 296
+      }
+    },
+    "eng-pl": {
+      "accurate_back_zone_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_chipped_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_corners_intobox": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "accurate_cross": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_cross_nocorner": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_flick_on": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "accurate_freekick_cross": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "accurate_fwd_zone_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_goal_kicks": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_keeper_sweeper": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "accurate_keeper_throws": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_launches": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "accurate_layoffs": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "accurate_long_balls": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "accurate_pull_back": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "accurate_through_ball": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "accurate_throws": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "aerial_lost": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "aerial_won": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_assist_openplay": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_assist_setplay": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_bx_centre": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_bx_left": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_bx_right": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_cmiss_high": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_cmiss_left": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_cmiss_right": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_corner": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_fastbreak": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_freekick_target": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_freekick_total": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_goal_low_centre": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_goal_low_left": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_hd_miss": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_hd_target": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_hd_total": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_ibox_blocked": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_ibox_goal": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_ibox_miss": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_ibox_own_goal": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_ibox_target": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_lf_goal": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_lf_target": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_lf_total": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_miss_high": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_miss_high_left": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_miss_high_right": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_miss_left": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_miss_right": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_obox_blocked": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_obox_miss": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_obox_target": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_obx_centre": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_one_on_one": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_openplay": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_pen_goal": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_rf_goal": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_rf_target": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_rf_total": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "att_setpiece": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_sv_high_centre": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_sv_high_left": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "att_sv_high_right": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "att_sv_low_centre": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "att_sv_low_left": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "att_sv_low_right": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "attempted_tackle_foul": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "attempts_conceded_ibox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "attempts_conceded_obox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "attempts_ibox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "attempts_obox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "backward_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "ball_recovery": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "big_chance_created": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "big_chance_missed": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "big_chance_saves": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "big_chance_scored": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "blocked_cross": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "blocked_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "blocked_scoring_att": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "carries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "challenge_lost": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "clean_sheet": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "corner_taken": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "corners": {
+        "fixtures": 95,
+        "rows": 190
+      },
+      "crosses_18yard": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "crosses_18yardplus": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "defensive_actions": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "dispossessed": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "diving_save": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "duel_lost": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "duel_won": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "effective_blocked_cross": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "effective_clearance": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "effective_head_clearance": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "error_lead_to_goal": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "error_lead_to_shot": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "final_third_entries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "final_third_entries_open_play": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "first_half_goals": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "fk_foul_lost": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "fk_foul_won": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "formation_used": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "forward_goals": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "fouled_final_third": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "fouls": {
+        "fixtures": 95,
+        "rows": 190
+      },
+      "freekick_cross": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "fwd_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "goal_assist": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "goal_assist_intentional": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "goal_assist_openplay": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "goal_fastbreak": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "goal_kicks": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "goals": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "goals_conceded": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "goals_conceded_ibox": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "goals_ibox": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "goals_openplay": {
+        "fixtures": 1,
+        "rows": 2
+      },
+      "good_high_claim": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "hand_ball": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "head_clearance": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "hit_woodwork": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "interception": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "interception_won": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "interceptions_in_box": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "keeper_throws": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "last_man_tackle": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "leftside_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "long_pass_own_to_opp": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "long_pass_own_to_opp_success": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "losses": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "lost_corners": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "midfielder_goals": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "offtarget_att_assist": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "ontarget_att_assist": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "ontarget_scoring_att": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "open_play_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "opposition_passes": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "outfielder_block": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "overrun": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "own_goal_accrued": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "own_goals": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "passes_left": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "passes_right": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "pen_area_entries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "pen_area_entries_open_play": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "pen_goals_conceded": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "penalty_conceded": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "penalty_faced": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "penalty_won": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "poss_lost_all": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "poss_lost_ctrl": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "poss_won_att_3rd": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "poss_won_def_3rd": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "poss_won_mid_3rd": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "possession_percent": {
+        "fixtures": 95,
+        "rows": 190
+      },
+      "possession_percentage": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "ppda": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "progressive_carries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "punches": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "put_through": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "rightside_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "saved_ibox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "saved_obox": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "saves": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "shield_ball_oop": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "shot_created": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "shot_fastbreak": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "shot_off_target": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "shots": {
+        "fixtures": 95,
+        "rows": 190
+      },
+      "shots_on_target": {
+        "fixtures": 95,
+        "rows": 190
+      },
+      "six_yard_block": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "subs_made": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_final_third_entries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_final_third_entries_open_play": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_final_third_passes": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_open_play_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_pen_area_entries": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_pen_area_entries_open_play": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "successful_put_through": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_att_assist": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_back_zone_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_chipped_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_clearance": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_contest": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_corners_intobox": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "total_cross": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_cross_nocorner": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_fastbreak": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "total_final_third_passes": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_flick_on": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_fwd_zone_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_high_claim": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "total_keeper_sweeper": {
+        "fixtures": 1,
+        "rows": 1
+      },
+      "total_launches": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_layoffs": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "total_long_balls": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_offside": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "total_pass": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_pull_back": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "total_scoring_att": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_tackle": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_through_ball": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "total_throws": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "total_yel_card": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "touches": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "touches_in_final_third": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "touches_in_opp_box": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "unsuccessful_touch": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "wins": {
+        "fixtures": 2,
+        "rows": 2
+      },
+      "won_contest": {
+        "fixtures": 2,
+        "rows": 4
+      },
+      "won_corners": {
+        "fixtures": 2,
+        "rows": 3
+      },
+      "won_tackle": {
+        "fixtures": 2,
+        "rows": 4
+      }
+    },
+    "es-laliga": {
+      "corners": {
+        "fixtures": 114,
+        "rows": 228
+      },
+      "fouls": {
+        "fixtures": 114,
+        "rows": 228
+      },
+      "possession_percent": {
+        "fixtures": 114,
+        "rows": 228
+      },
+      "shots": {
+        "fixtures": 114,
+        "rows": 228
+      },
+      "shots_on_target": {
+        "fixtures": 114,
+        "rows": 228
+      }
+    },
+    "it-serie-a": {
+      "corners": {
+        "fixtures": 98,
+        "rows": 196
+      },
+      "fouls": {
+        "fixtures": 98,
+        "rows": 196
+      },
+      "possession_percent": {
+        "fixtures": 98,
+        "rows": 196
+      },
+      "shots": {
+        "fixtures": 98,
+        "rows": 196
+      },
+      "shots_on_target": {
+        "fixtures": 98,
+        "rows": 196
+      }
+    },
+    "it-serie-b": {
+      "corners": {
+        "fixtures": 88,
+        "rows": 176
+      },
+      "fouls": {
+        "fixtures": 88,
+        "rows": 176
+      },
+      "possession_percent": {
+        "fixtures": 88,
+        "rows": 176
+      },
+      "shots": {
+        "fixtures": 88,
+        "rows": 176
+      },
+      "shots_on_target": {
+        "fixtures": 88,
+        "rows": 176
+      }
+    },
+    "nl-eredivisie": {
+      "corners": {
+        "fixtures": 108,
+        "rows": 216
+      },
+      "fouls": {
+        "fixtures": 108,
+        "rows": 216
+      },
+      "possession_percent": {
+        "fixtures": 108,
+        "rows": 216
+      },
+      "shots": {
+        "fixtures": 108,
+        "rows": 216
+      },
+      "shots_on_target": {
+        "fixtures": 108,
+        "rows": 216
+      }
+    },
+    "pt-primeira-liga": {
+      "corners": {
+        "fixtures": 102,
+        "rows": 204
+      },
+      "fouls": {
+        "fixtures": 102,
+        "rows": 204
+      },
+      "possession_percent": {
+        "fixtures": 102,
+        "rows": 204
+      },
+      "shots": {
+        "fixtures": 102,
+        "rows": 204
+      },
+      "shots_on_target": {
+        "fixtures": 102,
+        "rows": 204
+      }
+    }
+  },
+  "report_type": "fr06_forward_readiness",
+  "run_date_utc": "2026-12-19",
+  "source_forward_report": "diagnostics/forward_rebuild_espn5_2026-12-19/forward_corpus_2026-12-19_75df2c0b6020a4b6.json",
+  "status": "PARTIAL",
+  "summary": {
+    "baseline_blocked": 73,
+    "baseline_ready": 0,
+    "cleared": 49,
+    "partially_cleared": 0,
+    "still_blocked": 24
+  }
+}

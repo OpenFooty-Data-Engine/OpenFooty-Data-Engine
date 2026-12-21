@@ -1,0 +1,200 @@
+{
+  "report_version": "data-pipeline-consistency-v1",
+  "generated_at_utc": "2026-12-19T16:20:00Z",
+  "source_controls": "config/source_controls.json",
+  "capability_matrix": "docs/source_capability_matrix.v2.json",
+  "data_dir": "data/processed",
+  "summary": {
+    "sources": 14,
+    "verdict_counts": {
+      "CONSISTENT": 14
+    },
+    "canonical_statistics_rows": 21910
+  },
+  "sources": [
+    {
+      "source_id": "espn",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "match_statistics": 8290,
+        "results": 2,
+        "source_observations": 6
+      },
+      "canonical_row_count": 8298,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "pitchapi",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "match_statistics": 5452
+      },
+      "canonical_row_count": 5452,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "cornerflick",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "match_statistics": 5341
+      },
+      "canonical_row_count": 5341,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "openfootball",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "fixtures": 6217,
+        "results": 3669,
+        "teams": 159
+      },
+      "canonical_row_count": 10045,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "football-data-org",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "source_observations": 189680
+      },
+      "canonical_row_count": 189680,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "statsbomb",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "fixtures": 40,
+        "match_statistics": 20,
+        "results": 40,
+        "teams": 1
+      },
+      "canonical_row_count": 101,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "thesportsdb",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "standings": 6
+      },
+      "canonical_row_count": 6,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "highlightly",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "source_observations": 60
+      },
+      "canonical_row_count": 60,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "api-ninjas",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "fixtures": 25,
+        "source_observations": 72,
+        "teams": 34
+      },
+      "canonical_row_count": 131,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "goal-api",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "fixtures": 46,
+        "source_observations": 6530,
+        "teams": 46
+      },
+      "canonical_row_count": 6622,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "football-charts-free-api",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "results": 144,
+        "source_observations": 64939
+      },
+      "canonical_row_count": 65083,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "fpl",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "player_availability": 917,
+        "team_availability": 20
+      },
+      "canonical_row_count": 937,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "football-data-co-uk",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "results": 93,
+        "source_observations": 12633
+      },
+      "canonical_row_count": 12726,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "source_id": "premier-league-pulselive",
+      "control_enabled": true,
+      "control_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_status": "DOWNSTREAM_USE_APPROVED",
+      "matrix_canonical_ingestion": true,
+      "canonical_rows": {
+        "match_statistics": 2807,
+        "results": 8,
+        "source_observations": 24
+      },
+      "canonical_row_count": 2839,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

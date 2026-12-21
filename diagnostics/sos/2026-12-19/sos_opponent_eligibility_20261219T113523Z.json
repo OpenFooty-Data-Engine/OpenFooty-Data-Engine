@@ -1,0 +1,3185 @@
+{
+  "blocked_targets": [
+    {
+      "blockers": [
+        "TARGET_TEAM_IDENTITY_UNRESOLVED"
+      ],
+      "fixture_id": "official:fixture:497487244b08f681e4a3"
+    }
+  ],
+  "generated_at_utc": "2026-12-19T11:35:23Z",
+  "guardrails": {
+    "canonical_writes_performed": 0,
+    "feature_thresholds_changed": false,
+    "missing_values_imputed": false,
+    "offline_only": true,
+    "provider_requests_attempted": 0,
+    "readiness_declared": false
+  },
+  "history_diagnostic_counts": {
+    "history_kickoff_kickoff_time_missing": 9,
+    "history_team_identity_unresolved": 9
+  },
+  "identity_registry": {
+    "generated_at_utc": "2026-12-19T12:00:00Z",
+    "path": "data/identity/forward_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+    "registry_version": "openfooty-team-identity-registry-v1"
+  },
+  "report_type": "sos_opponent_history_eligibility",
+  "report_version": "sos-opponent-eligibility-v1",
+  "schema_version": 1,
+  "scope": {
+    "as_of_utc": null,
+    "competition_id": "it-serie-b",
+    "previous_season_id": "it-serie-b:2025-26",
+    "season_id": "it-serie-b:2026-27"
+  },
+  "summary": {
+    "blocked_targets": 1,
+    "insufficient_opponent_slots": 75,
+    "missing_opponent_kickoff_observations": 1684,
+    "missing_opponent_results": 0,
+    "opponent_slots": 130,
+    "partial_targets": 9,
+    "targets": 9,
+    "targets_total": 10,
+    "team_history_missing_matches": 50
+  },
+  "targets": [
+    {
+      "away": {
+        "available_completed_matches": 0,
+        "fully_rated_opponent_count": 0,
+        "insufficient_opponent_slots": 0,
+        "missing_opponent_kickoff_observations": 0,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 0,
+        "opponents": [],
+        "quality_flags": [
+          "INCOMPLETE_TEAM_LAST_10_HISTORY"
+        ],
+        "rated_opponent_count": 0,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": false,
+        "team_history_missing_matches": 10,
+        "team_id": "736d4ece-d18f-5c86-b639-36bfcb1e2bfc",
+        "used_match_count": 0,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "736d4ece-d18f-5c86-b639-36bfcb1e2bfc",
+      "blockers": [],
+      "fixture_id": "official:fixture:5bd060db14f543983eea",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 0,
+        "fully_rated_opponent_count": 0,
+        "insufficient_opponent_slots": 0,
+        "missing_opponent_kickoff_observations": 0,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 0,
+        "opponents": [],
+        "quality_flags": [
+          "INCOMPLETE_TEAM_LAST_10_HISTORY"
+        ],
+        "rated_opponent_count": 0,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": false,
+        "team_history_missing_matches": 10,
+        "team_id": "c2efe729-d652-5b0b-9afb-00bc401a67d7",
+        "used_match_count": 0,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "c2efe729-d652-5b0b-9afb-00bc401a67d7",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f601b525ae1ce729c0dc",
+            "team_match_kickoff_utc": "2025-12-20T15:15:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8d313113b4505db5637f",
+            "team_match_kickoff_utc": "2025-12-13T15:15:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b38dacc682cfd58edfb8",
+            "team_match_kickoff_utc": "2025-12-08T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ec56956c5c07f965d09f",
+            "team_match_kickoff_utc": "2025-11-29T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:142516b1ebc4b377215b",
+            "team_match_kickoff_utc": "2025-11-22T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:1010cf3a990f6ce876a4",
+            "team_match_kickoff_utc": "2025-11-09T13:00:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:38e2ce0997b192c6578c",
+            "team_match_kickoff_utc": "2025-10-18T14:15:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:df119ffca39f3123e2b5",
+            "team_match_kickoff_utc": "2025-10-04T12:00:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:468d29f2a6b8c1284c50",
+            "team_match_kickoff_utc": "2025-09-30T17:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0bd51fd0a19dc56615e2",
+            "team_match_kickoff_utc": "2025-09-27T12:00:00Z",
+            "used_match_count": 4
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+      "blockers": [],
+      "fixture_id": "official:fixture:61cd271174cc309f8bfe",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 15,
+        "fully_rated_opponent_count": 5,
+        "insufficient_opponent_slots": 5,
+        "missing_opponent_kickoff_observations": 131,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b671fce4feeb4f79fc35",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0c910a8dc4ac53ace2ba",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:76f8de79e2f7091d2edf",
+            "team_match_kickoff_utc": "2025-12-14T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:94c1febcd692b79ac4f3",
+            "team_match_kickoff_utc": "2025-12-07T17:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:3c7933bacab9818ac722",
+            "team_match_kickoff_utc": "2025-11-29T17:30:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b8426134452100562349",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:beace08e69c74fc9989a",
+            "team_match_kickoff_utc": "2025-11-01T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:56803a089927edc2e58e",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:94e5493fc66636994afe",
+            "team_match_kickoff_utc": "2025-10-25T14:15:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 11
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:3ceb4dc3e283eb941300",
+            "team_match_kickoff_utc": "2025-10-05T12:00:00Z",
+            "used_match_count": 4
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 5,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 14,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b671fce4feeb4f79fc35",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 14
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:3887a763e827d6e3d935",
+            "team_match_kickoff_utc": "2025-12-21T15:15:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:c255c38d9a439c59825e",
+            "team_match_kickoff_utc": "2025-12-13T17:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:96012186a540f803bd92",
+            "team_match_kickoff_utc": "2025-11-29T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:e77348a7ec9b4b7088a0",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:02f1ccf21425d6e40874",
+            "team_match_kickoff_utc": "2025-11-02T17:30:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:19631800a8077b8372be",
+            "team_match_kickoff_utc": "2025-10-29T18:30:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:dfd1ec9ff5c4f10bae4a",
+            "team_match_kickoff_utc": "2025-10-18T12:00:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:df119ffca39f3123e2b5",
+            "team_match_kickoff_utc": "2025-10-04T12:00:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 3,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 7,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 12
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:6b30214f87a7b01b9c6b",
+            "team_match_kickoff_utc": "2025-09-30T17:30:00Z",
+            "used_match_count": 3
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+      "blockers": [],
+      "fixture_id": "official:fixture:45043c3845f79bdc6b6d",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 15,
+        "fully_rated_opponent_count": 5,
+        "insufficient_opponent_slots": 5,
+        "missing_opponent_kickoff_observations": 129,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 14,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:a502fa43dd554d3f9130",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 14
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0e689442b3bdb69f8663",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f6ee2c8ece9289f0613a",
+            "team_match_kickoff_utc": "2025-12-13T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:6c79f35d1d10f79c3d77",
+            "team_match_kickoff_utc": "2025-12-08T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f32af024713f3a03267c",
+            "team_match_kickoff_utc": "2025-11-30T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ddb8b77b5aef5ee12747",
+            "team_match_kickoff_utc": "2025-11-24T18:30:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:c790fc11fc21989e2084",
+            "team_match_kickoff_utc": "2025-11-08T15:15:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b86d9dbbdc9039e103a4",
+            "team_match_kickoff_utc": "2025-11-02T13:00:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2bcfee5e50a7762322ce",
+            "team_match_kickoff_utc": "2025-10-26T13:00:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:38e2ce0997b192c6578c",
+            "team_match_kickoff_utc": "2025-10-18T14:15:00Z",
+            "used_match_count": 7
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 5,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 15,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 14,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:a502fa43dd554d3f9130",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 14
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2ab2964258c463fe692b",
+            "team_match_kickoff_utc": "2025-12-21T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8ad76a4ce2ee3e75789c",
+            "team_match_kickoff_utc": "2025-12-08T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ec56956c5c07f965d09f",
+            "team_match_kickoff_utc": "2025-11-29T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:4d7eef5277e759af9b5d",
+            "team_match_kickoff_utc": "2025-11-23T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b8426134452100562349",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:68cff83a06a6dbc38694",
+            "team_match_kickoff_utc": "2025-11-01T13:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:9d23b7c35717ec3ffd5e",
+            "team_match_kickoff_utc": "2025-10-29T18:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:64fe17a12142243d178c",
+            "team_match_kickoff_utc": "2025-10-25T12:00:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:dfd1ec9ff5c4f10bae4a",
+            "team_match_kickoff_utc": "2025-10-18T12:00:00Z",
+            "used_match_count": 6
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+      "blockers": [],
+      "fixture_id": "official:fixture:c290383779c1468a3d53",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 0,
+        "fully_rated_opponent_count": 0,
+        "insufficient_opponent_slots": 0,
+        "missing_opponent_kickoff_observations": 0,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 0,
+        "opponents": [],
+        "quality_flags": [
+          "INCOMPLETE_TEAM_LAST_10_HISTORY"
+        ],
+        "rated_opponent_count": 0,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": false,
+        "team_history_missing_matches": 10,
+        "team_id": "07327a96-040c-5c78-b86a-d5dc310f0d29",
+        "used_match_count": 0,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "07327a96-040c-5c78-b86a-d5dc310f0d29",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 5,
+        "insufficient_opponent_slots": 5,
+        "missing_opponent_kickoff_observations": 129,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0d309154ebe4c2f56fe2",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0e689442b3bdb69f8663",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:c255c38d9a439c59825e",
+            "team_match_kickoff_utc": "2025-12-13T17:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2f30b239afd9b968c06c",
+            "team_match_kickoff_utc": "2025-12-08T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:93bd6baad97e949506d1",
+            "team_match_kickoff_utc": "2025-11-28T18:30:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0788904b2c8ea7084bc7",
+            "team_match_kickoff_utc": "2025-11-23T15:15:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:1010cf3a990f6ce876a4",
+            "team_match_kickoff_utc": "2025-11-09T13:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:56803a089927edc2e58e",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:64fe17a12142243d178c",
+            "team_match_kickoff_utc": "2025-10-25T12:00:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:d7407106ee900a54aea2",
+            "team_match_kickoff_utc": "2025-09-30T17:30:00Z",
+            "used_match_count": 5
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 5,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+      "blockers": [],
+      "fixture_id": "official:fixture:081c75a9309bde83c71a",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 3,
+        "insufficient_opponent_slots": 7,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:60dc979193a96c26ef82",
+            "team_match_kickoff_utc": "2025-12-27T15:15:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:de18c74d351e34ba4d3f",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2f30b239afd9b968c06c",
+            "team_match_kickoff_utc": "2025-12-08T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:faebbfb047c152853585",
+            "team_match_kickoff_utc": "2025-11-22T15:15:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:e77348a7ec9b4b7088a0",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:68cff83a06a6dbc38694",
+            "team_match_kickoff_utc": "2025-11-01T13:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2bcfee5e50a7762322ce",
+            "team_match_kickoff_utc": "2025-10-26T13:00:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:090744fcba22b57698ee",
+            "team_match_kickoff_utc": "2025-10-19T16:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:468d29f2a6b8c1284c50",
+            "team_match_kickoff_utc": "2025-09-30T17:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 3,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 7,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 11
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:67e33efc92d0f2ccb38d",
+            "team_match_kickoff_utc": "2025-09-27T14:15:00Z",
+            "used_match_count": 3
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 3,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+      "kickoff_utc": "2026-12-19T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 3,
+        "insufficient_opponent_slots": 7,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:de18c74d351e34ba4d3f",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b490ab3b6b7f12d2a887",
+            "team_match_kickoff_utc": "2025-12-12T18:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:94c1febcd692b79ac4f3",
+            "team_match_kickoff_utc": "2025-12-07T17:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ddb8b77b5aef5ee12747",
+            "team_match_kickoff_utc": "2025-11-24T18:30:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8c8691cd361481b8f130",
+            "team_match_kickoff_utc": "2025-11-08T17:30:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:02f1ccf21425d6e40874",
+            "team_match_kickoff_utc": "2025-11-02T17:30:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:361dc454bec0d4a9af5b",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f2709544e5fb3aad44e2",
+            "team_match_kickoff_utc": "2025-10-25T12:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:bf3f09be700b736fab1d",
+            "team_match_kickoff_utc": "2025-10-17T17:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 3,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 7,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 11
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0e520de3f39f8b4e9599",
+            "team_match_kickoff_utc": "2025-10-01T17:30:00Z",
+            "used_match_count": 3
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 3,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+      "blockers": [],
+      "fixture_id": "official:fixture:77c7bf4751c2d273f5fd",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 129,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ec697fa32db2d5d3e1d8",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:3887a763e827d6e3d935",
+            "team_match_kickoff_utc": "2025-12-21T15:15:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f6ee2c8ece9289f0613a",
+            "team_match_kickoff_utc": "2025-12-13T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ee149fc67e7d28eab40a",
+            "team_match_kickoff_utc": "2025-12-07T15:15:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:142516b1ebc4b377215b",
+            "team_match_kickoff_utc": "2025-11-22T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8bf966057d56eb29b234",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:077d0e6f20b8e6325615",
+            "team_match_kickoff_utc": "2025-11-01T15:15:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:361dc454bec0d4a9af5b",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:dc9ad1e441dacbcece28",
+            "team_match_kickoff_utc": "2025-10-24T17:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 11
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:fce96cf7deb477b5a0c3",
+            "team_match_kickoff_utc": "2025-10-19T14:15:00Z",
+            "used_match_count": 4
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+      "kickoff_utc": "2026-12-19T16:15:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 5,
+        "insufficient_opponent_slots": 5,
+        "missing_opponent_kickoff_observations": 130,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:4c64c391de5111deaf4a",
+            "team_match_kickoff_utc": "2025-12-26T15:15:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f93317434bb7b9a61d41",
+            "team_match_kickoff_utc": "2025-12-20T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:847d3dba6aa10e756fda",
+            "team_match_kickoff_utc": "2025-12-08T10:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:93bd6baad97e949506d1",
+            "team_match_kickoff_utc": "2025-11-28T18:30:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:4d7eef5277e759af9b5d",
+            "team_match_kickoff_utc": "2025-11-23T13:00:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:c04f604968c184005f82",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b86d9dbbdc9039e103a4",
+            "team_match_kickoff_utc": "2025-11-02T13:00:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:dc9ad1e441dacbcece28",
+            "team_match_kickoff_utc": "2025-10-24T17:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:e1937880fd7eb18a0d45",
+            "team_match_kickoff_utc": "2025-10-19T12:00:00Z",
+            "used_match_count": 4
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8a589629a8648a79e47f",
+            "team_match_kickoff_utc": "2025-10-05T16:30:00Z",
+            "used_match_count": 5
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 5,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+      "blockers": [],
+      "fixture_id": "official:fixture:d725c1c6c80c97cd4798",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 0,
+        "fully_rated_opponent_count": 0,
+        "insufficient_opponent_slots": 0,
+        "missing_opponent_kickoff_observations": 0,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 0,
+        "opponents": [],
+        "quality_flags": [
+          "INCOMPLETE_TEAM_LAST_10_HISTORY"
+        ],
+        "rated_opponent_count": 0,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": false,
+        "team_history_missing_matches": 10,
+        "team_id": "8c0563eb-4adf-5d6d-96ef-cbfcc4c8673e",
+        "used_match_count": 0,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "8c0563eb-4adf-5d6d-96ef-cbfcc4c8673e",
+      "kickoff_utc": "2026-12-19T18:30:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 0,
+        "fully_rated_opponent_count": 0,
+        "insufficient_opponent_slots": 0,
+        "missing_opponent_kickoff_observations": 0,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 0,
+        "opponents": [],
+        "quality_flags": [
+          "INCOMPLETE_TEAM_LAST_10_HISTORY"
+        ],
+        "rated_opponent_count": 0,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": false,
+        "team_history_missing_matches": 10,
+        "team_id": "9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e",
+        "used_match_count": 0,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "9cf34d0e-ed72-55c3-9d82-b46d2ffd1b0e",
+      "blockers": [],
+      "fixture_id": "official:fixture:647a143675a9e285e195",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 129,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "a73e7803-ff2f-58ac-a892-ba26b7fa0a09",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0d309154ebe4c2f56fe2",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8d313113b4505db5637f",
+            "team_match_kickoff_utc": "2025-12-13T15:15:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 11,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:847d3dba6aa10e756fda",
+            "team_match_kickoff_utc": "2025-12-08T10:30:00Z",
+            "used_match_count": 11
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2c0e42f8183d06b15861",
+            "team_match_kickoff_utc": "2025-11-29T15:15:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8bf966057d56eb29b234",
+            "team_match_kickoff_utc": "2025-11-08T13:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:7f3672ed08bacb93c418",
+            "team_match_kickoff_utc": "2025-11-02T13:00:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "ac253947-cfad-506d-9b65-7bca4f5bfe6a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:19631800a8077b8372be",
+            "team_match_kickoff_utc": "2025-10-29T18:30:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:caaa51b9eecfa9a98e4f",
+            "team_match_kickoff_utc": "2025-10-25T16:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:090744fcba22b57698ee",
+            "team_match_kickoff_utc": "2025-10-19T16:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:52f39429b8e324e59ccd",
+            "team_match_kickoff_utc": "2025-10-04T12:00:00Z",
+            "used_match_count": 5
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+      "kickoff_utc": "2026-12-20T14:00:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    },
+    {
+      "away": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 4,
+        "insufficient_opponent_slots": 6,
+        "missing_opponent_kickoff_observations": 128,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 14,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "0e5934fe-7280-4f18-86fa-3e07a9fb7107",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2318d3e67233f267592f",
+            "team_match_kickoff_utc": "2025-12-27T13:00:00Z",
+            "used_match_count": 14
+          },
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "56932d9a-77a9-55af-9c54-ba3ee4dd4f5b",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2ab2964258c463fe692b",
+            "team_match_kickoff_utc": "2025-12-21T13:00:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 3
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:76f8de79e2f7091d2edf",
+            "team_match_kickoff_utc": "2025-12-14T13:00:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:2c0e42f8183d06b15861",
+            "team_match_kickoff_utc": "2025-11-29T15:15:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 6
+            },
+            "opponent_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:07c36ee934ae74f83557",
+            "team_match_kickoff_utc": "2025-11-22T13:00:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:077d0e6f20b8e6325615",
+            "team_match_kickoff_utc": "2025-11-01T15:15:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "f203887f-79ed-4dda-9152-fcec4c8a9384",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:1fa5abc0b22c658a42dd",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:bf3f09be700b736fab1d",
+            "team_match_kickoff_utc": "2025-10-17T17:30:00Z",
+            "used_match_count": 5
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:8a589629a8648a79e47f",
+            "team_match_kickoff_utc": "2025-10-05T16:30:00Z",
+            "used_match_count": 4
+          },
+          {
+            "available_completed_matches": 4,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 6,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 10
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:0bd51fd0a19dc56615e2",
+            "team_match_kickoff_utc": "2025-09-27T12:00:00Z",
+            "used_match_count": 4
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 4,
+        "required_matches": 10,
+        "target_role": "away",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "away_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+      "blockers": [],
+      "fixture_id": "official:fixture:6334935cc33a51c5ec99",
+      "history_diagnostics": [
+        "history_kickoff_kickoff_time_missing",
+        "history_team_identity_unresolved"
+      ],
+      "history_rows": 114,
+      "home": {
+        "available_completed_matches": 14,
+        "fully_rated_opponent_count": 5,
+        "insufficient_opponent_slots": 5,
+        "missing_opponent_kickoff_observations": 129,
+        "missing_opponent_results": 0,
+        "opponent_coverage_status": "insufficient",
+        "opponent_ratings_complete": false,
+        "opponent_slots": 10,
+        "opponents": [
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "587e672b-5f25-559e-8d21-f924f82f1f3e",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:60dc979193a96c26ef82",
+            "team_match_kickoff_utc": "2025-12-27T15:15:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 13,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 1
+            },
+            "opponent_team_id": "e29c5115-8123-5d6b-94d2-3d7c59c6978a",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:f601b525ae1ce729c0dc",
+            "team_match_kickoff_utc": "2025-12-20T15:15:00Z",
+            "used_match_count": 13
+          },
+          {
+            "available_completed_matches": 12,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 2
+            },
+            "opponent_team_id": "3708ab86-33e2-56a5-b268-9e1a5e056c40",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:b490ab3b6b7f12d2a887",
+            "team_match_kickoff_utc": "2025-12-12T18:30:00Z",
+            "used_match_count": 12
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 4
+            },
+            "opponent_team_id": "26f1b6f2-21ad-57d1-b667-0f8ce7ace979",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:ee149fc67e7d28eab40a",
+            "team_match_kickoff_utc": "2025-12-07T15:15:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 10,
+            "coverage_status": "limited",
+            "minimum_met": true,
+            "missing_matches": 0,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "80c302a3-b75a-5cd7-a398-3824a5436a87",
+            "quality_flags": [
+              "LIMITED_OPPONENT_RATING_WINDOW"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:3c7933bacab9818ac722",
+            "team_match_kickoff_utc": "2025-11-29T17:30:00Z",
+            "used_match_count": 10
+          },
+          {
+            "available_completed_matches": 9,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 1,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 5
+            },
+            "opponent_team_id": "7119c8b5-6bd7-5783-b08e-52410026a511",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:07c36ee934ae74f83557",
+            "team_match_kickoff_utc": "2025-11-22T13:00:00Z",
+            "used_match_count": 9
+          },
+          {
+            "available_completed_matches": 8,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 2,
+            "missing_opponent_kickoff_observations": 14,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "1180b343-49ff-56d3-ba87-052b0cd45721",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:c790fc11fc21989e2084",
+            "team_match_kickoff_utc": "2025-11-08T15:15:00Z",
+            "used_match_count": 8
+          },
+          {
+            "available_completed_matches": 7,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 3,
+            "missing_opponent_kickoff_observations": 13,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 7
+            },
+            "opponent_team_id": "d0000f23-6423-4ea6-8d3f-ea1834dc00d1",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:a459ac8058f6baf4289f",
+            "team_match_kickoff_utc": "2025-10-28T18:30:00Z",
+            "used_match_count": 7
+          },
+          {
+            "available_completed_matches": 6,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 4,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 8
+            },
+            "opponent_team_id": "a1a737e2-963b-5ebf-ab69-116b199fdae7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:caaa51b9eecfa9a98e4f",
+            "team_match_kickoff_utc": "2025-10-25T16:30:00Z",
+            "used_match_count": 6
+          },
+          {
+            "available_completed_matches": 5,
+            "coverage_status": "insufficient",
+            "minimum_met": false,
+            "missing_matches": 5,
+            "missing_opponent_kickoff_observations": 12,
+            "missing_opponent_results": 0,
+            "missing_reasons": {
+              "not_prior": 9
+            },
+            "opponent_team_id": "bc4fa6e2-4294-511b-b73f-eaf2d24163a7",
+            "quality_flags": [
+              "INCOMPLETE_OPPONENT_RATING_HISTORY"
+            ],
+            "rating_window_full": false,
+            "required_matches": 10,
+            "team_match_id": "openfootball:fixture:e1937880fd7eb18a0d45",
+            "team_match_kickoff_utc": "2025-10-19T12:00:00Z",
+            "used_match_count": 5
+          }
+        ],
+        "quality_flags": [
+          "INCOMPLETE_OPPONENT_STRENGTH_COVERAGE"
+        ],
+        "rated_opponent_count": 5,
+        "required_matches": 10,
+        "target_role": "home",
+        "team_history_complete": true,
+        "team_history_missing_matches": 0,
+        "team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+        "used_match_count": 10,
+        "weighted_strength_of_schedule": null
+      },
+      "home_team_id": "a3db8117-0749-5d0a-b733-48ec50b7fc0b",
+      "kickoff_utc": "2026-12-20T16:15:00Z",
+      "missing_results": {},
+      "status": "PARTIAL"
+    }
+  ]
+}

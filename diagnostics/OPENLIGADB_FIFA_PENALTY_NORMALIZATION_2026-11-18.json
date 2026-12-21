@@ -1,0 +1,408 @@
+{
+  "audit": "OpenLigaDB FIFA 2026 penalty-score normalization and result-type metadata audit",
+  "provider_source": {
+    "workflow_run_id": 44335756536,
+    "artifact_id": 14440802885,
+    "artifact_sha256": "daed117c7106cb1da0bc55a3ec35838b57e55839baabf40a351446fc206fb0c3",
+    "league_id": 4897,
+    "league_shortcut": "wm26",
+    "league_season": "2026"
+  },
+  "official_source": {
+    "name": "FIFA World Cup 2026 official match schedule/results",
+    "url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums"
+  },
+  "result_type_semantics_source": {
+    "name": "OpenLigaDB announcement #136",
+    "url": "https://github.com/OpenLigaDB/OpenLigaDB-Samples/discussions/136",
+    "published": "2026-08-10",
+    "rule": "Use resultTypeKind; Unknown means meaning not yet recorded; do not infer After90Minutes from resultTypeID."
+  },
+  "global_result_types": [
+    {
+      "id": 1,
+      "kind": "HalfTime",
+      "name": "Halbzeit"
+    },
+    {
+      "id": 2,
+      "kind": "After90Minutes",
+      "name": "nach 90 Minuten"
+    },
+    {
+      "id": 3,
+      "kind": "Unknown",
+      "name": "nach Nachspielzeit"
+    },
+    {
+      "id": 4,
+      "kind": "AfterExtraTime",
+      "name": "nach Verlaengerung"
+    },
+    {
+      "id": 5,
+      "kind": "AfterPenalties",
+      "name": "nach Elfmeterschießen"
+    }
+  ],
+  "league_result_info": [
+    {
+      "resultTypeID": 1,
+      "orderId": 1,
+      "kind": "HalfTime",
+      "name": "Halbzeit"
+    },
+    {
+      "resultTypeID": 2,
+      "orderId": 5,
+      "kind": "After90Minutes",
+      "name": "Endergebnis"
+    },
+    {
+      "resultTypeID": 4,
+      "orderId": 3,
+      "kind": "AfterExtraTime",
+      "name": "nach Verlängerung"
+    },
+    {
+      "resultTypeID": 5,
+      "orderId": 4,
+      "kind": "AfterPenalties",
+      "name": "nach Elfmeterschießen"
+    },
+    {
+      "resultTypeID": 3,
+      "orderId": 2,
+      "kind": "Unknown",
+      "name": "nach 90 Minuten"
+    }
+  ],
+  "result_type_metadata_observation": "The match-level result rows use resultTypeKind to express the actual semantic slot. For these matches, resultTypeID 3 is paired with kind After90Minutes and resultTypeID 2 with kind Unknown, while the global/league catalogue associates ID 2 with After90Minutes and ID 3 with Unknown. OpenLigaDB announcement #136 explicitly states that numeric resultTypeID values do not have to match resultTypeKind and that Kind is the reliable semantic field; this is documented legacy behavior, not a defect.",
+  "normalization_rule": "For PSO matches, FIFA reports the score after extra time and the penalty tally separately. OpenLigaDB's AfterPenalties result is cumulative: score_after_extra_time + penalty_tally = provider AfterPenalties score. Do not compare the cumulative provider score directly to the penalty-only tally.",
+  "summary": {
+    "penalty_matches": 4,
+    "details_retrieved": 4,
+    "detail_retrieval_errors": 0,
+    "normalized_penalty_tallies_agree": "4/4",
+    "previously_reported_penalty_discrepancies": 3,
+    "confirmed_penalty_data_errors": 0
+  },
+  "matches": [
+    {
+      "provider_match_id": 82101,
+      "fifa_match_number": 74,
+      "fixture": "Germany vs Paraguay",
+      "team1": "Deutschland",
+      "team2": "Paraguay",
+      "after90": "1-1",
+      "after_extra_time": "1-1",
+      "after_penalties_cumulative": "4-5",
+      "unknown_final_row": "4-5",
+      "fifa_penalty_tally": "3-4",
+      "normalized_penalty_tally": "3-4",
+      "penalty_tally_agrees": true,
+      "detail_sha256": "b08168b5ffb935e31155e38485eb15d284858f9df2cc1c9bea395352a513611f",
+      "penalty_events": [
+        [
+          "Mauricio",
+          "1-2"
+        ],
+        [
+          "J. Kimmich",
+          "2-2"
+        ],
+        [
+          "Gustavo Gómez",
+          "2-3"
+        ],
+        [
+          "J. Musiala",
+          "3-3"
+        ],
+        [
+          "Matias Galarza",
+          "3-4"
+        ],
+        [
+          "N. Amiri",
+          "4-4"
+        ],
+        [
+          "J. Canale",
+          "4-5"
+        ]
+      ],
+      "result_rows": [
+        {
+          "resultTypeID": 1,
+          "resultTypeKind": "HalfTime",
+          "resultOrderID": 1,
+          "resultName": "Halbzeit",
+          "score": "0-1"
+        },
+        {
+          "resultTypeID": 3,
+          "resultTypeKind": "After90Minutes",
+          "resultOrderID": 2,
+          "resultName": "nach 90 Minuten",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 4,
+          "resultTypeKind": "AfterExtraTime",
+          "resultOrderID": 3,
+          "resultName": "nach Verlängerung",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 5,
+          "resultTypeKind": "AfterPenalties",
+          "resultOrderID": 4,
+          "resultName": "nach Elfmeterschießen",
+          "score": "4-5"
+        },
+        {
+          "resultTypeID": 2,
+          "resultTypeKind": "Unknown",
+          "resultOrderID": 5,
+          "resultName": "Endergebnis",
+          "score": "4-5"
+        }
+      ]
+    },
+    {
+      "provider_match_id": 82102,
+      "fifa_match_number": 75,
+      "fixture": "Netherlands vs Morocco",
+      "team1": "Niederlande",
+      "team2": "Marokko",
+      "after90": "1-1",
+      "after_extra_time": "1-1",
+      "after_penalties_cumulative": "3-4",
+      "unknown_final_row": "3-4",
+      "fifa_penalty_tally": "2-3",
+      "normalized_penalty_tally": "2-3",
+      "penalty_tally_agrees": true,
+      "detail_sha256": "2312b21e49feff3f477c4ae798282860a9501fcc1f43433f93859bebc034207b",
+      "penalty_events": [
+        [
+          "Teun Koopmeiners",
+          "2-1"
+        ],
+        [
+          "Soufiane Rahimi",
+          "2-2"
+        ],
+        [
+          "Wout Weghorst",
+          "3-2"
+        ],
+        [
+          "Chemsdine Talbi",
+          "3-3"
+        ],
+        [
+          "Ismael Saibari",
+          "3-4"
+        ]
+      ],
+      "result_rows": [
+        {
+          "resultTypeID": 1,
+          "resultTypeKind": "HalfTime",
+          "resultOrderID": 1,
+          "resultName": "Halbzeit",
+          "score": "1-0"
+        },
+        {
+          "resultTypeID": 3,
+          "resultTypeKind": "After90Minutes",
+          "resultOrderID": 2,
+          "resultName": "nach 90 Minuten",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 4,
+          "resultTypeKind": "AfterExtraTime",
+          "resultOrderID": 3,
+          "resultName": "nach Verlängerung",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 5,
+          "resultTypeKind": "AfterPenalties",
+          "resultOrderID": 4,
+          "resultName": "nach Elfmeterschießen",
+          "score": "3-4"
+        },
+        {
+          "resultTypeID": 2,
+          "resultTypeKind": "Unknown",
+          "resultOrderID": 5,
+          "resultName": "Endergebnis",
+          "score": "3-4"
+        }
+      ]
+    },
+    {
+      "provider_match_id": 82112,
+      "fifa_match_number": 88,
+      "fixture": "Australia vs Egypt",
+      "team1": "Australien",
+      "team2": "Ägypten",
+      "after90": "1-1",
+      "after_extra_time": "1-1",
+      "after_penalties_cumulative": "3-5",
+      "unknown_final_row": "3-5",
+      "fifa_penalty_tally": "2-4",
+      "normalized_penalty_tally": "2-4",
+      "penalty_tally_agrees": true,
+      "detail_sha256": "e98f7d41584882025f224b1171167c2e834684e208606b84a2ada03a04786739",
+      "penalty_events": [
+        [
+          "Mahmoud Saber",
+          "1-2"
+        ],
+        [
+          "Jackson Irvine",
+          "2-2"
+        ],
+        [
+          "Rami Rabia",
+          "2-3"
+        ],
+        [
+          "Awer Mabil",
+          "3-3"
+        ],
+        [
+          "Mohamed Salah",
+          "3-4"
+        ],
+        [
+          "Hossam Abdelmaguid",
+          "3-5"
+        ]
+      ],
+      "result_rows": [
+        {
+          "resultTypeID": 1,
+          "resultTypeKind": "HalfTime",
+          "resultOrderID": 1,
+          "resultName": "Halbzeit",
+          "score": "0-1"
+        },
+        {
+          "resultTypeID": 3,
+          "resultTypeKind": "After90Minutes",
+          "resultOrderID": 2,
+          "resultName": "nach 90 Minuten",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 4,
+          "resultTypeKind": "AfterExtraTime",
+          "resultOrderID": 3,
+          "resultName": "nach Verlängerung",
+          "score": "1-1"
+        },
+        {
+          "resultTypeID": 5,
+          "resultTypeKind": "AfterPenalties",
+          "resultOrderID": 4,
+          "resultName": "nach Elfmeterschießen",
+          "score": "3-5"
+        },
+        {
+          "resultTypeID": 2,
+          "resultTypeKind": "Unknown",
+          "resultOrderID": 5,
+          "resultName": "Endergebnis",
+          "score": "3-5"
+        }
+      ]
+    },
+    {
+      "provider_match_id": 82134,
+      "fifa_match_number": 96,
+      "fixture": "Switzerland vs Colombia",
+      "team1": "Schweiz",
+      "team2": "Kolumbien",
+      "after90": "0-0",
+      "after_extra_time": "0-0",
+      "after_penalties_cumulative": "4-3",
+      "unknown_final_row": "4-3",
+      "fifa_penalty_tally": "4-3",
+      "normalized_penalty_tally": "4-3",
+      "penalty_tally_agrees": true,
+      "detail_sha256": "008aa25a32440b6b616467180228917fe5dfb2c2fc207a829ab4c60ebf528686",
+      "penalty_events": [
+        [
+          "Juan Quintero",
+          "0-1"
+        ],
+        [
+          "Granit Xhaka",
+          "1-1"
+        ],
+        [
+          "Zeki Amdouni",
+          "2-1"
+        ],
+        [
+          "Jaminton Campaz",
+          "2-2"
+        ],
+        [
+          "Cedric Itten",
+          "3-2"
+        ],
+        [
+          "Luis Díaz",
+          "3-3"
+        ],
+        [
+          "Ruben Vargas",
+          "4-3"
+        ]
+      ],
+      "result_rows": [
+        {
+          "resultTypeID": 1,
+          "resultTypeKind": "HalfTime",
+          "resultOrderID": 1,
+          "resultName": "Halbzeit",
+          "score": "0-0"
+        },
+        {
+          "resultTypeID": 3,
+          "resultTypeKind": "After90Minutes",
+          "resultOrderID": 2,
+          "resultName": "nach 90 Minuten",
+          "score": "0-0"
+        },
+        {
+          "resultTypeID": 4,
+          "resultTypeKind": "AfterExtraTime",
+          "resultOrderID": 3,
+          "resultName": "nach Verlängerung",
+          "score": "0-0"
+        },
+        {
+          "resultTypeID": 5,
+          "resultTypeKind": "AfterPenalties",
+          "resultOrderID": 4,
+          "resultName": "nach Elfmeterschießen",
+          "score": "4-3"
+        },
+        {
+          "resultTypeID": 2,
+          "resultTypeKind": "Unknown",
+          "resultOrderID": 5,
+          "resultName": "Endergebnis",
+          "score": "4-3"
+        }
+      ]
+    }
+  ]
+}

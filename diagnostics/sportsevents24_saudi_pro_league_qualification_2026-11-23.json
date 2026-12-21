@@ -1,0 +1,137 @@
+{
+  "report_id": "sportsevents24_saudi_pro_league_qualification",
+  "retrieved_date": "2026-11-23",
+  "source_id": "sportsevents24",
+  "source_url": "https://sportsevents24.com/api",
+  "api_version": "1.2.0-beta",
+  "anonymous_public_access": true,
+  "endpoint": "GET /api/v1/events?tournament_id=5473&from=2026-11-23&to=2026-12-01&limit=100",
+  "tournament_catalogue": [
+    {
+      "id": 5473,
+      "name": "Roshn Saudi League 2026/27",
+      "selected": true,
+      "reason": "Nine fixtures returned with Asia/Riyadh timezone and high confidence."
+    },
+    {
+      "id": 158003,
+      "name": "Saudi Pro League 2026/2027",
+      "selected": false,
+      "reason": "Duplicate nine fixture set; same matchups/times but timezoneConfidence is null."
+    }
+  ],
+  "limits": {
+    "requests_per_day_per_ip": 100,
+    "requests_per_minute_per_ip": 10,
+    "rows_per_response": 100,
+    "rows_per_month_per_ip": 5000,
+    "future_window_days": 30
+  },
+  "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+  "official_schedule_pdf_url": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
+  "official_reconciliation": {
+    "fixtures_checked": 9,
+    "ordered_team_pairings_matched": 9,
+    "kickoff_dates_matched": 9,
+    "kickoff_times_matched": 9,
+    "venues_matched": 9,
+    "timezone_confidence_high": 9,
+    "decision": "9/9 matchweek 13 fixtures for 26-28 November matched the official revised SPL calendar."
+  },
+  "fixtures": [
+    {
+      "event_id": "414765",
+      "home": "Al Fateh",
+      "away": "Al Riyadh",
+      "kickoff_utc": "2026-11-26T14:25:00Z",
+      "local_kickoff": "17:25",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Prince Abdullah bin Jalawi Sport City Stadium (Al-Ahsa)"
+    },
+    {
+      "event_id": "6145713",
+      "home": "Abha",
+      "away": "Al Shabab",
+      "kickoff_utc": "2026-11-26T15:05:00Z",
+      "local_kickoff": "18:05",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Prince Sultan Bin Abdul Aziz Sport City Stadium (Abha)"
+    },
+    {
+      "event_id": "6145716",
+      "home": "Al Faisaly",
+      "away": "Al Diraiyah",
+      "kickoff_utc": "2026-11-26T17:30:00Z",
+      "local_kickoff": "20:30",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "King Abdullah Sport City Stadium (Buraidah)"
+    },
+    {
+      "event_id": "6145715",
+      "home": "Al Kholood",
+      "away": "Al Khaleej",
+      "kickoff_utc": "2026-11-27T12:15:00Z",
+      "local_kickoff": "15:15",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "King Abdullah Sport City Stadium (Buraidah)"
+    },
+    {
+      "event_id": "6145717",
+      "home": "Al Qadisiyah",
+      "away": "Al Fayha",
+      "kickoff_utc": "2026-11-27T14:20:00Z",
+      "local_kickoff": "17:20",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Al-Ettifaq Club Stadium (Dammam)"
+    },
+    {
+      "event_id": "414848",
+      "home": "Al Ittihad",
+      "away": "NEOM",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "local_kickoff": "20:30",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Prince Abdullah Al-Faisal Sports City (Jeddah)"
+    },
+    {
+      "event_id": "414720",
+      "home": "Al Hazem",
+      "away": "Al Nassr",
+      "kickoff_utc": "2026-11-28T12:15:00Z",
+      "local_kickoff": "15:15",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "King Abdullah Sport City Stadium (Buraidah)"
+    },
+    {
+      "event_id": "6145714",
+      "home": "Al Ettifaq",
+      "away": "Al Hilal",
+      "kickoff_utc": "2026-11-28T14:20:00Z",
+      "local_kickoff": "17:20",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Al-Ettifaq Club Stadium (Dammam)"
+    },
+    {
+      "event_id": "8430415",
+      "home": "Al Ahli",
+      "away": "Al Taawoun",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "local_kickoff": "20:30",
+      "time_zone": "Asia/Riyadh",
+      "time_zone_confidence": "high",
+      "venue": "Alinma Stadium at KASC (Jeddah)"
+    }
+  ],
+  "upstream_lineage": "No external source/federation URLs or row-level upstream lineage are exposed by the API.",
+  "status_semantics": "category upcoming/result is based on elapsed time, not official scheduled/live/postponed/cancelled status. Lifecycle status remains unknown.",
+  "decision": "QUARANTINE_ONLY; daily seven-day collector implemented; no canonical ingestion, training or prediction.",
+  "quota_accounting_note": "The API's per-response usage counters and the anonymous account endpoint did not agree during this qualification sequence; enforce the published limits conservatively and log every response's usage object."
+}

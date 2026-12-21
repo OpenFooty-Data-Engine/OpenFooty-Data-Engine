@@ -1,0 +1,72 @@
+{
+  "schema_version": "identity-approval-decision-v1",
+  "generated_at_utc": "2026-12-19T10:40:00Z",
+  "decision": "APPROVED",
+  "approved_by": "github:jacksonader003-ship-it",
+  "approval_statement": "Owner replied 'I approve' to the 18-decision 2025/26 Bundesliga identity proposal on 2026-12-19.",
+  "proposal_path": "diagnostics/BT_02_2025_26_IDENTITY_APPROVAL_PROPOSAL_2026-12-19.json",
+  "source_id": "openfootball_football_json",
+  "competition_id": "de-bundesliga",
+  "season_id": "de-bundesliga:2025-26",
+  "source_url": "https://github.com/openfootball/football.json/blob/master/2025-26/de.1.json",
+  "raw_payload_sha256": "17d0999db6281e6365823acdbce41a4f01dd469eac63e1f897e4e47c02906672",
+  "registry_before": "data/identity/openfootball_seed_2026-11-29/identity_registry.v1.snapshot.json",
+  "registry_after": "data/identity/openfootball_2025_26_owner_approved_2026-12-19/identity_registry.v1.snapshot.json",
+  "counts_before": {
+    "canonical_teams": 156,
+    "source_links": 294,
+    "team_competition_memberships": 156,
+    "identity_events": 457
+  },
+  "counts_after": {
+    "canonical_teams": 159,
+    "source_links": 312,
+    "team_competition_memberships": 156,
+    "identity_events": 478
+  },
+  "approved_source_links": 18,
+  "new_canonical_teams": [
+    {
+      "source_team_id": "openfootball:team:bd31d36970d4f5656ef3",
+      "canonical_team_id": "f493b279-d220-4863-a020-07bcd6e659f5",
+      "canonical_name": "1. FC Heidenheim 1846"
+    },
+    {
+      "source_team_id": "openfootball:team:7d2abe37cf5be2f24eff",
+      "canonical_team_id": "1f88eef9-9928-4bfe-8ed9-5eabd945b84f",
+      "canonical_name": "FC St. Pauli 1910"
+    },
+    {
+      "source_team_id": "openfootball:team:a827c41eafc35508c127",
+      "canonical_team_id": "96f512d4-cc87-43cf-9890-24c2ea4913c3",
+      "canonical_name": "VfL Wolfsburg"
+    }
+  ],
+  "new_source_link_ids": [
+    "9326e79a-f9a9-40be-af9e-20ca102e466e",
+    "34678106-7935-4dc5-b83a-8aac095cc8f9",
+    "73074019-3a0d-4706-a09f-69c32b7e97b6",
+    "f62fad38-378a-42e7-b4d6-54584988d858",
+    "7de51910-6ba5-48df-a1c7-3cc321a5d03e",
+    "ad88bde4-ea50-4158-a1e0-59657eb4b13d",
+    "f707a0bc-0d77-4ef7-b554-32fe647a74ec",
+    "c6f4e26c-9cb3-479f-8546-27f6d11fee5a",
+    "4b9fb7bc-45b3-4223-812c-0a66b3f69226",
+    "eada2a85-d847-4400-8946-72c1d3a43a45",
+    "0e98f475-9038-4822-9e25-050b3dcfc714",
+    "58ec305e-72b8-4833-a3b7-c0599374dc11",
+    "543dffdb-f0eb-4f69-94d9-12af52a918b1",
+    "a265c5a5-f7e7-4e75-8633-c968d2e50a43",
+    "a2295341-1950-40f7-a9e0-0d48f46f3d2c",
+    "95fa3daf-80a2-4c75-9d12-dd5642b6853b",
+    "c9d067d9-d678-4373-96f4-87de5517568e",
+    "371307ab-0107-4bdd-9d68-54787c5791b4"
+  ],
+  "identity_links_approved": 18,
+  "canonical_team_allocations": 3,
+  "notes": [
+    "The base 2026/27 seed snapshot is unchanged. This is a new versioned snapshot with the owner-approved 2025/26 links.",
+    "No membership, alias, source-control or statistics scope was changed.",
+    "The three new canonical team UUIDs are recorded here and in the new snapshot; they are UUIDv4 values allocated once."
+  ]
+}

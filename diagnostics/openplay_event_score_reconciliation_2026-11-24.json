@@ -1,0 +1,292 @@
+{
+  "report_version": 1,
+  "report_date": "2026-11-24",
+  "title": "OpenPlay v0.1.0 score-discrepancy reconciliation",
+  "source": {
+    "repository": "https://github.com/nlbair/openplay",
+    "release": "data-v0.1.0",
+    "metadata_file": "data_issues.csv",
+    "release_url": "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv"
+  },
+  "method": "Read the 12 score_differs_from_events rows from the public data_issues.csv and compared the reported match score with publicly accessible official competition/club match reports or reputable match reports. This is metadata-level reconciliation only: no Parquet match or event file was downloaded, and the event scores were not independently recalculated from raw events.",
+  "summary": {
+    "issue_rows": 12,
+    "independently_checked": 12,
+    "confirmed_reported_event_score_mismatches": 11,
+    "false_positive_issue_flags": 1,
+    "official_results_unverified": 0,
+    "raw_observations_modified": false,
+    "separate_overlay_only": true,
+    "production_model_changes": false
+  },
+  "records": [
+    {
+      "match_id": "1783957",
+      "competition": "afcon",
+      "season": "2023",
+      "date": "2024-01-21",
+      "home": "Zambia",
+      "away": "Tanzania",
+      "data_issues_reported_match_score": "1-1",
+      "data_issues_reported_event_score": "0-1",
+      "independent_official_result": "1-1",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.cafonline.com/caf-africa-cup-of-nations/news/ten-man-zambia-deny-tanzania-maiden-totaleneergies-afcon-victory/"
+      ],
+      "note": "CAF confirms Patson Daka's 88th-minute equaliser; the published event score is one goal short."
+    },
+    {
+      "match_id": "1485441",
+      "competition": "eng",
+      "season": "2021",
+      "date": "2021-03-02",
+      "home": "Man City",
+      "away": "Wolves",
+      "data_issues_reported_match_score": "4-1",
+      "data_issues_reported_event_score": "1-0",
+      "independent_official_result": "4-1",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_club_reports",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.mancity.com/news/mens/man-city-wolves-premier-league-match-report-2-march-63750303",
+        "https://www.wolves.co.uk/news/mens-first-team/20210302-report-man-city-4-1-wolves/"
+      ],
+      "note": "Both clubs report 4-1; the event-score value in data_issues.csv is 1-0."
+    },
+    {
+      "match_id": "1549615",
+      "competition": "eng",
+      "season": "2122",
+      "date": "2021-10-17",
+      "home": "Newcastle",
+      "away": "Tottenham",
+      "data_issues_reported_match_score": "2-3",
+      "data_issues_reported_event_score": "1-3",
+      "independent_official_result": "2-3",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_club_report",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.newcastleunited.com/en/news/newcastle-united-2-tottenham-hotspur-3"
+      ],
+      "note": "Newcastle's official match report confirms 2-3."
+    },
+    {
+      "match_id": "824384",
+      "competition": "fra",
+      "season": "1415",
+      "date": "2015-01-09",
+      "home": "Montpellier",
+      "away": "Marseille",
+      "data_issues_reported_match_score": "2-1",
+      "data_issues_reported_event_score": "1-0",
+      "independent_official_result": "2-1",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "reputable_match_report",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.lequipe.fr/Football/Actualites/Montpellier-marseille-2-1/527046",
+        "https://www.skysports.com/football/montpellier-vs-marseille/report/329763"
+      ],
+      "note": "L'Équipe and Sky Sports report 2-1."
+    },
+    {
+      "match_id": "824605",
+      "competition": "fra",
+      "season": "1415",
+      "date": "2015-03-22",
+      "home": "Lens",
+      "away": "Marseille",
+      "data_issues_reported_match_score": "0-4",
+      "data_issues_reported_event_score": "0-0",
+      "independent_official_result": "0-4",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.uefa.com/news-media/news/021f-0e9afee0e5c3-c57233fbbbd4-1000--marseille-keep-pressure-on-with-lens-win/"
+      ],
+      "note": "UEFA reports Marseille's 4-0 win at Lens."
+    },
+    {
+      "match_id": "824612",
+      "competition": "fra",
+      "season": "1415",
+      "date": "2015-04-05",
+      "home": "Marseille",
+      "away": "PSG",
+      "data_issues_reported_match_score": "2-3",
+      "data_issues_reported_event_score": "2-1",
+      "independent_official_result": "2-3",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "reputable_match_report",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.lequipe.fr/Football/Actualites/Le-psg-affirme-son-autorite/548757"
+      ],
+      "note": "L'Équipe confirms PSG won 3-2 after Marseille led twice."
+    },
+    {
+      "match_id": "834826",
+      "competition": "ger",
+      "season": "1415",
+      "date": "2015-02-07",
+      "home": "Stuttgart",
+      "away": "Bayern",
+      "data_issues_reported_match_score": "0-2",
+      "data_issues_reported_event_score": "0-1",
+      "independent_official_result": "0-2",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_club_report",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://fcbayern.com/en/news/matchreports/2015/02/match-report-vfb-stuttgart-v-fc-bayern-070215"
+      ],
+      "note": "Bayern's official report confirms a 2-0 away win."
+    },
+    {
+      "match_id": "1834391",
+      "competition": "ger",
+      "season": "2425",
+      "date": "2025-02-09",
+      "home": "Holstein Kiel",
+      "away": "Bochum",
+      "data_issues_reported_match_score": "2-2",
+      "data_issues_reported_event_score": "0-0",
+      "independent_official_result": "2-2",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.bundesliga.com/en/bundesliga/news/holstein-kiel-bochum-match-report-highlights-matchday-21-30877"
+      ],
+      "note": "Bundesliga's official report lists all four goals and confirms 2-2; the issue file reports only 22 events for this match."
+    },
+    {
+      "match_id": "1834511",
+      "competition": "ger",
+      "season": "2425",
+      "date": "2024-12-14",
+      "home": "Union Berlin",
+      "away": "Bochum",
+      "data_issues_reported_match_score": "0-2",
+      "data_issues_reported_event_score": "1-1",
+      "independent_official_result": "1-1",
+      "validation_status": "FALSE_POSITIVE_SCORE_DIFFERENCE_FLAG; DATA_ISSUES_MATCH_SCORE_IS_WRONG",
+      "evidence_strength": "official_competition_and_club",
+      "feature_disposition": {
+        "match_result_score": "quarantine the data_issues-reported 0-2 value; official result is 1-1; inspect Parquet match row",
+        "event_goal_features": "reported 1-1 agrees with official result, but inspect raw event payload before use",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.bundesliga.com/en/bundesliga/news/union-berlin-bochum-match-report-highlights-matchday-14-30087",
+        "https://app-v2.fc-union-berlin.de/en/matchcenter-0dmTL7nS9EroaiVobSNAhgp7O"
+      ],
+      "note": "Both Bundesliga and Union Berlin report a 1-1 draw. The data_issues.csv value 'official 0-2' is incorrect; its event score 1-1 agrees with the official result."
+    },
+    {
+      "match_id": "885826",
+      "competition": "uel",
+      "season": "1415",
+      "date": "2014-09-18",
+      "home": "Lille",
+      "away": "FC Krasnodar",
+      "data_issues_reported_match_score": "1-1",
+      "data_issues_reported_event_score": "0-1",
+      "independent_official_result": "1-1",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/0219-0e8c61afd2e2-f5990998c752-1000--losc-make-their-point-at-home-to-krasnodar/"
+      ],
+      "note": "UEFA confirms Lille equalised to make it 1-1."
+    },
+    {
+      "match_id": "885889",
+      "competition": "uel",
+      "season": "1415",
+      "date": "2014-10-02",
+      "home": "Dinamo Minsk",
+      "away": "Fiorentina",
+      "data_issues_reported_match_score": "0-3",
+      "data_issues_reported_event_score": "0-1",
+      "independent_official_result": "0-3",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/0257-0def86d38f73-1832b5ae932c-1000--fiorentina-make-dinamo-minsk-pay-for-misses/"
+      ],
+      "note": "UEFA confirms Fiorentina's 3-0 away win."
+    },
+    {
+      "match_id": "1592276",
+      "competition": "uel",
+      "season": "2122",
+      "date": "2021-12-09",
+      "home": "West Ham",
+      "away": "Dinamo Zagreb",
+      "data_issues_reported_match_score": "0-1",
+      "data_issues_reported_event_score": "0-0",
+      "independent_official_result": "0-1",
+      "validation_status": "CONFIRMED_REPORTED_EVENT_SCORE_MISMATCH",
+      "evidence_strength": "official_competition",
+      "feature_disposition": {
+        "match_result_score": "candidate only; validate Parquet match row",
+        "event_goal_features": "exclude until event payload is repaired or separately overlaid",
+        "other_event_features": "pending event-file completeness audit"
+      },
+      "evidence_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/0270-13eb74cb675f-176618fb9b62-1000--europa-league-round-up-spartak-galatasaray-and-crvena-zvezda/"
+      ],
+      "note": "UEFA confirms West Ham 0-1 Dinamo Zagreb."
+    }
+  ],
+  "disposition": "Do not modify raw release observations. Treat the 11 confirmed event-score discrepancies as event-derived goal-feature exclusions pending raw Parquet inspection. Treat the Union Berlin–Bochum record as a false-positive issue flag and quarantine the data_issues-reported match score until the Parquet match row is checked. Other match/event features remain subject to the full data-quality audit."
+}

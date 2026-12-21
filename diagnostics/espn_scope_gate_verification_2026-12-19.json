@@ -1,0 +1,39 @@
+{
+  "actual_registry": {
+    "espn_approved_links": 0,
+    "promotable_observations": 0,
+    "proposed_exact_name": 7,
+    "report": "diagnostics/espn_identity_audit_2026-12-19.json",
+    "source_team_rows": 14,
+    "unmapped": 7
+  },
+  "checked_at_utc": "2026-12-19T12:33:36Z",
+  "conclusion": "No identity approval, scope approval or canonical statistics write was performed.",
+  "empty_scope_approval": {
+    "approval_written": false,
+    "command": "approve-espn-statistics-scope --approver test-owner",
+    "error": "SCOPE_EMPTY: an empty scope cannot be approved",
+    "exit_code": 1
+  },
+  "ingestion_with_temp_identity_links": {
+    "artifact": "one archived ESPN observation (Pisa v Modena)",
+    "canonical_write": false,
+    "identity_registry": "temporary copy with two test-only ESPN links; not written to the repository",
+    "identity_unresolved": 0,
+    "report": "diagnostics/espn_scope_gate_ingestion_2026-12-19.json",
+    "rows_written": 0,
+    "scope": "config/espn_statistics_canonical_scope.v1.json (empty approved scope)",
+    "scope_unresolved": 36,
+    "status": "BLOCKED_SCOPE"
+  },
+  "report_type": "espn_scope_gate_verification",
+  "schema_version": 1,
+  "source_control": {
+    "canonical_ingestion": true,
+    "changed_by_this_run": false,
+    "note": "The owner-controlled source switch is already open for ESPN canonical ingestion; the empty approved statistics scope is the operative gate.",
+    "prediction": false,
+    "status": "DOWNSTREAM_USE_APPROVED",
+    "training": false
+  }
+}
