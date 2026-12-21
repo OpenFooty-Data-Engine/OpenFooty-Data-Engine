@@ -91,8 +91,10 @@ Migration 020 added `openfooty.register_existing_fixture_key`, an auditable brid
 | Five Championship playoff result-conflict groups | Verified/correct |
 | Team identity map review | Extract prepared; all merges held |
 | Serie B missing-result and kickoff recovery | Complete: 380/380 accepted results, exact kickoffs, completed lifecycle |
-| Serie B exact kickoff/lifecycle repair | Open |
+| Serie B exact kickoff/lifecycle repair | Complete: 380/380 exact kickoffs and completed lifecycle |
 | Remaining fixture anomaly/deletion manifest | Open |
-| Migration-history/function reproducibility audit | Open |
+| Migration-history/function reproducibility audit | Verified through migration 020 |
 
-**Safety boundary:** no team merge, no unapproved fixture deletion, and no direct canonical result or lifecycle update was performed during this audit.
+**Evidence-quality backlog:** 283 accepted results and 179 current schedules still have provisional OpenFootball evidence; see the [evidence verification backlog](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_evidence_verification_backlog_2026-12-21.md). The [team identity risk audit](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/team_identity_merge_risk_audit_2026-12-21.md) details the remaining merge evidence gap.
+
+**Safety boundary:** no team merge or unapproved fixture deletion was performed. Result and schedule repairs used the controlled evidence-backed resolution functions and ingestion pipeline; no ad hoc direct SQL canonical result or lifecycle updates were made.
