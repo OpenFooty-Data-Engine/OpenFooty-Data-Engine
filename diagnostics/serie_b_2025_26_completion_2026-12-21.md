@@ -66,6 +66,17 @@ Many pre-existing fixture shells had no canonical fixture key, preventing normal
 - Matchdays 33–38: [official Lega B C.U. 122](https://d5rzfs5ck83rq.cloudfront.net/legab.it/documenti/2025-26/C.U._LNPB_n._122_del_05.03.2026_-_Programma_gare_33a_-_38a_giornata_Serie_BKT_2025-2026.pdf).
 - Results: [TuttoMercatoWeb's full Serie B 2025/26 matchday archive](https://www.tuttomercatoweb.com/calendario_classifica/serie_b/2025-2026), with Catanzaro–Modena cross-checked against the official match record.
 
+## Evidence-classification limitation
+
+The completeness checks above are database-status checks, not a claim that every record has independent-source verification.
+
+| Record type | Verified evidence | Provisional evidence |
+|---|---:|---:|
+| Accepted results | 97 (96 TuttoMercatoWeb, 1 official Lega B) | 283 (OpenFootball football JSON) |
+| Current schedule observations | 201 (142 official Lega B, 59 TuttoMercatoWeb) | 179 (OpenFootball football JSON) |
+
+The 283 results and 179 schedules remain accepted/current in the canonical database, but their attached evidence records are classified `provisional`. They have not been independently cross-checked fixture by fixture in this recovery. The season is therefore **complete for result/schedule population and lifecycle**, but **not fully source-verified**. These 462 evidence records form a separate verification backlog; they must not be silently relabelled `verified`.
+
 ## Data-quality issue
 
 The `historical_results_incomplete` issue for Serie B 2025/26 is now resolved with internal evidence record `d099ed00-2322-4dd4-913e-f6594fabfb19`. The issue's resolution evidence records all 380 accepted results and the 71-fixture recovery batch.
