@@ -1,5 +1,7 @@
 import csv
 
+import pytest
+
 from openfooty.csv_store import CsvStore
 from openfooty.schemas import SCHEMAS
 
@@ -19,6 +21,63 @@ def test_write_deduplicates_identical_records(tmp_path):
     row = {"competition_id": "eng-pl", "name": "Premier League"}
     assert store.write("competitions", [row, row]) == 1
     assert len(store.read("competitions")) == 1
+
+
+def test_legacy_fixtures_header_is_widened_with_empty_venue_columns(tmp_path):
+    """A snapshot produced before the venue columns existed stays readable.
+
+    The canonical artifact of 2026-12-19 wrote 17 fixture columns. Refusing it
+    deadlocked collection, because each run seeds itself from the previous
+    snapshot. Widening is lossless: the venue columns become empty, which is
+    the unknown state completion work exists to fill.
+    """
+    store = CsvStore(tmp_path)
+    dataset = "fixtures"
+    venue_columns = {
+        "venue_id", "venue_name", "venue_classification", "venue_owner_team_id",
+        "is_neutral_venue", "venue_source_id", "venue_verification_status",
+    }
+    legacy_columns = [column for column in SCHEMAS[dataset] if column not in venue_columns]
+    legacy_row = {column: "" for column in legacy_columns}
+    legacy_row.update({
+        "fixture_id": "openfootball:2026-27/it.2:1",
+        "competition_id": "it-serie-a",
+        "season_id": "it-serie-a:2026-27",
+        "kickoff_date": "2026-08-22",
+        "status": "scheduled",
+    })
+    old_hash = CsvStore.record_hash(
+        legacy_row, tuple(column for column in legacy_columns if column != "record_hash")
+    )
+    legacy_row["record_hash"] = old_hash
+    with store.path_for(dataset).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=legacy_columns)
+        writer.writeheader()
+        writer.writerow(legacy_row)
+
+    migrated = store.read(dataset)
+
+    assert len(migrated) == 1
+    assert migrated[0]["fixture_id"] == "openfootball:2026-27/it.2:1"
+    assert migrated[0]["competition_id"] == "it-serie-a"
+    assert migrated[0]["kickoff_date"] == "2026-08-22"
+    for column in venue_columns:
+        assert migrated[0][column] == ""
+    assert migrated[0]["record_hash"] != old_hash
+    assert list(migrated[0]) == list(SCHEMAS[dataset])
+    assert list(store.read(dataset)[0]) == list(SCHEMAS[dataset])
+
+
+def test_unrecognised_fixtures_header_is_still_refused(tmp_path):
+    store = CsvStore(tmp_path)
+    columns = [column for column in SCHEMAS["fixtures"] if column != "venue_id"]
+    with store.path_for("fixtures").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        writer.writerow({column: "" for column in columns})
+
+    with pytest.raises(ValueError, match="Invalid header"):
+        store.read("fixtures")
 
 
 def test_availability_round_trips_with_evidence_and_player_context(tmp_path):
