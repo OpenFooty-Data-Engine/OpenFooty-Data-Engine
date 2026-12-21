@@ -18,10 +18,20 @@
 
 ## Data safety rules
 
-- The ESPN canonical statistics scope is empty by design. Do not approve pairs
-  to make a pipeline look complete.
-- `config/espn_statistics_canonical_scope.proposed.v1.json` is a proposal, not
-  an approval. `load_scope` rejects it.
+- ESPN's canonical statistics scope has an owner-approved 55-pair
+  allowlist in `config/espn_statistics_canonical_scope.v1.json`, backed by
+  immutable records in `config/espn_statistics_canonical_scope.approval.v1.json`.
+  The latest approval hash must match the canonical scope before ingestion.
+- Scope approval is not model-use approval. `config/source_controls.json`
+  explicitly excludes ESPN training and prediction; keep both model-readiness
+  flags false and do not insert ESPN rows into prediction eligibility.
+- The scope contains pairs beyond the seven currently qualified ESPN collection
+  competitions. Collection qualification, approved team identity, exact fixture
+  binding, full-match period, provenance, score agreement and conflict checks
+  remain mandatory. An allowlisted pair outside qualified collection scope
+  remains blocked.
+- `config/espn_statistics_canonical_scope.proposed.v1.json` remains a proposal,
+  not an approval; `load_scope` rejects it.
 - Never write canonical rows from a zero-row or blocked collection report.
 - A zero-evaluable backtest universe is `BLOCKED_*`, not success.
 - DataSportsAPI is retired and `ENTITLEMENT_BLOCKED`. Cornerflick is enabled
