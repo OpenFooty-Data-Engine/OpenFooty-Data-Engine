@@ -63,4 +63,4 @@ Only after the exact pair manifest and dependency-transfer plan are reviewed and
 
 ## Current Phase 1 open issue
 
-The only open DQ issue is `team_identity_merge_evidence_missing`. It remains open by design. No team identity data was mutated during this audit.
+The `team_identity_merge_evidence_missing` issue remains open by design (alongside the separate Serie B evidence-verification backlog). No team identity data was mutated during this audit.
