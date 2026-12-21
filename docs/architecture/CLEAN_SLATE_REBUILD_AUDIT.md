@@ -41,7 +41,7 @@ The current repository is not Neon-canonical:
 1. `PROJECT_GUIDELINES.md` declares versioned CSV datasets to be the canonical store.
 2. `src/openfooty/schemas.py` defines versioned CSV column contracts.
 3. `CsvStore` handles canonical reads, writes and atomic file replacement.
-4. `chatgpt_data_interface.py` implements the AI-facing read/submit/verify workflow over `CsvStore`.
+4. The removed `chatgpt_data_interface.py` was the old AI-facing CSV workflow. The Neon ingestion service replaces it.
 5. `prediction_data_adapter.py` reads canonical CSV files.
 6. `metadata_db.py` and migration 001 use PostgreSQL only for operational metadata.
 7. `docs/CHATGPT_DATABASE_INTEGRATION.md` explicitly states that PostgreSQL is not the canonical football database.

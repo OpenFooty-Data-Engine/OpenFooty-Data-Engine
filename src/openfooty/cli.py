@@ -444,24 +444,6 @@ def main() -> None:
     completion_validate_parser.add_argument("--output", default="data/processed")
     completion_validate_parser.add_argument("--queue")
 
-    csv_export_parser = subparsers.add_parser(
-        "csv-export",
-        help="Export an ANDE CSV research batch from a completion queue",
-    )
-    csv_export_parser.add_argument("--queue", required=True)
-    csv_export_parser.add_argument("--output", default="data/processed")
-    csv_export_parser.add_argument("--batch-id")
-    csv_export_parser.add_argument("--competition", default="")
-    csv_export_parser.add_argument("--season", default="")
-    csv_export_parser.add_argument("--max-items", type=int)
-
-    csv_import_parser = subparsers.add_parser(
-        "csv-import",
-        help="Import a returned ANDE CSV batch as completion candidates",
-    )
-    csv_import_parser.add_argument("package")
-    csv_import_parser.add_argument("--output", default="data/processed")
-
     roster_parser = subparsers.add_parser(
         "espn-rosters",
         help="Normalize one ESPN roster payload into canonical players",
@@ -486,37 +468,17 @@ def main() -> None:
     availability_parser.add_argument("--data-dir", default="data/processed")
     availability_parser.add_argument("--output", default="data/processed")
 
-    chatgpt_data_parser = subparsers.add_parser(
-        "chatgpt-data",
-        help="Authenticated read/write interface for direct ChatGPT data submissions",
+    neon_submit_parser = subparsers.add_parser(
+        "neon-submit",
+        help="Submit an evidence-bound JSON batch to the Neon canonical store",
     )
-    chatgpt_data_sub = chatgpt_data_parser.add_subparsers(
-        dest="chatgpt_data_command", required=True
+    neon_submit_parser.add_argument("--file", required=True)
+
+    neon_verify_parser = subparsers.add_parser(
+        "neon-verify",
+        help="Verify a Neon ingestion batch by UUID",
     )
-    chatgpt_serve = chatgpt_data_sub.add_parser("serve", help="Run the HTTPS/JSON API")
-    chatgpt_serve.add_argument("--data-dir", default="data/processed")
-    chatgpt_serve.add_argument("--host", default="127.0.0.1")
-    chatgpt_serve.add_argument("--port", type=int, default=8765)
-    chatgpt_read = chatgpt_data_sub.add_parser("read", help="Read canonical records")
-    chatgpt_read.add_argument("--data-dir", default="data/processed")
-    chatgpt_read.add_argument("--dataset", required=True)
-    chatgpt_read.add_argument("--filters", default="{}", help="JSON object of exact-match filters")
-    chatgpt_read.add_argument("--as-of-utc", default=None)
-    chatgpt_read.add_argument("--limit", type=int, default=100)
-    chatgpt_read.add_argument("--offset", type=int, default=0)
-    chatgpt_missing = chatgpt_data_sub.add_parser("missing", help="Report missing canonical data")
-    chatgpt_missing.add_argument("--data-dir", default="data/processed")
-    chatgpt_missing.add_argument("--competition-id", default="")
-    chatgpt_missing.add_argument("--season-id", default="")
-    chatgpt_submit = chatgpt_data_sub.add_parser("submit", help="Submit a JSON batch")
-    chatgpt_submit.add_argument("--data-dir", default="data/processed")
-    chatgpt_submit.add_argument("--file", required=True)
-    chatgpt_reconcile = chatgpt_data_sub.add_parser("reconcile", help="Dry-run a JSON batch")
-    chatgpt_reconcile.add_argument("--data-dir", default="data/processed")
-    chatgpt_reconcile.add_argument("--file", required=True)
-    chatgpt_verify = chatgpt_data_sub.add_parser("verify", help="Verify a submitted batch")
-    chatgpt_verify.add_argument("--data-dir", default="data/processed")
-    chatgpt_verify.add_argument("--batch-id", required=True)
+    neon_verify_parser.add_argument("--batch-id", required=True)
 
     source_plan_parser = subparsers.add_parser(
         "ande-source-plan",
@@ -1885,31 +1847,6 @@ def main() -> None:
             "overlay_rows": overlay_rows,
             "outcomes": dict(sorted(outcomes.items())),
         }, indent=2, sort_keys=True))
-    elif args.command == "csv-export":
-        from .csv_exchange.package import export_batch
-
-        queue = json.loads(Path(args.queue).read_text(encoding="utf-8"))
-        result = export_batch(
-            queue,
-            args.output,
-            batch_id=args.batch_id,
-            competition_id=args.competition,
-            season_id=args.season,
-            max_items=args.max_items,
-        )
-        print(json.dumps({
-            "status": result["status"],
-            "batch_id": result["batch_id"],
-            "package": result["package"],
-            "rows": result["rows"],
-            "evidence_rows": result["evidence_rows"],
-        }, indent=2, sort_keys=True))
-    elif args.command == "csv-import":
-        from .csv_exchange.submission import import_submission
-        from .csv_store import CsvStore
-
-        result = import_submission(args.package, CsvStore(args.output), output_dir=args.output)
-        print(json.dumps(result, indent=2, sort_keys=True))
     elif args.command == "espn-rosters":
         from .csv_store import CsvStore
         from .espn_rosters import merge_players, parse_espn_roster
@@ -1965,48 +1902,30 @@ def main() -> None:
             "path": str(path),
             "fixture_id": args.fixture_id,
         }, indent=2, sort_keys=True))
-    elif args.command == "chatgpt-data":
-        from .chatgpt_data_contract import ContractError
-        from .chatgpt_data_interface import ChatGptDataError, ChatGptDataInterface
+    elif args.command in {"neon-submit", "neon-verify"}:
+        from .neon_ingestion import IngestionError, NeonIngestionService
 
-        interface = ChatGptDataInterface(args.data_dir)
+        service = NeonIngestionService()
         try:
-            if args.chatgpt_data_command == "serve":
-                from .chatgpt_data_api import serve
-
-                interface.authenticate(os.getenv("OPENFOOTY_CHATGPT_DATA_TOKEN"))
-                serve(interface, host=args.host, port=args.port)
-                return 0
-            interface.authenticate(os.getenv("OPENFOOTY_CHATGPT_DATA_TOKEN"))
-            if args.chatgpt_data_command == "read":
-                result = interface.read(
-                    args.dataset,
-                    filters=json.loads(args.filters),
-                    as_of_utc=args.as_of_utc,
-                    limit=args.limit,
-                    offset=args.offset,
-                )
-            elif args.chatgpt_data_command == "missing":
-                result = interface.missing(
-                    competition_id=args.competition_id,
-                    season_id=args.season_id,
-                )
-            elif args.chatgpt_data_command == "verify":
-                result = interface.verify(args.batch_id)
+            if args.command == "neon-submit":
+                payload = json.loads(Path(args.file).read_text(encoding="utf-8"))
+                result = service.submit(payload)
             else:
-                envelope = json.loads(Path(args.file).read_text(encoding="utf-8"))
-                result = (
-                    interface.reconcile(envelope)
-                    if args.chatgpt_data_command == "reconcile"
-                    else interface.submit(envelope)
-                )
-            print(json.dumps(result, indent=2, sort_keys=True))
-        except PermissionError:
-            print(json.dumps({"error": {"code": "UNAUTHORIZED", "message": "Set OPENFOOTY_CHATGPT_DATA_TOKEN."}}))
-            return 2
-        except (ChatGptDataError, ContractError) as error:
-            print(json.dumps({"error": {"code": error.code, "message": str(error)}}))
-            return 2
+                result = service.verify(args.batch_id)
+        except IngestionError as error:
+            print(json.dumps({
+                "error": {"code": "NEON_INGESTION_REJECTED", "message": str(error)}
+            }))
+            raise SystemExit(2) from error
+        except Exception as error:
+            print(json.dumps({
+                "error": {
+                    "code": "NEON_INGESTION_FAILED",
+                    "message": f"{type(error).__name__}: ingestion failed",
+                }
+            }))
+            raise SystemExit(2) from error
+        print(json.dumps(result, indent=2, sort_keys=True))
     elif args.command == "ande-source-plan":
         from .research_source_registry import (
             ResearchRequest,

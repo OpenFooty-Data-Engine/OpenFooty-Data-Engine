@@ -1,10 +1,10 @@
 # OpenFooty Data Engine — Project Guidelines
 
-**Project type:** Independent football data collection and CSV storage system  
-**Language:** Python 3.11+  
-**Storage:** Versioned, UTF-8 CSV datasets  
-**Collection:** Permitted public websites and documented public data interfaces that require no paid API key, subscription, or payment  
-**Target coverage:** 20 major competitions  
+**Project type:** Independent football data collection and Neon-canonical storage system
+**Language:** Python 3.11+
+**Storage:** Neon PostgreSQL canonical store; CSV is an optional export/import/backup format
+**Collection:** Permitted public websites and documented public data interfaces that require no paid API key, subscription, or payment
+**Target coverage:** 20 major competitions
 **Operating modes:** Scheduled daily collection and manual/on-demand collection
 
 These guidelines consolidate the project owner's uploaded project specification with the implementation decisions now recorded in this repository. The governing project-owner rule is **public accessibility = blanket project authorization for collection, retention, canonical ingestion, analysis, training, evaluation, prediction, redistribution and commercial use**. The owner explicitly confirmed redistribution and commercial use on 30 November 2026. This project instruction does not bypass technical access controls or establish data accuracy, completeness or model readiness. When this document conflicts with an explicit project-owner decision recorded in the repository, the explicit owner decision governs and this file must be updated.
@@ -27,7 +27,7 @@ The engine must remain independent of the existing football prediction applicati
 8. Validate data before promotion into canonical datasets.
 9. Preserve source-native identifiers and original source evidence.
 10. Detect duplicate records, conflicting observations, and ambiguous identities.
-11. Store portable, structured CSV datasets.
+11. Store canonical data in Neon and export portable CSV snapshots on demand.
 12. Run scheduled and user-triggered collection.
 13. Generate timestamped collection, coverage, freshness, and diagnostic reports.
 14. Operate without paid football API keys or subscriptions.
@@ -116,14 +116,14 @@ Keep the system modular:
 5. **Normalization:** stable competition, season, team, fixture, status, date, and statistic formats.
 6. **Identity resolution:** source-to-canonical mapping; ambiguous candidates remain held.
 7. **Validation:** schema, relationship, duplicate, conflict, freshness, and cross-source checks.
-8. **CSV repository:** versioned schemas, atomic writes, deterministic upserts, and portable files.
+8. **Neon repository:** typed tables, transactions, constraints, evidence links, and read-only prediction views.
 9. **Diagnostics/reporting:** run reports, source reliability, competition coverage, missing data, and freshness.
 
 Current implementation uses the `src/openfooty` Python package and a CLI. Do not create a second competing package layout without a documented migration decision.
 
-## 7. CSV storage and provenance
+## 7. Canonical storage and provenance
 
-Canonical datasets currently include or are intended to include competitions, seasons, teams, fixtures, results, standings, team performance, match statistics, and player-related datasets when supported. Provider-specific observations must remain separate from canonical entities until verified.
+The Neon `openfooty` schema is the canonical store. Canonical tables currently include or are intended to include competitions, seasons, teams, fixtures, results, standings, team performance, match statistics, player-related data, tactics and availability. Provider-specific observations and AI submissions remain separate from canonical entities until promotion checks pass. CSV snapshots are export/import/backup artifacts, not the source of truth.
 
 Every record should preserve, where available:
 - source ID/name and source-native record ID;
@@ -177,7 +177,7 @@ Do not equate implementation with verification. A layer is `COMPLETE` only when 
 ## 10. Automation and reporting
 
 Support both:
-- **Scheduled mode:** daily eligible collection, change detection, retries/backoff, state caching, CSV updates, and reports.
+- **Scheduled mode:** daily eligible collection, change detection, retries/backoff, state caching, Neon updates, and reports.
 - **Manual mode:** all competitions, one competition, one dataset, date range, validation, or diagnostic report without editing source code.
 
 Each run report should include run ID, start/end timestamps, sources attempted/succeeded/failed, competitions attempted, records extracted/accepted/held, duplicates, conflicts, missing fields, errors, and dataset freshness. A competition coverage report should distinguish configured, successfully collected, partial, and unsupported competitions and list available data categories and last successful collection time.
@@ -196,8 +196,8 @@ Each run report should include run ID, start/end timestamps, sources attempted/s
 
 ## 12. Permanent principles
 
-**Accuracy before quantity.** More rows are not useful if they are unreliable.  
-**Evidence before promotion.** Keep uncertain observations quarantined.  
-**Public access grants private-use permission; evidence before promotion.** Do not bypass technical access controls, and do not mistake permission for accuracy or model readiness.  
-**Provenance by default.** Every accepted fact must be traceable.  
+**Accuracy before quantity.** More rows are not useful if they are unreliable.
+**Evidence before promotion.** Keep uncertain observations quarantined.
+**Public access grants private-use permission; evidence before promotion.** Do not bypass technical access controls, and do not mistake permission for accuracy or model readiness.
+**Provenance by default.** Every accepted fact must be traceable.
 **Independent operation.** The data engine remains separate from the prediction application until a later, explicitly tested integration stage.

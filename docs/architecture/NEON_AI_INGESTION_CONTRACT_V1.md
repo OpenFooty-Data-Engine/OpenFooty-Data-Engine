@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is the new clean-slate AI submission path. It is intentionally separate from the legacy `chatgpt-data` interface, which still writes CSV. This contract stages evidence-bound observations and then invokes the controlled canonical promotion function.
+This is the clean-slate AI submission path. The legacy CSV `chatgpt-data` interface and CSV exchange package have been removed. This contract stages evidence-bound observations and then invokes the controlled canonical promotion function.
 
 ## Transport and trust boundary
 

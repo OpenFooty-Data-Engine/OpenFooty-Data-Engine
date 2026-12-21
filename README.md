@@ -33,27 +33,25 @@ openfooty bootstrap-official-fixtures --data-dir data/processed --output-dir dat
 
 The three completion commands are offline; they make no provider requests and do not write canonical datasets. `bootstrap-official-fixtures` is dry-run unless `--apply` is set; the nightly workflow reports candidates and only writes when `BOOTSTRAP_OFFICIAL_FIXTURES_APPLY=true`. It only bootstraps competitions that are explicitly enabled and have no canonical fixtures. The scheduled `.github/workflows/complete-football-data.yml` runs the queue, the grounded Gemini investigator, the validator, and the completeness report. It publishes candidates on a dedicated branch only when the narrowly scoped `COMPLETION_CANDIDATES_TOKEN` is enabled.
 
-## Legacy CSV-based ChatGPT data interface (not part of the rebuild)
+## Neon AI data ingestion (clean-slate path)
 
-This interface writes to the legacy CSV store. It must not be used to populate the new Neon canonical database. The rebuild uses the separate Neon ingestion contract and least-privilege service described in [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md).
+The clean-slate path is:
 
-```bash
-export OPENFOOTY_CHATGPT_DATA_TOKEN='<long-random-token>'
-openfooty chatgpt-data serve --data-dir data/processed --host 127.0.0.1 --port 8765
-openfooty chatgpt-data missing --data-dir data/processed --competition-id es-laliga
-openfooty chatgpt-data submit --data-dir data/processed --file batch.json
-openfooty chatgpt-data verify --data-dir data/processed --batch-id CHATGPT-001
+```text
+AI research -> evidence-bound JSON packet -> Neon staging -> controlled promotion -> read-only prediction views -> Football Prediction App
 ```
 
-See [the direct data contract](docs/CHATGPT_DATA_CONTRACT.md), [the integration
-guide](docs/CHATGPT_DATABASE_INTEGRATION.md), and [the deployment
-guide](docs/CHATGPT_DEPLOYMENT_GUIDE.md). The legacy service writes the existing CSV
-store; it is **not** the clean-slate Neon ingestion path. Do not use it to
-populate the new database. The new `NeonIngestionService` stages evidence-bound
-provisional observations in the isolated development Neon branch and has no
-public HTTP endpoint yet. See
-[`docs/CHATGPT_DATABASE_INTEGRATION.md`](docs/CHATGPT_DATABASE_INTEGRATION.md)
-for the distinction and current safety boundaries.
+The AI supplies exact HTTPS evidence URLs, retrieval/observation times, a structured claim, a short excerpt and a method version. Neon records the URL host for attribution, stages the observation, and calls the controlled `openfooty.promote_ingestion_batch(UUID)` function in the same transaction. Unresolved dependencies and conflicts stay provisional; missing values are never zero-filled or invented.
+
+```bash
+export OPENFOOTY_CANONICAL_DATABASE_URL='postgresql://...'
+openfooty neon-submit --file packet.json
+openfooty neon-verify --batch-id 0b6e4d5c-6f1a-4a3e-9f6b-2f6d0f1c9a11
+```
+
+The service uses parameterized SQL, a UUID batch identity, deterministic payload hashing, idempotent replay and a least-privilege ingestion role. The AI never receives a database URL, password, arbitrary SQL access or a direct database role. See [the clean-slate operating model](docs/architecture/CLEAN_SLATE_OPERATING_MODEL.md), [the AI packet contract](docs/architecture/AI_DATA_PACKET_V1.md) and [the Neon ingestion contract](docs/architecture/NEON_AI_INGESTION_CONTRACT_V1.md).
+
+The prediction application reads only `openfooty.v_prediction_*` views through a separate read-only role. CSV is an optional export/import/backup format, not the canonical source of truth. The legacy CSV ChatGPT interface and CSV exchange package have been removed.
 
 ## Operating principles
 
@@ -64,11 +62,11 @@ for the distinction and current safety boundaries.
 - Missing values remain empty; never silently impute.
 - Respect technical access boundaries, rate limits and proportionate request budgets. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or other access restrictions.
 - Public accessibility is the project-owner's blanket authorization for discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation, prediction, redistribution and commercial use. The owner explicitly authorized redistribution and commercial use on 30 November 2026. This does not bypass technical access controls or waive attribution, provenance and record-level data-quality gates.
-- CSV as the portable data layer: stable schemas, UTF-8, ISO-8601 timestamps, atomic writes, deduplication, and validation.
+- Neon PostgreSQL as the canonical data layer; CSV is an optional export/import/backup format with stable schemas and ISO-8601 timestamps.
 
 ## Architecture
 
-Public football websites and documented free-tier APIs → source adapters → source-specific fetch policy/rate limiter/cache/raw evidence → parsers → validation/entity resolution → CSV repository.
+AI research → evidence-bound JSON packets → Neon staging → controlled promotion → typed canonical tables → read-only prediction views. Legacy provider adapters remain historical and are not the clean-slate acquisition path.
 
 Core datasets: competitions, seasons, teams, team aliases, players, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 

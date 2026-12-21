@@ -207,20 +207,21 @@
 - Do not reintroduce them, request credentials for them, or cite them in status reports.
 - Treat any remaining references as stale documentation and remove them rather than repairing them.
 
-## ChatGPT direct data interface (2026-12-19)
+## Neon canonical data path (2026-12-20)
 
-- Canonical football data remains the versioned CSV store under `data/processed/`.
-  `OPENFOOTY_DATABASE_URL` is operational metadata only; do not treat PostgreSQL
-  as a canonical store without a new ADR.
-- `openfooty chatgpt-data serve|read|missing|submit|reconcile|verify` is the
-  authenticated ChatGPT-facing interface. It uses
-  `OPENFOOTY_CHATGPT_DATA_TOKEN` and never accepts SQL or database credentials.
-- Only `VERIFIED` evidence reaches canonical data. `PROVISIONAL` evidence is
-  stored in `data_evidence` and audit only. Missing evidence rejects the record.
-- Updates require `expected_current`; conflicts never overwrite canonical values.
-- Batch IDs are idempotent. Reusing a batch ID with a different payload is a
-  conflict.
-- `as_of_utc` reads exclude rows retrieved after the cutoff. Do not bypass this
-  for backtests.
-- Contract and deployment details: `docs/CHATGPT_DATA_CONTRACT.md`,
-  `docs/CHATGPT_DATABASE_INTEGRATION.md`, `docs/CHATGPT_DEPLOYMENT_GUIDE.md`.
+- The clean-slate architecture is AI research -> evidence-bound JSON packet ->
+  Neon staging -> controlled promotion -> read-only prediction views -> app.
+  Do not add a second canonical store or a CSV write path.
+- `openfooty neon-submit --file packet.json` and `openfooty neon-verify
+  --batch-id <uuid>` use `OPENFOOTY_CANONICAL_DATABASE_URL` and
+  `src/openfooty/neon_ingestion.py`. The AI never receives the database URL.
+- Only `openfooty.promote_ingestion_batch(UUID)` writes canonical tables, and
+  the ingestion role cannot write them directly. Unresolved dependencies and
+  conflicts stay provisional.
+- The prediction app reads only `openfooty.v_prediction_*` views through
+  `OPENFOOTY_APP_READONLY_DATABASE_URL`. It never reads staging or writes.
+- The legacy CSV ChatGPT interface, `csv_exchange` package, `chatgpt-data` CLI,
+  `csv-export` and `csv-import` commands are removed. Do not reintroduce them.
+- CSV remains an optional export/import/backup format only. `CsvStore` and the
+  legacy provider adapters are historical; they are not the canonical path.
+- Contracts and deployment boundaries: `docs/architecture/`.
