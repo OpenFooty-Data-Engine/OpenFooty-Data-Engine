@@ -39,12 +39,8 @@ The 283-row evidence ledger is [here](https://github.com/OpenFooty-Data-Engine/O
 | Provisional OpenFootball evidence | 0 |
 | **Total** | **380** |
 
-## Remaining evidence backlog
+## Schedule evidence verification completed
 
-Result evidence verification is complete. The remaining Serie B evidence issue concerns schedule observations only:
+The remaining 179 early-season schedules were checked against official Lega B programme PDFs. All 179 fixture identities matched; every stored local and UTC kickoff was exactly 60 minutes early. All were corrected through the accepted ingestion batch `edc7e71c-398f-44f8-9cdc-e3fbb22abdde`, with previous observations preserved as non-current history. See the [early schedule correction report](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_early_schedule_correction_2026-12-21.md) and [179-row correction ledger](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/fix/migration-013-fixture-identity/diagnostics/serie_b_2025_26_179_early_schedule_corrections_executed.csv).
 
-- 201 current schedule observations have verified evidence (142 official Lega B, 59 TuttoMercatoWeb).
-- 179 current schedule observations still use provisional OpenFootball evidence.
-- Those 179 are in Matchdays 1–18 (one Matchday 10 postponed fixture has already been replaced with official recovery-date evidence).
-
-The DQ issue `serie_b_evidence_verification_backlog` remains open with `provisional_result_evidence=0` and `provisional_schedule_evidence=179`. Do not close it until the 179 early-season schedule observations are independently checked.
+The DQ issue `serie_b_evidence_verification_backlog` is resolved with zero provisional result or schedule evidence. Final verified totals: 380/380 accepted results and 380/380 current schedules.
