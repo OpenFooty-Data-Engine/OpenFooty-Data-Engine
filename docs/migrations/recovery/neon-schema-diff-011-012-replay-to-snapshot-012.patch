@@ -1,0 +1,339 @@
+# Schema diff: replayed migrations 011–012 versus the Neon 012 recovery snapshot
+
+Base: clean replay branch `br-snowy-bird-bi1ev22n` after recovered migrations 011–012.
+Target: recovery snapshot `br-billowing-block-bia6vm9m`, whose ledger also ends at 012.
+
+This diff is catalog evidence only. It shows schema state present in the snapshot but absent from the recovered 011–012 replay. It is not a deployable migration and does not reconstruct the SQL that introduced the differences.
+
+```diff
+--- a/openfooty
++++ b/openfooty
+@@ -32,12 +32,7 @@
+ 
+ CREATE FUNCTION openfooty.canonical_team_id(input_team_id uuid) RETURNS uuid
+     LANGUAGE sql STABLE
+-    AS $$
+-    SELECT COALESCE(
+-        (SELECT canonical_team_id FROM openfooty.team_identity_merges WHERE old_team_id=input_team_id),
+-        input_team_id
+-    );
+-$$;
++    AS $$ SELECT COALESCE((SELECT canonical_team_id FROM openfooty.team_identity_merges WHERE old_team_id=input_team_id),input_team_id) $$;
+ 
+ 
+ ALTER FUNCTION openfooty.canonical_team_id(input_team_id uuid) OWNER TO openfooty_owner;
+@@ -1642,71 +1637,165 @@
+ --
+ 
+ CREATE VIEW openfooty.v_prediction_data_readiness AS
+- SELECT f.fixture_id,
+-    f.competition_key,
+-    f.competition_name,
+-    f.season_key,
+-    f.home_team_id,
+-    f.home_team,
+-    f.away_team_id,
+-    f.away_team,
+-    f.lifecycle_status,
+-    f.kickoff_utc,
+-    f.schedule_status,
+-    (f.kickoff_utc IS NOT NULL) AS has_exact_kickoff,
++ WITH team_map AS (
++         SELECT t.team_id,
++            COALESCE(m.canonical_team_id, t.team_id) AS canonical_team_id
++           FROM (openfooty.teams t
++             LEFT JOIN openfooty.team_identity_merges m ON ((m.old_team_id = t.team_id)))
++        ), fixture_base AS (
++         SELECT f_1.fixture_id,
++            f_1.competition_id,
++            f_1.competition_key,
++            f_1.competition_name,
++            f_1.season_id,
++            f_1.season_key,
++            f_1.season_name,
++            f_1.stage_id,
++            f_1.round_label,
++            f_1.home_team_id,
++            f_1.home_team,
++            f_1.away_team_id,
++            f_1.away_team,
++            f_1.venue_id,
++            f_1.neutral_venue,
++            f_1.lifecycle_status,
++            f_1.local_kickoff,
++            f_1.timezone_name,
++            f_1.kickoff_utc,
++            f_1.schedule_status,
++            f_1.schedule_observed_at,
++            f_1.schedule_evidence_id,
++            hm.canonical_team_id AS home_canonical_id,
++            am.canonical_team_id AS away_canonical_id
++           FROM ((openfooty.v_prediction_fixtures f_1
++             JOIN team_map hm ON ((hm.team_id = f_1.home_team_id)))
++             JOIN team_map am ON ((am.team_id = f_1.away_team_id)))
++        ), accepted_fixtures AS (
++         SELECT DISTINCT v_prediction_results.fixture_id
++           FROM openfooty.v_prediction_results
++        ), team_metrics AS (
++         SELECT st.fixture_id,
++            tm.canonical_team_id,
++            (count(DISTINCT d.metric_key))::integer AS metric_count
++           FROM ((openfooty.fixture_team_statistics st
++             JOIN openfooty.statistic_definitions d ON ((d.statistic_id = st.statistic_id)))
++             JOIN team_map tm ON ((tm.team_id = st.team_id)))
++          WHERE (st.status = 'accepted'::text)
++          GROUP BY st.fixture_id, tm.canonical_team_id
++        ), appearances AS (
++         SELECT f_1.fixture_id,
++            f_1.kickoff_utc,
++            f_1.home_canonical_id AS canonical_team_id,
++            COALESCE(ms.metric_count, 0) AS metric_count
++           FROM ((fixture_base f_1
++             JOIN accepted_fixtures ar USING (fixture_id))
++             LEFT JOIN team_metrics ms ON (((ms.fixture_id = f_1.fixture_id) AND (ms.canonical_team_id = f_1.home_canonical_id))))
++          WHERE (f_1.kickoff_utc IS NOT NULL)
++        UNION ALL
++         SELECT f_1.fixture_id,
++            f_1.kickoff_utc,
++            f_1.away_canonical_id,
++            COALESCE(ms.metric_count, 0) AS "coalesce"
++           FROM ((fixture_base f_1
++             JOIN accepted_fixtures ar USING (fixture_id))
++             LEFT JOIN team_metrics ms ON (((ms.fixture_id = f_1.fixture_id) AND (ms.canonical_team_id = f_1.away_canonical_id))))
++          WHERE (f_1.kickoff_utc IS NOT NULL)
++        ), history AS (
++         SELECT a.fixture_id,
++            a.kickoff_utc,
++            a.canonical_team_id,
++            a.metric_count,
++            count(*) OVER (PARTITION BY a.canonical_team_id ORDER BY a.kickoff_utc, a.fixture_id ROWS BETWEEN 9 PRECEDING AND CURRENT ROW) AS result_matches,
++            count(*) FILTER (WHERE (a.metric_count >= 5)) OVER (PARTITION BY a.canonical_team_id ORDER BY a.kickoff_utc, a.fixture_id ROWS BETWEEN 9 PRECEDING AND CURRENT ROW) AS stat_matches,
++            lead(a.kickoff_utc) OVER (PARTITION BY a.canonical_team_id ORDER BY a.kickoff_utc, a.fixture_id) AS next_kickoff
++           FROM appearances a
++        ), latest_history AS (
++         SELECT DISTINCT ON (history.canonical_team_id, history.kickoff_utc) history.canonical_team_id,
++            history.kickoff_utc,
++            history.result_matches,
++            history.stat_matches,
++            history.next_kickoff
++           FROM history
++          ORDER BY history.canonical_team_id, history.kickoff_utc, history.fixture_id DESC
++        ), profiles AS (
++         SELECT DISTINCT tm.canonical_team_id,
++            tp.season_key
++           FROM (openfooty.v_prediction_tactical_profiles tp
++             JOIN team_map tm ON ((tm.team_id = tp.team_id)))
++        ), scored AS (
++         SELECT f_1.fixture_id,
++            f_1.competition_id,
++            f_1.competition_key,
++            f_1.competition_name,
++            f_1.season_id,
++            f_1.season_key,
++            f_1.season_name,
++            f_1.stage_id,
++            f_1.round_label,
++            f_1.home_team_id,
++            f_1.home_team,
++            f_1.away_team_id,
++            f_1.away_team,
++            f_1.venue_id,
++            f_1.neutral_venue,
++            f_1.lifecycle_status,
++            f_1.local_kickoff,
++            f_1.timezone_name,
++            f_1.kickoff_utc,
++            f_1.schedule_status,
++            f_1.schedule_observed_at,
++            f_1.schedule_evidence_id,
++            f_1.home_canonical_id,
++            f_1.away_canonical_id,
++            h.result_matches AS home_result_matches,
++            h.stat_matches AS home_stat_matches,
++            a.result_matches AS away_result_matches,
++            a.stat_matches AS away_stat_matches,
++            (EXISTS ( SELECT 1
++                   FROM profiles p
++                  WHERE ((p.canonical_team_id = f_1.home_canonical_id) AND ((p.season_key = f_1.season_key) OR (p.season_key IS NULL))))) AS home_tactical_profile_present,
++            (EXISTS ( SELECT 1
++                   FROM profiles p
++                  WHERE ((p.canonical_team_id = f_1.away_canonical_id) AND ((p.season_key = f_1.season_key) OR (p.season_key IS NULL))))) AS away_tactical_profile_present
++           FROM ((fixture_base f_1
++             LEFT JOIN latest_history h ON (((h.canonical_team_id = f_1.home_canonical_id) AND (f_1.kickoff_utc > h.kickoff_utc) AND ((h.next_kickoff IS NULL) OR (f_1.kickoff_utc <= h.next_kickoff)))))
++             LEFT JOIN latest_history a ON (((a.canonical_team_id = f_1.away_canonical_id) AND (f_1.kickoff_utc > a.kickoff_utc) AND ((a.next_kickoff IS NULL) OR (f_1.kickoff_utc <= a.next_kickoff)))))
++        )
++ SELECT fixture_id,
++    competition_key,
++    competition_name,
++    season_key,
++    home_team_id,
++    home_team,
++    away_team_id,
++    away_team,
++    lifecycle_status,
++    kickoff_utc,
++    schedule_status,
++    (kickoff_utc IS NOT NULL) AS has_exact_kickoff,
+     (EXISTS ( SELECT 1
+-           FROM openfooty.v_prediction_results r
+-          WHERE (r.fixture_id = f.fixture_id))) AS has_accepted_result,
++           FROM accepted_fixtures ar
++          WHERE (ar.fixture_id = f.fixture_id))) AS has_accepted_result,
+     ( SELECT count(*) AS count
+            FROM openfooty.v_prediction_team_statistics st
+           WHERE (st.fixture_id = f.fixture_id)) AS team_statistic_count,
+     ( SELECT count(*) AS count
+            FROM openfooty.v_prediction_player_statistics st
+           WHERE (st.fixture_id = f.fixture_id)) AS player_statistic_count,
+-    (EXISTS ( SELECT 1
+-           FROM openfooty.v_prediction_tactical_profiles tp
+-          WHERE ((openfooty.canonical_team_id(tp.team_id) = openfooty.canonical_team_id(f.home_team_id)) AND ((tp.season_key = f.season_key) OR (tp.season_key IS NULL))))) AS home_tactical_profile_present,
+-    (EXISTS ( SELECT 1
+-           FROM openfooty.v_prediction_tactical_profiles tp
+-          WHERE ((openfooty.canonical_team_id(tp.team_id) = openfooty.canonical_team_id(f.away_team_id)) AND ((tp.season_key = f.season_key) OR (tp.season_key IS NULL))))) AS away_tactical_profile_present,
++    home_tactical_profile_present,
++    away_tactical_profile_present,
+         CASE
+-            WHEN (f.kickoff_utc IS NULL) THEN 'missing_exact_kickoff'::text
+-            WHEN ((COALESCE(home_history.result_matches, (0)::bigint) < 10) OR (COALESCE(away_history.result_matches, (0)::bigint) < 10)) THEN 'insufficient_recent_history'::text
+-            WHEN ((COALESCE(home_history.stat_matches, (0)::bigint) < 3) OR (COALESCE(away_history.stat_matches, (0)::bigint) < 3)) THEN 'insufficient_recent_statistics'::text
+-            WHEN ((NOT (EXISTS ( SELECT 1
+-               FROM openfooty.v_prediction_tactical_profiles tp
+-              WHERE ((openfooty.canonical_team_id(tp.team_id) = openfooty.canonical_team_id(f.home_team_id)) AND ((tp.season_key = f.season_key) OR (tp.season_key IS NULL)))))) OR (NOT (EXISTS ( SELECT 1
+-               FROM openfooty.v_prediction_tactical_profiles tp
+-              WHERE ((openfooty.canonical_team_id(tp.team_id) = openfooty.canonical_team_id(f.away_team_id)) AND ((tp.season_key = f.season_key) OR (tp.season_key IS NULL))))))) THEN 'missing_tactical_profile'::text
++            WHEN (kickoff_utc IS NULL) THEN 'missing_exact_kickoff'::text
++            WHEN ((COALESCE(home_result_matches, (0)::bigint) < 10) OR (COALESCE(away_result_matches, (0)::bigint) < 10)) THEN 'insufficient_recent_history'::text
++            WHEN ((COALESCE(home_stat_matches, (0)::bigint) < 3) OR (COALESCE(away_stat_matches, (0)::bigint) < 3)) THEN 'insufficient_recent_statistics'::text
++            WHEN ((NOT home_tactical_profile_present) OR (NOT away_tactical_profile_present)) THEN 'missing_tactical_profile'::text
+             ELSE 'core_inputs_present'::text
+         END AS core_input_status,
+-    COALESCE(home_history.result_matches, (0)::bigint) AS home_last10_result_matches,
+-    COALESCE(home_history.stat_matches, (0)::bigint) AS home_last10_stat_matches,
+-    COALESCE(away_history.result_matches, (0)::bigint) AS away_last10_result_matches,
+-    COALESCE(away_history.stat_matches, (0)::bigint) AS away_last10_stat_matches
+-   FROM ((openfooty.v_prediction_fixtures f
+-     LEFT JOIN LATERAL ( SELECT count(*) AS result_matches,
+-            count(*) FILTER (WHERE (recent.metric_count >= 5)) AS stat_matches
+-           FROM ( SELECT prior.fixture_id,
+-                    count(DISTINCT prior_stats.metric_key) AS metric_count
+-                   FROM ((openfooty.v_prediction_fixtures prior
+-                     JOIN openfooty.v_prediction_results prior_result ON ((prior_result.fixture_id = prior.fixture_id)))
+-                     LEFT JOIN openfooty.v_prediction_team_statistics prior_stats ON (((prior_stats.fixture_id = prior.fixture_id) AND (openfooty.canonical_team_id(prior_stats.team_id) = openfooty.canonical_team_id(f.home_team_id)))))
+-                  WHERE ((prior.kickoff_utc < f.kickoff_utc) AND ((openfooty.canonical_team_id(prior.home_team_id) = openfooty.canonical_team_id(f.home_team_id)) OR (openfooty.canonical_team_id(prior.away_team_id) = openfooty.canonical_team_id(f.home_team_id))))
+-                  GROUP BY prior.fixture_id, prior.kickoff_utc
+-                  ORDER BY prior.kickoff_utc DESC
+-                 LIMIT 10) recent) home_history ON (true))
+-     LEFT JOIN LATERAL ( SELECT count(*) AS result_matches,
+-            count(*) FILTER (WHERE (recent.metric_count >= 5)) AS stat_matches
+-           FROM ( SELECT prior.fixture_id,
+-                    count(DISTINCT prior_stats.metric_key) AS metric_count
+-                   FROM ((openfooty.v_prediction_fixtures prior
+-                     JOIN openfooty.v_prediction_results prior_result ON ((prior_result.fixture_id = prior.fixture_id)))
+-                     LEFT JOIN openfooty.v_prediction_team_statistics prior_stats ON (((prior_stats.fixture_id = prior.fixture_id) AND (openfooty.canonical_team_id(prior_stats.team_id) = openfooty.canonical_team_id(f.away_team_id)))))
+-                  WHERE ((prior.kickoff_utc < f.kickoff_utc) AND ((openfooty.canonical_team_id(prior.home_team_id) = openfooty.canonical_team_id(f.away_team_id)) OR (openfooty.canonical_team_id(prior.away_team_id) = openfooty.canonical_team_id(f.away_team_id))))
+-                  GROUP BY prior.fixture_id, prior.kickoff_utc
+-                  ORDER BY prior.kickoff_utc DESC
+-                 LIMIT 10) recent) away_history ON (true));
++    COALESCE(home_result_matches, (0)::bigint) AS home_last10_result_matches,
++    COALESCE(home_stat_matches, (0)::bigint) AS home_last10_stat_matches,
++    COALESCE(away_result_matches, (0)::bigint) AS away_last10_result_matches,
++    COALESCE(away_stat_matches, (0)::bigint) AS away_last10_stat_matches
++   FROM scored f;
+ 
+ 
+ ALTER VIEW openfooty.v_prediction_data_readiness OWNER TO openfooty_owner;
+@@ -2985,6 +3074,7 @@
+ 
+ GRANT USAGE ON SCHEMA openfooty TO openfooty_ingest;
+ GRANT USAGE ON SCHEMA openfooty TO openfooty_app_readonly;
++GRANT USAGE ON SCHEMA openfooty TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -2993,6 +3083,7 @@
+ 
+ REVOKE ALL ON FUNCTION openfooty.promote_ingestion_batch(p_batch_id uuid) FROM PUBLIC;
+ GRANT ALL ON FUNCTION openfooty.promote_ingestion_batch(p_batch_id uuid) TO openfooty_ingest;
++GRANT ALL ON FUNCTION openfooty.promote_ingestion_batch(p_batch_id uuid) TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3000,6 +3091,7 @@
+ --
+ 
+ GRANT SELECT,INSERT ON TABLE openfooty.evidence_records TO openfooty_ingest;
++GRANT SELECT,INSERT ON TABLE openfooty.evidence_records TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3007,6 +3099,7 @@
+ --
+ 
+ GRANT UPDATE(content_sha256) ON TABLE openfooty.evidence_records TO openfooty_ingest;
++GRANT UPDATE(content_sha256) ON TABLE openfooty.evidence_records TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3014,6 +3107,7 @@
+ --
+ 
+ GRANT SELECT,INSERT ON TABLE openfooty.ingestion_batch_items TO openfooty_ingest;
++GRANT SELECT,INSERT ON TABLE openfooty.ingestion_batch_items TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3021,6 +3115,7 @@
+ --
+ 
+ GRANT SELECT,INSERT ON TABLE openfooty.ingestion_batches TO openfooty_ingest;
++GRANT SELECT,INSERT ON TABLE openfooty.ingestion_batches TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3035,6 +3130,7 @@
+ --
+ 
+ GRANT SELECT,INSERT ON TABLE openfooty.ingestion_item_observations TO openfooty_ingest;
++GRANT SELECT,INSERT ON TABLE openfooty.ingestion_item_observations TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3042,6 +3138,14 @@
+ --
+ 
+ GRANT SELECT,INSERT ON TABLE openfooty.sources TO openfooty_ingest;
++GRANT SELECT,INSERT ON TABLE openfooty.sources TO openfooty_ingestion_worker;
++
++
++--
++-- Name: TABLE team_identity_merges; Type: ACL; Schema: openfooty; Owner: openfooty_owner
++--
++
++GRANT SELECT,INSERT,DELETE,UPDATE ON TABLE openfooty.team_identity_merges TO openfooty_ingestion_worker;
+ 
+ 
+ --
+@@ -3108,6 +3212,20 @@
+ 
+ 
+ --
++-- Name: DEFAULT PRIVILEGES FOR SEQUENCES; Type: DEFAULT ACL; Schema: openfooty; Owner: openfooty_owner
++--
++
++ALTER DEFAULT PRIVILEGES FOR ROLE openfooty_owner IN SCHEMA openfooty GRANT SELECT,USAGE ON SEQUENCES TO openfooty_ingestion_worker;
++
++
++--
++-- Name: DEFAULT PRIVILEGES FOR TABLES; Type: DEFAULT ACL; Schema: openfooty; Owner: openfooty_owner
++--
++
++ALTER DEFAULT PRIVILEGES FOR ROLE openfooty_owner IN SCHEMA openfooty GRANT SELECT,INSERT,DELETE,UPDATE ON TABLES TO openfooty_ingestion_worker;
++
++
++--
+ -- Name: DEFAULT PRIVILEGES FOR SEQUENCES; Type: DEFAULT ACL; Schema: public; Owner: cloud_admin
+ --
+ 
+
+```
