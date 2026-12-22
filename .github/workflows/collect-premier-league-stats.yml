@@ -12,9 +12,13 @@ on:
   workflow_dispatch:
     inputs:
       days:
-        description: Completed-match lookback in days (1-45)
+        description: Completed-match lookback in days (1-365)
         required: false
         default: "45"
+      page:
+        description: Fixture API page (0 newest; 1-3 older)
+        required: false
+        default: "0"
       max_fixtures:
         description: Maximum completed fixtures to enrich (1-40)
         required: false
@@ -51,12 +55,14 @@ jobs:
       - name: Collect bounded Premier League fixtures and deep statistics
         env:
           INPUT_DAYS: ${{ inputs.days || '45' }}
+          INPUT_PAGE: ${{ inputs.page || '0' }}
           INPUT_MAX_FIXTURES: ${{ inputs.max_fixtures || '40' }}
           INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '41' }}
         run: |
           python -m openfooty.adapters.premier_league_pulselive \
             --output-dir data/quarantine/premier-league-pulselive \
             --days "$INPUT_DAYS" \
+            --page "$INPUT_PAGE" \
             --max-fixtures "$INPUT_MAX_FIXTURES" \
             --max-requests "$INPUT_MAX_REQUESTS"
 
