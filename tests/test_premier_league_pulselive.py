@@ -209,10 +209,11 @@ def test_premier_league_collector_supports_older_fixture_pages(tmp_path):
     assert report["status"] == "COMPLETED"
     assert report["page"] == 2
     assert "page=2" in requested_urls[0]
+    assert "pageSize=40" in requested_urls[0]
 
 
 def test_premier_league_collector_rejects_out_of_range_page(tmp_path):
     import pytest
 
-    with pytest.raises(ValueError, match="page must be between 0 and 3"):
+    with pytest.raises(ValueError, match="page must be between 0 and 9"):
         collect_premier_league_stats(tmp_path / "quarantine", page=4)
