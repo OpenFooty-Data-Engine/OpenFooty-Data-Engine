@@ -1,22 +1,28 @@
 name: Collect Premier League deep statistics
 
 on:
+  push:
+    branches:
+      - data/pulselive-history-coverage
+    paths:
+      - .github/workflows/collect-premier-league-stats.yml
+      - src/openfooty/adapters/premier_league_pulselive.py
   schedule:
     - cron: "45 7 * * *"
   workflow_dispatch:
     inputs:
       days:
-        description: Completed-match lookback in days (1-30)
+        description: Completed-match lookback in days (1-45)
         required: false
-        default: "7"
+        default: "45"
       max_fixtures:
-        description: Maximum completed fixtures to enrich (1-8)
+        description: Maximum completed fixtures to enrich (1-40)
         required: false
-        default: "8"
+        default: "40"
       max_requests:
-        description: Request cap (2-12)
+        description: Request cap (2-41)
         required: false
-        default: "12"
+        default: "41"
 
 permissions:
   contents: read
@@ -44,9 +50,9 @@ jobs:
 
       - name: Collect bounded Premier League fixtures and deep statistics
         env:
-          INPUT_DAYS: ${{ inputs.days || '7' }}
-          INPUT_MAX_FIXTURES: ${{ inputs.max_fixtures || '8' }}
-          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '12' }}
+          INPUT_DAYS: ${{ inputs.days || '45' }}
+          INPUT_MAX_FIXTURES: ${{ inputs.max_fixtures || '40' }}
+          INPUT_MAX_REQUESTS: ${{ inputs.max_requests || '41' }}
         run: |
           python -m openfooty.adapters.premier_league_pulselive \
             --output-dir data/quarantine/premier-league-pulselive \
