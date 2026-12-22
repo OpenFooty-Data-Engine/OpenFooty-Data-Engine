@@ -287,8 +287,8 @@ def collect_premier_league_stats(
 ) -> dict[str, Any]:
     if days < 1 or days > 365:
         raise ValueError("days must be between 1 and 365")
-    if page < 0 or page > 3:
-        raise ValueError("page must be between 0 and 3")
+    if page < 0 or page > 9:
+        raise ValueError("page must be between 0 and 9")
     if max_fixtures < 1 or max_fixtures > MAX_FIXTURES:
         raise ValueError(f"max_fixtures must be between 1 and {MAX_FIXTURES}")
     if max_requests < 2 or max_requests > MAX_REQUESTS:
@@ -308,7 +308,7 @@ def collect_premier_league_stats(
             "comps": 1,
             "compSeasons": COMP_SEASON_ID,
             "page": page,
-            "pageSize": 100,
+            "pageSize": MAX_FIXTURES,
             "sort": "desc",
             "statuses": "C",
             "altIds": "true",
