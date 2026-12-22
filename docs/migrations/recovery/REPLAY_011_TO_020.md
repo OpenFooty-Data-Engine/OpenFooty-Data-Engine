@@ -28,6 +28,6 @@ Schema comparison between the two version-020 replay branches shows differences 
 - `openfooty.v_prediction_data_readiness`
 - selected role grants/ACLs
 
-The difference originates in the 012 baseline state: the recovery snapshot includes DDL not represented by the recovered 011–012 migration files, or the files differ from the exact historical versions applied to that snapshot. This must be reconciled before calling the chain reproducible or deployable.
+The isolated 011–012 comparison confirms that the recovery snapshot contains additional DDL not represented by the recovered 011–012 files, or the recovered files differ from the exact historical versions applied to that snapshot. The material differences include the readiness view definition (snapshot uses a canonical-team CTE/window-history implementation and a five-stat-metric threshold, while the recovered 011/012 replay uses the lateral-history implementation and three-stat-bearing-match threshold) and additional `openfooty_ingestion_worker` grants. `canonical_team_id(uuid)` also differs textually. The full catalog diff is preserved in `neon-schema-diff-011-012-replay-to-snapshot-012.patch`. This must be reconciled before calling the chain reproducible or deployable.
 
 The current version-030 schema diff from the recovery-snapshot replay branch is preserved separately in `neon-schema-diff-012-to-030.patch`. It includes the 021–030 delta and two dev-only objects that must not be promoted to production.
