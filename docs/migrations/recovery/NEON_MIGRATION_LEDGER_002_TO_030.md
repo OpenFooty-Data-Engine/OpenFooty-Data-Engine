@@ -6,13 +6,13 @@ Target dev branch: rebuild-schema-dev (br-polished-block-biwg82yd)
 Recovery snapshot: recovery-pre-delete-2026-12-21T1100Z (br-billowing-block-bia6vm9m)
 Baseline rebuilt from repository migrations 001–010: phase1-migration-010-baseline-recovery (br-green-flower-bi14vs1l)
 
-The repository originally contained migration files 001–010. The Neon ledger contains versions 002–030. The baseline branch was recreated from the repository's 001–010 files; its ledger records 002–010. The recovery snapshot records 002–012. The target dev branch records 002–030.
+The repository's main branch initially contained migration files 001–010. The Neon ledger on `rebuild-schema-dev` contains versions 002–030. An orphaned Git commit (`8abeacff3917d0a9ee94422a9fce32da896e9d2b`, 2026-12-21 13:31:40 UTC) was recovered and contains the exact original SQL for migration 013; that file is preserved below the recovery directory. The baseline branch rebuilt from migrations 001–010 records 002–010; the recovery snapshot records 002–012; the target dev branch records 002–030.
 
 The following patch files preserve Neon-generated schema diffs:
 - neon-schema-diff-010-to-012.patch
 - neon-schema-diff-012-to-030.patch
 
-These diffs establish the final schema deltas but do not reconstruct the original intermediate SQL text for each version. Do not treat them as deployable migrations without a reviewed reconstruction and a clean-branch replay. Production was not changed.
+These diffs establish final catalog-level schema deltas but do not reconstruct intermediate states or data migrations. Migration 013 is now recovered as an exact original SQL artifact; it is not yet restored to the executable `migrations/` chain because 011–012 and 014–030 remain missing. Do not treat the diff artifacts as deployable migrations without a reviewed reconstruction and clean-branch replay. Production was not changed.
 
 | Version | Description | Applied at (UTC) |
 |---|---|---|
@@ -48,8 +48,9 @@ These diffs establish the final schema deltas but do not reconstruct the origina
 
 ## Reconstruction notes
 
-- 011–012 are recoverable as a catalog diff from the 010 baseline to the 012 recovery snapshot.
-- 013–030 are recoverable as a catalog diff from the 012 recovery snapshot to the current 030 dev branch.
+- 011–012 are recoverable only as a catalog diff from the 010 baseline to the 012 recovery snapshot; their original SQL and data transformations remain unrecovered.
+- 013 exact original SQL is preserved at `original-013_fixture_identity_immutable_fields.sql`, sourced from orphaned commit `8abeacff3917d0a9ee94422a9fce32da896e9d2b`.
+- 014–030 are recoverable only as a combined catalog diff from the 012 recovery snapshot to the current 030 dev branch; their individual SQL bodies and data transformations remain unrecovered.
 - The 012–030 diff includes two dev-only objects created during Phase 1 work on 2026-12-22; exclude them from deployable migration reconstruction.
-- Exact original SQL for versions 011–030 was not found in prior conversation context or repository migration files.
-- The schema_migrations ledger stores version, description, and applied timestamp, but no migration checksum or SQL body.
+- Exact original SQL for 013 has been recovered. Exact original SQL for 011–012 and 014–030 was not found in prior conversation context, main-branch migration files, or the recovered commit.
+- The `schema_migrations` ledger stores version, description, and applied timestamp, but no migration checksum or SQL body. The recovered 013 source file itself inserts version 013 into that ledger.
