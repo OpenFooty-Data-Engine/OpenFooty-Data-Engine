@@ -1,6 +1,11 @@
 name: GOAL API history and statistics probe
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/goal-api-history-stats-probe.yml"
+      - "src/openfooty/goal_api_history_stats_probe.py"
+      - "tests/test_goal_api_history_stats_probe.py"
   push:
     branches: [main]
     paths:
@@ -30,7 +35,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  probe:
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,6 +47,19 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Test bounded read-only probe
         run: pytest -q tests/test_goal_api_history_stats_probe.py
+
+  probe:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
       - name: Run GOAL API history/statistics probe
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
