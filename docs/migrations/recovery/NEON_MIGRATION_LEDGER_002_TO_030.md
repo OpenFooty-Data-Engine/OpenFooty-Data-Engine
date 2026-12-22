@@ -1,18 +1,24 @@
 # Neon migration ledger recovery
 
-Database: openfooty
-Project: red-pond-93820022
-Target dev branch: rebuild-schema-dev (br-polished-block-biwg82yd)
-Recovery snapshot: recovery-pre-delete-2026-12-21T1100Z (br-billowing-block-bia6vm9m)
-Baseline rebuilt from repository migrations 001–010: phase1-migration-010-baseline-recovery (br-green-flower-bi14vs1l)
+Database: `openfooty`  
+Project: `red-pond-93820022`  
+Target dev branch: `rebuild-schema-dev` (`br-polished-block-biwg82yd`)  
+Recovery snapshot: `recovery-pre-delete-2026-12-21T1100Z` (`br-billowing-block-bia6vm9m`)  
+Baseline rebuilt from repository migrations 001–010: `phase1-migration-010-baseline-recovery` (`br-green-flower-bi14vs1l`)
 
-The repository originally contained migration files 001–010. The Neon ledger contains versions 002–030. The baseline branch was recreated from the repository's 001–010 files; its ledger records 002–010. The recovery snapshot records 002–012. The target dev branch records 002–030.
+The Neon ledger records versions 002–030. Repository migration 001 exists but is absent from the Neon ledger. No applied timestamp or checksum has been fabricated for it.
 
-The following patch files preserve Neon-generated schema diffs:
-- neon-schema-diff-010-to-012.patch
-- neon-schema-diff-012-to-030.patch
+## Recovered migration files
 
-These diffs establish the final schema deltas but do not reconstruct the original intermediate SQL text for each version. Do not treat them as deployable migrations without a reviewed reconstruction and a clean-branch replay. Production was not changed.
+The exact SQL files for 011–020 have now been recovered from two surviving GitHub branches and restored under `migrations/` in this PR:
+
+- 011–012 from `fix/cross-season-readiness-2026-12` (source commits `94e032a52acec4afadae0f55e868e36370999437` and `07c1c357448d0d84df9485c265988452e0d2ad35`).
+- 013–020 from `fix/migration-013-fixture-identity`.
+- The recovered 013 and 018 files lacked a statement-terminating semicolon after a dollar-quoted function body and before the migration-ledger insert. The restored copies add that missing semicolon; this was necessary for PostgreSQL replay.
+
+The exact original migration descriptions and applied timestamps are preserved below. Replay timestamps on temporary branches are validation timestamps, not replacements for the original applied times.
+
+## Neon ledger
 
 | Version | Description | Applied at (UTC) |
 |---|---|---|
@@ -46,10 +52,28 @@ These diffs establish the final schema deltas but do not reconstruct the origina
 | 029 | Expose season labels for cross-competition team tactical assessments and exclude test assessment | 2026-12-21T16:23:46.479Z |
 | 030 | Fail-closed source-scoped prediction eligibility for team statistics | 2026-12-21T19:48:00.751Z |
 
-## Reconstruction notes
+## Replay verification
 
-- 011–012 are recoverable as a catalog diff from the 010 baseline to the 012 recovery snapshot.
-- 013–030 are recoverable as a catalog diff from the 012 recovery snapshot to the current 030 dev branch.
-- The 012–030 diff includes two dev-only objects created during Phase 1 work on 2026-12-22; exclude them from deployable migration reconstruction.
-- Exact original SQL for versions 011–030 was not found in prior conversation context or repository migration files.
-- The schema_migrations ledger stores version, description, and applied timestamp, but no migration checksum or SQL body.
+Two isolated Neon replay paths were tested:
+
+1. Baseline from repository migrations 001–010, then recovered 011–020: branch `br-calm-salad-bi9qw75i`. All ten migrations executed and the ledger reached version 020.
+2. The 012 recovery snapshot, then recovered 013–020: branch `br-falling-shape-bisrf9ty`. All eight migrations executed and the ledger reached version 020.
+
+The two resulting version-020 schemas are **not identical**. The schema comparison exposes differences in the canonical team-ID function, prediction-readiness view, and role grants. This indicates that the 012 recovery snapshot contains DDL not represented by the recovered 011–012 file contents, or that those files differ from the exact versions applied to that snapshot. This is an unresolved migration-history discrepancy; do not treat either replay as production-ready.
+
+## Remaining gap: 021–030
+
+The original SQL bodies for 021–030 have not been recovered. The Neon ledger descriptions and timestamps are known, and the final catalog delta from the 012 recovery snapshot to the current version-030 dev branch is preserved in:
+
+- `neon-schema-diff-012-to-030.patch`
+
+The 010-to-012 catalog delta is preserved in:
+
+- `neon-schema-diff-010-to-012.patch`
+
+Those diffs are reconstruction evidence, not deployable migrations. The 012-to-030 delta contains two dev-only objects created during Phase 1 work on 2026-12-22; exclude them from any production reconstruction:
+
+- `openfooty.v_prediction_data_readiness_diagnostics`
+- `openfooty.stg_phase1_domestic_history_20261221`
+
+A reviewed reconstruction of 021–030, including any required data migrations and grants, must be replayed on a clean branch before release. Production has not been changed.
