@@ -71,6 +71,10 @@ The 010-to-012 catalog delta is preserved in:
 
 - `neon-schema-diff-010-to-012.patch`
 
+The isolated recovered-011/012 replay versus the 012 recovery snapshot divergence is preserved in:
+
+- `neon-schema-diff-011-012-replay-to-snapshot-012.patch`
+
 Those diffs are reconstruction evidence, not deployable migrations. The 012-to-030 delta contains two dev-only objects created during Phase 1 work on 2026-12-22; exclude them from any production reconstruction:
 
 - `openfooty.v_prediction_data_readiness_diagnostics`
